@@ -4,29 +4,28 @@ Rules to reduce Claude Code usage, and the measurements behind them.
 
 2026-11-27 · Jakob Christensen · Online: https://jakobchristensen.com/case-files/a-study-in-tokens/
 
-This page collects rules that reduce Claude Code usage: eight for your agent's rule file and seven for you. They rest on measurements from one long session, 29.4 hours with 91 helper agents, taken from the session's local transcripts. The measurements also show seven common causes of high usage and their countermeasures. The page is for anyone who uses Claude Code on a subscription and runs into the usage limits.
+This page collects rules that reduce Claude Code usage: seven for your agent's rule file and seven for you. They rest on measurements from one long session, 29.4 hours with 91 helper agents, taken from the session's local transcripts. The measurements also show seven common causes of high usage and their countermeasures. The page is for anyone who uses Claude Code on a subscription and runs into the usage limits.
 
 ## Recommended skills
 
-Four of my skills address the causes listed below. A skill is a file of instructions that Claude Code follows when a task fits it, or when you type its name (for example /fresh). Each link opens the skill's page with a download.
+Four of my skills address the causes listed below. A skill is a file of instructions that Claude Code follows when a task fits it, or when you type its name (for example /fresh).
 
-- /cheap-agents (https://jakobchristensen.com/skills/cheap-agents/): decides whether a helper agent is worth starting and picks the cheapest model that does its job well. Helps against: large model where a smaller one would do, many parallel agents.
-- /fresh (https://jakobchristensen.com/skills/fresh/): notices when a session gets long or resumes after a long pause, writes a handoff file (a short summary of the state) and moves the work to a new session. Helps against: long sessions, cache expiry after pauses.
-- /lanes (https://jakobchristensen.com/skills/lanes/): gives each parallel session its own copy of the repository and its own branch, so sessions do not overwrite each other's changes and spend usage fixing them. Helps against: many parallel agents.
-- /measure-ui (https://jakobchristensen.com/skills/measure-ui/): checks a web page's layout by measuring element sizes and positions in the browser instead of taking many screenshots. Only for web UI work. Helps against: many screenshots.
+- /cheap-agents (https://jakobchristensen.com/skills/cheap-agents/): decides whether a helper agent is worth starting and picks the cheapest model that does its job well. Addresses: large model where a smaller one would do, many parallel agents.
+- /fresh (https://jakobchristensen.com/skills/fresh/): notices when a session gets long or resumes after a long pause, writes a handoff file (a short summary of the state) and moves the work to a new session. Addresses: long sessions, cache expiry after pauses.
+- /lanes (https://jakobchristensen.com/skills/lanes/): gives each parallel session its own copy of the repository and its own branch, so sessions do not overwrite each other's changes and spend usage fixing them. Addresses: many parallel agents.
+- /measure-ui (https://jakobchristensen.com/skills/measure-ui/): checks a web page's layout by measuring element sizes and positions in the browser instead of taking many screenshots. Only for web UI work. Addresses: many screenshots.
 
 ## Rules
 
 ### For the agent's rule file
 
-1. Use the cheapest model that does the job: Haiku for search and reading, Sonnet at medium effort for building from a clear brief, the top model for design and coordination.
-2. Name the model before starting a helper agent and count the helpers: each one has its own context.
-3. Search first. Use helpers only for the gaps, and have them report paths and line numbers.
-4. At about 150k tokens of context, write a handoff file (a short summary of the state) and continue in a fresh session.
-5. Never poll. Run long commands in the background, end the turn, and let the notification wake the session (Claude Code wakes the session when a background command finishes).
-6. Run only tests that reach the changed files, and the project's full test and lint run before the merge. Send long output to a log file.
-7. Check layouts with measured numbers. Take one screenshot at the end.
-8. One worktree and branch per parallel session, so sessions do not overwrite each other's work. Merge one branch at a time into the main branch.
+1. When you start a helper agent, set its model explicitly: Haiku for search and reading, Sonnet at medium effort for building from a clear brief, the top model only for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context.
+2. Search first. Use helpers only for the gaps, and have them report paths and line numbers.
+3. When I tell you the context is large (about 150k tokens, shown by /context or the status line), or when a long task reaches a natural break, write a handoff file (a short summary of the state) and suggest continuing in a fresh session.
+4. Never poll. Run long commands in the background, end the turn, and let the notification wake the session (Claude Code wakes the session when a background command finishes).
+5. Run only the tests that cover the changed files (for example `vitest related`), and the project's full test and lint run before merging. Write long output to a log file and read only the relevant lines (grep), not the whole file.
+6. When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.
+7. If you run several sessions on one repository at the same time, give each its own worktree and branch (`claude --worktree <name>`), and merge one branch at a time into the main branch.
 
 ### For you
 
