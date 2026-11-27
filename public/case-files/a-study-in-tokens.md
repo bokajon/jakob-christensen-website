@@ -11,7 +11,7 @@ This page collects rules that reduce Claude Code usage: seven for your agent's r
 Four of my skills address the causes listed below. A skill is a file of instructions that Claude Code follows when a task fits it, or when you type its name (for example /fresh).
 
 - /cheap-agents (https://jakobchristensen.com/skills/cheap-agents/): decides whether a helper agent is worth starting and picks the cheapest model that does its job well. Addresses: large model where a smaller one would do, many parallel agents.
-- /fresh (https://jakobchristensen.com/skills/fresh/): notices when a session gets long or resumes after a long pause, writes a handoff file (a short summary of the state) and moves the work to a new session. Addresses: long sessions, cache expiry after pauses.
+- /fresh (https://jakobchristensen.com/skills/fresh/): notices when a session gets long or resumes after a long pause, writes a handoff file (a short summary of the state) and moves the work to a new session. Four of its rules for the summary come from Matt Pocock's /handoff skill (https://www.aihero.dev/skills-handoff). Addresses: long sessions, cache expiry after pauses.
 - /lanes (https://jakobchristensen.com/skills/lanes/): gives each parallel session its own copy of the repository and its own branch, so sessions do not overwrite each other's changes and spend usage fixing them. Addresses: many parallel agents.
 - /measure-ui (https://jakobchristensen.com/skills/measure-ui/): checks a web page's layout by measuring element sizes and positions in the browser instead of taking many screenshots. Only for web UI work. Addresses: many screenshots.
 
