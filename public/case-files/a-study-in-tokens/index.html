@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Claude Code usage: measurements from one session | Jakob Christensen</title>
+  <title>Claude Code usage: measurements from one long session | Jakob Christensen</title>
   <meta name="description" content="Where one Claude Code session's usage went, measured from its own transcripts, and rules for using fewer tokens with AI agents.">
   <link rel="canonical" href="https://jakobchristensen.com/case-files/a-study-in-tokens/">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121110">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://jakobchristensen.com/case-files/a-study-in-tokens/">
-  <meta property="og:title" content="Claude Code usage: measurements from one session">
+  <meta property="og:title" content="Claude Code usage: measurements from one long session">
   <meta property="og:description" content="Where one Claude Code session's usage went, and the rules that came out of it.">
   <meta property="og:image" content="https://jakobchristensen.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude Code usage: measurements from one session","description":"Where one Claude Code session's usage went, and the rules that came out of it.","datePublished":"2026-11-27","url":"https://jakobchristensen.com/case-files/a-study-in-tokens/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude Code usage: measurements from one long session","description":"Where one Claude Code session's usage went, and the rules that came out of it.","datePublished":"2026-11-27","url":"https://jakobchristensen.com/case-files/a-study-in-tokens/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#f2c14e; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     * { box-sizing: border-box; }
@@ -55,9 +55,9 @@
 <body>
   <main>
     <p class="crumb"><a href="/">Jakob Christensen</a> / Guides</p>
-    <h1>Claude Code usage: measurements from one session</h1>
+    <h1>Claude Code usage: measurements from one long session</h1>
     <p class="sum">Token usage breakdown of one long agent session, and rules to reduce usage.</p>
-    <p class="meta">2026-11-27 · Jakob Christensen · Related skills: <a href="/skills/cheap-agents/">/cheap-agents</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/lanes/">/lanes</a>, <a href="/skills/measure-ui/">/measure-ui</a></p>
+    <p class="meta">2026-11-27 · Jakob Christensen</p>
 
     <p>This page breaks down where the usage of one long Claude Code session went: 29.4 hours and 91 helper agents, measured from the session's local transcripts. It lists seven common causes of high usage with countermeasures and ends with rules to copy into an agent's rule file. It is for anyone who uses Claude Code on a subscription and runs into the usage limits.</p>
 
@@ -66,6 +66,14 @@
       <li>In the 7 days up to its end, the session made up an estimated 32.4 % of all usage on the account, weighted by API list prices. Whether the subscription limit weighs usage the same way is not documented.</li>
       <li>Helper agents: 83 % of the session's estimated usage (Sonnet 47 %, Opus 36 %).</li>
       <li>Cache reads and writes: 77 % of the usage, output 23 %.</li>
+    </ul>
+
+    <h2>Recommended skills</h2>
+    <ul>
+      <li><a href="/skills/cheap-agents/">/cheap-agents</a>: smallest model that does the job, fewer helper agents.</li>
+      <li><a href="/skills/fresh/">/fresh</a>: handoff and fresh session before the context gets large or after a long pause.</li>
+      <li><a href="/skills/lanes/">/lanes</a>: parallel sessions in one repository without repairing each other's work.</li>
+      <li><a href="/skills/measure-ui/">/measure-ui</a>: layout checks as measured numbers instead of many screenshots (only for web UI work).</li>
     </ul>
 
     <h2>Measurements</h2>

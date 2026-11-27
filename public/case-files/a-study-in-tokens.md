@@ -1,8 +1,8 @@
-# Claude Code usage: measurements from one session
+# Claude Code usage: measurements from one long session
 
 Token usage breakdown of one long agent session, and rules to reduce usage.
 
-2026-11-27 · Jakob Christensen · Related skills: /cheap-agents, /fresh, /lanes, /measure-ui · Online: https://jakobchristensen.com/case-files/a-study-in-tokens/
+2026-11-27 · Jakob Christensen · Online: https://jakobchristensen.com/case-files/a-study-in-tokens/
 
 This page breaks down where the usage of one long Claude Code session went: 29.4 hours and 91 helper agents, measured from the session's local transcripts. It lists seven common causes of high usage with countermeasures and ends with rules to copy into an agent's rule file. It is for anyone who uses Claude Code on a subscription and runs into the usage limits.
 
@@ -11,6 +11,13 @@ This page breaks down where the usage of one long Claude Code session went: 29.4
 - In the 7 days up to its end, the session made up an estimated 32.4 % of all usage on the account, weighted by API list prices. Whether the subscription limit weighs usage the same way is not documented.
 - Helper agents: 83 % of the session's estimated usage (Sonnet 47 %, Opus 36 %).
 - Cache reads and writes: 77 % of the usage, output 23 %.
+
+## Recommended skills
+
+- /cheap-agents (https://jakobchristensen.com/skills/cheap-agents/): smallest model that does the job, fewer helper agents.
+- /fresh (https://jakobchristensen.com/skills/fresh/): handoff and fresh session before the context gets large or after a long pause.
+- /lanes (https://jakobchristensen.com/skills/lanes/): parallel sessions in one repository without repairing each other's work.
+- /measure-ui (https://jakobchristensen.com/skills/measure-ui/): layout checks as measured numbers instead of many screenshots (only for web UI work).
 
 ## Measurements
 
