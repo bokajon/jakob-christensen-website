@@ -41,7 +41,7 @@ Four of my skills address the causes listed below. A skill is a file of instruct
 
 ### Summary
 
-- In the 7 days up to its end, the session made up an estimated 32.4 % of my total Claude Code usage, each token counted at its API list price per model. Whether the subscription limit weighs usage the same way is not documented.
+- Of all my Claude Code usage in the 7 days before this session ended, the session alone made up an estimated 32.4 %. Each token is counted at what it would cost through the paid API (the API list price per model).
 - Helper agents: 83 % of the session's estimated usage (Sonnet 47 %, Opus 36 %).
 - Cache reads and writes: 77 % of the usage, output 23 %.
 
@@ -53,39 +53,39 @@ Four of my skills address the causes listed below. A skill is a file of instruct
 | Main-conversation requests | 855 |
 | Context per request (main conversation) | median 132k, max 167k tokens |
 | Helper agents | 91 (Sonnet 73, Opus 15, Haiku 3) |
-| Usage share by component | main Opus 16.8 %, helpers Sonnet 47.2 %, helpers Opus 36.0 %, helpers Haiku < 0.1 % |
+| Usage share by component | main conversation (Opus) 16.8 %, helpers Sonnet 47.2 %, helpers Opus 36.0 %, helpers Haiku < 0.1 % |
 | Usage share by token type | cache read 41.6 %, cache write 35.1 %, output 23.3 %, input 0.0 % |
 
-15 Opus helpers made up 36 % of the session's usage, 73 Sonnet helpers 47 %. Window: 2026-11-20 14:41 to 2026-11-21 20:05 UTC. Estimated from local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects, one per conversation and per helper agent). Each token is counted at its API list price per model; shares are not amounts paid. Each request counted once; cache writes (kept for 5 minutes or 1 hour, priced differently) priced from the measured split. Input is 0.0 % because nearly all input was served from or written to the cache. Usage grows with requests times context size, since every request resends the whole conversation.
+The session ran from 2026-11-20 14:41 to 2026-11-21 20:05 UTC. All numbers are estimated from its local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects, one per conversation and per helper agent). Each token is counted at its API list price per model; shares are not amounts paid. Claude Code writes some requests into the transcript more than once; each was counted only once. Writing to the cache costs more when the cache is kept for one hour than for five minutes; I priced each write by the kind the transcript records. Input is 0.0 % because nearly all input was served from or written to the cache. Usage grows with requests times context size, since every request resends the whole conversation.
 
 ## Causes and countermeasures
 
 | Cause | Indicator | Countermeasure |
 | --- | --- | --- |
-| Large model where a smaller one would do | Helpers on Opus: 36 % of the session's estimated usage. How much of it was searching or reading: not checked. | (skill: /cheap-agents) smallest model that does the job. |
-| Long sessions | Median context above 100k tokens. Here: 132k. | (skill: /fresh) handoff file and new session at a natural break, at the latest around 150k. |
+| Large model where a smaller one would do | Helpers on Opus: 36 % of the session's estimated usage. I did not check how much of their work was searching or reading, which a smaller model could have done. | (skill: /cheap-agents) smallest model that does the job. |
+| Long sessions | Half of all requests send more than 100k tokens of conversation. In this session: 132k. | (skill: /fresh) handoff file and new session at a natural break, at the latest around 150k. |
 | Cache expiry after pauses | /usage line "Prompt cache (main)" shows cache misses, in Claude Code v2.1.251 or later. | (skill: /fresh) fresh session after long pauses on large context. Compact only while the cache is warm. |
 | Polling | Foreground sleep loops, turns that only say "still waiting". Not measured in this session. | Background commands and a rule against polling. A hook can block sleep loops. |
 | Always-loaded context (rules, memory, tools) | Large always-loaded files. Every line is sent with every request. | Short index files, topic files read on demand, unused MCP servers off. |
 | Many screenshots | Layout checks as a row of screenshots. Not measured in this session. | (skill: /measure-ui) measured numbers, one screenshot at the end. |
-| Many parallel agents | Here: 91 helpers, 83 % of the session's estimated usage. Whether 91 was too many: not tested. | (skills: /cheap-agents, /lanes) one worktree and branch per session. |
+| Many parallel agents | Here: 91 helpers, 83 % of the session's estimated usage. I did not test whether fewer helpers could have done the same work. | (skills: /cheap-agents, /lanes) one worktree and branch per session. |
 
-"Not measured" means this session gave no number for it.
+"Not measured in this session" means the measured session's transcripts give no number for that cause.
 
 ### Notes on the causes
 
 1. Long sessions: 100k tokens is the rule of thumb for "long" and 150k tokens the point to switch; both are working values, not documented limits.
-2. Cache expiry (prompt-caching documentation): on a subscription the main conversation's cache lasts one hour. Helper agents and compaction get five minutes. A model switch means no cache hits on the next request; an effort change keeps the cache on Opus 5.5, Sonnet 5.5 and Haiku 5.5. /usage covers the main conversation only. /compact is cheap while the cache is warm, uncached after expiry, and costs the most on an old session. /rewind drops a dead end, /clear empties the conversation.
-3. Polling: each check is a new request re-reading the whole context. I use such a hook but have not published it. It blocks foreground sleep loops and single sleeps over five seconds. Run over my transcripts 2026-10-07 to 2026-11-27, its check would have blocked 1,194 of my 75,680 shell commands in that period (1.6 %); hits not reviewed individually, some probably harmless.
-4. Always loaded (memory documentation): CLAUDE.md (the instruction file Claude Code loads at the start of every session) above the working folder, rules without a paths header, first 200 lines or 25 KB of MEMORY.md (the index of the memory folder). On demand: subfolder CLAUDE.md, rules with a path, memory topic files. MCP tools (tools from external connectors) are deferred by default, so toggling a server mid-session keeps the cache; with preloaded tools it does not. Plugin skills, commands, agents and hooks never invalidate the cache.
-5. Screenshots: images are large. Past the image or PDF limit, Claude Code removes a batch of the oldest images and the next request reprocesses from the earliest of them.
+2. Cache expiry (prompt-caching documentation): on a subscription the main conversation's cache lasts one hour. Helper agents and compaction get five minutes. A model switch means no cache hits on the next request; an effort change keeps the cache on Opus 5.5, Sonnet 5.5 and Haiku 5.5. /usage covers the main conversation only. /compact reads the whole conversation: cheaply while the cache is warm, at full price once it has expired. /rewind drops a dead end, /clear empties the conversation.
+3. Polling: each check is a new request that sends the whole conversation again. I use a hook for this (a small script Claude Code runs before each shell command); it is not published. It blocks waiting loops and single waits over five seconds. Run over my transcripts from 2026-10-07 to 2026-11-27, it would have blocked 1,194 of my 75,680 shell commands (1.6 %). I did not review these one by one; some were probably harmless.
+4. Always loaded (memory documentation): CLAUDE.md files (instruction files Claude Code loads at the start of every session) in the working folder and the folders above it, rule files that do not name a paths filter, and the first 200 lines or 25 KB of MEMORY.md (the index of the memory folder). Loaded only when needed: CLAUDE.md files in subfolders, rule files with a paths filter, memory topic files. MCP tools (tools from external connectors) are by default loaded only when a task needs them, so toggling a server mid-session keeps the cache; with preloaded tools it does not. Plugin skills, commands, agents and hooks never invalidate the cache.
+5. Screenshots: images are large. When a conversation holds too many images or PDFs, Claude Code removes the oldest ones, and the next request has to process the conversation again without cache from the point of the first removed image.
 6. Parallel agents: each helper has its own context. Parallel sessions in one repository can break each other's work; repairs cost more requests.
 
 ## Method and limitations
 
-- Only one session was measured, as an example. The rules come from experience across many sessions, not from this measurement. The 32.4 % is a ratio of two estimates at API list prices. How the subscription limit weighs each token type is unknown.
-- The 7-day window ends with the session. It is not the subscription week.
-- The order of causes is a judgement. Savings are not measured, that is, what the same work would use with these rules in place.
+- Only one session was measured, as an example. The rules come from experience across many sessions, not from this measurement.
+- All shares on this page are estimates at API prices, not what the subscription limit counted. Anthropic does not document how the limit weighs each kind of token, and my 7 days do not line up with the week of the subscription's weekly limit. So the 32.4 % does not say how much of my weekly limit the session used.
+- The causes are sorted by how much I think each one matters, not by measurement. I did not measure how much the rules save: that would need the same work done twice, with and without them.
 
 ## Sources
 
