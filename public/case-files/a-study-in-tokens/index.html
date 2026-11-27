@@ -69,11 +69,12 @@
     </ul>
 
     <h2>Recommended skills</h2>
+    <p>Four skills by the author target the causes listed below. A skill is a file of instructions that Claude Code follows when a task fits it, or when you type its name (for example /fresh). Each link opens the skill's page with a download.</p>
     <ul>
-      <li><a href="/skills/cheap-agents/">/cheap-agents</a>: smallest model that does the job, fewer helper agents.</li>
-      <li><a href="/skills/fresh/">/fresh</a>: handoff and fresh session before the context gets large or after a long pause.</li>
-      <li><a href="/skills/lanes/">/lanes</a>: parallel sessions in one repository without repairing each other's work.</li>
-      <li><a href="/skills/measure-ui/">/measure-ui</a>: layout checks as measured numbers instead of many screenshots (only for web UI work).</li>
+      <li><a href="/skills/cheap-agents/">/cheap-agents</a>: decides whether a helper agent is worth starting and picks the cheapest model that does its job well. Helps against: large model where a smaller one would do, many parallel agents.</li>
+      <li><a href="/skills/fresh/">/fresh</a>: notices when a session gets long or resumes after a long pause, writes a handoff file (a short summary of the state) and moves the work to a new session. Helps against: long sessions, cache expiry after pauses.</li>
+      <li><a href="/skills/lanes/">/lanes</a>: gives each parallel session its own copy of the repository and its own branch, so sessions do not overwrite each other's changes and spend usage fixing them. Helps against: many parallel agents.</li>
+      <li><a href="/skills/measure-ui/">/measure-ui</a>: checks a web page's layout by measuring element sizes and positions in the browser instead of taking many screenshots. Only for web UI work. Helps against: many screenshots.</li>
     </ul>
 
     <h2>Measurements</h2>
@@ -82,12 +83,12 @@
         <tr><th scope="row">Duration</th><td>29.4 h, first to last message, pauses included</td></tr>
         <tr><th scope="row">Main-conversation requests</th><td>855</td></tr>
         <tr><th scope="row">Context per request (main conversation)</th><td>median 132k, max 167k tokens</td></tr>
-        <tr><th scope="row">Helper agents</th><td>91</td></tr>
+        <tr><th scope="row">Helper agents</th><td>91 (Sonnet 73, Opus 15, Haiku 3)</td></tr>
         <tr><th scope="row">Usage share by component</th><td>main Opus 16.8 %, helpers Sonnet 47.2 %, helpers Opus 36.0 %, helpers Haiku &lt; 0.1 %</td></tr>
         <tr><th scope="row">Usage share by token type</th><td>cache read 41.6 %, cache write 35.1 %, output 23.3 %, input 0.0 %</td></tr>
       </tbody>
     </table></div>
-    <p>Window: 2026-11-20 14:41 to 2026-11-21 20:05 UTC. Estimated from local transcripts (.jsonl per conversation and per helper agent). Shares are weighted by API list prices per model; they are not amounts paid. Each request counted once; 5-minute and 1-hour cache writes priced from the measured split. Input is 0.0 % because nearly all input was served from or written to the cache. Usage grows with requests times context size, since every request resends the whole conversation.</p>
+    <p>15 Opus helpers made up 36 % of the session's usage, 73 Sonnet helpers 47 %. Window: 2026-11-20 14:41 to 2026-11-21 20:05 UTC. Estimated from local transcripts (.jsonl per conversation and per helper agent). Shares are weighted by API list prices per model; they are not amounts paid. Each request counted once; 5-minute and 1-hour cache writes priced from the measured split. Input is 0.0 % because nearly all input was served from or written to the cache. Usage grows with requests times context size, since every request resends the whole conversation.</p>
 
     <h2>Terms</h2>
     <dl>
