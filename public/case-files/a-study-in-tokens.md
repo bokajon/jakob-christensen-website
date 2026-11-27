@@ -6,6 +6,15 @@ Rules to reduce Claude Code usage, and the measurements behind them.
 
 This page gives rules to copy into an agent's rule file and for the user, to reduce Claude Code usage, followed by the measurements from one long session they are based on: 29.4 hours and 91 helper agents, taken from the session's local transcripts, with seven common causes of high usage and their countermeasures. It is for anyone who uses Claude Code on a subscription and runs into the usage limits.
 
+## Recommended skills
+
+Four skills by the author target the causes listed below. A skill is a file of instructions that Claude Code follows when a task fits it, or when you type its name (for example /fresh). Each link opens the skill's page with a download.
+
+- /cheap-agents (https://jakobchristensen.com/skills/cheap-agents/): decides whether a helper agent is worth starting and picks the cheapest model that does its job well. Helps against: large model where a smaller one would do, many parallel agents.
+- /fresh (https://jakobchristensen.com/skills/fresh/): notices when a session gets long or resumes after a long pause, writes a handoff file (a short summary of the state) and moves the work to a new session. Helps against: long sessions, cache expiry after pauses.
+- /lanes (https://jakobchristensen.com/skills/lanes/): gives each parallel session its own copy of the repository and its own branch, so sessions do not overwrite each other's changes and spend usage fixing them. Helps against: many parallel agents.
+- /measure-ui (https://jakobchristensen.com/skills/measure-ui/): checks a web page's layout by measuring element sizes and positions in the browser instead of taking many screenshots. Only for web UI work. Helps against: many screenshots.
+
 ## Rules
 
 ### For the agent's rule file
@@ -28,15 +37,6 @@ This page gives rules to copy into an agent's rule file and for the user, to red
 5. Keep always-loaded rule files short: an index that is always loaded, topic files read when the topic comes up.
 6. Turn off unused MCP servers (connections to external tools; cache effect: see Notes on the causes, 4).
 7. Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only).
-
-## Recommended skills
-
-Four skills by the author target the causes listed below. A skill is a file of instructions that Claude Code follows when a task fits it, or when you type its name (for example /fresh). Each link opens the skill's page with a download.
-
-- /cheap-agents (https://jakobchristensen.com/skills/cheap-agents/): decides whether a helper agent is worth starting and picks the cheapest model that does its job well. Helps against: large model where a smaller one would do, many parallel agents.
-- /fresh (https://jakobchristensen.com/skills/fresh/): notices when a session gets long or resumes after a long pause, writes a handoff file (a short summary of the state) and moves the work to a new session. Helps against: long sessions, cache expiry after pauses.
-- /lanes (https://jakobchristensen.com/skills/lanes/): gives each parallel session its own copy of the repository and its own branch, so sessions do not overwrite each other's changes and spend usage fixing them. Helps against: many parallel agents.
-- /measure-ui (https://jakobchristensen.com/skills/measure-ui/): checks a web page's layout by measuring element sizes and positions in the browser instead of taking many screenshots. Only for web UI work. Helps against: many screenshots.
 
 ## Terms
 

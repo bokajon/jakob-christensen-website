@@ -62,7 +62,21 @@
 
     <p>This page gives rules to copy into an agent's rule file and for the user, to reduce Claude Code usage, followed by the measurements from one long session they are based on: 29.4 hours and 91 helper agents, taken from the session's local transcripts, with seven common causes of high usage and their countermeasures. It is for anyone who uses Claude Code on a subscription and runs into the usage limits.</p>
 
+    <h2>Recommended skills</h2>
+    <p>Four skills by the author target the causes listed below. A skill is a file of instructions that Claude Code follows when a task fits it, or when you type its name (for example /fresh). Each link opens the skill's page with a download.</p>
+    <ul>
+      <li><a href="/skills/cheap-agents/">/cheap-agents</a>: decides whether a helper agent is worth starting and picks the cheapest model that does its job well. Helps against: large model where a smaller one would do, many parallel agents.</li>
+      <li><a href="/skills/fresh/">/fresh</a>: notices when a session gets long or resumes after a long pause, writes a handoff file (a short summary of the state) and moves the work to a new session. Helps against: long sessions, cache expiry after pauses.</li>
+      <li><a href="/skills/lanes/">/lanes</a>: gives each parallel session its own copy of the repository and its own branch, so sessions do not overwrite each other's changes and spend usage fixing them. Helps against: many parallel agents.</li>
+      <li><a href="/skills/measure-ui/">/measure-ui</a>: checks a web page's layout by measuring element sizes and positions in the browser instead of taking many screenshots. Only for web UI work. Helps against: many screenshots.</li>
+    </ul>
+
     <h2>Rules</h2>
+    <p class="dl">
+      <button class="btn" type="button" id="copy">Copy the rules</button>
+      <a class="btn" href="/case-files/a-study-in-tokens.md" download="a-study-in-tokens.md"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download this page (MD)</a>
+    </p>
+
     <h3>For the agent's rule file</h3>
     <ol class="rules" id="orders">
       <li>Use the cheapest model that does the job: Haiku for search and reading, Sonnet at medium effort for building from a clear brief, the top model for design and coordination.</li>
@@ -84,19 +98,6 @@
       <li>Turn off unused MCP servers (connections to external tools; cache effect: see Notes on the causes, 4).</li>
       <li>Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only).</li>
     </ol>
-    <p class="dl">
-      <button class="btn" type="button" id="copy">Copy the rules</button>
-      <a class="btn" href="/case-files/a-study-in-tokens.md" download="a-study-in-tokens.md"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download this page (MD)</a>
-    </p>
-
-    <h2>Recommended skills</h2>
-    <p>Four skills by the author target the causes listed below. A skill is a file of instructions that Claude Code follows when a task fits it, or when you type its name (for example /fresh). Each link opens the skill's page with a download.</p>
-    <ul>
-      <li><a href="/skills/cheap-agents/">/cheap-agents</a>: decides whether a helper agent is worth starting and picks the cheapest model that does its job well. Helps against: large model where a smaller one would do, many parallel agents.</li>
-      <li><a href="/skills/fresh/">/fresh</a>: notices when a session gets long or resumes after a long pause, writes a handoff file (a short summary of the state) and moves the work to a new session. Helps against: long sessions, cache expiry after pauses.</li>
-      <li><a href="/skills/lanes/">/lanes</a>: gives each parallel session its own copy of the repository and its own branch, so sessions do not overwrite each other's changes and spend usage fixing them. Helps against: many parallel agents.</li>
-      <li><a href="/skills/measure-ui/">/measure-ui</a>: checks a web page's layout by measuring element sizes and positions in the browser instead of taking many screenshots. Only for web UI work. Helps against: many screenshots.</li>
-    </ul>
 
     <h2>Terms</h2>
     <dl>
