@@ -199,7 +199,7 @@
       });
       var d = document.getElementById("dlrules");
       d.addEventListener("click", function () {
-        var text = "# Rules to reduce Claude Code usage\n\n## For the agent's rule file\n\n" + list("orders") + "\n\n## For you\n\n" + list("habits") + "\n";
+        var text = "# Rules to reduce Claude Code usage\n\n" + list("orders") + "\n";
         var a = document.createElement("a");
         a.href = URL.createObjectURL(new Blob([text], { type: "text/markdown" }));
         a.download = "claude-code-usage-rules.md";
