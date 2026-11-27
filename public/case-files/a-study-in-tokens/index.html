@@ -56,14 +56,14 @@
   <main>
     <p class="crumb"><a href="/">Jakob Christensen</a> / Guides</p>
     <h1>Claude Code usage: measurements from one session</h1>
-    <p class="sum">Token cost breakdown of one long agent session, and rules to reduce usage.</p>
+    <p class="sum">Token usage breakdown of one long agent session, and rules to reduce usage.</p>
     <p class="meta">2026-11-27 · Jakob Christensen · Related skills: <a href="/skills/cheap-agents/">/cheap-agents</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/lanes/">/lanes</a>, <a href="/skills/measure-ui/">/measure-ui</a></p>
 
     <h2>Summary</h2>
     <ul>
       <li>The session accounted for an estimated 32.4 % of total usage in the 7 days up to its end.</li>
-      <li>Helper agents: 83 % of the session's estimated cost (Sonnet 47 %, Opus 36 %).</li>
-      <li>Cache reads and writes: 77 % of the cost, output 23 %.</li>
+      <li>Helper agents: 83 % of the session's estimated usage (Sonnet 47 %, Opus 36 %).</li>
+      <li>Cache reads and writes: 77 % of the usage, output 23 %.</li>
     </ul>
 
     <h2>Measurements</h2>
@@ -73,12 +73,12 @@
         <tr><th scope="row">Main-conversation requests</th><td>855</td></tr>
         <tr><th scope="row">Context per request</th><td>median 132k, max 167k tokens</td></tr>
         <tr><th scope="row">Helper agents</th><td>91</td></tr>
-        <tr><th scope="row">Cost share by component</th><td>main Opus 16.8 %, helpers Sonnet 47.2 %, helpers Opus 36.0 %, helpers Haiku &lt; 0.1 %</td></tr>
-        <tr><th scope="row">Cost share by token type</th><td>cache read 41.6 %, cache write 35.1 %, output 23.3 %, input 0.0 %</td></tr>
-        <tr><th scope="row">Estimated cost</th><td>$326.47 of $1,007.36 in the 7 days (32.4 %)</td></tr>
+        <tr><th scope="row">Usage share by component</th><td>main Opus 16.8 %, helpers Sonnet 47.2 %, helpers Opus 36.0 %, helpers Haiku &lt; 0.1 %</td></tr>
+        <tr><th scope="row">Usage share by token type</th><td>cache read 41.6 %, cache write 35.1 %, output 23.3 %, input 0.0 %</td></tr>
+        <tr><th scope="row">Share of weekly usage</th><td>32.4 % in the 7 days up to the session's end</td></tr>
       </tbody>
     </table></div>
-    <p>Window: 2026-11-20 14:41 to 2026-11-21 20:05 UTC. Estimated from local transcripts (.jsonl per conversation and per helper agent) at API list prices per model, not subscription billing. Each request counted once; 5-minute and 1-hour cache writes priced from the measured split. Cost grows with requests times context size, since every request resends the whole conversation.</p>
+    <p>Window: 2026-11-20 14:41 to 2026-11-21 20:05 UTC. Estimated from local transcripts (.jsonl per conversation and per helper agent). Shares are weighted by API list prices per model; they are not amounts paid. Each request counted once; 5-minute and 1-hour cache writes priced from the measured split. Usage grows with requests times context size, since every request resends the whole conversation.</p>
 
     <h2>Terms</h2>
     <dl>
@@ -92,13 +92,13 @@
     <div class="tw"><table class="causes">
       <thead><tr><th>Cause</th><th>Indicator</th><th>Countermeasure</th></tr></thead>
       <tbody>
-        <tr><td>Large model for small tasks</td><td>Top model on searching and reading. Here: helpers on Opus, 36 % of cost.</td><td><a href="/skills/cheap-agents/">/cheap-agents</a>: smallest model that does the job.</td></tr>
+        <tr><td>Large model for small tasks</td><td>Top model on searching and reading. Here: helpers on Opus, 36 % of usage.</td><td><a href="/skills/cheap-agents/">/cheap-agents</a>: smallest model that does the job.</td></tr>
         <tr><td>Long sessions</td><td>Median context above 100k tokens. Here: 132k.</td><td><a href="/skills/fresh/">/fresh</a>: handoff file and new session at about 150k.</td></tr>
         <tr><td>Cache expiry after pauses</td><td><code>/usage</code> line "Prompt cache (main)" shows misses (v2.1.251 or later).</td><td>Fresh session after long pauses on large context. Compact only while the cache is warm.</td></tr>
         <tr><td>Polling</td><td>Foreground sleep loops, turns that only say "still waiting".</td><td>Background commands and a rule against polling. A hook can block sleep loops.</td></tr>
         <tr><td>Always-loaded context (rules, memory, tools)</td><td>Large always-loaded files. Every line is sent with every request.</td><td>Short index files, topic files read on demand, unused MCP servers off.</td></tr>
         <tr><td>Many screenshots</td><td>Layout checks as a row of screenshots.</td><td><a href="/skills/measure-ui/">/measure-ui</a>: measured numbers, one screenshot at the end.</td></tr>
-        <tr><td>Many parallel agents</td><td>More helpers than independent parts. Here: 91 helpers, 83 % of cost.</td><td><a href="/skills/cheap-agents/">/cheap-agents</a>, <a href="/skills/lanes/">/lanes</a>: one worktree and branch per session.</td></tr>
+        <tr><td>Many parallel agents</td><td>More helpers than independent parts. Here: 91 helpers, 83 % of usage.</td><td><a href="/skills/cheap-agents/">/cheap-agents</a>, <a href="/skills/lanes/">/lanes</a>: one worktree and branch per session.</td></tr>
       </tbody>
     </table></div>
     <h3>Notes on the causes</h3>
@@ -133,7 +133,7 @@
       <li>Compact at natural breaks while the cache is warm, never right after a long pause. Use /rewind to drop a dead end, /clear for an empty conversation.</li>
       <li>Keep always-loaded rule files short: an index that is always loaded, topic files read when the topic comes up.</li>
       <li>Turn off unused MCP servers (cache effect: note 5).</li>
-      <li>Check the cache hit rate with /usage (v2.1.251 or later, main conversation only). Report costs as estimates, not billing.</li>
+      <li>Check the cache hit rate with /usage (v2.1.251 or later, main conversation only). Report usage as estimates, not billing.</li>
     </ol>
     <p class="dl">
       <button class="btn" type="button" id="copy">Copy the rules</button>
@@ -146,7 +146,7 @@
       <li>The 7-day window ends with the session. It is not the subscription week.</li>
       <li>The order of causes is a judgement. Savings are not measured.</li>
       <li>Hook count: the hook's own check would have blocked 1,194 of 75,680 shell calls over seven weeks. Not reviewed individually.</li>
-      <li>Thresholds such as 100k and 150k tokens are working values, not documented limits. Not measured: what the same work costs with these rules in place.</li>
+      <li>Thresholds such as 100k and 150k tokens are working values, not documented limits. Not measured: what the same work uses with these rules in place.</li>
     </ul>
 
     <h2>Sources</h2>

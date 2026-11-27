@@ -1,14 +1,14 @@
 # Claude Code usage: measurements from one session
 
-Token cost breakdown of one long agent session, and rules to reduce usage.
+Token usage breakdown of one long agent session, and rules to reduce usage.
 
 2026-11-27 · Jakob Christensen · Related skills: /cheap-agents, /fresh, /lanes, /measure-ui · Online: https://jakobchristensen.com/case-files/a-study-in-tokens/
 
 ## Summary
 
 - The session accounted for an estimated 32.4 % of total usage in the 7 days up to its end.
-- Helper agents: 83 % of the session's estimated cost (Sonnet 47 %, Opus 36 %).
-- Cache reads and writes: 77 % of the cost, output 23 %.
+- Helper agents: 83 % of the session's estimated usage (Sonnet 47 %, Opus 36 %).
+- Cache reads and writes: 77 % of the usage, output 23 %.
 
 ## Measurements
 
@@ -18,11 +18,11 @@ Token cost breakdown of one long agent session, and rules to reduce usage.
 | Main-conversation requests | 855 |
 | Context per request | median 132k, max 167k tokens |
 | Helper agents | 91 |
-| Cost share by component | main Opus 16.8 %, helpers Sonnet 47.2 %, helpers Opus 36.0 %, helpers Haiku < 0.1 % |
-| Cost share by token type | cache read 41.6 %, cache write 35.1 %, output 23.3 %, input 0.0 % |
-| Estimated cost | $326.47 of $1,007.36 in the 7 days (32.4 %) |
+| Usage share by component | main Opus 16.8 %, helpers Sonnet 47.2 %, helpers Opus 36.0 %, helpers Haiku < 0.1 % |
+| Usage share by token type | cache read 41.6 %, cache write 35.1 %, output 23.3 %, input 0.0 % |
+| Share of weekly usage | 32.4 % in the 7 days up to the session's end |
 
-Window: 2026-11-20 14:41 to 2026-11-21 20:05 UTC. Estimated from local transcripts (.jsonl per conversation and per helper agent) at API list prices per model, not subscription billing. Each request counted once; 5-minute and 1-hour cache writes priced from the measured split. Cost grows with requests times context size, since every request resends the whole conversation.
+Window: 2026-11-20 14:41 to 2026-11-21 20:05 UTC. Estimated from local transcripts (.jsonl per conversation and per helper agent). Shares are weighted by API list prices per model; they are not amounts paid. Each request counted once; 5-minute and 1-hour cache writes priced from the measured split. Usage grows with requests times context size, since every request resends the whole conversation.
 
 ## Terms
 
@@ -35,13 +35,13 @@ Window: 2026-11-20 14:41 to 2026-11-21 20:05 UTC. Estimated from local transcrip
 
 | Cause | Indicator | Countermeasure |
 | --- | --- | --- |
-| Large model for small tasks | Top model on searching and reading. Here: helpers on Opus, 36 % of cost. | /cheap-agents (https://jakobchristensen.com/skills/cheap-agents/): smallest model that does the job. |
+| Large model for small tasks | Top model on searching and reading. Here: helpers on Opus, 36 % of usage. | /cheap-agents (https://jakobchristensen.com/skills/cheap-agents/): smallest model that does the job. |
 | Long sessions | Median context above 100k tokens. Here: 132k. | /fresh (https://jakobchristensen.com/skills/fresh/): handoff file and new session at about 150k. |
 | Cache expiry after pauses | /usage line "Prompt cache (main)" shows misses (v2.1.251 or later). | Fresh session after long pauses on large context. Compact only while the cache is warm. |
 | Polling | Foreground sleep loops, turns that only say "still waiting". | Background commands and a rule against polling. A hook can block sleep loops. |
 | Always-loaded context (rules, memory, tools) | Large always-loaded files. Every line is sent with every request. | Short index files, topic files read on demand, unused MCP servers off. |
 | Many screenshots | Layout checks as a row of screenshots. | /measure-ui (https://jakobchristensen.com/skills/measure-ui/): measured numbers, one screenshot at the end. |
-| Many parallel agents | More helpers than independent parts. Here: 91 helpers, 83 % of cost. | /cheap-agents, /lanes (https://jakobchristensen.com/skills/lanes/): one worktree and branch per session. |
+| Many parallel agents | More helpers than independent parts. Here: 91 helpers, 83 % of usage. | /cheap-agents, /lanes (https://jakobchristensen.com/skills/lanes/): one worktree and branch per session. |
 
 ### Notes on the causes
 
@@ -75,7 +75,7 @@ Window: 2026-11-20 14:41 to 2026-11-21 20:05 UTC. Estimated from local transcrip
 4. Compact at natural breaks while the cache is warm, never right after a long pause. Use /rewind to drop a dead end, /clear for an empty conversation.
 5. Keep always-loaded rule files short: an index that is always loaded, topic files read when the topic comes up.
 6. Turn off unused MCP servers (cache effect: note 5).
-7. Check the cache hit rate with /usage (v2.1.251 or later, main conversation only). Report costs as estimates, not billing.
+7. Check the cache hit rate with /usage (v2.1.251 or later, main conversation only). Report usage as estimates, not billing.
 
 ## Method and limitations
 
@@ -83,7 +83,7 @@ Window: 2026-11-20 14:41 to 2026-11-21 20:05 UTC. Estimated from local transcrip
 - The 7-day window ends with the session. It is not the subscription week.
 - The order of causes is a judgement. Savings are not measured.
 - Hook count: the hook's own check would have blocked 1,194 of 75,680 shell calls over seven weeks. Not reviewed individually.
-- Thresholds such as 100k and 150k tokens are working values, not documented limits. Not measured: what the same work costs with these rules in place.
+- Thresholds such as 100k and 150k tokens are working values, not documented limits. Not measured: what the same work uses with these rules in place.
 
 ## Sources
 
