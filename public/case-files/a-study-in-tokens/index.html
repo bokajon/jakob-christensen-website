@@ -37,10 +37,6 @@
     .facts dd { margin: 0; }
     @media (max-width: 30rem) { .facts { grid-template-columns: minmax(0, 1fr); gap: 0; } .facts dd + dt { margin-top: .5rem; } }
     .lede { font-style: italic; font-size: 1.1rem; }
-    /* Black bars: details left out on purpose. */
-    .redact { display: inline-block; vertical-align: -.12em; height: 1.05em; background: var(--ink); box-shadow: 0 0 0 1px #3a3633; border-radius: 1px; }
-    .redact.w4 { width: 2.6em; } .redact.w8 { width: 5.2em; }
-    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     /* Exhibit A: the log scrolls inside its own box on a phone, never the page. */
     .exhibit { margin: 1rem 0; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); overflow: hidden; }
     .exhibit-head { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem 1rem; border-bottom: 1px solid var(--border); font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
@@ -82,7 +78,7 @@
 
     <dl class="facts">
       <dt>Filed</dt><dd>2026-11-27 by Jakob Christensen</dd>
-      <dt>Scene</dt><dd>One Claude Code session, project <span class="redact w8" title="Redacted"><span class="sr">redacted</span></span></dd>
+      <dt>Scene</dt><dd>One Claude Code session, one of my projects</dd>
       <dt>Loss</dt><dd>32.4 % of my usage in the 7 days up to its end, by my estimate at API list prices</dd>
       <dt>Assigned</dt><dd><a href="/skills/cheap-agents/">/cheap-agents</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/lanes/">/lanes</a>, <a href="/skills/measure-ui/">/measure-ui</a></dd>
     </dl>
@@ -90,7 +86,7 @@
     <h2><span class="label">Briefing</span>What happened</h2>
     <p class="lede">Nobody broke in. The session did what it was told for 29 hours. By my estimate it accounted for 32.4 % of my usage in the seven days ending with it.</p>
     <p>I build games and tools with Claude Code and often run several sessions at once. In November one session coordinated a chain of building packages and started 91 helper agents along the way. Afterwards I went through its transcript files to see where the usage went.</p>
-    <p>The numbers come from those local files. They are estimates: I price the token counts at the API list price of each model ($326 of $1,007 in that window), which is not how the subscription bills. Black bars mark details left out on purpose.</p>
+    <p>The numbers come from those local files. They are estimates: I price the token counts at the API list price of each model ($326 of $1,007 in that window), which is not how the subscription bills.</p>
 
     <h2><span class="label">Terms</span>Four words you need</h2>
     <dl class="terms">
@@ -104,7 +100,7 @@
     <figure class="exhibit">
       <figcaption class="exhibit-head"><span>evidence.log</span><span>measured 2026-11-27</span></figcaption>
 <pre><span class="k">source</span>    local Claude Code transcripts (.jsonl)
-<span class="k">scene</span>     session ce78b46b-<span class="redact w4" title="Redacted"><span class="sr">redacted</span></span>, project <span class="redact w8" title="Redacted"><span class="sr">redacted</span></span>
+<span class="k">scene</span>     one of my projects
 <span class="k">time</span>      2026-11-20 14:41 to 2026-11-21 20:05 UTC (29.4 h)
 
 <span class="k">requests in the main conversation</span>       855

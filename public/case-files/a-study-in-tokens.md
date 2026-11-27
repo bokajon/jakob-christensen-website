@@ -2,7 +2,7 @@
 
 Where one agent session's usage went, and the standing orders that came out of it.
 
-Jakob Christensen, filed 2026-11-27. Black bars mark details left out on purpose. Online: https://jakobchristensen.com/case-files/a-study-in-tokens/
+Jakob Christensen, filed 2026-11-27. Online: https://jakobchristensen.com/case-files/a-study-in-tokens/
 
 Loss: 32.4 % of my usage in the 7 days up to its end, by my estimate at API list prices.
 
@@ -25,7 +25,7 @@ The numbers come from those local files. They are estimates: I price the token c
 
 ```
 source    local Claude Code transcripts (.jsonl), measured 2026-11-27
-scene     session ce78b46b-████, project ████████, 2026-11-20 14:41 to 2026-11-21 20:05 UTC (29.4 h)
+scene     one of my projects, 2026-11-20 14:41 to 2026-11-21 20:05 UTC (29.4 h)
 
 requests in the main conversation       855
 context per request, median         132,233 tokens
