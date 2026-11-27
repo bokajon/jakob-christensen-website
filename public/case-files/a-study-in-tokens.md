@@ -37,13 +37,15 @@ Four of my skills address the causes listed below. A skill is a file of instruct
 6. Turn off unused MCP servers (connections to external tools; cache effect: see Notes on the causes, 4).
 7. Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only).
 
-## Summary
+## The session behind the rules
+
+### Summary
 
 - In the 7 days up to its end, the session made up an estimated 32.4 % of my total Claude Code usage, each token counted at its API list price per model. Whether the subscription limit weighs usage the same way is not documented.
 - Helper agents: 83 % of the session's estimated usage (Sonnet 47 %, Opus 36 %).
 - Cache reads and writes: 77 % of the usage, output 23 %.
 
-## Measurements
+### Measurements
 
 | Item | Value |
 | --- | --- |
