@@ -73,7 +73,8 @@
 
     <h2>Rules</h2>
     <p class="dl">
-      <button class="btn" type="button" id="copy">Copy the rules</button>
+      <button class="btn" type="button" id="copy">Copy the agent rules</button>
+      <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the rules (MD)</button>
       <a class="btn" href="/case-files/a-study-in-tokens.md" download="a-study-in-tokens.md"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download this page (MD)</a>
     </p>
 
@@ -175,14 +176,36 @@
   <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
   <script>
     (function () {
+      function list(id) {
+        return Array.prototype.map.call(document.querySelectorAll("#" + id + " li"), function (li, i) { return (i + 1) + ". " + li.textContent.trim(); }).join("\n");
+      }
+      function copyText(text) {
+        return new Promise(function (ok, fail) {
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            var done = false;
+            try { done = document.execCommand("copy"); } catch (e) {}
+            document.body.removeChild(ta);
+            if (done) { ok(); } else { fail(); }
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(ok, fallback); } else { fallback(); }
+        });
+      }
       var b = document.getElementById("copy");
       b.addEventListener("click", function () {
-        var items = document.querySelectorAll("#orders li");
-        var text = Array.prototype.map.call(items, function (li, i) { return (i + 1) + ". " + li.textContent.trim(); }).join("\n");
-        try {
-          navigator.clipboard.writeText(text).then(function () { b.textContent = "Copied"; }, function () { b.textContent = "Copy failed"; });
-        } catch (e) { b.textContent = "Copy failed"; }
-        setTimeout(function () { b.textContent = "Copy the rules"; }, 2000);
+        copyText(list("orders")).then(function () { b.textContent = "Copied"; }, function () { b.textContent = "Copy failed"; });
+        setTimeout(function () { b.textContent = "Copy the agent rules"; }, 2000);
+      });
+      var d = document.getElementById("dlrules");
+      d.addEventListener("click", function () {
+        var text = "# Rules to reduce Claude Code usage\n\n## For the agent's rule file\n\n" + list("orders") + "\n\n## For the user\n\n" + list("habits") + "\n";
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([text], { type: "text/markdown" }));
+        a.download = "claude-code-usage-rules.md";
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
       });
     })();
   </script>
