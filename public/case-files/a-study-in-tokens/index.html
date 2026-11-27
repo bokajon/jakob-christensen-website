@@ -103,7 +103,7 @@
       <tbody>
         <tr><td>Large model where a smaller one would do</td><td>Helpers on Opus: 36 % of usage. How much of it was searching or reading: not checked.</td><td><a href="/skills/cheap-agents/">/cheap-agents</a>: smallest model that does the job.</td></tr>
         <tr><td>Long sessions</td><td>Median context above 100k tokens. Here: 132k.</td><td><a href="/skills/fresh/">/fresh</a>: handoff file and new session at a natural break, at the latest around 150k.</td></tr>
-        <tr><td>Cache expiry after pauses</td><td><code>/usage</code> line "Prompt cache (main)" shows misses (v2.1.251 or later).</td><td>Fresh session after long pauses on large context. Compact only while the cache is warm.</td></tr>
+        <tr><td>Cache expiry after pauses</td><td><code>/usage</code> line "Prompt cache (main)" shows misses (v2.1.251 or later).</td><td><a href="/skills/fresh/">/fresh</a>: fresh session after long pauses on large context. Compact only while the cache is warm.</td></tr>
         <tr><td>Polling</td><td>Foreground sleep loops, turns that only say "still waiting". Not measured in this session.</td><td>Background commands and a rule against polling. A hook can block sleep loops.</td></tr>
         <tr><td>Always-loaded context (rules, memory, tools)</td><td>Large always-loaded files. Every line is sent with every request.</td><td>Short index files, topic files read on demand, unused MCP servers off.</td></tr>
         <tr><td>Many screenshots</td><td>Layout checks as a row of screenshots. Not measured in this session.</td><td><a href="/skills/measure-ui/">/measure-ui</a>: measured numbers, one screenshot at the end.</td></tr>
@@ -113,31 +113,30 @@
     <h3>Notes on the causes</h3>
     <ol class="notes">
       <li>Long sessions: 100k is the rule of thumb for "long" and 150k the point to switch; both are working values, not documented limits. <a href="/skills/fresh/">/fresh</a> also runs at natural breaks.</li>
-      <li>Cache expiry (prompt-caching documentation): in plan usage the main cache lasts one hour; helper agents, workflows, forks and compaction five minutes (server-controlled helper requests one hour). With usage credits the main cache drops to five minutes too. A model switch means no cache hits on the next request; an effort change keeps the cache on the 5.5 models. <code>/usage</code> covers the main conversation only. <code>/compact</code> is cheap while the cache is warm, uncached after expiry, and costs the most on an old session. <code>/rewind</code> drops a dead end, <code>/clear</code> empties the conversation.</li>
+      <li>Cache expiry (prompt-caching documentation): in plan usage the main cache lasts one hour; helper agents, workflows, forks and compaction five minutes (server-controlled helper requests one hour). With usage credits the main cache drops to five minutes too. A model switch means no cache hits on the next request; an effort change keeps the cache on the 5.5 models. <code>/usage</code> covers the main conversation only. <code>/compact</code> is cheap while the cache is warm, uncached after expiry, and costs the most on an old session. <code>/rewind</code> drops a dead end, <code>/clear</code> empties the conversation. A fresh session from a handoff (<a href="/skills/fresh/">/fresh</a>) avoids the full rewrite.</li>
       <li>Polling: each check is a new request re-reading the whole context. The hook (the author's own, not published) blocks foreground sleep loops and single sleeps over five seconds. Run over the transcripts 2026-10-07 to 2026-11-27, its check would have blocked 1,194 of 75,680 shell calls; hits not reviewed individually, some probably harmless.</li>
       <li>Always loaded (memory documentation): CLAUDE.md and CLAUDE.local.md above the working folder, rules without <code>paths</code> frontmatter, first 200 lines or 25 KB of MEMORY.md. On demand: subfolder CLAUDE.md, rules with a path, memory topic files. MCP tools are deferred by default (tool search), so toggling a server mid-session keeps the cache; with preloaded tools it does not. Plugin skills, commands, agents and hooks never invalidate the cache.</li>
       <li>Screenshots: images are large. Past the image or PDF limit, Claude Code removes a batch of the oldest images and the next request reprocesses from the earliest of them.</li>
-      <li>Parallel agents: each helper has its own context. Parallel sessions in one repository can break each other's work; repairs cost more requests.</li>
+      <li>Parallel agents: each helper has its own context. Parallel sessions in one repository can break each other's work; repairs cost more requests. <a href="/skills/lanes/">/lanes</a> keeps sessions apart; <a href="/skills/cheap-agents/">/cheap-agents</a> limits the helpers.</li>
     </ol>
 
     <h2>Rules</h2>
     <h3>For the agent's rule file</h3>
     <ol class="rules" id="orders">
-      <li>Use the cheapest model that does the job: Haiku for search and reading, Sonnet at medium effort for building from a clear brief, the top model for design and coordination.</li>
-      <li>Name the model before starting a helper agent and count the helpers: each one has its own context.</li>
+      <li>Use the cheapest model that does the job: Haiku for search and reading, Sonnet at medium effort for building from a clear brief, the top model for design and coordination (<a href="/skills/cheap-agents/">/cheap-agents</a>).</li>
+      <li>Name the model before starting a helper agent and count the helpers: each one has its own context (<a href="/skills/cheap-agents/">/cheap-agents</a>).</li>
       <li>Search first. Use helpers only for the gaps, and have them report paths and line numbers.</li>
-      <li>At about 150k tokens of context, write a handoff file and continue in a fresh session.</li>
+      <li>At about 150k tokens of context, write a handoff file and continue in a fresh session (<a href="/skills/fresh/">/fresh</a>).</li>
       <li>Never poll. Run long commands in the background, end the turn, and let the notification wake the session (where your setup does that).</li>
       <li>Run only tests that reach the changed files, the full check before the merge. Send long output to a log file.</li>
-      <li>Check layouts with measured numbers. Take one screenshot at the end.</li>
-      <li>One worktree and branch per parallel session, so no session needs repair requests. Integrate one branch at a time.</li>
-      <li>Report usage figures as estimates, not as billing.</li>
+      <li>Check layouts with measured numbers. Take one screenshot at the end (<a href="/skills/measure-ui/">/measure-ui</a>).</li>
+      <li>One worktree and branch per parallel session, so no session needs repair requests. Integrate one branch at a time (<a href="/skills/lanes/">/lanes</a>).</li>
     </ol>
     <h3>For the user</h3>
     <ol class="rules" id="habits">
       <li>Pick model and effort at the start. A model switch loses the cache. An effort change does not on the 5.5 models.</li>
-      <li>Give each package of a multi-package task its own fresh session.</li>
-      <li>After a break longer than the cache lifetime (note 2) on a large context, start fresh from a handoff. What counts as large is your call.</li>
+      <li>Give each package of a multi-package task its own fresh session (<a href="/skills/fresh/">/fresh</a>).</li>
+      <li>After a break longer than the cache lifetime (note 2) on a large context, start fresh from a handoff (<a href="/skills/fresh/">/fresh</a>). What counts as large is your call.</li>
       <li>Compact at natural breaks while the cache is warm, never right after a long pause. Use /rewind to drop a dead end, /clear for an empty conversation.</li>
       <li>Keep always-loaded rule files short: an index that is always loaded, topic files read when the topic comes up.</li>
       <li>Turn off unused MCP servers (cache effect: note 4).</li>
@@ -159,7 +158,7 @@
     <ul class="open">
       <li><a href="https://code.claude.com/docs/en/prompt-caching">How Claude Code uses prompt caching</a>, read 2026-11-27</li>
       <li><a href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a>, read 2026-11-27</li>
-      <li><a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic pricing page</a> (API list prices per model; link as given in the prompt-caching documentation)</li>
+      <li><a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic pricing page</a> (API list prices per model), read 2026-11-27</li>
     </ul>
   </main>
   <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>

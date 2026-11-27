@@ -45,7 +45,7 @@ Window: 2026-11-20 14:41 to 2026-11-21 20:05 UTC. Estimated from local transcrip
 | --- | --- | --- |
 | Large model where a smaller one would do | Helpers on Opus: 36 % of usage. How much of it was searching or reading: not checked. | /cheap-agents (https://jakobchristensen.com/skills/cheap-agents/): smallest model that does the job. |
 | Long sessions | Median context above 100k tokens. Here: 132k. | /fresh (https://jakobchristensen.com/skills/fresh/): handoff file and new session at a natural break, at the latest around 150k. |
-| Cache expiry after pauses | /usage line "Prompt cache (main)" shows misses (v2.1.251 or later). | Fresh session after long pauses on large context. Compact only while the cache is warm. |
+| Cache expiry after pauses | /usage line "Prompt cache (main)" shows misses (v2.1.251 or later). | [/fresh](https://jakobchristensen.com/skills/fresh/): fresh session after long pauses on large context. Compact only while the cache is warm. |
 | Polling | Foreground sleep loops, turns that only say "still waiting". Not measured in this session. | Background commands and a rule against polling. A hook can block sleep loops. |
 | Always-loaded context (rules, memory, tools) | Large always-loaded files. Every line is sent with every request. | Short index files, topic files read on demand, unused MCP servers off. |
 | Many screenshots | Layout checks as a row of screenshots. Not measured in this session. | /measure-ui (https://jakobchristensen.com/skills/measure-ui/): measured numbers, one screenshot at the end. |
@@ -54,31 +54,30 @@ Window: 2026-11-20 14:41 to 2026-11-21 20:05 UTC. Estimated from local transcrip
 ### Notes on the causes
 
 1. Long sessions: 100k is the rule of thumb for "long" and 150k the point to switch; both are working values, not documented limits. /fresh also runs at natural breaks.
-2. Cache expiry (prompt-caching documentation): in plan usage the main cache lasts one hour; helper agents, workflows, forks and compaction five minutes (server-controlled helper requests one hour). With usage credits the main cache drops to five minutes too. A model switch means no cache hits on the next request; an effort change keeps the cache on the 5.5 models. /usage covers the main conversation only. /compact is cheap while the cache is warm, uncached after expiry, and costs the most on an old session. /rewind drops a dead end, /clear empties the conversation.
+2. Cache expiry (prompt-caching documentation): in plan usage the main cache lasts one hour; helper agents, workflows, forks and compaction five minutes (server-controlled helper requests one hour). With usage credits the main cache drops to five minutes too. A model switch means no cache hits on the next request; an effort change keeps the cache on the 5.5 models. /usage covers the main conversation only. /compact is cheap while the cache is warm, uncached after expiry, and costs the most on an old session. /rewind drops a dead end, /clear empties the conversation. A fresh session from a handoff ([/fresh](https://jakobchristensen.com/skills/fresh/)) avoids the full rewrite.
 3. Polling: each check is a new request re-reading the whole context. The hook (the author's own, not published) blocks foreground sleep loops and single sleeps over five seconds. Run over the transcripts 2026-10-07 to 2026-11-27, its check would have blocked 1,194 of 75,680 shell calls; hits not reviewed individually, some probably harmless.
 4. Always loaded (memory documentation): CLAUDE.md and CLAUDE.local.md above the working folder, rules without paths frontmatter, first 200 lines or 25 KB of MEMORY.md. On demand: subfolder CLAUDE.md, rules with a path, memory topic files. MCP tools are deferred by default (tool search), so toggling a server mid-session keeps the cache; with preloaded tools it does not. Plugin skills, commands, agents and hooks never invalidate the cache.
 5. Screenshots: images are large. Past the image or PDF limit, Claude Code removes a batch of the oldest images and the next request reprocesses from the earliest of them.
-6. Parallel agents: each helper has its own context. Parallel sessions in one repository can break each other's work; repairs cost more requests.
+6. Parallel agents: each helper has its own context. Parallel sessions in one repository can break each other's work; repairs cost more requests. [/lanes](https://jakobchristensen.com/skills/lanes/) keeps sessions apart; [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/) limits the helpers.
 
 ## Rules
 
 ### For the agent's rule file
 
-1. Use the cheapest model that does the job: Haiku for search and reading, Sonnet at medium effort for building from a clear brief, the top model for design and coordination.
-2. Name the model before starting a helper agent and count the helpers: each one has its own context.
+1. Use the cheapest model that does the job: Haiku for search and reading, Sonnet at medium effort for building from a clear brief, the top model for design and coordination ([/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/)).
+2. Name the model before starting a helper agent and count the helpers: each one has its own context ([/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/)).
 3. Search first. Use helpers only for the gaps, and have them report paths and line numbers.
-4. At about 150k tokens of context, write a handoff file and continue in a fresh session.
+4. At about 150k tokens of context, write a handoff file and continue in a fresh session ([/fresh](https://jakobchristensen.com/skills/fresh/)).
 5. Never poll. Run long commands in the background, end the turn, and let the notification wake the session (where your setup does that).
 6. Run only tests that reach the changed files, the full check before the merge. Send long output to a log file.
-7. Check layouts with measured numbers. Take one screenshot at the end.
-8. One worktree and branch per parallel session, so no session needs repair requests. Integrate one branch at a time.
-9. Report usage figures as estimates, not as billing.
+7. Check layouts with measured numbers. Take one screenshot at the end ([/measure-ui](https://jakobchristensen.com/skills/measure-ui/)).
+8. One worktree and branch per parallel session, so no session needs repair requests. Integrate one branch at a time ([/lanes](https://jakobchristensen.com/skills/lanes/)).
 
 ### For the user
 
 1. Pick model and effort at the start. A model switch loses the cache. An effort change does not on the 5.5 models.
-2. Give each package of a multi-package task its own fresh session.
-3. After a break longer than the cache lifetime (note 2) on a large context, start fresh from a handoff. What counts as large is your call.
+2. Give each package of a multi-package task its own fresh session ([/fresh](https://jakobchristensen.com/skills/fresh/)).
+3. After a break longer than the cache lifetime (note 2) on a large context, start fresh from a handoff ([/fresh](https://jakobchristensen.com/skills/fresh/)). What counts as large is your call.
 4. Compact at natural breaks while the cache is warm, never right after a long pause. Use /rewind to drop a dead end, /clear for an empty conversation.
 5. Keep always-loaded rule files short: an index that is always loaded, topic files read when the topic comes up.
 6. Turn off unused MCP servers (cache effect: note 4).
@@ -94,4 +93,4 @@ Window: 2026-11-20 14:41 to 2026-11-21 20:05 UTC. Estimated from local transcrip
 
 - How Claude Code uses prompt caching: https://code.claude.com/docs/en/prompt-caching (read 2026-11-27)
 - How Claude remembers your project: https://code.claude.com/docs/en/memory (read 2026-11-27)
-- Anthropic pricing page (API list prices per model; link as given in the prompt-caching documentation): https://platform.claude.com/docs/en/about-claude/pricing
+- Anthropic pricing page (API list prices per model): https://platform.claude.com/docs/en/about-claude/pricing (read 2026-11-27)
