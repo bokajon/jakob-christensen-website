@@ -102,6 +102,6 @@ Four skills by the author target the causes listed below. A skill is a file of i
 
 ## Sources
 
-- How Claude Code uses prompt caching: https://code.claude.com/docs/en/prompt-caching (read 2026-11-27)
-- How Claude remembers your project: https://code.claude.com/docs/en/memory (read 2026-11-27)
-- Anthropic pricing page: https://platform.claude.com/docs/en/about-claude/pricing (API list prices per model, read 2026-11-27)
+- How Claude Code uses prompt caching: https://code.claude.com/docs/en/prompt-caching
+- How Claude remembers your project: https://code.claude.com/docs/en/memory
+- Anthropic pricing page: https://platform.claude.com/docs/en/about-claude/pricing (API list prices per model)
