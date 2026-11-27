@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Where one agent session's usage went | Jakob Christensen</title>
+  <title>Claude Code usage: measurements from one session | Jakob Christensen</title>
   <meta name="description" content="Where one Claude Code session's usage went, measured from its own transcripts, and rules for using fewer tokens with AI agents.">
   <link rel="canonical" href="https://jakobchristensen.com/case-files/a-study-in-tokens/">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121110">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://jakobchristensen.com/case-files/a-study-in-tokens/">
-  <meta property="og:title" content="Where one agent session's usage went">
+  <meta property="og:title" content="Claude Code usage: measurements from one session">
   <meta property="og:description" content="Where one Claude Code session's usage went, and the rules that came out of it.">
   <meta property="og:image" content="https://jakobchristensen.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Where one agent session's usage went","description":"Where one Claude Code session's usage went, and the rules that came out of it.","datePublished":"2026-11-27","url":"https://jakobchristensen.com/case-files/a-study-in-tokens/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude Code usage: measurements from one session","description":"Where one Claude Code session's usage went, and the rules that came out of it.","datePublished":"2026-11-27","url":"https://jakobchristensen.com/case-files/a-study-in-tokens/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#f2c14e; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     * { box-sizing: border-box; }
@@ -41,160 +41,107 @@
     .rules li + li, .open li + li { margin-top: .35rem; }
     .src { font-size: .9rem; color: var(--muted); }
     footer { max-width:42rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size:.9rem; }
+    .meta { color: var(--muted); font-size: .85rem; margin: 0 0 1.5rem; }
+    .tw { overflow-x: auto; margin: .6rem 0 1rem; }
+    table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: .4rem .6rem .4rem 0; text-align: left; vertical-align: top; }
+    thead th { color: var(--muted); font-weight: 600; }
+    tbody th { font-weight: 600; white-space: nowrap; }
+    .causes { min-width: 34rem; }
   </style>
 </head>
 <body>
   <main>
     <p class="crumb"><a href="/">Jakob Christensen</a> / Guides</p>
-    <h1>Where one agent session's usage went</h1>
-    <p class="sum">and the rules that came out of it</p>
-
-    <dl>
-      <dt>Date</dt><dd>2026-11-27, Jakob Christensen</dd>
-      <dt>Session</dt><dd>One Claude Code session, one of my projects</dd>
-      <dt>Share of my weekly usage</dt><dd>32.4 % in the 7 days up to its end, by my estimate at API list prices</dd>
-      <dt>Skills</dt><dd><a href="/skills/cheap-agents/">/cheap-agents</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/lanes/">/lanes</a>, <a href="/skills/measure-ui/">/measure-ui</a></dd>
-    </dl>
+    <h1>Claude Code usage: measurements from one session</h1>
+    <p class="sum">Token cost breakdown of one long agent session, and rules to reduce usage.</p>
+    <p class="meta">2026-11-27 · Jakob Christensen · Related skills: <a href="/skills/cheap-agents/">/cheap-agents</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/lanes/">/lanes</a>, <a href="/skills/measure-ui/">/measure-ui</a></p>
 
     <h2>Summary</h2>
-    <p>The session did what it was told for 29 hours. By my estimate it accounted for 32.4 % of my usage in the seven days ending with it.</p>
-    <p>I build games and tools with Claude Code and often run several sessions at once. In November one session coordinated a chain of building packages and started 91 helper agents along the way. Afterwards I went through its transcript files to see where the usage went.</p>
-    <p>The numbers come from those local files. They are estimates: I price the token counts at the API list price of each model ($326 of $1,007 in that window), which is not how the subscription bills.</p>
+    <ul>
+      <li>The session accounted for an estimated 32.4 % of total usage in the 7 days up to its end.</li>
+      <li>Helper agents: 83 % of the session's estimated cost (Sonnet 47 %, Opus 36 %).</li>
+      <li>Cache reads and writes: 77 % of the cost, output 23 %.</li>
+    </ul>
 
-    <h2>Four terms</h2>
+    <h2>Measurements</h2>
+    <div class="tw"><table>
+      <tbody>
+        <tr><th scope="row">Duration</th><td>29.4 h</td></tr>
+        <tr><th scope="row">Main-conversation requests</th><td>855</td></tr>
+        <tr><th scope="row">Context per request</th><td>median 132k, max 167k tokens</td></tr>
+        <tr><th scope="row">Helper agents</th><td>91</td></tr>
+        <tr><th scope="row">Cost share by component</th><td>main Opus 16.8 %, helpers Sonnet 47.2 %, helpers Opus 36.0 %, helpers Haiku &lt; 0.1 %</td></tr>
+        <tr><th scope="row">Cost share by token type</th><td>cache read 41.6 %, cache write 35.1 %, output 23.3 %, input 0.0 %</td></tr>
+        <tr><th scope="row">Estimated cost</th><td>$326.47 of $1,007.36 in the 7 days (32.4 %)</td></tr>
+      </tbody>
+    </table></div>
+    <p>Estimated from local transcripts at API list prices per model (5-minute and 1-hour cache writes counted separately), not subscription billing.</p>
+
+    <h2>Terms</h2>
     <dl>
-      <dt>Context</dt><dd>Everything the model is sent with a request: the whole conversation so far plus the rules and tools loaded at the start.</dd>
-      <dt>Cache write</dt><dd>The first time a stretch of context is stored in the prompt cache. It costs more than plain input.</dd>
-      <dt>Cache read</dt><dd>A later request finds the same stretch in the cache. It costs a small fraction of plain input.</dd>
-      <dt>Helper agent</dt><dd>A subagent that the main session starts for one part of the task. It has its own context.</dd>
+      <dt>Context</dt><dd>Everything sent with a request: the conversation so far plus the rules and tools loaded at the start.</dd>
+      <dt>Cache write</dt><dd>Storing a stretch of context in the prompt cache for the first time. Costs more than plain input.</dd>
+      <dt>Cache read</dt><dd>A later request reusing that stretch. Costs a small fraction of plain input.</dd>
+      <dt>Helper agent</dt><dd>A subagent started by the main session for one part of the task, with its own context.</dd>
     </dl>
 
-    <h2>The numbers</h2>
-<pre><code>source    local Claude Code transcripts (.jsonl), measured 2026-11-27
-period    one of my projects, 2026-11-20 14:41 to 2026-11-21 20:05 UTC (29.4 h)
+    <h2>Causes and countermeasures</h2>
+    <div class="tw"><table class="causes">
+      <thead><tr><th>Cause</th><th>Indicator</th><th>Countermeasure</th></tr></thead>
+      <tbody>
+        <tr><td>Large model for small tasks</td><td>Top model on searching and reading. Here: helpers on Opus, 36 % of cost.</td><td><a href="/skills/cheap-agents/">/cheap-agents</a>: smallest model that does the job.</td></tr>
+        <tr><td>Long sessions</td><td>Median context above 100k tokens. Here: 132k.</td><td><a href="/skills/fresh/">/fresh</a>: handoff file and new session at about 150k.</td></tr>
+        <tr><td>Cache expiry after pauses</td><td><code>/usage</code> line "Prompt cache (main)" shows misses (v2.1.251 or later).</td><td>Fresh session after long pauses on large context. Compact only while the cache is warm.</td></tr>
+        <tr><td>Polling</td><td>Foreground sleep loops, turns that only say "still waiting".</td><td>Background commands and a rule against polling. A hook can block sleep loops.</td></tr>
+        <tr><td>Always-loaded context (rules, memory, tools)</td><td>Large always-loaded files. Every line is sent with every request.</td><td>Short index files, topic files read on demand, unused MCP servers off.</td></tr>
+        <tr><td>Many screenshots</td><td>Layout checks as a row of screenshots.</td><td><a href="/skills/measure-ui/">/measure-ui</a>: measured numbers, one screenshot at the end.</td></tr>
+        <tr><td>Many parallel agents</td><td>More helpers than independent parts. Here: 91 helpers, 83 % of cost.</td><td><a href="/skills/cheap-agents/">/cheap-agents</a>, <a href="/skills/lanes/">/lanes</a>: one worktree and branch per session.</td></tr>
+      </tbody>
+    </table></div>
 
-requests in the main conversation       855
-context per request, median         132,233 tokens
-context per request, max            167,355 tokens
-helper agents started                    91
-
-estimated cost at API list prices*   $326.47
-  main conversation (Opus 5.5)          16.8 %
-  helper agents on Sonnet 5.5           47.2 %
-  helper agents on Opus 5.5             36.0 %
-  helper agents on Haiku 5.5           &lt; 0.1 %
-  all helper agents together            83.2 %
-
-  reading the cache                     41.6 %
-  writing the cache                     35.1 %
-  output                                23.3 %
-  plain input                            0.0 %
-
-cache-write tokens, 1 hour             2,476,049
-cache-write tokens, 5 minutes         30,026,256
-
-share of my estimated cost in the 7 days up to the session's end
-  $326.47 of $1,007.36                  32.4 %
-
-* API list prices per model from the pricing page, 5-minute and 1-hour
-  cache writes counted separately, read 2026-11-27</code></pre>
-    <p>What the numbers say: output was 23 % of the estimated cost, so writing answers is not free. But more than three quarters went into carrying the conversation: 41.6 % reading the cache and 35.1 % writing it. The cache is a discount, not a loss. Every request sends the whole conversation again, and without the cache that would cost more. The cost grows with the number of requests times the context size.</p>
-    <p>The helper agents were 83 % of the estimated cost, and the helpers on Opus alone were 36 %.</p>
-
-    <h2>Seven causes</h2>
-    <p>The order of the causes is my judgement. I have not measured what the fixes save.</p>
-
-    <h3>1. Every job on the biggest model</h3>
-    <dl>
-      <dt>What happens</dt><dd>Every job runs on the biggest model, including searching, reading files and checking logs.</dd>
-      <dt>How to spot it</dt><dd>The top model shows up on work a small model does just as well. In the numbers above, helper agents on Opus were 36.0 % of the estimated cost.</dd>
-      <dt>What helps</dt><dd><a href="/skills/cheap-agents/">/cheap-agents</a>. Haiku for searching and reading, Sonnet at medium effort for building from a clear brief, the top model only for design and coordination.</dd>
-    </dl>
-
-    <h3>2. Long sessions</h3>
-    <dl>
-      <dt>What happens</dt><dd>The session keeps going long after the task has changed, so every request carries the whole old history.</dd>
-      <dt>How to spot it</dt><dd>A median context above 100k tokens (my rule of thumb, not a documented limit). Here it was 132k, on 855 requests.</dd>
-      <dt>What helps</dt><dd><a href="/skills/fresh/">/fresh</a>. At about 150k tokens, or at a natural break, it writes a handoff file and the next part starts in a new session.</dd>
-    </dl>
-
-    <h3>3. Resuming after a pause</h3>
-    <dl>
-      <dt>What happens</dt><dd>You step away, come back, and the next request has to write the whole context into the cache again. On a Claude subscription within plan usage, Claude Code keeps the main conversation's cache for one hour. Helper agents, workflows, forks and compaction get five minutes, except server-controlled helper requests, which get one hour. With usage credits the main conversation drops to five minutes too. After a model switch the next request reads the whole conversation without cache hits. Changing only the effort keeps the cache on the 5.5 models.</dd>
-      <dt>How to spot it</dt><dd><code>/usage</code> shows a "Prompt cache (main)" line with the hit ratio and misses. It exists from v2.1.251 and covers the main conversation only.</dd>
-      <dt>What helps</dt><dd><a href="/skills/fresh/">/fresh</a> after a long pause on a large context, and the model picked at the start of a session. The docs recommend compacting at natural breaks: <code>/compact</code> is cheap while the cache is warm and runs uncached after the cache lifetime, most expensively when you resume an old session. <code>/rewind</code> drops a dead end. <code>/clear</code> starts an empty conversation.</dd>
-    </dl>
-    <p class="src">Source: <a href="https://code.claude.com/docs/en/prompt-caching">How Claude Code uses prompt caching</a>, read 2026-11-27.</p>
-
-    <h3>4. Waiting by polling</h3>
-    <dl>
-      <dt>What happens</dt><dd>The agent waits for a build or another session with sleep and a status check, again and again. Every check is a new request that re-reads the whole context.</dd>
-      <dt>How to spot it</dt><dd>Sleep in foreground shell commands, turns that only say "still waiting".</dd>
-      <dt>What helps</dt><dd>A rule for your agent. Long commands run in the background, the agent ends its turn, and the notification wakes it. I enforce this with a small hook that blocks foreground loops with a sleep in them and single sleeps over five seconds. Across seven weeks of my transcripts the hook's own check would have blocked 1,194 of 75,680 shell calls. I did not review those calls one by one, and some hits were probably harmless.</dd>
-    </dl>
-
-    <h3>5. Rules and memory loaded every time</h3>
-    <dl>
-      <dt>What happens</dt><dd>Text that is loaded at the start of every session and rides along in every request. Always loaded: CLAUDE.md and CLAUDE.local.md in the folders above your working folder, rules without a <code>paths</code> frontmatter, and the first 200 lines or 25 KB of MEMORY.md. Loaded only when needed: CLAUDE.md files in subfolders, rules with a path, memory topic files. MCP tools are deferred by default (tool search), so switching a server on or off mid-session does not disturb the cache. With preloaded tools it does. Plugin skills, commands, agents and hooks never invalidate the cache.</dd>
-      <dt>How to spot it</dt><dd>Count the lines and kilobytes of the files that are always loaded. Every line is sent with every request.</dd>
-      <dt>What helps</dt><dd>A rule for your agent. Rule files stay short: a small index that is always loaded, and topic files read only when the topic comes up. MCP servers you do not use stay off.</dd>
-    </dl>
-    <p class="src">Source: <a href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a> and the prompt caching page above, read 2026-11-27.</p>
-
-    <h3>6. Screenshots instead of measurements</h3>
-    <dl>
-      <dt>What happens</dt><dd>The agent checks a page with one screenshot after another. Images are large. When the image or PDF limit is exceeded, Claude Code removes a batch of the oldest images, and the next request processes everything again from the earliest of those messages.</dd>
-      <dt>How to spot it</dt><dd>A layout check that is a row of screenshots.</dd>
-      <dt>What helps</dt><dd><a href="/skills/measure-ui/">/measure-ui</a>. Sizes and positions as numbers from the running page while iterating, one screenshot at the end as proof.</dd>
-    </dl>
-
-    <h3>7. Too many helper agents at once</h3>
-    <dl>
-      <dt>What happens</dt><dd>Many helper agents or sessions at once. Each one carries its own context. Parallel sessions in one repository can break each other's work, and repairing that costs more requests.</dd>
-      <dt>How to spot it</dt><dd>More helper agents than independent parts of the task; sessions fixing each other's merges. Here, 91 helper agents accounted for 83 % of the estimated cost. That 91 was too many is my hypothesis; I have not tested it.</dd>
-      <dt>What helps</dt><dd><a href="/skills/cheap-agents/">/cheap-agents</a>, which hands out only independent parts and checks what comes back, and <a href="/skills/lanes/">/lanes</a>: one worktree and branch per session, one integration at a time.</dd>
-    </dl>
-
-    <h2>Rules to copy</h2>
-    <p>Two lists. The first is for your agent: copy it into your own rule file and change what does not fit your setup. The second is for you. Thresholds such as 150k tokens are my own numbers, not documented limits.</p>
-    <h3>For your agent's rule file</h3>
+    <h2>Rules</h2>
+    <h3>For the agent's rule file</h3>
     <ol class="rules" id="orders">
-      <li>Give every job the cheapest model that does it well: Haiku for searching and reading, Sonnet at medium effort for building from a clear brief, the top model only for design and coordination.</li>
-      <li>Name the model before starting a helper agent. Before starting more than two, tell me the count, the model and why, and ask: this is the one routine question I want.</li>
-      <li>Search yourself first. Send helper agents only for the gaps, on the cheapest model, and have them report paths and line numbers instead of summaries.</li>
-      <li>At about 150k tokens of context (my threshold), write a handoff file and continue in a fresh session.</li>
-      <li>Never poll. Run long commands in the background, end the turn, and let the notification wake the session where your setup wakes the session when a background command ends.</li>
-      <li>While working, run only the tests that reach the changed files, and the full check before the merge. Send long output to a log file and read the part you need.</li>
-      <li>While iterating, check layouts with measured numbers. Take one screenshot at the end.</li>
-      <li>Give every parallel session its own worktree and branch, and integrate one branch at a time.</li>
-      <li>Decide routine matters yourself and report. Ask only when the choice is a matter of taste, cannot be undone, touches work that is not yours, or is the helper-agent question in rule 2. Waiting for something that resolves on its own is never a question.</li>
+      <li>Use the cheapest model that does the job: Haiku for search and reading, Sonnet for building from a clear brief, the top model for design and coordination.</li>
+      <li>Name the model before starting a helper agent. Ask before starting more than two.</li>
+      <li>Search first. Use helpers only for the gaps, and have them report paths and line numbers.</li>
+      <li>At about 150k tokens of context, write a handoff file and continue in a fresh session.</li>
+      <li>Never poll. Run long commands in the background and end the turn.</li>
+      <li>Run only the tests that reach the changed files. Run the full check before the merge. Send long output to a log file.</li>
+      <li>Check layouts with measured numbers. Take one screenshot at the end.</li>
+      <li>One worktree and branch per parallel session. Integrate one branch at a time.</li>
+      <li>Decide routine matters and report. Ask only about taste, irreversible changes, others' work, and the helper-agent question in rule 2.</li>
     </ol>
-    <h3>For you</h3>
+    <h3>For the user</h3>
     <ol class="rules" id="habits">
-      <li>Pick model and effort at the start of a session. After a model switch the next request reads the whole conversation without cache hits. Changing only the effort keeps the cache on the 5.5 models.</li>
-      <li>Start each package of a task with several packages in its own fresh session (my rule).</li>
-      <li>After a break longer than the cache lifetime on a large context, start fresh from a handoff instead of resuming. The lifetime is one hour for the main conversation within plan usage, five minutes with usage credits. What counts as large is my call.</li>
-      <li>Compact at natural breaks while the cache is warm, never right after a long pause. Use /rewind to drop a dead end. /clear starts an empty conversation.</li>
-      <li>Keep rule files short: an index that is always loaded, topic files read only when the topic comes up.</li>
-      <li>Turn off MCP servers you do not use. With tool search, which is the default, switching them mid-session does not hurt the cache. With preloaded tools it does.</li>
-      <li>Check the cache hit rate with /usage (v2.1.251 or later, main conversation only), and report costs as estimates, never as billing.</li>
+      <li>Pick model and effort at the start. A model switch loses the cache. An effort change does not on the 5.5 models.</li>
+      <li>Give each package of a multi-package task its own fresh session.</li>
+      <li>After a break longer than the cache lifetime on a large context, start fresh from a handoff. The lifetime is one hour for the main conversation within plan usage, five minutes with usage credits.</li>
+      <li>Compact at natural breaks while the cache is warm. Use /rewind to drop a dead end.</li>
+      <li>Keep always-loaded rule files short.</li>
+      <li>Turn off unused MCP servers.</li>
+      <li>Check the cache hit rate with /usage. Report costs as estimates, not billing.</li>
     </ol>
     <p class="dl">
       <button class="btn" type="button" id="copy">Copy the rules</button>
       <a class="btn" href="/case-files/a-study-in-tokens.md" download="a-study-in-tokens.md"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download this page (MD)</a>
     </p>
 
-    <h2>How I measured</h2>
-    <p>The numbers come from the transcript files Claude Code keeps for every session in <code>~/.claude/projects</code>: one .jsonl file for the main conversation and one per helper agent. Every answer there carries its token counts: input, cache write (split into 5-minute and 1-hour), cache read and output.</p>
-    <p>A short script counts each request once, adds the counts per model and prices each model at its API list price from the pricing page (read 2026-11-27). The split of cache writes is measured, not assumed. The hook count comes from running the hook's own check over every shell call in the main transcripts from 2026-10-07 to 2026-11-27.</p>
-
-    <h2>Open questions</h2>
+    <h2>Method and limitations</h2>
     <ul class="open">
-      <li>I do not know how the weekly limit weighs each kind of token. The 32.4 % is a ratio of two estimates at API list prices, not a reading of the limit.</li>
-      <li>The 7-day window ends with the session. It is not the subscription's own week.</li>
-      <li>This is one session.</li>
-      <li>I did not check the 1,194 hook hits one by one.</li>
-      <li>I have not measured what the same work costs with the rules in place.</li>
+      <li>One session. Estimates at API list prices, not the weekly limit.</li>
+      <li>The 7-day window ends with the session. It is not the subscription week.</li>
+      <li>The order of causes is a judgement. Savings are not measured.</li>
+      <li>Hook count: the hook's own check would have blocked 1,194 of 75,680 shell calls over seven weeks. Not reviewed individually.</li>
+      <li>Thresholds such as 150k tokens are working values, not documented limits.</li>
+    </ul>
+
+    <h2>Sources</h2>
+    <ul class="open">
+      <li><a href="https://code.claude.com/docs/en/prompt-caching">How Claude Code uses prompt caching</a>, read 2026-11-27</li>
+      <li><a href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a>, read 2026-11-27</li>
+      <li>Anthropic pricing page, API list prices per model, read 2026-11-27</li>
     </ul>
   </main>
   <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
