@@ -1,6 +1,6 @@
-# Case #001: A Study in Tokens
+# Where one agent session's usage went
 
-Where one agent session's usage went, and the rules that came out of it.
+and the rules that came out of it
 
 Jakob Christensen, 2026-11-27. Online: https://jakobchristensen.com/case-files/a-study-in-tokens/
 
@@ -28,7 +28,7 @@ The numbers come from those local files. They are estimates: I price the token c
 
 ```
 source    local Claude Code transcripts (.jsonl), measured 2026-11-27
-scene     one of my projects, 2026-11-20 14:41 to 2026-11-21 20:05 UTC (29.4 h)
+period    one of my projects, 2026-11-20 14:41 to 2026-11-21 20:05 UTC (29.4 h)
 
 requests in the main conversation       855
 context per request, median         132,233 tokens

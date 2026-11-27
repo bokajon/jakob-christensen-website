@@ -33,14 +33,14 @@ function metaDesc(sum) {
   return s.length > 160 ? s.slice(0, 157) + "..." : s;
 }
 
-// Case files: hand-written pages under public/case-files/. Each names the skills assigned to it,
-// and those skill pages get an "Assigned to" line.
+// Guides: hand-written pages under public/case-files/. Each names the skills assigned to it,
+// and those skill pages get a "Featured in" line.
 const CASES = [
   { no: "001", title: "A Study in Tokens", slug: "a-study-in-tokens", sum: "Where one agent session's usage went, and the rules that came out of it", skills: ["cheap-agents", "fresh", "lanes", "measure-ui"] },
 ];
 const assigned = (name) =>
   CASES.filter((c) => c.skills.includes(name))
-    .map((c) => `<p class="case">Assigned to <a href="/case-files/${c.slug}/">Case #${c.no}: ${esc(c.title)}</a></p>`)
+    .map((c) => `<p class="case">Featured in <a href="/case-files/${c.slug}/">Case #${c.no}: ${esc(c.title)}</a></p>`)
     .join("\n    ");
 
 const css = fs.readFileSync(path.join(root, "tools", "skill-page.css"), "utf8");
@@ -140,7 +140,7 @@ fs.writeFileSync(
   path.join(pub, "llms.txt"),
   `# Jakob Christensen\n\n> Tools, toys and tinkering: free agent skills for Claude Code and other AI agents, teaching tools for visual effects, and a game in the making.\n\n## Agent skills\n\n` +
     skills.map((s) => `- [/${s.name}](${ORIGIN}/skills/${s.name}/): ${s.sum}`).join("\n") +
-    `\n\n## Case files\n\n` +
+    `\n\n## Guides\n\n` +
     CASES.map((c) => `- [Case #${c.no}: ${c.title}](${ORIGIN}/case-files/${c.slug}/): ${c.sum}`).join("\n") +
     `\n\n## Optional\n\n- [Home](${ORIGIN}/): overview of all projects\n`
 );

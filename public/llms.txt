@@ -27,7 +27,7 @@
 - [/measure-ui](https://jakobchristensen.com/skills/measure-ui/): Checks a web page with measured numbers instead of by eye
 - [/media-review](https://jakobchristensen.com/skills/media-review/): Checks generated images, audio and video against your brief
 
-## Case files
+## Guides
 
 - [Case #001: A Study in Tokens](https://jakobchristensen.com/case-files/a-study-in-tokens/): Where one agent session's usage went, and the rules that came out of it
 
