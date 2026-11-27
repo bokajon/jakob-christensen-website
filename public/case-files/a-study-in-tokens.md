@@ -29,7 +29,7 @@ Four of my skills address the causes listed below. A skill is a file of instruct
 
 ### For you
 
-1. Pick model and effort (see Terms) at the start. A model switch loses the cache. An effort change does not on Opus 5.5, Sonnet 5.5 and Haiku 5.5.
+1. Pick model and effort at the start. A model switch loses the cache. An effort change does not on Opus 5.5, Sonnet 5.5 and Haiku 5.5.
 2. Give each package of a multi-package task its own fresh session.
 3. After a break longer than the cache lifetime (see Notes on the causes, 2) on a large context, start fresh from a handoff file. What counts as large is your call.
 4. Compact (summarise the conversation) at natural breaks while the cache is warm, never right after a long pause. Use /rewind to drop a dead end, /clear for an empty conversation.
@@ -37,25 +37,11 @@ Four of my skills address the causes listed below. A skill is a file of instruct
 6. Turn off unused MCP servers (connections to external tools; cache effect: see Notes on the causes, 4).
 7. Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only).
 
-## Terms
-
-- Context: everything sent with a request: the conversation so far plus the rules and tools loaded at the start.
-- Main conversation: the session you type into, as opposed to its helper agents.
-- Helper agent: a subagent started by the main session for one part of the task, with its own context.
-- Haiku, Sonnet, Opus: Claude's small, medium and large models (here version 5.5).
-- Cache write: storing a stretch of context in the prompt cache for the first time. Counts for more than plain input (rates: pricing page under Sources).
-- Cache read: a later request reusing that stretch. Counts for a small fraction of plain input (rates: pricing page under Sources).
-- Cache miss: the context is processed again at the full write rate.
-- Hook: a script Claude Code runs before a tool call; it can block the call.
-- Polling: checking again and again whether a task has finished, instead of being notified when it does.
-- Effort: the model's thinking-effort setting.
-- Worktree: a second checkout of the same git repository.
-
 ## Summary
 
 - In the 7 days up to its end, the session made up an estimated 32.4 % of my total Claude Code usage, each token counted at its API list price per model. Whether the subscription limit weighs usage the same way is not documented.
 - Helper agents: 83 % of the session's estimated usage (Sonnet 47 %, Opus 36 %).
-- Cache reads and writes (see Terms): 77 % of the usage, output 23 %.
+- Cache reads and writes: 77 % of the usage, output 23 %.
 
 ## Measurements
 
@@ -76,11 +62,11 @@ Four of my skills address the causes listed below. A skill is a file of instruct
 | --- | --- | --- |
 | Large model where a smaller one would do | Helpers on Opus: 36 % of the session's estimated usage. How much of it was searching or reading: not checked. | (skill: /cheap-agents) smallest model that does the job. |
 | Long sessions | Median context above 100k tokens. Here: 132k. | (skill: /fresh) handoff file and new session at a natural break, at the latest around 150k. |
-| Cache expiry after pauses | /usage line "Prompt cache (main)" shows cache misses (see Terms), in Claude Code v2.1.251 or later. | (skill: /fresh) fresh session after long pauses on large context. Compact only while the cache is warm. |
-| Polling | Foreground sleep loops, turns that only say "still waiting". Not measured in this session. | Background commands and a rule against polling. A hook (see Terms) can block sleep loops. |
+| Cache expiry after pauses | /usage line "Prompt cache (main)" shows cache misses, in Claude Code v2.1.251 or later. | (skill: /fresh) fresh session after long pauses on large context. Compact only while the cache is warm. |
+| Polling | Foreground sleep loops, turns that only say "still waiting". Not measured in this session. | Background commands and a rule against polling. A hook can block sleep loops. |
 | Always-loaded context (rules, memory, tools) | Large always-loaded files. Every line is sent with every request. | Short index files, topic files read on demand, unused MCP servers off. |
 | Many screenshots | Layout checks as a row of screenshots. Not measured in this session. | (skill: /measure-ui) measured numbers, one screenshot at the end. |
-| Many parallel agents | Here: 91 helpers, 83 % of the session's estimated usage. Whether 91 was too many: not tested. | (skills: /cheap-agents, /lanes) one worktree (see Terms) and branch per session. |
+| Many parallel agents | Here: 91 helpers, 83 % of the session's estimated usage. Whether 91 was too many: not tested. | (skills: /cheap-agents, /lanes) one worktree and branch per session. |
 
 "Not measured" means this session gave no number for it.
 
