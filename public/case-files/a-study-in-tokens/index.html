@@ -11,13 +11,13 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://jakobchristensen.com/case-files/a-study-in-tokens/">
   <meta property="og:title" content="Claude Code usage: measurements from one long session">
-  <meta property="og:description" content="Where one Claude Code session's usage went, and the rules that came out of it.">
+  <meta property="og:description" content="Where one Claude Code session's usage went, and rules for using less.">
   <meta property="og:image" content="https://jakobchristensen.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude Code usage: measurements from one long session","description":"Where one Claude Code session's usage went, and the rules that came out of it.","datePublished":"2026-11-27","url":"https://jakobchristensen.com/case-files/a-study-in-tokens/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude Code usage: measurements from one long session","description":"Where one Claude Code session's usage went, and rules for using less.","datePublished":"2026-11-27","url":"https://jakobchristensen.com/case-files/a-study-in-tokens/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#f2c14e; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     * { box-sizing: border-box; }
@@ -56,11 +56,11 @@
   <main>
     <p class="crumb"><a href="/">Jakob Christensen</a> / Guides</p>
     <h1>Claude Code usage: measurements from one long session</h1>
-    <p class="sum">Rules to reduce Claude Code usage, and the measurements behind them.</p>
+    <p class="sum">Rules to reduce Claude Code usage, and one measured session as an example.</p>
     <p class="meta">2026-11-27 · Jakob Christensen</p>
 
 
-    <p>This page collects rules that reduce Claude Code usage: seven for your agent's rule file and seven for you. They rest on measurements from one long session, 29.4 hours with 91 helper agents, taken from the session's local transcripts. The measurements also show seven common causes of high usage and their countermeasures. The page is for anyone who uses Claude Code on a subscription and runs into the usage limits.</p>
+    <p>This page collects rules that reduce Claude Code usage: seven for your agent's rule file and seven for you. They come from my own work across thousands of Claude Code sessions. As an example I measured one long session, 29.4 hours with 91 helper agents, from its local transcripts. The page also lists seven common causes of high usage and their countermeasures. The page is for anyone who uses Claude Code on a subscription and runs into the usage limits.</p>
 
     <h2>Recommended skills</h2>
     <p>Four of my skills address the causes listed below. A skill is a file of instructions that Claude Code follows when a task fits it, or when you type its name (for example /fresh).</p>
@@ -99,7 +99,7 @@
       <li>Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only).</li>
     </ol>
 
-    <h2>The session behind the rules</h2>
+    <h2>One measured session</h2>
 
     <h3>Summary</h3>
     <ul>
@@ -147,7 +147,7 @@
 
     <h2>Method and limitations</h2>
     <ul class="open">
-      <li>One session. The 32.4 % is a ratio of two estimates at API list prices. How the subscription limit weighs each token type is unknown.</li>
+      <li>Only one session was measured, as an example. The rules come from experience across many sessions, not from this measurement. The 32.4 % is a ratio of two estimates at API list prices. How the subscription limit weighs each token type is unknown.</li>
       <li>The 7-day window ends with the session. It is not the subscription week.</li>
       <li>The order of causes is a judgement. Savings are not measured, that is, what the same work would use with these rules in place.</li>
     </ul>

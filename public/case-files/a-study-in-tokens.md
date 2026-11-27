@@ -1,10 +1,10 @@
 # Claude Code usage: measurements from one long session
 
-Rules to reduce Claude Code usage, and the measurements behind them.
+Rules to reduce Claude Code usage, and one measured session as an example.
 
 2026-11-27 · Jakob Christensen · Online: https://jakobchristensen.com/case-files/a-study-in-tokens/
 
-This page collects rules that reduce Claude Code usage: seven for your agent's rule file and seven for you. They rest on measurements from one long session, 29.4 hours with 91 helper agents, taken from the session's local transcripts. The measurements also show seven common causes of high usage and their countermeasures. The page is for anyone who uses Claude Code on a subscription and runs into the usage limits.
+This page collects rules that reduce Claude Code usage: seven for your agent's rule file and seven for you. They come from my own work across thousands of Claude Code sessions. As an example I measured one long session, 29.4 hours with 91 helper agents, from its local transcripts. The page also lists seven common causes of high usage and their countermeasures. The page is for anyone who uses Claude Code on a subscription and runs into the usage limits.
 
 ## Recommended skills
 
@@ -37,7 +37,7 @@ Four of my skills address the causes listed below. A skill is a file of instruct
 6. Turn off unused MCP servers (connections to external tools; cache effect: see Notes on the causes, 4).
 7. Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only).
 
-## The session behind the rules
+## One measured session
 
 ### Summary
 
@@ -83,7 +83,7 @@ Four of my skills address the causes listed below. A skill is a file of instruct
 
 ## Method and limitations
 
-- One session. The 32.4 % is a ratio of two estimates at API list prices. How the subscription limit weighs each token type is unknown.
+- Only one session was measured, as an example. The rules come from experience across many sessions, not from this measurement. The 32.4 % is a ratio of two estimates at API list prices. How the subscription limit weighs each token type is unknown.
 - The 7-day window ends with the session. It is not the subscription week.
 - The order of causes is a judgement. Savings are not measured, that is, what the same work would use with these rules in place.
 
