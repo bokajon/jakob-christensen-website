@@ -29,7 +29,7 @@
 
 ## Guides
 
-- [Case #001: A Study in Tokens](https://jakobchristensen.com/case-files/a-study-in-tokens/): Where one agent session's usage went, and the rules that came out of it
+- [Case #001: A Study in Tokens](https://jakobchristensen.com/case-files/a-study-in-tokens/): How one session killed a third of the week, and the rules that came out of it
 
 ## Optional
 
