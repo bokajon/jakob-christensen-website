@@ -48,6 +48,8 @@
     thead th { color: var(--muted); font-weight: 600; }
     tbody th { font-weight: 600; white-space: nowrap; }
     .causes { min-width: 34rem; }
+    .notes li + li { margin-top: .5rem; }
+    .notes { font-size: .85rem; padding-left: 1.2rem; }
   </style>
 </head>
 <body>
@@ -76,7 +78,7 @@
         <tr><th scope="row">Estimated cost</th><td>$326.47 of $1,007.36 in the 7 days (32.4 %)</td></tr>
       </tbody>
     </table></div>
-    <p>Estimated from local transcripts at API list prices per model (5-minute and 1-hour cache writes counted separately), not subscription billing.</p>
+    <p>Window: 2026-11-20 14:41 to 2026-11-21 20:05 UTC. Estimated from local transcripts (.jsonl per conversation and per helper agent) at API list prices per model, not subscription billing. Each request counted once; 5-minute and 1-hour cache writes priced from the measured split. Cost grows with requests times context size, since every request resends the whole conversation.</p>
 
     <h2>Terms</h2>
     <dl>
@@ -99,29 +101,39 @@
         <tr><td>Many parallel agents</td><td>More helpers than independent parts. Here: 91 helpers, 83 % of cost.</td><td><a href="/skills/cheap-agents/">/cheap-agents</a>, <a href="/skills/lanes/">/lanes</a>: one worktree and branch per session.</td></tr>
       </tbody>
     </table></div>
+    <h3>Notes on the causes</h3>
+    <ol class="notes">
+      <li>Large model: Haiku for search, reading and log checks, Sonnet at medium effort for building from a clear brief, the top model for design and coordination.</li>
+      <li>Long sessions: 100k is a rule of thumb, not a documented limit. <a href="/skills/fresh/">/fresh</a> also runs at natural breaks.</li>
+      <li>Cache expiry: in plan usage the main cache lasts one hour; helper agents, workflows, forks and compaction five minutes (server-controlled helper requests one hour). With usage credits the main cache drops to five minutes too. A model switch means no cache hits on the next request; an effort change keeps the cache on the 5.5 models. <code>/usage</code> covers the main conversation only. <code>/compact</code> is cheap while warm, uncached after expiry, most expensive on an old session. <code>/rewind</code> drops a dead end, <code>/clear</code> empties the conversation.</li>
+      <li>Polling: each check is a new request re-reading the whole context. The hook blocks foreground sleep loops and single sleeps over five seconds. Its check would have blocked 1,194 of 75,680 shell calls (transcripts 2026-10-07 to 2026-11-27); hits not reviewed, some probably harmless.</li>
+      <li>Always loaded: CLAUDE.md and CLAUDE.local.md above the working folder, rules without <code>paths</code> frontmatter, first 200 lines or 25 KB of MEMORY.md. On demand: subfolder CLAUDE.md, rules with a path, memory topic files. MCP tools are deferred by default (tool search), so toggling a server mid-session keeps the cache; with preloaded tools it does not. Plugin skills, commands, agents and hooks never invalidate the cache.</li>
+      <li>Screenshots: images are large. Past the image or PDF limit, Claude Code removes a batch of the oldest images and the next request reprocesses from the earliest of them.</li>
+      <li>Parallel agents: each helper has its own context. Parallel sessions in one repository can break each other's work; repairs cost more requests. That 91 helpers were too many is an untested hypothesis.</li>
+    </ol>
 
     <h2>Rules</h2>
     <h3>For the agent's rule file</h3>
     <ol class="rules" id="orders">
-      <li>Use the cheapest model that does the job: Haiku for search and reading, Sonnet for building from a clear brief, the top model for design and coordination.</li>
-      <li>Name the model before starting a helper agent. Ask before starting more than two.</li>
+      <li>Use the cheapest model that does the job: Haiku for search and reading, Sonnet at medium effort for building from a clear brief, the top model for design and coordination.</li>
+      <li>Name the model before starting a helper agent. Before starting more than two, state count, model and reason and ask.</li>
       <li>Search first. Use helpers only for the gaps, and have them report paths and line numbers.</li>
       <li>At about 150k tokens of context, write a handoff file and continue in a fresh session.</li>
-      <li>Never poll. Run long commands in the background and end the turn.</li>
-      <li>Run only the tests that reach the changed files. Run the full check before the merge. Send long output to a log file.</li>
+      <li>Never poll. Run long commands in the background, end the turn, and let the notification wake the session (where your setup does that).</li>
+      <li>Run only tests that reach the changed files, the full check before the merge. Send long output to a log file.</li>
       <li>Check layouts with measured numbers. Take one screenshot at the end.</li>
       <li>One worktree and branch per parallel session. Integrate one branch at a time.</li>
-      <li>Decide routine matters and report. Ask only about taste, irreversible changes, others' work, and the helper-agent question in rule 2.</li>
+      <li>Decide routine matters and report. Ask only about taste, irreversible changes, others' work, and the helper-agent question in rule 2. Waiting for something that resolves on its own is never a question.</li>
     </ol>
     <h3>For the user</h3>
     <ol class="rules" id="habits">
       <li>Pick model and effort at the start. A model switch loses the cache. An effort change does not on the 5.5 models.</li>
       <li>Give each package of a multi-package task its own fresh session.</li>
-      <li>After a break longer than the cache lifetime on a large context, start fresh from a handoff. The lifetime is one hour for the main conversation within plan usage, five minutes with usage credits.</li>
-      <li>Compact at natural breaks while the cache is warm. Use /rewind to drop a dead end.</li>
-      <li>Keep always-loaded rule files short.</li>
-      <li>Turn off unused MCP servers.</li>
-      <li>Check the cache hit rate with /usage. Report costs as estimates, not billing.</li>
+      <li>After a break longer than the cache lifetime (note 3) on a large context, start fresh from a handoff. What counts as large is your call.</li>
+      <li>Compact at natural breaks while the cache is warm, never right after a long pause. Use /rewind to drop a dead end, /clear for an empty conversation.</li>
+      <li>Keep always-loaded rule files short: an index that is always loaded, topic files read when the topic comes up.</li>
+      <li>Turn off unused MCP servers (cache effect: note 5).</li>
+      <li>Check the cache hit rate with /usage (v2.1.251 or later, main conversation only). Report costs as estimates, not billing.</li>
     </ol>
     <p class="dl">
       <button class="btn" type="button" id="copy">Copy the rules</button>
@@ -130,11 +142,11 @@
 
     <h2>Method and limitations</h2>
     <ul class="open">
-      <li>One session. Estimates at API list prices, not the weekly limit.</li>
+      <li>One session. The 32.4 % is a ratio of two estimates at API list prices, not a reading of the weekly limit. How the limit weighs each token type is unknown.</li>
       <li>The 7-day window ends with the session. It is not the subscription week.</li>
       <li>The order of causes is a judgement. Savings are not measured.</li>
       <li>Hook count: the hook's own check would have blocked 1,194 of 75,680 shell calls over seven weeks. Not reviewed individually.</li>
-      <li>Thresholds such as 150k tokens are working values, not documented limits.</li>
+      <li>Thresholds such as 100k and 150k tokens are working values, not documented limits. Not measured: what the same work costs with these rules in place.</li>
     </ul>
 
     <h2>Sources</h2>
