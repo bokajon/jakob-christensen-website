@@ -26,6 +26,8 @@ A question that would be a box or a prompt (also every question the user's own i
 
 Colour each entry when you write it: 🟢 easy to undo and nothing builds on it; 🟡 later steps build on it. Before you start a step, check the log: if it uses the result of a 🟢 entry, change that entry to 🟡 first. Before the report, check every 🟢 entry once more against the later steps.
 
+**Never stop the chat to wait or ask while away.** A turn does not end on a question, a box or `blocked: true` before the final report (section 6). A step that waits on something that resolves on its own (another session's unmerged branch, a running check or integration) is neither a skip nor a question: take the recommendation (go ahead, name the risk and the overlap in the message to the other session, leave the other session's work untouched), log it as an entry, and carry on. Also never end a turn with "I will start it once X is done" and no action: do the step now, or if it truly cannot run yet, start one background wait that wakes the session.
+
 ## 3. Skip, never decide
 
 Skip a step, and every step that depends on it, only when it is one of these:
