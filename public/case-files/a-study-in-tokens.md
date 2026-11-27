@@ -1,6 +1,6 @@
-# Claude Code usage: measurements from one long session
+# Rules to reduce Claude Code usage
 
-Rules to reduce Claude Code usage, and one measured session as an example.
+With one measured session as an example.
 
 2026-11-27 · Jakob Christensen · Online: https://jakobchristensen.com/case-files/a-study-in-tokens/
 
