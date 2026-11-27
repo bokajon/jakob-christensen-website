@@ -4,11 +4,11 @@ Rules to reduce Claude Code usage, and the measurements behind them.
 
 2026-11-27 · Jakob Christensen · Online: https://jakobchristensen.com/case-files/a-study-in-tokens/
 
-This page gives rules to copy into an agent's rule file and for the user, to reduce Claude Code usage, followed by the measurements from one long session they are based on: 29.4 hours and 91 helper agents, taken from the session's local transcripts, with seven common causes of high usage and their countermeasures. It is for anyone who uses Claude Code on a subscription and runs into the usage limits.
+This page collects rules that reduce Claude Code usage: eight for your agent's rule file and seven for you. They rest on measurements from one long session, 29.4 hours with 91 helper agents, taken from the session's local transcripts. The measurements also show seven common causes of high usage and their countermeasures. The page is for anyone who uses Claude Code on a subscription and runs into the usage limits.
 
 ## Recommended skills
 
-Four skills by the author target the causes listed below. A skill is a file of instructions that Claude Code follows when a task fits it, or when you type its name (for example /fresh). Each link opens the skill's page with a download.
+Four of the author's skills address the causes listed below. A skill is a file of instructions that Claude Code follows when a task fits it, or when you type its name (for example /fresh). Each link opens the skill's page with a download.
 
 - /cheap-agents (https://jakobchristensen.com/skills/cheap-agents/): decides whether a helper agent is worth starting and picks the cheapest model that does its job well. Helps against: large model where a smaller one would do, many parallel agents.
 - /fresh (https://jakobchristensen.com/skills/fresh/): notices when a session gets long or resumes after a long pause, writes a handoff file (a short summary of the state) and moves the work to a new session. Helps against: long sessions, cache expiry after pauses.
@@ -26,9 +26,9 @@ Four skills by the author target the causes listed below. A skill is a file of i
 5. Never poll. Run long commands in the background, end the turn, and let the notification wake the session (Claude Code wakes the session when a background command finishes).
 6. Run only tests that reach the changed files, and the project's full test and lint run before the merge. Send long output to a log file.
 7. Check layouts with measured numbers. Take one screenshot at the end.
-8. One worktree and branch per parallel session, so no session needs repair requests. Merge one branch at a time into the main branch.
+8. One worktree and branch per parallel session, so sessions do not overwrite each other's work. Merge one branch at a time into the main branch.
 
-### For the user
+### For you
 
 1. Pick model and effort (see Terms) at the start. A model switch loses the cache. An effort change does not on Opus 5.5, Sonnet 5.5 and Haiku 5.5.
 2. Give each package of a multi-package task its own fresh session.
@@ -98,7 +98,7 @@ Four skills by the author target the causes listed below. A skill is a file of i
 
 - One session. The 32.4 % is a ratio of two estimates at API list prices. How the subscription limit weighs each token type is unknown.
 - The 7-day window ends with the session. It is not the subscription week.
-- The order of causes is a judgement. Savings are not measured: what the same work uses with these rules in place.
+- The order of causes is a judgement. Savings are not measured, that is, what the same work would use with these rules in place.
 
 ## Sources
 
