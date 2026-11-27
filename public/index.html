@@ -255,6 +255,9 @@
     .skill-more { font-size: 0.875rem; }
     .skill-more a { color: var(--muted); text-decoration-color: var(--border-strong); transition: color 0.15s, text-decoration-color 0.15s; }
     .skill-more a:hover, .skill-more a:focus-visible { color: var(--accent); text-decoration-color: currentColor; }
+    /* In Case Files the case page is the main part, so its link is yellow and larger, unlike the grey skill links. */
+    .group-cases .skill-more { font-size: 1rem; }
+    .group-cases .skill-more a { color: var(--accent); font-weight: 600; text-decoration-color: currentColor; }
     .video { margin: 3rem auto 0; width: 100%; max-width: 640px; aspect-ratio: 16 / 9; position: relative; overflow: hidden; border-radius: 8px; }
     .video iframe { position: absolute; width: 135%; height: 135%; left: -17.5%; top: -17.5%; border: 0; display: block; }
     .video .cover { position: absolute; width: 135%; height: 135%; left: -17.5%; top: -17.5%; object-fit: cover; cursor: pointer; display: block; }
@@ -627,7 +630,7 @@
               </summary>
               <p class="skill-desc">One of my agent sessions used, by my estimate, 32.4 % of a week's usage in 29 hours. <strong>This guide shows where it went, measured from the session's own transcripts, names seven common ways agents burn usage and which skills stop them, and ends with 16 rules, 9 for your agent's rule file and 7 for you.</strong></p>
               <p class="skill-desc">The numbers are estimates in weighted tokens, not billing.</p>
-              <p class="skill-desc skill-more"><a href="case-files/a-study-in-tokens/" aria-label="Open Case #001: A Study in Tokens">Open the guide →</a></p>
+              <p class="skill-desc skill-more"><a href="case-files/a-study-in-tokens/" aria-label="Open Case #001: A Study in Tokens">Open the case →</a></p>
               </details>
             </li>
           </ul>
