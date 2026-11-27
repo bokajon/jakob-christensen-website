@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case #001: A Study in Tokens | Jakob Christensen</title>
+  <meta name="description" content="Where one Claude Code session's usage went, measured from its own transcripts, and 16 standing orders for using fewer tokens with AI agents.">
+  <link rel="canonical" href="https://jakobchristensen.com/case-files/a-study-in-tokens/">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#121110">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jakobchristensen.com/case-files/a-study-in-tokens/">
+  <meta property="og:title" content="Case #001: A Study in Tokens">
+  <meta property="og:description" content="Where one Claude Code session's usage went, and the standing orders that came out of it.">
+  <meta property="og:image" content="https://jakobchristensen.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Case #001: A Study in Tokens","description":"Where one Claude Code session's usage went, and the standing orders that came out of it.","datePublished":"2026-11-27","url":"https://jakobchristensen.com/case-files/a-study-in-tokens/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <style>
+    :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#f2c14e; --surface:#1c1a19; --ink:#000; --mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.6; }
+    main { max-width: 42rem; margin:0 auto; padding: 3rem 1rem 2rem; }
+    a { color: var(--accent); }
+    .crumb { color: var(--muted); font-size: .9rem; margin:0 0 1.5rem; }
+    .label { font-family: var(--mono); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 .35rem; }
+    h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); line-height: 1.15; margin:0 0 .5rem; letter-spacing:-.02em; }
+    h2 { font-size: 1.1rem; margin: 2.5rem 0 .6rem; }
+    h2 .label { display: block; margin-bottom: .1rem; }
+    .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
+    code { font-family: var(--mono); font-size: .9em; background: var(--surface); padding: .1rem .35rem; border-radius:.3rem; }
+    /* Case header: the facts of the file in two columns, one column on a phone. */
+    .facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .3rem 1rem; margin: 0 0 1.5rem; padding: .9rem 1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); font-size: .95rem; }
+    .facts dt { font-family: var(--mono); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: .12rem; }
+    .facts dd { margin: 0; }
+    @media (max-width: 30rem) { .facts { grid-template-columns: minmax(0, 1fr); gap: 0; } .facts dd + dt { margin-top: .5rem; } }
+    .lede { font-style: italic; font-size: 1.1rem; }
+    /* Black bars: details left out on purpose. */
+    .redact { display: inline-block; vertical-align: -.12em; height: 1.05em; background: var(--ink); box-shadow: 0 0 0 1px #3a3633; border-radius: 1px; }
+    .redact.w4 { width: 2.6em; } .redact.w8 { width: 5.2em; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    /* Exhibit A: the log scrolls inside its own box on a phone, never the page. */
+    .exhibit { margin: 1rem 0; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); overflow: hidden; }
+    .exhibit-head { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem 1rem; border-bottom: 1px solid var(--border); font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .exhibit pre { margin: 0; padding: .9rem 1rem; overflow-x: auto; font-family: var(--mono); font-size: .8rem; line-height: 1.55; }
+    .exhibit .k { color: var(--muted); }
+    .exhibit .hi { color: var(--accent); }
+    /* Suspects: one card each. */
+    .suspects { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .9rem; counter-reset: s; }
+    .suspect { position: relative; padding: .9rem 1rem 1rem; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: .6rem; background: var(--surface); counter-increment: s; }
+    .suspect h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+    .suspect h3::before { content: "Suspect 0" counter(s); display: block; font-family: var(--mono); font-size: .72rem; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: .1rem; }
+    .suspect dl { margin: 0; }
+    .suspect dt { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-top: .55rem; }
+    .suspect dd { margin: .1rem 0 0; }
+    /* Standing orders: a copy block with a download next to it. */
+    .orders { margin: 1rem 0; padding: .9rem 1rem .9rem 2.6rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+    .orders li + li { margin-top: .35rem; }
+    .orders li::marker { font-family: var(--mono); color: var(--accent); }
+    .dl { display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; margin: 1rem 0; }
+    .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); color: var(--accent); font: inherit; text-decoration:none; cursor: pointer; }
+    .btn:hover, .btn:focus-visible { border-color: var(--accent); }
+    .unsolved { padding-left: 1.2rem; }
+    .unsolved li + li { margin-top: .35rem; }
+    .src { font-size: .9rem; color: var(--muted); }
+    footer { max-width:42rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size:.9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="crumb"><a href="/">Jakob Christensen</a> / Case Files</p>
+    <p class="label">Case #001</p>
+    <h1>A Study in Tokens</h1>
+    <p class="sum">Where one agent session's usage went, and the standing orders that came out of it.</p>
+
+    <dl class="facts">
+      <dt>Filed</dt><dd>2026-11-27 by Jakob Christensen</dd>
+      <dt>Scene</dt><dd>One Claude Code session, project <span class="redact w8" title="Redacted"><span class="sr">redacted</span></span></dd>
+      <dt>Loss</dt><dd>29.9 % of my usage in the 7 days up to its end, by my estimate</dd>
+      <dt>Assigned</dt><dd><a href="/skills/cheap-agents/">/cheap-agents</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/lanes/">/lanes</a>, <a href="/skills/measure-ui/">/measure-ui</a></dd>
+    </dl>
+
+    <h2><span class="label">Briefing</span>What happened</h2>
+    <p class="lede">Nobody broke in. The session did what it was told for 29 hours, and afterwards almost a third of a week's usage was gone.</p>
+    <p>I build games and tools with Claude Code and often run several sessions at once. In November one session coordinated a chain of building packages and started 91 helper agents along the way. Afterwards I went through its transcript files to see where the usage went.</p>
+    <p>The numbers come from those local files. They are estimates: I weight the token counts by the API's price ratios, which is not how the subscription bills. Black bars mark details left out on purpose.</p>
+
+    <h2><span class="label">Exhibit A</span>The evidence</h2>
+    <figure class="exhibit">
+      <figcaption class="exhibit-head"><span>evidence.log</span><span>measured 2026-11-27</span></figcaption>
+<pre><span class="k">source</span>    local Claude Code transcripts (.jsonl)
+<span class="k">scene</span>     session ce78b46b-<span class="redact w4" title="Redacted"><span class="sr">redacted</span></span>, project <span class="redact w8" title="Redacted"><span class="sr">redacted</span></span>
+<span class="k">time</span>      2026-11-20 14:41 to 2026-11-21 20:05 UTC (29.4 h)
+
+<span class="k">requests in the main conversation</span>       855
+<span class="k">context per request, median</span>         <span class="hi">132,233</span> tokens
+<span class="k">context per request, max</span>            167,355 tokens
+<span class="k">helper agents started</span>                    <span class="hi">91</span>
+
+<span class="k">estimated units*</span>                       169.0 M
+<span class="k">  main conversation (Opus)</span>              17.4 M    10 %
+<span class="k">  helpers on Sonnet</span>                    109.8 M    <span class="hi">65 %</span>
+<span class="k">  helpers on Opus</span>                       41.4 M    <span class="hi">24 %</span>
+<span class="k">  helpers on Haiku</span>                       0.4 M    &lt;1 %
+
+<span class="k">  reading the cache</span>                               <span class="hi">60 %</span>
+<span class="k">  writing the cache</span>                               24 %
+<span class="k">  output</span>                                          16 %
+
+<span class="k">share of all my units, 7 days up to the session's end</span>   <span class="hi">29.9 %</span>
+
+<span class="k">* units = input + 1.25 × cache write + 0.1 × cache read + 5 × output</span></pre>
+    </figure>
+    <p>Almost nothing went into writing answers. Three fifths went into reading the cache. Every request sends the whole conversation again, and the cache only makes that re-read cheaper, so the cost grows with the number of requests times the context size.</p>
+    <p>The helpers took 90 % of the session, and more than a quarter of their share went to helpers running on the most expensive model.</p>
+
+    <h2><span class="label">The suspects</span>Seven ways to burn usage</h2>
+    <ol class="suspects">
+      <li class="suspect">
+        <h3>The Opus Habit</h3>
+        <dl>
+          <dt>What it does</dt><dd>Every job runs on the biggest model, including searching, reading files and checking logs.</dd>
+          <dt>How to spot it</dt><dd>The top model shows up on work a small model does just as well. In Exhibit A, helpers on Opus took 41.4 M units.</dd>
+          <dt>Arrested by</dt><dd><a href="/skills/cheap-agents/">/cheap-agents</a>. Haiku for searching and reading, Sonnet at medium effort for building from a clear brief, the top model only for design and coordination.</dd>
+        </dl>
+      </li>
+      <li class="suspect">
+        <h3>The Context Hog</h3>
+        <dl>
+          <dt>What it does</dt><dd>The session keeps going long after the task has changed, so every request carries the whole old history.</dd>
+          <dt>How to spot it</dt><dd>A median context above 100k tokens. In Exhibit A it was 132k, on 855 requests.</dd>
+          <dt>Arrested by</dt><dd><a href="/skills/fresh/">/fresh</a>. At about 150k tokens, or at a natural break, it writes a handoff file and the next part starts in a new session.</dd>
+        </dl>
+      </li>
+      <li class="suspect">
+        <h3>The Cold Cache</h3>
+        <dl>
+          <dt>What it does</dt><dd>You step away, come back, and the next request has to write the whole context into the cache again. On a Claude subscription within plan usage, Claude Code keeps the main conversation's cache for one hour; subagents, compaction and everything else get five minutes. A model switch mid-task re-reads the whole conversation without the cache.</dd>
+          <dt>How to spot it</dt><dd><code>/usage</code> shows a "Prompt cache (main)" line with the hit ratio and misses.</dd>
+          <dt>Arrested by</dt><dd><a href="/skills/fresh/">/fresh</a> after a long pause on a large context, the model picked at the start of a session, and <code>/compact</code> only during work while the cache is warm. <code>/rewind</code> drops a dead end; <code>/clear</code> costs nothing.</dd>
+        </dl>
+        <p class="src">Source: <a href="https://code.claude.com/docs/en/prompt-caching">How Claude Code uses prompt caching</a>, read 2026-11-27.</p>
+      </li>
+      <li class="suspect">
+        <h3>The Poller</h3>
+        <dl>
+          <dt>What it does</dt><dd>The agent waits for a build or another session with sleep and a status check, again and again. Every check is a new request that re-reads the whole context.</dd>
+          <dt>How to spot it</dt><dd>Sleep in foreground shell commands, turns that only say "still waiting".</dd>
+          <dt>Arrested by</dt><dd>A standing order. Long commands run in the background, the agent ends its turn, and the notification wakes it. I enforce this with a small hook that blocks foreground loops with a sleep in them and single sleeps over five seconds. Across seven weeks of my transcripts it would have blocked 1,194 of 75,680 shell calls.</dd>
+        </dl>
+      </li>
+      <li class="suspect">
+        <h3>The Freeloaders</h3>
+        <dl>
+          <dt>What it does</dt><dd>Text that rides along in every single request: long rule files, memory, the tool lists of every connected MCP server, plugins.</dd>
+          <dt>How to spot it</dt><dd>Count the lines of your CLAUDE.md and memory files. Every line is sent with every request.</dd>
+          <dt>Arrested by</dt><dd>A standing order. Rule files stay short: a small index that is always loaded, and topic files read only when the topic comes up. Plugins and MCP servers you do not use stay off. Turning them on or off mid-task can invalidate the cache.</dd>
+        </dl>
+      </li>
+      <li class="suspect">
+        <h3>The Screenshot Hoarder</h3>
+        <dl>
+          <dt>What it does</dt><dd>The agent checks a page with one screenshot after another. Images are large, and the docs list piling up images as one of the things that break the cache.</dd>
+          <dt>How to spot it</dt><dd>A layout check that is a row of screenshots.</dd>
+          <dt>Arrested by</dt><dd><a href="/skills/measure-ui/">/measure-ui</a>. Sizes and positions as numbers from the running page, one screenshot at the end as proof.</dd>
+        </dl>
+      </li>
+      <li class="suspect">
+        <h3>The Swarm</h3>
+        <dl>
+          <dt>What it does</dt><dd>Many agents or sessions at once. Each one carries its own context. Parallel sessions in one repository also break each other's work, and the repair loops cost more requests.</dd>
+          <dt>How to spot it</dt><dd>More helpers than independent parts of the task; sessions fixing each other's merges. In Exhibit A, 91 helpers took 90 % of the session.</dd>
+          <dt>Arrested by</dt><dd><a href="/skills/cheap-agents/">/cheap-agents</a>, which hands out only independent parts and checks what comes back, and <a href="/skills/lanes/">/lanes</a>: one worktree and branch per session, one integration at a time.</dd>
+        </dl>
+      </li>
+    </ol>
+
+    <h2><span class="label">Standing orders</span>The rules that came out of it</h2>
+    <p>Copy these into your own rule file and change what does not fit your setup.</p>
+    <ol class="orders" id="orders">
+      <li>Give every job the cheapest model that does it well: Haiku for searching and reading, Sonnet at medium effort for building from a clear brief, the top model only for design and coordination.</li>
+      <li>Pick model and effort at the start of a session. A model switch mid-task re-reads the whole conversation without the cache.</li>
+      <li>Name the model before starting a helper agent, and ask before starting more than two.</li>
+      <li>Search yourself first. Send helpers only for the gaps, on the cheapest model, and have them report paths and line numbers instead of summaries.</li>
+      <li>At about 150k tokens of context, write a handoff file and continue in a fresh session.</li>
+      <li>Start each package of a task with several packages in its own fresh session.</li>
+      <li>After a break of more than an hour on a large context, start fresh from a handoff instead of resuming.</li>
+      <li>Compact only during work while the cache is warm, never right after a long pause. Use /rewind to drop a dead end. /clear costs nothing.</li>
+      <li>Never poll. Run long commands in the background, end the turn, and let the notification wake the session.</li>
+      <li>Keep rule files short: an index that is always loaded, topic files read only when the topic comes up.</li>
+      <li>Turn off plugins and MCP servers you do not use, and do not switch them mid-task.</li>
+      <li>Run only the tests that reach the changed files. Send long output to a log file and read the part you need.</li>
+      <li>Check layouts with measured numbers instead of screenshots.</li>
+      <li>Give every parallel session its own worktree and branch, and integrate one branch at a time.</li>
+      <li>Make routine decisions yourself. Every question costs another round trip with the whole context.</li>
+      <li>Check the cache hit rate with /usage, and report costs as estimates, never as billing.</li>
+    </ol>
+    <p class="dl">
+      <button class="btn" type="button" id="copy">Copy the orders</button>
+      <a class="btn" href="/case-files/a-study-in-tokens.md" download="a-study-in-tokens.md"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the case file (MD)</a>
+    </p>
+
+    <h2><span class="label">Forensics</span>How I measured</h2>
+    <p>The numbers come from the transcript files Claude Code keeps for every session in <code>~/.claude/projects</code>: one .jsonl file for the main conversation and one per helper agent. Every answer there carries its token counts: input, cache write, cache read and output.</p>
+    <p>A short script counts each request once, adds the counts per model and weights them by the price ratios in the footnote of Exhibit A. The hook count comes from running the hook's own check over every shell call in the main transcripts from 2026-10-07 to 2026-11-27.</p>
+
+    <h2><span class="label">Unsolved</span>What this file does not prove</h2>
+    <ul class="unsolved">
+      <li>I do not know how the weekly limit weighs each kind of token. The units use API price ratios as a stand-in.</li>
+      <li>The weight 1.25 for cache writes is the five-minute rate. A one-hour cache write costs more, so the main conversation's share is probably a little too low.</li>
+      <li>The 7-day window ends with the session. It is not the subscription's own week.</li>
+      <li>This is one session. The order of the suspects is my judgement, not a measurement.</li>
+      <li>I have not measured what the same work costs with the standing orders in place.</li>
+    </ul>
+  </main>
+  <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
+  <script>
+    (function () {
+      var b = document.getElementById("copy");
+      b.addEventListener("click", function () {
+        var items = document.querySelectorAll("#orders li");
+        var text = Array.prototype.map.call(items, function (li, i) { return (i + 1) + ". " + li.textContent.trim(); }).join("\n");
+        try {
+          navigator.clipboard.writeText(text).then(function () { b.textContent = "Copied"; }, function () { b.textContent = "Copy failed"; });
+        } catch (e) { b.textContent = "Copy failed"; }
+        setTimeout(function () { b.textContent = "Copy the orders"; }, 2000);
+      });
+    })();
+  </script>
+</body>
+</html>

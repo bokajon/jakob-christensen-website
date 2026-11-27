@@ -28,6 +28,7 @@
     h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); margin:0 0 .25rem; letter-spacing:-.02em; }
     h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
     .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
+    .case { margin: -0.75rem 0 1.5rem; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
     .dl { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin: 1.5rem 0; }
     .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); text-decoration:none; }
     .btn:hover { border-color: var(--accent); }
@@ -43,6 +44,7 @@
     <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
     <h1>/fresh</h1>
     <p class="sum">Spots when a session gets too long and hands the work to a fresh one</p>
+    <p class="case">Assigned to <a href="/case-files/a-study-in-tokens/">Case #001: A Study in Tokens</a></p>
     <p>The longer a session runs, the more context piles up, and the slower, costlier and less precise the agent gets. <strong>This skill carries your work over to a fresh agent session at a natural break, like a long conversation, a long pause, a new topic or a finished task.</strong></p>
     <p>It writes a summary of the work so far, recommends a model and effort for the next session and offers to start it. Four of its rules for the summary come from <a href="https://www.aihero.dev/" target="_blank" rel="noopener"><strong>Matt Pocock</strong></a>'s fantastic <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener"><code>/handoff</code></a> skill.</p>
     <p>It also works the other way round. When you continue from a handoff file, or after a crash or stop, it first checks the real state and lists what differs.</p>
@@ -60,9 +62,9 @@
       <li><a href="/skills/cheap-agents/">/cheap-agents</a> - Decides if a helper agent is worth it, and which model is good enough</li>
       <li><a href="/skills/lanes/">/lanes</a> - Keeps agent sessions from overwriting each other's work in one repo</li>
       <li><a href="/skills/now-and-then/">/now-and-then</a> - Remembers decisions and open points, so every session knows them</li>
-      <li><a href="/skills/am-i-done/">/am-i-done</a> - Checks whether the whole task is finished before you close the chat</li>
       <li><a href="/skills/touch-grass/">/touch-grass</a> - Works through your plan alone while you are away, then reports back</li>
       <li><a href="/skills/cold-case/">/cold-case</a> - Collects every question your sessions are waiting on into clickable boxes</li>
+      <li><a href="/skills/am-i-done/">/am-i-done</a> - Checks whether the whole task is finished before you close the chat</li>
       <li><a href="/skills/workaround/">/workaround</a> - Finds another route when the direct one is blocked</li>
       <li><a href="/skills/reroll/">/reroll</a> - Asks again in a new chat that never saw the first answer</li>
       <li><a href="/skills/unrobot/">/unrobot</a> - Makes a text read as if a person wrote it</li>

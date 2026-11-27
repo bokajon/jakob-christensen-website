@@ -28,6 +28,7 @@
     h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); margin:0 0 .25rem; letter-spacing:-.02em; }
     h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
     .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
+    .case { margin: -0.75rem 0 1.5rem; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
     .dl { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin: 1.5rem 0; }
     .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); text-decoration:none; }
     .btn:hover { border-color: var(--accent); }
@@ -43,6 +44,7 @@
     <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
     <h1>/cheap-agents</h1>
     <p class="sum">Decides if a helper agent is worth it, and which model is good enough</p>
+    <p class="case">Assigned to <a href="/case-files/a-study-in-tokens/">Case #001: A Study in Tokens</a></p>
     <p>Helper agents cost extra tokens, and someone has to check what they report. <strong>This skill makes the agent decide whether a helper is worth it at all, and pick the cheapest model that does the job well.</strong></p>
     <p>If you did not ask for helpers, or it wants more than two, it first names the number, the models and a rough cost, and waits for your yes. It checks every report against the real files.</p>
     <p>Start it with <code>/cheap-agents</code>, or ask your agent to use helpers.</p>
@@ -59,9 +61,9 @@
       <li><a href="/skills/lanes/">/lanes</a> - Keeps agent sessions from overwriting each other's work in one repo</li>
       <li><a href="/skills/fresh/">/fresh</a> - Spots when a session gets too long and hands the work to a fresh one</li>
       <li><a href="/skills/now-and-then/">/now-and-then</a> - Remembers decisions and open points, so every session knows them</li>
-      <li><a href="/skills/am-i-done/">/am-i-done</a> - Checks whether the whole task is finished before you close the chat</li>
       <li><a href="/skills/touch-grass/">/touch-grass</a> - Works through your plan alone while you are away, then reports back</li>
       <li><a href="/skills/cold-case/">/cold-case</a> - Collects every question your sessions are waiting on into clickable boxes</li>
+      <li><a href="/skills/am-i-done/">/am-i-done</a> - Checks whether the whole task is finished before you close the chat</li>
       <li><a href="/skills/workaround/">/workaround</a> - Finds another route when the direct one is blocked</li>
       <li><a href="/skills/reroll/">/reroll</a> - Asks again in a new chat that never saw the first answer</li>
       <li><a href="/skills/unrobot/">/unrobot</a> - Makes a text read as if a person wrote it</li>

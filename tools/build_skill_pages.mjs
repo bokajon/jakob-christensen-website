@@ -33,6 +33,16 @@ function metaDesc(sum) {
   return s.length > 160 ? s.slice(0, 157) + "..." : s;
 }
 
+// Case files: hand-written pages under public/case-files/. Each names the skills assigned to it,
+// and those skill pages get an "Assigned to" line.
+const CASES = [
+  { no: "001", title: "A Study in Tokens", slug: "a-study-in-tokens", sum: "Where one agent session's usage went, and the standing orders that came out of it", skills: ["cheap-agents", "fresh", "lanes", "measure-ui"] },
+];
+const assigned = (name) =>
+  CASES.filter((c) => c.skills.includes(name))
+    .map((c) => `<p class="case">Assigned to <a href="/case-files/${c.slug}/">Case #${c.no}: ${esc(c.title)}</a></p>`)
+    .join("\n    ");
+
 const css = fs.readFileSync(path.join(root, "tools", "skill-page.css"), "utf8");
 const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg>';
 
@@ -81,7 +91,7 @@ ${css}
   <main>
     <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
     <h1>/${esc(s.name)}</h1>
-    <p class="sum">${esc(s.sum)}</p>
+    <p class="sum">${esc(s.sum)}</p>${assigned(s.name) ? "\n    " + assigned(s.name) : ""}
     ${s.descs.map((d) => `<p>${d}</p>`).join("\n    ")}
     <p class="dl">
       <a class="btn" href="/${dlPath}" download>${dlIcon} Download ${s.dl.endsWith(".zip") ? "ZIP" : "SKILL.md"}</a>
@@ -117,7 +127,7 @@ for (const s of skills) {
 if (added) fs.writeFileSync(path.join(pub, "index.html"), home);
 
 // Sitemap
-const urls = [{ loc: ORIGIN + "/", pri: "1.0" }, ...skills.map((s) => ({ loc: `${ORIGIN}/skills/${s.name}/`, pri: "0.7" }))];
+const urls = [{ loc: ORIGIN + "/", pri: "1.0" }, ...skills.map((s) => ({ loc: `${ORIGIN}/skills/${s.name}/`, pri: "0.7" })), ...CASES.map((c) => ({ loc: `${ORIGIN}/case-files/${c.slug}/`, pri: "0.7" }))];
 fs.writeFileSync(
   path.join(pub, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
@@ -130,6 +140,8 @@ fs.writeFileSync(
   path.join(pub, "llms.txt"),
   `# Jakob Christensen\n\n> Tools, toys and tinkering: free agent skills for Claude Code and other AI agents, teaching tools for visual effects, and a game in the making.\n\n## Agent skills\n\n` +
     skills.map((s) => `- [/${s.name}](${ORIGIN}/skills/${s.name}/): ${s.sum}`).join("\n") +
+    `\n\n## Case files\n\n` +
+    CASES.map((c) => `- [Case #${c.no}: ${c.title}](${ORIGIN}/case-files/${c.slug}/): ${c.sum}`).join("\n") +
     `\n\n## Optional\n\n- [Home](${ORIGIN}/): overview of all projects\n`
 );
 console.log(`${skills.length} skills, homepage links added: ${added}`);

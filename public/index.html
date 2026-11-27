@@ -175,7 +175,7 @@
     a.card[href^="http"]:hover .link::after, a.card[href^="http"]:focus-visible .link::after { transform: translate(2px, -2px); }
     .coming { padding: 0.14rem 0.7rem; border: 1px solid var(--border-strong); border-radius: 999px; color: var(--muted); white-space: nowrap; }
     .install { margin: 0 0 0.4rem; font-style: italic; color: var(--muted); text-wrap: balance; }
-    .desc, .install { margin-left: 1.1rem; }    /* The four groups start closed and open on their own, several can be open at once (Jakob, 2026-11-25). */
+    .desc, .install { margin-left: 1.1rem; }    /* The groups start closed and open on their own, several can be open at once (Jakob, 2026-11-25). */
     .group { margin: 0 -0.65rem; padding: 0 0.65rem; }
     /* A closed group head sits centred between its two lines (measured, 2026-11-26): the -0.6rem cancels the card's flex gap, the last group reaches into the card padding, and the head's bottom padding is 0.06rem larger because the caps sit 1px high in their line box. */
     .group + .group { margin-top: -0.6rem; }
@@ -604,6 +604,26 @@
             </li>
           </ul>
           </details>
+          <details class="group" data-unit="case">
+          <summary class="group-head">
+            <h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 18V9a1.5 1.5 0 0 0-1.5-1.5h-7.2L10.5 5H4.5A1.5 1.5 0 0 0 3 6.5z"/><path d="M3 10.5h18"/></svg><span>Case Files</span></h3>
+            <span class="group-meta"><span class="group-count"></span><span class="group-sign" aria-hidden="true"></span></span>
+          </summary>
+          <ul class="skills">
+            <li>
+              <details>
+              <summary class="skill-head">
+                <h4>Case #001</h4>
+                <a class="download" href="case-files/a-study-in-tokens.md" download="a-study-in-tokens.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
+                <span class="skill-sum">A Study in Tokens: where one agent session's usage went</span>
+              </summary>
+              <p class="skill-desc">One of my agent sessions used almost a third of a week's usage in 29 hours. <strong>This case file shows where it went, measured from the session's own transcripts, names seven common ways agents burn usage and which skills stop them, and ends with 16 standing orders you can copy.</strong></p>
+              <p class="skill-desc">The numbers are estimates in weighted tokens, not billing. Private details are blacked out.</p>
+              <p class="skill-desc skill-more"><a href="case-files/a-study-in-tokens/" aria-label="Open Case #001: A Study in Tokens">Open the case file →</a></p>
+              </details>
+            </li>
+          </ul>
+          </details>
         </div>
       </li>
       <li>
@@ -744,7 +764,8 @@
       skills.forEach(function (d) { bind(d, skills); });
       groups.forEach(function (g) {
         var n = g.querySelectorAll("ul.skills > li").length;
-        g.querySelector(".group-count").textContent = n + (n === 1 ? " skill" : " skills");
+        var unit = g.dataset.unit || "skill";
+        g.querySelector(".group-count").textContent = n + " " + unit + (n === 1 ? "" : "s");
         bind(g, []);
       });
     })();
