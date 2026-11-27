@@ -36,7 +36,7 @@ function metaDesc(sum) {
 // Case files: hand-written pages under public/case-files/. Each names the skills assigned to it,
 // and those skill pages get an "Assigned to" line.
 const CASES = [
-  { no: "001", title: "A Study in Tokens", slug: "a-study-in-tokens", sum: "Where one agent session's usage went, and the standing orders that came out of it", skills: ["cheap-agents", "fresh", "lanes", "measure-ui"] },
+  { no: "001", title: "A Study in Tokens", slug: "a-study-in-tokens", sum: "Where one agent session's usage went, and the rules that came out of it", skills: ["cheap-agents", "fresh", "lanes", "measure-ui"] },
 ];
 const assigned = (name) =>
   CASES.filter((c) => c.skills.includes(name))
