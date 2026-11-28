@@ -14,7 +14,7 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root, created only
 
 ## Niagara Workshop
 
-`public/niagara-workshop/` is build output of `D:~Niagara-Werkstatt`: change it there, then run `node scripts/publish.mjs <website worktree>`, stage with `git add -A -- public/niagara-workshop` (asset names change), commit and integrate as below.
+`public/niagara-workshop/` is build output of `D:\Niagara-Werkstatt`: change it there, then run `node scripts/publish.mjs <website worktree>`, stage with `git add -A -- public/niagara-workshop` (asset names change), commit and integrate as below.
 
 ## Deploy
 
