@@ -29,7 +29,7 @@
 
 ## Guides
 
-- [Case #001: A Study in Tokens](https://jakobchristensen.com/case-files/a-study-in-tokens/): Seven suspects, one session, 91 agents, and the rules that came out of it
+- [Case #001: A Study in Tokens](https://jakobchristensen.com/case-files/a-study-in-tokens/): One session, seven suspects, 91 agents, and the rules that came out of it
 
 ## Optional
 

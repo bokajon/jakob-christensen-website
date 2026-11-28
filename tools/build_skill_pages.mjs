@@ -36,7 +36,7 @@ function metaDesc(sum) {
 // Guides: hand-written pages under public/case-files/. Each names the skills assigned to it,
 // and those skill pages get a "Featured in" line.
 const CASES = [
-  { no: "001", title: "A Study in Tokens", slug: "a-study-in-tokens", sum: "Seven suspects, one session, 91 agents, and the rules that came out of it", skills: ["cheap-agents", "fresh", "lanes", "measure-ui"] },
+  { no: "001", title: "A Study in Tokens", slug: "a-study-in-tokens", sum: "One session, seven suspects, 91 agents, and the rules that came out of it", skills: ["cheap-agents", "fresh", "lanes", "measure-ui"] },
 ];
 const assigned = (name) =>
   CASES.filter((c) => c.skills.includes(name))
