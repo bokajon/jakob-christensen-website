@@ -12,6 +12,10 @@ The five default roles (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-
 
 Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root, created only when a term or decision gets settled. See `docs/agents/domain.md`.
 
+## Niagara Workshop
+
+`public/niagara-workshop/` is build output of `D:~Niagara-Werkstatt`: change it there, then run `node scripts/publish.mjs <website worktree>`, stage with `git add -A -- public/niagara-workshop` (asset names change), commit and integrate as below.
+
 ## Deploy
 
 Small changes to the site (CSS, text, one page) that land on `main` are deployed at once after integration with `npx wrangler deploy`, without asking. Save the log to `D:\Temp`. Larger changes wait for Jakob's word. This also holds when Jakob is away (touch-grass): after a green check, with the undo command (previous version redeploy) in the log and the live file's SHA-256 compared with the repo file; push and publishing stay skipped.
