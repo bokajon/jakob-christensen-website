@@ -146,7 +146,7 @@
     <div class="tw"><table class="wide">
       <tbody>
         <tr><th scope="row">Cache lifetime</th><td><code>promptCacheTtl</code> (main conversation) and <code>subagentPromptCacheTtl</code> (everything else), each <code>5m</code> or <span class="nw"><code>1h</code>,</span> Claude Code v2.1.242 or later.</td></tr>
-        <tr><th scope="row">Silent drop to 5 min</th><td>Once usage credits are drawn, the main conversation drops to 5 minutes unless <code>promptCacheTtl</code> is <span class="nw"><code>"1h"</code>.</span></td></tr>
+        <tr><th scope="row">Silent drop to 5 min</th><td>Once usage credits are drawn, the main conversation drops to 5 minutes unless <code>promptCacheTtl</code> <span class="nw">is <code>"1h"</code>.</span></td></tr>
         <tr><th scope="row">Cache breakers that look free</th><td>Switching fast mode, enabling or disabling a plugin, denying a whole tool, updating Claude Code.</td></tr>
         <tr><th scope="row">/usage</th><td>Breaks usage down by skills, subagents, plugins and MCP servers.</td></tr>
         <tr><th scope="row">Idle usage</th><td>Messages from other sessions (<code>crossSessionInbound</code> set to <span class="nw"><code>"hold"</code>)</span> and goal check-ins (at most 3 per goal).</td></tr>
