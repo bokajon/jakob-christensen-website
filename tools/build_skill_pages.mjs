@@ -37,6 +37,7 @@ function metaDesc(sum) {
 // and those skill pages get a "Featured in" line.
 const CASES = [
   { no: "001", title: "A Study in Tokens", slug: "a-study-in-tokens", sum: "14 Rules to reduce Claude Code Usage", skills: ["cheap-agents", "fresh", "lanes", "measure-ui"] },
+  { no: "002", title: "A Study in Waiting", slug: "rules-for-faster-sessions", sum: "9 Rules to speed up Claude Code Sessions", skills: [] },
 ];
 const assigned = (name) =>
   CASES.filter((c) => c.skills.includes(name))
@@ -140,7 +141,7 @@ fs.writeFileSync(
   path.join(pub, "llms.txt"),
   `# Jakob Christensen\n\n> Tools, toys and tinkering: free agent skills for Claude Code and other AI agents, teaching tools for visual effects, and a game in the making.\n\n## Agent skills\n\n` +
     skills.map((s) => `- [/${s.name}](${ORIGIN}/skills/${s.name}/): ${s.sum}`).join("\n") +
-    `\n\n## Guides\n\n` +
+    `\n\n## Cases\n\n` +
     CASES.map((c) => `- [Case #${c.no}: ${c.title}](${ORIGIN}/case-files/${c.slug}/): ${c.sum}`).join("\n") +
     `\n\n## Optional\n\n- [Home](${ORIGIN}/): overview of all projects\n`
 );

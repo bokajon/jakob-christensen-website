@@ -1,6 +1,6 @@
 # 9 Rules to speed up Claude Code Sessions
 
-2026-11-29 · Jakob Christensen · DRAFT, not published
+2026-11-29 · Jakob Christensen
 
 Most of the time in my sessions goes to two things: the agent working, and the agent waiting for me. Half and half, measured below.
 
@@ -67,4 +67,5 @@ Week by week the median agent time per turn fell from 73 s (week 43) to 41 s (we
 
 ## Sources
 
-- Claude Code settings and hooks (background commands, notifications): not yet linked, to be added before publishing.
+- [Interactive mode: Background Bash commands](https://code.claude.com/docs/en/interactive-mode#background-bash-commands)
+- [Tools reference](https://code.claude.com/docs/en/tools-reference), `run_in_background` and the time limit for background commands
