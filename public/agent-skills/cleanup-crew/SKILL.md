@@ -1,8 +1,8 @@
 ---
 name: cleanup-crew
 license: MIT
-description: Runs the whole tidy-up in one fixed order by conducting seven single skills - strays, attic, tidy-sessions, tidy-worktrees, sweep (junk table and old handoffs only), cold-case, case-closed. Reads everything first, then asks its questions bundled. Use with /cleanup-crew, or when the user asks to clean up everything at once. Modes "show only" (changes nothing) and away mode. Not a replacement for the single skills and not for one clean-up alone.
-compatibility: Claude desktop app (Code tab) for the session steps, git for the repository steps, Windows PowerShell 5.1 for the sweep step. Needs the seven single skills installed.
+description: Runs the whole tidy-up in one fixed order by conducting six single skills - strays, attic, tidy-sessions, tidy-worktrees (a second time after the questions), cold-case, case-closed. Reads everything first, then asks its questions bundled. Use with /cleanup-crew, or when the user asks to clean up everything at once. Modes "show only" (changes nothing) and away mode. Not a replacement for the single skills and not for one clean-up alone.
+compatibility: Claude desktop app (Code tab) for the session steps, git for the repository steps. Needs the six single skills installed.
 metadata:
   author: "Jakob Christensen"
   source: "https://jakobchristensen.com"
@@ -10,7 +10,7 @@ metadata:
 
 # Cleanup crew
 
-Conductor, not a copy: every rule lives in the single skill's own SKILL.md. For each step below, read that file's named part (not the whole skill, never load all seven in one go) and follow it, except where this file says otherwise. A single skill missing: skip its step and say so in one line of the report.
+Conductor, not a copy: every rule lives in the single skill's own SKILL.md. For each step below, read that file's named part (not the whole skill, never load all six in one go) and follow it, except where this file says otherwise. A single skill missing: skip its step and say so in one line of the report.
 
 Skill folders: where your agent keeps its skills, `<skills folder>/<name>/SKILL.md`. Keep a state file (`cleanup-crew-state-<date>.md` in a scratch folder outside the repositories) and append each step's result, so a handover mid-run starts from the file.
 
@@ -43,13 +43,13 @@ Read `tidy-worktrees` steps 1 to 5, once per repo from step 1, and only for work
 
 If the app offers a worktree clean-up tool (30/60/90 days inactive, sessions and branches stay), use it only with its own approval card, never with uncommitted changes or session deletion included. Kept worktrees of archived sessions with uncommitted changes are reported only, never discarded without the user's explicit word.
 
-## Step 6: sweep (fast part)
+## Step 6: one box
 
-Read `sweep` "Steps: junk" 1 to 3 and, if present, its "old handoffs" section. Dry run only here. If a row covers a folder that may hold results the user keeps (for example a temp folder with images or audio), show it separately with the count of media files older than 3 days; it is not part of the yes without the user's word.
+One box (max 4 questions), each option with pro, con and recommendation: `git worktree prune` for prunable entries, the 4b sessions of `tidy-sessions`, optional step 5. A yes runs the matching command from the single skill. In away or show-only mode: no box, everything goes to the report.
 
-## Step 7: one box
+## Step 7: tidy-worktrees again
 
-One box (max 4 questions), each option with pro, con and recommendation: junk rows marked DELETE, old handoffs, `git worktree prune` for prunable entries, the 4b sessions of `tidy-sessions`, optional step 5. A yes runs the matching command from the single skill. In away or show-only mode: no box, everything goes to the report.
+Only if the 4b answers archived sessions: run step 4 once more, for the worktrees of exactly those sessions. Otherwise skip it with one line in the report.
 
 ## Step 8: cold-case
 
