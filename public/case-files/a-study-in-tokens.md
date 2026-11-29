@@ -29,9 +29,9 @@ Claude Code eats a subscription limit fast, and most of it goes to a handful of 
 6. Turn off unused MCP servers (connections to external tools; see fix 5).
 7. Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only).
 
-## What people assume
+## Claims checked
 
-| Assumption | Documented or measured |
+| Claim | Documented or measured |
 | --- | --- |
 | Helper agents save usage. | Each helper has its own context. In my session, 91 helpers made 83 % of the usage. |
 | /compact always saves. | It reads the whole conversation: cheap while the cache is warm, full price once it expired. |
@@ -86,7 +86,7 @@ Skill: /measure-ui (https://jakobchristensen.com/skills/measure-ui/) checks a pa
 
 Skills: /lanes (https://jakobchristensen.com/skills/lanes/) gives each parallel session its own worktree and branch; /cheap-agents (https://jakobchristensen.com/skills/cheap-agents/) keeps the number and size of helpers down.
 
-## Settings most people miss
+## Settings worth knowing
 
 | Setting | What it does |
 | --- | --- |
