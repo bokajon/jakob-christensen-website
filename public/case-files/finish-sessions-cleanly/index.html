@@ -55,6 +55,7 @@
     .notes { font-size: .85rem; padding-left: 1.2rem; }
     .formula { margin: 1.25rem 0 1.5rem; padding: 1rem 1.1rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: .6rem; background: var(--surface); font-size: clamp(1.15rem, 4.5vw, 1.45rem); line-height: 1.35; color: var(--fg); font-weight: 600; }
     .formula small { display: block; margin-top: .4rem; font-size: .9rem; font-weight: 400; color: var(--muted); }
+    .formula .label { display: block; margin-bottom: .35rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
     .fig { margin: 1rem 0 1.5rem; padding: 0; }
     .fig h3 { margin-top: 1rem; }
     .bar { display: flex; height: 1.6rem; border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; margin: .4rem 0 .5rem; }
@@ -83,7 +84,7 @@
     <h1>9 Rules to finish Claude Code sessions cleanly</h1>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/strays/">/strays</a>, <a href="/skills/am-i-done/">/am-i-done</a>, <a href="/skills/case-closed/">/case-closed</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/lanes/">/lanes</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/tidy-sessions/">/tidy-sessions</a>, <a href="/skills/attic/">/attic</a></p>
 
-    <p class="formula">A session is done when its work is committed, merged, pushed, and nothing waits for me.<small>"Done" means all four. An agent that says "done" after the first one leaves the rest for you to find later.</small></p>
+    <p class="formula"><span class="label">Rule of thumb</span>A session is done when its work is committed, merged, pushed, and nothing waits for me.<small>"Done" means all four. An agent that says "done" after the first one leaves the rest for you to find later.</small></p>
     <p class="terms"><strong>Terms:</strong> <em>Default branch</em>: main, or whatever your repository calls it. <em>Worktree</em>: a second folder of the same repository with its own branch, so parallel sessions do not collide. <em>Remote</em>: the server copy, for example on GitHub. <em>Handoff note</em>: a note the session leaves for the next one.</p>
 
     <h2>Rules</h2>
