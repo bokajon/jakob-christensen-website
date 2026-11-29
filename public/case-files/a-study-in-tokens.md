@@ -1,4 +1,4 @@
-# 14 ways to cut your Claude Code usage
+# 14 Ways to cut Claude Code Usage
 
 2026-11-27 · Jakob Christensen · Online: https://jakobchristensen.com/case-files/a-study-in-tokens/
 

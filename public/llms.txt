@@ -29,7 +29,7 @@
 
 ## Cases
 
-- [Case #001: A Study in Tokens](https://jakobchristensen.com/case-files/a-study-in-tokens/): 14 ways to cut your Claude Code usage
+- [Case #001: A Study in Tokens](https://jakobchristensen.com/case-files/a-study-in-tokens/): 14 Ways to cut Claude Code Usage
 
 ## Optional
 
