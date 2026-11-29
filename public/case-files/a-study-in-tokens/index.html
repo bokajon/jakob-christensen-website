@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rules to reduce Claude Code usage | Jakob Christensen</title>
+  <title>14 ways to cut your Claude Code usage | Jakob Christensen</title>
   <meta name="description" content="Where one Claude Code session's usage went, measured from its own transcripts, and rules for using fewer tokens with AI agents.">
   <link rel="canonical" href="https://jakobchristensen.com/case-files/a-study-in-tokens/">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121110">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://jakobchristensen.com/case-files/a-study-in-tokens/">
-  <meta property="og:title" content="Rules to reduce Claude Code usage">
+  <meta property="og:title" content="14 ways to cut your Claude Code usage">
   <meta property="og:description" content="Where one Claude Code session's usage went, and rules for using less.">
   <meta property="og:image" content="https://jakobchristensen.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Rules to reduce Claude Code usage","description":"Where one Claude Code session's usage went, and rules for using less.","datePublished":"2026-11-27","url":"https://jakobchristensen.com/case-files/a-study-in-tokens/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"14 ways to cut your Claude Code usage","description":"Where one Claude Code session's usage went, and rules for using less.","datePublished":"2026-11-27","url":"https://jakobchristensen.com/case-files/a-study-in-tokens/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#f2c14e; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     * { box-sizing: border-box; }
@@ -65,6 +65,7 @@
     .sw.s0 { background: var(--bg); }
     .cap, .fine { color: var(--muted); font-size: .85rem; margin: .4rem 0 0; }
     .fixes { display: grid; grid-template-columns: 1fr; gap: .75rem; margin: .75rem 0; }
+    @media (min-width: 40rem) { .fixes { grid-template-columns: 1fr 1fr; } }
     .fix { border: 1px solid var(--border); border-radius: .6rem; padding: .8rem 1rem; background: var(--surface); }
     .fix .n { display: block; font-size: 1.8rem; font-weight: 700; line-height: 1; color: var(--accent); }
     .fix h3 { margin: .3rem 0 .3rem; }
@@ -77,8 +78,7 @@
 <body>
   <main>
     <p class="crumb"><a href="/">Jakob Christensen</a> / Case Files</p>
-    <h1>Rules to reduce Claude Code usage</h1>
-    <p class="sum">With one long measured session as an example.</p>
+    <h1>14 ways to cut your Claude Code usage</h1>
     <p class="meta">2026-11-27 · Jakob Christensen</p>
 
     <p>Claude Code eats a subscription limit fast, and most of it goes to a handful of habits.</p>

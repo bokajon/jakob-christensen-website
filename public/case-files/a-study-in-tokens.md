@@ -1,6 +1,4 @@
-# Rules to reduce Claude Code usage
-
-With one long measured session as an example.
+# 14 ways to cut your Claude Code usage
 
 2026-11-27 · Jakob Christensen · Online: https://jakobchristensen.com/case-files/a-study-in-tokens/
 
