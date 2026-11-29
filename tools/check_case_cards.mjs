@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const pub = join(dirname(fileURLToPath(import.meta.url)), "..", "public");
 const home = readFileSync(join(pub, "index.html"), "utf8");
-const groups = ["For the agent's rule file", "For you"];
+const groups = ["Rules for your agent (paste into CLAUDE.md or AGENTS.md)", "Habits for you (an agent cannot do these)"];
 let errors = 0;
 const fail = (msg) => { console.error("FAIL: " + msg); errors++; };
 
