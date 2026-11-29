@@ -1,4 +1,4 @@
-# 14 Ways to reduce Claude Code Usage
+# 14 Rules to reduce Claude Code Usage
 
 2026-11-27 · Jakob Christensen · Online: https://jakobchristensen.com/case-files/a-study-in-tokens/
 
