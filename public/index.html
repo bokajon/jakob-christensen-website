@@ -161,18 +161,21 @@
     .card.is-soon { cursor: default; background: transparent; border-style: dashed; border-color: var(--border-strong); box-shadow: none; }
     .card-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.3rem 1.25rem; }
     /* The nudge puts the glyph tops of the link level with the heading's (Jakob, b795787). */
-    .card-head .link { margin-top: var(--link-nudge); }
+    .card-head .link { margin-top: calc(var(--link-nudge) - 0.14rem - 1px); }
     .card-head .coming { margin-top: calc(var(--link-nudge) - 0.14rem - 1px); }
     .card h2 { margin: 0; font-family: var(--f-display); font-weight: var(--w-title); font-size: 1.25rem; line-height: 1.25; letter-spacing: var(--ls-title); text-wrap: balance; }
     .nowrap { white-space: nowrap; }
     .desc { margin: 0; color: var(--muted); flex: 1; }
     .desc, .install, .skill-desc { font-size: 1rem; text-wrap: pretty; }
     .link, .coming { font-size: 0.82rem; font-weight: 400; line-height: 1.3; text-align: right; }
-    .link { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--muted); overflow-wrap: anywhere; transition: color 0.2s; }
+    /* The address sits in a pill like "Coming soon", so it reads as a label and not as body text (Jakob, 2026-11-29). */
+    .link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.14rem 0.7rem; border: 1px solid var(--border-strong); border-radius: 999px; color: var(--muted); overflow-wrap: anywhere; transition: color 0.2s, border-color 0.2s; }
     /* Arrow after the address: right for a page on this site, up-right for one that leaves it. */
     .link::after { content: ""; flex: none; width: 0.82em; height: 0.82em; background: var(--accent); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16m0 0l-6-6m6 6l-6 6'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16m0 0l-6-6m6 6l-6 6'/%3E%3C/svg%3E") center / contain no-repeat; transition: transform 0.2s; }
     a.card[href^="http"] .link::after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18L18 6m0 0H8m10 0v10'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18L18 6m0 0H8m10 0v10'/%3E%3C/svg%3E"); }
-    a.card:hover .link, a.card:focus-visible .link { color: var(--accent); }
+    a.card:hover .link, a.card:focus-visible .link { color: var(--accent); border-color: var(--accent-soft); }
+    /* Narrow phones: a little smaller, so the longest address still fits the pill on one line at 375 px. */
+    @media (max-width: 30rem) { .link { padding-inline: 0.5rem; font-size: 0.78rem; } }
     a.card:hover .link::after, a.card:focus-visible .link::after { transform: translateX(3px); }
     a.card[href^="http"]:hover .link::after, a.card[href^="http"]:focus-visible .link::after { transform: translate(2px, -2px); }
     .coming { padding: 0.14rem 0.7rem; border: 1px solid var(--border-strong); border-radius: 999px; color: var(--muted); white-space: nowrap; }
@@ -680,7 +683,7 @@
       <li>
         <a class="card" href="https://choirtool.com">
           <div class="card-head">
-            <h2>Choir · Critique Orchestrator</h2>
+            <h2>Choir&nbsp;&nbsp;·&nbsp;&nbsp;Critique Orchestrator</h2>
             <span class="link">choirtool.com</span>
           </div>
           <p class="desc">A tool for getting feedback on a concept from many sides, using an AI like Claude or ChatGPT. It writes the prompts, and a simulated persona plays each side, so the feedback is varied and detailed.</p>
