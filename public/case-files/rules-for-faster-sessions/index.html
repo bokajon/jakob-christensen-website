@@ -108,7 +108,8 @@ footer{text-align:right}
       <li>Collect small wishes into one package, and run the slow gates once per package, not after every change.</li>
     </ol>
 
-    <h2>Claims checked</h2>
+    <details>
+      <summary>Claims checked</summary>
     <div class="tw"><table class="wide">
       <thead><tr><th>Claim</th><th>Measured</th></tr></thead>
       <tbody>
@@ -118,6 +119,7 @@ footer{text-align:right}
       </tbody>
     </table></div>
     <p>Week by week the median agent time per back-and-forth fell from 73 s (week 43) to 41 s (week 48). I did not check why; the kind of work changed over the same weeks.</p>
+    </details>
 
     <details class="terms"><summary>Terms (6)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Back-and-forth</dt><dd>I send a message, the agent works, it replies.</dd></div><div><dt>Check</dt><dd>the project's test, lint and build run.</dd></div><div><dt>Related tests</dt><dd>only the tests that cover the files you changed.</dd></div><div><dt>Background command</dt><dd>a command that runs on its own while the session waits for its notification.</dd></div><div><dt>Worktree</dt><dd>a second folder of the same repository with its own branch, so parallel sessions do not collide.</dd></div></dl></details>
 
