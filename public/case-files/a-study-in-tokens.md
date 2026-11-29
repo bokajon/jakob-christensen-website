@@ -10,7 +10,6 @@ Claude Code eats a subscription limit fast, and most of it goes to a handful of 
 
 ## Rules
 
-Two groups: the first is written for your coding agent, so paste it into its rule file (CLAUDE.md, or AGENTS.md for Codex). The second is things only you can do, so no agent can follow them for you.
 
 ### Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
