@@ -6,7 +6,7 @@
 
 Rule of thumb: **A session is done when its work is committed, merged, pushed, and nothing waits for me.** "Done" means all four. An agent that says "done" after the first one leaves the rest for you to find later.
 
-*Terms:* *Default branch*: main, or whatever your repository calls it. *Worktree*: a second folder of the same repository with its own branch, so parallel sessions do not collide. *Remote*: the server copy, for example on GitHub. *Handoff note*: a note the session leaves for the next one.
+*Terms:* *Default branch*: main, or whatever your repository calls it. *Worktree*: a second folder of the same repository with its own branch, so parallel sessions do not collide. *Remote*: the server copy, for example on GitHub. *Handoff note*: a note the session leaves for the next one. *Merge*: bring a branch's commits into another branch, here main. *Squash merge*: a merge that turns the whole branch into one new commit, so git no longer sees the branch as merged. *Check*: the project's test, lint and build run. *Background job*: a command that keeps running after the agent has replied. *Stop hook*: a script Claude Code runs each time the agent finishes responding.
 
 ## Rules
 
