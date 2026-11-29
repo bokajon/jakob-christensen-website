@@ -1,18 +1,18 @@
 ---
-name: spring-clean
+name: cleanup-crew
 license: MIT
-description: Runs the whole tidy-up in one fixed order by conducting the single tidy skills - strays, attic, tidy-sessions, tidy-worktrees, sweep (junk table and old handoffs only), cold-case, case-closed. Reads everything first, then asks its questions bundled. Use with /spring-clean, or when the user asks to clean up everything at once. Modes "show only" (changes nothing) and away mode. Not a replacement for the single skills and not for one clean-up alone.
+description: Runs the whole tidy-up in one fixed order by conducting seven single skills - strays, attic, tidy-sessions, tidy-worktrees, sweep (junk table and old handoffs only), cold-case, case-closed. Reads everything first, then asks its questions bundled. Use with /cleanup-crew, or when the user asks to clean up everything at once. Modes "show only" (changes nothing) and away mode. Not a replacement for the single skills and not for one clean-up alone.
 compatibility: Claude desktop app (Code tab) for the session steps, git for the repository steps, Windows PowerShell 5.1 for the sweep step. Needs the seven single skills installed.
 metadata:
   author: "Jakob Christensen"
   source: "https://jakobchristensen.com"
 ---
 
-# Spring clean
+# Cleanup crew
 
 Conductor, not a copy: every rule lives in the single skill's own SKILL.md. For each step below, read that file's named part (not the whole skill, never load all seven in one go) and follow it, except where this file says otherwise. A single skill missing: skip its step and say so in one line of the report.
 
-Skill folders: where your agent keeps its skills, `<skills folder>/<name>/SKILL.md`. Keep a state file (`spring-clean-state-<date>.md` in a scratch folder outside the repositories) and append each step's result, so a handover mid-run starts from the file.
+Skill folders: where your agent keeps its skills, `<skills folder>/<name>/SKILL.md`. Keep a state file (`cleanup-crew-state-<date>.md` in a scratch folder outside the repositories) and append each step's result, so a handover mid-run starts from the file.
 
 ## Modes
 

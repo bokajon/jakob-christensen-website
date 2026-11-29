@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>/spring-clean - agent skill for Claude Code | Jakob Christensen</title>
-  <meta name="description" content="Runs the whole tidy-up of Claude Code Desktop in one fixed order. A free agent skill for Claude Code and other AI agents by Jakob Christensen.">
-  <link rel="canonical" href="https://jakobchristensen.com/skills/spring-clean/">
+  <title>/cleanup-crew - agent skill for Claude Code | Jakob Christensen</title>
+  <meta name="description" content="Calls seven skills in one fixed order and bundles their questions. A free agent skill for Claude Code and other AI agents by Jakob Christensen.">
+  <link rel="canonical" href="https://jakobchristensen.com/skills/cleanup-crew/">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121110">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://jakobchristensen.com/skills/spring-clean/">
-  <meta property="og:title" content="/spring-clean - agent skill for Claude Code | Jakob Christensen">
-  <meta property="og:description" content="Runs the whole tidy-up of Claude Code Desktop in one fixed order. A free agent skill for Claude Code and other AI agents by Jakob Christensen.">
+  <meta property="og:url" content="https://jakobchristensen.com/skills/cleanup-crew/">
+  <meta property="og:title" content="/cleanup-crew - agent skill for Claude Code | Jakob Christensen">
+  <meta property="og:description" content="Calls seven skills in one fixed order and bundles their questions. A free agent skill for Claude Code and other AI agents by Jakob Christensen.">
   <meta property="og:image" content="https://jakobchristensen.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/spring-clean","description":"Runs the whole tidy-up of Claude Code Desktop in one fixed order","url":"https://jakobchristensen.com/skills/spring-clean/","codeRepository":"https://jakobchristensen.com/agent-skills/spring-clean/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/cleanup-crew","description":"Calls seven skills in one fixed order and bundles their questions","url":"https://jakobchristensen.com/skills/cleanup-crew/","codeRepository":"https://jakobchristensen.com/agent-skills/cleanup-crew/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#f2c14e; --surface:#1c1a19; }
     * { box-sizing: border-box; }
@@ -42,18 +42,18 @@
 <body>
   <main>
     <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
-    <h1>/spring-clean</h1>
-    <p class="sum">Runs the whole tidy-up of Claude Code Desktop in one fixed order</p>
+    <h1>/cleanup-crew</h1>
+    <p class="sum">Calls seven skills in one fixed order and bundles their questions</p>
     <p>Cleaning up takes seven skills and you have to remember the order. <strong>This skill runs strays, attic, tidy-sessions, tidy-worktrees, sweep, cold-case and case-closed in one fixed order, reads everything first and asks its questions bundled.</strong></p>
     <p>It does not copy their rules: for each step it reads the single skill's own file. Pushing comes first, because the later steps only see work as landed once it is on the remote. Show-only mode changes nothing, away mode skips pushes, deletions and questions.</p>
-    <p>Calls the crew in one go: <a href="/skills/strays/">/strays</a>, <a href="/skills/attic/">/attic</a>, <a href="/skills/tidy-sessions/">/tidy-sessions</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/sweep/">/sweep</a>, <a href="/skills/cold-case/">/cold-case</a>, <a href="/skills/case-closed/">/case-closed</a>.</p>
-    <p>Only for the Claude desktop app (Code tab). The ZIP holds this skill and the seven it calls: unzip it into your skills folder. Start it with <code>/spring-clean</code>, or ask for the whole clean-up at once.</p>
+    <p>Runs them in this order: <a href="/skills/strays/">/strays</a> &rarr; <a href="/skills/attic/">/attic</a> &rarr; <a href="/skills/tidy-sessions/">/tidy-sessions</a> &rarr; <a href="/skills/tidy-worktrees/">/tidy-worktrees</a> &rarr; <a href="/skills/sweep/">/sweep</a> &rarr; <a href="/skills/cold-case/">/cold-case</a> &rarr; <a href="/skills/case-closed/">/case-closed</a></p>
+    <p>Only for the Claude desktop app (Code tab). The ZIP holds this skill and the seven it calls: unzip it into your skills folder. Start it with <code>/cleanup-crew</code>, or ask for the whole clean-up at once.</p>
     <p class="dl">
-      <a class="btn" href="/agent-skills/spring-clean.zip" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download ZIP</a>
-      <a href="/agent-skills/spring-clean/SKILL.md">Read SKILL.md</a>
+      <a class="btn" href="/agent-skills/cleanup-crew.zip" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download ZIP</a>
+      <a href="/agent-skills/cleanup-crew/SKILL.md">Read SKILL.md</a>
     </p>
     <h2>When the agent uses it</h2>
-    <p>Runs the whole tidy-up in one fixed order by conducting the single tidy skills - strays, attic, tidy-sessions, tidy-worktrees, sweep (junk table and old handoffs only), cold-case, case-closed. Reads everything first, then asks its questions bundled. Use with /spring-clean, or when the user asks to clean up everything at once. Modes &quot;show only&quot; (changes nothing) and away mode. Not a replacement for the single skills and not for one clean-up alone.</p>
+    <p>Runs the whole tidy-up in one fixed order by conducting seven single skills - strays, attic, tidy-sessions, tidy-worktrees, sweep (junk table and old handoffs only), cold-case, case-closed. Reads everything first, then asks its questions bundled. Use with /cleanup-crew, or when the user asks to clean up everything at once. Modes &quot;show only&quot; (changes nothing) and away mode. Not a replacement for the single skills and not for one clean-up alone.</p>
     <h2>Install</h2>
     <p>Download the skill, drag it into your AI's chat and write "Install this skill."</p>
     <h2>More skills</h2>

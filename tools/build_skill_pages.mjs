@@ -13,12 +13,15 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 const unesc = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 const strip = (s) => unesc(s.replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
 
-const cardRe = /<li>\s*<details>\s*<summary class="skill-head">\s*<h4>\/([a-z0-9-]+)<\/h4>\s*<a class="download" href="([^"]+)"[\s\S]*?<span class="skill-sum">([\s\S]*?)<\/span>\s*<\/summary>([\s\S]*?)<\/details>\s*<\/li>/g;
+const cardRe = /<li>\s*<details>\s*<summary class="skill-head">\s*<h4>\/([a-z0-9-]+)(?:<span class="crew-pill">[^<]*<\/span>)?<\/h4>\s*<a class="download" href="([^"]+)"[\s\S]*?<span class="skill-sum">([\s\S]*?)<\/span>\s*<\/summary>([\s\S]*?)<\/details>\s*<\/li>/g;
 const skills = [];
 let m;
 while ((m = cardRe.exec(home))) {
   const [, name, dl, sum, body] = m;
-  const descs = [...body.matchAll(/<p class="skill-desc">(?!<a href="skills\/)([\s\S]*?)<\/p>/g)].map((x) => x[1].trim());
+  const descs = [...body.matchAll(/<p class="skill-desc">(?!<a href="skills\/)([\s\S]*?)<\/p>(<ol class="crew-run">[\s\S]*?<\/ol>)?/g)].map((x) => {
+    const run = x[2] ? [...x[2].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((l) => l[1]).join(" &rarr; ") : "";
+    return (x[1].trim() + (run ? " " + run : "")).trim();
+  });
   skills.push({ name, dl, sum: strip(sum), descs });
 }
 if (!skills.length) throw new Error("no skill cards found");
