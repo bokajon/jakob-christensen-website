@@ -1,9 +1,9 @@
-// Die Seite ist statisch (public/). Dieses Skript läuft für /art und /little-lights (Passwortabfrage) und für die
+// Die Seite ist statisch (public/). Dieses Skript läuft für /art, /little-lights, /tinkerlodge und /tl (Passwortabfrage) und für die
 // Startseite von /niagara-workshop (Handy-Hinweis).
 // Das Passwort liegt als Secret ART_PASSWORT bei Cloudflare (npx wrangler secret put ART_PASSWORT), nie in einer Datei;
 // die Art-Galerie und das Spiel teilen es. Ist kein Secret gesetzt, bleiben beide gesperrt.
 const enc = new TextEncoder();
-const PROTECTED = ["/art", "/little-lights", "/tinkerlodge"];
+const PROTECTED = ["/art", "/little-lights", "/tinkerlodge", "/tl"];
 const isUnder = (path, prefix) => path === prefix || path.startsWith(prefix + "/");
 
 async function same(a, b) {
@@ -63,6 +63,11 @@ export default {
     // Ohne ?shell= zeigt der Build die Lern-Website; die Adresse /little-lights/ öffnet direkt das Spiel.
     if ((path === "/little-lights" || path === "/little-lights/") && !url.searchParams.has("shell")) {
       return new Response(null, { status: 302, headers: { ...hdr, Location: "/little-lights/?shell=game" } });
+    }
+    // /tl ist die Kurzadresse von /tinkerlodge: nach der Passwortprüfung weiter auf /tinkerlodge/<rest>, die Query bleibt.
+    if (isUnder(path, "/tl")) {
+      const rest = path.slice("/tl".length);
+      return new Response(null, { status: 302, headers: { ...hdr, Location: "/tinkerlodge" + (rest || "/") + url.search } });
     }
     const res = await env.ASSETS.fetch(request);
     const out = new Response(res.body, res);
