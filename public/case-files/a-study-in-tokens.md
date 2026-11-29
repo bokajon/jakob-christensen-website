@@ -4,7 +4,7 @@ With one long measured session as an example.
 
 2026-11-27 · Jakob Christensen · Online: https://jakobchristensen.com/case-files/a-study-in-tokens/
 
-Claude Code eats a subscription limit fast, and most of it goes to a handful of habits. Below: the rules I use against it, then why each one works, with numbers from one session of mine (29.4 hours, 91 helper agents, an estimated third of everything I used that week).
+Claude Code eats a subscription limit fast, and most of it goes to a handful of habits.
 
 **Usage grows with requests times context size**, since every request resends the whole conversation.
 
