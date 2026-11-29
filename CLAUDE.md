@@ -14,7 +14,7 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root, created only
 
 ## Case Files
 
-Reader text names only what a reader has: describe Jakob's own files, hooks and terms generically (a to-do file, not OFFEN.md). Every recommended rule, hook or tool states its cost or catch in the same text. A reader check (own or delegated) lists every name a newcomer would not know.
+Reader text names only what a reader has: describe Jakob's own files, hooks and terms generically (a to-do file, not OFFEN.md). Every recommended rule, hook or tool states its cost or catch in the same text. A reader check (own or delegated) lists every name a newcomer would not know. Every change to a Case File page (layout, wording pattern, blocks, behaviour) applies to all Case Files, the three pages and their MD copies, without Jakob saying so; only a change he explicitly limits to one case stays on one.
 
 ## Niagara Workshop
 
