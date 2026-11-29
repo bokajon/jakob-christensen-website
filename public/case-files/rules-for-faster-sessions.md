@@ -6,7 +6,7 @@
 
 Most of the time in my sessions goes to two things: the agent working, and the agent waiting for me.
 
-**Session time ≈ turns × (agent time per turn + my reply time per turn).** Commands run inside the agent time.
+**Session time ≈ number of back-and-forths × (how long the agent works + how long I take to answer).** One back-and-forth: I send a message, the agent works, it replies. Commands run inside the agent time.
 
 ## Rules
 
@@ -31,9 +31,9 @@ Most of the time in my sessions goes to two things: the agent working, and the a
 | --- | --- |
 | "A worktree from copied `node_modules` is faster than `npm ci`." | In a separate test on 2026-11-14: 6 s (copy 4 s) against 11 s, earlier 16-20 s. The transcript medians (see How the numbers were measured) are close (8 s against 11 s) but are different calls, not a pairing. |
 | "Running only the related tests is faster than the full check." | Medians 24 s against 63 s. These are different changes, not the same change run both ways, so the gap is not a saving per change. |
-| "One project is much faster than the other." On 2026-11-05 I asked why one project felt much faster than another; the answer was a guess about old worktrees and large files, and speed was not measured. | Agent time per turn: median 45 s against 61 s, but the mean is 181 s against 180 s. The medians differ, the means do not. |
+| "One project is much faster than the other." On 2026-11-05 I asked why one project felt much faster than another; the answer was a guess about old worktrees and large files, and speed was not measured. | Agent time per back-and-forth: median 45 s against 61 s, but the mean is 181 s against 180 s. The medians differ, the means do not. |
 
-Week by week the median agent time per turn fell from 73 s (week 43) to 41 s (week 48). I did not check why; the kind of work changed over the same weeks.
+Week by week the median agent time per back-and-forth fell from 73 s (week 43) to 41 s (week 48). I did not check why; the kind of work changed over the same weeks.
 
 ## How the numbers were measured
 
@@ -46,8 +46,8 @@ Week by week the median agent time per turn fell from 73 s (week 43) to 41 s (we
 | Item | Value |
 | --- | --- |
 | Sessions | 2,455, main conversations only, helper agents excluded |
-| Agent time per turn (my message to the agent's last reply) | median 48 s, 90th percentile 514 s, 7,241 turns |
-| My reply time per turn (agent's last reply to my next message) | median 61 s, 90th percentile 429 s, 7,135 turns |
+| Agent time per back-and-forth (my message to the agent's last reply) | median 48 s, 90th percentile 514 s, 7,241 back-and-forths |
+| My reply time per back-and-forth (agent's last reply to my next message) | median 61 s, 90th percentile 429 s, 7,135 back-and-forths |
 | Share of agent time in agent time + reply time | 52 % (351 h of 672 h) |
 
 ### Commands (time from the call to its result)
@@ -67,8 +67,8 @@ All numbers come from my local transcripts (the .jsonl files Claude Code stores 
 ### Method and limitations
 
 - Times come from the timestamps of the transcript entries. A command's time includes any wait for a permission prompt, so it can be longer than the command itself.
-- Agent time per turn includes my approvals of permission prompts and any time the agent waited for a background job. Reply time includes everything I did between turns, not only reading.
-- Message entries are written when the model has finished a block, so a turn's time is accurate to seconds, not to milliseconds.
+- Agent time per back-and-forth includes my approvals of permission prompts and any time the agent waited for a background job. Reply time includes everything I did between back-and-forths, not only reading.
+- Message entries are written when the model has finished a block, so a back-and-forth's time is accurate to seconds, not to milliseconds.
 - I did not measure how much any rule saves. That would need the same work done twice, with and without the rule. The rules above come from experience; only the worktree rule has its own measurement.
 - Only my work was measured: one person, one machine, two main projects and a website.
 
