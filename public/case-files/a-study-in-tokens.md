@@ -97,7 +97,7 @@ Skills: /lanes (https://jakobchristensen.com/skills/lanes/) gives each parallel 
 | Idle usage | Messages from other sessions (`crossSessionInbound` set to `"hold"`) and goal check-ins (at most 3 per goal). |
 | Agent teams | In plan mode they use about 7x the tokens. |
 
-## How I measured
+## How the one session was measured
 
 ### Summary
 
