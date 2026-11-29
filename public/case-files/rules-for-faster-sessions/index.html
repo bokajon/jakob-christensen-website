@@ -75,11 +75,14 @@
     details { margin: 1.5rem 0; border-top: 1px solid var(--border); }
     summary { cursor: pointer; font-weight: 600; font-size: 1.1rem; padding: .8rem 0; }
   .terms{font-size:.92em;border:1px solid var(--border);border-radius:.6rem;margin:1rem 0;padding:0 1rem}.terms summary{font-size:.95rem;padding:.6rem 0}.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.5rem;margin:0 0 .9rem}.tgrid dt{font-weight:600}.tgrid dd{margin:0;opacity:.85}@media(max-width:40rem){.tgrid{grid-template-columns:1fr}}
+.crumb a.cases{color:var(--muted)}.crumb a.cases:hover,.crumb a.cases:focus-visible{color:var(--accent)}.casenav{margin-left:.9rem;font-family:var(--mono);font-size:.85rem;white-space:nowrap}.casenav a,.casenav span{margin-right:.55rem}.casenav a{color:var(--muted)}.casenav a:hover,.casenav a:focus-visible{color:var(--accent)}.casenav span{color:var(--fg)}
+.others{margin:3rem 0 0;padding-top:1rem;border-top:1px solid var(--border)}.others h2{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.others ul{list-style:none;margin:0;padding:0}.others li{display:flex;flex-wrap:wrap;gap:.1rem 1.5rem;align-items:baseline;padding:.45rem 0}.others a{font-family:var(--mono);font-weight:700;color:var(--fg)}.others a:hover,.others a:focus-visible{color:var(--accent)}.others .cs{color:var(--muted);font-size:.9rem}
+footer{text-align:right}
 </style>
 </head>
 <body>
   <main>
-    <p class="crumb"><span><a href="/">Jakob Christensen</a> / Case Files</span><time datetime="2026-11-29">2026-11-29</time></p>
+    <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><a href="/case-files/a-study-in-tokens/" title="Case #001: A Study in Tokens">#001</a><span aria-current="page">#002</span><a href="/case-files/finish-sessions-cleanly/" title="Case #003: The Final Commit">#003</a></span></span><time datetime="2026-11-29">2026-11-29</time></p>
     <h1>9 Rules to speed up Claude Code Sessions</h1>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/cheap-agents/">/cheap-agents</a>, <a href="/skills/cold-case/">/cold-case</a>, <a href="/skills/lie-detector/">/lie-detector</a></p>
 
@@ -164,6 +167,13 @@
       <li><a href="https://code.claude.com/docs/en/interactive-mode#background-bash-commands">Interactive mode: Background Bash commands</a></li>
       <li><a href="https://code.claude.com/docs/en/tools-reference">Tools reference</a>, <code>run_in_background</code> and the time limit for background commands</li>
     </ul>
+    <nav class="others" aria-label="Other cases">
+      <h2>Other cases</h2>
+      <ul>
+        <li><a href="/case-files/a-study-in-tokens/">Case #001: A Study in Tokens</a><span class="cs">14 Rules to reduce Claude Code Usage</span></li>
+        <li><a href="/case-files/finish-sessions-cleanly/">Case #003: The Final Commit</a><span class="cs">9 Rules to finish Claude Code sessions cleanly</span></li>
+      </ul>
+    </nav>
   </main>
   <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
   <script>
