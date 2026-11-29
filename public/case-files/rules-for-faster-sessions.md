@@ -1,4 +1,4 @@
-# Rules to make Claude Code sessions faster
+# 9 Rules to speed up Claude Code Sessions
 
 2026-11-29 · Jakob Christensen · DRAFT, not published
 
