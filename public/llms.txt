@@ -20,6 +20,7 @@
 - [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/): Removes worktrees and branches that have landed, keeps the rest
 - [/case-closed](https://jakobchristensen.com/skills/case-closed/): Puts a ✓ check mark on finished sessions in Claude Code Desktop
 - [/attic](https://jakobchristensen.com/skills/attic/): Archives sessions that have a ✓ check mark in Claude Code Desktop
+- [/spring-clean](https://jakobchristensen.com/skills/spring-clean/): Runs the whole tidy-up of Claude Code Desktop in one fixed order
 - [/fingerprints](https://jakobchristensen.com/skills/fingerprints/): Checks a folder for names, paths and keys before you share it
 - [/nothing-lost](https://jakobchristensen.com/skills/nothing-lost/): Backs up before a big rewrite, then checks that no line got lost
 - [/lie-detector](https://jakobchristensen.com/skills/lie-detector/): Makes your agent measure claims like faster, smaller or unused
