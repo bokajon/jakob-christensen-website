@@ -8,7 +8,14 @@ Most of the time in my sessions goes to two things: the agent working, and the a
 
 Rule of thumb: **Session time ≈ number of back-and-forths × (how long the agent works + how long I take to answer).** One back-and-forth: I send a message, the agent works, it replies. Commands run inside the agent time.
 
-*Terms:* *Back-and-forth*: I send a message, the agent works, it replies. *Check*: the project's test, lint and build run. *Related tests*: only the tests that cover the files you changed. *Background command*: a command that runs on its own while the session waits for its notification. *Worktree*: a second folder of the same repository with its own branch, so parallel sessions do not collide.
+**Terms**
+
+- *Session*: one conversation with the agent, from your first message until you close it.
+- *Back-and-forth*: I send a message, the agent works, it replies.
+- *Check*: the project's test, lint and build run.
+- *Related tests*: only the tests that cover the files you changed.
+- *Background command*: a command that runs on its own while the session waits for its notification.
+- *Worktree*: a second folder of the same repository with its own branch, so parallel sessions do not collide.
 
 ## Rules
 

@@ -74,7 +74,7 @@
     .fix .skill { color: var(--muted); font-size: .85rem; margin: .4rem 0 0; }
     details { margin: 1.5rem 0; border-top: 1px solid var(--border); }
     summary { cursor: pointer; font-weight: 600; font-size: 1.1rem; padding: .8rem 0; }
-  .terms{font-size:.92em;opacity:.85}
+  .terms{font-size:.92em;border:1px solid var(--border);border-radius:.6rem;margin:1rem 0;padding:0 1rem}.terms summary{font-size:.95rem;padding:.6rem 0}.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.5rem;margin:0 0 .9rem}.tgrid dt{font-weight:600}.tgrid dd{margin:0;opacity:.85}@media(max-width:40rem){.tgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -85,7 +85,7 @@
 
     <p>Most of the time in my sessions goes to two things: the agent working, and the agent waiting for me.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Session time ≈ number of back-and-forths × (how long the agent works + how long I take to answer)<small>One back-and-forth: I send a message, the agent works, it replies. Commands run inside the agent time.</small></p>
-    <p class="terms"><strong>Terms:</strong> <em>Back-and-forth</em>: I send a message, the agent works, it replies. <em>Check</em>: the project's test, lint and build run. <em>Related tests</em>: only the tests that cover the files you changed. <em>Background command</em>: a command that runs on its own while the session waits for its notification. <em>Worktree</em>: a second folder of the same repository with its own branch, so parallel sessions do not collide.</p>
+    <details class="terms"><summary>Terms (6)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Back-and-forth</dt><dd>I send a message, the agent works, it replies.</dd></div><div><dt>Check</dt><dd>the project's test, lint and build run.</dd></div><div><dt>Related tests</dt><dd>only the tests that cover the files you changed.</dd></div><div><dt>Background command</dt><dd>a command that runs on its own while the session waits for its notification.</dd></div><div><dt>Worktree</dt><dd>a second folder of the same repository with its own branch, so parallel sessions do not collide.</dd></div></dl></details>
 
     <h2>Rules</h2>
     <h3>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h3>
