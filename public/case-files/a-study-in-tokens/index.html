@@ -38,7 +38,7 @@
     pre { margin: 1rem 0; padding: .9rem 1rem; overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: .6rem; font-family: var(--mono); font-size: .8rem; line-height: 1.55; }
     pre code { background: none; padding: 0; font-size: inherit; }
     .dl { display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; margin: 1rem 0; }
-    .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); color: var(--accent); font: inherit; text-decoration:none; cursor: pointer; }
+    .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); color: var(--fg); font: inherit; text-decoration:none; cursor: pointer; }
     .btn:hover, .btn:focus-visible { border-color: var(--accent); }
     .rules li + li, .open li + li { margin-top: .35rem; }
     .src { font-size: .9rem; color: var(--muted); }
@@ -85,11 +85,10 @@
     <p class="formula">Usage ≈ number of messages × average conversation length<small>because every message re-reads the whole conversation.</small></p>
 
     <h2>Rules</h2>
+    <h3>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h3>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
     </p>
-
-    <h3>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h3>
     <ol class="rules" id="orders">
       <li>When you start a helper agent, set its model explicitly: Haiku for search and reading, Sonnet at medium effort for building from a clear brief, the top model only for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context.</li>
       <li>Search first. Use helpers only for the gaps, and have them report paths and line numbers.</li>
