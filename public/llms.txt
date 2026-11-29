@@ -33,6 +33,7 @@
 - [Case #001: A Study in Tokens](https://jakobchristensen.com/case-files/a-study-in-tokens/): 14 Rules to reduce Claude Code Usage
 - [Case #002: The Resident Impatient](https://jakobchristensen.com/case-files/rules-for-faster-sessions/): 9 Rules to speed up Claude Code Sessions
 - [Case #003: The Final Commit](https://jakobchristensen.com/case-files/finish-sessions-cleanly/): 9 Rules to finish Claude Code sessions cleanly
+- [Case #004: The Problem of Parallel Sessions](https://jakobchristensen.com/case-files/keep-many-sessions-stable/): 10 Rules to keep Claude Code stable with many sessions
 
 ## Optional
 

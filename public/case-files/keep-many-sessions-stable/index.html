@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10 Rules to keep Claude Code stable with many sessions | Jakob Christensen</title>
+  <meta name="description" content="Why Claude Code on my Windows machine hardly crashes any more with many parallel sessions: leftover dev servers, test workers and browsers filled the commit limit. Rules for your agent, with the numbers.">
+  <link rel="canonical" href="https://jakobchristensen.com/case-files/keep-many-sessions-stable/">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#121110">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jakobchristensen.com/case-files/keep-many-sessions-stable/">
+  <meta property="og:title" content="10 Rules to keep Claude Code stable with many sessions">
+  <meta property="og:description" content="Crashes come from what sessions leave running, not from the sessions themselves. Rules for your agent.">
+  <meta property="og:image" content="https://jakobchristensen.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"10 Rules to keep Claude Code stable with many sessions","description":"Crashes come from what sessions leave running, not from the sessions themselves. Rules for your agent.","datePublished":"2026-11-29","url":"https://jakobchristensen.com/case-files/keep-many-sessions-stable/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <style>
+    :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#f2c14e; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin:0; background:var(--bg); color:var(--fg); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.6; }
+    main { max-width: 52rem; margin:0 auto; padding: 3rem 1rem 2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    .crumb { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: .9rem; margin:0 0 1.5rem; }
+    h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); margin:0 0 .25rem; letter-spacing:-.02em; }
+    h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
+    h3 { font-size: 1rem; margin: 1.5rem 0 .25rem; }
+    p, li, td, th { text-wrap: pretty; } h2, h3, .formula small { text-wrap: balance; } .formula { text-wrap: wrap; } .nw { white-space: nowrap; }
+    .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
+    code { font-family: var(--mono); font-size: .9em; background: var(--surface); padding: .1rem .35rem; border-radius:.3rem; }
+    dl { margin: 0 0 1rem; }
+    dt { font-weight: 600; margin-top: .6rem; }
+    dd { margin: 0; }
+    pre { margin: 1rem 0; padding: .9rem 1rem; overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: .6rem; font-family: var(--mono); font-size: .8rem; line-height: 1.55; }
+    pre code { background: none; padding: 0; font-size: inherit; }
+    .dl { display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; margin: 1rem 0; }
+    .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); color: var(--fg); font: inherit; text-decoration:none; cursor: pointer; }
+    .btn:hover, .btn:focus-visible { border-color: var(--accent); }
+    .rules li + li, .open li + li { margin-top: .35rem; }
+    .src { font-size: .9rem; color: var(--muted); }
+    footer { max-width:52rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size:.9rem; }
+    .skills { font-size: .9rem; margin: 0 0 1.5rem; }
+    .tw { overflow-x: auto; margin: .6rem 0 1rem; }
+    table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: .4rem .6rem .4rem 0; text-align: left; vertical-align: top; }
+    thead th { color: var(--muted); font-weight: 600; }
+    tbody th { font-weight: 600; width: 11rem; padding-right: 1.2rem; }
+    .wide { min-width: 30rem; }
+    .notes li + li { margin-top: .5rem; }
+    .notes { font-size: .85rem; padding-left: 1.2rem; }
+    .formula { margin: 1.25rem 0 1.5rem; padding: 1rem 1.1rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: .6rem; background: var(--surface); font-size: clamp(1.15rem, 4.5vw, 1.45rem); line-height: 1.35; color: var(--fg); font-weight: 600; }
+    .formula small { display: block; margin-top: .4rem; font-size: .9rem; font-weight: 400; color: var(--muted); }
+    .formula .label { display: block; margin-bottom: .35rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    .fig { margin: 1rem 0 1.5rem; padding: 0; }
+    .fig h3 { margin-top: 1rem; }
+    .bar { display: flex; height: 1.6rem; border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; margin: .4rem 0 .5rem; }
+    .bar span { display: block; height: 100%; }
+    .s1 { background: var(--accent); } .s2 { background: var(--fg); } .s3 { background: var(--muted); }
+    .legend { list-style: none; margin: 0 0 .5rem; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .85rem; }
+    .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: .15rem; margin-right: .35rem; vertical-align: -.05rem; border: 1px solid var(--border); }
+    .sw.s0 { background: var(--bg); }
+    .cap, .fine { color: var(--muted); font-size: .85rem; margin: .4rem 0 0; }
+    .fixes { display: grid; grid-template-columns: 1fr; gap: .75rem; margin: .75rem 0; }
+    @media (min-width: 40rem) { .fixes { grid-template-columns: 1fr 1fr; } }
+    .fix { border: 1px solid var(--border); border-radius: .6rem; padding: .8rem 1rem; background: var(--surface); }
+    .fix .n { display: block; font-size: 1.8rem; font-weight: 700; line-height: 1; color: var(--accent); }
+    .fix h3 { margin: .3rem 0 .3rem; text-wrap: pretty; }
+    .fix p { margin: 0 0 .4rem; }
+    .fix .skill { color: var(--muted); font-size: .85rem; margin: .4rem 0 0; }
+    details { margin: 1.5rem 0; border-top: 1px solid var(--border); }
+    summary { cursor: pointer; font-weight: 600; font-size: 1.1rem; padding: .8rem 0; }
+  code{overflow-wrap:anywhere}
+.terms{font-size:.92em;border:1px solid var(--border);border-radius:.6rem;margin:1rem 0;padding:0 1rem}.terms summary{font-size:.95rem;padding:.6rem 0}.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.5rem;margin:0 0 .9rem}.tgrid dt{font-weight:600}.tgrid dd{margin:0;opacity:.85}@media(max-width:40rem){.tgrid{grid-template-columns:1fr}}
+.crumb a.cases{color:var(--muted)}.crumb a.cases:hover,.crumb a.cases:focus-visible{color:var(--accent)}.casenav{margin-left:.9rem;font-family:var(--mono);font-size:.85rem;white-space:nowrap}.casenav a,.casenav span{margin-right:.55rem}.casenav a{color:var(--muted)}.casenav a:hover,.casenav a:focus-visible{color:var(--accent)}.casenav span{color:var(--fg)}
+.others{margin:3rem 0 0;padding-top:1rem;border-top:1px solid var(--border)}.others h2{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.others ul{list-style:none;margin:0;padding:0}.others li{display:flex;flex-wrap:wrap;gap:.1rem 1.5rem;align-items:baseline;padding:.45rem 0}.others a{font-family:var(--mono);font-weight:700;color:var(--fg)}.others a:hover,.others a:focus-visible{color:var(--accent)}.others .cs{color:var(--muted);font-size:.9rem}
+footer{text-align:right}
+.chart{position:relative;margin:.8rem 0 .3rem;padding:1.4rem 0 0 0;border-bottom:1px solid var(--border)}.chart .bars{display:flex;align-items:flex-end;gap:2px;height:9rem;border-left:1px solid var(--border)}.chart .bars i{flex:1;background:var(--muted);opacity:.75;border-radius:2px 2px 0 0;min-width:2px}.chart .bars i.mark{background:var(--accent);opacity:1}.chart .ymax{position:absolute;top:.2rem;left:.3rem;font-size:.75rem;color:var(--muted)}.chart .vline{position:absolute;top:1.4rem;bottom:0;border-left:1px dashed var(--accent);opacity:.6}.chart .vlab{position:absolute;top:0;transform:translateX(.4rem);font-size:.75rem;color:var(--accent);white-space:nowrap}.xax{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin:.3rem 0 0}.fig{margin:1rem 0}.fig .cap{font-size:.85rem;color:var(--muted);margin:.4rem 0 0}@media(max-width:34rem){.chart .vlab{transform:translateX(-100%);margin-left:-.4rem}}
+</style>
+</head>
+<body>
+  <main>
+    <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><a href="/case-files/a-study-in-tokens/" title="Case #001: A Study in Tokens">#001</a><a href="/case-files/rules-for-faster-sessions/" title="Case #002: The Resident Impatient">#002</a><a href="/case-files/finish-sessions-cleanly/" title="Case #003: The Final Commit">#003</a><span aria-current="page">#004</span></span></span><time datetime="2026-11-29">2026-11-29</time></p>
+    <h1>10 Rules to keep Claude Code stable with many sessions</h1>
+    <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/am-i-done/">/am-i-done</a></p>
+
+    <p>Since 13 November 2026 Claude Code has hardly crashed on my machine, although I run more sessions at once than before.</p>
+    <p class="formula"><span class="label">Rule of thumb</span>Crashes come from what sessions leave running, not from the sessions themselves.<small>Dev servers, test workers and browsers that nobody stopped filled the memory Windows can promise. Stopping them is a rule for the agent, not a purchase.</small></p>
+    <details class="terms"><summary>Terms (12)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Parallel sessions</dt><dd>several sessions open at the same time, usually each in its own worktree.</dd></div><div><dt>Worktree</dt><dd>a second folder of the same repository with its own branch, so parallel sessions do not collide.</dd></div><div><dt>Dev server</dt><dd>a program that serves your project locally while you work on it, for example Vite.</dd></div><div><dt>Test worker</dt><dd>a process that runs part of a test suite; a suite usually starts several at once.</dd></div><div><dt>Headless browser</dt><dd>a browser without a window that scripts and checks start in the background.</dd></div><div><dt>Commit limit</dt><dd>the most memory Windows can promise to programs: RAM plus the page file.</dd></div><div><dt>Page file</dt><dd>disk space Windows uses as extra memory when RAM is full.</dd></div><div><dt>Port</dt><dd>the number a local server listens on, such as 5173.</dd></div><div><dt>File watcher</dt><dd>the part of a dev server that notices changed files and reloads.</dd></div><div><dt>Integration</dt><dd>merging a finished branch into main after a full check.</dd></div><div><dt>Event 2004</dt><dd>the Windows warning "low virtual memory condition"; it names the three programs holding the most memory.</dd></div></dl></details>
+
+    <h2>Rules</h2>
+    <h3>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h3>
+    <p class="dl">
+      <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
+    </p>
+    <ol class="rules" id="orders">
+      <li>After a branch is merged, stop the dev servers that its worktree started, and no others. The catch: you need a way to tell which servers are yours (their command line points into your worktree); a wrong match stops another session's server.</li>
+      <li>At the start of a session, look for dev servers and headless browsers that run from a folder which no longer exists or have run for days, and stop only those. The catch: it costs a few seconds per session, and it finds leftovers only after they exist; a server in a folder that still exists is left alone.</li>
+      <li>Give each dev server a fixed port and make it fail instead of moving to another one (in Vite: <code>strictPort</code>). The catch: a second server now ends with an error instead of starting quietly. Pinning the address to <code>127.0.0.1</code> also made Firefox stop finding <code>localhost</code> for me, so I changed it back.</li>
+      <li>Keep the worktree folders of other sessions, and the agent's own state folder, out of the dev server's file watcher (in Vite: <code>server.watch.ignored</code>). The catch: changes inside an ignored folder no longer trigger a reload.</li>
+      <li>Run tests in forks with a few workers, and run tests that need no browser DOM without a DOM environment. The catch: forks start more slowly than threads and fewer workers lengthen the run. In my project the DOM-free change cut one suite from 139 s to about 35 s; I did not measure forks alone.</li>
+      <li>Let a small commit test only the files it touches (<code>vitest related</code>); run the full check when you integrate. The catch: a change that breaks an unrelated test is found only at integration.</li>
+      <li>Allow one integration at a time and enforce it with a lock. The catch: others wait, and a crashed integration can leave a stale lock behind.</li>
+      <li>If a check fails under load, repeat it once with a single worker, and let a second red stand. The catch: a genuinely flaky test passes the retry and stays hidden.</li>
+    </ol>
+    <h3>Habits for you (an agent cannot do these)</h3>
+    <ol class="rules" id="habits" start="9">
+      <li>Keep at most two writing sessions at the same time; the others only read. The catch: this limits throughput, and I cannot show how much it helped on its own.</li>
+      <li>When Windows warns about low memory, open the System log and read event 2004 (source <code>Resource-Exhaustion-Detector</code>). The catch: it only appears after the warning, and it names the biggest programs, not the session that started them.</li>
+    </ol>
+
+    <details>
+      <summary>Claims checked</summary>
+    <div class="tw"><table class="wide">
+      <thead><tr><th>Claim</th><th>Measured</th></tr></thead>
+      <tbody>
+        <tr><td>"Windows warnings about low memory dropped on 13 November."</td><td>208 warnings from 5 Nov to 13 Nov 19:37 (8.8 days, about 24 a day); 34 from then to 29 Nov (15.7 days, about 2 a day).</td></tr>
+        <tr><td>"I work less, so there is less to crash."</td><td>No. Active sessions per day: 39-98 from 5 to 13 Nov, 85-295 from 22 to 29 Nov.</td></tr>
+        <tr><td>"The crashes follow the warnings."</td><td>19 of 20 crash or hang events of the Claude app (Windows events 1000 and 1002) lie within 30 minutes of a warning. Only 16.8 % of all minutes from 30 Oct to 29 Nov are that close to one. That is a match in time, not proof of cause.</td></tr>
+        <tr><td>"Leftover dev servers and test workers were the main memory users."</td><td>Until 13 Nov 19:37, <code>node.exe</code> stood in the top three of 304 warnings 420 times; afterwards 26 times in 34 warnings. The warning names programs, not whether they were leftovers.</td></tr>
+        <tr><td>"The cleanup freed the memory."</td><td>The session that ran it reported "10.9 GB commit free instead of 2.1 GB, 4 node processes instead of 42" (13 Nov, 19:37). I did not repeat the measurement.</td></tr>
+      </tbody>
+    </table></div>
+    </details>
+
+    <details>
+      <summary>How the numbers were measured</summary>
+
+      <h3>Summary</h3>
+      <ul>
+        <li>Windows low-memory warnings fell from about 24 a day to about 2 a day on the evening of 13 November 2026, while I ran more sessions at once, not fewer.</li>
+      </ul>
+
+      <figure class="fig"><h3>Windows low-memory warnings per day, 20 Oct to 29 Nov 2026</h3><div class="chart" role="img" aria-label="Bar chart of Windows low-memory warnings per day. Warnings are frequent until 13 November and rare afterwards."><span class="ymax">34</span><div class="bars"><i style="height:20.6%" title="20.10.: 7"></i><i style="height:0.0%" title="21.10.: 0"></i><i style="height:2.9%" title="22.10.: 1"></i><i style="height:2.9%" title="23.10.: 1"></i><i style="height:2.9%" title="24.10.: 1"></i><i style="height:8.8%" title="25.10.: 3"></i><i style="height:11.8%" title="26.10.: 4"></i><i style="height:5.9%" title="27.10.: 2"></i><i style="height:0.0%" title="28.10.: 0"></i><i style="height:0.0%" title="29.10.: 0"></i><i style="height:47.1%" title="30.10.: 16"></i><i style="height:97.1%" title="31.10.: 33"></i><i style="height:50.0%" title="01.11.: 17"></i><i style="height:8.8%" title="02.11.: 3"></i><i style="height:8.8%" title="03.11.: 3"></i><i style="height:14.7%" title="04.11.: 5"></i><i style="height:64.7%" title="05.11.: 22"></i><i style="height:70.6%" title="06.11.: 24"></i><i style="height:100.0%" title="07.11.: 34"></i><i style="height:94.1%" title="08.11.: 32"></i><i style="height:79.4%" title="09.11.: 27"></i><i style="height:50.0%" title="10.11.: 17"></i><i style="height:55.9%" title="11.11.: 19"></i><i style="height:32.4%" title="12.11.: 11"></i><i class="mark" style="height:70.6%" title="13.11.: 24"></i><i style="height:8.8%" title="14.11.: 3"></i><i style="height:5.9%" title="15.11.: 2"></i><i style="height:0.0%" title="16.11.: 0"></i><i style="height:5.9%" title="17.11.: 2"></i><i style="height:2.9%" title="18.11.: 1"></i><i style="height:0.0%" title="19.11.: 0"></i><i style="height:0.0%" title="20.11.: 0"></i><i style="height:0.0%" title="21.11.: 0"></i><i style="height:0.0%" title="22.11.: 0"></i><i style="height:0.0%" title="23.11.: 0"></i><i style="height:11.8%" title="24.11.: 4"></i><i style="height:14.7%" title="25.11.: 5"></i><i style="height:26.5%" title="26.11.: 9"></i><i style="height:11.8%" title="27.11.: 4"></i><i style="height:2.9%" title="28.11.: 1"></i><i style="height:2.9%" title="29.11.: 1"></i></div><span class="vline" style="left:59.76%"></span><span class="vlab" style="left:59.76%">13 Nov, evening: cleanup</span></div><div class="xax"><span>20 Oct</span><span>29 Nov</span></div><p class="cap">One bar is one day, counted from the Windows System log (event 2004). The highlighted bar is 13 November, the day the cleanup ran at 19:37.</p></figure>
+      <h3>Measurements</h3>
+      <div class="tw"><table><tbody>
+          <tr><th scope="row">Windows warnings (event 2004)</th><td>338 from 20 Oct to 29 Nov; 208 from 5 Nov to 13 Nov 19:37; 34 after 13 Nov 19:37</td></tr>
+          <tr><th scope="row">Active sessions per day</th><td>39-98 from 5 to 13 Nov; 85-295 from 22 to 29 Nov</td></tr>
+          <tr><th scope="row">Claude app crash or hang events</th><td>20 (events 1000 and 1002); 19 within 30 minutes of a warning</td></tr>
+          <tr><th scope="row"><code>node.exe</code> in the top three of a warning</th><td>420 times in 304 warnings up to 13 Nov 19:37; 26 times in 34 warnings after</td></tr>
+          <tr><th scope="row">Machine</th><td>31.9 GB RAM, 2 GB page file on C:, 32 GB on D:</td></tr>
+        </tbody></table></div>
+      <h3>What changed in my project</h3>
+      <div class="tw"><table class="wide"><thead><tr><th>Date</th><th>Change in my game project</th></tr></thead><tbody>
+          <tr><td class="nw">6 Nov</td><td>Two agents in separate worktrees: one dev server per worktree</td></tr>
+          <tr><td class="nw">8 Nov</td><td>Integration in a temporary worktree behind a lock; DOM-free tests in <code>node</code> with 3 workers</td></tr>
+          <tr><td class="nw">10 Nov</td><td>Dev server ignores the agent's state folder</td></tr>
+          <tr><td class="nw">11 Nov</td><td>Tests in forks instead of threads</td></tr>
+          <tr><td class="nw">12 Nov</td><td>Integration retries a red check once with one worker</td></tr>
+          <tr><td class="nw">13 Nov</td><td>Fixed port with <code>strictPort</code>; integration stops the worktree's dev servers; a cleanup command finds leftovers; at most two writing sessions</td></tr>
+          <tr><td class="nw">22 Nov</td><td>Worktree folders excluded from watcher and test discovery; small commits test related files only</td></tr>
+        </tbody></table></div>
+      <h3>Commands</h3>
+      <div class="tw"><table class="wide"><thead><tr><th>Count</th><th>Command</th></tr></thead><tbody>
+          <tr><td>Windows warnings</td><td><code>Get-WinEvent -FilterHashtable @{LogName="System"; Id=2004}</code></td></tr>
+          <tr><td>Crash and hang events</td><td><code>Get-WinEvent -FilterHashtable @{LogName="Application"; Id=1000,1002}</code>, filtered to the Claude app</td></tr>
+          <tr><td>What changed</td><td><code>git log</code> of the project, by date</td></tr>
+        </tbody></table></div>
+      <p>The counts are a snapshot of 2026-11-29. Session numbers come from my local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects).</p>
+
+      <h3>Method and limitations</h3>
+      <ul class="open">
+        <li>I did not repeat the cleanup on a clean machine, so "the leftovers caused it" is the likely cause, not a proven one. The cleanup and the new rules landed on the same evening, so I cannot separate their effects.</li>
+        <li>Claude Code itself changed in the same weeks: version 2.1.309 in the crash events until 7 Nov, 2.1.330 now. The official changelog lists memory and crash fixes from 2.1.326 (16 Nov), which is after the drop. I did not read the entries for 2.1.300-2.1.322 and 2.1.324.</li>
+        <li>I reported crashes on 9 and 12 Nov, but the Windows log has no crash event of the Claude app on those days. Probably child processes crashed without writing an entry; not checked.</li>
+        <li>From 30 Oct to 1 Nov <code>chrome.exe</code> stood in almost every warning. Probably headless browsers; not checked.</li>
+        <li>Later peaks came from other work: Unreal (17-18 Nov, up to 10.9 GB), my own Python scripts (26-27 Nov, up to 32 GB), Firefox and <code>claude.exe</code> itself (up to 4.9 GB).</li>
+        <li>Only my work was measured: one person, one Windows machine, one project at that time.</li>
+        <li>I did not measure how much any single rule helps. The rules are what I changed, in the order above.</li>
+      </ul>
+    </details>
+
+    <h2>Sources</h2>
+    <ul class="open">
+      <li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-r2-and-2008/cc774731(v=ws.10)">Microsoft: Event ID 2004</a></li>
+      <li><a href="https://learn.microsoft.com/en-gb/archive/blogs/bluecode/debugging-memory-leak-with-resource-exhaustion-detector-warning-2004">Microsoft blog: debugging the 2004 warning</a></li>
+      <li><a href="https://vitest.dev/config/pool">Vitest: pool</a></li>
+      <li><a href="https://vitest.dev/guide/common-errors">Vitest: common errors</a></li>
+      <li><a href="https://vite.dev/guide/troubleshooting">Vite: troubleshooting</a></li>
+      <li><a href="https://code.claude.com/docs/en/changelog">Claude Code: changelog</a></li>
+      <li>User reports on GitHub, not confirmed by Anthropic: <a href="https://github.com/anthropics/claude-code/issues/48398">#48398</a> (orphaned dev servers after a desktop app crash on Windows), <a href="https://github.com/anthropics/claude-code/issues/41742">#41742</a> (node and bash processes not released on Windows), <a href="https://github.com/anthropics/claude-code/issues/67163">#67163</a> (1,220 orphaned node.exe processes after Playwright runs), <a href="https://github.com/anthropics/claude-code/issues/96299">#96299</a> (claude.exe processes piling up over a day), <a href="https://github.com/anthropics/claude-code/issues/66151">#66151</a> (child processes of Stop hooks survive on Windows)</li>
+    </ul>
+    <nav class="others" aria-label="Other cases">
+      <h2>Other cases</h2>
+      <ul>
+        <li><a href="/case-files/a-study-in-tokens/">Case #001: A Study in Tokens</a><span class="cs">14 Rules to reduce Claude Code Usage</span></li>
+        <li><a href="/case-files/rules-for-faster-sessions/">Case #002: The Resident Impatient</a><span class="cs">9 Rules to speed up Claude Code Sessions</span></li>
+        <li><a href="/case-files/finish-sessions-cleanly/">Case #003: The Final Commit</a><span class="cs">9 Rules to finish Claude Code sessions cleanly</span></li>
+      </ul>
+    </nav>
+  </main>
+  <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
+  <script>
+    (function () {
+      function list(id) {
+        return Array.prototype.map.call(document.querySelectorAll("#" + id + " li"), function (li, i) { return (i + 1) + ". " + li.textContent.replace(/\u00a0/g, " ").trim(); }).join("\n");
+      }
+      /* Firefox ignores text-wrap: pretty: keep the last two words of each text block together so no line holds a single word */
+      function noOrphans() {
+        Array.prototype.forEach.call(document.querySelectorAll("main li, main p, main td, main summary"), function (el) {
+          var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null;
+          while ((n = w.nextNode())) { if (n.nodeValue.trim() && !(n.parentNode.closest && n.parentNode.closest("pre"))) last = n; }
+          if (!last) return;
+          var v = last.nodeValue, t = v.replace(/\s+$/, ""), i = t.lastIndexOf(" ");
+          if (i > 0 && t.slice(0, i).trim()) last.nodeValue = t.slice(0, i) + "\u00a0" + t.slice(i + 1) + v.slice(t.length);
+        });
+      }
+      noOrphans();
+      var d = document.getElementById("dlrules");
+      d.addEventListener("click", function (e) {
+        e.preventDefault();
+        var text = "# Rules to keep Claude Code stable with many sessions\n\n" + list("orders") + "\n";
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([text], { type: "text/markdown" }));
+        a.download = "claude-code-stability-rules.md";
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      });
+    })();
+  </script>
+<script>/* Smooth open/close for every <details>: subtle height ease, skipped when the visitor prefers reduced motion. */
+(function () {
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var MS = 220;
+  document.addEventListener("click", function (e) {
+    var s = e.target.closest && e.target.closest("summary");
+    if (!s || !s.parentNode || s.parentNode.tagName !== "DETAILS") return;
+    var inner = e.target.closest("a,button");
+    if (inner && inner !== s && s.contains(inner)) return;
+    var d = s.parentNode;
+    if (!d.animate) return;
+    e.preventDefault();
+    var start = d.getBoundingClientRect().height;
+    var opening = d._closing ? true : !d.open;
+    if (d._anim) { d._anim.cancel(); d._anim = null; }
+    var end;
+    if (opening) {
+      d.open = true;
+      d._closing = false;
+      end = d.getBoundingClientRect().height;
+    } else {
+      d._closing = true;
+      d.open = false;
+      end = d.getBoundingClientRect().height;
+      d.open = true;
+    }
+    d.style.overflow = "hidden";
+    d.style.boxSizing = "border-box";
+    var a = d._anim = d.animate({ height: [start + "px", end + "px"] }, { duration: MS, easing: "cubic-bezier(.2,.7,.2,1)", fill: "forwards" });
+    function done() {
+      if (d._anim !== a) return;
+      d._anim = null;
+      if (d._closing) d.open = false;
+      d._closing = false;
+      d.style.overflow = "";
+      d.style.boxSizing = "";
+      a.cancel();
+    }
+    a.onfinish = done;
+    setTimeout(done, MS + 120, a);
+    a.oncancel = function () { if (d._anim === a) done(); };
+  });
+})();
+</script>
+</body>
+</html>
