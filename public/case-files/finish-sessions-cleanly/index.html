@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>7 Rules to finish Claude Code sessions cleanly | Jakob Christensen</title>
+  <title>9 Rules to finish Claude Code sessions cleanly | Jakob Christensen</title>
   <meta name="description" content="When a Claude Code session is really done: committed, merged into main, pushed, and nothing waiting. Rules for your agent, counted in my own repositories.">
   <link rel="canonical" href="https://jakobchristensen.com/case-files/finish-sessions-cleanly/">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121110">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://jakobchristensen.com/case-files/finish-sessions-cleanly/">
-  <meta property="og:title" content="7 Rules to finish Claude Code sessions cleanly">
+  <meta property="og:title" content="9 Rules to finish Claude Code sessions cleanly">
   <meta property="og:description" content="When a Claude Code session is really done, and rules to finish sessions cleanly.">
   <meta property="og:image" content="https://jakobchristensen.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"7 Rules to finish Claude Code sessions cleanly","description":"When a Claude Code session is really done, and rules to finish sessions cleanly.","datePublished":"2026-11-29","url":"https://jakobchristensen.com/case-files/finish-sessions-cleanly/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"9 Rules to finish Claude Code sessions cleanly","description":"When a Claude Code session is really done, and rules to finish sessions cleanly.","datePublished":"2026-11-29","url":"https://jakobchristensen.com/case-files/finish-sessions-cleanly/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#f2c14e; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     * { box-sizing: border-box; }
@@ -73,15 +73,18 @@
     .fix .skill { color: var(--muted); font-size: .85rem; margin: .4rem 0 0; }
     details { margin: 1.5rem 0; border-top: 1px solid var(--border); }
     summary { cursor: pointer; font-weight: 600; font-size: 1.1rem; padding: .8rem 0; }
-  </style>
+  code{overflow-wrap:anywhere}
+.terms{font-size:.92em;opacity:.85}
+</style>
 </head>
 <body>
   <main>
     <p class="crumb"><span><a href="/">Jakob Christensen</a> / Case Files</span><time datetime="2026-11-29">2026-11-29</time></p>
-    <h1>7 Rules to finish Claude Code sessions cleanly</h1>
+    <h1>9 Rules to finish Claude Code sessions cleanly</h1>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/strays/">/strays</a>, <a href="/skills/am-i-done/">/am-i-done</a>, <a href="/skills/case-closed/">/case-closed</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/lanes/">/lanes</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/tidy-sessions/">/tidy-sessions</a>, <a href="/skills/attic/">/attic</a></p>
 
     <p class="formula">A session is done when its work is committed, merged, pushed, and nothing waits for me.<small>"Done" means all four. An agent that says "done" after the first one leaves the rest for you to find later.</small></p>
+    <p class="terms"><strong>Terms:</strong> <em>Default branch</em>: main, or whatever your repository calls it. <em>Worktree</em>: a second folder of the same repository with its own branch, so parallel sessions do not collide. <em>Remote</em>: the server copy, for example on GitHub. <em>Handoff note</em>: a note the session leaves for the next one.</p>
 
     <h2>Rules</h2>
     <h3>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h3>
@@ -89,34 +92,41 @@
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
     </p>
     <ol class="rules" id="orders">
-      <li>Commit your own finished work and integrate it into the default branch before you report a session as done.</li>
-      <li>Never report "done" while a check is red, a question is open, or work is uncommitted. Say what your last sentence waits for instead.</li>
-      <li>Remove a worktree only after `git merge-base --is-ancestor &lt;branch&gt; main` succeeds.</li>
-      <li>End with a short report that names what is not pushed and not deployed.</li>
+      <li>Commit your own finished work and merge it into the default branch before you report a session as done. Where your team reviews pull requests, open one instead and do not merge it yourself.</li>
+      <li>Never report "done" while a check is red, a question is open, work is uncommitted, or a background job still runs. A job counts as finished only when its own output shows it ended. If something is still open, end with what it waits for.</li>
+      <li>Remove a worktree only after its branch is in main: <code>git merge-base --is-ancestor &lt;branch&gt; main</code> succeeds. After a squash merge that check fails; then the branch is in main when <code>git merge-tree --write-tree main &lt;branch&gt;</code> prints the same id as <code>git rev-parse main^{tree}</code>. Delete the branch with <code>git branch -d</code>; use <code>-D</code> only after that second check.</li>
+      <li>End with a short report: what is not pushed, what is not deployed, and for the rest the command you ran and its result, one line each.</li>
       <li>A handoff note names every open branch and what it is missing from main.</li>
+      <li>Write every step you put off into a to-do file in the repository, in the same turn.</li>
     </ol>
     <h3>Habits for you (an agent cannot do these)</h3>
     <ol class="rules" id="habits">
-      <li>Before you close a chat, run /am-i-done.</li>
+      <li>Before you close a chat, run /am-i-done (a skill, linked above).</li>
       <li>Push your local commits regularly, for example with /strays.</li>
+      <li>Add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs.</li>
     </ol>
+    <div>
+    <h3>Why a hook, and its catch</h3>
+    <p>A line in CLAUDE.md is a request: Claude Code's docs say there is no guarantee it is followed. A <code>Stop</code> hook is a script Claude Code runs every time the agent finishes responding. If it exits with code 2, the agent gets the script's message and keeps working.</p>
+    <p>The catch: it runs after every answer, not only at the end of a session. Check only when the last message says "done" (the hook gets it as <code>last_assistant_message</code>), or every question to you gets blocked too. Let it pass when <code>stop_hook_active</code> is true, or it can loop. Each block costs one more model call. A <code>SessionEnd</code> hook cannot block at all.</p>
+    </div>
 
     <h2>The four checks</h2>
     <div class="fixes">
       <section class="fix">
-        <span class="n">11 of 101</span>
+        <span class="n">11 of 101 worktrees</span>
         <h3>Committed?</h3>
         <p>Worktrees with uncommitted changes today. Commit before you say done; the next session cannot see your files.</p>
         <p class="skill"><a href="/skills/case-closed/">/case-closed</a></p>
       </section>
       <section class="fix">
-        <span class="n">61</span>
+        <span class="n">61 branches</span>
         <h3>Merged into main?</h3>
         <p>Local branches not in the default branch today, 34 of them still with a worktree. Integrate first, then remove the worktree.</p>
         <p class="skill"><a href="/skills/lanes/">/lanes</a></p>
       </section>
       <section class="fix">
-        <span class="n">129</span>
+        <span class="n">129 commits</span>
         <h3>Pushed?</h3>
         <p>Commits on no remote in the three repositories that have one, the oldest 23 days old. Five more repositories have no remote at all.</p>
         <p class="skill"><a href="/skills/strays/">/strays</a></p>
@@ -124,7 +134,7 @@
       <section class="fix">
         <span class="n">39 %</span>
         <h3>Nothing waiting?</h3>
-        <p>of my sessions ended with "Fertig." or "Done." (973 of 2,497). An open question, a running job or a leftover worktree still makes that "done" wrong.</p>
+        <p>of my sessions ended with "Fertig." (German for "Done.") or "Done." (973 of 2,497). An open question, a running job or a leftover worktree still makes that "done" wrong.</p>
         <p class="skill"><a href="/skills/am-i-done/">/am-i-done</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/tidy-sessions/">/tidy-sessions</a>, <a href="/skills/attic/">/attic</a></p>
       </section>
     </div>
@@ -178,6 +188,7 @@
       <li><a href="https://git-scm.com/docs/git-worktree">git-worktree</a></li>
       <li><a href="https://git-scm.com/docs/git-merge-base">git-merge-base</a>, <code>--is-ancestor</code></li>
       <li><a href="https://git-scm.com/docs/git-push">git-push</a></li>
+      <li><a href="https://git-scm.com/docs/git-merge-tree">git-merge-tree</a>, <a href="https://git-scm.com/docs/git-branch">git-branch</a>, <a href="https://code.claude.com/docs/en/hooks">Claude Code: Hooks</a>, <a href="https://code.claude.com/docs/en/best-practices">Best practices</a>, <a href="https://code.claude.com/docs/en/sessions">Sessions</a>, <a href="https://simonwillison.net/2025/Dec/18/code-proven-to-work">Simon Willison: code proven to work</a></li>
     </ul>
   </main>
   <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>

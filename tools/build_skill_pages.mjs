@@ -38,7 +38,7 @@ function metaDesc(sum) {
 const CASES = [
   { no: "001", title: "A Study in Tokens", slug: "a-study-in-tokens", sum: "14 Rules to reduce Claude Code Usage", skills: ["cheap-agents", "fresh", "lanes", "measure-ui"] },
   { no: "002", title: "The Waiting Game", slug: "rules-for-faster-sessions", sum: "9 Rules to speed up Claude Code Sessions", skills: [] },
-  { no: "003", title: "Loose Ends", slug: "finish-sessions-cleanly", sum: "7 Rules to finish Claude Code sessions cleanly", skills: ["strays", "am-i-done", "case-closed", "tidy-worktrees", "lanes", "fresh", "tidy-sessions", "attic"] },
+  { no: "003", title: "Loose Ends", slug: "finish-sessions-cleanly", sum: "9 Rules to finish Claude Code sessions cleanly", skills: ["strays", "am-i-done", "case-closed", "tidy-worktrees", "lanes", "fresh", "tidy-sessions", "attic"] },
 ];
 const assigned = (name) =>
   CASES.filter((c) => c.skills.includes(name))

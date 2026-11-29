@@ -31,7 +31,7 @@
 
 - [Case #001: A Study in Tokens](https://jakobchristensen.com/case-files/a-study-in-tokens/): 14 Rules to reduce Claude Code Usage
 - [Case #002: The Waiting Game](https://jakobchristensen.com/case-files/rules-for-faster-sessions/): 9 Rules to speed up Claude Code Sessions
-- [Case #003: Loose Ends](https://jakobchristensen.com/case-files/finish-sessions-cleanly/): 7 Rules to finish Claude Code sessions cleanly
+- [Case #003: Loose Ends](https://jakobchristensen.com/case-files/finish-sessions-cleanly/): 9 Rules to finish Claude Code sessions cleanly
 
 ## Optional
 
