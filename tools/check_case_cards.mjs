@@ -27,27 +27,22 @@ function mdCounts(md) {
   });
 }
 
-const cards = [...home.matchAll(/<p class="skill-desc">([\s\S]*?)<\/p>\s*<p class="skill-desc skill-more"><a href="case-files\/([^/"]+)\/"/g)];
+const cards = [...home.matchAll(/<a class="skill-head case-link" href="case-files\/([^/"]+)\/">[\s\S]*?<span class="skill-sum">(\d+) Rules[^<]*<\/span>/g)];
 if (cards.length === 0) fail("no Case File card found in public/index.html");
 
-for (const [, desc, slug] of cards) {
-  const text = desc.replace(/<[^>]+>/g, "");
-  const claim = text.match(/(\d+) rules, (\d+) for your agent's rule file and (\d+) for you/);
-  if (!claim) { fail(`${slug}: card names no "N rules, A for your agent's rule file and B for you"`); continue; }
-  const [total, agent, you] = claim.slice(1).map(Number);
-  if (agent + you !== total) fail(`${slug}: card says ${total} rules but ${agent} + ${you} = ${agent + you}`);
-
+for (const [, slug, n] of cards) {
+  const total = Number(n);
   const page = join(pub, "case-files", slug, "index.html");
   const h = existsSync(page) ? htmlCounts(readFileSync(page, "utf8")) : null;
   if (!h || h.includes(null)) fail(`${slug}: guide page has no Rules section with both groups`);
-  else if (h[0] !== agent || h[1] !== you) fail(`${slug}: card says ${agent} + ${you}, guide page has ${h[0]} + ${h[1]}`);
+  else if (h[0] + h[1] !== total) fail(`${slug}: card says ${total} rules, guide page has ${h[0]} + ${h[1]}`);
 
   const mdFile = join(pub, "case-files", `${slug}.md`);
   if (existsSync(mdFile)) {
     const m = mdCounts(readFileSync(mdFile, "utf8"));
     if (m.includes(null)) fail(`${slug}: MD download has no Rules section with both groups`);
-    else if (m[0] !== agent || m[1] !== you) fail(`${slug}: card says ${agent} + ${you}, MD download has ${m[0]} + ${m[1]}`);
+    else if (m[0] + m[1] !== total) fail(`${slug}: card says ${total} rules, MD download has ${m[0]} + ${m[1]}`);
   }
-  if (!errors) console.log(`OK: ${slug} ${agent} + ${you} = ${total} rules`);
+  if (!errors) console.log(`OK: ${slug} ${total} rules`);
 }
 process.exit(errors ? 1 : 0);

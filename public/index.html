@@ -232,9 +232,12 @@
     .group-cases .group-head { border-top: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); }
     .group-cases .skills h4 { white-space: normal; }
     @media (min-width: 40rem) {
-      .group-cases .skill-head { grid-template-columns: 17.25rem max-content minmax(0, 1fr); column-gap: 39.3px; /* fixed title column so Open and the summary line up in every case row */ /* same gap as "MD" to the summary in the skill rows (Jakob, 2026-11-28) */ }
+      .group-cases .skill-head { grid-template-columns: 17.25rem minmax(0, 1fr); column-gap: 2rem; /* fixed title column so Open and the summary line up in every case row */ /* same gap as "MD" to the summary in the skill rows (Jakob, 2026-11-28) */ }
       .group-cases .skills h4 { white-space: nowrap; }
     }
+    .group-cases .case-link { text-decoration: none; color: inherit; }
+    .group-cases .case-link h4::before { display: none; }
+    .group-cases .case-link .skill-sum { margin-left: 0; }
     .skill-desc { margin: 0.6rem 0.65rem 0 1.75rem; color: var(--muted); }
     .skill-head + .skill-desc { margin-top: 0.35rem; }
     .skill-desc strong { font-weight: 400; color: var(--fg); }
@@ -624,37 +627,22 @@
           </summary>
           <ul class="skills">
             <li>
-              <details>
-              <summary class="skill-head">
+              <a class="skill-head case-link" href="case-files/a-study-in-tokens/">
                 <h4>Case #001: A Study in Tokens</h4>
-                <a class="download" href="case-files/a-study-in-tokens/" aria-label="Open the case" title="Open the case"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="ext">Open</span></a>
                 <span class="skill-sum">14 Rules to reduce Claude Code Usage</span>
-              </summary>
-              <p class="skill-desc">In roughly one day, one session with 91 helper agents used up 32% of my week's usage. <strong>14 rules, 7 for your agent's rule file and 7 for you, with one long measured session as the example.</strong></p>
-              <p class="skill-desc skill-more"><a href="case-files/a-study-in-tokens/" aria-label="Open Case #001: A Study in Tokens">Open the case →</a></p>
-              </details>
+              </a>
             </li>
             <li>
-              <details>
-              <summary class="skill-head">
+              <a class="skill-head case-link" href="case-files/rules-for-faster-sessions/">
                 <h4>Case #002: The Resident Impatient</h4>
-                <a class="download" href="case-files/rules-for-faster-sessions/" aria-label="Open the case" title="Open the case"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="ext">Open</span></a>
                 <span class="skill-sum">9 Rules to speed up Claude Code Sessions</span>
-              </summary>
-              <p class="skill-desc">In my sessions, half of the time is the agent working and half is the agent waiting for me. <strong>9 rules, 6 for your agent's rule file and 3 for you, measured on 2,455 of my sessions.</strong></p>
-              <p class="skill-desc skill-more"><a href="case-files/rules-for-faster-sessions/" aria-label="Open Case #002: The Resident Impatient">Open the case →</a></p>
-              </details>
+              </a>
             </li>
             <li>
-              <details>
-              <summary class="skill-head">
+              <a class="skill-head case-link" href="case-files/finish-sessions-cleanly/">
                 <h4>Case #003: The Final Commit</h4>
-                <a class="download" href="case-files/finish-sessions-cleanly/" aria-label="Open the case" title="Open the case"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="ext">Open</span></a>
                 <span class="skill-sum">9 Rules to finish Claude Code sessions cleanly</span>
-              </summary>
-              <p class="skill-desc">A session that says "done" is often not: its work is uncommitted, unmerged, unpushed or waiting for an answer. <strong>9 rules, 6 for your agent's rule file and 3 for you, counted in my 14 repositories.</strong></p>
-              <p class="skill-desc skill-more"><a href="case-files/finish-sessions-cleanly/" aria-label="Open Case #003: The Final Commit">Open the case →</a></p>
-              </details>
+              </a>
             </li>
           </ul>
           </details>
