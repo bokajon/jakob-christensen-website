@@ -27,10 +27,11 @@ function mdCounts(md) {
   });
 }
 
-const cards = [...home.matchAll(/<a class="skill-head case-link" href="case-files\/([^/"]+)\/">[\s\S]*?<span class="skill-sum">(\d+) Rules[^<]*<\/span>/g)];
+const cards = [...home.matchAll(/<a class="skill-head case-link" href="case-files\/([^/"]+)\/">((?:(?!<\/li>)[\s\S])*?)(?=<\/li>)/g)].map(([, slug, block]) => [null, slug, (block.match(/<span class="skill-sum">(\d+) Rules/) || [])[1]]);
 if (cards.length === 0) fail("no Case File card found in public/index.html");
 
 for (const [, slug, n] of cards) {
+  if (!n) { console.log(`SKIP: ${slug} (card line names no rule count, not checked)`); continue; }
   const total = Number(n);
   const page = join(pub, "case-files", slug, "index.html");
   const h = existsSync(page) ? htmlCounts(readFileSync(page, "utf8")) : null;
