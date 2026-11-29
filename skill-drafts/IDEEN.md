@@ -158,3 +158,7 @@ Für eine Mod-Karte bräuchte die Website wohl einen Abschnitt "Mods" neben "Jak
 ## I. Case Files (2026-11-27), Ideen für später
 
 1. **Leak Tracer** (2026-11-27, Session "Case #001: A Study in Tokens", von Jakob zurückgestellt): eine interaktive Seite zu Case #001, auf der man die Kosten einer Session Schritt für Schritt nachverfolgt (welcher Verdächtige wie viel Nutzung nimmt). Erst bauen, wenn Jakob es will; Case #001 selbst ist eine statische Akte unter `public/case-files/a-study-in-tokens/`.
+
+## J. Aufräumen (2026-11-29)
+
+1. **sweep: Zeile "Temp\claude" nicht mehr auf DELETE** (2026-11-29, Session "Aufräum-Skill · part 1 · Plan", vorgeschlagen, nicht entschieden): `sweep.ps1` Zeile 541 und 568-572 setzt den Ordner D:\Temp\claude nach 72 Stunden auf Löschen; dort lagen 16 Bild- und Mediendateien älter als 3 Tage, das widerspricht der Regel "Bilder und Ergebnisse nie löschen". Vorschlag: Zeile auf Nachfragen stellen oder Mediendateien ausnehmen. Bis dahin zeigt der geplante Sammel-Aufräumskill die Zeile getrennt mit der Medienzahl.
