@@ -55,19 +55,19 @@ Estimated at API list prices, not what the subscription counted.
 
 Every helper runs on its own model with its own context. Helpers on Opus took 36 % of my session; I did not check how much of that was searching a smaller model could do.
 
-Skill: /cheap-agents (https://jakobchristensen.com/skills/cheap-agents/)
+Skill: /cheap-agents (https://jakobchristensen.com/skills/cheap-agents/) decides whether a helper is worth starting and picks the cheapest model that does its job.
 
 ### 2. Start fresh before a session gets long.
 
 Each request costs more the longer the conversation is. Half of all requests send over 100k tokens; my session's median was 132k.
 
-Skill: /fresh (https://jakobchristensen.com/skills/fresh/). Four of its summary rules come from Matt Pocock's /handoff (https://www.aihero.dev/skills-handoff).
+Skill: /fresh (https://jakobchristensen.com/skills/fresh/) notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's /handoff (https://www.aihero.dev/skills-handoff).
 
 ### 3. Don't come back to a cold cache.
 
 On a subscription the main cache lasts one hour; helpers and compaction get five minutes. After a longer pause the whole context is written again, at the higher write price.
 
-Skill: /fresh (https://jakobchristensen.com/skills/fresh/)
+Skill: /fresh (https://jakobchristensen.com/skills/fresh/) also resumes work from a handoff file after a long pause.
 
 ### 4. Never poll.
 
@@ -81,13 +81,13 @@ Every line of an always-loaded file goes out with every request: CLAUDE.md here 
 
 Images are large, and once too many pile up Claude Code drops the oldest and reprocesses the rest without cache.
 
-Skill: /measure-ui (https://jakobchristensen.com/skills/measure-ui/)
+Skill: /measure-ui (https://jakobchristensen.com/skills/measure-ui/) checks a page's layout with measured element sizes and positions instead of screenshots.
 
 ### 7. Fewer parallel agents, each in its own lane.
 
 91 helpers made 83 % of my session; I did not test whether fewer would have done. Parallel sessions in one repository also break each other's work, and repairs cost requests.
 
-Skills: /lanes (https://jakobchristensen.com/skills/lanes/), /cheap-agents (https://jakobchristensen.com/skills/cheap-agents/)
+Skills: /lanes (https://jakobchristensen.com/skills/lanes/) gives each parallel session its own worktree and branch; /cheap-agents (https://jakobchristensen.com/skills/cheap-agents/) keeps the number and size of helpers down.
 
 Sorted by how much I think each one matters, not by measurement.
 
