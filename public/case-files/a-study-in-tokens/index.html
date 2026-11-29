@@ -47,9 +47,29 @@
     th, td { border-bottom: 1px solid var(--border); padding: .4rem .6rem .4rem 0; text-align: left; vertical-align: top; }
     thead th { color: var(--muted); font-weight: 600; }
     tbody th { font-weight: 600; white-space: nowrap; }
-    .causes { min-width: 34rem; }
+    .wide { min-width: 30rem; }
     .notes li + li { margin-top: .5rem; }
     .notes { font-size: .85rem; padding-left: 1.2rem; }
+    .formula { margin: 1.25rem 0 1.5rem; padding: 1rem 1.1rem; border: 1px solid var(--accent); border-radius: .6rem; background: var(--surface); font-size: clamp(1.15rem, 4.5vw, 1.45rem); line-height: 1.35; color: var(--accent); font-weight: 600; }
+    .formula small { display: block; margin-top: .4rem; font-size: .9rem; font-weight: 400; color: var(--muted); }
+    .fig { margin: 1rem 0 1.5rem; padding: 0; }
+    .fig h3 { margin-top: 1rem; }
+    .bar { display: flex; height: 1.6rem; border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; margin: .4rem 0 .5rem; }
+    .bar span { display: block; height: 100%; }
+    .s1 { background: var(--accent); } .s2 { background: var(--fg); } .s3 { background: var(--muted); }
+    .legend { list-style: none; margin: 0 0 .5rem; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .85rem; }
+    .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: .15rem; margin-right: .35rem; vertical-align: -.05rem; border: 1px solid var(--border); }
+    .sw.s0 { background: var(--bg); }
+    .cap, .fine { color: var(--muted); font-size: .85rem; margin: .4rem 0 0; }
+    .fixes { display: grid; grid-template-columns: 1fr; gap: .75rem; margin: .75rem 0; }
+    @media (min-width: 40rem) { .fixes { grid-template-columns: 1fr 1fr; } }
+    .fix { border: 1px solid var(--border); border-radius: .6rem; padding: .8rem 1rem; background: var(--surface); }
+    .fix .n { display: block; font-size: 1.8rem; font-weight: 700; line-height: 1; color: var(--accent); }
+    .fix h3 { margin: .3rem 0 .3rem; }
+    .fix p { margin: 0 0 .4rem; }
+    .fix .skill { color: var(--muted); font-size: .85rem; margin: .4rem 0 0; }
+    details { margin: 1.5rem 0; border-top: 1px solid var(--border); }
+    summary { cursor: pointer; font-weight: 600; font-size: 1.1rem; padding: .8rem 0; }
   </style>
 </head>
 <body>
@@ -59,19 +79,11 @@
     <p class="sum">With one long measured session as an example.</p>
     <p class="meta">2026-11-27 · Jakob Christensen</p>
 
-
-    <p>This page collects rules that reduce Claude Code usage: seven for your agent's rule file and seven for you. They come from my own work across thousands of Claude Code sessions. As an example I measured one long session, 29.4 hours with 91 helper agents, from its local transcripts. The page also lists seven common causes of high usage and their countermeasures. The page is for anyone who uses Claude Code on a subscription and runs into the usage limits.</p>
-
-    <h2>Recommended skills</h2>
-    <p>Four of my skills address the causes listed below. A skill is a file of instructions that Claude Code follows when a task fits it, or when you type its name (for example /fresh).</p>
-    <ul>
-      <li><a href="/skills/cheap-agents/">/cheap-agents</a>: decides whether a helper agent is worth starting and picks the cheapest model that does its job well. Addresses: large model where a smaller one would do, many parallel agents.</li>
-      <li><a href="/skills/fresh/">/fresh</a>: notices when a session gets long or resumes after a long pause, writes a handoff file (a short summary of the state) and moves the work to a new session. Addresses: long sessions, cache expiry after pauses. Four of its rules for the summary come from <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener">Matt Pocock's</a> awesome <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener">/handoff</a> skill.</li>
-      <li><a href="/skills/lanes/">/lanes</a>: gives each parallel session its own copy of the repository and its own branch, so sessions do not overwrite each other's changes and spend usage fixing them. Addresses: many parallel agents.</li>
-      <li><a href="/skills/measure-ui/">/measure-ui</a>: checks a web page's layout by measuring element sizes and positions in the browser instead of taking many screenshots. Only for web UI work. Addresses: many screenshots.</li>
-    </ul>
+    <p>Claude Code eats a subscription limit fast, and most of it goes to a handful of habits. Below: the rules I use against it, then why each one works, with numbers from one session of mine (29.4 hours, 91 helper agents, an estimated third of everything I used that week).</p>
+    <p class="formula">Usage grows with requests times context size<small>since every request resends the whole conversation.</small></p>
 
     <h2>Rules</h2>
+    <p>Paste the first group into your agent's rule file (CLAUDE.md, or AGENTS.md for Codex); the second is for you.</p>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
       <button class="btn" type="button" id="copy"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg> <span id="copylabel">Copy the agent rules</span></button>
@@ -91,71 +103,140 @@
     <ol class="rules" id="habits">
       <li>Pick model and effort at the start. A model switch loses the cache. An effort change does not on Opus 5.5, Sonnet 5.5 and Haiku 5.5.</li>
       <li>Give each package of a multi-package task its own fresh session.</li>
-      <li>After a break longer than the cache lifetime (see Notes on the causes, 2) on a large context, start fresh from a handoff file. What counts as large is your call.</li>
+      <li>After a break longer than the cache lifetime (<a href="#fix-3">see fix 3</a>) on a large context, start fresh from a handoff file. What counts as large is your call.</li>
       <li>Compact (summarise the conversation) at natural breaks while the cache is warm, never right after a long pause. Use /rewind to drop a dead end, /clear for an empty conversation.</li>
       <li>Keep always-loaded rule files short: an index that is always loaded, topic files read when the topic comes up.</li>
-      <li>Turn off unused MCP servers (connections to external tools; cache effect: see Notes on the causes, 4).</li>
+      <li>Turn off unused MCP servers (connections to external tools; <a href="#fix-5">see fix 5</a>).</li>
       <li>Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only).</li>
     </ol>
 
-    <h2>One measured session</h2>
-
-    <h3>Summary</h3>
-    <ul>
-      <li>Of all my Claude Code usage in the 7 days before this session ended, the session alone made up an estimated 32.4 %. Each token is counted at what it would cost through the paid API (the API list price per model).</li>
-      <li>Helper agents: 83 % of the session's estimated usage (Sonnet 47 %, Opus 36 %).</li>
-      <li>Cache reads and writes: 77 % of the usage, output 23 %.</li>
-    </ul>
-
-    <h3>Measurements</h3>
-    <div class="tw"><table>
+    <h2>What people assume</h2>
+    <div class="tw"><table class="wide">
+      <thead><tr><th>Assumption</th><th>Documented or measured</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Duration</th><td>29.4 h, first to last message, pauses included</td></tr>
-        <tr><th scope="row">Main-conversation requests</th><td>855</td></tr>
-        <tr><th scope="row">Context per request (main conversation)</th><td>median 132k, max 167k tokens</td></tr>
-        <tr><th scope="row">Helper agents</th><td>91 (Sonnet 73, Opus 15, Haiku 3)</td></tr>
-        <tr><th scope="row">Usage share by component</th><td>main conversation (Opus) 16.8 %, helpers Sonnet 47.2 %, helpers Opus 36.0 %, helpers Haiku &lt; 0.1 %</td></tr>
-        <tr><th scope="row">Usage share by token type</th><td>cache read 41.6 %, cache write 35.1 %, output 23.3 %, input 0.0 %</td></tr>
+        <tr><td>Helper agents save usage.</td><td>Each helper has its own context. In my session, 91 helpers made 83 % of the usage.</td></tr>
+        <tr><td>/compact always saves.</td><td>It reads the whole conversation: cheap while the cache is warm, full price once it expired.</td></tr>
+        <tr><td>Changing effort costs the cache.</td><td>Not on Opus 5.5, Sonnet 5.5 and Haiku 5.5. A model switch does.</td></tr>
+        <tr><td>More rules make a better agent.</td><td>Every line of an always-loaded file is sent with every request.</td></tr>
       </tbody>
     </table></div>
-    <p>The session ran from 2026-11-20 14:41 to 2026-11-21 20:05 UTC. All numbers are estimated from its local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects, one per conversation and per helper agent). Each token is counted at its API list price per model; shares are not amounts paid. Claude Code writes some requests into the transcript more than once; each was counted only once. Writing to the cache costs more when the cache is kept for one hour than for five minutes; I priced each write by the kind the transcript records. Input is 0.0 % because nearly all input was served from or written to the cache. Usage grows with requests times context size, since every request resends the whole conversation.</p>
 
-    <h2>Causes and countermeasures</h2>
-    <div class="tw"><table class="causes">
-      <thead><tr><th>Cause</th><th>Indicator</th><th>Countermeasure</th></tr></thead>
+    <figure class="fig">
+      <h2>Where that session's usage went</h2>
+      <h3>By who</h3>
+      <div class="bar" role="img" aria-label="Helpers on Sonnet 47.2 %, helpers on Opus 36.0 %, main conversation on Opus 16.8 %"><span class="s1" style="width:47.2%"></span><span class="s2" style="width:36%"></span><span class="s3" style="width:16.8%"></span></div>
+      <ul class="legend"><li><i class="sw s1"></i>Helpers on Sonnet 47.2 %</li><li><i class="sw s2"></i>Helpers on Opus 36.0 %</li><li><i class="sw s3"></i>Main conversation (Opus) 16.8 %</li><li><i class="sw s0"></i>Helpers on Haiku &lt; 0.1 %</li></ul>
+      <h3>By token type</h3>
+      <div class="bar" role="img" aria-label="Cache reads 41.6 %, cache writes 35.1 %, output 23.3 %"><span class="s1" style="width:41.6%"></span><span class="s2" style="width:35.1%"></span><span class="s3" style="width:23.3%"></span></div>
+      <ul class="legend"><li><i class="sw s1"></i>Cache reads 41.6 %</li><li><i class="sw s2"></i>Cache writes 35.1 %</li><li><i class="sw s3"></i>Output 23.3 %</li><li><i class="sw s0"></i>Input 0.0 %</li></ul>
+      <figcaption class="cap">Estimated at API list prices, not what the subscription counted.</figcaption>
+    </figure>
+
+    <h2>Why the rules work</h2>
+    <div class="fixes">
+      <article class="fix" id="fix-1"><span class="n">1</span><h3>Use the smallest model that does the job.</h3><p>Every helper runs on its own model with its own context. Helpers on Opus took 36 % of my session; I did not check how much of that was searching a smaller model could do.</p><p class="skill">Skill: <a href="/skills/cheap-agents/">/cheap-agents</a></p></article>
+      <article class="fix" id="fix-2"><span class="n">2</span><h3>Start fresh before a session gets long.</h3><p>Each request costs more the longer the conversation is. Half of all requests send over 100k tokens; my session's median was 132k.</p><p class="skill">Skill: <a href="/skills/fresh/">/fresh</a>. Four of its summary rules come from <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener">Matt Pocock's /handoff</a>.</p></article>
+      <article class="fix" id="fix-3"><span class="n">3</span><h3>Don't come back to a cold cache.</h3><p>On a subscription the main cache lasts one hour; helpers and compaction get five minutes. After a longer pause the whole context is written again, at the higher write price.</p><p class="skill">Skill: <a href="/skills/fresh/">/fresh</a></p></article>
+      <article class="fix" id="fix-4"><span class="n">4</span><h3>Never poll.</h3><p>Each "is it done yet?" is a new request with the whole conversation. Over seven weeks a hook of mine would have blocked 1,194 of my 75,680 shell commands (1.6 %), some probably harmless.</p></article>
+      <article class="fix" id="fix-5"><span class="n">5</span><h3>Load less into every request.</h3><p>Every line of an always-loaded file goes out with every request: CLAUDE.md here and in the folders above, rule files without a paths filter, the first 200 lines or 25 KB of MEMORY.md. Codex caps its AGENTS.md chain at 32 KiB; Antigravity at 24,000 bytes per rule file and 20,000 tokens for all always-on rules.</p></article>
+      <article class="fix" id="fix-6"><span class="n">6</span><h3>Measure layouts instead of screenshotting them.</h3><p>Images are large, and once too many pile up Claude Code drops the oldest and reprocesses the rest without cache.</p><p class="skill">Skill: <a href="/skills/measure-ui/">/measure-ui</a></p></article>
+      <article class="fix" id="fix-7"><span class="n">7</span><h3>Fewer parallel agents, each in its own lane.</h3><p>91 helpers made 83 % of my session; I did not test whether fewer would have done. Parallel sessions in one repository also break each other's work, and repairs cost requests.</p><p class="skill">Skills: <a href="/skills/lanes/">/lanes</a>, <a href="/skills/cheap-agents/">/cheap-agents</a></p></article>
+    </div>
+    <p class="fine">Sorted by how much I think each one matters, not by measurement.</p>
+
+    <h2>Settings most people miss</h2>
+    <div class="tw"><table class="wide">
       <tbody>
-        <tr><td>Large model where a smaller one would do</td><td>Helpers on Opus: 36 % of the session's estimated usage. I did not check how much of their work was searching or reading, which a smaller model could have done.</td><td>(skill: /cheap-agents) smallest model that does the job.</td></tr>
-        <tr><td>Long sessions</td><td>Half of all requests send more than 100k tokens of conversation. In this session: 132k.</td><td>(skill: /fresh) handoff file and new session at a natural break, at the latest around 150k.</td></tr>
-        <tr><td>Cache expiry after pauses</td><td><code>/usage</code> line "Prompt cache (main)" shows cache misses, in Claude Code v2.1.251 or later.</td><td>(skill: /fresh) fresh session after long pauses on large context. Compact only while the cache is warm.</td></tr>
-        <tr><td>Polling</td><td>Foreground sleep loops, turns that only say "still waiting". Not measured in this session.</td><td>Background commands and a rule against polling. A hook can block sleep loops.</td></tr>
-        <tr><td>Always-loaded context (rules, memory, tools)</td><td>Large always-loaded files. Every line is sent with every request.</td><td>Short index files, topic files read on demand, unused MCP servers off.</td></tr>
-        <tr><td>Many screenshots</td><td>Layout checks as a row of screenshots. Not measured in this session.</td><td>(skill: /measure-ui) measured numbers, one screenshot at the end.</td></tr>
-        <tr><td>Many parallel agents</td><td>Here: 91 helpers, 83 % of the session's estimated usage. I did not test whether fewer helpers could have done the same work.</td><td>(skills: /cheap-agents, /lanes) one worktree and branch per session.</td></tr>
+        <tr><th scope="row">Cache lifetime</th><td><code>promptCacheTtl</code> (main conversation) and <code>subagentPromptCacheTtl</code> (everything else), each <code>5m</code> or <code>1h</code>, Claude Code v2.1.242 or later.</td></tr>
+        <tr><th scope="row">Silent drop to 5 min</th><td>Once usage credits are drawn, the main conversation drops to 5 minutes unless <code>promptCacheTtl</code> is <code>"1h"</code>.</td></tr>
+        <tr><th scope="row">Cache breakers that look free</th><td>Switching fast mode, enabling or disabling a plugin, denying a whole tool, updating Claude Code.</td></tr>
+        <tr><th scope="row">/usage</th><td>Breaks usage down by skills, subagents, plugins and MCP servers.</td></tr>
+        <tr><th scope="row">Idle usage</th><td>Messages from other sessions (<code>crossSessionInbound</code> set to <code>"hold"</code>) and goal check-ins (at most 3 per goal).</td></tr>
+        <tr><th scope="row">Agent teams</th><td>In plan mode they use about 7x the tokens.</td></tr>
       </tbody>
     </table></div>
-    <p>"Not measured in this session" means the measured session's transcripts give no number for that cause.</p>
-    <h3>Notes on the causes</h3>
-    <ol class="notes">
-      <li>Long sessions: 100k tokens is the rule of thumb for "long" and 150k tokens the point to switch; both are working values, not documented limits.</li>
-      <li>Cache expiry (prompt-caching documentation): on a subscription the main conversation's cache lasts one hour. Helper agents and compaction get five minutes. A model switch means no cache hits on the next request; an effort change keeps the cache on Opus 5.5, Sonnet 5.5 and Haiku 5.5. <code>/usage</code> covers the main conversation only. <code>/compact</code> reads the whole conversation: cheaply while the cache is warm, at full price once it has expired. <code>/rewind</code> drops a dead end, <code>/clear</code> empties the conversation.</li>
-      <li>Polling: each check is a new request that sends the whole conversation again. I use a hook for this (a small script Claude Code runs before each shell command); it is not published. It blocks waiting loops and single waits over five seconds. Run over my transcripts from 2026-10-07 to 2026-11-27, it would have blocked 1,194 of my 75,680 shell commands (1.6 %). I did not review these one by one; some were probably harmless.</li>
-      <li>Always loaded (memory documentation): CLAUDE.md files (instruction files Claude Code loads at the start of every session) in the working folder and the folders above it, rule files that do not name a <code>paths</code> filter, and the first 200 lines or 25 KB of MEMORY.md (the index of the memory folder). Loaded only when needed: CLAUDE.md files in subfolders, rule files with a <code>paths</code> filter, memory topic files. MCP tools (tools from external connectors) are by default loaded only when a task needs them, so toggling a server mid-session keeps the cache; with preloaded tools it does not. Plugin skills, commands, agents and hooks never invalidate the cache.</li>
-      <li>Screenshots: images are large. When a conversation holds too many images or PDFs, Claude Code removes the oldest ones, and the next request has to process the conversation again without cache from the point of the first removed image.</li>
-      <li>Parallel agents: each helper has its own context. Parallel sessions in one repository can break each other's work; repairs cost more requests.</li>
-    </ol>
 
-    <h2>Method and limitations</h2>
-    <ul class="open">
-      <li>Only one session was measured, as an example. The rules come from experience across many sessions, not from this measurement.</li>
-      <li>All shares on this page are estimates at API prices, not what the subscription limit counted. Anthropic does not document how the limit weighs each kind of token, and my 7 days do not line up with the week of the subscription's weekly limit. So the 32.4 % does not say how much of my weekly limit the session used.</li>
-      <li>The causes are sorted by how much I think each one matters, not by measurement. I did not measure how much the rules save: that would need the same work done twice, with and without them.</li>
-    </ul>
+    <h3>Cache countdown in your status line</h3>
+    <p>Claude Code (v2.1.251 or later) passes a <code>prompt_cache</code> object to your status line command. <code>expires_at</code> says when the cache goes cold, in epoch seconds. Save this as <code>~/.claude/cache_status.py</code>:</p>
+<pre><code>import json, sys, time
+c = json.load(sys.stdin).get("prompt_cache") or {}
+exp = c.get("expires_at")
+if not c:
+    print("cache: -")
+elif not c.get("warm") or not exp:
+    print("cache: COLD")
+else:
+    left = max(0, int(exp - time.time()))
+    print(f"cache: {left // 60}m {left % 60:02d}s ({c.get('ttl')})")</code></pre>
+    <p>and add to <code>~/.claude/settings.json</code>:</p>
+<pre><code>"statusLine": {
+  "type": "command",
+  "command": "python ~/.claude/cache_status.py",
+  "refreshInterval": 1
+}</code></pre>
+    <p class="fine"><code>refreshInterval: 1</code> re-runs it every second so the countdown ticks; without it the line still updates on events and when the cache reaches <code>expires_at</code>. On Windows use forward slashes in the command path. Source: <a href="https://code.claude.com/docs/en/statusline">statusline documentation</a>. I tested the script on sample inputs, not inside a live status line.</p>
+
+    <details>
+      <summary>How I measured</summary>
+
+      <h3>Summary</h3>
+      <ul>
+        <li>Of all my Claude Code usage in the 7 days before this session ended, the session alone made up an estimated 32.4 %. Each token is counted at what it would cost through the paid API (the API list price per model).</li>
+        <li>Helper agents: 83 % of the session's estimated usage (Sonnet 47 %, Opus 36 %).</li>
+        <li>Cache reads and writes: 77 % of the usage, output 23 %.</li>
+      </ul>
+
+      <h3>Measurements</h3>
+      <div class="tw"><table>
+        <tbody>
+          <tr><th scope="row">Duration</th><td>29.4 h, first to last message, pauses included</td></tr>
+          <tr><th scope="row">Main-conversation requests</th><td>855</td></tr>
+          <tr><th scope="row">Context per request (main conversation)</th><td>median 132k, max 167k tokens</td></tr>
+          <tr><th scope="row">Helper agents</th><td>91 (Sonnet 73, Opus 15, Haiku 3)</td></tr>
+          <tr><th scope="row">Usage share by component</th><td>main conversation (Opus) 16.8 %, helpers Sonnet 47.2 %, helpers Opus 36.0 %, helpers Haiku &lt; 0.1 %</td></tr>
+          <tr><th scope="row">Usage share by token type</th><td>cache read 41.6 %, cache write 35.1 %, output 23.3 %, input 0.0 %</td></tr>
+        </tbody>
+      </table></div>
+      <p>The session ran from 2026-11-20 14:41 to 2026-11-21 20:05 UTC. All numbers are estimated from its local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects, one per conversation and per helper agent). Each token is counted at its API list price per model; shares are not amounts paid. Claude Code writes some requests into the transcript more than once; each was counted only once. Writing to the cache costs more when the cache is kept for one hour than for five minutes; I priced each write by the kind the transcript records. Input is 0.0 % because nearly all input was served from or written to the cache.</p>
+      <p>The 100k and 150k token marks are working values, not documented limits: 100k is my rule of thumb for "long", 150k the point to switch.</p>
+
+      <h3>Notes</h3>
+      <ul class="notes">
+        <li>Polling: the hook is a small script Claude Code runs before each shell command; it is not published. It blocks waiting loops and single waits over five seconds. It ran over my transcripts from 2026-10-07 to 2026-11-27; I did not review its hits one by one. Signs of polling are foreground sleep loops and turns that only say "still waiting". Not measured in this session.</li>
+        <li>Loaded only when needed: CLAUDE.md files in subfolders, rule files with a <code>paths</code> filter, memory topic files. MCP tools (tools from external connectors) are by default loaded only when a task needs them, so toggling a server mid-session keeps the cache; with preloaded tools it does not. Plugin skills, commands, agents and hooks never invalidate the cache. CLAUDE.md files are instruction files Claude Code loads at the start of every session; MEMORY.md is the index of the memory folder.</li>
+        <li>A model switch means no cache hits on the next request. /rewind drops a dead end, /clear empties the conversation.</li>
+        <li>The /usage line "Prompt cache (main)" shows cache misses, in Claude Code v2.1.251 or later. /usage covers the main conversation only.</li>
+        <li>Screenshots: layout checks as a row of screenshots are not measured in this session. When a conversation holds too many images or PDFs, Claude Code removes the oldest ones, and the next request has to process the conversation again without cache from the point of the first removed image.</li>
+        <li>"Not measured in this session" means the measured session's transcripts give no number for that cause.</li>
+      </ul>
+
+      <h3>The skills named in the fixes</h3>
+      <p>A skill is a file of instructions that Claude Code follows when a task fits it, or when you type its name (for example /fresh).</p>
+      <ul class="notes">
+        <li><a href="/skills/cheap-agents/">/cheap-agents</a>: decides whether a helper agent is worth starting and picks the cheapest model that does its job well.</li>
+        <li><a href="/skills/fresh/">/fresh</a>: notices when a session gets long or resumes after a long pause, writes a handoff file (a short summary of the state) and moves the work to a new session.</li>
+        <li><a href="/skills/lanes/">/lanes</a>: gives each parallel session its own copy of the repository and its own branch, so sessions do not overwrite each other's changes and spend usage fixing them.</li>
+        <li><a href="/skills/measure-ui/">/measure-ui</a>: checks a web page's layout by measuring element sizes and positions in the browser instead of taking many screenshots. Only for web UI work.</li>
+      </ul>
+
+      <h3>Method and limitations</h3>
+      <ul class="open">
+        <li>Only one session was measured, as an example. The rules come from experience across many sessions, not from this measurement.</li>
+        <li>All shares on this page are estimates at API prices, not what the subscription limit counted. Anthropic does not document how the limit weighs each kind of token, and my 7 days do not line up with the week of the subscription's weekly limit. So the 32.4 % does not say how much of my weekly limit the session used.</li>
+        <li>The fixes are sorted by how much I think each one matters, not by measurement. I did not measure how much the rules save: that would need the same work done twice, with and without them.</li>
+      </ul>
+    </details>
 
     <h2>Sources</h2>
     <ul class="open">
       <li><a href="https://code.claude.com/docs/en/prompt-caching">How Claude Code uses prompt caching</a></li>
       <li><a href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a></li>
       <li><a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic pricing page</a>, API list prices per model</li>
+      <li><a href="https://code.claude.com/docs/en/costs">Manage costs effectively</a>, /usage breakdown, idle usage, agent teams</li>
+      <li><a href="https://code.claude.com/docs/en/statusline">Status line documentation</a>, the <code>prompt_cache</code> field</li>
+      <li><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex: AGENTS.md</a>, 32 KiB limit</li>
+      <li><a href="https://antigravity.google/docs/rules.md">Antigravity: rules</a>, size limits</li>
+      <li><a href="https://www.aihero.dev/skills-handoff">Matt Pocock: /handoff</a></li>
     </ul>
   </main>
   <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
