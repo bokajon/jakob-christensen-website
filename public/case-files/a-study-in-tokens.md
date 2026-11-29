@@ -97,35 +97,6 @@ Skills: /lanes (https://jakobchristensen.com/skills/lanes/) gives each parallel 
 | Idle usage | Messages from other sessions (`crossSessionInbound` set to `"hold"`) and goal check-ins (at most 3 per goal). |
 | Agent teams | In plan mode they use about 7x the tokens. |
 
-### Cache countdown in your status line
-
-Claude Code (v2.1.251 or later) passes a `prompt_cache` object to your status line command. `expires_at` says when the cache goes cold, in epoch seconds. Save this as `~/.claude/cache_status.py`:
-
-```python
-import json, sys, time
-c = json.load(sys.stdin).get("prompt_cache") or {}
-exp = c.get("expires_at")
-if not c:
-    print("cache: -")
-elif not c.get("warm") or not exp:
-    print("cache: COLD")
-else:
-    left = max(0, int(exp - time.time()))
-    print(f"cache: {left // 60}m {left % 60:02d}s ({c.get('ttl')})")
-```
-
-and add to `~/.claude/settings.json`:
-
-```json
-"statusLine": {
-  "type": "command",
-  "command": "python ~/.claude/cache_status.py",
-  "refreshInterval": 1
-}
-```
-
-`refreshInterval: 1` re-runs it every second so the countdown ticks; without it the line still updates on events and when the cache reaches `expires_at`. On Windows use forward slashes in the command path. Source: https://code.claude.com/docs/en/statusline. I tested the script on sample inputs, not inside a live status line.
-
 ## How I measured
 
 ### Summary
@@ -164,7 +135,6 @@ The 100k and 150k token marks are working values, not documented limits: 100k is
 - How Claude remembers your project: https://code.claude.com/docs/en/memory
 - Anthropic pricing page: https://platform.claude.com/docs/en/about-claude/pricing (API list prices per model)
 - Manage costs effectively (/usage breakdown, idle usage, agent teams): https://code.claude.com/docs/en/costs
-- Status line documentation (the `prompt_cache` field): https://code.claude.com/docs/en/statusline
 - Codex: AGENTS.md (32 KiB limit): https://learn.chatgpt.com/docs/agent-configuration/agents-md
 - Antigravity: rules (size limits): https://antigravity.google/docs/rules.md
 - Matt Pocock: /handoff: https://www.aihero.dev/skills-handoff

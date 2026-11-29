@@ -154,26 +154,6 @@
       </tbody>
     </table></div>
 
-    <h3>Cache countdown in your status line</h3>
-    <p>Claude Code (v2.1.251 or later) passes a <code>prompt_cache</code> object to your status line command. <code>expires_at</code> says when the cache goes cold, in epoch seconds. Save this as <span class="nw"><code>~/.claude/cache_status.py</code>:</span></p>
-<pre><code>import json, sys, time
-c = json.load(sys.stdin).get("prompt_cache") or {}
-exp = c.get("expires_at")
-if not c:
-    print("cache: -")
-elif not c.get("warm") or not exp:
-    print("cache: COLD")
-else:
-    left = max(0, int(exp - time.time()))
-    print(f"cache: {left // 60}m {left % 60:02d}s ({c.get('ttl')})")</code></pre>
-    <p>and add to <code>~/.claude/settings.json</code>:</p>
-<pre><code>"statusLine": {
-  "type": "command",
-  "command": "python ~/.claude/cache_status.py",
-  "refreshInterval": 1
-}</code></pre>
-    <p class="fine"><code>refreshInterval: 1</code> re-runs it every second so the countdown ticks; without it the line still updates on events and when the cache reaches <code>expires_at</code>. On Windows use forward slashes in the command path. Source: <a href="https://code.claude.com/docs/en/statusline">statusline documentation</a>. I tested the script on sample inputs, not inside a live status line.</p>
-
     <details>
       <summary>How I measured</summary>
 
@@ -216,7 +196,6 @@ else:
       <li><a href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a></li>
       <li><a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic pricing page</a>, API list prices per model</li>
       <li><a href="https://code.claude.com/docs/en/costs">Manage costs effectively</a>, /usage breakdown, idle usage, agent teams</li>
-      <li><a href="https://code.claude.com/docs/en/statusline">Status line documentation</a>, the <code>prompt_cache</code>&nbsp;field</li>
       <li><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex: AGENTS.md</a>, 32 KiB limit</li>
       <li><a href="https://antigravity.google/docs/rules.md">Antigravity: rules</a>, size limits</li>
       <li><a href="https://www.aihero.dev/skills-handoff">Matt Pocock: /handoff</a></li>
