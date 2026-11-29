@@ -26,7 +26,7 @@
     body { margin:0; background:var(--bg); color:var(--fg); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.6; }
     main { max-width: 52rem; margin:0 auto; padding: 3rem 1rem 2rem; }
     a { color: var(--accent); text-decoration: none; }
-    .crumb { color: var(--muted); font-size: .9rem; margin:0 0 1.5rem; }
+    .crumb { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: .9rem; margin:0 0 1.5rem; }
     h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); margin:0 0 .25rem; letter-spacing:-.02em; }
     h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
     h3 { font-size: 1rem; margin: 1.5rem 0 .25rem; }
@@ -44,7 +44,7 @@
     .rules li + li, .open li + li { margin-top: .35rem; }
     .src { font-size: .9rem; color: var(--muted); }
     footer { max-width:52rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size:.9rem; }
-    .meta { color: var(--muted); font-size: .85rem; margin: 0 0 1.5rem; }
+    .skills { font-size: .9rem; margin: 0 0 1.5rem; }
     .tw { overflow-x: auto; margin: .6rem 0 1rem; }
     table { border-collapse: collapse; width: 100%; font-size: .85rem; }
     th, td { border-bottom: 1px solid var(--border); padding: .4rem .6rem .4rem 0; text-align: left; vertical-align: top; }
@@ -77,9 +77,9 @@
 </head>
 <body>
   <main>
-    <p class="crumb"><a href="/">Jakob Christensen</a> / Case Files</p>
+    <p class="crumb"><span><a href="/">Jakob Christensen</a> / Case Files</span><time datetime="2026-11-29">2026-11-29</time></p>
     <h1>9 Rules to speed up Claude Code Sessions</h1>
-    <p class="meta">2026-11-29 · Relevant skills: <a href="/skills/lanes/">/lanes</a>, <a href="/skills/cheap-agents/">/cheap-agents</a>, <a href="/skills/cold-case/">/cold-case</a>, <a href="/skills/lie-detector/">/lie-detector</a></p>
+    <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/cheap-agents/">/cheap-agents</a>, <a href="/skills/cold-case/">/cold-case</a>, <a href="/skills/lie-detector/">/lie-detector</a></p>
 
     <p>Most of the time in my sessions goes to two things: the agent working, and the agent waiting for me.</p>
     <p class="formula">Session time ≈ number of back-and-forths × (how long the agent works + how long I take to answer)<small>One back-and-forth: I send a message, the agent works, it replies. Commands run inside the agent time.</small></p>
