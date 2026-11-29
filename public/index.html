@@ -177,7 +177,7 @@
     a.card[href^="http"]:hover .link::after, a.card[href^="http"]:focus-visible .link::after { transform: translate(2px, -2px); }
     .coming { padding: 0.14rem 0.7rem; border: 1px solid var(--border-strong); border-radius: 999px; color: var(--muted); white-space: nowrap; }
     .install { margin: 0 0 0.4rem; font-style: italic; color: var(--muted); text-wrap: balance; }
-    .desc, .install { margin-left: 1.1rem; }    /* The groups start closed and open on their own, several can be open at once (Jakob, 2026-11-25). */
+    /* The groups start closed and open on their own, several can be open at once (Jakob, 2026-11-25). */
     .group { margin: 0 -0.65rem; padding: 0 0.65rem; }
     /* A closed group head sits centred between its two lines (measured, 2026-11-26): the -0.6rem cancels the card's flex gap, the last group reaches into the card padding, and the head's bottom padding is 0.06rem larger because the caps sit 1px high in their line box. */
     .group + .group { margin-top: -0.6rem; }
@@ -227,8 +227,8 @@
       /* The negative margin keeps the pill out of the row height, so it centres on the text. */
       .skill-head .download { align-self: center; justify-self: start; margin-block: -0.5rem; }
     }
-    /* Case Files stand apart from the four skill groups: more air above, a stronger rule, and a wider title column for the long case titles. */
-    .group.group-cases { margin-top: 1.1rem; }
+    /* Case Files stand apart from the four skill groups: a little more air above, a stronger rule, and a wider title column for the long case titles. */
+    .group.group-cases { margin-top: 0.55rem; }
     .group-cases .group-head { border-top: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); }
     .group-cases .skills h4 { white-space: normal; }
     @media (min-width: 40rem) {
@@ -237,6 +237,8 @@
     }
     .group-cases .case-link { text-decoration: none; color: inherit; }
     .group-cases .case-link h4::before { display: none; }
+    .group-cases .case-link h4 { transition: color 0.15s; }
+    .group-cases .case-link:hover h4, .group-cases .case-link:focus-visible h4 { color: var(--accent); }
     .group-cases .case-link .skill-sum { margin-left: 0; }
     .skill-desc { margin: 0.6rem 0.65rem 0 1.75rem; color: var(--muted); }
     .skill-head + .skill-desc { margin-top: 0.35rem; }
