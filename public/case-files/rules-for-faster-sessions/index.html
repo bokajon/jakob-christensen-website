@@ -88,8 +88,6 @@ footer{text-align:right}
 
     <p>Most of the time in my sessions goes to two things: the agent working, and the agent waiting for me.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Session time ≈ number of back-and-forths × (how long the agent works + how long I take to answer)<small>One back-and-forth: I send a message, the agent works, it replies. Commands run inside the agent time.</small></p>
-    <details class="terms" open><summary>Terms (6)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Back-and-forth</dt><dd>I send a message, the agent works, it replies.</dd></div><div><dt>Check</dt><dd>the project's test, lint and build run.</dd></div><div><dt>Related tests</dt><dd>only the tests that cover the files you changed.</dd></div><div><dt>Background command</dt><dd>a command that runs on its own while the session waits for its notification.</dd></div><div><dt>Worktree</dt><dd>a second folder of the same repository with its own branch, so parallel sessions do not collide.</dd></div></dl></details>
-
     <h2>Rules</h2>
     <h3>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h3>
     <p class="dl">
@@ -120,6 +118,8 @@ footer{text-align:right}
       </tbody>
     </table></div>
     <p>Week by week the median agent time per back-and-forth fell from 73 s (week 43) to 41 s (week 48). I did not check why; the kind of work changed over the same weeks.</p>
+
+    <details class="terms" open><summary>Terms (6)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Back-and-forth</dt><dd>I send a message, the agent works, it replies.</dd></div><div><dt>Check</dt><dd>the project's test, lint and build run.</dd></div><div><dt>Related tests</dt><dd>only the tests that cover the files you changed.</dd></div><div><dt>Background command</dt><dd>a command that runs on its own while the session waits for its notification.</dd></div><div><dt>Worktree</dt><dd>a second folder of the same repository with its own branch, so parallel sessions do not collide.</dd></div></dl></details>
 
     <details>
       <summary>How the numbers were measured</summary>
