@@ -12,6 +12,10 @@ The five default roles (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-
 
 Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root, created only when a term or decision gets settled. See `docs/agents/domain.md`.
 
+## Case Files
+
+Reader text names only what a reader has: describe Jakob's own files, hooks and terms generically (a to-do file, not OFFEN.md). Every recommended rule, hook or tool states its cost or catch in the same text. A reader check (own or delegated) lists every name a newcomer would not know.
+
 ## Niagara Workshop
 
 `public/niagara-workshop/` is build output of `D:\Niagara-Werkstatt`: change it there, then run `node scripts/publish.mjs <website worktree>`, stage with `git add -A -- public/niagara-workshop` (asset names change), commit and integrate as below.
