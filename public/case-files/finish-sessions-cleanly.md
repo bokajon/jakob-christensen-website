@@ -4,7 +4,7 @@
 
 **Relevant skills:** [/strays](https://jakobchristensen.com/skills/strays/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/case-closed](https://jakobchristensen.com/skills/case-closed/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/lanes](https://jakobchristensen.com/skills/lanes/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/), [/attic](https://jakobchristensen.com/skills/attic/)
 
-A session ends when I close the chat, not when its work has landed.
+A session ends when I archive the chat, not when its work has landed.
 
 Rule of thumb: **A session is done when its work is committed, merged, pushed, and nothing waits for me.** "Done" means all four. An agent that says "done" after the first one leaves the rest for you to find later.
 
