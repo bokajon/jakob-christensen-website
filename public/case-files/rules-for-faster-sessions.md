@@ -1,0 +1,70 @@
+# Rules to make Claude Code sessions faster
+
+2026-11-29 · Jakob Christensen · DRAFT, not published
+
+Most of the time in my sessions goes to two things: the agent working, and the agent waiting for me. Half and half, measured below.
+
+**Session time ≈ turns × (agent time per turn + my reply time per turn).** Commands run inside the agent time.
+
+## Rules
+
+### Rules for your agent (paste into CLAUDE.md or AGENTS.md)
+
+1. Before a commit, run only the tests that cover the changed files (for example `vitest related <files>`), and the full check once, before merging.
+2. Run any command that may take more than about two minutes in the background, end the turn, and let the notification wake the session. Never wait in a loop.
+3. Do not ask for a go-ahead on routine steps (a commit of your own work, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.
+4. Give a new script that runs over a large folder tree a time limit, or run it in the background with progress lines.
+5. Create a worktree by copying `node_modules` from the main checkout when the lockfile matches, and run `npm ci` only when it does not.
+6. When several sessions work in one repository, split the work by file so two branches never touch the same file.
+
+### Habits for you (an agent cannot do these)
+
+1. Your reply time is half of the clock. A question that waits for you stops the session; put several decisions into one question.
+2. Give the agent a brief it can finish without asking back.
+3. Collect small wishes into one package, and run the slow gates once per package, not after every change.
+
+## What I measured
+
+All numbers come from my local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects) for October and November 2026: 2,455 sessions, main conversations only, helper agents excluded.
+
+| Item | Value |
+| --- | --- |
+| Agent time per turn (my message to the agent's last reply) | median 48 s, 90th percentile 514 s, 7,241 turns |
+| My reply time per turn (agent's last reply to my next message) | median 61 s, 90th percentile 429 s, 7,135 turns |
+| Share of agent time in agent time + reply time | 52 % (351 h of 672 h) |
+
+Pauses over 30 minutes are left out of both rows, otherwise nights would count as waiting.
+
+### Commands (time from the call to its result)
+
+| Command | Calls | Median | 90th percentile |
+| --- | --- | --- | --- |
+| `npm run check` (lint, all tests, build) | 1,182 | 63 s | 150 s |
+| `npm run lint` | 893 | 16 s | 68 s |
+| `vitest related` | 277 | 24 s | 38 s |
+| `npm run worktree` (new worktree) | 481 | 8 s | 12 s |
+| `npm ci` | 459 | 11 s | 19 s |
+
+`npm run integrate` is not in the table: it is often started in the background, so its recorded time says nothing about the integration.
+
+### Three claims, checked
+
+| Claim | Measured |
+| --- | --- |
+| "A worktree from copied `node_modules` is faster than `npm ci`." | In a separate test on 2026-11-14: 6 s (copy 4 s) against 11 s, earlier 16-20 s. The transcript medians above are close (8 s against 11 s) but are different calls, not a pairing. |
+| "Running only the related tests is faster than the full check." | Medians 24 s against 63 s. These are different changes, not the same change run both ways, so the gap is not a saving per change. |
+| "One project is much faster than the other." On 2026-11-05 I asked why one project felt much faster than another; the answer was a guess about old worktrees and large files, and speed was not measured. | Agent time per turn: median 45 s against 61 s, but the mean is 181 s against 180 s. The medians differ, the means do not. |
+
+Week by week the median agent time per turn fell from 73 s (week 43) to 41 s (week 48). I did not check why; the kind of work changed over the same weeks.
+
+## Method and limitations
+
+- Times come from the timestamps of the transcript entries. A command's time includes any wait for a permission prompt, so it can be longer than the command itself.
+- Agent time per turn includes my approvals of permission prompts and any time the agent waited for a background job. Reply time includes everything I did between turns, not only reading.
+- Message entries are written when the model has finished a block, so a turn's time is accurate to seconds, not to milliseconds.
+- I did not measure how much any rule saves. That would need the same work done twice, with and without the rule. The rules above come from experience; only the worktree rule has its own measurement.
+- Only my work was measured: one person, one machine, two main projects and a website.
+
+## Sources
+
+- Claude Code settings and hooks (background commands, notifications): not yet linked, to be added before publishing.
