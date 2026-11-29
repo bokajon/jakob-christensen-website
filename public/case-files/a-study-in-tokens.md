@@ -43,7 +43,7 @@ Paste the first group into your agent's rule file (CLAUDE.md, or AGENTS.md for C
 
 ## Where that session's usage went
 
-By who: helpers on Sonnet 47.2 %, helpers on Opus 36.0 %, main conversation (Opus) 16.8 %, helpers on Haiku < 0.1 %.
+By who: helpers on Sonnet (73) 47.2 %, helpers on Opus (15) 36.0 %, main conversation (Opus) 16.8 %, helpers on Haiku (3) < 0.1 %.
 
 By token type: cache reads 41.6 %, cache writes 35.1 %, output 23.3 %, input 0.0 %.
 
