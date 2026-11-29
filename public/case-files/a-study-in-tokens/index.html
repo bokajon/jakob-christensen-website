@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>14 ways to cut your Claude Code usage | Jakob Christensen</title>
+  <title>14 Rules to reduce Claude Code Usage | Jakob Christensen</title>
   <meta name="description" content="Where one Claude Code session's usage went, measured from its own transcripts, and rules for using fewer tokens with AI agents.">
   <link rel="canonical" href="https://jakobchristensen.com/case-files/a-study-in-tokens/">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121110">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://jakobchristensen.com/case-files/a-study-in-tokens/">
-  <meta property="og:title" content="14 ways to cut your Claude Code usage">
+  <meta property="og:title" content="14 Rules to reduce Claude Code Usage">
   <meta property="og:description" content="Where one Claude Code session's usage went, and rules for using less.">
   <meta property="og:image" content="https://jakobchristensen.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"14 ways to cut your Claude Code usage","description":"Where one Claude Code session's usage went, and rules for using less.","datePublished":"2026-11-27","url":"https://jakobchristensen.com/case-files/a-study-in-tokens/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"14 Rules to reduce Claude Code Usage","description":"Where one Claude Code session's usage went, and rules for using less.","datePublished":"2026-11-27","url":"https://jakobchristensen.com/case-files/a-study-in-tokens/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#f2c14e; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     * { box-sizing: border-box; }
@@ -49,7 +49,7 @@
     table { border-collapse: collapse; width: 100%; font-size: .85rem; }
     th, td { border-bottom: 1px solid var(--border); padding: .4rem .6rem .4rem 0; text-align: left; vertical-align: top; }
     thead th { color: var(--muted); font-weight: 600; }
-    tbody th { font-weight: 600; white-space: nowrap; }
+    tbody th { font-weight: 600; width: 11rem; padding-right: 1.2rem; }
     .wide { min-width: 30rem; }
     .notes li + li { margin-top: .5rem; }
     .notes { font-size: .85rem; padding-left: 1.2rem; }
@@ -68,7 +68,7 @@
     @media (min-width: 40rem) { .fixes { grid-template-columns: 1fr 1fr; } }
     .fix { border: 1px solid var(--border); border-radius: .6rem; padding: .8rem 1rem; background: var(--surface); }
     .fix .n { display: block; font-size: 1.8rem; font-weight: 700; line-height: 1; color: var(--accent); }
-    .fix h3 { margin: .3rem 0 .3rem; }
+    .fix h3 { margin: .3rem 0 .3rem; text-wrap: pretty; }
     .fix p { margin: 0 0 .4rem; }
     .fix .skill { color: var(--muted); font-size: .85rem; margin: .4rem 0 0; }
     details { margin: 1.5rem 0; border-top: 1px solid var(--border); }
@@ -78,7 +78,7 @@
 <body>
   <main>
     <p class="crumb"><a href="/">Jakob Christensen</a> / Case Files</p>
-    <h1>14 ways to cut your Claude Code usage</h1>
+    <h1>14 Rules to reduce Claude Code Usage</h1>
     <p class="meta">2026-11-27 · Jakob Christensen</p>
 
     <p>Claude Code eats a subscription limit fast, and most of it goes to a handful of habits.</p>
@@ -109,9 +109,9 @@
       <li>Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only).</li>
     </ol>
 
-    <h2>What people assume</h2>
+    <h2>Claims checked</h2>
     <div class="tw"><table class="wide">
-      <thead><tr><th>Assumption</th><th>Documented or measured</th></tr></thead>
+      <thead><tr><th>Claim</th><th>Documented or measured</th></tr></thead>
       <tbody>
         <tr><td>Helper agents save usage.</td><td>Each helper has its own context. In my session, 91 helpers made 83 % of the usage.</td></tr>
         <tr><td>/compact always&nbsp;saves.</td><td>It reads the whole conversation: cheap while the cache is warm, full price once it expired.</td></tr>
@@ -142,7 +142,7 @@
       <article class="fix" id="fix-7"><span class="n">7</span><h3>Fewer parallel agents, each in its own lane.</h3><p>91 helpers made 83 % of my session; I did not test whether fewer would have done. Parallel sessions in one repository also break each other's work, and repairs cost requests.</p><p class="skill">Skills: <a href="/skills/lanes/">/lanes</a> gives each parallel session its own worktree and branch; <a href="/skills/cheap-agents/">/cheap-agents</a> keeps the number and size of helpers down.</p></article>
     </div>
 
-    <h2>Settings most people miss</h2>
+    <h2>Settings worth knowing</h2>
     <div class="tw"><table class="wide">
       <tbody>
         <tr><th scope="row">Cache lifetime</th><td><code>promptCacheTtl</code> (main conversation) and <code>subagentPromptCacheTtl</code> (everything else), each <code>5m</code> or <span class="nw"><code>1h</code>,</span> Claude Code v2.1.242 or later.</td></tr>
@@ -155,7 +155,7 @@
     </table></div>
 
     <details>
-      <summary>How I measured</summary>
+      <summary>How the numbers were measured</summary>
 
       <h3>Summary</h3>
       <ul>
@@ -205,8 +205,19 @@
   <script>
     (function () {
       function list(id) {
-        return Array.prototype.map.call(document.querySelectorAll("#" + id + " li"), function (li, i) { return (i + 1) + ". " + li.textContent.trim(); }).join("\n");
+        return Array.prototype.map.call(document.querySelectorAll("#" + id + " li"), function (li, i) { return (i + 1) + ". " + li.textContent.replace(/\u00a0/g, " ").trim(); }).join("\n");
       }
+      /* Firefox ignores text-wrap: pretty: keep the last two words of each text block together so no line holds a single word */
+      function noOrphans() {
+        Array.prototype.forEach.call(document.querySelectorAll("main li, main p, main td, main summary"), function (el) {
+          var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null;
+          while ((n = w.nextNode())) { if (n.nodeValue.trim() && !(n.parentNode.closest && n.parentNode.closest("pre"))) last = n; }
+          if (!last) return;
+          var v = last.nodeValue, t = v.replace(/\s+$/, ""), i = t.lastIndexOf(" ");
+          if (i > 0 && t.slice(0, i).trim()) last.nodeValue = t.slice(0, i) + "\u00a0" + t.slice(i + 1) + v.slice(t.length);
+        });
+      }
+      noOrphans();
       var d = document.getElementById("dlrules");
       d.addEventListener("click", function (e) {
         e.preventDefault();
