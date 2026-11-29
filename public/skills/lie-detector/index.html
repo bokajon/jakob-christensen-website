@@ -32,8 +32,12 @@
     .dl { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin: 1.5rem 0; }
     .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); text-decoration:none; }
     .btn:hover { border-color: var(--accent); }
-    .more { padding-left: 1.1rem; color: var(--muted); }
-    .more a { color: var(--fg); }
+    .more-skills { margin: 3.5rem 0 0; padding-top: 1.1rem; border-top: 1px solid var(--border); }
+    .more-skills h2 { margin: 0 0 .6rem; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .more { list-style: none; margin: 0; padding: 0; color: var(--muted); font-size: .92rem; }
+    .more li { padding: .3rem 0; }
+    .more a { color: var(--fg); text-decoration: none; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-weight: 700; }
+    .more a:hover, .more a:focus-visible { color: var(--accent); }
     code { background: var(--surface); padding: .1rem .35rem; border-radius:.3rem; }
     footer { max-width:52rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size:.9rem; }
 
@@ -56,6 +60,7 @@
     <p>Measures performance, timing, size, share, ranking and unused-code claims about software itself, with a warm-up, repeated runs, median and spread, a machine-load check and runtime values taken from the running app and not from test fixtures. Use when about to report or confirm that something is faster, slower, smaller, under a time limit, the largest, a given share of a folder or bundle, a frame rate, a load time, or unused or dead code. For a single fixed fact that can be read directly (a line count, one file's size) one command is enough and no repetition applies. It does not review other people's claims or reports.</p>
     <h2>Install</h2>
     <p>Download the skill, drag it into your AI's chat and write "Install this skill."</p>
+    <nav class="more-skills" aria-label="More skills">
     <h2>More skills</h2>
     <ul class="more">
       <li><a href="/skills/cheap-agents/">/cheap-agents</a> - Decides if a helper agent is worth it, and which model is good enough</li>
@@ -81,6 +86,7 @@
       <li><a href="/skills/measure-ui/">/measure-ui</a> - Checks a web page with measured numbers instead of by eye</li>
       <li><a href="/skills/media-review/">/media-review</a> - Checks generated images, audio and video against your brief</li>
     </ul>
+    </nav>
   </main>
   <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
 </body>

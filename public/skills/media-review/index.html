@@ -32,8 +32,12 @@
     .dl { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin: 1.5rem 0; }
     .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); text-decoration:none; }
     .btn:hover { border-color: var(--accent); }
-    .more { padding-left: 1.1rem; color: var(--muted); }
-    .more a { color: var(--fg); }
+    .more-skills { margin: 3.5rem 0 0; padding-top: 1.1rem; border-top: 1px solid var(--border); }
+    .more-skills h2 { margin: 0 0 .6rem; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .more { list-style: none; margin: 0; padding: 0; color: var(--muted); font-size: .92rem; }
+    .more li { padding: .3rem 0; }
+    .more a { color: var(--fg); text-decoration: none; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-weight: 700; }
+    .more a:hover, .more a:focus-visible { color: var(--accent); }
     code { background: var(--surface); padding: .1rem .35rem; border-radius:.3rem; }
     footer { max-width:52rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size:.9rem; }
 
@@ -55,6 +59,7 @@
     <p>Check media made by another model (images, music, voices, video) against the requirement before the user sees it or before more money is spent on it. Turns the requirement into measurable checks, runs them on the actual result and not on the prompt, and says up front which requirements cannot be measured. Use when generating or receiving generated media, running a batch of generations, or being asked whether a generated result is good enough. Not for taste-only critique.</p>
     <h2>Install</h2>
     <p>Download the skill, drag it into your AI's chat and write "Install this skill."</p>
+    <nav class="more-skills" aria-label="More skills">
     <h2>More skills</h2>
     <ul class="more">
       <li><a href="/skills/cheap-agents/">/cheap-agents</a> - Decides if a helper agent is worth it, and which model is good enough</li>
@@ -80,6 +85,7 @@
       <li><a href="/skills/blindfold/">/blindfold</a> - Blind-tests whether a changed prompt really is better</li>
       <li><a href="/skills/measure-ui/">/measure-ui</a> - Checks a web page with measured numbers instead of by eye</li>
     </ul>
+    </nav>
   </main>
   <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
 </body>

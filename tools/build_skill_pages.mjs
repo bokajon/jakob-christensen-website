@@ -106,10 +106,12 @@ ${css}
     <p>${esc(full)}</p>
     <h2>Install</h2>
     <p>Download the skill, drag it into your AI's chat and write "Install this skill."</p>
+    <nav class="more-skills" aria-label="More skills">
     <h2>More skills</h2>
     <ul class="more">
 ${skills.filter((o) => o.name !== s.name).map((o) => `      <li><a href="/skills/${o.name}/">/${o.name}</a> - ${esc(o.sum)}</li>`).join("\n")}
     </ul>
+    </nav>
   </main>
   <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
 </body>
