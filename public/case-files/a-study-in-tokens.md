@@ -6,7 +6,7 @@ With one long measured session as an example.
 
 Claude Code eats a subscription limit fast, and most of it goes to a handful of habits.
 
-**Usage grows with requests times context size**, since every request resends the whole conversation.
+**Usage ≈ number of messages × average conversation length**, because every message re-reads the whole conversation.
 
 ## Rules
 
