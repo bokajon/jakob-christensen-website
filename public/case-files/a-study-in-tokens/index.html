@@ -30,6 +30,7 @@
     h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); margin:0 0 .25rem; letter-spacing:-.02em; }
     h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
     h3 { font-size: 1rem; margin: 1.5rem 0 .25rem; }
+    p, li, td, th { text-wrap: pretty; } h2, h3, .formula, .formula small { text-wrap: balance; } .nw { white-space: nowrap; }
     .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
     code { font-family: var(--mono); font-size: .9em; background: var(--surface); padding: .1rem .35rem; border-radius:.3rem; }
     dl { margin: 0 0 1rem; }
@@ -155,7 +156,7 @@
     </table></div>
 
     <h3>Cache countdown in your status line</h3>
-    <p>Claude Code (v2.1.251 or later) passes a <code>prompt_cache</code> object to your status line command. <code>expires_at</code> says when the cache goes cold, in epoch seconds. Save this as <code>~/.claude/cache_status.py</code>:</p>
+    <p>Claude Code (v2.1.251 or later) passes a <code>prompt_cache</code> object to your status line command. <code>expires_at</code> says when the cache goes cold, in epoch seconds. Save this as <span class="nw"><code>~/.claude/cache_status.py</code>:</span></p>
 <pre><code>import json, sys, time
 c = json.load(sys.stdin).get("prompt_cache") or {}
 exp = c.get("expires_at")
@@ -185,7 +186,7 @@ else:
       <h3>Measurements</h3>
       <div class="tw"><table>
         <tbody>
-          <tr><th scope="row">Duration</th><td>29.4 h, first to last message, pauses included</td></tr>
+          <tr><th scope="row">Duration</th><td>29.4 h, first to last message, pauses&nbsp;included</td></tr>
           <tr><th scope="row">Main-conversation requests</th><td>855</td></tr>
           <tr><th scope="row">Context per request (main conversation)</th><td>median 132k, max 167k tokens</td></tr>
           <tr><th scope="row">Helper agents</th><td>91 (Sonnet 73, Opus 15, Haiku 3)</td></tr>
@@ -216,7 +217,7 @@ else:
       <li><a href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a></li>
       <li><a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic pricing page</a>, API list prices per model</li>
       <li><a href="https://code.claude.com/docs/en/costs">Manage costs effectively</a>, /usage breakdown, idle usage, agent teams</li>
-      <li><a href="https://code.claude.com/docs/en/statusline">Status line documentation</a>, the <code>prompt_cache</code> field</li>
+      <li><a href="https://code.claude.com/docs/en/statusline">Status line documentation</a>, the <code>prompt_cache</code>&nbsp;field</li>
       <li><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex: AGENTS.md</a>, 32 KiB limit</li>
       <li><a href="https://antigravity.google/docs/rules.md">Antigravity: rules</a>, size limits</li>
       <li><a href="https://www.aihero.dev/skills-handoff">Matt Pocock: /handoff</a></li>
