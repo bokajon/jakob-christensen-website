@@ -146,7 +146,8 @@ footer{text-align:right}
       <article class="fix" id="fix-7"><span class="n">7</span><h3>Fewer parallel agents, each in its own lane.</h3><p>91 helpers made 83 % of my session; I did not test whether fewer would have done. Parallel sessions in one repository also break each other's work, and repairs cost requests.</p><p class="skill">Skills: <a href="/skills/lanes/">/lanes</a> gives each parallel session its own worktree and branch; <a href="/skills/cheap-agents/">/cheap-agents</a> keeps the number and size of helpers down.</p></article>
     </div>
 
-    <h2>Settings worth knowing</h2>
+    <details>
+      <summary>Settings worth knowing</summary>
     <div class="tw"><table class="wide">
       <tbody>
         <tr><th scope="row">Cache lifetime</th><td><code>promptCacheTtl</code> (main conversation) and <code>subagentPromptCacheTtl</code> (everything else), each <code>5m</code> or <span class="nw"><code>1h</code>,</span> Claude Code v2.1.242 or later.</td></tr>
@@ -157,6 +158,7 @@ footer{text-align:right}
         <tr><th scope="row">Agent teams</th><td>In plan mode they use about 7x the tokens.</td></tr>
       </tbody>
     </table></div>
+    </details>
 
     <details class="terms"><summary>Terms (7)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Context</dt><dd>everything the agent re-reads with each message: the whole conversation so far.</dd></div><div><dt>Cache</dt><dd>a temporary copy of the context that makes re-reading cheap, until it expires.</dd></div><div><dt>Helper agent</dt><dd>a second agent the main one starts for a side job, with its own context.</dd></div><div><dt>Handoff file</dt><dd>a short summary of the state, written so a fresh session can continue.</dd></div><div><dt>Worktree</dt><dd>a second folder of the same repository with its own branch, so parallel sessions do not collide.</dd></div><div><dt>MCP server</dt><dd>a connection that gives the agent access to an external tool.</dd></div></dl></details>
 
