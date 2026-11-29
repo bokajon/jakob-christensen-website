@@ -21,7 +21,7 @@ Most of the time in my sessions goes to two things: the agent working, and the a
 
 ### Habits for you (an agent cannot do these)
 
-1. Your reply time is half of the clock. A question that waits for you stops the session; put several decisions into one question.
+1. Your reply time is half of the clock. A question that waits for you stops the session; put several decisions into one question. [/cold-case](https://jakobchristensen.com/skills/cold-case/) collects the open questions of all sessions into one pass.
 2. Give the agent a brief it can finish without asking back.
 3. Collect small wishes into one package, and run the slow gates once per package, not after every change.
 
