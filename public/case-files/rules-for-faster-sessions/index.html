@@ -74,7 +74,8 @@
     .fix .skill { color: var(--muted); font-size: .85rem; margin: .4rem 0 0; }
     details { margin: 1.5rem 0; border-top: 1px solid var(--border); }
     summary { cursor: pointer; font-weight: 600; font-size: 1.1rem; padding: .8rem 0; }
-  </style>
+  .terms{font-size:.92em;opacity:.85}
+</style>
 </head>
 <body>
   <main>
@@ -84,6 +85,7 @@
 
     <p>Most of the time in my sessions goes to two things: the agent working, and the agent waiting for me.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Session time ≈ number of back-and-forths × (how long the agent works + how long I take to answer)<small>One back-and-forth: I send a message, the agent works, it replies. Commands run inside the agent time.</small></p>
+    <p class="terms"><strong>Terms:</strong> <em>Back-and-forth</em>: I send a message, the agent works, it replies. <em>Check</em>: the project's test, lint and build run. <em>Related tests</em>: only the tests that cover the files you changed. <em>Background command</em>: a command that runs on its own while the session waits for its notification. <em>Worktree</em>: a second folder of the same repository with its own branch, so parallel sessions do not collide.</p>
 
     <h2>Rules</h2>
     <h3>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h3>

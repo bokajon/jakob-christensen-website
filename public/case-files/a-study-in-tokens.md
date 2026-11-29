@@ -8,6 +8,8 @@ Claude Code eats a subscription limit fast, and most of it goes to a handful of 
 
 Rule of thumb: **Usage ≈ number of messages × average conversation length**, because every message re-reads the whole conversation.
 
+*Terms:* *Context*: everything the agent re-reads with each message: the whole conversation so far. *Helper agent*: a second agent the main one starts for a side job, with its own context. *Cache*: a temporary copy of the context that makes re-reading cheap, until it expires. *Handoff file*: a short summary of the state, written so a fresh session can continue. *Worktree*: a second folder of the same repository with its own branch, so parallel sessions do not collide. *MCP server*: a connection that gives the agent access to an external tool.
+
 ## Rules
 
 
