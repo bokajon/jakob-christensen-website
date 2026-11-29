@@ -2,6 +2,8 @@
 
 2026-11-29 · Jakob Christensen
 
+**Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/) (worktrees, checks before commits, one integration at a time), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/) (briefs a helper can finish without asking back), [/cold-case](https://jakobchristensen.com/skills/cold-case/) (collects open questions into one pass), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/) (repeated, warmed-up timing measurements).
+
 Most of the time in my sessions goes to two things: the agent working, and the agent waiting for me. Half and half, measured below.
 
 **Session time ≈ turns × (agent time per turn + my reply time per turn).** Commands run inside the agent time.

@@ -2,6 +2,8 @@
 
 2026-11-27 · Jakob Christensen · Online: https://jakobchristensen.com/case-files/a-study-in-tokens/
 
+**Relevant skills:** [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/) (helper model and brief), [/fresh](https://jakobchristensen.com/skills/fresh/) (handoff before a session gets long), [/lanes](https://jakobchristensen.com/skills/lanes/) (one worktree per parallel session), [/measure-ui](https://jakobchristensen.com/skills/measure-ui/) (measured layouts instead of screenshots, web UI work only), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/) (checks measured claims), [/blindfold](https://jakobchristensen.com/skills/blindfold/) (blind test of whether a rule really helps).
+
 Claude Code eats a subscription limit fast, and most of it goes to a handful of habits.
 
 **Usage ≈ number of messages × average conversation length**, because every message re-reads the whole conversation.
