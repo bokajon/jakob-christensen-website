@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7 Rules to finish Claude Code sessions cleanly | Jakob Christensen</title>
+  <meta name="description" content="When a Claude Code session is really done: committed, merged into main, pushed, and nothing waiting. Rules for your agent, counted in my own repositories.">
+  <link rel="canonical" href="https://jakobchristensen.com/case-files/finish-sessions-cleanly/">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#121110">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jakobchristensen.com/case-files/finish-sessions-cleanly/">
+  <meta property="og:title" content="7 Rules to finish Claude Code sessions cleanly">
+  <meta property="og:description" content="When a Claude Code session is really done, and rules to finish sessions cleanly.">
+  <meta property="og:image" content="https://jakobchristensen.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"7 Rules to finish Claude Code sessions cleanly","description":"When a Claude Code session is really done, and rules to finish sessions cleanly.","datePublished":"2026-11-29","url":"https://jakobchristensen.com/case-files/finish-sessions-cleanly/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <style>
+    :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#f2c14e; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin:0; background:var(--bg); color:var(--fg); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.6; }
+    main { max-width: 52rem; margin:0 auto; padding: 3rem 1rem 2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    .crumb { color: var(--muted); font-size: .9rem; margin:0 0 1.5rem; }
+    h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); margin:0 0 .25rem; letter-spacing:-.02em; }
+    h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
+    h3 { font-size: 1rem; margin: 1.5rem 0 .25rem; }
+    p, li, td, th { text-wrap: pretty; } h2, h3, .formula small { text-wrap: balance; } .formula { text-wrap: wrap; } .nw { white-space: nowrap; }
+    .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
+    code { font-family: var(--mono); font-size: .9em; background: var(--surface); padding: .1rem .35rem; border-radius:.3rem; }
+    dl { margin: 0 0 1rem; }
+    dt { font-weight: 600; margin-top: .6rem; }
+    dd { margin: 0; }
+    pre { margin: 1rem 0; padding: .9rem 1rem; overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: .6rem; font-family: var(--mono); font-size: .8rem; line-height: 1.55; }
+    pre code { background: none; padding: 0; font-size: inherit; }
+    .dl { display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; margin: 1rem 0; }
+    .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); color: var(--fg); font: inherit; text-decoration:none; cursor: pointer; }
+    .btn:hover, .btn:focus-visible { border-color: var(--accent); }
+    .rules li + li, .open li + li { margin-top: .35rem; }
+    .src { font-size: .9rem; color: var(--muted); }
+    footer { max-width:52rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size:.9rem; }
+    .meta { color: var(--muted); font-size: .85rem; margin: 0 0 1.5rem; }
+    .skills { font-size: .9rem; margin: -.75rem 0 1.5rem; }
+    .tw { overflow-x: auto; margin: .6rem 0 1rem; }
+    table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: .4rem .6rem .4rem 0; text-align: left; vertical-align: top; }
+    thead th { color: var(--muted); font-weight: 600; }
+    tbody th { font-weight: 600; width: 11rem; padding-right: 1.2rem; }
+    .wide { min-width: 30rem; }
+    .notes li + li { margin-top: .5rem; }
+    .notes { font-size: .85rem; padding-left: 1.2rem; }
+    .formula { margin: 1.25rem 0 1.5rem; padding: 1rem 1.1rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: .6rem; background: var(--surface); font-size: clamp(1.15rem, 4.5vw, 1.45rem); line-height: 1.35; color: var(--fg); font-weight: 600; }
+    .formula small { display: block; margin-top: .4rem; font-size: .9rem; font-weight: 400; color: var(--muted); }
+    .fig { margin: 1rem 0 1.5rem; padding: 0; }
+    .fig h3 { margin-top: 1rem; }
+    .bar { display: flex; height: 1.6rem; border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; margin: .4rem 0 .5rem; }
+    .bar span { display: block; height: 100%; }
+    .s1 { background: var(--accent); } .s2 { background: var(--fg); } .s3 { background: var(--muted); }
+    .legend { list-style: none; margin: 0 0 .5rem; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .85rem; }
+    .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: .15rem; margin-right: .35rem; vertical-align: -.05rem; border: 1px solid var(--border); }
+    .sw.s0 { background: var(--bg); }
+    .cap, .fine { color: var(--muted); font-size: .85rem; margin: .4rem 0 0; }
+    .fixes { display: grid; grid-template-columns: 1fr; gap: .75rem; margin: .75rem 0; }
+    @media (min-width: 40rem) { .fixes { grid-template-columns: 1fr 1fr; } }
+    .fix { border: 1px solid var(--border); border-radius: .6rem; padding: .8rem 1rem; background: var(--surface); }
+    .fix .n { display: block; font-size: 1.8rem; font-weight: 700; line-height: 1; color: var(--accent); }
+    .fix h3 { margin: .3rem 0 .3rem; text-wrap: pretty; }
+    .fix p { margin: 0 0 .4rem; }
+    .fix .skill { color: var(--muted); font-size: .85rem; margin: .4rem 0 0; }
+    details { margin: 1.5rem 0; border-top: 1px solid var(--border); }
+    summary { cursor: pointer; font-weight: 600; font-size: 1.1rem; padding: .8rem 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="crumb"><a href="/">Jakob Christensen</a> / Case Files</p>
+    <h1>7 Rules to finish Claude Code sessions cleanly</h1>
+    <p class="meta">2026-11-29 · Jakob Christensen</p>
+    <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/strays/">/strays</a>, <a href="/skills/am-i-done/">/am-i-done</a>, <a href="/skills/case-closed/">/case-closed</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/lanes/">/lanes</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/tidy-sessions/">/tidy-sessions</a>, <a href="/skills/attic/">/attic</a></p>
+
+    <p class="formula">A session is done when its work is committed, merged, pushed, and nothing waits for me.<small>"Done" means all four. An agent that says "done" after the first one leaves the rest for you to find later.</small></p>
+
+    <h2>Rules</h2>
+    <h3>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h3>
+    <p class="dl">
+      <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
+    </p>
+    <ol class="rules" id="orders">
+      <li>Commit your own finished work and integrate it into the default branch before you report a session as done.</li>
+      <li>Never report "done" while a check is red, a question is open, or work is uncommitted. Say what your last sentence waits for instead.</li>
+      <li>Remove a worktree only after `git merge-base --is-ancestor &lt;branch&gt; main` succeeds.</li>
+      <li>End with a short report that names what is not pushed and not deployed.</li>
+      <li>A handoff note names every open branch and what it is missing from main.</li>
+    </ol>
+    <h3>Habits for you (an agent cannot do these)</h3>
+    <ol class="rules" id="habits">
+      <li>Before you close a chat, run /am-i-done.</li>
+      <li>Push your local commits regularly, for example with /strays.</li>
+    </ol>
+
+    <h2>The four checks</h2>
+    <div class="fixes">
+      <section class="fix">
+        <span class="n">11 of 101</span>
+        <h3>Committed?</h3>
+        <p>Worktrees with uncommitted changes today. Commit before you say done; the next session cannot see your files.</p>
+        <p class="skill"><a href="/skills/case-closed/">/case-closed</a></p>
+      </section>
+      <section class="fix">
+        <span class="n">61</span>
+        <h3>Merged into main?</h3>
+        <p>Local branches not in the default branch today, 34 of them still with a worktree. Integrate first, then remove the worktree.</p>
+        <p class="skill"><a href="/skills/lanes/">/lanes</a></p>
+      </section>
+      <section class="fix">
+        <span class="n">129</span>
+        <h3>Pushed?</h3>
+        <p>Commits on no remote in the three repositories that have one, the oldest 23 days old. Five more repositories have no remote at all.</p>
+        <p class="skill"><a href="/skills/strays/">/strays</a></p>
+      </section>
+      <section class="fix">
+        <span class="n">39 %</span>
+        <h3>Nothing waiting?</h3>
+        <p>of my sessions ended with "Fertig." or "Done." (973 of 2,497). An open question, a running job or a leftover worktree still makes that "done" wrong.</p>
+        <p class="skill"><a href="/skills/am-i-done/">/am-i-done</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/tidy-sessions/">/tidy-sessions</a>, <a href="/skills/attic/">/attic</a></p>
+      </section>
+    </div>
+
+    <details>
+      <summary>How the numbers were measured</summary>
+
+      <h3>Summary</h3>
+      <ul>
+        <li>On 2026-11-29 my 14 repositories held 101 extra worktrees, 61 local branches not in the default branch, and 129 commits on no remote (three repositories with a remote). 973 of 2,497 main sessions in October and November ended with "Fertig." or "Done."; for the branches those sessions created, I cannot say how many were never merged.</li>
+      </ul>
+
+      <h3>Measurements</h3>
+      <div class="tw"><table>
+        <tbody>
+          <tr><th scope="row">Repositories</th><td>14 of my local repositories, five of them without a remote</td></tr>
+          <tr><th scope="row">Worktrees</th><td>101 besides each main checkout; 11 with uncommitted changes (in 3 repositories)</td></tr>
+          <tr><th scope="row">Branches not in the default branch</th><td>61 (34 with a worktree)</td></tr>
+          <tr><th scope="row">Commits on no remote</th><td>129 in the 3 repositories with a remote, oldest 23 days; 1,135 in the 5 repositories without a remote, oldest 49 days</td></tr>
+          <tr><th scope="row">Main sessions, October and November 2026</th><td>2,497; 973 (39 %) whose last agent message has "Fertig." or "Done." as its own paragraph</td></tr>
+          <tr><th scope="row">Of those 973, sessions that created a branch</th><td>329 (34 %): 19 had every branch merged into the default branch, 0 had a branch still unmerged, 310 had a branch that no longer exists, so I cannot tell</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Commands</h3>
+      <div class="tw"><table class="wide">
+        <thead><tr><th>Count</th><th>Command</th></tr></thead>
+        <tbody>
+          <tr><td>Worktrees</td><td><code>git worktree list --porcelain</code></td></tr>
+          <tr><td>Branches not merged</td><td><code>git branch --no-merged &lt;default&gt;</code></td></tr>
+          <tr><td>Commits on no remote</td><td><code>git log --branches --not --remotes --oneline</code></td></tr>
+          <tr><td>Uncommitted changes</td><td><code>git -C &lt;worktree&gt; status --porcelain</code></td></tr>
+          <tr><td>Branch merged?</td><td><code>git merge-base --is-ancestor &lt;branch&gt; &lt;default&gt;</code></td></tr>
+        </tbody>
+      </table></div>
+      <p>The counts are a snapshot of 2026-11-29, taken read-only. The session numbers come from my local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects).</p>
+
+      <h3>Method and limitations</h3>
+      <ul class="open">
+        <li>No <code>git fetch</code> was run, so "on no remote" is relative to the remote state at my last fetch. Some of the 129 commits may already be pushed.</li>
+        <li>A branch counts as unmerged against the local default branch only. A branch landed by squash or cherry-pick can still show as unmerged.</li>
+        <li>The 61 branches and 101 worktrees include work in progress that is not meant to be finished yet. They show how much is open at once, not how much was forgotten.</li>
+        <li>A session counts as "done" when "Fertig." or "Done." stands as its own paragraph in its last message. That is my own closing word, not something Claude Code records.</li>
+        <li>A session's branches are found from the <code>git worktree add -b</code>, <code>git switch -c</code> and <code>git checkout -b</code> commands in its transcript. This is a loose match. I delete a branch after it is integrated, so most branches were gone and I could not check them; the result says nothing about how many sessions ended unfinished.</li>
+        <li>Only my work was measured: one person, one machine, my own repositories.</li>
+        <li>I did not measure how much any rule helps. The rules come from experience.</li>
+      </ul>
+    </details>
+
+    <h2>Sources</h2>
+    <ul class="open">
+      <li><a href="https://git-scm.com/docs/git-worktree">git-worktree</a></li>
+      <li><a href="https://git-scm.com/docs/git-merge-base">git-merge-base</a>, <code>--is-ancestor</code></li>
+      <li><a href="https://git-scm.com/docs/git-push">git-push</a></li>
+    </ul>
+  </main>
+  <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
+  <script>
+    (function () {
+      function list(id) {
+        return Array.prototype.map.call(document.querySelectorAll("#" + id + " li"), function (li, i) { return (i + 1) + ". " + li.textContent.replace(/\u00a0/g, " ").trim(); }).join("\n");
+      }
+      /* Firefox ignores text-wrap: pretty: keep the last two words of each text block together so no line holds a single word */
+      function noOrphans() {
+        Array.prototype.forEach.call(document.querySelectorAll("main li, main p, main td, main summary"), function (el) {
+          var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null;
+          while ((n = w.nextNode())) { if (n.nodeValue.trim() && !(n.parentNode.closest && n.parentNode.closest("pre"))) last = n; }
+          if (!last) return;
+          var v = last.nodeValue, t = v.replace(/\s+$/, ""), i = t.lastIndexOf(" ");
+          if (i > 0 && t.slice(0, i).trim()) last.nodeValue = t.slice(0, i) + "\u00a0" + t.slice(i + 1) + v.slice(t.length);
+        });
+      }
+      noOrphans();
+      var d = document.getElementById("dlrules");
+      d.addEventListener("click", function (e) {
+        e.preventDefault();
+        var text = "# Rules to finish Claude Code sessions cleanly\n\n" + list("orders") + "\n";
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([text], { type: "text/markdown" }));
+        a.download = "claude-code-finish-rules.md";
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      });
+    })();
+  </script>
+</body>
+</html>
