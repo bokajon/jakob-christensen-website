@@ -8,6 +8,15 @@ Most of the time in my sessions goes to two things: the agent working, and the a
 
 Rule of thumb: **Session time ≈ number of back-and-forths × (how long the agent works + how long I take to answer).** One back-and-forth: I send a message, the agent works, it replies. Commands run inside the agent time.
 
+**Terms**
+
+- *Session*: one conversation with the agent, from your first message until you close it.
+- *Back-and-forth*: I send a message, the agent works, it replies.
+- *Check*: the project's test, lint and build run.
+- *Related tests*: only the tests that cover the files you changed.
+- *Background command*: a command that runs on its own while the session waits for its notification.
+- *Worktree*: a second folder of the same repository with its own branch, so parallel sessions do not collide.
+
 ## Rules
 
 ### Rules for your agent (paste into CLAUDE.md or AGENTS.md)
@@ -34,15 +43,6 @@ Rule of thumb: **Session time ≈ number of back-and-forths × (how long the age
 | "One project is much faster than the other." On 2026-11-05 I asked why one project felt much faster than another; the answer was a guess about old worktrees and large files, and speed was not measured. | Agent time per back-and-forth: median 45 s against 61 s, but the mean is 181 s against 180 s. The medians differ, the means do not. |
 
 Week by week the median agent time per back-and-forth fell from 73 s (week 43) to 41 s (week 48). I did not check why; the kind of work changed over the same weeks.
-
-**Terms**
-
-- *Session*: one conversation with the agent, from your first message until you close it.
-- *Back-and-forth*: I send a message, the agent works, it replies.
-- *Check*: the project's test, lint and build run.
-- *Related tests*: only the tests that cover the files you changed.
-- *Background command*: a command that runs on its own while the session waits for its notification.
-- *Worktree*: a second folder of the same repository with its own branch, so parallel sessions do not collide.
 
 ## How the numbers were measured
 

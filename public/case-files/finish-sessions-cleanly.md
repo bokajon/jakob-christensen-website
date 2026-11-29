@@ -8,6 +8,21 @@ A session ends when I archive the chat, not when its work has landed.
 
 Rule of thumb: **A session is done when its work is committed, merged, pushed, and nothing waits for me.** "Done" means all four. An agent that says "done" after the first one leaves the rest for you to find later.
 
+**Terms**
+
+- *Session*: one conversation with the agent, from your first message until you close it.
+- *Commit*: a saved snapshot of your changes in git; uncommitted work is not saved there yet.
+- *Merge*: bring a branch's commits into another branch, here main.
+- *Push*: send your local commits to the remote.
+- *Default branch*: main, or whatever your repository calls it.
+- *Check*: the project's test, lint and build run.
+- *Background job*: a command that keeps running after the agent has replied.
+- *Worktree*: a second folder of the same repository with its own branch, so parallel sessions do not collide.
+- *Squash merge*: a merge that turns the whole branch into one new commit, so git no longer sees the branch as merged.
+- *Handoff note*: a note the session leaves for the next one.
+- *Remote*: the server copy, for example on GitHub.
+- *Stop hook*: a script Claude Code runs each time the agent finishes responding.
+
 ## Rules
 
 ### Rules for your agent (paste into CLAUDE.md or AGENTS.md)
@@ -39,21 +54,6 @@ The rule of thumb above has four parts. For each one there is a command that ans
 - **Merged into main?** Run `git branch --no-merged main`. Every branch it lists is not in main yet: integrate it first, then remove its worktree. Skill: [/lanes](https://jakobchristensen.com/skills/lanes/)
 - **Pushed?** Run `git log --branches --not --remotes --oneline`. Every line is a commit that exists only on your machine. Skill: [/strays](https://jakobchristensen.com/skills/strays/)
 - **Nothing waiting?** No single command covers this: look for an open question, a running background job or a leftover worktree. Skills: [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) looks for them before you close a chat, [/fresh](https://jakobchristensen.com/skills/fresh/) hands open work to the next session, [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/) and [/attic](https://jakobchristensen.com/skills/attic/) clean up afterwards
-
-**Terms**
-
-- *Session*: one conversation with the agent, from your first message until you close it.
-- *Commit*: a saved snapshot of your changes in git; uncommitted work is not saved there yet.
-- *Merge*: bring a branch's commits into another branch, here main.
-- *Push*: send your local commits to the remote.
-- *Default branch*: main, or whatever your repository calls it.
-- *Check*: the project's test, lint and build run.
-- *Background job*: a command that keeps running after the agent has replied.
-- *Worktree*: a second folder of the same repository with its own branch, so parallel sessions do not collide.
-- *Squash merge*: a merge that turns the whole branch into one new commit, so git no longer sees the branch as merged.
-- *Handoff note*: a note the session leaves for the next one.
-- *Remote*: the server copy, for example on GitHub.
-- *Stop hook*: a script Claude Code runs each time the agent finishes responding.
 
 ## How the numbers were measured
 
