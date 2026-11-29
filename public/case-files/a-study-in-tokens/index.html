@@ -142,7 +142,6 @@
       <article class="fix" id="fix-6"><span class="n">6</span><h3>Measure layouts instead of screenshotting them.</h3><p>Images are large, and once too many pile up Claude Code drops the oldest and reprocesses the rest without cache.</p><p class="skill">Skill: <a href="/skills/measure-ui/">/measure-ui</a> checks a page's layout with measured element sizes and positions instead of screenshots.</p></article>
       <article class="fix" id="fix-7"><span class="n">7</span><h3>Fewer parallel agents, each in its own lane.</h3><p>91 helpers made 83 % of my session; I did not test whether fewer would have done. Parallel sessions in one repository also break each other's work, and repairs cost requests.</p><p class="skill">Skills: <a href="/skills/lanes/">/lanes</a> gives each parallel session its own worktree and branch; <a href="/skills/cheap-agents/">/cheap-agents</a> keeps the number and size of helpers down.</p></article>
     </div>
-    <p class="fine">Sorted by how much I think each one matters, not by measurement.</p>
 
     <h2>Settings most people miss</h2>
     <div class="tw"><table class="wide">
@@ -182,8 +181,6 @@ else:
       <h3>Summary</h3>
       <ul>
         <li>Of all my Claude Code usage in the 7 days before this session ended, the session alone made up an estimated 32.4 %. Each token is counted at what it would cost through the paid API (the API list price per model).</li>
-        <li>Helper agents: 83 % of the session's estimated usage (Sonnet 47 %, Opus 36 %).</li>
-        <li>Cache reads and writes: 77 % of the usage, output 23 %.</li>
       </ul>
 
       <h3>Measurements</h3>
@@ -193,8 +190,6 @@ else:
           <tr><th scope="row">Main-conversation requests</th><td>855</td></tr>
           <tr><th scope="row">Context per request (main conversation)</th><td>median 132k, max 167k tokens</td></tr>
           <tr><th scope="row">Helper agents</th><td>91 (Sonnet 73, Opus 15, Haiku 3)</td></tr>
-          <tr><th scope="row">Usage share by component</th><td>main conversation (Opus) 16.8 %, helpers Sonnet 47.2 %, helpers Opus 36.0 %, helpers Haiku &lt; 0.1 %</td></tr>
-          <tr><th scope="row">Usage share by token type</th><td>cache read 41.6 %, cache write 35.1 %, output 23.3 %, input 0.0 %</td></tr>
         </tbody>
       </table></div>
       <p>The session ran from 2026-11-20 14:41 to 2026-11-21 20:05 UTC. All numbers are estimated from its local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects, one per conversation and per helper agent). Each token is counted at its API list price per model; shares are not amounts paid. Claude Code writes some requests into the transcript more than once; each was counted only once. Writing to the cache costs more when the cache is kept for one hour than for five minutes; I priced each write by the kind the transcript records. Input is 0.0 % because nearly all input was served from or written to the cache.</p>
@@ -204,19 +199,8 @@ else:
       <ul class="notes">
         <li>Polling: the hook is a small script Claude Code runs before each shell command; it is not published. It blocks waiting loops and single waits over five seconds. It ran over my transcripts from 2026-10-07 to 2026-11-27; I did not review its hits one by one. Signs of polling are foreground sleep loops and turns that only say "still waiting". Not measured in this session.</li>
         <li>Loaded only when needed: CLAUDE.md files in subfolders, rule files with a <code>paths</code> filter, memory topic files. MCP tools (tools from external connectors) are by default loaded only when a task needs them, so toggling a server mid-session keeps the cache; with preloaded tools it does not. Plugin skills, commands, agents and hooks never invalidate the cache. CLAUDE.md files are instruction files Claude Code loads at the start of every session; MEMORY.md is the index of the memory folder.</li>
-        <li>A model switch means no cache hits on the next request. /rewind drops a dead end, /clear empties the conversation.</li>
-        <li>The /usage line "Prompt cache (main)" shows cache misses, in Claude Code v2.1.251 or later. /usage covers the main conversation only.</li>
-        <li>Screenshots: layout checks as a row of screenshots are not measured in this session. When a conversation holds too many images or PDFs, Claude Code removes the oldest ones, and the next request has to process the conversation again without cache from the point of the first removed image.</li>
-        <li>"Not measured in this session" means the measured session's transcripts give no number for that cause.</li>
-      </ul>
-
-      <h3>The skills named in the fixes</h3>
-      <p>A skill is a file of instructions that Claude Code follows when a task fits it, or when you type its name (for example /fresh).</p>
-      <ul class="notes">
-        <li><a href="/skills/cheap-agents/">/cheap-agents</a>: decides whether a helper agent is worth starting and picks the cheapest model that does its job well.</li>
-        <li><a href="/skills/fresh/">/fresh</a>: notices when a session gets long or resumes after a long pause, writes a handoff file (a short summary of the state) and moves the work to a new session.</li>
-        <li><a href="/skills/lanes/">/lanes</a>: gives each parallel session its own copy of the repository and its own branch, so sessions do not overwrite each other's changes and spend usage fixing them.</li>
-        <li><a href="/skills/measure-ui/">/measure-ui</a>: checks a web page's layout by measuring element sizes and positions in the browser instead of taking many screenshots. Only for web UI work.</li>
+        <li>A skill is a file of instructions that Claude Code follows when a task fits it, or when you type its name (for example /fresh).</li>
+ means the measured session's transcripts give no number for that cause.</li>
       </ul>
 
       <h3>Method and limitations</h3>

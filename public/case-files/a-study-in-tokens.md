@@ -88,8 +88,6 @@ Skill: /measure-ui (https://jakobchristensen.com/skills/measure-ui/) checks a pa
 
 Skills: /lanes (https://jakobchristensen.com/skills/lanes/) gives each parallel session its own worktree and branch; /cheap-agents (https://jakobchristensen.com/skills/cheap-agents/) keeps the number and size of helpers down.
 
-Sorted by how much I think each one matters, not by measurement.
-
 ## Settings most people miss
 
 | Setting | What it does |
@@ -135,8 +133,6 @@ and add to `~/.claude/settings.json`:
 ### Summary
 
 - Of all my Claude Code usage in the 7 days before this session ended, the session alone made up an estimated 32.4 %. Each token is counted at what it would cost through the paid API (the API list price per model).
-- Helper agents: 83 % of the session's estimated usage (Sonnet 47 %, Opus 36 %).
-- Cache reads and writes: 77 % of the usage, output 23 %.
 
 ### Measurements
 
@@ -146,8 +142,6 @@ and add to `~/.claude/settings.json`:
 | Main-conversation requests | 855 |
 | Context per request (main conversation) | median 132k, max 167k tokens |
 | Helper agents | 91 (Sonnet 73, Opus 15, Haiku 3) |
-| Usage share by component | main conversation (Opus) 16.8 %, helpers Sonnet 47.2 %, helpers Opus 36.0 %, helpers Haiku < 0.1 % |
-| Usage share by token type | cache read 41.6 %, cache write 35.1 %, output 23.3 %, input 0.0 % |
 
 The session ran from 2026-11-20 14:41 to 2026-11-21 20:05 UTC. All numbers are estimated from its local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects, one per conversation and per helper agent). Each token is counted at its API list price per model; shares are not amounts paid. Claude Code writes some requests into the transcript more than once; each was counted only once. Writing to the cache costs more when the cache is kept for one hour than for five minutes; I priced each write by the kind the transcript records. Input is 0.0 % because nearly all input was served from or written to the cache.
 
@@ -157,19 +151,8 @@ The 100k and 150k token marks are working values, not documented limits: 100k is
 
 - Polling: the hook is a small script Claude Code runs before each shell command; it is not published. It blocks waiting loops and single waits over five seconds. It ran over my transcripts from 2026-10-07 to 2026-11-27; I did not review its hits one by one. Signs of polling are foreground sleep loops and turns that only say "still waiting". Not measured in this session.
 - Loaded only when needed: CLAUDE.md files in subfolders, rule files with a `paths` filter, memory topic files. MCP tools (tools from external connectors) are by default loaded only when a task needs them, so toggling a server mid-session keeps the cache; with preloaded tools it does not. Plugin skills, commands, agents and hooks never invalidate the cache. CLAUDE.md files are instruction files Claude Code loads at the start of every session; MEMORY.md is the index of the memory folder.
-- A model switch means no cache hits on the next request. /rewind drops a dead end, /clear empties the conversation.
-- The /usage line "Prompt cache (main)" shows cache misses, in Claude Code v2.1.251 or later. /usage covers the main conversation only.
-- Screenshots: layout checks as a row of screenshots are not measured in this session. When a conversation holds too many images or PDFs, Claude Code removes the oldest ones, and the next request has to process the conversation again without cache from the point of the first removed image.
-- "Not measured in this session" means the measured session's transcripts give no number for that cause.
-
-### The skills named in the fixes
-
-A skill is a file of instructions that Claude Code follows when a task fits it, or when you type its name (for example /fresh).
-
-- /cheap-agents (https://jakobchristensen.com/skills/cheap-agents/): decides whether a helper agent is worth starting and picks the cheapest model that does its job well.
-- /fresh (https://jakobchristensen.com/skills/fresh/): notices when a session gets long or resumes after a long pause, writes a handoff file (a short summary of the state) and moves the work to a new session.
-- /lanes (https://jakobchristensen.com/skills/lanes/): gives each parallel session its own copy of the repository and its own branch, so sessions do not overwrite each other's changes and spend usage fixing them.
-- /measure-ui (https://jakobchristensen.com/skills/measure-ui/): checks a web page's layout by measuring element sizes and positions in the browser instead of taking many screenshots. Only for web UI work.
+- A skill is a file of instructions that Claude Code follows when a task fits it, or when you type its name (for example /fresh).
+ means the measured session's transcripts give no number for that cause.
 
 ### Method and limitations
 
