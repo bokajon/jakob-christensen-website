@@ -113,29 +113,30 @@
     </div>
 
     <h2>The four checks</h2>
+    <p>The rule of thumb above has four parts. For each one there is a command that answers it, and a skill that does the work for you.</p>
     <div class="fixes">
       <section class="fix">
-        <span class="n">11 of 101 worktrees</span>
+        <span class="n">Check 1</span>
         <h3>Committed?</h3>
-        <p>Worktrees with uncommitted changes today. Commit before you say done; the next session cannot see your files.</p>
+        <p>Run <code>git status --porcelain</code> in the session's folder. Any output means uncommitted work, and the next session cannot see it.</p>
         <p class="skill"><a href="/skills/case-closed/">/case-closed</a></p>
       </section>
       <section class="fix">
-        <span class="n">61 branches</span>
+        <span class="n">Check 2</span>
         <h3>Merged into main?</h3>
-        <p>Local branches not in the default branch today, 34 of them still with a worktree. Integrate first, then remove the worktree.</p>
+        <p>Run <code>git branch --no-merged main</code>. Every branch it lists is not in main yet: integrate it first, then remove its worktree.</p>
         <p class="skill"><a href="/skills/lanes/">/lanes</a></p>
       </section>
       <section class="fix">
-        <span class="n">129 commits</span>
+        <span class="n">Check 3</span>
         <h3>Pushed?</h3>
-        <p>Commits on no remote in the three repositories that have one, the oldest 23 days old. Five more repositories have no remote at all.</p>
+        <p>Run <code>git log --branches --not --remotes --oneline</code>. Every line is a commit that exists only on your machine.</p>
         <p class="skill"><a href="/skills/strays/">/strays</a></p>
       </section>
       <section class="fix">
-        <span class="n">39 %</span>
+        <span class="n">Check 4</span>
         <h3>Nothing waiting?</h3>
-        <p>of my sessions ended with "Fertig." (German for "Done.") or "Done." (973 of 2,497). An open question, a running job or a leftover worktree still makes that "done" wrong.</p>
+        <p>No single command covers this: look for an open question, a running background job or a leftover worktree.</p>
         <p class="skill"><a href="/skills/am-i-done/">/am-i-done</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/tidy-sessions/">/tidy-sessions</a>, <a href="/skills/attic/">/attic</a></p>
       </section>
     </div>

@@ -33,10 +33,12 @@ The catch: it runs after every answer, not only at the end of a session. Check o
 
 ## The four checks
 
-- **Committed?** 11 of 101 worktrees have uncommitted changes today. Commit before you say done; the next session cannot see your files. Skill: [/case-closed](https://jakobchristensen.com/skills/case-closed/)
-- **Merged into main?** 61 local branches are not in the default branch today, 34 of them still with a worktree. Integrate first, then remove the worktree. Skill: [/lanes](https://jakobchristensen.com/skills/lanes/)
-- **Pushed?** 129 commits are on no remote in the three repositories that have one, the oldest 23 days old. Five more repositories have no remote at all. Skill: [/strays](https://jakobchristensen.com/skills/strays/)
-- **Nothing waiting?** 39 % of my sessions ended with "Fertig." (German for "Done.") or "Done." (973 of 2,497). An open question, a running job or a leftover worktree still makes that "done" wrong. Skills: [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/), [/attic](https://jakobchristensen.com/skills/attic/)
+The rule of thumb above has four parts. For each one there is a command that answers it, and a skill that does the work for you.
+
+- **Committed?** Run `git status --porcelain` in the session's folder. Any output means uncommitted work, and the next session cannot see it. Skill: [/case-closed](https://jakobchristensen.com/skills/case-closed/)
+- **Merged into main?** Run `git branch --no-merged main`. Every branch it lists is not in main yet: integrate it first, then remove its worktree. Skill: [/lanes](https://jakobchristensen.com/skills/lanes/)
+- **Pushed?** Run `git log --branches --not --remotes --oneline`. Every line is a commit that exists only on your machine. Skill: [/strays](https://jakobchristensen.com/skills/strays/)
+- **Nothing waiting?** No single command covers this: look for an open question, a running background job or a leftover worktree. Skills: [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) looks for them before you close a chat, [/fresh](https://jakobchristensen.com/skills/fresh/) hands open work to the next session, [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/) and [/attic](https://jakobchristensen.com/skills/attic/) clean up afterwards
 
 ## How the numbers were measured
 
