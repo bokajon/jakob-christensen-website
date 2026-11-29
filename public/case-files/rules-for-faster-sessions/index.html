@@ -81,9 +81,9 @@
     <p class="crumb"><a href="/">Jakob Christensen</a> / Case Files</p>
     <h1>9 Rules to speed up Claude Code Sessions</h1>
     <p class="meta">2026-11-29 · Jakob Christensen</p>
-    <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a> (worktrees, checks before commits, one integration at a time), <a href="/skills/cheap-agents/">/cheap-agents</a> (briefs a helper can finish without asking back), <a href="/skills/cold-case/">/cold-case</a> (collects open questions into one pass), <a href="/skills/lie-detector/">/lie-detector</a> (repeated, warmed-up timing measurements).</p>
+    <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/cheap-agents/">/cheap-agents</a>, <a href="/skills/cold-case/">/cold-case</a>, <a href="/skills/lie-detector/">/lie-detector</a>.</p>
 
-    <p>Most of the time in my sessions goes to two things: the agent working, and the agent waiting for me. Half and half, measured below.</p>
+    <p>Most of the time in my sessions goes to two things: the agent working, and the agent waiting for me.</p>
     <p class="formula">Session time ≈ turns × (agent time per turn + my reply time per turn)<small>Commands run inside the agent time.</small></p>
 
     <h2>Rules</h2>
@@ -106,36 +106,11 @@
       <li>Collect small wishes into one package, and run the slow gates once per package, not after every change.</li>
     </ol>
 
-    <h2>What I measured</h2>
-    <p>All numbers come from my local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects) for October and November 2026: 2,455 sessions, main conversations only, helper agents excluded.</p>
-    <div class="tw"><table class="wide">
-      <thead><tr><th>Item</th><th>Value</th></tr></thead>
-      <tbody>
-        <tr><td>Agent time per turn (my message to the agent's last reply)</td><td>median 48 s, 90th percentile 514 s, 7,241 turns</td></tr>
-        <tr><td>My reply time per turn (agent's last reply to my next message)</td><td>median 61 s, 90th percentile 429 s, 7,135 turns</td></tr>
-        <tr><td>Share of agent time in agent time + reply time</td><td>52 % (351 h of 672 h)</td></tr>
-      </tbody>
-    </table></div>
-    <p class="fine">Pauses over 30 minutes are left out of both rows, otherwise nights would count as waiting.</p>
-
-    <h3>Commands (time from the call to its result)</h3>
-    <div class="tw"><table class="wide">
-      <thead><tr><th>Command</th><th>Calls</th><th>Median</th><th>90th percentile</th></tr></thead>
-      <tbody>
-        <tr><td><code>npm run check</code> (lint, all tests, build)</td><td>1,182</td><td>63 s</td><td>150 s</td></tr>
-        <tr><td><code>npm run lint</code></td><td>893</td><td>16 s</td><td>68 s</td></tr>
-        <tr><td><code>vitest related</code></td><td>277</td><td>24 s</td><td>38 s</td></tr>
-        <tr><td><code>npm run worktree</code> (new worktree)</td><td>481</td><td>8 s</td><td>12 s</td></tr>
-        <tr><td><code>npm ci</code></td><td>459</td><td>11 s</td><td>19 s</td></tr>
-      </tbody>
-    </table></div>
-    <p class="fine"><code>npm run integrate</code> is not in the table: it is often started in the background, so its recorded time says nothing about the integration.</p>
-
     <h2>Claims checked</h2>
     <div class="tw"><table class="wide">
       <thead><tr><th>Claim</th><th>Measured</th></tr></thead>
       <tbody>
-        <tr><td>"A worktree from copied <code>node_modules</code> is faster than <code>npm ci</code>."</td><td>In a separate test on 2026-11-14: 6 s (copy 4 s) against 11 s, earlier 16-20 s. The transcript medians above are close (8 s against 11 s) but are different calls, not a pairing.</td></tr>
+        <tr><td>"A worktree from copied <code>node_modules</code> is faster than <code>npm ci</code>."</td><td>In a separate test on 2026-11-14: 6 s (copy 4 s) against 11 s, earlier 16-20 s. The transcript medians (see how the numbers were measured) are close (8 s against 11 s) but are different calls, not a pairing.</td></tr>
         <tr><td>"Running only the related tests is faster than the full check."</td><td>Medians 24 s against 63 s. These are different changes, not the same change run both ways, so the gap is not a saving per change.</td></tr>
         <tr><td>"One project is much faster than the other." On 2026-11-05 I asked why one project felt much faster than another; the answer was a guess about old worktrees and large files, and speed was not measured.</td><td>Agent time per turn: median 45 s against 61 s, but the mean is 181 s against 180 s. The medians differ, the means do not.</td></tr>
       </tbody>
@@ -143,7 +118,37 @@
     <p>Week by week the median agent time per turn fell from 73 s (week 43) to 41 s (week 48). I did not check why; the kind of work changed over the same weeks.</p>
 
     <details>
-      <summary>Method and limitations</summary>
+      <summary>How the numbers were measured</summary>
+
+      <h3>Summary</h3>
+      <ul>
+        <li>Across 2,455 of my Claude Code sessions in October and November 2026, the agent worked in 52 % of the session time (351 h of 672 h) and I took the rest to reply.</li>
+      </ul>
+
+      <h3>Measurements</h3>
+      <div class="tw"><table>
+        <tbody>
+          <tr><th scope="row">Sessions</th><td>2,455, main conversations only, helper agents excluded</td></tr>
+          <tr><th scope="row">Agent time per turn (my message to the agent's last reply)</th><td>median 48 s, 90th percentile 514 s, 7,241 turns</td></tr>
+          <tr><th scope="row">My reply time per turn (agent's last reply to my next message)</th><td>median 61 s, 90th percentile 429 s, 7,135 turns</td></tr>
+          <tr><th scope="row">Share of agent time in agent time + reply time</th><td>52 % (351 h of 672 h)</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Commands (time from the call to its result)</h3>
+      <div class="tw"><table class="wide">
+        <thead><tr><th>Command</th><th>Calls</th><th>Median</th><th>90th percentile</th></tr></thead>
+        <tbody>
+          <tr><td><code>npm run check</code> (lint, all tests, build)</td><td>1,182</td><td>63 s</td><td>150 s</td></tr>
+          <tr><td><code>npm run lint</code></td><td>893</td><td>16 s</td><td>68 s</td></tr>
+          <tr><td><code>vitest related</code></td><td>277</td><td>24 s</td><td>38 s</td></tr>
+          <tr><td><code>npm run worktree</code> (new worktree)</td><td>481</td><td>8 s</td><td>12 s</td></tr>
+          <tr><td><code>npm ci</code></td><td>459</td><td>11 s</td><td>19 s</td></tr>
+        </tbody>
+      </table></div>
+      <p class="fine"><code>npm run integrate</code> is not in the table: it is often started in the background, so its recorded time says nothing about the integration.</p>
+      <p>All numbers come from my local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects) for October and November 2026. Pauses over 30 minutes are left out of both time rows, otherwise nights would count as waiting.</p>
+
+      <h3>Method and limitations</h3>
       <ul class="open">
         <li>Times come from the timestamps of the transcript entries. A command's time includes any wait for a permission prompt, so it can be longer than the command itself.</li>
         <li>Agent time per turn includes my approvals of permission prompts and any time the agent waited for a background job. Reply time includes everything I did between turns, not only reading.</li>

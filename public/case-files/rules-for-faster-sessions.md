@@ -2,9 +2,9 @@
 
 2026-11-29 · Jakob Christensen
 
-**Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/) (worktrees, checks before commits, one integration at a time), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/) (briefs a helper can finish without asking back), [/cold-case](https://jakobchristensen.com/skills/cold-case/) (collects open questions into one pass), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/) (repeated, warmed-up timing measurements).
+**Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/cold-case](https://jakobchristensen.com/skills/cold-case/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/).
 
-Most of the time in my sessions goes to two things: the agent working, and the agent waiting for me. Half and half, measured below.
+Most of the time in my sessions goes to two things: the agent working, and the agent waiting for me.
 
 **Session time ≈ turns × (agent time per turn + my reply time per turn).** Commands run inside the agent time.
 
@@ -25,17 +25,30 @@ Most of the time in my sessions goes to two things: the agent working, and the a
 2. Give the agent a brief it can finish without asking back.
 3. Collect small wishes into one package, and run the slow gates once per package, not after every change.
 
-## What I measured
+## Claims checked
 
-All numbers come from my local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects) for October and November 2026: 2,455 sessions, main conversations only, helper agents excluded.
+| Claim | Measured |
+| --- | --- |
+| "A worktree from copied `node_modules` is faster than `npm ci`." | In a separate test on 2026-11-14: 6 s (copy 4 s) against 11 s, earlier 16-20 s. The transcript medians (see How the numbers were measured) are close (8 s against 11 s) but are different calls, not a pairing. |
+| "Running only the related tests is faster than the full check." | Medians 24 s against 63 s. These are different changes, not the same change run both ways, so the gap is not a saving per change. |
+| "One project is much faster than the other." On 2026-11-05 I asked why one project felt much faster than another; the answer was a guess about old worktrees and large files, and speed was not measured. | Agent time per turn: median 45 s against 61 s, but the mean is 181 s against 180 s. The medians differ, the means do not. |
+
+Week by week the median agent time per turn fell from 73 s (week 43) to 41 s (week 48). I did not check why; the kind of work changed over the same weeks.
+
+## How the numbers were measured
+
+### Summary
+
+- Across 2,455 of my Claude Code sessions in October and November 2026, the agent worked in 52 % of the session time (351 h of 672 h) and I took the rest to reply.
+
+### Measurements
 
 | Item | Value |
 | --- | --- |
+| Sessions | 2,455, main conversations only, helper agents excluded |
 | Agent time per turn (my message to the agent's last reply) | median 48 s, 90th percentile 514 s, 7,241 turns |
 | My reply time per turn (agent's last reply to my next message) | median 61 s, 90th percentile 429 s, 7,135 turns |
 | Share of agent time in agent time + reply time | 52 % (351 h of 672 h) |
-
-Pauses over 30 minutes are left out of both rows, otherwise nights would count as waiting.
 
 ### Commands (time from the call to its result)
 
@@ -49,17 +62,9 @@ Pauses over 30 minutes are left out of both rows, otherwise nights would count a
 
 `npm run integrate` is not in the table: it is often started in the background, so its recorded time says nothing about the integration.
 
-### Three claims, checked
+All numbers come from my local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects) for October and November 2026. Pauses over 30 minutes are left out of both time rows, otherwise nights would count as waiting.
 
-| Claim | Measured |
-| --- | --- |
-| "A worktree from copied `node_modules` is faster than `npm ci`." | In a separate test on 2026-11-14: 6 s (copy 4 s) against 11 s, earlier 16-20 s. The transcript medians above are close (8 s against 11 s) but are different calls, not a pairing. |
-| "Running only the related tests is faster than the full check." | Medians 24 s against 63 s. These are different changes, not the same change run both ways, so the gap is not a saving per change. |
-| "One project is much faster than the other." On 2026-11-05 I asked why one project felt much faster than another; the answer was a guess about old worktrees and large files, and speed was not measured. | Agent time per turn: median 45 s against 61 s, but the mean is 181 s against 180 s. The medians differ, the means do not. |
-
-Week by week the median agent time per turn fell from 73 s (week 43) to 41 s (week 48). I did not check why; the kind of work changed over the same weeks.
-
-## Method and limitations
+### Method and limitations
 
 - Times come from the timestamps of the transcript entries. A command's time includes any wait for a permission prompt, so it can be longer than the command itself.
 - Agent time per turn includes my approvals of permission prompts and any time the agent waited for a background job. Reply time includes everything I did between turns, not only reading.
