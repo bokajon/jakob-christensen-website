@@ -1,4 +1,4 @@
-# 9 Rules to speed up Claude Code Sessions
+# 9 Rules to speed up Agent Sessions
 
 2026-11-29 · Jakob Christensen
 
