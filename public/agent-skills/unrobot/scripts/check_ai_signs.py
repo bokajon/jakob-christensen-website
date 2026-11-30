@@ -85,6 +85,7 @@ SIGNS = {
         r"here'?s (?:what|the thing|why)", r"let'?s be (?:honest|clear)", r"the truth is",
         r"let that sink in",
     ],
+    "6.13 labelled caveat": [r"^\s*(?:[-*]\s+|\d+\.\s+)?the (?:catch|downside|trade-?off|tradeoff)(?: is that)?\s*[:,]", r"(?<=[.;] )the (?:catch|downside|trade-?off)\s*:"],
     "6.7 stacked qualifiers": [r"(?:could|may|might) (?:potentially|possibly)", r"potentially (?:possibly|perhaps)"],
 }
 

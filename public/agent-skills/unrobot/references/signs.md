@@ -73,6 +73,7 @@ Before: "The recipe isn't about speed, it's about patience." After: "The recipe 
 **6.10 Heading repeated in the first line.** "## Pricing" followed by "Pricing matters." Fix: open with the first real fact.
 **6.11 Writing about the document.** Narrating how the text or code came about rather than the subject itself: "This section was written to replace the earlier draft." Fix: say what it covers or does.
 **6.12 Re-explaining what the reader knows.** A reply that rebuilds the background before reaching the decision. Fix: decision first, background on request.
+**6.13 Labelled caveat.** A sentence that opens with a stock label to attach a downside or note: "The catch:", "The downside:", "The trade-off:", "The catch is that". Tic: "Use a lock. The catch: others wait." Fix: drop the label and the sentence, or fold the one real cost into the rule itself ("Use a lock; others wait") only if the reader needs it.
 
 "Weak alone" signs count only in company with other signs. Informal text (chat, rants, reviews) stays unless two unrelated signs appear together; chatbot leftovers (4.1) go when the text came from a chat reply, but in emails and letters to a real recipient only content-free boilerplate goes. An author's writing sample (a different text by the same author, not the text being edited) overrides this catalogue, dashes included.
 

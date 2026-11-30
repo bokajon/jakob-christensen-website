@@ -116,7 +116,7 @@ footer{text-align:right}
     <div>
     <h3>Why a hook, and its catch</h3>
     <p>A line in CLAUDE.md is a request: Claude Code's docs say there is no guarantee it is followed. A <code>Stop</code> hook is a script Claude Code runs every time the agent finishes responding. If it exits with code 2, the agent gets the script's message and keeps working.</p>
-    <p>The catch: it runs after every answer, not only at the end of a session. Check only when the last message says "done" (the hook gets it as <code>last_assistant_message</code>), or every question to you gets blocked too. Let it pass when <code>stop_hook_active</code> is true, or it can loop. Each block costs one more model call. A <code>SessionEnd</code> hook cannot block at all.</p>
+    <p>It runs after every answer, not only at the end of a session. Check only when the last message says "done" (the hook gets it as <code>last_assistant_message</code>), or every question to you gets blocked too. Let it pass when <code>stop_hook_active</code> is true, or it can loop. Each block costs one more model call. A <code>SessionEnd</code> hook cannot block at all.</p>
     </div>
 
     <h2>The four checks</h2>

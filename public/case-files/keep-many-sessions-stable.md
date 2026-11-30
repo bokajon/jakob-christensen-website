@@ -27,14 +27,14 @@ Rule of thumb: **Crashes come from what sessions leave running, not from the ses
 
 ### Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
-1. After a branch is merged, stop the dev servers that its worktree started, and no others. The catch: you need a way to tell which servers are yours (their command line points into your worktree); a wrong match stops another session's server.
-2. At the start of a session, look for dev servers and headless browsers that run from a folder which no longer exists or have run for days, and stop only those. The catch: it costs a few seconds per session, and it finds leftovers only after they exist; a server in a folder that still exists is left alone.
-3. Give each dev server a fixed port and make it fail instead of moving to another one (in Vite: `strictPort`). The catch: a second server now ends with an error instead of starting quietly. Pinning the address to `127.0.0.1` also made Firefox stop finding `localhost` for me, so I changed it back.
-4. Keep the worktree folders of other sessions, and the agent's own state folder, out of the dev server's file watcher (in Vite: `server.watch.ignored`). The catch: changes inside an ignored folder no longer trigger a reload.
-5. Run tests in forks with a few workers, and run tests that need no browser DOM without a DOM environment. The catch: forks start more slowly than threads and fewer workers lengthen the run. In my project the DOM-free change cut one suite from 139 s to about 35 s; I did not measure forks alone.
-6. Let a small commit test only the files it touches (`vitest related`); run the full check when you integrate. The catch: a change that breaks an unrelated test is found only at integration.
-7. Allow one integration at a time and enforce it with a lock. The catch: others wait, and a crashed integration can leave a stale lock behind.
-8. If a check fails under load, repeat it once with a single worker, and let a second red stand. The catch: a genuinely flaky test passes the retry and stays hidden.
+1. After a branch is merged, stop the dev servers that its worktree started, and no others.
+2. At the start of a session, look for dev servers and headless browsers that run from a folder which no longer exists or have run for days, and stop only those.
+3. Give each dev server a fixed port and make it fail instead of moving to another one (in Vite: `strictPort`).
+4. Keep the worktree folders of other sessions, and the agent's own state folder, out of the dev server's file watcher (in Vite: `server.watch.ignored`).
+5. Run tests in forks with a few workers, and run tests that need no browser DOM without a DOM environment. In my project the DOM-free change cut one suite from 139 s to about 35 s; I did not measure forks alone.
+6. Let a small commit test only the files it touches (`vitest related`); run the full check when you integrate.
+7. Allow one integration at a time and enforce it with a lock.
+8. If a check fails under load, repeat it once with a single worker, and let a second red stand.
 
 
 ## Claims checked
