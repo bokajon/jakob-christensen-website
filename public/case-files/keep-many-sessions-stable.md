@@ -1,4 +1,4 @@
-# 8 Rules to keep many sessions stable
+# 8 Rules to keep many agent sessions stable
 
 2026-11-29 · Jakob Christensen
 
