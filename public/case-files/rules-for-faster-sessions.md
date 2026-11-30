@@ -4,14 +4,14 @@
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/cold-case](https://jakobchristensen.com/skills/cold-case/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/)
 
-Most of the time in my sessions goes to two things: the agent working, and the agent waiting for me.
+Most session time goes to two things: the agent working, and the agent waiting for you.
 
-Rule of thumb: **Session time ≈ back-and-forths × (agent time + my answer time).** One back-and-forth: I send a message, the agent works, it replies. Commands run inside the agent time.
+Rule of thumb: **Session time ≈ back-and-forths × (agent time + your answer time).** One back-and-forth: you send a message, the agent works, it replies. Commands run inside the agent time.
 
 **Terms**
 
 - *Session*: one conversation with the agent, from your first message until you close it.
-- *Back-and-forth*: I send a message, the agent works, it replies.
+- *Back-and-forth*: you send a message, the agent works, it replies.
 - *Check*: the project's test, lint and build run.
 - *Related tests*: only the tests that cover the files you changed.
 - *Background command*: a command that runs on its own while the session waits for its notification.

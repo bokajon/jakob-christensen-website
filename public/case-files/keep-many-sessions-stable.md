@@ -4,7 +4,7 @@
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/)
 
-Since 13 November 2026 Claude Code has hardly crashed on my machine, although I run more sessions at once than before.
+Claude Code crashes when Windows runs short of memory it can promise.
 
 Rule of thumb: **Crashes come from what sessions leave running, not the sessions.** Dev servers, test workers and browsers that nobody stopped filled the memory Windows can promise.
 
