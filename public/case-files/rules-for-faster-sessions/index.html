@@ -56,7 +56,7 @@
     .formula { margin: 1.25rem 0 1.5rem; padding: 1rem 1.1rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: .6rem; background: var(--surface); font-size: clamp(1.15rem, 4.5vw, 1.45rem); line-height: 1.35; color: var(--fg); font-weight: 600; }
     .formula small { display: block; margin-top: .4rem; font-size: .9rem; font-weight: 400; color: var(--muted); }
     .formula .label { display: block; margin-bottom: .35rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-    @media (min-width: 52rem) { .formula { font-size: 16.4px; white-space: nowrap; } .formula small { font-size: 11px; } } /* desktop: main and side sentence each on one line (Jakob, 2026-12-01); the longest line of all four cases fits the 763 px box */
+    @media (min-width: 52rem) { .formula, .formula small { white-space: nowrap; } } /* desktop: main and side sentence each on one line (Jakob, 2026-12-01); keep the main sentence under about 69 characters and the side sentence under about 115 */
     .fig { margin: 1rem 0 1.5rem; padding: 0; }
     .fig h3 { margin-top: 1rem; }
     .bar { display: flex; height: 1.6rem; border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; margin: .4rem 0 .5rem; }
@@ -91,7 +91,7 @@ footer{text-align:right}
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/cheap-agents/">/cheap-agents</a>, <a href="/skills/cold-case/">/cold-case</a>, <a href="/skills/lie-detector/">/lie-detector</a></p>
 
     <p>Most of the time in my sessions goes to two things: the agent working, and the agent waiting for me.</p>
-    <p class="formula"><span class="label">Rule of thumb</span>Session time ≈ number of back-and-forths × (how long the agent works + how long I take to answer)<small>One back-and-forth: I send a message, the agent works, it replies. Commands run inside the agent time.</small></p>
+    <p class="formula"><span class="label">Rule of thumb</span>Session time ≈ back-and-forths × (agent work time + my answer time)<small>One back-and-forth: I send a message, the agent works, it replies. Commands run inside the agent time.</small></p>
     <details class="terms"><summary>Terms (6)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Back-and-forth</dt><dd>I send a message, the agent works, it replies.</dd></div><div><dt>Check</dt><dd>the project's test, lint and build run.</dd></div><div><dt>Related tests</dt><dd>only the tests that cover the files you changed.</dd></div><div><dt>Background command</dt><dd>a command that runs on its own while the session waits for its notification.</dd></div><div><dt>Worktree</dt><dd>a second folder of the same repository with its own branch, so parallel sessions do not collide.</dd></div></dl></details>
 
     <h2>Rules</h2>

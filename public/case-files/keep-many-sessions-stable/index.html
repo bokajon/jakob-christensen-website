@@ -11,13 +11,13 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://jakobchristensen.com/case-files/keep-many-sessions-stable/">
   <meta property="og:title" content="8 Rules to keep many sessions stable">
-  <meta property="og:description" content="Crashes come from what sessions leave running, not from the sessions themselves. Rules for your agent.">
+  <meta property="og:description" content="Crashes come from what sessions leave running, not the sessions. Rules for your agent.">
   <meta property="og:image" content="https://jakobchristensen.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"8 Rules to keep many sessions stable","description":"Crashes come from what sessions leave running, not from the sessions themselves. Rules for your agent.","datePublished":"2026-11-29","url":"https://jakobchristensen.com/case-files/keep-many-sessions-stable/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"8 Rules to keep many sessions stable","description":"Crashes come from what sessions leave running, not the sessions. Rules for your agent.","datePublished":"2026-11-29","url":"https://jakobchristensen.com/case-files/keep-many-sessions-stable/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#f2c14e; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     * { box-sizing: border-box; }
@@ -56,7 +56,7 @@
     .formula { margin: 1.25rem 0 1.5rem; padding: 1rem 1.1rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: .6rem; background: var(--surface); font-size: clamp(1.15rem, 4.5vw, 1.45rem); line-height: 1.35; color: var(--fg); font-weight: 600; }
     .formula small { display: block; margin-top: .4rem; font-size: .9rem; font-weight: 400; color: var(--muted); }
     .formula .label { display: block; margin-bottom: .35rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-    @media (min-width: 52rem) { .formula { font-size: 16.4px; white-space: nowrap; } .formula small { font-size: 11px; } } /* desktop: main and side sentence each on one line (Jakob, 2026-12-01); the longest line of all four cases fits the 763 px box */
+    @media (min-width: 52rem) { .formula, .formula small { white-space: nowrap; } } /* desktop: main and side sentence each on one line (Jakob, 2026-12-01); keep the main sentence under about 69 characters and the side sentence under about 115 */
     .fig { margin: 1rem 0 1.5rem; padding: 0; }
     .fig h3 { margin-top: 1rem; }
     .bar { display: flex; height: 1.6rem; border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; margin: .4rem 0 .5rem; }
@@ -93,7 +93,7 @@ footer{text-align:right}
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/am-i-done/">/am-i-done</a></p>
 
     <p>Since 13 November 2026 Claude Code has hardly crashed on my machine, although I run more sessions at once than before.</p>
-    <p class="formula"><span class="label">Rule of thumb</span>Crashes come from what sessions leave running, not from the sessions themselves.<small>Dev servers, test workers and browsers that nobody stopped filled the memory Windows can promise. Stopping them is a rule for the agent, not a purchase.</small></p>
+    <p class="formula"><span class="label">Rule of thumb</span>Crashes come from what sessions leave running, not the sessions.<small>Dev servers, test workers and browsers that nobody stopped filled the memory Windows can promise.</small></p>
     <details class="terms"><summary>Terms (12)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Parallel sessions</dt><dd>several sessions open at the same time, usually each in its own worktree.</dd></div><div><dt>Worktree</dt><dd>a second folder of the same repository with its own branch, so parallel sessions do not collide.</dd></div><div><dt>Dev server</dt><dd>a program that serves your project locally while you work on it, for example Vite.</dd></div><div><dt>Test worker</dt><dd>a process that runs part of a test suite; a suite usually starts several at once.</dd></div><div><dt>Headless browser</dt><dd>a browser without a window that scripts and checks start in the background.</dd></div><div><dt>Commit limit</dt><dd>the most memory Windows can promise to programs: RAM plus the page file.</dd></div><div><dt>Page file</dt><dd>disk space Windows uses as extra memory when RAM is full.</dd></div><div><dt>Port</dt><dd>the number a local server listens on, such as 5173.</dd></div><div><dt>File watcher</dt><dd>the part of a dev server that notices changed files and reloads.</dd></div><div><dt>Integration</dt><dd>merging a finished branch into main after a full check.</dd></div><div><dt>Event 2004</dt><dd>the Windows warning "low virtual memory condition"; it names the three programs holding the most memory.</dd></div></dl></details>
 
     <h2>Rules</h2>

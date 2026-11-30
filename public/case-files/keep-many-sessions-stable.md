@@ -6,7 +6,7 @@
 
 Since 13 November 2026 Claude Code has hardly crashed on my machine, although I run more sessions at once than before.
 
-Rule of thumb: **Crashes come from what sessions leave running, not from the sessions themselves.** Dev servers, test workers and browsers that nobody stopped filled the memory Windows can promise. Stopping them is a rule for the agent, not a purchase.
+Rule of thumb: **Crashes come from what sessions leave running, not the sessions.** Dev servers, test workers and browsers that nobody stopped filled the memory Windows can promise.
 
 **Terms**
 
