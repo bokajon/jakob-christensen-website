@@ -41,7 +41,7 @@
     :root {
       color-scheme: dark;
       --bg: #121110;
-      --surface: #1c1a19;
+      --surface: #1a1a1a;
       --surface-2: #211f1d;
       --fg: #f0eeec;
       --muted: #a29d98;
@@ -161,7 +161,8 @@
     .list-label h2 { margin: 0; padding-left: calc(1.5rem + 1px); font-size: 0.975rem; font-weight: 650; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg); }
     .card.card-main h2 { font-size: 1.65rem; margin-bottom: 0.15rem; }
     /* Not a link yet: outlined, no fill, no hover. */
-    .card.is-soon { cursor: default; background: transparent; border-style: dashed; border-color: var(--border-strong); box-shadow: none; }
+    .card.is-soon { cursor: default; border-style: dashed; border-color: var(--border-strong); box-shadow: none; }
+    :root[data-theme="light"] .card.is-soon { background: transparent; }
     .card-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.3rem 1.25rem; }
     /* The nudge puts the glyph tops of the link level with the heading's (Jakob, b795787). */
     .card-head .link { margin-top: calc(var(--link-nudge) - 0.14rem - 1px); }
