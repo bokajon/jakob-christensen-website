@@ -1,4 +1,4 @@
-# 14 Rules to reduce Claude Code Usage
+# 7 Rules + 7 Habits to reduce Agent Usage
 
 2026-11-27 · Jakob Christensen · Online: https://jakobchristensen.com/case-files/a-study-in-tokens/
 
