@@ -38,7 +38,7 @@ Rule of thumb: **Crashes come from what sessions leave running, not from the ses
 
 ### Habits for you (an agent cannot do these)
 
-9. When Windows warns about low memory, open the System log and read event 2004 (source `Resource-Exhaustion-Detector`). The catch: it only appears after the warning, and it names the biggest programs, not the session that started them.
+9. When Windows warns about low memory, open the System log and read event 2004 (source `Resource-Exhaustion-Detector`).
 
 ## Claims checked
 
