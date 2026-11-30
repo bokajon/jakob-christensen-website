@@ -40,7 +40,7 @@
     /* Dark by default, whatever the system says (Jakob, 2026-11-24). Light only with data-theme="light". */
     :root {
       color-scheme: dark;
-      --bg: #121110;
+      --bg: #141414;
       --surface: #1a1a1a;
       --surface-2: #1a1a1a;
       --fg: #f0eeec;
@@ -93,15 +93,13 @@
       margin: 0;
       position: relative;
       isolation: isolate;
-      background: radial-gradient(ellipse 46rem 24rem at 50% -7rem, var(--glow), transparent 72%) no-repeat, var(--bg);
+      background: var(--bg);
       color: var(--fg);
       font-family: var(--f-body);
       font-size: 1rem;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
-    body::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("background-texture-v5.png") calc(50% + 250px) 100px / 1630.2px auto repeat; filter: grayscale(1) brightness(0.76); }
-    :root[data-theme="light"] body::before { display: none; }
     :root[data-theme="light"] body { background: radial-gradient(ellipse 46rem 24rem at 50% -7rem, var(--glow), transparent 72%) no-repeat, var(--bg); }
     ::selection { background: var(--accent); color: var(--bg); }
     main {
