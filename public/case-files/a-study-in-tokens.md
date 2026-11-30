@@ -41,15 +41,6 @@ Rule of thumb: **Usage ≈ number of messages × average conversation length**, 
 6. Turn off unused MCP servers (connections to external tools; see fix 5).
 7. Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only).
 
-## Claims checked
-
-| Claim | Documented or measured |
-| --- | --- |
-| Helper agents save usage. | Each helper has its own context. In my session, 91 helpers made 83 % of the usage. |
-| /compact always saves. | It reads the whole conversation: cheap while the cache is warm, full price once it expired. |
-| Changing effort costs the cache. | Not on Opus 5.5, Sonnet 5.5 and Haiku 5.5. A model switch does. |
-| More rules make a better agent. | Every line of an always-loaded file is sent with every request. |
-
 ## Where that session's usage went
 
 By who: helpers on Sonnet (73) 47.2 %, helpers on Opus (15) 36.0 %, main conversation (Opus) 16.8 %, helpers on Haiku (3) < 0.1 %.
@@ -97,6 +88,15 @@ Skill: /measure-ui (https://jakobchristensen.com/skills/measure-ui/) checks a pa
 91 helpers made 83 % of my session; I did not test whether fewer would have done. Parallel sessions in one repository also break each other's work, and repairs cost requests.
 
 Skills: /lanes (https://jakobchristensen.com/skills/lanes/) gives each parallel session its own worktree and branch; /cheap-agents (https://jakobchristensen.com/skills/cheap-agents/) keeps the number and size of helpers down.
+
+## Claims checked
+
+| Claim | Documented or measured |
+| --- | --- |
+| Helper agents save usage. | Each helper has its own context. In my session, 91 helpers made 83 % of the usage. |
+| /compact always saves. | It reads the whole conversation: cheap while the cache is warm, full price once it expired. |
+| Changing effort costs the cache. | Not on Opus 5.5, Sonnet 5.5 and Haiku 5.5. A model switch does. |
+| More rules make a better agent. | Every line of an always-loaded file is sent with every request. |
 
 ## Settings worth knowing
 

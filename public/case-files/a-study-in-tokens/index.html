@@ -119,19 +119,6 @@ footer{text-align:right}
       <li>Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only).</li>
     </ol>
 
-    <details>
-      <summary>Claims checked</summary>
-    <div class="tw"><table class="wide">
-      <thead><tr><th>Claim</th><th>Documented or measured</th></tr></thead>
-      <tbody>
-        <tr><td>Helper agents save usage.</td><td>Each helper has its own context. In my session, 91 helpers made 83 % of the usage.</td></tr>
-        <tr><td>/compact always&nbsp;saves.</td><td>It reads the whole conversation: cheap while the cache is warm, full price once it expired.</td></tr>
-        <tr><td>Changing effort costs the cache.</td><td>Not on Opus 5.5, Sonnet 5.5 and Haiku 5.5. A model switch does.</td></tr>
-        <tr><td>More rules make a better agent.</td><td>Every line of an always-loaded file is sent with every request.</td></tr>
-      </tbody>
-    </table></div>
-    </details>
-
     <figure class="fig">
       <h2>Where that session's usage went</h2>
       <h3>By who</h3>
@@ -153,6 +140,19 @@ footer{text-align:right}
       <article class="fix" id="fix-6"><span class="n">6</span><h3>Measure layouts instead of screenshotting them.</h3><p>Images are large, and once too many pile up Claude Code drops the oldest and reprocesses the rest without cache.</p><p class="skill">Skill: <a href="/skills/measure-ui/">/measure-ui</a> checks a page's layout with measured element sizes and positions instead of screenshots.</p></article>
       <article class="fix" id="fix-7"><span class="n">7</span><h3>Fewer parallel agents, each in its own lane.</h3><p>91 helpers made 83 % of my session; I did not test whether fewer would have done. Parallel sessions in one repository also break each other's work, and repairs cost requests.</p><p class="skill">Skills: <a href="/skills/lanes/">/lanes</a> gives each parallel session its own worktree and branch; <a href="/skills/cheap-agents/">/cheap-agents</a> keeps the number and size of helpers down.</p></article>
     </div>
+
+    <details>
+      <summary>Claims checked</summary>
+    <div class="tw"><table class="wide">
+      <thead><tr><th>Claim</th><th>Documented or measured</th></tr></thead>
+      <tbody>
+        <tr><td>Helper agents save usage.</td><td>Each helper has its own context. In my session, 91 helpers made 83 % of the usage.</td></tr>
+        <tr><td>/compact always&nbsp;saves.</td><td>It reads the whole conversation: cheap while the cache is warm, full price once it expired.</td></tr>
+        <tr><td>Changing effort costs the cache.</td><td>Not on Opus 5.5, Sonnet 5.5 and Haiku 5.5. A model switch does.</td></tr>
+        <tr><td>More rules make a better agent.</td><td>Every line of an always-loaded file is sent with every request.</td></tr>
+      </tbody>
+    </table></div>
+    </details>
 
     <details>
       <summary>Settings worth knowing</summary>
