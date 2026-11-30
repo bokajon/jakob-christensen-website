@@ -1,4 +1,4 @@
-# 9 Rules to finish Claude Code sessions cleanly
+# 9 Rules to finish Agent Sessions cleanly
 
 2026-11-29 · Jakob Christensen
 

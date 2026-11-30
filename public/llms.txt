@@ -32,8 +32,8 @@
 
 - [Case #001: A Study in Tokens](https://jakobchristensen.com/case-files/a-study-in-tokens/): Seven suspects, one session. Was it the agents?
 - [Case #002: The Resident Impatient](https://jakobchristensen.com/case-files/rules-for-faster-sessions/): 9 Rules to speed up Claude Code Sessions
-- [Case #003: The Final Commit](https://jakobchristensen.com/case-files/finish-sessions-cleanly/): 9 Rules to finish Claude Code sessions cleanly
-- [Case #004: The Problem of Many Sessions](https://jakobchristensen.com/case-files/keep-many-sessions-stable/): 8 Rules to keep many agent sessions stable
+- [Case #003: The Final Commit](https://jakobchristensen.com/case-files/finish-sessions-cleanly/): 9 Rules to finish Agent Sessions cleanly
+- [Case #004: The Problem of Many Sessions](https://jakobchristensen.com/case-files/keep-many-sessions-stable/): 8 Rules to keep many Agent Sessions stable
 
 ## Optional
 
