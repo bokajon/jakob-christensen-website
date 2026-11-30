@@ -97,6 +97,7 @@ footer{text-align:right}
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
+      <a href="#" id="readrules">Read the agent rules (MD)</a>
     </p>
     <ol class="rules" id="orders">
       <li>When you start a helper agent, set its model explicitly: Haiku for search and reading, Sonnet at medium effort for building from a clear brief, the top model only for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context.</li>
@@ -241,10 +242,15 @@ footer{text-align:right}
         });
       }
       noOrphans();
+      function rulesText() { return "# Rules to reduce Claude Code usage\n\n" + list("orders") + "\n"; }
       var d = document.getElementById("dlrules");
+      document.getElementById("readrules").addEventListener("click", function (e) {
+        e.preventDefault();
+        window.open(URL.createObjectURL(new Blob([rulesText()], { type: "text/plain;charset=utf-8" })), "_blank");
+      });
       d.addEventListener("click", function (e) {
         e.preventDefault();
-        var text = "# Rules to reduce Claude Code usage\n\n" + list("orders") + "\n";
+        var text = rulesText();
         var a = document.createElement("a");
         a.href = URL.createObjectURL(new Blob([text], { type: "text/markdown" }));
         a.download = "claude-code-usage-rules.md";
