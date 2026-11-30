@@ -1,4 +1,4 @@
-# 9 Rules to keep Claude Code stable with many sessions
+# 8 Rules to keep Claude Code stable with many sessions
 
 2026-11-29 · Jakob Christensen
 
@@ -36,9 +36,6 @@ Rule of thumb: **Crashes come from what sessions leave running, not from the ses
 7. Allow one integration at a time and enforce it with a lock. The catch: others wait, and a crashed integration can leave a stale lock behind.
 8. If a check fails under load, repeat it once with a single worker, and let a second red stand. The catch: a genuinely flaky test passes the retry and stays hidden.
 
-### Habits for you (an agent cannot do these)
-
-9. When Windows warns about low memory, open the System log and read event 2004 (source `Resource-Exhaustion-Detector`).
 
 ## Claims checked
 
