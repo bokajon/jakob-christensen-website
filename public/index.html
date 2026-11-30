@@ -53,7 +53,7 @@
       --hover: rgba(255, 255, 255, 0.045);
       --glow: rgba(218, 174, 70, 0.07);
       --lift: 0 16px 32px -20px rgba(0, 0, 0, 0.85);
-      --rest: none;
+      --rest: 0 12px 28px -8px rgba(0, 0, 0, 0.65), 0 2px 6px rgba(0, 0, 0, 0.35);
       --f-display: "Plus Jakarta Sans", system-ui, sans-serif;
       --f-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
       --f-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
@@ -165,8 +165,8 @@
     .list-label h2 { margin: 0; padding-left: calc(1.5rem + 1px); font-size: 0.975rem; font-weight: 650; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg); }
     .card.card-main h2 { font-size: 1.65rem; margin-bottom: 0.15rem; }
     /* Not a link yet: outlined, no fill, no hover. */
-    .card.is-soon { cursor: default; border-style: dashed; border-color: var(--border-strong); box-shadow: none; }
-    :root[data-theme="light"] .card.is-soon { background: transparent; }
+    .card.is-soon { cursor: default; border-style: dashed; border-color: var(--border-strong); box-shadow: var(--rest); }
+    :root[data-theme="light"] .card.is-soon { background: transparent; box-shadow: none; }
     .card-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.3rem 1.25rem; }
     /* The nudge puts the glyph tops of the link level with the heading's (Jakob, b795787). */
     .card-head .link { margin-top: calc(var(--link-nudge) - 0.14rem - 1px); }
