@@ -42,7 +42,7 @@ const CASES = [
   { no: "001", title: "A Study in Tokens", slug: "a-study-in-tokens", sum: "Seven suspects, one session. Was it the agents?", skills: ["cheap-agents", "fresh", "lanes", "measure-ui"] },
   { no: "002", title: "The Resident Impatient", slug: "rules-for-faster-sessions", sum: "9 Rules to speed up Claude Code Sessions", skills: [] },
   { no: "003", title: "The Final Commit", slug: "finish-sessions-cleanly", sum: "9 Rules to finish Claude Code sessions cleanly", skills: ["strays", "am-i-done", "case-closed", "tidy-worktrees", "lanes", "fresh", "tidy-sessions", "attic"] },
-  { no: "004", title: "The Problem of Many Sessions", slug: "keep-many-sessions-stable", sum: "8 Rules to keep Claude Code stable with many sessions", skills: ["lanes", "tidy-worktrees", "am-i-done"] },
+  { no: "004", title: "The Problem of Many Sessions", slug: "keep-many-sessions-stable", sum: "8 Rules to keep many sessions stable", skills: ["lanes", "tidy-worktrees", "am-i-done"] },
 ];
 const assigned = (name) =>
   CASES.filter((c) => c.skills.includes(name))

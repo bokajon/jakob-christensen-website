@@ -1,4 +1,4 @@
-# 8 Rules to keep Claude Code stable with many sessions
+# 8 Rules to keep many sessions stable
 
 2026-11-29 · Jakob Christensen
 

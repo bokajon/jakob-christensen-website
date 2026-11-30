@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>8 Rules to keep Claude Code stable with many sessions | Jakob Christensen</title>
+  <title>8 Rules to keep many sessions stable | Jakob Christensen</title>
   <meta name="description" content="Why Claude Code on my Windows machine hardly crashes any more with many parallel sessions: leftover dev servers, test workers and browsers filled the commit limit. Rules for your agent, with the numbers.">
   <link rel="canonical" href="https://jakobchristensen.com/case-files/keep-many-sessions-stable/">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121110">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://jakobchristensen.com/case-files/keep-many-sessions-stable/">
-  <meta property="og:title" content="8 Rules to keep Claude Code stable with many sessions">
+  <meta property="og:title" content="8 Rules to keep many sessions stable">
   <meta property="og:description" content="Crashes come from what sessions leave running, not from the sessions themselves. Rules for your agent.">
   <meta property="og:image" content="https://jakobchristensen.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"8 Rules to keep Claude Code stable with many sessions","description":"Crashes come from what sessions leave running, not from the sessions themselves. Rules for your agent.","datePublished":"2026-11-29","url":"https://jakobchristensen.com/case-files/keep-many-sessions-stable/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"8 Rules to keep many sessions stable","description":"Crashes come from what sessions leave running, not from the sessions themselves. Rules for your agent.","datePublished":"2026-11-29","url":"https://jakobchristensen.com/case-files/keep-many-sessions-stable/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#f2c14e; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     * { box-sizing: border-box; }
@@ -88,7 +88,7 @@ footer{text-align:right}
 <body>
   <main>
     <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><a href="/case-files/a-study-in-tokens/" title="Case #001: A Study in Tokens">#001</a><a href="/case-files/rules-for-faster-sessions/" title="Case #002: The Resident Impatient">#002</a><a href="/case-files/finish-sessions-cleanly/" title="Case #003: The Final Commit">#003</a><span aria-current="page">#004</span></span></span><time datetime="2026-11-29">2026-11-29</time></p>
-    <h1>8 Rules to keep Claude Code stable with many sessions</h1>
+    <h1>8 Rules to keep many sessions stable</h1>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/am-i-done/">/am-i-done</a></p>
 
     <p>Since 13 November 2026 Claude Code has hardly crashed on my machine, although I run more sessions at once than before.</p>
@@ -213,7 +213,7 @@ footer{text-align:right}
       var d = document.getElementById("dlrules");
       d.addEventListener("click", function (e) {
         e.preventDefault();
-        var text = "# Rules to keep Claude Code stable with many sessions\n\n" + list("orders") + "\n";
+        var text = "# 8 Rules to keep many sessions stable\n\n" + list("orders") + "\n";
         var a = document.createElement("a");
         a.href = URL.createObjectURL(new Blob([text], { type: "text/markdown" }));
         a.download = "claude-code-stability-rules.md";
