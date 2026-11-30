@@ -14,7 +14,7 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root, created only
 
 ## Case Files
 
-Reader text names only what a reader has: describe Jakob's own files, hooks and terms generically (a to-do file, not OFFEN.md). Every recommended rule, hook or tool states its cost or catch in the same text. A reader check (own or delegated) lists every name a newcomer would not know. Every change to a Case File page (layout, wording pattern, blocks, behaviour) applies to all Case Files, the three pages and their MD copies, without Jakob saying so; only a change he explicitly limits to one case stays on one.
+Reader text names only what a reader has: describe Jakob's own files, hooks and terms generically (a to-do file, not OFFEN.md). Every recommended rule, hook or tool states its cost or catch in the same text. A reader check (own or delegated) lists every name a newcomer would not know. Every change to a Case File page (layout, wording pattern, blocks, behaviour) applies to all Case Files, the three pages and their MD copies, without Jakob saying so; only a change he explicitly limits to one case stays on one. Layout rules that stay (Jakob, 2026-11-30): never `text-wrap: balance` on body text, boxes or captions (it ends lines early and leaves empty space on the right; headings only, body text uses `pretty`); the collapsed chapters (Claims checked, Settings, How the numbers were measured, Sources) form one list with a shared line between neighbours and no gaps; after a layout change measure the line ends (`getClientRects`) on all four pages.
 
 ## Niagara Workshop
 

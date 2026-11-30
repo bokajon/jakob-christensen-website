@@ -30,7 +30,7 @@
     h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); margin:0 0 .25rem; letter-spacing:-.02em; }
     h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
     h3 { font-size: 1rem; margin: 1.5rem 0 .25rem; }
-    p, li, td, th { text-wrap: pretty; } h2, h3, .formula, .formula small { text-wrap: balance; } .nw { white-space: nowrap; }
+    p, li, td, th { text-wrap: pretty; } h2, h3 { text-wrap: balance; } .formula, .formula small { text-wrap: pretty; } /* never balance body text: it ends lines early and leaves empty space on the right */ .nw { white-space: nowrap; }
     .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
     code { font-family: var(--mono); font-size: .9em; background: var(--surface); padding: .1rem .35rem; border-radius:.3rem; }
     dl { margin: 0 0 1rem; }
@@ -72,7 +72,9 @@
     .fix h3 { margin: .3rem 0 .3rem; text-wrap: pretty; }
     .fix p { margin: 0 0 .4rem; }
     .fix .skill { color: var(--muted); font-size: .85rem; margin: .4rem 0 0; }
-    details { margin: 1.5rem 0; border-top: 1px solid var(--border); }
+    /* Collapsed chapters form one list: a line above and below, one shared line between neighbours, no gaps. */
+    details:not(.terms) { margin: 1.5rem 0 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    details:not(.terms) + details:not(.terms) { margin-top: 0; border-top: 0; }
     summary { cursor: pointer; font-weight: 600; font-size: 1.1rem; padding: .8rem 0; }
   .terms{font-size:.92em;border:1px solid var(--border);border-radius:.6rem;margin:1rem 0;padding:0 1rem}.terms summary{font-size:.95rem;padding:.6rem 0}.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.5rem;margin:0 0 .9rem}.tgrid dt{font-weight:600}.tgrid dd{margin:0;opacity:.85}@media(max-width:40rem){.tgrid{grid-template-columns:1fr}}
 .crumb a.cases{color:var(--muted)}.crumb a.cases:hover,.crumb a.cases:focus-visible{color:var(--accent)}.casenav{margin-left:.9rem;font-family:var(--mono);font-size:.85rem;white-space:nowrap}.casenav a,.casenav span{margin-right:.55rem}.casenav a{color:var(--muted)}.casenav a:hover,.casenav a:focus-visible{color:var(--accent)}.casenav span{color:var(--fg)}
@@ -200,7 +202,8 @@ footer{text-align:right}
       </ul>
     </details>
 
-    <h2>Sources</h2>
+    <details>
+      <summary>Sources</summary>
     <ul class="open">
       <li><a href="https://code.claude.com/docs/en/prompt-caching">How Claude Code uses prompt caching</a></li>
       <li><a href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a></li>
@@ -210,6 +213,7 @@ footer{text-align:right}
       <li><a href="https://antigravity.google/docs/rules.md">Antigravity: rules</a>, size limits</li>
       <li><a href="https://www.aihero.dev/skills-handoff">Matt Pocock: /handoff</a></li>
     </ul>
+    </details>
     <nav class="others" aria-label="Other cases">
       <h2>Other cases</h2>
       <ul>
