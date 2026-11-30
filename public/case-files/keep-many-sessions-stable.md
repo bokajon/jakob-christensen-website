@@ -4,7 +4,7 @@
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/)
 
-Many of my Claude Code crashes came when Windows ran short of memory it can promise.
+Many Claude Code crashes came when Windows ran short of memory it can promise.
 
 Rule of thumb: **Crashes come from what sessions leave running, not the sessions.** Dev servers, test workers and browsers that nobody stopped filled the memory Windows can promise.
 
@@ -29,7 +29,7 @@ Rule of thumb: **Crashes come from what sessions leave running, not the sessions
 2. At the start of a session, look for dev servers and headless browsers that run from a folder which no longer exists, and stop only those.
 3. Give each dev server a fixed port and make it fail instead of moving to another one (in Vite: `strictPort`).
 4. Keep the worktree folders of other sessions, and the agent's own state folder, out of the dev server's file watcher (in Vite: `server.watch.ignored`).
-5. Run tests in forks with a few workers, and run tests that need no browser DOM without a DOM environment. In my project the DOM-free change cut one suite from 139 s to about 35 s; I did not measure forks alone.
+5. Run tests in forks with a few workers, and run tests that need no browser DOM without a DOM environment. In one project the DOM-free change cut one suite from 139 s to about 35 s; forks alone were not measured.
 6. Let a small commit test only the files it touches (`vitest related`); run the full check when you integrate.
 7. Allow one integration at a time and enforce it with a lock.
 8. If a check fails under load, repeat it once with a single worker, and let a second red stand.
@@ -43,13 +43,13 @@ Rule of thumb: **Crashes come from what sessions leave running, not the sessions
 | "I work less, so there is less to crash." | No. Active sessions per day: 39-98 from 5 to 13 Nov, 85-295 from 22 to 29 Nov. |
 | "The crashes follow the warnings." | 19 of 20 crash or hang events of the Claude app (Windows events 1000 and 1002) lie within 30 minutes of a warning. Only 16.8 % of all minutes from 30 Oct to 29 Nov are that close to one. That is a match in time, not proof of cause. |
 | "Leftover dev servers and test workers were the main memory users." | Until 13 Nov 19:37, `node.exe` stood in the top three of 304 warnings 420 times; afterwards 26 times in 34 warnings. The warning names programs, not whether they were leftovers. |
-| "The cleanup freed the memory." | The session that ran it reported "10.9 GB commit free instead of 2.1 GB, 4 node processes instead of 42" (13 Nov, 19:37). I did not repeat the measurement. |
+| "The cleanup freed the memory." | The session that ran it reported "10.9 GB commit free instead of 2.1 GB, 4 node processes instead of 42" (13 Nov, 19:37). The measurement was not repeated. |
 
 ## How the numbers were measured
 
 ### Summary
 
-- Windows low-memory warnings fell from about 24 a day to about 2 a day on the evening of 13 November 2026, while I ran more sessions at once, not fewer.
+- Windows low-memory warnings fell from about 24 a day to about 2 a day on the evening of 13 November 2026, while more sessions ran at once, not fewer.
 
 ### Warnings per day (20 Oct to 29 Nov 2026)
 
@@ -107,7 +107,7 @@ Rule of thumb: **Crashes come from what sessions leave running, not the sessions
 | `node.exe` in the top three of a warning | 420 times in 304 warnings up to 13 Nov 19:37; 26 times in 34 warnings after |
 | Machine | 31.9 GB RAM, 2 GB page file on C:, 32 GB on D: |
 
-### What changed in my project
+### What changed in the project
 
 | Date | Change |
 | --- | --- |
@@ -127,17 +127,17 @@ Rule of thumb: **Crashes come from what sessions leave running, not the sessions
 | Crash and hang events | `Get-WinEvent -FilterHashtable @{LogName="Application"; Id=1000,1002}`, filtered to the Claude app |
 | What changed | `git log` of the project, by date |
 
-The counts are a snapshot of 2026-11-29. Session numbers come from my local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects).
+The counts are a snapshot of 2026-11-29. Session numbers come from local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects).
 
 ### Method and limitations
 
-- I did not repeat the cleanup on a clean machine, so "the leftovers caused it" is the likely cause, not a proven one. The cleanup and the new rules landed on the same evening, so I cannot separate their effects.
-- Claude Code itself changed in the same weeks: version 2.1.309 in the crash events until 7 Nov, 2.1.330 now. The official changelog lists memory and crash fixes from 2.1.326 (16 Nov), which is after the drop. I did not read the entries for 2.1.300-2.1.322 and 2.1.324.
-- I reported crashes on 9 and 12 Nov, but the Windows log has no crash event of the Claude app on those days. Probably child processes crashed without writing an entry; not checked.
+- The cleanup was not repeated on a clean machine, so "the leftovers caused it" is the likely cause, not a proven one. The cleanup and the new rules landed on the same evening, so their effects cannot be separated.
+- Claude Code itself changed in the same weeks: version 2.1.309 in the crash events until 7 Nov, 2.1.330 now. The official changelog lists memory and crash fixes from 2.1.326 (16 Nov), which is after the drop. The entries for 2.1.300-2.1.322 and 2.1.324 were not read.
+- Crashes were reported on 9 and 12 Nov, but the Windows log has no crash event of the Claude app on those days. Probably child processes crashed without writing an entry; not checked.
 - From 30 Oct to 1 Nov `chrome.exe` stood in almost every warning. Probably headless browsers; not checked.
-- Later peaks came from other work: Unreal (17-18 Nov, up to 10.9 GB), my own Python scripts (26-27 Nov, up to 32 GB), Firefox and `claude.exe` itself (up to 4.9 GB).
-- Only my work was measured: one person, one Windows machine, one project at that time.
-- I did not measure how much any single rule helps. The rules are what I changed, in the order above.
+- Later peaks came from other work: Unreal (17-18 Nov, up to 10.9 GB), Python scripts (26-27 Nov, up to 32 GB), Firefox and `claude.exe` itself (up to 4.9 GB).
+- Only one setup was measured: one person, one Windows machine, one project at that time.
+- How much any single rule helps was not measured. The rules are what was changed, in the order above.
 
 ## Sources
 

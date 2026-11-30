@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>8 Rules to keep many Agent Sessions stable | Jakob Christensen</title>
-  <meta name="description" content="Why Claude Code on my Windows machine hardly crashes any more with many parallel sessions: leftover dev servers, test workers and browsers filled the commit limit. Rules for your agent, with the numbers.">
+  <meta name="description" content="Why Claude Code on Windows hardly crashes any more with many parallel sessions: leftover dev servers, test workers and browsers filled the commit limit. Rules for your agent, with the numbers.">
   <link rel="canonical" href="https://jakobchristensen.com/case-files/keep-many-sessions-stable/">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121110">
@@ -92,7 +92,7 @@ footer{text-align:right}
     <h1>8 Rules to keep many Agent Sessions stable</h1>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/am-i-done/">/am-i-done</a></p>
 
-    <p>Many of my Claude Code crashes came when Windows ran short of memory it can promise.</p>
+    <p>Many Claude Code crashes came when Windows ran short of memory it can promise.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Crashes come from what sessions leave running, not the sessions.<small>Dev servers, test workers and browsers that nobody stopped filled the memory Windows can promise.</small></p>
     <details class="terms"><summary>Terms (12)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Parallel sessions</dt><dd>several sessions open at the same time, usually each in its own worktree.</dd></div><div><dt>Worktree</dt><dd>a second folder of the same repository with its own branch, so parallel sessions do not collide.</dd></div><div><dt>Dev server</dt><dd>a program that serves your project locally while you work on it, for example Vite.</dd></div><div><dt>Test worker</dt><dd>a process that runs part of a test suite; a suite usually starts several at once.</dd></div><div><dt>Headless browser</dt><dd>a browser without a window that scripts and checks start in the background.</dd></div><div><dt>Commit limit</dt><dd>the most memory Windows can promise to programs: RAM plus the page file.</dd></div><div><dt>Page file</dt><dd>disk space Windows uses as extra memory when RAM is full.</dd></div><div><dt>Port</dt><dd>the number a local server listens on, such as 5173.</dd></div><div><dt>File watcher</dt><dd>the part of a dev server that notices changed files and reloads.</dd></div><div><dt>Integration</dt><dd>merging a finished branch into main after a full check.</dd></div><div><dt>Event 2004</dt><dd>the Windows warning "low virtual memory condition"; it names the three programs holding the most memory.</dd></div></dl></details>
 
@@ -106,7 +106,7 @@ footer{text-align:right}
       <li>At the start of a session, look for dev servers and headless browsers that run from a folder which no longer exists, and stop only those.</li>
       <li>Give each dev server a fixed port and make it fail instead of moving to another one (in Vite: <code>strictPort</code>).</li>
       <li>Keep the worktree folders of other sessions, and the agent's own state folder, out of the dev server's file watcher (in Vite: <code>server.watch.ignored</code>).</li>
-      <li>Run tests in forks with a few workers, and run tests that need no browser DOM without a DOM environment. In my project the DOM-free change cut one suite from 139 s to about 35 s; I did not measure forks alone.</li>
+      <li>Run tests in forks with a few workers, and run tests that need no browser DOM without a DOM environment. In one project the DOM-free change cut one suite from 139 s to about 35 s; forks alone were not measured.</li>
       <li>Let a small commit test only the files it touches (<code>vitest related</code>); run the full check when you integrate.</li>
       <li>Allow one integration at a time and enforce it with a lock.</li>
       <li>If a check fails under load, repeat it once with a single worker, and let a second red stand.</li>
@@ -121,7 +121,7 @@ footer{text-align:right}
         <tr><td>"I work less, so there is less to crash."</td><td>No. Active sessions per day: 39-98 from 5 to 13 Nov, 85-295 from 22 to 29 Nov.</td></tr>
         <tr><td>"The crashes follow the warnings."</td><td>19 of 20 crash or hang events of the Claude app (Windows events 1000 and 1002) lie within 30 minutes of a warning. Only 16.8 % of all minutes from 30 Oct to 29 Nov are that close to one. That is a match in time, not proof of cause.</td></tr>
         <tr><td>"Leftover dev servers and test workers were the main memory users."</td><td>Until 13 Nov 19:37, <code>node.exe</code> stood in the top three of 304 warnings 420 times; afterwards 26 times in 34 warnings. The warning names programs, not whether they were leftovers.</td></tr>
-        <tr><td>"The cleanup freed the memory."</td><td>The session that ran it reported "10.9 GB commit free instead of 2.1 GB, 4 node processes instead of 42" (13 Nov, 19:37). I did not repeat the measurement.</td></tr>
+        <tr><td>"The cleanup freed the memory."</td><td>The session that ran it reported "10.9 GB commit free instead of 2.1 GB, 4 node processes instead of 42" (13 Nov, 19:37). The measurement was not repeated.</td></tr>
       </tbody>
     </table></div>
     </details>
@@ -131,7 +131,7 @@ footer{text-align:right}
 
       <h3>Summary</h3>
       <ul>
-        <li>Windows low-memory warnings fell from about 24 a day to about 2 a day on the evening of 13 November 2026, while I ran more sessions at once, not fewer.</li>
+        <li>Windows low-memory warnings fell from about 24 a day to about 2 a day on the evening of 13 November 2026, while more sessions ran at once, not fewer.</li>
       </ul>
 
       <figure class="fig"><h3>Windows low-memory warnings per day, 20 Oct to 29 Nov 2026</h3><div class="chart" role="img" aria-label="Bar chart of Windows low-memory warnings per day. Warnings are frequent until 13 November and rare afterwards."><span class="ymax">34</span><div class="bars"><i style="height:20.6%" title="20.10.: 7"></i><i style="height:0.0%" title="21.10.: 0"></i><i style="height:2.9%" title="22.10.: 1"></i><i style="height:2.9%" title="23.10.: 1"></i><i style="height:2.9%" title="24.10.: 1"></i><i style="height:8.8%" title="25.10.: 3"></i><i style="height:11.8%" title="26.10.: 4"></i><i style="height:5.9%" title="27.10.: 2"></i><i style="height:0.0%" title="28.10.: 0"></i><i style="height:0.0%" title="29.10.: 0"></i><i style="height:47.1%" title="30.10.: 16"></i><i style="height:97.1%" title="31.10.: 33"></i><i style="height:50.0%" title="01.11.: 17"></i><i style="height:8.8%" title="02.11.: 3"></i><i style="height:8.8%" title="03.11.: 3"></i><i style="height:14.7%" title="04.11.: 5"></i><i style="height:64.7%" title="05.11.: 22"></i><i style="height:70.6%" title="06.11.: 24"></i><i style="height:100.0%" title="07.11.: 34"></i><i style="height:94.1%" title="08.11.: 32"></i><i style="height:79.4%" title="09.11.: 27"></i><i style="height:50.0%" title="10.11.: 17"></i><i style="height:55.9%" title="11.11.: 19"></i><i style="height:32.4%" title="12.11.: 11"></i><i class="mark" style="height:70.6%" title="13.11.: 24"></i><i style="height:8.8%" title="14.11.: 3"></i><i style="height:5.9%" title="15.11.: 2"></i><i style="height:0.0%" title="16.11.: 0"></i><i style="height:5.9%" title="17.11.: 2"></i><i style="height:2.9%" title="18.11.: 1"></i><i style="height:0.0%" title="19.11.: 0"></i><i style="height:0.0%" title="20.11.: 0"></i><i style="height:0.0%" title="21.11.: 0"></i><i style="height:0.0%" title="22.11.: 0"></i><i style="height:0.0%" title="23.11.: 0"></i><i style="height:11.8%" title="24.11.: 4"></i><i style="height:14.7%" title="25.11.: 5"></i><i style="height:26.5%" title="26.11.: 9"></i><i style="height:11.8%" title="27.11.: 4"></i><i style="height:2.9%" title="28.11.: 1"></i><i style="height:2.9%" title="29.11.: 1"></i></div><span class="vline" style="left:59.76%"></span><span class="vlab" style="left:59.76%">13 Nov, evening: cleanup</span></div><div class="xax"><span>20 Oct</span><span>29 Nov</span></div><p class="cap">One bar is one day, counted from the Windows System log (event 2004). The highlighted bar is 13 November, the day the cleanup ran at 19:37.</p></figure>
@@ -143,8 +143,8 @@ footer{text-align:right}
           <tr><th scope="row"><code>node.exe</code> in the top three of a warning</th><td>420 times in 304 warnings up to 13 Nov 19:37; 26 times in 34 warnings after</td></tr>
           <tr><th scope="row">Machine</th><td>31.9 GB RAM, 2 GB page file on C:, 32 GB on D:</td></tr>
         </tbody></table></div>
-      <h3>What changed in my project</h3>
-      <div class="tw"><table class="wide"><thead><tr><th>Date</th><th>Change in my game project</th></tr></thead><tbody>
+      <h3>What changed in the project</h3>
+      <div class="tw"><table class="wide"><thead><tr><th>Date</th><th>Change in the project</th></tr></thead><tbody>
           <tr><td class="nw">6 Nov</td><td>Two agents in separate worktrees: one dev server per worktree</td></tr>
           <tr><td class="nw">8 Nov</td><td>Integration in a temporary worktree behind a lock; DOM-free tests in <code>node</code> with 3 workers</td></tr>
           <tr><td class="nw">10 Nov</td><td>Dev server ignores the agent's state folder</td></tr>
@@ -159,17 +159,17 @@ footer{text-align:right}
           <tr><td>Crash and hang events</td><td><code>Get-WinEvent -FilterHashtable @{LogName="Application"; Id=1000,1002}</code>, filtered to the Claude app</td></tr>
           <tr><td>What changed</td><td><code>git log</code> of the project, by date</td></tr>
         </tbody></table></div>
-      <p>The counts are a snapshot of 2026-11-29. Session numbers come from my local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects).</p>
+      <p>The counts are a snapshot of 2026-11-29. Session numbers come from local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects).</p>
 
       <h3>Method and limitations</h3>
       <ul class="open">
-        <li>I did not repeat the cleanup on a clean machine, so "the leftovers caused it" is the likely cause, not a proven one. The cleanup and the new rules landed on the same evening, so I cannot separate their effects.</li>
-        <li>Claude Code itself changed in the same weeks: version 2.1.309 in the crash events until 7 Nov, 2.1.330 now. The official changelog lists memory and crash fixes from 2.1.326 (16 Nov), which is after the drop. I did not read the entries for 2.1.300-2.1.322 and 2.1.324.</li>
-        <li>I reported crashes on 9 and 12 Nov, but the Windows log has no crash event of the Claude app on those days. Probably child processes crashed without writing an entry; not checked.</li>
+        <li>The cleanup was not repeated on a clean machine, so "the leftovers caused it" is the likely cause, not a proven one. The cleanup and the new rules landed on the same evening, so their effects cannot be separated.</li>
+        <li>Claude Code itself changed in the same weeks: version 2.1.309 in the crash events until 7 Nov, 2.1.330 now. The official changelog lists memory and crash fixes from 2.1.326 (16 Nov), which is after the drop. The entries for 2.1.300-2.1.322 and 2.1.324 were not read.</li>
+        <li>Crashes were reported on 9 and 12 Nov, but the Windows log has no crash event of the Claude app on those days. Probably child processes crashed without writing an entry; not checked.</li>
         <li>From 30 Oct to 1 Nov <code>chrome.exe</code> stood in almost every warning. Probably headless browsers; not checked.</li>
-        <li>Later peaks came from other work: Unreal (17-18 Nov, up to 10.9 GB), my own Python scripts (26-27 Nov, up to 32 GB), Firefox and <code>claude.exe</code> itself (up to 4.9 GB).</li>
-        <li>Only my work was measured: one person, one Windows machine, one project at that time.</li>
-        <li>I did not measure how much any single rule helps. The rules are what I changed, in the order above.</li>
+        <li>Later peaks came from other work: Unreal (17-18 Nov, up to 10.9 GB), Python scripts (26-27 Nov, up to 32 GB), Firefox and <code>claude.exe</code> itself (up to 4.9 GB).</li>
+        <li>Only one setup was measured: one person, one Windows machine, one project at that time.</li>
+        <li>How much any single rule helps was not measured. The rules are what was changed, in the order above.</li>
       </ul>
     </details>
 
