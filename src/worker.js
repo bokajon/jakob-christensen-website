@@ -1,9 +1,10 @@
-// Die Seite ist statisch (public/). Dieses Skript läuft für /art, /little-lights, /tinkerlodge und /tl (Passwortabfrage) und für die
+// Die Seite ist statisch (public/). Dieses Skript läuft für /art und /little-lights (Passwortabfrage), /tinkerlodge und /tl leiten auf den TinkerLodge-Server um und für die
 // Startseite von /niagara-workshop (Handy-Hinweis).
 // Das Passwort liegt als Secret ART_PASSWORT bei Cloudflare (npx wrangler secret put ART_PASSWORT), nie in einer Datei;
 // die Art-Galerie und das Spiel teilen es. Ist kein Secret gesetzt, bleiben beide gesperrt.
 const enc = new TextEncoder();
-const PROTECTED = ["/art", "/little-lights", "/tinkerlodge", "/tl"];
+const PROTECTED = ["/art", "/little-lights"];
+const TL_HOST = "https://tl.jakobchristensen.com";
 const isUnder = (path, prefix) => path === prefix || path.startsWith(prefix + "/");
 
 async function same(a, b) {
@@ -47,6 +48,13 @@ export default {
       if (!(res.headers.get("Content-Type") || "").includes("text/html")) return res;
       return new HTMLRewriter().on("body", { element(el) { el.append(MOBILE_NOTICE, { html: true }); } }).transform(res);
     }
+    // TinkerLodge laeuft auf eigenem Server (Passwort dort per Caddy): /tinkerlodge und /tl leiten dorthin, die Query bleibt.
+    for (const p of ["/tinkerlodge", "/tl"]) {
+      if (isUnder(path, p)) {
+        const rest = path.slice(p.length);
+        return new Response(null, { status: 302, headers: { "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store", Location: TL_HOST + (rest || "/") + url.search } });
+      }
+    }
     if (!PROTECTED.some((p) => isUnder(path, p))) return env.ASSETS.fetch(request);
     const game = isUnder(path, "/little-lights");
     // Das Spiel ist groß (Audio, Bilder): der Browser darf es behalten, fragt aber jedes Mal nach (ETag, sonst 304).
@@ -63,11 +71,6 @@ export default {
     // Ohne ?shell= zeigt der Build die Lern-Website; die Adresse /little-lights/ öffnet direkt das Spiel.
     if ((path === "/little-lights" || path === "/little-lights/") && !url.searchParams.has("shell")) {
       return new Response(null, { status: 302, headers: { ...hdr, Location: "/little-lights/?shell=game" } });
-    }
-    // /tl ist die Kurzadresse von /tinkerlodge: nach der Passwortprüfung weiter auf /tinkerlodge/<rest>, die Query bleibt.
-    if (isUnder(path, "/tl")) {
-      const rest = path.slice("/tl".length);
-      return new Response(null, { status: 302, headers: { ...hdr, Location: "/tinkerlodge" + (rest || "/") + url.search } });
     }
     const res = await env.ASSETS.fetch(request);
     const out = new Response(res.body, res);
