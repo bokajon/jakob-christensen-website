@@ -112,10 +112,10 @@ footer{text-align:right}
     <ol class="rules" id="habits">
       <li>Pick model and effort at the start. A model switch loses the cache. An effort change does not on Opus 5.5, Sonnet 5.5 and Haiku 5.5.</li>
       <li>Give each package of a multi-package task its own fresh session.</li>
-      <li>After a break longer than the cache lifetime (<a href="#fix-3">see fix 3</a>) on a large context, start fresh from a handoff file. What counts as large is your call.</li>
+      <li>After a break longer than the cache lifetime (<a href="#fix-3">see 3 under "Why the rules work"</a>) on a large context, start fresh from a handoff file. What counts as large is your call.</li>
       <li>Compact (summarise the conversation) at natural breaks while the cache is warm, never right after a long pause. Use /rewind to drop a dead end, /clear for an empty conversation.</li>
       <li>Keep always-loaded rule files short: an index that is always loaded, topic files read when the topic comes up.</li>
-      <li>Turn off unused MCP servers (connections to external tools; <a href="#fix-5">see fix 5</a>).</li>
+      <li>Turn off unused MCP servers (connections to external tools; <a href="#fix-5">see 5 under "Why the rules work"</a>).</li>
       <li>Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only).</li>
     </ol>
 
@@ -193,7 +193,6 @@ footer{text-align:right}
         <li>Polling: the hook is a small script Claude Code runs before each shell command; it is not published. It blocks waiting loops and single waits over five seconds. It ran over my transcripts from 2026-10-07 to 2026-11-27; I did not review its hits one by one. Signs of polling are foreground sleep loops and turns that only say "still waiting". Not measured in this session.</li>
         <li>Loaded only when needed: CLAUDE.md files in subfolders, rule files with a <code>paths</code> filter, memory topic files. MCP tools (tools from external connectors) are by default loaded only when a task needs them, so toggling a server mid-session keeps the cache; with preloaded tools it does not. Plugin skills, commands, agents and hooks never invalidate the cache. CLAUDE.md files are instruction files Claude Code loads at the start of every session; MEMORY.md is the index of the memory folder.</li>
         <li>A skill is a file of instructions that Claude Code follows when a task fits it, or when you type its name (for example /fresh).</li>
- means the measured session's transcripts give no number for that cause.</li>
       </ul>
 
       <h3>Method and limitations</h3>

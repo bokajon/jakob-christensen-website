@@ -4,7 +4,7 @@
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/)
 
-Claude Code crashes when Windows runs short of memory it can promise.
+Many of my Claude Code crashes came when Windows ran short of memory it can promise.
 
 Rule of thumb: **Crashes come from what sessions leave running, not the sessions.** Dev servers, test workers and browsers that nobody stopped filled the memory Windows can promise.
 
@@ -26,7 +26,7 @@ Rule of thumb: **Crashes come from what sessions leave running, not the sessions
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
 1. After a branch is merged, stop the dev servers that its worktree started, and no others.
-2. At the start of a session, look for dev servers and headless browsers that run from a folder which no longer exists or have run for days, and stop only those.
+2. At the start of a session, look for dev servers and headless browsers that run from a folder which no longer exists, and stop only those.
 3. Give each dev server a fixed port and make it fail instead of moving to another one (in Vite: `strictPort`).
 4. Keep the worktree folders of other sessions, and the agent's own state folder, out of the dev server's file watcher (in Vite: `server.watch.ignored`).
 5. Run tests in forks with a few workers, and run tests that need no browser DOM without a DOM environment. In my project the DOM-free change cut one suite from 139 s to about 35 s; I did not measure forks alone.

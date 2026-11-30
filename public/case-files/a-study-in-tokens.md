@@ -33,10 +33,10 @@ Rule of thumb: **Usage ≈ number of messages × average conversation length**, 
 
 1. Pick model and effort at the start. A model switch loses the cache. An effort change does not on Opus 5.5, Sonnet 5.5 and Haiku 5.5.
 2. Give each package of a multi-package task its own fresh session.
-3. After a break longer than the cache lifetime (see fix 3) on a large context, start fresh from a handoff file. What counts as large is your call.
+3. After a break longer than the cache lifetime (see 3 under "Why the rules work") on a large context, start fresh from a handoff file. What counts as large is your call.
 4. Compact (summarise the conversation) at natural breaks while the cache is warm, never right after a long pause. Use /rewind to drop a dead end, /clear for an empty conversation.
 5. Keep always-loaded rule files short: an index that is always loaded, topic files read when the topic comes up.
-6. Turn off unused MCP servers (connections to external tools; see fix 5).
+6. Turn off unused MCP servers (connections to external tools; see 5 under "Why the rules work").
 7. Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only).
 
 ## Where that session's usage went
@@ -131,7 +131,6 @@ The 100k and 150k token marks are working values, not documented limits: 100k is
 - Polling: the hook is a small script Claude Code runs before each shell command; it is not published. It blocks waiting loops and single waits over five seconds. It ran over my transcripts from 2026-10-07 to 2026-11-27; I did not review its hits one by one. Signs of polling are foreground sleep loops and turns that only say "still waiting". Not measured in this session.
 - Loaded only when needed: CLAUDE.md files in subfolders, rule files with a `paths` filter, memory topic files. MCP tools (tools from external connectors) are by default loaded only when a task needs them, so toggling a server mid-session keeps the cache; with preloaded tools it does not. Plugin skills, commands, agents and hooks never invalidate the cache. CLAUDE.md files are instruction files Claude Code loads at the start of every session; MEMORY.md is the index of the memory folder.
 - A skill is a file of instructions that Claude Code follows when a task fits it, or when you type its name (for example /fresh).
- means the measured session's transcripts give no number for that cause.
 
 ### Method and limitations
 

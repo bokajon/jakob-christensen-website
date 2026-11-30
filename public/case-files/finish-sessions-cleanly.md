@@ -57,7 +57,7 @@ The rule of thumb above has four parts. For each one there is a command that ans
 
 ### Summary
 
-- On 2026-11-29 my 14 repositories held 101 extra worktrees, 61 local branches not in the default branch, and 129 commits on no remote (three repositories with a remote). 973 of 2,497 main sessions in October and November ended with "Fertig." or "Done."; for the branches those sessions created, I cannot say how many were never merged.
+- On 2026-11-29 my 14 repositories held 101 extra worktrees, 61 local branches not in the default branch, and 129 commits on no remote (in 3 of the 9 repositories with a remote). 973 of 2,497 main sessions in October and November ended with "Fertig." or "Done."; for the branches those sessions created, I cannot say how many were never merged.
 
 ### Measurements
 
@@ -66,7 +66,7 @@ The rule of thumb above has four parts. For each one there is a command that ans
 | Repositories | 14 of my local repositories, five of them without a remote |
 | Worktrees | 101 besides each main checkout; 11 with uncommitted changes (in 3 repositories) |
 | Branches not in the default branch | 61 (34 with a worktree) |
-| Commits on no remote | 129 in the 3 repositories with a remote, oldest 23 days; 1,135 in the 5 repositories without a remote, oldest 49 days |
+| Commits on no remote | 129 in 3 of the 9 repositories with a remote, oldest 23 days; 1,135 in the 5 repositories without a remote, oldest 49 days |
 | Main sessions, October and November 2026 | 2,497; 973 (39 %) whose last agent message has "Fertig." or "Done." as its own paragraph |
 | Of those 973, sessions that created a branch | 329 (34 %): 19 had every branch merged into the default branch, 0 had a branch still unmerged, 310 had a branch that no longer exists, so I cannot tell |
 
