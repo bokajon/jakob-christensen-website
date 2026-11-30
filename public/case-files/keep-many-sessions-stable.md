@@ -1,4 +1,4 @@
-# 10 Rules to keep Claude Code stable with many sessions
+# 9 Rules to keep Claude Code stable with many sessions
 
 2026-11-29 · Jakob Christensen
 
@@ -38,8 +38,7 @@ Rule of thumb: **Crashes come from what sessions leave running, not from the ses
 
 ### Habits for you (an agent cannot do these)
 
-9. Keep at most two writing sessions at the same time; the others only read. The catch: this limits throughput, and I cannot show how much it helped on its own.
-10. When Windows warns about low memory, open the System log and read event 2004 (source `Resource-Exhaustion-Detector`). The catch: it only appears after the warning, and it names the biggest programs, not the session that started them.
+9. When Windows warns about low memory, open the System log and read event 2004 (source `Resource-Exhaustion-Detector`). The catch: it only appears after the warning, and it names the biggest programs, not the session that started them.
 
 ## Claims checked
 
@@ -122,7 +121,7 @@ Rule of thumb: **Crashes come from what sessions leave running, not from the ses
 | 10 Nov | Dev server ignores the agent's state folder |
 | 11 Nov | Tests in forks instead of threads |
 | 12 Nov | Integration retries a red check once with one worker |
-| 13 Nov | Fixed port with `strictPort`; integration stops the worktree's dev servers; a cleanup command finds leftovers; at most two writing sessions |
+| 13 Nov | Fixed port with `strictPort`; integration stops the worktree's dev servers; a cleanup command finds leftovers |
 | 22 Nov | Worktree folders excluded from watcher and test discovery; small commits test related files only |
 
 ### Commands
