@@ -6,7 +6,7 @@
 
 A session ends when I archive the chat, not when its work has landed.
 
-Rule of thumb: **Done means committed, merged, pushed, and nothing left waiting.** "Done" means all four. An agent that says "done" after the first one leaves the rest for you to find later.
+Rule of thumb: **Done means committed, merged, pushed, and nothing left waiting.** All four count. An agent that says "done" after the first one leaves the rest for you to find later.
 
 **Terms**
 

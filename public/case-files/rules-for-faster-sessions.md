@@ -6,7 +6,7 @@
 
 Most of the time in my sessions goes to two things: the agent working, and the agent waiting for me.
 
-Rule of thumb: **Session time ≈ back-and-forths × (agent work time + my answer time).** One back-and-forth: I send a message, the agent works, it replies. Commands run inside the agent time.
+Rule of thumb: **Session time ≈ back-and-forths × (agent time + my answer time).** One back-and-forth: I send a message, the agent works, it replies. Commands run inside the agent time.
 
 **Terms**
 
