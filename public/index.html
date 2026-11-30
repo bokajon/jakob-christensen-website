@@ -239,7 +239,8 @@
     .group-cases .group-head { border-top: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
     .group-cases .skills h4 { white-space: normal; }
     @media (min-width: 40rem) {
-      .group-cases .skill-head { grid-template-columns: 20rem minmax(0, 1fr); column-gap: 2rem; /* fixed title column so Open and the summary line up in every case row */ /* same gap as "MD" to the summary in the skill rows (Jakob, 2026-11-28) */ }
+      .group-cases .skill-head { grid-template-columns: 22rem minmax(0, 1fr); column-gap: 2rem; /* fixed title column so Open and the summary line up in every case row */ /* same gap as "MD" to the summary in the skill rows (Jakob, 2026-11-28) */ }
+      .group-cases .skills h4 { white-space: nowrap; }
     }
     .group-cases .case-link { text-decoration: none; color: inherit; }
     .group-cases .case-link h4::before { display: none; }
@@ -675,7 +676,7 @@
             </li>
             <li>
               <a class="skill-head case-link" href="case-files/keep-many-sessions-stable/">
-                <h4>Case #004: The Problem of Parallel Sessions</h4>
+                <h4>Case #004: The Problem of Many Sessions</h4>
                 <span class="skill-sum">10 Rules to keep Claude Code stable with many sessions</span>
               </a>
             </li>
