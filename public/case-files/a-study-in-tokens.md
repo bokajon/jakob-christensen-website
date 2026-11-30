@@ -18,10 +18,8 @@ Rule of thumb: **Usage ≈ number of messages × average conversation length**, 
 - *Worktree*: a second folder of the same repository with its own branch, so parallel sessions do not collide.
 - *MCP server*: a connection that gives the agent access to an external tool.
 
-## Rules
 
-
-### Rules for your agent (paste into CLAUDE.md or AGENTS.md)
+## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
 1. When you start a helper agent, set its model explicitly: Haiku for search and reading, Sonnet at medium effort for building from a clear brief, the top model only for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context.
 2. Search first. Use helpers only for the gaps, and have them report paths and line numbers.
@@ -31,7 +29,7 @@ Rule of thumb: **Usage ≈ number of messages × average conversation length**, 
 6. When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.
 7. If you run several sessions on one repository at the same time, give each its own worktree and branch (`claude --worktree <name>`), and merge one branch at a time into the main branch.
 
-### Habits for you (an agent cannot do these)
+## Habits for you (an agent cannot do these)
 
 1. Pick model and effort at the start. A model switch loses the cache. An effort change does not on Opus 5.5, Sonnet 5.5 and Haiku 5.5.
 2. Give each package of a multi-package task its own fresh session.

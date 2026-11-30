@@ -94,8 +94,7 @@ footer{text-align:right}
     <p class="formula"><span class="label">Rule of thumb</span>Usage ≈ number of messages × average conversation length<small>because every message re-reads the whole conversation.</small></p>
     <details class="terms"><summary>Terms (7)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Context</dt><dd>everything the agent re-reads with each message: the whole conversation so far.</dd></div><div><dt>Cache</dt><dd>a temporary copy of the context that makes re-reading cheap, until it expires.</dd></div><div><dt>Helper agent</dt><dd>a second agent the main one starts for a side job, with its own context.</dd></div><div><dt>Handoff file</dt><dd>a short summary of the state, written so a fresh session can continue.</dd></div><div><dt>Worktree</dt><dd>a second folder of the same repository with its own branch, so parallel sessions do not collide.</dd></div><div><dt>MCP server</dt><dd>a connection that gives the agent access to an external tool.</dd></div></dl></details>
 
-    <h2>Rules</h2>
-    <h3>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h3>
+    <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
     </p>
@@ -108,7 +107,7 @@ footer{text-align:right}
       <li>When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.</li>
       <li>If you run several sessions on one repository at the same time, give each its own worktree and branch (`claude --worktree &lt;name&gt;`), and merge one branch at a time into the main branch.</li>
     </ol>
-    <h3>Habits for you (an agent cannot do these)</h3>
+    <h2>Habits for you (an agent cannot do these)</h2>
     <ol class="rules" id="habits">
       <li>Pick model and effort at the start. A model switch loses the cache. An effort change does not on Opus 5.5, Sonnet 5.5 and Haiku 5.5.</li>
       <li>Give each package of a multi-package task its own fresh session.</li>

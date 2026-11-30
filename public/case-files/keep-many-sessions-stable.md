@@ -23,9 +23,7 @@ Rule of thumb: **Crashes come from what sessions leave running, not the sessions
 - *Integration*: merging a finished branch into main after a full check.
 - *Event 2004*: the Windows warning "low virtual memory condition"; it names the three programs holding the most memory.
 
-## Rules
-
-### Rules for your agent (paste into CLAUDE.md or AGENTS.md)
+## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
 1. After a branch is merged, stop the dev servers that its worktree started, and no others.
 2. At the start of a session, look for dev servers and headless browsers that run from a folder which no longer exists or have run for days, and stop only those.

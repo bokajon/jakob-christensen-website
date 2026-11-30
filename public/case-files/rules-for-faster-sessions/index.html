@@ -94,8 +94,7 @@ footer{text-align:right}
     <p class="formula"><span class="label">Rule of thumb</span>Session time ≈ back-and-forths × (agent time + my answer time)<small>One back-and-forth: I send a message, the agent works, it replies. Commands run inside the agent time.</small></p>
     <details class="terms"><summary>Terms (6)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Back-and-forth</dt><dd>I send a message, the agent works, it replies.</dd></div><div><dt>Check</dt><dd>the project's test, lint and build run.</dd></div><div><dt>Related tests</dt><dd>only the tests that cover the files you changed.</dd></div><div><dt>Background command</dt><dd>a command that runs on its own while the session waits for its notification.</dd></div><div><dt>Worktree</dt><dd>a second folder of the same repository with its own branch, so parallel sessions do not collide.</dd></div></dl></details>
 
-    <h2>Rules</h2>
-    <h3>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h3>
+    <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
     </p>
@@ -107,7 +106,7 @@ footer{text-align:right}
       <li>Create a worktree by copying `node_modules` from the main checkout when the lockfile matches, and run `npm ci` only when it does not.</li>
       <li>When several sessions work in one repository, split the work by file so two branches never touch the same file.</li>
     </ol>
-    <h3>Habits for you (an agent cannot do these)</h3>
+    <h2>Habits for you (an agent cannot do these)</h2>
     <ol class="rules" id="habits">
       <li>Your reply time is half of the clock. A question that waits for you stops the session; put several decisions into one question. <a href="/skills/cold-case/">/cold-case</a> collects the open questions of all sessions into one pass.</li>
       <li>Give the agent a brief it can finish without asking back.</li>

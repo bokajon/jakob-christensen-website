@@ -11,18 +11,16 @@ let errors = 0;
 const fail = (msg) => { console.error("FAIL: " + msg); errors++; };
 
 function htmlCounts(html) {
-  const rules = html.match(/<h2[^>]*>Rules<\/h2>([\s\S]*?)(?=<h2|$)/);
-  if (!rules) return null;
   return groups.map((g) => {
     const esc = g.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace("'", "(?:'|&#39;|&rsquo;|’)");
-    const m = rules[1].match(new RegExp(`<h3[^>]*>${esc}</h3>([\\s\\S]*?)(?=<h3|$)`));
+    const m = html.match(new RegExp(`<h2[^>]*>${esc}</h2>(?:(?!<h2)[\\s\\S])*?<ol[^>]*>([\\s\\S]*?)</ol>`));
     return m ? (m[1].match(/<li/g) || []).length : (g === groups[1] ? 0 : null);
   });
 }
 
 function mdCounts(md) {
   return groups.map((g) => {
-    const m = md.match(new RegExp(`^### ${g.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*$([\\s\\S]*?)(?=^#{1,3} |$(?![\\s\\S]))`, "m"));
+    const m = md.match(new RegExp(`^## ${g.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*$([\\s\\S]*?)(?=^#{1,3} |$(?![\\s\\S]))`, "m"));
     return m ? (m[1].match(/^(?:- |\d+\. )/gm) || []).length : (g === groups[1] ? 0 : null);
   });
 }

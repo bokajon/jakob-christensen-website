@@ -23,9 +23,7 @@ Rule of thumb: **Done means committed, merged, pushed, and nothing left waiting.
 - *Remote*: the server copy, for example on GitHub.
 - *Stop hook*: a script Claude Code runs each time the agent finishes responding.
 
-## Rules
-
-### Rules for your agent (paste into CLAUDE.md or AGENTS.md)
+## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
 1. Commit your own finished work and merge it into the default branch before you report a session as done. Where your team reviews pull requests, open one instead and do not merge it yourself.
 2. Never report "done" while a check is red, a question is open, work is uncommitted, or a background job still runs. A job counts as finished only when its own output shows it ended. If something is still open, end with what it waits for.
@@ -34,13 +32,13 @@ Rule of thumb: **Done means committed, merged, pushed, and nothing left waiting.
 5. A handoff note names every open branch and what it is missing from main.
 6. Write every step you put off into a to-do file in the repository, in the same turn.
 
-### Habits for you (an agent cannot do these)
+## Habits for you (an agent cannot do these)
 
 1. Before you close a chat, run /am-i-done (a skill, linked above).
 2. Push your local commits regularly, for example with /strays.
 3. Add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs.
 
-### Why a hook, and its catch
+## Why a hook, and its catch
 
 A line in CLAUDE.md is a request: Claude Code's docs say there is no guarantee it is followed. A `Stop` hook is a script Claude Code runs every time the agent finishes responding. If it exits with code 2, the agent gets the script's message and keeps working.
 

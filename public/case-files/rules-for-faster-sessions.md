@@ -17,9 +17,7 @@ Rule of thumb: **Session time ≈ back-and-forths × (agent time + my answer tim
 - *Background command*: a command that runs on its own while the session waits for its notification.
 - *Worktree*: a second folder of the same repository with its own branch, so parallel sessions do not collide.
 
-## Rules
-
-### Rules for your agent (paste into CLAUDE.md or AGENTS.md)
+## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
 1. Before a commit, run only the tests that cover the changed files (for example `vitest related <files>`), and the full check once, before merging.
 2. Run any command that may take more than about two minutes in the background, end the turn, and let the notification wake the session. Never wait in a loop.
@@ -28,7 +26,7 @@ Rule of thumb: **Session time ≈ back-and-forths × (agent time + my answer tim
 5. Create a worktree by copying `node_modules` from the main checkout when the lockfile matches, and run `npm ci` only when it does not.
 6. When several sessions work in one repository, split the work by file so two branches never touch the same file.
 
-### Habits for you (an agent cannot do these)
+## Habits for you (an agent cannot do these)
 
 1. Your reply time is half of the clock. A question that waits for you stops the session; put several decisions into one question. [/cold-case](https://jakobchristensen.com/skills/cold-case/) collects the open questions of all sessions into one pass.
 2. Give the agent a brief it can finish without asking back.
