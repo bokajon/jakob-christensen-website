@@ -9,6 +9,7 @@
 - [/fresh](https://jakobchristensen.com/skills/fresh/): Spots when a session gets too long and hands the work to a fresh one
 - [/now-and-then](https://jakobchristensen.com/skills/now-and-then/): Remembers decisions and open points, so every session knows them
 - [/touch-grass](https://jakobchristensen.com/skills/touch-grass/): Works through your plan alone while you are away, then reports back
+- [/morning-paper](https://jakobchristensen.com/skills/morning-paper/): Shows after a break where your work stands, in one report
 - [/cold-case](https://jakobchristensen.com/skills/cold-case/): Collects every question your sessions are waiting on into clickable boxes
 - [/am-i-done](https://jakobchristensen.com/skills/am-i-done/): Checks whether the whole task is finished before you close the chat
 - [/workaround](https://jakobchristensen.com/skills/workaround/): Finds another route when the direct one is blocked

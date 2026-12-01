@@ -50,3 +50,11 @@ Generalised from the private skill `briefing` (Jakob, 2026-12-01: "Ja, Entwurf b
 - Observed, not changed: the report was long (11 entries under unfinished work) although the skill asks for a short one. Whether the scope was announced before reading cannot be seen in a subagent. In the one run the 20th session to read sat at row 65, so a list limit below 100 is not safe.
 - Script on a fixture: `exclude` on a linked worktree works (PowerShell 7 and Windows PowerShell 5.1); a changed submodule shows as an uncommitted path of its parent; a root pointing into a submodule is checked. Commits only a submodule holds are probably not counted (reasoned, not tested), now named under "Not checked" in the report.
 - Windows PowerShell 5.1 with default execution policy blocked the script; with `-ExecutionPolicy Bypass` it ran.
+
+## Release (2026-12-01)
+
+- Publication on Jakob's word in the part 5 chat: "dann gleich veröffentlichen", position in the card left to the agent. Placed in Handlers between /touch-grass and /cold-case.
+- One blind read (fresh Sonnet reader) before release: ten findings, applied except three (the "waiting for input" state of the session list, asking above 50 sessions, offering the main folder). The changed lines have not been run by a session.
+- Not run before release: the test round with a baseline (checklist section 7) and a second outside review.
+- Card token figure (about 67,000 for the session part) comes from the second probe run, measured on the text before the blind-read fixes.
+- The private skill was not synced.
