@@ -103,7 +103,7 @@ footer{text-align:right}
     <ol class="rules" id="orders">
       <li>Commit your own finished work and merge it into the default branch before you report a session as done. Where your team reviews pull requests, open one instead and do not merge it yourself.</li>
       <li>Never report "done" while a check is red, a question is open, work is uncommitted, or a background job still runs. A job counts as finished only when its own output shows it ended. If something is still open, end with what it waits for.</li>
-      <li>Remove a worktree only after its branch is in main: <code>git merge-base --is-ancestor &lt;branch&gt; main</code> succeeds. After a squash merge that check fails; then the branch is in main when <code>git merge-tree --write-tree main &lt;branch&gt;</code> prints the same id as <code>git rev-parse main^{tree}</code>. Delete the branch with <code>git branch -d</code>; use <code>-D</code> only after that second check.</li>
+      <li>Remove a worktree only after its branch is in main: <code>git merge-base --is-ancestor &lt;branch&gt; main</code> succeeds. After a squash merge that check fails; then, with Git 2.38 or later, the branch is in main when <code>git merge-tree --write-tree main &lt;branch&gt;</code> prints the same id as <code>git rev-parse main^{tree}</code>. Delete the branch with <code>git branch -d</code>; use <code>-D</code> only after that second check.</li>
       <li>End with a short report: what is not pushed, what is not deployed, and for the rest the command you ran and its result, one line each.</li>
       <li>A handoff note names every open branch and what it is missing from main.</li>
       <li>Write every step you put off into a to-do file in the repository, in the same turn.</li>
@@ -117,28 +117,28 @@ footer{text-align:right}
     <div>
     <h2>Why a hook, and its catch</h2>
     <p>A line in CLAUDE.md is a request: Claude Code's docs say there is no guarantee it is followed. A <code>Stop</code> hook is a script Claude Code runs every time the agent finishes responding. If it exits with code 2, the agent gets the script's message and keeps working.</p>
-    <p>It runs after every answer, not only at the end of a session. Check only when the last message says "done" (the hook gets it as <code>last_assistant_message</code>), or every question to you gets blocked too. Let it pass when <code>stop_hook_active</code> is true, or it can loop. Each block costs one more model call. A <code>SessionEnd</code> hook cannot block at all.</p>
+    <p>It runs after every answer, not only at the end of a session. Check only when the last message ends with your closing word, for example "Done." as its own paragraph (the hook gets the message as <code>last_assistant_message</code>), or every question to you gets blocked too. Let it pass when <code>stop_hook_active</code> is true, or it can loop. Each block costs one more model call. A <code>SessionEnd</code> hook cannot block at all.</p>
     </div>
 
     <h2>The four checks</h2>
-    <p>The rule of thumb above has four parts. For each one there is a command that answers it, and a skill that does the work for you.</p>
+    <p>The rule of thumb above has four parts. For the first three there is a command that answers it, and for each a skill that does the work for you.</p>
     <div class="fixes">
       <section class="fix">
         <span class="n">Check 1</span>
         <h3>Committed?</h3>
-        <p>Run <code>git status --porcelain</code> in the session's folder. Any output means uncommitted work, and the next session cannot see it.</p>
+        <p>Run <code>git status --porcelain</code> in the session's folder. Any output means uncommitted work, and a session in another folder cannot see it.</p>
         <p class="skill"><a href="/skills/case-closed/">/case-closed</a></p>
       </section>
       <section class="fix">
         <span class="n">Check 2</span>
         <h3>Merged into main?</h3>
-        <p>Run <code>git branch --no-merged main</code>. Every branch it lists is not in main yet: integrate it first, then remove its worktree.</p>
+        <p>Run <code>git branch --no-merged main</code>. Every branch it lists is not merged into main yet (a squash-merged branch shows up too, see rule 3): integrate it first, then remove its worktree.</p>
         <p class="skill"><a href="/skills/lanes/">/lanes</a></p>
       </section>
       <section class="fix">
         <span class="n">Check 3</span>
         <h3>Pushed?</h3>
-        <p>Run <code>git log --branches --not --remotes --oneline</code>. Every line is a commit that exists only on your machine.</p>
+        <p>Run <code>git log --branches --not --remotes --oneline</code>. Every line is a commit that no remote had at your last fetch.</p>
         <p class="skill"><a href="/skills/strays/">/strays</a></p>
       </section>
       <section class="fix">

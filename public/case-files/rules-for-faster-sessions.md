@@ -19,18 +19,18 @@ Rule of thumb: **Session time ≈ back-and-forths × (agent time + your answer t
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
-1. Before a commit, run only the tests that cover the changed files (for example `vitest related <files>`), and the full check once, before merging.
+1. Before a commit, run only the tests that cover the changed files (for example `vitest related --run <files>`), and the full check once, before merging.
 2. Run any command that may take more than about two minutes in the background, end the turn, and let the notification wake the session. Never wait in a loop.
 3. Do not ask for a go-ahead on routine steps (a commit of your own work, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.
 4. Give a new script that runs over a large folder tree a time limit, or run it in the background with progress lines.
-5. Create a worktree by copying `node_modules` from the main checkout when the lockfile matches, and run `npm ci` only when it does not.
+5. In an npm project, create a worktree by copying `node_modules` from the main checkout when the lockfile and the Node version match, and run `npm ci` otherwise.
 6. When several sessions work in one repository, split the work by file so two branches never touch the same file.
 
 ## Habits for you (an agent cannot do these)
 
-1. Your reply time is half of the clock. A question that waits for you stops the session; put several decisions into one question. [/cold-case](https://jakobchristensen.com/skills/cold-case/) collects the open questions of all sessions into one pass.
-2. Give the agent a brief it can finish without asking back.
-3. Collect small wishes into one package, and run the slow gates once per package, not after every change.
+1. In my sessions, my reply time was about half of the clock (48 %). A question that waits for you stops the session; have the agent put several decisions into one question. [/cold-case](https://jakobchristensen.com/skills/cold-case/) collects the open questions of all sessions into one pass.
+2. Give the agent a brief it can finish without follow-up questions.
+3. Collect small requests into one package, and run the slow checks once per package, not after every change.
 
 ## Claims checked
 
@@ -67,7 +67,7 @@ Week by week the median agent time per back-and-forth fell from 73 s (week 43) t
 | `npm run worktree` (new worktree) | 481 | 8 s | 12 s |
 | `npm ci` | 459 | 11 s | 19 s |
 
-`npm run integrate` is not in the table: it is often started in the background, so its recorded time says nothing about the integration.
+My project's integration script (`npm run integrate`) is not in the table: it is often started in the background, so its recorded time says nothing about the integration.
 
 All numbers come from my local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects) for October and November 2026. Pauses over 30 minutes are left out of both time rows, otherwise nights would count as waiting.
 

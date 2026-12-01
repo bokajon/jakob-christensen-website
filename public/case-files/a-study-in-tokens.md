@@ -25,23 +25,23 @@ Rule of thumb: **Usage ≈ number of messages × average conversation length**, 
 2. Search first. Use helpers only for the gaps, and have them report paths and line numbers.
 3. When I tell you the context is large (about 150k tokens, shown by /context or the status line), or when a long task reaches a natural break, write a handoff file (a short summary of the state) and suggest continuing in a fresh session.
 4. Never poll. Run long commands in the background, end the turn, and let the notification wake the session (Claude Code wakes the session when a background command finishes).
-5. Run only the tests that cover the changed files (for example `vitest related`), and the project's full test and lint run before merging. Write long output to a log file and read only the relevant lines (grep), not the whole file.
+5. Run only the tests that cover the changed files (for example `vitest related --run <files>`), and the project's full test and lint run before merging. Write long output to a log file and read only the relevant lines (grep), not the whole file.
 6. When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.
 7. If you run several sessions on one repository at the same time, give each its own worktree and branch (`claude --worktree <name>`), and merge one branch at a time into the main branch.
 
 ## Habits for you (an agent cannot do these)
 
-1. Pick model and effort at the start. A model switch loses the cache. An effort change does not on Opus 5.5, Sonnet 5.5 and Haiku 5.5.
+1. Pick model and effort at the start. A model switch loses the cache. An effort change does not on Fable 5.1 and later, Opus 5.5, Sonnet 5.5 and Haiku 5.5.
 2. Give each package of a multi-package task its own fresh session.
-3. After a break longer than the cache lifetime (see 3 under "Why the rules work") on a large context, start fresh from a handoff file. What counts as large is your call.
+3. After a break longer than the cache lifetime (see 3 under "Why the rules work") on a large context, start fresh from a handoff file. What counts as large is your call; I use about 100k tokens.
 4. Compact (summarise the conversation) at natural breaks while the cache is warm, never right after a long pause. Use /rewind to drop a dead end, /clear for an empty conversation.
 5. Keep always-loaded rule files short: an index that is always loaded, topic files read when the topic comes up.
-6. Turn off unused MCP servers (connections to external tools; see 5 under "Why the rules work").
+6. Turn off MCP servers you do not use (connections to external tools; see 5 under "Why the rules work"). With tool search, the default on supported models, they cost little; without it every tool definition goes out with each request.
 7. Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only).
 
 ## Where that session's usage went
 
-By who: helpers on Sonnet (73) 47.2 %, helpers on Opus (15) 36.0 %, main conversation (Opus) 16.8 %, helpers on Haiku (3) < 0.1 %.
+By agent: helpers on Sonnet (73) 47.2 %, helpers on Opus (15) 36.0 %, main conversation (Opus) 16.8 %, helpers on Haiku (3) < 0.1 %.
 
 By token type: cache reads 41.6 %, cache writes 35.1 %, output 23.3 %, input 0.0 %.
 
@@ -57,7 +57,7 @@ Skill: /cheap-agents (https://jakobchristensen.com/skills/cheap-agents/) decides
 
 ### 2. Start fresh before a session gets long.
 
-Each request costs more the longer the conversation is. Half of all requests send over 100k tokens; my session's median was 132k.
+Each request costs more the longer the conversation is. In my session, half of all requests sent over 132k tokens (the median).
 
 Skill: /fresh (https://jakobchristensen.com/skills/fresh/) notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's /handoff (https://www.aihero.dev/skills-handoff).
 
@@ -73,7 +73,7 @@ Each "is it done yet?" is a new request with the whole conversation. Over seven 
 
 ### 5. Load less into every request.
 
-Every line of an always-loaded file goes out with every request: CLAUDE.md here and in the folders above, rule files without a paths filter, the first 200 lines or 25 KB of MEMORY.md. Codex caps its AGENTS.md chain at 32 KiB; Antigravity at 24,000 bytes per rule file and 20,000 tokens for all always-on rules.
+Every line of an always-loaded file goes out with every request: CLAUDE.md here and in the folders above, rule files without a paths filter, the first 200 lines or 25 KB of MEMORY.md. Codex caps its AGENTS.md chain with a size limit (`project_doc_max_bytes`); Antigravity at 24,000 bytes per rule file and 20,000 tokens for all always-on rules.
 
 ### 6. Measure layouts instead of screenshotting them.
 
@@ -91,9 +91,9 @@ Skills: /lanes (https://jakobchristensen.com/skills/lanes/) gives each parallel 
 
 | Claim | Documented or measured |
 | --- | --- |
-| Helper agents save usage. | Each helper has its own context. In my session, 91 helpers made 83 % of the usage. |
+| Helper agents save usage. | Each helper has its own context. In my session, 91 helpers made 83 % of the usage. Whether the same work without them would have cost less was not measured. |
 | /compact always saves. | It reads the whole conversation: cheap while the cache is warm, full price once it expired. |
-| Changing effort costs the cache. | Not on Opus 5.5, Sonnet 5.5 and Haiku 5.5. A model switch does. |
+| Changing effort costs the cache. | Not on Fable 5.1 and later, Opus 5.5, Sonnet 5.5 and Haiku 5.5. A model switch does. |
 | More rules make a better agent. | Every line of an always-loaded file is sent with every request. |
 
 ## Settings worth knowing
@@ -102,10 +102,10 @@ Skills: /lanes (https://jakobchristensen.com/skills/lanes/) gives each parallel 
 | --- | --- |
 | Cache lifetime | `promptCacheTtl` (main conversation) and `subagentPromptCacheTtl` (everything else), each `5m` or `1h`, Claude Code v2.1.242 or later. |
 | Silent drop to 5 min | Once usage credits are drawn, the main conversation drops to 5 minutes unless `promptCacheTtl` is `"1h"`. |
-| Cache breakers that look free | Switching fast mode, enabling or disabling a plugin, denying a whole tool, updating Claude Code. |
+| Cache breakers that look free | Switching fast mode, reloading plugins (/reload-plugins), denying a whole tool, updating Claude Code. |
 | /usage | Breaks usage down by skills, subagents, plugins and MCP servers. |
-| Idle usage | Messages from other sessions (`crossSessionInbound` set to `"hold"`) and goal check-ins (at most 3 per goal). |
-| Agent teams | In plan mode they use about 7x the tokens. |
+| Idle usage | Messages from other sessions (`crossSessionInbound` set to `"hold"`) and goal check-ins (at most 3 per goal between your prompts). |
+| Agent teams | Token usage grows roughly with team size. |
 
 ## How the numbers were measured
 
@@ -144,6 +144,6 @@ The 100k and 150k token marks are working values, not documented limits: 100k is
 - How Claude remembers your project: https://code.claude.com/docs/en/memory
 - Anthropic pricing page: https://platform.claude.com/docs/en/about-claude/pricing (API list prices per model)
 - Manage costs effectively (/usage breakdown, idle usage, agent teams): https://code.claude.com/docs/en/costs
-- Codex: AGENTS.md (32 KiB limit): https://learn.chatgpt.com/docs/agent-configuration/agents-md
+- Codex: AGENTS.md (size limit): https://learn.chatgpt.com/docs/agent-configuration/agents-md
 - Antigravity: rules (size limits): https://antigravity.google/docs/rules.md
 - Matt Pocock: /handoff: https://www.aihero.dev/skills-handoff

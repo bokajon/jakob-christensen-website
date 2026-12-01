@@ -49,7 +49,7 @@
     <h1>/cleanup-crew</h1>
     <p class="sum">Calls six skills in a fixed order, bundles their questions</p>
     <p>Cleaning up takes six skills and you have to remember the order. <strong>This skill runs strays, attic, tidy-sessions, tidy-worktrees, cold-case and case-closed in one fixed order, reads everything first and asks its questions bundled.</strong></p>
-    <p>It does not copy their rules: for each step it reads the single skill's own file. Pushing comes first, because the later steps only see work as landed once it is on the remote. After the questions it runs tidy-worktrees a second time, for the sessions those answers archived. Show-only mode changes nothing, away mode skips pushes, deletions and questions.</p>
+    <p>It does not copy their rules: for each step it reads the single skill's own file. Pushing comes first, so the git checks after it see the current remote state. After the questions it runs tidy-worktrees a second time, for the sessions those answers archived. Show-only mode changes nothing, away mode skips pushes, deletions and questions.</p>
     <p>Runs them in this order: <a href="/skills/strays/">/strays</a> &rarr; <a href="/skills/attic/">/attic</a> &rarr; <a href="/skills/tidy-sessions/">/tidy-sessions</a> &rarr; <a href="/skills/tidy-worktrees/">/tidy-worktrees</a> &rarr; <a href="/skills/cold-case/">/cold-case</a> &rarr; <a href="/skills/case-closed/">/case-closed</a></p>
     <p>Only for the Claude desktop app (Code tab). The ZIP holds this skill and the six it calls: unzip it into your skills folder. Start it with <code>/cleanup-crew</code>, or ask for the whole clean-up at once.</p>
     <p class="dl">

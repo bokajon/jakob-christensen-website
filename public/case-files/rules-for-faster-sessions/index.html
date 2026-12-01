@@ -100,18 +100,18 @@ footer{text-align:right}
       <a href="#" id="readrules">Read the agent rules (MD)</a>
     </p>
     <ol class="rules" id="orders">
-      <li>Before a commit, run only the tests that cover the changed files (for example `vitest related &lt;files&gt;`), and the full check once, before merging.</li>
+      <li>Before a commit, run only the tests that cover the changed files (for example `vitest related --run &lt;files&gt;`), and the full check once, before merging.</li>
       <li>Run any command that may take more than about two minutes in the background, end the turn, and let the notification wake the session. Never wait in a loop.</li>
       <li>Do not ask for a go-ahead on routine steps (a commit of your own work, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.</li>
       <li>Give a new script that runs over a large folder tree a time limit, or run it in the background with progress lines.</li>
-      <li>Create a worktree by copying `node_modules` from the main checkout when the lockfile matches, and run `npm ci` only when it does not.</li>
+      <li>In an npm project, create a worktree by copying `node_modules` from the main checkout when the lockfile and the Node version match, and run `npm ci` otherwise.</li>
       <li>When several sessions work in one repository, split the work by file so two branches never touch the same file.</li>
     </ol>
     <h2>Habits for you (an agent cannot do these)</h2>
     <ol class="rules" id="habits">
-      <li>Your reply time is half of the clock. A question that waits for you stops the session; put several decisions into one question. <a href="/skills/cold-case/">/cold-case</a> collects the open questions of all sessions into one pass.</li>
-      <li>Give the agent a brief it can finish without asking back.</li>
-      <li>Collect small wishes into one package, and run the slow gates once per package, not after every change.</li>
+      <li>In my sessions, my reply time was about half of the clock (48 %). A question that waits for you stops the session; have the agent put several decisions into one question. <a href="/skills/cold-case/">/cold-case</a> collects the open questions of all sessions into one pass.</li>
+      <li>Give the agent a brief it can finish without follow-up questions.</li>
+      <li>Collect small requests into one package, and run the slow checks once per package, not after every change.</li>
     </ol>
 
     <details>
@@ -155,7 +155,7 @@ footer{text-align:right}
           <tr><td><code>npm ci</code></td><td>459</td><td>11 s</td><td>19 s</td></tr>
         </tbody>
       </table></div>
-      <p class="fine"><code>npm run integrate</code> is not in the table: it is often started in the background, so its recorded time says nothing about the integration.</p>
+      <p class="fine">My project's integration script (<code>npm run integrate</code>) is not in the table: it is often started in the background, so its recorded time says nothing about the integration.</p>
       <p>All numbers come from my local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects) for October and November 2026. Pauses over 30 minutes are left out of both time rows, otherwise nights would count as waiting.</p>
 
       <h3>Method and limitations</h3>
