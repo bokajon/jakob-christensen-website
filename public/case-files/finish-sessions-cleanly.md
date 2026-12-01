@@ -1,6 +1,6 @@
 # 9 Rules to finish Agent Sessions cleanly
 
-2026-11-29 · Jakob Christensen
+Jakob Christensen · 2026-11-29
 
 **Relevant skills:** [/strays](https://jakobchristensen.com/skills/strays/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/case-closed](https://jakobchristensen.com/skills/case-closed/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/lanes](https://jakobchristensen.com/skills/lanes/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/), [/attic](https://jakobchristensen.com/skills/attic/)
 
@@ -46,12 +46,12 @@ It runs after every answer, not only at the end of a session. Check only when th
 
 ## The four checks
 
-The rule of thumb above has four parts. For the first three there is a command that answers it, and for each a skill that does the work for you.
+The rule of thumb above has four parts. You can ask your agent about each one in plain words, and for each there is a skill that does the work for you.
 
-- **Committed?** Run `git status --porcelain` in the session's folder. Any output means uncommitted work, and a session in another folder cannot see it. Skill: [/case-closed](https://jakobchristensen.com/skills/case-closed/)
-- **Merged into main?** Run `git branch --no-merged main`. Every branch it lists is not merged into main yet (a squash-merged branch shows up too, see rule 3): integrate it first, then remove its worktree. Skill: [/lanes](https://jakobchristensen.com/skills/lanes/)
-- **Pushed?** Run `git log --branches --not --remotes --oneline`. Every line is a commit that no remote had at your last fetch. Skill: [/strays](https://jakobchristensen.com/skills/strays/)
-- **Nothing waiting?** No single command covers this: look for an open question, a running background job or a leftover worktree. Skills: [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) looks for them before you close a chat, [/fresh](https://jakobchristensen.com/skills/fresh/) hands open work to the next session, [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/) and [/attic](https://jakobchristensen.com/skills/attic/) clean up afterwards
+- **Committed?** Ask your agent: "Is anything still not committed?" Ask in the chat that did the work: a chat in another folder cannot see it. Skill: [/case-closed](https://jakobchristensen.com/skills/case-closed/)
+- **Merged into main?** Ask: "Is all of this work in main?" If not, have the agent merge it before it removes any extra work folder. Skill: [/lanes](https://jakobchristensen.com/skills/lanes/)
+- **Pushed?** Ask: "Is anything saved only on my computer?" Whatever is not pushed is missing from the server copy. Skill: [/strays](https://jakobchristensen.com/skills/strays/)
+- **Nothing waiting?** Ask: "Are you still waiting for me or for a running job?" Look for leftover work folders too. Skills: [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) looks for them before you close a chat, [/fresh](https://jakobchristensen.com/skills/fresh/) hands open work to the next session, [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/) and [/attic](https://jakobchristensen.com/skills/attic/) clean up afterwards
 
 ## How the numbers were measured
 

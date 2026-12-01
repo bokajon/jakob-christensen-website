@@ -1,6 +1,6 @@
 # 8 Rules to keep many Agent Sessions stable
 
-2026-11-29 · Jakob Christensen
+Jakob Christensen · 2026-11-29
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/)
 

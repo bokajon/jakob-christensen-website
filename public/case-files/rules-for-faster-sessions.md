@@ -1,6 +1,6 @@
 # 9 Rules to speed up Agent Sessions
 
-2026-11-29 · Jakob Christensen
+Jakob Christensen · 2026-11-29
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/cold-case](https://jakobchristensen.com/skills/cold-case/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/)
 

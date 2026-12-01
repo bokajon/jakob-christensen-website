@@ -85,12 +85,17 @@
 .crumb a.cases{color:var(--muted)}.crumb a.cases:hover,.crumb a.cases:focus-visible{color:var(--accent)}.casenav{margin-left:.9rem;font-family:var(--mono);font-size:.85rem;white-space:nowrap}.casenav a,.casenav span{margin-right:.55rem}.casenav a{color:var(--muted)}.casenav a:hover,.casenav a:focus-visible{color:var(--accent)}.casenav span{color:var(--fg)}
 .others{margin:3rem 0 0;padding-top:0}.others h2{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.others ul{list-style:none;margin:0;padding:0}.others li{display:flex;flex-wrap:wrap;gap:.1rem 1.5rem;align-items:baseline;padding:.45rem 0}.others a{font-family:var(--mono);font-weight:700;color:var(--fg)}.others a:hover,.others a:focus-visible{color:var(--accent)}.others .cs{color:var(--muted);font-size:.9rem}
 footer{text-align:right}
+.crumb a,.crumb a.cases{color:var(--muted)}.crumb a:hover,.crumb a:focus-visible{color:var(--accent)}
+.byline{color:var(--muted);font-size:.9rem;margin:0 0 1.25rem}.byline .sep{margin:0 .5rem}
+.dl .btn{color:var(--accent)}
+.dl .btn.quiet{background:transparent;color:var(--muted);font-size:.85rem;padding:.35rem .7rem}.dl .btn.quiet:hover,.dl .btn.quiet:focus-visible{color:var(--fg);border-color:var(--muted)}
 </style>
 </head>
 <body>
   <main>
-    <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><a href="/case-files/a-study-in-tokens/" title="Case #001: A Study in Tokens">#001</a><a href="/case-files/rules-for-faster-sessions/" title="Case #002: The Resident Impatient">#002</a><span aria-current="page">#003</span><a href="/case-files/keep-many-sessions-stable/" title="Case #004: The Problem of Many Sessions">#004</a></span></span><time datetime="2026-11-29">2026-11-29</time></p>
+    <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><a href="/case-files/a-study-in-tokens/" title="Case #001: A Study in Tokens">#001</a><a href="/case-files/rules-for-faster-sessions/" title="Case #002: The Resident Impatient">#002</a><span aria-current="page">#003</span><a href="/case-files/keep-many-sessions-stable/" title="Case #004: The Problem of Many Sessions">#004</a></span></span></p>
     <h1>9 Rules to finish Agent Sessions cleanly</h1>
+    <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-11-29">2026-11-29</time></p>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/strays/">/strays</a>, <a href="/skills/am-i-done/">/am-i-done</a>, <a href="/skills/case-closed/">/case-closed</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/lanes/">/lanes</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/tidy-sessions/">/tidy-sessions</a>, <a href="/skills/attic/">/attic</a></p>
 
     <p>Archiving a chat does not mean its work has landed.</p>
@@ -100,7 +105,7 @@ footer{text-align:right}
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
-      <a href="#" id="readrules">Read the agent rules (MD)</a>
+      <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
     </p>
     <ol class="rules" id="orders">
       <li>Commit your own finished work and merge it into the default branch before you report a session as done. Where your team reviews pull requests, open one instead and do not merge it yourself.</li>
@@ -123,30 +128,30 @@ footer{text-align:right}
     </div>
 
     <h2>The four checks</h2>
-    <p>The rule of thumb above has four parts. For the first three there is a command that answers it, and for each a skill that does the work for you.</p>
+    <p>The rule of thumb above has four parts. You can ask your agent about each one in plain words, and for each there is a skill that does the work for you.</p>
     <div class="fixes">
       <section class="fix">
         <span class="n">Check 1</span>
         <h3>Committed?</h3>
-        <p>Run <code>git status --porcelain</code> in the session's folder. Any output means uncommitted work, and a session in another folder cannot see it.</p>
+        <p>Ask your agent: "Is anything still not committed?" Ask in the chat that did the work: a chat in another folder cannot see it.</p>
         <p class="skill"><a href="/skills/case-closed/">/case-closed</a></p>
       </section>
       <section class="fix">
         <span class="n">Check 2</span>
         <h3>Merged into main?</h3>
-        <p>Run <code>git branch --no-merged main</code>. Every branch it lists is not merged into main yet (a squash-merged branch shows up too, see rule 3): integrate it first, then remove its worktree.</p>
+        <p>Ask: "Is all of this work in main?" If not, have the agent merge it before it removes any extra work folder.</p>
         <p class="skill"><a href="/skills/lanes/">/lanes</a></p>
       </section>
       <section class="fix">
         <span class="n">Check 3</span>
         <h3>Pushed?</h3>
-        <p>Run <code>git log --branches --not --remotes --oneline</code>. Every line is a commit that no remote had at your last fetch.</p>
+        <p>Ask: "Is anything saved only on my computer?" Whatever is not pushed is missing from the server copy.</p>
         <p class="skill"><a href="/skills/strays/">/strays</a></p>
       </section>
       <section class="fix">
         <span class="n">Check 4</span>
         <h3>Nothing waiting?</h3>
-        <p>No single command covers this: look for an open question, a running background job or a leftover worktree.</p>
+        <p>Ask: "Are you still waiting for me or for a running job?" Look for leftover work folders too.</p>
         <p class="skill"><a href="/skills/am-i-done/">/am-i-done</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/tidy-sessions/">/tidy-sessions</a>, <a href="/skills/attic/">/attic</a></p>
       </section>
     </div>
