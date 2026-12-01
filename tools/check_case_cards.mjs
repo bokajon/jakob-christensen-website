@@ -1,5 +1,6 @@
 // Checks that every Case File card on the start page names the same rule
-// counts as its guide (HTML page and MD download). Run: node tools/check_case_cards.mjs
+// counts as its guide (HTML page and MD download), that every rule and habit has a "Why:" line
+// and that no case page says "my session". Run: node tools/check_case_cards.mjs
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -44,4 +45,30 @@ for (const [, slug, n] of cards) {
   }
   if (!errors) console.log(`OK: ${slug} ${total} rules`);
 }
+// Every rule and habit carries a "Why:" line; case numbers never come from "my session".
+const oneSession = /\bmy session\b/i;
+for (const [, slug] of cards) {
+  const page = join(pub, "case-files", slug, "index.html");
+  const mdFile = join(pub, "case-files", `${slug}.md`);
+  if (existsSync(page)) {
+    const html = readFileSync(page, "utf8");
+    for (const [, body] of html.matchAll(/<ol class="rules"[^>]*>([\s\S]*?)<\/ol>/g)) {
+      const bare = (body.match(/<li[\s\S]*?<\/li>/g) || []).filter((li) => !/class="why"/.test(li)).length;
+      if (bare) fail(`${slug}: ${bare} rule or habit in the guide page has no "Why:" line`);
+    }
+    if (oneSession.test(html)) fail(`${slug}: guide page says "my session" (case numbers describe all sessions)`);
+  }
+  if (existsSync(mdFile)) {
+    const md = readFileSync(mdFile, "utf8");
+    for (const g of groups) {
+      const m = md.match(new RegExp(`^## ${g.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*$([\\s\\S]*?)(?=^#{1,3} |$(?![\\s\\S]))`, "m"));
+      if (!m) continue;
+      const items = m[1].split(/^(?=\d+\. )/m).filter((s) => /^\d+\. /.test(s));
+      const bare = items.filter((s) => !/^\s*Why:/m.test(s)).length;
+      if (bare) fail(`${slug}: ${bare} rule or habit in the MD download has no "Why:" line`);
+    }
+    if (oneSession.test(md)) fail(`${slug}: MD download says "my session" (case numbers describe all sessions)`);
+  }
+}
+if (!errors) console.log("OK: every rule has a Why line, no case speaks of one session");
 process.exit(errors ? 1 : 0);

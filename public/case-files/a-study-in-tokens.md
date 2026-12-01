@@ -81,7 +81,9 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 
    Why: Every line of an always-loaded file goes out with every request.
 
-6. Turn off MCP servers you do not use (connections to external tools). With tool search, the default on supported models, they cost little. Without it every tool definition goes out with each request.
+6. Turn off MCP servers you do not use (connections to external tools).
+
+   Why: With tool search, the default on supported models, they cost little. Without it every tool definition goes out with each request.
 
 7. Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only).
 
