@@ -11,7 +11,7 @@ Rule of thumb: **Done means committed, merged, pushed where you push, and nothin
 **Terms**
 
 - *Session*: one conversation with the agent, from your first message until you close it.
-- *Commit*: a saved snapshot of your changes in git; uncommitted work is not saved there yet.
+- *Commit*: a saved snapshot of your changes in git. Uncommitted work is not saved there yet.
 - *Merge*: bring a branch's commits into another branch, here main.
 - *Push*: send your local commits to the remote.
 - *Default branch*: main, or whatever your repository calls it.
@@ -27,7 +27,7 @@ Rule of thumb: **Done means committed, merged, pushed where you push, and nothin
 
 1. Commit your own finished work and merge it into the default branch before you report a session as done. Where your team reviews pull requests, open one instead and do not merge it yourself.
 2. Never report "done" while a check is red, a question is open, work is uncommitted, or a background job still runs. A job counts as finished only when its own output shows it ended. If something is still open, end with what it waits for.
-3. Remove a worktree only after its branch is in main: `git merge-base --is-ancestor <branch> main` succeeds. After a squash merge that check fails; then, with Git 2.38 or later, the branch is in main when `git merge-tree --write-tree main <branch>` prints the same id as `git rev-parse main^{tree}`. Delete the branch with `git branch -d`; use `-D` only after that second check.
+3. Remove a worktree only after its branch is in main: `git merge-base --is-ancestor <branch> main` succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, the branch is in main when `git merge-tree --write-tree main <branch>` prints the same id as `git rev-parse main^{tree}`. Delete the branch with `git branch -d`. Use `-D` only after that second check.
 4. End with a short report: what is not pushed, what is not deployed, and for the rest the command you ran and its result, one line each.
 5. A handoff note names every open branch and what it is missing from main.
 6. Write every step you put off into a to-do file in the repository, in the same turn.
@@ -57,17 +57,17 @@ The rule of thumb above has four parts. For the first three there is a command t
 
 ### Summary
 
-- On 2026-11-29 my 14 repositories held 101 extra worktrees, 61 local branches not in the default branch, and 129 commits on no remote (in 3 of the 9 repositories with a remote). 973 of 2,497 main sessions in October and November ended with "Fertig." or "Done."; for the branches those sessions created, I cannot say how many were never merged.
+- On 2026-11-29 my 14 repositories held 101 extra worktrees, 61 local branches not in the default branch, and 129 commits on no remote (in 3 of the 9 repositories with a remote). 973 of 2,497 main sessions in October and November ended with "Fertig." or "Done.". For the branches those sessions created, I cannot say how many were never merged.
 
 ### Measurements
 
 | Item | Value |
 | --- | --- |
 | Repositories | 14 of my local repositories, five of them without a remote |
-| Worktrees | 101 besides each main checkout; 11 with uncommitted changes (in 3 repositories) |
+| Worktrees | 101 besides each main checkout, 11 with uncommitted changes (in 3 repositories) |
 | Branches not in the default branch | 61 (34 with a worktree) |
-| Commits on no remote | 129 in 3 of the 9 repositories with a remote, oldest 23 days; 1,135 in the 5 repositories without a remote, oldest 49 days |
-| Main sessions, October and November 2026 | 2,497; 973 (39 %) whose last agent message has "Fertig." or "Done." as its own paragraph |
+| Commits on no remote | 129 in 3 of the 9 repositories with a remote, oldest 23 days, and 1,135 in the 5 repositories without a remote, oldest 49 days |
+| Main sessions, October and November 2026 | 2,497, of which 973 (39 %) whose last agent message has "Fertig." or "Done." as its own paragraph |
 | Of those 973, sessions that created a branch | 329 (34 %): 19 had every branch merged into the default branch, 0 had a branch still unmerged, 310 had a branch that no longer exists, so I cannot tell |
 
 ### Commands
@@ -88,7 +88,7 @@ The counts are a snapshot of 2026-11-29, taken read-only. The session numbers co
 - A branch counts as unmerged against the local default branch only. A branch landed by squash or cherry-pick can still show as unmerged.
 - The 61 branches and 101 worktrees include work in progress that is not meant to be finished yet. They show how much is open at once, not how much was forgotten.
 - A session counts as "done" when "Fertig." or "Done." stands as its own paragraph in its last message. That is my own closing word, not something Claude Code records.
-- A session's branches are found from the `git worktree add -b`, `git switch -c` and `git checkout -b` commands in its transcript. This is a loose match. I delete a branch after it is integrated, so most branches were gone and I could not check them; the result says nothing about how many sessions ended unfinished.
+- A session's branches are found from the `git worktree add -b`, `git switch -c` and `git checkout -b` commands in its transcript. This is a loose match. I delete a branch after it is integrated, so most branches were gone and I could not check them. The result says nothing about how many sessions ended unfinished.
 - Only my work was measured: one person, one machine, my own repositories.
 - I did not measure how much any rule helps. The rules come from experience.
 

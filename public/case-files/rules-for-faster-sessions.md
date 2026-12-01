@@ -28,7 +28,7 @@ Rule of thumb: **Session time ≈ back-and-forths × (agent time + your answer t
 
 ## Habits for you (an agent cannot do these)
 
-1. In my sessions, my reply time was about half of the clock (48 %). A question that waits for you stops the session; have the agent put several decisions into one question. [/cold-case](https://jakobchristensen.com/skills/cold-case/) collects the open questions of all sessions into one pass.
+1. In my sessions, my reply time was about half of the clock (48 %). A question that waits for you stops the session. Have the agent put several decisions into one question. [/cold-case](https://jakobchristensen.com/skills/cold-case/) collects the open questions of all sessions into one pass.
 2. Give the agent a brief it can finish without follow-up questions.
 3. Collect small requests into one package, and run the slow checks once per package, not after every change.
 
@@ -38,9 +38,9 @@ Rule of thumb: **Session time ≈ back-and-forths × (agent time + your answer t
 | --- | --- |
 | "A worktree from copied `node_modules` is faster than `npm ci`." | In a separate test on 2026-11-14: 6 s (copy 4 s) against 11 s, earlier 16-20 s. The transcript medians (see How the numbers were measured) are close (8 s against 11 s) but are different calls, not a pairing. |
 | "Running only the related tests is faster than the full check." | Medians 24 s against 63 s. These are different changes, not the same change run both ways, so the gap is not a saving per change. |
-| "One project is much faster than the other." On 2026-11-05 I asked why one project felt much faster than another; the answer was a guess about old worktrees and large files, and speed was not measured. | Agent time per back-and-forth: median 45 s against 61 s, but the mean is 181 s against 180 s. The medians differ, the means do not. |
+| "One project is much faster than the other." On 2026-11-05 I asked why one project felt much faster than another. The answer was a guess about old worktrees and large files, and speed was not measured. | Agent time per back-and-forth: median 45 s against 61 s, but the mean is 181 s against 180 s. The medians differ, the means do not. |
 
-Week by week the median agent time per back-and-forth fell from 73 s (week 43) to 41 s (week 48). I did not check why; the kind of work changed over the same weeks.
+Week by week the median agent time per back-and-forth fell from 73 s (week 43) to 41 s (week 48). I did not check why. The kind of work changed over the same weeks.
 
 ## How the numbers were measured
 
@@ -76,7 +76,7 @@ All numbers come from my local transcripts (the .jsonl files Claude Code stores 
 - Times come from the timestamps of the transcript entries. A command's time includes any wait for a permission prompt, so it can be longer than the command itself.
 - Agent time per back-and-forth includes my approvals of permission prompts and any time the agent waited for a background job. Reply time includes everything I did between back-and-forths, not only reading.
 - Message entries are written when the model has finished a block, so a back-and-forth's time is accurate to seconds, not to milliseconds.
-- I did not measure how much any rule saves. That would need the same work done twice, with and without the rule. The rules above come from experience; only the worktree rule has its own measurement.
+- I did not measure how much any rule saves. That would need the same work done twice, with and without the rule. The rules above come from experience. Only the worktree rule has its own measurement.
 - Only my work was measured: one person, one machine, two main projects and a website.
 
 ## Sources

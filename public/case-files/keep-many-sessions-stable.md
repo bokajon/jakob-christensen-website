@@ -14,14 +14,14 @@ Rule of thumb: **Crashes came from what sessions left running, not from the sess
 - *Parallel sessions*: several sessions open at the same time, usually each in its own worktree.
 - *Worktree*: a second folder of the same repository with its own branch, so parallel sessions do not collide.
 - *Dev server*: a program that serves your project locally while you work on it, for example Vite.
-- *Test worker*: a process that runs part of a test suite; a suite usually starts several at once.
+- *Test worker*: a process that runs part of a test suite. A suite usually starts several at once.
 - *Headless browser*: a browser without a window that scripts and checks start in the background.
 - *Commit limit*: the most memory Windows can promise to programs: RAM plus the page file.
 - *Page file*: disk space that adds to the memory Windows can promise.
 - *Port*: the number a local server listens on, such as 5173.
 - *File watcher*: the part of a dev server that notices changed files and reloads.
 - *Integration*: merging a finished branch into main after a full check.
-- *Event 2004*: the Windows warning "low virtual memory condition"; it names the three programs holding the most memory.
+- *Event 2004*: the Windows warning "low virtual memory condition". It names the three programs holding the most memory.
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
@@ -29,20 +29,20 @@ Rule of thumb: **Crashes came from what sessions left running, not from the sess
 2. At the start of a session, look for dev servers and headless browsers that run from a folder which no longer exists, and stop only those.
 3. Give each dev server a fixed port and make it fail instead of moving to another one (in Vite: `strictPort`).
 4. Keep the worktree folders of other sessions, and the agent's own state folder, out of the dev server's file watcher (in Vite: `server.watch.ignored`).
-5. Run tests in forks (Vitest's default) rather than threads, with a few workers, and run tests that need no browser DOM without a DOM environment. In one project the DOM-free change cut one suite from 139 s to about 35 s; forks alone were not measured.
-6. Let a small commit test only the files it touches (`vitest related --run`); run the full check when you integrate.
+5. Run tests in forks (Vitest's default) rather than threads, with a few workers, and run tests that need no browser DOM without a DOM environment. In one project the DOM-free change cut one suite from 139 s to about 35 s. Forks alone were not measured.
+6. Let a small commit test only the files it touches (`vitest related --run`). Run the full check when you integrate.
 7. Allow one integration at a time and enforce it with a lock.
-8. If a check fails under load, repeat it once with a single worker. A second red stands; a green retry goes into the report as a possible concurrency problem.
+8. If a check fails under load, repeat it once with a single worker. A second red stands. A green retry goes into the report as a possible concurrency problem.
 
 
 ## Claims checked
 
 | Claim | Measured |
 | --- | --- |
-| "Windows warnings about low memory dropped on 13 November." | 208 warnings from 5 Nov to 13 Nov 19:37 (8.8 days, about 24 a day); 34 from then to 29 Nov (15.7 days, about 2 a day). |
+| "Windows warnings about low memory dropped on 13 November." | 208 warnings from 5 Nov to 13 Nov 19:37 (8.8 days, about 24 a day), and 34 from then to 29 Nov (15.7 days, about 2 a day). |
 | "I work less, so there is less to crash." | No. Active sessions per day: 39-98 from 5 to 13 Nov, 85-295 from 22 to 29 Nov. |
 | "The crashes follow the warnings." | 19 of 20 crash or hang events of the Claude app (Windows events 1000 and 1002) lie within 30 minutes of a warning. Only 16.8 % of all minutes from 30 Oct to 29 Nov are that close to one. That is a match in time, not proof of cause. |
-| "Leftover dev servers and test workers were the main memory users." | Until 13 Nov 19:37, `node.exe` stood in the top three of 304 warnings 420 times (one warning can name several `node.exe` processes); afterwards 26 times in 34 warnings. The warning names programs, not whether they were leftovers. |
+| "Leftover dev servers and test workers were the main memory users." | Until 13 Nov 19:37, `node.exe` stood in the top three of 304 warnings 420 times (one warning can name several `node.exe` processes). Afterwards 26 times in 34 warnings. The warning names programs, not whether they were leftovers. |
 | "The cleanup freed the memory." | The session that ran it reported "10.9 GB commit free instead of 2.1 GB, 4 node processes instead of 42" (13 Nov, 19:37). The measurement was not repeated. |
 
 ## How the numbers were measured
@@ -101,10 +101,10 @@ Rule of thumb: **Crashes came from what sessions left running, not from the sess
 
 | Item | Value |
 | --- | --- |
-| Windows warnings (event 2004) | 338 from 20 Oct to 29 Nov; 208 from 5 Nov to 13 Nov 19:37; 34 after 13 Nov 19:37 |
-| Active sessions per day | 39-98 from 5 to 13 Nov; 85-295 from 22 to 29 Nov |
-| Claude app crash or hang events | 20 (events 1000 and 1002); 19 within 30 minutes of a warning |
-| `node.exe` in the top three of a warning | 420 times in 304 warnings up to 13 Nov 19:37; 26 times in 34 warnings after (one warning can name several `node.exe` processes) |
+| Windows warnings (event 2004) | 338 from 20 Oct to 29 Nov, 208 from 5 Nov to 13 Nov 19:37, 34 after 13 Nov 19:37 |
+| Active sessions per day | 39-98 from 5 to 13 Nov, 85-295 from 22 to 29 Nov |
+| Claude app crash or hang events | 20 (events 1000 and 1002), 19 within 30 minutes of a warning |
+| `node.exe` in the top three of a warning | 420 times in 304 warnings up to 13 Nov 19:37, 26 times in 34 warnings after (one warning can name several `node.exe` processes) |
 | Machine | 31.9 GB RAM, 2 GB page file on C:, 32 GB on D: |
 
 ### What changed in the project
@@ -112,12 +112,12 @@ Rule of thumb: **Crashes came from what sessions left running, not from the sess
 | Date | Change |
 | --- | --- |
 | 6 Nov | Two agents in separate worktrees: one dev server per worktree |
-| 8 Nov | Integration in a temporary worktree behind a lock; DOM-free tests in `node` with 3 workers |
+| 8 Nov | Integration in a temporary worktree behind a lock. DOM-free tests in `node` with 3 workers |
 | 10 Nov | Dev server ignores the agent's state folder |
 | 11 Nov | Tests in forks instead of threads |
 | 12 Nov | Integration retries a red check once with one worker |
-| 13 Nov | Fixed port with `strictPort`; integration stops the worktree's dev servers; a cleanup command finds leftovers |
-| 22 Nov | Worktree folders excluded from watcher and test discovery; small commits test related files only |
+| 13 Nov | Fixed port with `strictPort`. Integration stops the worktree's dev servers. A cleanup command finds leftovers |
+| 22 Nov | Worktree folders excluded from watcher and test discovery. Small commits test related files only |
 
 ### Commands
 
@@ -133,11 +133,11 @@ The counts are a snapshot of 2026-11-29. Session numbers come from local transcr
 
 - The cleanup was not repeated on a clean machine, so "the leftovers caused it" is the likely cause, not a proven one. The cleanup and the new rules landed on the same evening, so their effects cannot be separated.
 - Claude Code itself changed in the same weeks: version 2.1.309 in the crash events until 7 Nov, 2.1.330 now. The official changelog lists memory and crash fixes from 2.1.326 (16 Nov), which is after the drop. The entries for 2.1.300-2.1.322 and 2.1.324 were not read.
-- Crashes were reported on 9 and 12 Nov, but the Windows log has no crash event of the Claude app on those days. Probably child processes crashed without writing an entry; not checked.
-- From 30 Oct to 1 Nov `chrome.exe` stood in almost every warning. Probably headless browsers; not checked.
+- Crashes were reported on 9 and 12 Nov, but the Windows log has no crash event of the Claude app on those days. Probably child processes crashed without writing an entry. Not checked.
+- From 30 Oct to 1 Nov `chrome.exe` stood in almost every warning. Probably headless browsers. Not checked.
 - Later peaks came from other work: Unreal (17-18 Nov, up to 10.9 GB), Python scripts (26-27 Nov, up to 32 GB), Firefox and `claude.exe` itself (up to 4.9 GB).
 - Only one setup was measured: one person, one Windows machine, one project at that time.
-- How much any single rule helps was not measured. The rules are what was changed; the table above gives the dates.
+- How much any single rule helps was not measured. The rules are what was changed. The table above gives the dates.
 
 ## Sources
 

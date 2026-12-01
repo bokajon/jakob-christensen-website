@@ -16,16 +16,16 @@ Skill folders: where your agent keeps its skills, `<skills folder>/<name>/SKILL.
 
 ## Modes
 
-- **Show only**: the single skills' dry runs. Nothing is pushed, archived, removed, deleted or sent; every "would ..." lands in the report. Use it for a first run.
-- **Away**: no push, no deletion, no question box; gathered questions wait for the final report.
+- **Show only**: the single skills' dry runs. Nothing is pushed, archived, removed, deleted or sent. Every "would ..." lands in the report. Use it for a first run.
+- **Away**: no push, no deletion, no question box. Gathered questions wait for the final report.
 
 ## Step 0: cost and model
 
-Before reading, name the model, the number of sessions (`list_sessions`) and the readers. On the most expensive model, ask for a mid-priced one first (cold-case's cost rule). More than 15 sessions to read: at most two cheap-model readers; more agents only after the user agrees. Read each session once: steps 3 and 8 share one read.
+Before reading, name the model, the number of sessions (`list_sessions`) and the readers. On the most expensive model, ask for a mid-priced one first (cold-case's cost rule). More than 15 sessions to read: at most two cheap-model readers. More agents only after the user agrees. Read each session once: steps 3 and 8 share one read.
 
 ## Step 1: strays
 
-Read `strays` parts 1 and 2. Repos: every folder you name (your projects folder and the drives you work on) that holds a `.git` folder; a `.git` file marks a worktree, skip it. Keep an exclusion list for stale clones. Ask the push question now, once for all repos, with commit counts: the later steps compare against the remote default branch, and unpushed landed work looks unlanded to them. Part 3 of `strays` (the pushes) runs only on a yes. Without a push, the report marks such worktrees "landed locally, not pushed". A push updates the local remote ref, so run the later steps after it.
+Read `strays` parts 1 and 2. Repos: every folder you name (your projects folder and the drives you work on) that holds a `.git` folder. A `.git` file marks a worktree, skip it. Keep an exclusion list for stale clones. Ask the push question now, once for all repos, with commit counts: the later steps compare against the remote default branch, and unpushed landed work looks unlanded to them. Part 3 of `strays` (the pushes) runs only on a yes. Without a push, the report marks such worktrees "landed locally, not pushed". A push updates the local remote ref, so run the later steps after it.
 
 ## Step 2: attic
 
@@ -33,7 +33,7 @@ Read `attic` in full (it is short). It reads no events and shortens the reading 
 
 ## Step 3: tidy-sessions
 
-Read `tidy-sessions` steps 0 to 4a and its "Waiting report". Archive without asking (the request is the permission); the 4b box waits for step 7. Write rescued soft points to the scratch folder, not the system temp folder. Write the settled, kept and waiting lists to the state file. The waiting sessions are the input of step 8.
+Read `tidy-sessions` steps 0 to 4a and its "Waiting report". Archive without asking (the request is the permission). The 4b box waits for step 7. Write rescued soft points to the scratch folder, not the system temp folder. Write the settled, kept and waiting lists to the state file. The waiting sessions are the input of step 8.
 
 ## Step 4: tidy-worktrees
 
@@ -53,7 +53,7 @@ Only if the 4b answers archived sessions: run step 4 once more, for the worktree
 
 ## Step 8: cold-case
 
-Read `cold-case` Cost, steps 2 to 7 and Rules, working from the waiting sessions of step 3 (start cards need its `limit: 40` read-back). Boxes and delivery warning as there; its "R" rule applies. Away mode: skip, list the questions.
+Read `cold-case` Cost, steps 2 to 7 and Rules, working from the waiting sessions of step 3 (start cards need its `limit: 40` read-back). Boxes and delivery warning as there. Its "R" rule applies. Away mode: skip, list the questions.
 
 ## Step 9: case-closed
 

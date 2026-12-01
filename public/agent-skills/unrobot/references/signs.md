@@ -24,7 +24,7 @@ Before: "The bakery opens at five, showcasing its commitment to early risers." A
 
 ## 2. Language and grammar
 
-**2.1 AI vocabulary.** A word or two is normal; several close together is a strong tell. Watch: delve, tapestry, intricate, meticulous, pivotal, vibrant, crucial, additionally (opening a sentence), align with, bolstered, emphasising, enduring, enhance, fostering, garner, highlighting, interplay, showcasing, testament, underscore, valuable, key (adjective), landscape (abstract). Fix: the everyday word, or nothing. A bare synonym swap is no fix.
+**2.1 AI vocabulary.** A word or two is normal. Several close together is a strong tell. Watch: delve, tapestry, intricate, meticulous, pivotal, vibrant, crucial, additionally (opening a sentence), align with, bolstered, emphasising, enduring, enhance, fostering, garner, highlighting, interplay, showcasing, testament, underscore, valuable, key (adjective), landscape (abstract). Fix: the everyday word, or nothing. A bare synonym swap is no fix.
 
 **2.2 Copula avoidance.** A fancy verb where "is" or "has" would do: serves as, stands as, functions as, represents, boasts/features/offers/maintains (meaning "has"), "began his career as". Fix: is, are, has.
 
@@ -50,7 +50,7 @@ Before: "The recipe isn't about speed, it's about patience." After: "The recipe 
 
 ## 4. Chat leftovers
 
-**4.1 Collaboration talk.** "Great question", "Certainly!", "Let me know if", "I hope this helps", "Here is a...". Delete them in chat output and in text pasted from a chat reply. In an email or letter to a real recipient keep ordinary courtesy and real requests ("Let me know if Tuesday works"); remove only content-free boilerplate.
+**4.1 Collaboration talk.** "Great question", "Certainly!", "Let me know if", "I hope this helps", "Here is a...". Delete them in chat output and in text pasted from a chat reply. In an email or letter to a real recipient keep ordinary courtesy and real requests ("Let me know if Tuesday works"). Remove only content-free boilerplate.
 **4.2 Cutoff disclaimers and gap speculation.** "As of my last update", "not widely documented", "based on available information". If a thing is unknown, admit it once, specifically, with the reader's next step. Never fill the gap with guesses.
 **4.3 Placeholders.** "[Your Name]", "INSERT_URL", "2025-XX-XX". Fill them in or remove them.
 
@@ -73,9 +73,9 @@ Before: "The recipe isn't about speed, it's about patience." After: "The recipe 
 **6.10 Heading repeated in the first line.** "## Pricing" followed by "Pricing matters." Fix: open with the first real fact.
 **6.11 Writing about the document.** Narrating how the text or code came about rather than the subject itself: "This section was written to replace the earlier draft." Fix: say what it covers or does.
 **6.12 Re-explaining what the reader knows.** A reply that rebuilds the background before reaching the decision. Fix: decision first, background on request.
-**6.13 Labelled caveat.** A sentence that opens with a stock label to attach a downside or note: "The catch:", "The downside:", "The trade-off:", "The catch is that". Tic: "Use a lock. The catch: others wait." Fix: drop the label and the sentence, or fold the one real cost into the rule itself ("Use a lock; others wait") only if the reader needs it.
+**6.13 Labelled caveat.** A sentence that opens with a stock label to attach a downside or note: "The catch:", "The downside:", "The trade-off:", "The catch is that". Tic: "Use a lock. The catch: others wait." Fix: drop the label and the sentence, or fold the one real cost into the rule itself ("Use a lock. Others wait") only if the reader needs it.
 
-"Weak alone" signs count only in company with other signs. Informal text (chat, rants, reviews) stays unless two unrelated signs appear together; chatbot leftovers (4.1) go when the text came from a chat reply, but in emails and letters to a real recipient only content-free boilerplate goes. An author's writing sample (a different text by the same author, not the text being edited) overrides this catalogue, dashes included.
+"Weak alone" signs count only in company with other signs. Informal text (chat, rants, reviews) stays unless two unrelated signs appear together. Chatbot leftovers (4.1) go when the text came from a chat reply, but in emails and letters to a real recipient only content-free boilerplate goes. An author's writing sample (a different text by the same author, not the text being edited) overrides this catalogue, dashes included.
 
 ## 7. What human writing does instead
 

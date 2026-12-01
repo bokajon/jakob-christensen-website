@@ -65,9 +65,9 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 
    Why: A new package rarely needs the old conversation, but every request would carry it along.
 
-3. After a break longer than the cache lifetime on a large context, start fresh from a handoff file. What counts as large is your call; I use about 100k tokens.
+3. After a break longer than the cache lifetime on a large context, start fresh from a handoff file. What counts as large is your call. I use about 100k tokens.
 
-   Why: On a subscription the main cache lasts one hour; helpers and compaction get five minutes. After a longer pause the whole context is written again, at the higher write price.
+   Why: On a subscription the main cache lasts one hour. Helpers and compaction get five minutes. After a longer pause the whole context is written again, at the higher write price.
 
    Skill: [/fresh](https://jakobchristensen.com/skills/fresh/) also resumes work from a handoff file after a long pause.
 
@@ -79,7 +79,7 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 
    Why: Every line of an always-loaded file goes out with every request.
 
-6. Turn off MCP servers you do not use (connections to external tools). With tool search, the default on supported models, they cost little; without it every tool definition goes out with each request.
+6. Turn off MCP servers you do not use (connections to external tools). With tool search, the default on supported models, they cost little. Without it every tool definition goes out with each request.
 
 7. Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only).
 
@@ -120,7 +120,7 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 | Context per request (main conversation) | median 132k, max 167k tokens |
 | Helper agents | 91 (Sonnet 73, Opus 15, Haiku 3) |
 
-The session ran from 2026-11-20 14:41 to 2026-11-21 20:05 UTC. All numbers are estimated from its local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects, one per conversation and per helper agent). Each token is counted at its API list price per model; shares are not amounts paid. Claude Code writes some requests into the transcript more than once; each was counted only once. Writing to the cache costs more when the cache is kept for one hour than for five minutes; I priced each write by the kind the transcript records. Input is 0.0 % because nearly all input was served from or written to the cache.
+The session ran from 2026-11-20 14:41 to 2026-11-21 20:05 UTC. All numbers are estimated from its local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects, one per conversation and per helper agent). Each token is counted at its API list price per model. Shares are not amounts paid. Claude Code writes some requests into the transcript more than once. Each was counted only once. Writing to the cache costs more when the cache is kept for one hour than for five minutes. I priced each write by the kind the transcript records. Input is 0.0 % because nearly all input was served from or written to the cache.
 
 The 100k and 150k token marks are working values, not documented limits: 100k is my rule of thumb for "long", 150k the point to switch.
 
@@ -134,9 +134,9 @@ Estimated at API list prices, not what the subscription counted.
 
 ### Notes
 
-- Polling: the hook is a small script Claude Code runs before each shell command; it is not published. It blocks waiting loops and single waits over five seconds. It ran over my transcripts from 2026-10-07 to 2026-11-27; I did not review its hits one by one. Signs of polling are foreground sleep loops and turns that only say "still waiting". Not measured in this session.
-- Always loaded: CLAUDE.md here and in the folders above, rule files without a paths filter, the first 200 lines or 25 KB of MEMORY.md. Codex caps its AGENTS.md chain with a size limit (`project_doc_max_bytes`); Antigravity at 24,000 bytes per rule file and 20,000 tokens for all always-on rules.
-- Loaded only when needed: CLAUDE.md files in subfolders, rule files with a `paths` filter, memory topic files. MCP tools (tools from external connectors) are by default loaded only when a task needs them, so toggling a server mid-session keeps the cache; with preloaded tools it does not. Plugin skills, commands, agents and hooks never invalidate the cache. CLAUDE.md files are instruction files Claude Code loads at the start of every session; MEMORY.md is the index of the memory folder.
+- Polling: the hook is a small script Claude Code runs before each shell command. It is not published. It blocks waiting loops and single waits over five seconds. It ran over my transcripts from 2026-10-07 to 2026-11-27. I did not review its hits one by one. Signs of polling are foreground sleep loops and turns that only say "still waiting". Not measured in this session.
+- Always loaded: CLAUDE.md here and in the folders above, rule files without a paths filter, the first 200 lines or 25 KB of MEMORY.md. Codex caps its AGENTS.md chain with a size limit (`project_doc_max_bytes`), and Antigravity at 24,000 bytes per rule file and 20,000 tokens for all always-on rules.
+- Loaded only when needed: CLAUDE.md files in subfolders, rule files with a `paths` filter, memory topic files. MCP tools (tools from external connectors) are by default loaded only when a task needs them, so toggling a server mid-session keeps the cache. With preloaded tools it does not. Plugin skills, commands, agents and hooks never invalidate the cache. CLAUDE.md files are instruction files Claude Code loads at the start of every session. MEMORY.md is the index of the memory folder.
 - A skill is a file of instructions that Claude Code follows when a task fits it, or when you type its name (for example /fresh).
 
 ### Method and limitations

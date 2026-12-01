@@ -95,7 +95,7 @@ footer{text-align:right}
 
     <p>Archiving a chat does not mean its work has landed.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Done means committed, merged, pushed where you push, and nothing left waiting.<small>All four count. An agent that says "done" after the first one leaves the rest for you to find later.</small></p>
-    <details class="terms"><summary>Terms (12)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Commit</dt><dd>a saved snapshot of your changes in git; uncommitted work is not saved there yet.</dd></div><div><dt>Merge</dt><dd>bring a branch's commits into another branch, here main.</dd></div><div><dt>Push</dt><dd>send your local commits to the remote.</dd></div><div><dt>Default branch</dt><dd>main, or whatever your repository calls it.</dd></div><div><dt>Check</dt><dd>the project's test, lint and build run.</dd></div><div><dt>Background job</dt><dd>a command that keeps running after the agent has replied.</dd></div><div><dt>Worktree</dt><dd>a second folder of the same repository with its own branch, so parallel sessions do not collide.</dd></div><div><dt>Squash merge</dt><dd>a merge that turns the whole branch into one new commit, so git no longer sees the branch as merged.</dd></div><div><dt>Handoff note</dt><dd>a note the session leaves for the next one.</dd></div><div><dt>Remote</dt><dd>the server copy, for example on GitHub.</dd></div><div><dt>Stop hook</dt><dd>a script Claude Code runs each time the agent finishes responding.</dd></div></dl></details>
+    <details class="terms"><summary>Terms (12)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Commit</dt><dd>a saved snapshot of your changes in git. Uncommitted work is not saved there yet.</dd></div><div><dt>Merge</dt><dd>bring a branch's commits into another branch, here main.</dd></div><div><dt>Push</dt><dd>send your local commits to the remote.</dd></div><div><dt>Default branch</dt><dd>main, or whatever your repository calls it.</dd></div><div><dt>Check</dt><dd>the project's test, lint and build run.</dd></div><div><dt>Background job</dt><dd>a command that keeps running after the agent has replied.</dd></div><div><dt>Worktree</dt><dd>a second folder of the same repository with its own branch, so parallel sessions do not collide.</dd></div><div><dt>Squash merge</dt><dd>a merge that turns the whole branch into one new commit, so git no longer sees the branch as merged.</dd></div><div><dt>Handoff note</dt><dd>a note the session leaves for the next one.</dd></div><div><dt>Remote</dt><dd>the server copy, for example on GitHub.</dd></div><div><dt>Stop hook</dt><dd>a script Claude Code runs each time the agent finishes responding.</dd></div></dl></details>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
     <p class="dl">
@@ -105,7 +105,7 @@ footer{text-align:right}
     <ol class="rules" id="orders">
       <li>Commit your own finished work and merge it into the default branch before you report a session as done. Where your team reviews pull requests, open one instead and do not merge it yourself.</li>
       <li>Never report "done" while a check is red, a question is open, work is uncommitted, or a background job still runs. A job counts as finished only when its own output shows it ended. If something is still open, end with what it waits for.</li>
-      <li>Remove a worktree only after its branch is in main: <code>git merge-base --is-ancestor &lt;branch&gt; main</code> succeeds. After a squash merge that check fails; then, with Git 2.38 or later, the branch is in main when <code>git merge-tree --write-tree main &lt;branch&gt;</code> prints the same id as <code>git rev-parse main^{tree}</code>. Delete the branch with <code>git branch -d</code>; use <code>-D</code> only after that second check.</li>
+      <li>Remove a worktree only after its branch is in main: <code>git merge-base --is-ancestor &lt;branch&gt; main</code> succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, the branch is in main when <code>git merge-tree --write-tree main &lt;branch&gt;</code> prints the same id as <code>git rev-parse main^{tree}</code>. Delete the branch with <code>git branch -d</code>. Use <code>-D</code> only after that second check.</li>
       <li>End with a short report: what is not pushed, what is not deployed, and for the rest the command you ran and its result, one line each.</li>
       <li>A handoff note names every open branch and what it is missing from main.</li>
       <li>Write every step you put off into a to-do file in the repository, in the same turn.</li>
@@ -156,17 +156,17 @@ footer{text-align:right}
 
       <h3>Summary</h3>
       <ul>
-        <li>On 2026-11-29 my 14 repositories held 101 extra worktrees, 61 local branches not in the default branch, and 129 commits on no remote (in 3 of the 9 repositories with a remote). 973 of 2,497 main sessions in October and November ended with "Fertig." or "Done."; for the branches those sessions created, I cannot say how many were never merged.</li>
+        <li>On 2026-11-29 my 14 repositories held 101 extra worktrees, 61 local branches not in the default branch, and 129 commits on no remote (in 3 of the 9 repositories with a remote). 973 of 2,497 main sessions in October and November ended with "Fertig." or "Done.". For the branches those sessions created, I cannot say how many were never merged.</li>
       </ul>
 
       <h3>Measurements</h3>
       <div class="tw"><table>
         <tbody>
           <tr><th scope="row">Repositories</th><td>14 of my local repositories, five of them without a remote</td></tr>
-          <tr><th scope="row">Worktrees</th><td>101 besides each main checkout; 11 with uncommitted changes (in 3 repositories)</td></tr>
+          <tr><th scope="row">Worktrees</th><td>101 besides each main checkout, 11 with uncommitted changes (in 3 repositories)</td></tr>
           <tr><th scope="row">Branches not in the default branch</th><td>61 (34 with a worktree)</td></tr>
-          <tr><th scope="row">Commits on no remote</th><td>129 in 3 of the 9 repositories with a remote, oldest 23 days; 1,135 in the 5 repositories without a remote, oldest 49 days</td></tr>
-          <tr><th scope="row">Main sessions, October and November 2026</th><td>2,497; 973 (39 %) whose last agent message has "Fertig." or "Done." as its own paragraph</td></tr>
+          <tr><th scope="row">Commits on no remote</th><td>129 in 3 of the 9 repositories with a remote, oldest 23 days, and 1,135 in the 5 repositories without a remote, oldest 49 days</td></tr>
+          <tr><th scope="row">Main sessions, October and November 2026</th><td>2,497, of which 973 (39 %) whose last agent message has "Fertig." or "Done." as its own paragraph</td></tr>
           <tr><th scope="row">Of those 973, sessions that created a branch</th><td>329 (34 %): 19 had every branch merged into the default branch, 0 had a branch still unmerged, 310 had a branch that no longer exists, so I cannot tell</td></tr>
         </tbody>
       </table></div>
@@ -189,7 +189,7 @@ footer{text-align:right}
         <li>A branch counts as unmerged against the local default branch only. A branch landed by squash or cherry-pick can still show as unmerged.</li>
         <li>The 61 branches and 101 worktrees include work in progress that is not meant to be finished yet. They show how much is open at once, not how much was forgotten.</li>
         <li>A session counts as "done" when "Fertig." or "Done." stands as its own paragraph in its last message. That is my own closing word, not something Claude Code records.</li>
-        <li>A session's branches are found from the <code>git worktree add -b</code>, <code>git switch -c</code> and <code>git checkout -b</code> commands in its transcript. This is a loose match. I delete a branch after it is integrated, so most branches were gone and I could not check them; the result says nothing about how many sessions ended unfinished.</li>
+        <li>A session's branches are found from the <code>git worktree add -b</code>, <code>git switch -c</code> and <code>git checkout -b</code> commands in its transcript. This is a loose match. I delete a branch after it is integrated, so most branches were gone and I could not check them. The result says nothing about how many sessions ended unfinished.</li>
         <li>Only my work was measured: one person, one machine, my own repositories.</li>
         <li>I did not measure how much any rule helps. The rules come from experience.</li>
       </ul>

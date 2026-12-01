@@ -28,7 +28,7 @@ Two modes. **Compare** answers "is the new version better than the old one and t
 
 ## Spending little
 
-- **Fixed test set**: for each case keep the documents, the solution list and the saved runs of the baseline and the old version, each with model, effort and date; create missing ones once. Saved runs only hold for the same model and effort: after a change of either, create them again.
+- **Fixed test set**: for each case keep the documents, the solution list and the saved runs of the baseline and the old version, each with model, effort and date. Create missing ones once. Saved runs only hold for the same model and effort: after a change of either, create them again.
 - **No tuning to the test set**: never read its solution lists while building or changing the prompt. Every full test brings one new case, which then joins the set.
 - **Only the variants the question needs**: for "better than before" only the new version reruns, plus the old one where it is not saved.
 - **Only the parts that changed**: rerun the changed component and everything that reads its output. Take the rest from saved runs, and list in the weaknesses that this can hide effects between parts.
@@ -55,7 +55,7 @@ Two modes. **Compare** answers "is the new version better than the old one and t
    - order: is the most important finding in the first lines?
 8. **Spot check**: verify yourself against the run every point where the two judges count differently, and at least one point where they agree.
 9. **Verdict** in the order of criteria fixed in step 1, using only what step 7 counted. State the weaknesses of the setup openly: all models from one family, number of runs, training data, recognizable structure of a variant, and a prompt that asks for what is then counted.
-10. **Store** the setup, result and weaknesses, and the key after judging, in a README in the project's test folder, with the cases, prompts, runs and ratings beside it. Where the project keeps a log of test results, add the result there; where it tracks open items, tell the user which item this closes and change the tracker only after the user agrees.
+10. **Store** the setup, result and weaknesses, and the key after judging, in a README in the project's test folder, with the cases, prompts, runs and ratings beside it. Where the project keeps a log of test results, add the result there. Where it tracks open items, tell the user which item this closes and change the tracker only after the user agrees.
 
 ## Audit
 

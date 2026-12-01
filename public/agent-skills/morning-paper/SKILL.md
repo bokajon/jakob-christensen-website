@@ -2,7 +2,7 @@
 name: morning-paper
 license: MIT
 description: One read-only overview of where your own work stands (not a news digest), for coming back after a break - coding sessions waiting for you, open items in the TODO lists of all your projects, unpushed or uncommitted git work, scheduled tasks and usage, in one report. Use with /morning-paper, or when the user asks what is pending or open across projects ("what's pending", "where was I", "what's waiting on me", "catch me up after my break"). Changes nothing in projects or sessions. Not for cleaning up or archiving, not for answering the waiting questions, and not for checking whether one single task is finished.
-compatibility: Windows with git and PowerShell. The session part needs the Claude desktop app (Code tab) and its tools list_sessions and list_events; without them the report covers lists and git only.
+compatibility: Windows with git and PowerShell. The session part needs the Claude desktop app (Code tab) and its tools list_sessions and list_events. Without them the report covers lists and git only.
 metadata:
   author: "Jakob Christensen"
   source: "https://jakobchristensen.com"
@@ -42,26 +42,26 @@ Run the script from this skill's folder (the one that holds this `SKILL.md`):
 pwsh -NoProfile -File "<skill folder>/scripts/scan.ps1"
 ```
 
-Where `pwsh` is missing, use `powershell -NoProfile -File` with the same path. Only when the execution policy blocks it, add `-ExecutionPolicy Bypass`, and only if the user agrees to that flag; without that yes, or when the script fails for any other reason or ends without `Repos checked:`, do not retry or rebuild the scan by hand: report "Lists and git: not checked" with the reason and go to step 3. Add `-Max 20` when the user wants more entries per list. A list with checkboxes is counted by its unchecked `- [ ]` lines; a list without any checkbox is counted by its list lines. Such list lines can include done or parked notes and are cut at 200 characters, so pick the entries that read as still open and open the file when the printed lines do not settle it.
+Where `pwsh` is missing, use `powershell -NoProfile -File` with the same path. Only when the execution policy blocks it, add `-ExecutionPolicy Bypass`, and only if the user agrees to that flag. Without that yes, or when the script fails for any other reason or ends without `Repos checked:`, do not retry or rebuild the scan by hand: report "Lists and git: not checked" with the reason and go to step 3. Add `-Max 20` when the user wants more entries per list. A list with checkboxes is counted by its unchecked `- [ ]` lines. A list without any checkbox is counted by its list lines. Such list lines can include done or parked notes and are cut at 200 characters, so pick the entries that read as still open and open the file when the printed lines do not settle it.
 
 Done when the output ends with `Repos checked:`. Lines saying "not checked" or "skipped" go into the report. On `Lists found: 0`, finish the report anyway, say that no list matched the patterns and end by asking once what the user calls their list files. On an answer, add it to `lists` (or pass `-Lists` when there is no settings file) and run the script once more.
 
 ## 3. Sessions
 
-This step uses the tools `list_sessions` and `list_events`; load them first when they are listed as deferred. Without them, write one line "Sessions: not checked" and go to step 4.
+This step uses the tools `list_sessions` and `list_events`. Load them first when they are listed as deferred. Without them, write one line "Sessions: not checked" and go to step 4.
 
 Default scope: sessions that are not archived and not marked finished by the user (a check mark in front of the title, or a completed mark where the list shows one). Of these, take every running one plus the 20 newest others active in the last 14 days. Leave out the current session. The user can widen the scope ("all", "last month"), which also lifts the limit of 20.
 
-Call `list_sessions` once with `limit: 100` (500 when the user asked for a wider scope); it returns the most recently active sessions first. Before reading, say how many sessions are in scope and how many returned rows are left out. When the limit was reached, add that older sessions were not listed.
+Call `list_sessions` once with `limit: 100` (500 when the user asked for a wider scope). It returns the most recently active sessions first. Before reading, say how many sessions are in scope and how many returned rows are left out. When the limit was reached, add that older sessions were not listed.
 
 Compare the working folder of each session in scope with `roots`. For each folder that lies outside all of them, run `git -C "<folder>" rev-parse --path-format=absolute --git-common-dir` first: it follows links and worktrees, and a result under a root (compare ignoring case and slash direction) means the project is already covered. When the command fails, name the folder as outside the roots or gone, not checked. Only what is still outside has no list or git check: name it in the report and offer to add it.
 
-Read each ending with `list_events` and `limit: 8`, in parallel batches of 10. What counts is the last text the assistant wrote: `[result]` lines and tool-call lines such as `(called Bash)` do not. When none shows, read once more with `limit: 20`. Page back with `before_uuid` at most once; if there is still no such text, the session goes into block 4. A session whose read fails is named as unreadable.
+Read each ending with `list_events` and `limit: 8`, in parallel batches of 10. What counts is the last text the assistant wrote: `[result]` lines and tool-call lines such as `(called Bash)` do not. When none shows, read once more with `limit: 20`. Page back with `before_uuid` at most once. If there is still no such text, the session goes into block 4. A session whose read fails is named as unreadable.
 
 Sort each one into a block:
 
 1. **Waiting for you**: a question or an approval the assistant asked for and nobody answered. Keep the question close to its wording, in one line.
-2. **Unfinished or waiting**: running, a pending result, a branch not merged, or stopped mid-work (after the assistant's last text come tool calls, an error, or a user message or interruption, and no later text from the assistant; notifications and system lines are not the user). Say what it waits for.
+2. **Unfinished or waiting**: running, a pending result, a branch not merged, or stopped mid-work (after the assistant's last text come tool calls, an error, or a user message or interruption, and no later text from the assistant, where notifications and system lines are not the user). Say what it waits for.
 3. **Looks settled**: the ending says the work is done, names nothing left open (a question, an offer, unpushed or unmerged work, a pending run, a step for the user) and nothing after it says otherwise. Note the basis in a few words.
 4. **Unclear**: what was read does not show which of the above applies. Silence is not completion.
 
@@ -79,10 +79,10 @@ Short, in this order:
 
 1. **First:** up to three things to do first, each with one reason and its link.
 2. **Waiting for you:** session link `[title](#<sessionId>)` and the question.
-3. **Unfinished or waiting:** session link and what it waits for; unclear sessions as links, marked unclear.
+3. **Unfinished or waiting:** session link and what it waits for. Unclear sessions as links, marked unclear.
 4. **Open items per project:** each list as a link with its full path, its counts and at most three entries in plain words, flagged ones first. Say when a list has more flagged entries than are shown. A list not changed for 21 days or more gets only its link, counts and date, plus its flagged entries.
 5. **Only on this machine:** commits on no remote branch (as last known, nothing is fetched), uncommitted paths, stashes, commits on a detached HEAD and repositories without a remote.
 6. **Scheduled tasks and usage.**
 7. **Not checked:** settled sessions as a count (their basis on request), sessions outside the scope, sessions the tools do not list (cloud, command line, editor), project folders outside the roots, remote state (no fetch), submodules inside a project, skipped or missing folders.
 
-End with at most one suggested next step; when step 2 found no list, that ending is its question about the file names.
+End with at most one suggested next step. When step 2 found no list, that ending is its question about the file names.
