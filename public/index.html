@@ -844,9 +844,6 @@
       }
       document.addEventListener("visibilitychange", function () { if (document.hidden) pause(); });
       window.addEventListener("pagehide", pause);
-      window.addEventListener("blur", function () {
-        setTimeout(function () { if (!document.hasFocus()) pause(); }, 0);
-      });
     })();
     (function () {
       var skills = document.querySelectorAll("ul.skills details");
