@@ -167,3 +167,9 @@ Für eine Mod-Karte bräuchte die Website wohl einen Abschnitt "Mods" neben "Jak
 
 1. **Kategorie-Labels (Documented / Measured) auf der Startseite** (2026-12-01, Vorschlag aus den zwei Textreviews, nicht entschieden, nicht gebaut).
 2. **Sessionzahlen 2.455 (Case #002) und 2.497 (Case #003) abgleichen** (2026-12-01, Textprüfung: aus den Seiten nicht klärbar; #002 zählt ohne Helfer-Agenten, #003 "main sessions"; nichts geändert).
+
+## L. Empfohlene Skills (2026-12-01)
+
+1. **Favoriten-Zeichen auch in llms.txt und auf den Skill-Seiten** (2026-12-01, Session "Empfohlene Skills · part 3", offen gelassen, nicht entschieden; gebaut ist nur die Skills-Karte).
+2. **"the Claude Code desktop app" in vorhandenen Seitentexten ohne "the"** (2026-12-01, "Empfohlene Skills · part 2", angeboten, nicht beauftragt; Grep: 21 Zeilen in 9 Dateien unter public).
+3. **Doppelfrage-Schutz: Skill-Namen überspringen, wenn eine Box 3 oder mehr Skills aufzählt** (2026-12-01, /retro in "part 3", nicht gewählt).
