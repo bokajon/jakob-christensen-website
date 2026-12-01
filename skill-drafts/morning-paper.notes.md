@@ -27,8 +27,9 @@ Generalised from the private skill `briefing` (Jakob, 2026-12-01: "Ja, Entwurf b
 
 ## Not checked
 
-- First-run question with a user answering it, writing the settings file to the home folder, the PowerShell policy-flag path.
-- The skill text as changed after the probe run has not been run by a session again.
+- First-run question with a user answering it and writing the settings file to the home folder.
+- The two lines changed after the second probe run (folders outside the roots, submodules) have not been run by a session.
+- No comparison with a run without the skill.
 - macOS, Linux, other agent tools.
 - Name collisions for "morning-paper" beyond the skills.sh search and a few web searches.
 - No review, no test round, no ZIP, no page card.
@@ -39,4 +40,13 @@ Generalised from the private skill `briefing` (Jakob, 2026-12-01: "Ja, Entwurf b
 - Built: data rule at the top plus no secrets in the report; consent before writing the settings file; one page of before_uuid only and a fourth block Unclear; policy flag only when execution is blocked; fenced code and + list markers; worktrees whose main checkout is outside the roots; exclude applied to worktrees; core.fsmonitor off, inherited GIT_ variables cleared; git failures named; wording 'commits on no remote branch'; leftover-copy heuristic removed; marked entries shown for old lists too.
 - Rejected: checkbox regex and broken sort code (paste damage, the file is correct); $HOME replacement; @{upstream}..HEAD (misses branches without upstream); total session count (the skill never asked for one); junction blocking; renaming; dropping marker, extras and the 21-day rule.
 - Confirmed from the tool schemas: list_events takes only session_id, limit and before_uuid (no filter, no size limit); list_sessions returns no total.
-- Not run: the changed skill text by a session; token cost still not measured.
+- Not run at that point: the changed skill text by a session; token cost not measured (both done in the second probe run below).
+
+## Second probe run (2026-12-01)
+
+- A fresh Sonnet subagent (effort medium) ran the skill as of 86dad58 with a filled settings file: report written, 100 rows returned (limit reached), 20 sessions read, none unreadable, 1 list_sessions and 23 list_events calls, 107 s.
+- Tokens, source: the per-request `usage` fields in the subagent's transcript. Context grew from 75,137 (before the first list call) to 142,396 (before writing the report): about 67k tokens for the session list, 20 session endings, scheduled tasks and usage, including the agent's own output in those requests. About 26.5k of it came with the list and extras step, about 40.8k with the session reading. Whole run: 143,585 cache write, 696,415 cache read, 13,735 output. The starting context of about 63k belongs to the subagent harness. One run on one machine.
+- Report checked against the sources: session counts and read set, list and git numbers and spot-checked session endings matched. One claim was wrong: a folder that is only a junction to a scanned project was reported as unchecked. Fixed: resolve such a folder with git before naming it (git 2.55 prints the target's git folder for a junction; the new instruction itself has not been run by a session).
+- Observed, not changed: the report was long (11 entries under unfinished work) although the skill asks for a short one. Whether the scope was announced before reading cannot be seen in a subagent. In the one run the 20th session to read sat at row 65, so a list limit below 100 is not safe.
+- Script on a fixture: `exclude` on a linked worktree works (PowerShell 7 and Windows PowerShell 5.1); a changed submodule shows as an uncommitted path of its parent; a root pointing into a submodule is checked. Commits only a submodule holds are probably not counted (reasoned, not tested), now named under "Not checked" in the report.
+- Windows PowerShell 5.1 with default execution policy blocked the script; with `-ExecutionPolicy Bypass` it ran.

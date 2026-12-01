@@ -54,7 +54,7 @@ Default scope: not archived, not running, not marked finished by the user (a che
 
 Call `list_sessions` once with `limit: 100` (500 when the user asked for a wider scope); it returns the most recently active sessions first. Before reading, say how many sessions are in scope and how many returned rows are left out. When the limit was reached, add that older sessions were not listed.
 
-Compare the working folder of each session in scope with `roots`. A project outside all roots has no list or git check: name it in the report and offer to add it.
+Compare the working folder of each session in scope with `roots`. For each folder that lies outside all of them, run `git -C "<folder>" rev-parse --path-format=absolute --git-common-dir` first: it follows links and worktrees, and a result under a root means the project is already covered. Only what is still outside has no list or git check: name it in the report and offer to add it.
 
 Read each ending with `list_events` and `limit: 8`, in parallel batches of 10. What counts is the last text the assistant wrote: `[result]` lines and tool-call lines such as `(called Bash)` do not. When none shows, read once more with `limit: 20`. Page back with `before_uuid` at most once; if there is still no such text, the session goes into block 4. A session whose read fails is named as unreadable.
 
@@ -83,6 +83,6 @@ Short, in this order:
 4. **Open items per project:** each list as a link with its full path, its counts and at most three entries in plain words, flagged ones first. A list not changed for 21 days or more gets only its link, counts and date, plus its flagged entries.
 5. **Only on this machine:** commits on no remote branch (as last known, nothing is fetched), uncommitted paths, stashes, commits on a detached HEAD and repositories without a remote.
 6. **Scheduled tasks and usage.**
-7. **Not checked:** settled sessions as a count (their basis on request), sessions outside the scope, sessions the tools do not list (cloud, command line, editor), project folders outside the roots, remote state (no fetch), skipped or missing folders.
+7. **Not checked:** settled sessions as a count (their basis on request), sessions outside the scope, sessions the tools do not list (cloud, command line, editor), project folders outside the roots, remote state (no fetch), submodules inside a project, skipped or missing folders.
 
 End with at most one suggested next step.
