@@ -162,3 +162,8 @@ Für eine Mod-Karte bräuchte die Website wohl einen Abschnitt "Mods" neben "Jak
 ## J. Aufräumen (2026-11-29)
 
 1. **sweep: Zeile "Temp\claude" kann auf DELETE fallen** (2026-11-29, Session "Aufräum-Skill · part 1 · Plan", korrigiert nach dem Probelauf von part 2, vorgeschlagen, nicht entschieden): `sweep.ps1` legt D:\Temp\claude zuerst über die Liste der TEMP-Ordner an (Zeile 517-521, 24 h, nur zeigen, weil nicht auf C:); im Probelauf 2026-11-29 stand die Zeile deshalb auf SHOW ONLY. Zeigt TEMP beim Aufruf nicht auf D:\Temp, greift stattdessen Zeile 541 (72 h, alle Laufwerke) und die Zeile steht auf DELETE; dort lagen 16 Bild- und Mediendateien älter als 3 Tage. Geprüft 2026-11-29: dein gespeicherter TEMP-Wert (Benutzer, Registry) ist D:Temp, also bleibt die Zeile bei normalem Aufruf SHOW ONLY; DELETE nur bei TEMP auf C: (z. B. System-TEMP C:WINDOWSTEMP). Niedrige Priorität. Vorschlag: Zeile 541 ohne Löschen oder Mediendateien ausnehmen.
+
+## K. Website-Textprüfung (2026-12-01)
+
+1. **Kategorie-Labels (Documented / Measured) auf der Startseite** (2026-12-01, Vorschlag aus den zwei Textreviews, nicht entschieden, nicht gebaut).
+2. **Sessionzahlen 2.455 (Case #002) und 2.497 (Case #003) abgleichen** (2026-12-01, Textprüfung: aus den Seiten nicht klärbar; #002 zählt ohne Helfer-Agenten, #003 "main sessions"; nichts geändert).
