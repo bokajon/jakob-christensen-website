@@ -162,3 +162,7 @@ Für eine Mod-Karte bräuchte die Website wohl einen Abschnitt "Mods" neben "Jak
 ## J. Aufräumen (2026-11-29)
 
 1. **sweep: Zeile "Temp\claude" kann auf DELETE fallen** (2026-11-29, Session "Aufräum-Skill · part 1 · Plan", korrigiert nach dem Probelauf von part 2, vorgeschlagen, nicht entschieden): `sweep.ps1` legt D:\Temp\claude zuerst über die Liste der TEMP-Ordner an (Zeile 517-521, 24 h, nur zeigen, weil nicht auf C:); im Probelauf 2026-11-29 stand die Zeile deshalb auf SHOW ONLY. Zeigt TEMP beim Aufruf nicht auf D:\Temp, greift stattdessen Zeile 541 (72 h, alle Laufwerke) und die Zeile steht auf DELETE; dort lagen 16 Bild- und Mediendateien älter als 3 Tage. Geprüft 2026-11-29: dein gespeicherter TEMP-Wert (Benutzer, Registry) ist D:Temp, also bleibt die Zeile bei normalem Aufruf SHOW ONLY; DELETE nur bei TEMP auf C: (z. B. System-TEMP C:WINDOWSTEMP). Niedrige Priorität. Vorschlag: Zeile 541 ohne Löschen oder Mediendateien ausnehmen.
+
+## K. Google-Indexierung (2026-12-01)
+
+- 2026-12-01, Session "jakobchristensen.com Google-Indexierung": in ein paar Tagen in der Search Console nachsehen, ob die Cases #002-#004 indexiert sind (beantragt am 2026-12-01) und ob die neu eingereichte Sitemap gelesen wurde (zuletzt 26.11., 21 Seiten, live 29).
