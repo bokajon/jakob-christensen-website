@@ -42,6 +42,8 @@
     .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); color: var(--fg); font: inherit; text-decoration:none; cursor: pointer; }
     .btn:hover, .btn:focus-visible { border-color: var(--accent); }
     .rules li + li, .open li + li { margin-top: .35rem; }
+    .rules .why { display: block; margin-top: .15rem; font-size: .85rem; color: var(--muted); text-wrap: pretty; }
+    .rules li:has(.why) { margin-bottom: .8rem; }
     .src { font-size: .9rem; color: var(--muted); }
     footer { max-width:52rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size:.9rem; }
     .skills { font-size: .9rem; margin: 0 0 1.5rem; }
@@ -188,11 +190,11 @@ footer{text-align:right}
   <script>
     (function () {
       function list(id) {
-        return Array.prototype.map.call(document.querySelectorAll("#" + id + " li"), function (li, i) { return (i + 1) + ". " + li.textContent.replace(/\u00a0/g, " ").trim(); }).join("\n");
+        return Array.prototype.map.call(document.querySelectorAll("#" + id + " li"), function (li, i) { return (i + 1) + ". " + (li.querySelector(".r") || li).textContent.replace(/\u00a0/g, " ").trim(); }).join("\n");
       }
       /* Firefox ignores text-wrap: pretty: keep the last two words of each text block together so no line holds a single word */
       function noOrphans() {
-        Array.prototype.forEach.call(document.querySelectorAll("main li, main p, main td, main summary"), function (el) {
+        Array.prototype.forEach.call(document.querySelectorAll("main li, main p, main td, main summary, main .r"), function (el) {
           var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null;
           while ((n = w.nextNode())) { if (n.nodeValue.trim() && !(n.parentNode.closest && n.parentNode.closest("pre"))) last = n; }
           if (!last) return;

@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>7 Rules + 7 Habits to reduce Agent Usage | Jakob Christensen</title>
-  <meta name="description" content="Where one Claude Code session's usage went, measured from its own transcripts, and rules for using fewer tokens with AI agents.">
+  <meta name="description" content="Rules and habits from my own use of Claude Code for using fewer tokens with AI agents, each with its reason.">
   <link rel="canonical" href="https://jakobchristensen.com/case-files/a-study-in-tokens/">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121110">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://jakobchristensen.com/case-files/a-study-in-tokens/">
   <meta property="og:title" content="7 Rules + 7 Habits to reduce Agent Usage">
-  <meta property="og:description" content="Where one Claude Code session's usage went, and rules for using less.">
+  <meta property="og:description" content="Rules and habits for using less of your Claude Code limit, each with its reason.">
   <meta property="og:image" content="https://jakobchristensen.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"7 Rules + 7 Habits to reduce Agent Usage","description":"Where one Claude Code session's usage went, and rules for using less.","datePublished":"2026-11-27","url":"https://jakobchristensen.com/case-files/a-study-in-tokens/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"7 Rules + 7 Habits to reduce Agent Usage","description":"Rules and habits for using less of your Claude Code limit, each with its reason.","datePublished":"2026-11-27","url":"https://jakobchristensen.com/case-files/a-study-in-tokens/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     * { box-sizing: border-box; }
@@ -42,6 +42,8 @@
     .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); color: var(--fg); font: inherit; text-decoration:none; cursor: pointer; }
     .btn:hover, .btn:focus-visible { border-color: var(--accent); }
     .rules li + li, .open li + li { margin-top: .35rem; }
+    .rules .why { display: block; margin-top: .15rem; font-size: .85rem; color: var(--muted); text-wrap: pretty; }
+    .rules li:has(.why) { margin-bottom: .8rem; }
     .src { font-size: .9rem; color: var(--muted); }
     footer { max-width:52rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size:.9rem; }
     .skills { font-size: .9rem; margin: 0 0 1.5rem; }
@@ -58,7 +60,7 @@
     .formula .label { display: block; margin-bottom: .35rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
     @media (min-width: 52rem) { .formula, .formula small { white-space: nowrap; } } /* desktop: main and side sentence each on one line (Jakob, 2026-12-01); keep the main sentence under about 69 characters and the side sentence under about 115 */
     .fig { margin: 1rem 0 1.5rem; padding: 0; }
-    .fig h3 { margin-top: 1rem; }
+    .fig h4 { font-size: .9rem; margin: 1rem 0 .25rem; }
     .bar { display: flex; height: 1.6rem; border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; margin: .4rem 0 .5rem; }
     .bar span { display: block; height: 100%; }
     .s1 { background: var(--accent); } .s2 { background: var(--fg); } .s3 { background: var(--muted); }
@@ -66,13 +68,6 @@
     .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: .15rem; margin-right: .35rem; vertical-align: -.05rem; border: 1px solid var(--border); }
     .sw.s0 { background: var(--bg); }
     .cap, .fine { color: var(--muted); font-size: .85rem; margin: .4rem 0 0; }
-    .fixes { display: grid; grid-template-columns: 1fr; gap: .75rem; margin: .75rem 0; }
-    @media (min-width: 40rem) { .fixes { grid-template-columns: 1fr 1fr; } }
-    .fix { border: 1px solid var(--border); border-radius: .6rem; padding: .8rem 1rem; background: var(--surface); }
-    .fix .n { display: block; font-size: 1.8rem; font-weight: 700; line-height: 1; color: var(--accent); }
-    .fix h3 { margin: .3rem 0 .3rem; text-wrap: pretty; }
-    .fix p { margin: 0 0 .4rem; }
-    .fix .skill { color: var(--muted); font-size: .85rem; margin: .4rem 0 0; }
     /* Collapsed chapters form one list: a line above and below, one shared line between neighbours, no gaps. */
     details:not(.terms) { margin: 1.5rem 0 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     details:not(.terms) + details:not(.terms) { margin-top: 0; border-top: 0; }
@@ -100,53 +95,32 @@ footer{text-align:right}
       <a href="#" id="readrules">Read the agent rules (MD)</a>
     </p>
     <ol class="rules" id="orders">
-      <li>When you start a helper agent, set its model explicitly: Haiku for search and reading, Sonnet at medium effort for building from a clear brief, the top model only for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context.</li>
-      <li>Search first. Use helpers only for the gaps, and have them report paths and line numbers.</li>
-      <li>When I tell you the context is large (about 150k tokens, shown by /context or the status line), or when a long task reaches a natural break, write a handoff file (a short summary of the state) and suggest continuing in a fresh session.</li>
-      <li>Never poll. Run long commands in the background, end the turn, and let the notification wake the session (Claude Code wakes the session when a background command finishes).</li>
-      <li>Run only the tests that cover the changed files (for example `vitest related --run &lt;files&gt;`), and the project's full test and lint run before merging. Write long output to a log file and read only the relevant lines (grep), not the whole file.</li>
-      <li>When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.</li>
-      <li>If you run several sessions on one repository at the same time, give each its own worktree and branch (`claude --worktree &lt;name&gt;`), and merge one branch at a time into the main branch.</li>
+      <li><span class="r">When you start a helper agent, set its model explicitly: Haiku for search and reading, Sonnet at medium effort for building from a clear brief, the top model only for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context.</span><span class="why">Why: Each helper runs on its own model, so a big one costs on every request it makes. Example: Opus helpers took 36 % of one long session.</span><span class="why">Skill: <a href="/skills/cheap-agents/">/cheap-agents</a> decides whether a helper is worth starting and picks the cheapest model that does its job.</span></li>
+      <li><span class="r">Search first. Use helpers only for the gaps, and have them report paths and line numbers.</span><span class="why">Why: Every helper adds requests of its own. Example: 91 helpers made 83 % of one long session's usage.</span></li>
+      <li><span class="r">When I tell you the context is large (about 150k tokens, shown by /context or the status line), or when a long task reaches a natural break, write a handoff file (a short summary of the state) and suggest continuing in a fresh session.</span><span class="why">Why: Each request costs more the longer the conversation is. Example: in one long session, half of all requests carried over 132k tokens.</span><span class="why">Skill: <a href="/skills/fresh/">/fresh</a> notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener">/handoff</a>.</span></li>
+      <li><span class="r">Never poll. Run long commands in the background, end the turn, and let the notification wake the session (Claude Code wakes the session when a background command finishes).</span><span class="why">Why: Each "is it done yet?" is a new request with the whole conversation. Over seven weeks a hook of mine would have blocked 1,194 of my 75,680 shell commands (1.6 %), some probably harmless.</span></li>
+      <li><span class="r">Run only the tests that cover the changed files (for example `vitest related --run &lt;files&gt;`), and the project's full test and lint run before merging. Write long output to a log file and read only the relevant lines (grep), not the whole file.</span><span class="why">Why: Whatever the agent reads stays in the conversation and is sent again with every later request.</span></li>
+      <li><span class="r">When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.</span><span class="why">Why: Images are large, and once too many pile up Claude Code drops the oldest and reprocesses the rest without cache.</span><span class="why">Skill: <a href="/skills/measure-ui/">/measure-ui</a> checks a page's layout with measured element sizes and positions instead of screenshots.</span></li>
+      <li><span class="r">If you run several sessions on one repository at the same time, give each its own worktree and branch (`claude --worktree &lt;name&gt;`), and merge one branch at a time into the main branch.</span><span class="why">Why: Parallel sessions in one repository break each other's work, and repairs cost requests.</span><span class="why">Skill: <a href="/skills/lanes/">/lanes</a> gives each parallel session its own worktree and branch.</span></li>
     </ol>
     <h2>Habits for you (an agent cannot do these)</h2>
     <ol class="rules" id="habits">
-      <li>Pick model and effort at the start. A model switch loses the cache. An effort change does not on Fable 5.1 and later, Opus 5.5, Sonnet 5.5 and Haiku 5.5.</li>
-      <li>Give each package of a multi-package task its own fresh session.</li>
-      <li>After a break longer than the cache lifetime (<a href="#fix-3">see 3 under "Why the rules work"</a>) on a large context, start fresh from a handoff file. What counts as large is your call; I use about 100k tokens.</li>
-      <li>Compact (summarise the conversation) at natural breaks while the cache is warm, never right after a long pause. Use /rewind to drop a dead end, /clear for an empty conversation.</li>
-      <li>Keep always-loaded rule files short: an index that is always loaded, topic files read when the topic comes up.</li>
-      <li>Turn off MCP servers you do not use (connections to external tools; <a href="#fix-5">see 5 under "Why the rules work"</a>). With tool search, the default on supported models, they cost little; without it every tool definition goes out with each request.</li>
-      <li>Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only).</li>
+      <li><span class="r">Pick model and effort at the start. A model switch loses the cache. An effort change does not on Fable 5.1 and later, Opus 5.5, Sonnet 5.5 and Haiku 5.5.</span></li>
+      <li><span class="r">Give each package of a multi-package task its own fresh session.</span><span class="why">Why: A new package rarely needs the old conversation, but every request would carry it along.</span></li>
+      <li><span class="r">After a break longer than the cache lifetime on a large context, start fresh from a handoff file. What counts as large is your call; I use about 100k tokens.</span><span class="why">Why: On a subscription the main cache lasts one hour; helpers and compaction get five minutes. After a longer pause the whole context is written again, at the higher write price.</span><span class="why">Skill: <a href="/skills/fresh/">/fresh</a> also resumes work from a handoff file after a long pause.</span></li>
+      <li><span class="r">Compact (summarise the conversation) at natural breaks while the cache is warm, never right after a long pause. Use /rewind to drop a dead end, /clear for an empty conversation.</span><span class="why">Why: Compacting reads the whole conversation: cheap while the cache is warm, full price once it has expired.</span></li>
+      <li><span class="r">Keep always-loaded rule files short: an index that is always loaded, topic files read when the topic comes up.</span><span class="why">Why: Every line of an always-loaded file goes out with every request.</span></li>
+      <li><span class="r">Turn off MCP servers you do not use (connections to external tools). With tool search, the default on supported models, they cost little; without it every tool definition goes out with each request.</span></li>
+      <li><span class="r">Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only).</span><span class="why">Why: A low rate means context is being written again instead of read from the cache, which costs more.</span></li>
     </ol>
 
-    <figure class="fig">
-      <h2>Where that session's usage went</h2>
-      <h3>By agent</h3>
-      <div class="bar" role="img" aria-label="Helpers on Sonnet (73) 47.2 %, helpers on Opus (15) 36.0 %, main conversation on Opus 16.8 %"><span class="s1" style="width:47.2%"></span><span class="s2" style="width:36%"></span><span class="s3" style="width:16.8%"></span></div>
-      <ul class="legend"><li><i class="sw s1"></i>Helpers on Sonnet (73) 47.2 %</li><li><i class="sw s2"></i>Helpers on Opus (15) 36.0 %</li><li><i class="sw s3"></i>Main conversation (Opus) 16.8 %</li><li><i class="sw s0"></i>Helpers on Haiku (3) &lt; 0.1 %</li></ul>
-      <h3>By token type</h3>
-      <div class="bar" role="img" aria-label="Cache reads 41.6 %, cache writes 35.1 %, output 23.3 %"><span class="s1" style="width:41.6%"></span><span class="s2" style="width:35.1%"></span><span class="s3" style="width:23.3%"></span></div>
-      <ul class="legend"><li><i class="sw s1"></i>Cache reads 41.6 %</li><li><i class="sw s2"></i>Cache writes 35.1 %</li><li><i class="sw s3"></i>Output 23.3 %</li><li><i class="sw s0"></i>Input 0.0 %</li></ul>
-      <figcaption class="cap">Estimated at API list prices, not what the subscription counted.</figcaption>
-    </figure>
-
-    <h2>Why the rules work</h2>
-    <div class="fixes">
-      <article class="fix" id="fix-1"><span class="n">1</span><h3>Use the smallest model that does the job.</h3><p>Every helper runs on its own model with its own context. Helpers on Opus took 36 % of my session; I did not check how much of that was searching a smaller model could do.</p><p class="skill">Skill: <a href="/skills/cheap-agents/">/cheap-agents</a> decides whether a helper is worth starting and picks the cheapest model that does its job.</p></article>
-      <article class="fix" id="fix-2"><span class="n">2</span><h3>Start fresh before a session gets long.</h3><p>Each request costs more the longer the conversation is. In my session, half of all requests sent over 132k tokens (the median).</p><p class="skill">Skill: <a href="/skills/fresh/">/fresh</a> notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener">/handoff</a>.</p></article>
-      <article class="fix" id="fix-3"><span class="n">3</span><h3>Don't come back to a cold cache.</h3><p>On a subscription the main cache lasts one hour; helpers and compaction get five minutes. After a longer pause the whole context is written again, at the higher write price.</p><p class="skill">Skill: <a href="/skills/fresh/">/fresh</a> also resumes work from a handoff file after a long pause.</p></article>
-      <article class="fix" id="fix-4"><span class="n">4</span><h3>Never poll.</h3><p>Each "is it done yet?" is a new request with the whole conversation. Over seven weeks a hook of mine would have blocked 1,194 of my 75,680 shell commands (1.6 %), some probably harmless.</p></article>
-      <article class="fix" id="fix-5"><span class="n">5</span><h3>Load less into every request.</h3><p>Every line of an always-loaded file goes out with every request: CLAUDE.md here and in the folders above, rule files without a paths filter, the first 200 lines or 25 KB of MEMORY.md. Codex caps its AGENTS.md chain with a size limit (<code>project_doc_max_bytes</code>); Antigravity at 24,000 bytes per rule file and 20,000 tokens for all always-on rules.</p></article>
-      <article class="fix" id="fix-6"><span class="n">6</span><h3>Measure layouts instead of screenshotting them.</h3><p>Images are large, and once too many pile up Claude Code drops the oldest and reprocesses the rest without cache.</p><p class="skill">Skill: <a href="/skills/measure-ui/">/measure-ui</a> checks a page's layout with measured element sizes and positions instead of screenshots.</p></article>
-      <article class="fix" id="fix-7"><span class="n">7</span><h3>Fewer parallel agents, each in its own lane.</h3><p>91 helpers made 83 % of my session; I did not test whether fewer would have done. Parallel sessions in one repository also break each other's work, and repairs cost requests.</p><p class="skill">Skills: <a href="/skills/lanes/">/lanes</a> gives each parallel session its own worktree and branch; <a href="/skills/cheap-agents/">/cheap-agents</a> keeps the number and size of helpers down.</p></article>
-    </div>
 
     <details>
       <summary>Claims checked</summary>
     <div class="tw"><table class="wide">
       <thead><tr><th>Claim</th><th>Documented or measured</th></tr></thead>
       <tbody>
-        <tr><td>Helper agents save usage.</td><td>Each helper has its own context. In my session, 91 helpers made 83 % of the usage. Whether the same work without them would have cost less was not measured.</td></tr>
+        <tr><td>Helper agents save usage.</td><td>Each helper has its own context. Example: 91 helpers made 83 % of one long session's usage. Whether the same work without them would have cost less was not measured.</td></tr>
         <tr><td>/compact always&nbsp;saves.</td><td>It reads the whole conversation: cheap while the cache is warm, full price once it expired.</td></tr>
         <tr><td>Changing effort costs the cache.</td><td>Not on Fable 5.1 and later, Opus 5.5, Sonnet 5.5 and Haiku 5.5. A model switch does.</td></tr>
         <tr><td>More rules make a better agent.</td><td>Every line of an always-loaded file is sent with every request.</td></tr>
@@ -173,7 +147,7 @@ footer{text-align:right}
 
       <h3>Summary</h3>
       <ul>
-        <li>Of all my Claude Code usage in the 7 days before this session ended, the session alone made up an estimated 32.4 %. Each token is counted at what it would cost through the paid API (the API list price per model).</li>
+        <li>One long session is the example measured here. Of all my Claude Code usage in the 7 days before it ended, it alone made up an estimated 32.4 %. Each token is counted at what it would cost through the paid API (the API list price per model).</li>
       </ul>
 
       <h3>Measurements</h3>
@@ -188,9 +162,21 @@ footer{text-align:right}
       <p>The session ran from 2026-11-20 14:41 to 2026-11-21 20:05 UTC. All numbers are estimated from its local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects, one per conversation and per helper agent). Each token is counted at its API list price per model; shares are not amounts paid. Claude Code writes some requests into the transcript more than once; each was counted only once. Writing to the cache costs more when the cache is kept for one hour than for five minutes; I priced each write by the kind the transcript records. Input is 0.0 % because nearly all input was served from or written to the cache.</p>
       <p>The 100k and 150k token marks are working values, not documented limits: 100k is my rule of thumb for "long", 150k the point to switch.</p>
 
+    <figure class="fig">
+      <h3>Where that session's usage went</h3>
+      <h4>By agent</h4>
+      <div class="bar" role="img" aria-label="Helpers on Sonnet (73) 47.2 %, helpers on Opus (15) 36.0 %, main conversation on Opus 16.8 %"><span class="s1" style="width:47.2%"></span><span class="s2" style="width:36%"></span><span class="s3" style="width:16.8%"></span></div>
+      <ul class="legend"><li><i class="sw s1"></i>Helpers on Sonnet (73) 47.2 %</li><li><i class="sw s2"></i>Helpers on Opus (15) 36.0 %</li><li><i class="sw s3"></i>Main conversation (Opus) 16.8 %</li><li><i class="sw s0"></i>Helpers on Haiku (3) &lt; 0.1 %</li></ul>
+      <h4>By token type</h4>
+      <div class="bar" role="img" aria-label="Cache reads 41.6 %, cache writes 35.1 %, output 23.3 %"><span class="s1" style="width:41.6%"></span><span class="s2" style="width:35.1%"></span><span class="s3" style="width:23.3%"></span></div>
+      <ul class="legend"><li><i class="sw s1"></i>Cache reads 41.6 %</li><li><i class="sw s2"></i>Cache writes 35.1 %</li><li><i class="sw s3"></i>Output 23.3 %</li><li><i class="sw s0"></i>Input 0.0 %</li></ul>
+      <figcaption class="cap">Estimated at API list prices, not what the subscription counted.</figcaption>
+    </figure>
+
       <h3>Notes</h3>
       <ul class="notes">
         <li>Polling: the hook is a small script Claude Code runs before each shell command; it is not published. It blocks waiting loops and single waits over five seconds. It ran over my transcripts from 2026-10-07 to 2026-11-27; I did not review its hits one by one. Signs of polling are foreground sleep loops and turns that only say "still waiting". Not measured in this session.</li>
+        <li>Always loaded: CLAUDE.md here and in the folders above, rule files without a <code>paths</code> filter, the first 200 lines or 25 KB of MEMORY.md. Codex caps its AGENTS.md chain with a size limit (<code>project_doc_max_bytes</code>); Antigravity at 24,000 bytes per rule file and 20,000 tokens for all always-on rules.</li>
         <li>Loaded only when needed: CLAUDE.md files in subfolders, rule files with a <code>paths</code> filter, memory topic files. MCP tools (tools from external connectors) are by default loaded only when a task needs them, so toggling a server mid-session keeps the cache; with preloaded tools it does not. Plugin skills, commands, agents and hooks never invalidate the cache. CLAUDE.md files are instruction files Claude Code loads at the start of every session; MEMORY.md is the index of the memory folder.</li>
         <li>A skill is a file of instructions that Claude Code follows when a task fits it, or when you type its name (for example /fresh).</li>
       </ul>
@@ -199,7 +185,7 @@ footer{text-align:right}
       <ul class="open">
         <li>Only one session was measured, as an example. The rules come from experience across many sessions, not from this measurement.</li>
         <li>All shares on this page are estimates at API prices, not what the subscription limit counted. Anthropic does not document how the limit weighs each kind of token, and my 7 days do not line up with the week of the subscription's weekly limit. So the 32.4 % does not say how much of my weekly limit the session used.</li>
-        <li>The fixes are sorted by how much I think each one matters, not by measurement. I did not measure how much the rules save: that would need the same work done twice, with and without them.</li>
+        <li>I did not measure how much the rules save: that would need the same work done twice, with and without them.</li>
       </ul>
     </details>
 
@@ -228,11 +214,11 @@ footer{text-align:right}
   <script>
     (function () {
       function list(id) {
-        return Array.prototype.map.call(document.querySelectorAll("#" + id + " li"), function (li, i) { return (i + 1) + ". " + li.textContent.replace(/\u00a0/g, " ").trim(); }).join("\n");
+        return Array.prototype.map.call(document.querySelectorAll("#" + id + " li"), function (li, i) { return (i + 1) + ". " + (li.querySelector(".r") || li).textContent.replace(/\u00a0/g, " ").trim(); }).join("\n");
       }
       /* Firefox ignores text-wrap: pretty: keep the last two words of each text block together so no line holds a single word */
       function noOrphans() {
-        Array.prototype.forEach.call(document.querySelectorAll("main li, main p, main td, main summary"), function (el) {
+        Array.prototype.forEach.call(document.querySelectorAll("main li, main p, main td, main summary, main .r"), function (el) {
           var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null;
           while ((n = w.nextNode())) { if (n.nodeValue.trim() && !(n.parentNode.closest && n.parentNode.closest("pre"))) last = n; }
           if (!last) return;
