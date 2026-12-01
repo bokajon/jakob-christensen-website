@@ -6,7 +6,7 @@
 
 Many Claude Code crashes came when Windows ran short of memory it can promise.
 
-Rule of thumb: **Crashes come from what sessions leave running, not the sessions.** Dev servers, test workers and browsers that nobody stopped filled the memory Windows can promise.
+Rule of thumb: **Crashes came from what sessions left running, not from the sessions.** Dev servers, test workers and browsers that nobody stopped filled the memory Windows can promise.
 
 **Terms**
 

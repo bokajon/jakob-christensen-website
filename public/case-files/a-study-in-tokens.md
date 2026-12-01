@@ -6,7 +6,7 @@
 
 Claude Code eats a subscription limit fast, and most of it goes to a handful of habits.
 
-Rule of thumb: **Usage ≈ number of messages × average conversation length**, because every message re-reads the whole conversation.
+Rule of thumb: **Usage ≈ number of requests × average conversation length**, because every request re-reads the whole conversation.
 
 **Terms**
 

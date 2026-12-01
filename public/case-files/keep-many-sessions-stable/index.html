@@ -11,13 +11,13 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://jakobchristensen.com/case-files/keep-many-sessions-stable/">
   <meta property="og:title" content="8 Rules to keep many Agent Sessions stable">
-  <meta property="og:description" content="Crashes come from what sessions leave running, not the sessions. Rules for your agent.">
+  <meta property="og:description" content="Crashes came from what sessions left running, not from the sessions. Rules for your agent.">
   <meta property="og:image" content="https://jakobchristensen.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"8 Rules to keep many Agent Sessions stable","description":"Crashes come from what sessions leave running, not the sessions. Rules for your agent.","datePublished":"2026-11-29","url":"https://jakobchristensen.com/case-files/keep-many-sessions-stable/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"8 Rules to keep many Agent Sessions stable","description":"Crashes came from what sessions left running, not from the sessions. Rules for your agent.","datePublished":"2026-11-29","url":"https://jakobchristensen.com/case-files/keep-many-sessions-stable/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     * { box-sizing: border-box; }
@@ -93,7 +93,7 @@ footer{text-align:right}
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/am-i-done/">/am-i-done</a></p>
 
     <p>Many Claude Code crashes came when Windows ran short of memory it can promise.</p>
-    <p class="formula"><span class="label">Rule of thumb</span>Crashes come from what sessions leave running, not the sessions.<small>Dev servers, test workers and browsers that nobody stopped filled the memory Windows can promise.</small></p>
+    <p class="formula"><span class="label">Rule of thumb</span>Crashes came from what sessions left running, not from the sessions.<small>Dev servers, test workers and browsers that nobody stopped filled the memory Windows can promise.</small></p>
     <details class="terms"><summary>Terms (12)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Parallel sessions</dt><dd>several sessions open at the same time, usually each in its own worktree.</dd></div><div><dt>Worktree</dt><dd>a second folder of the same repository with its own branch, so parallel sessions do not collide.</dd></div><div><dt>Dev server</dt><dd>a program that serves your project locally while you work on it, for example Vite.</dd></div><div><dt>Test worker</dt><dd>a process that runs part of a test suite; a suite usually starts several at once.</dd></div><div><dt>Headless browser</dt><dd>a browser without a window that scripts and checks start in the background.</dd></div><div><dt>Commit limit</dt><dd>the most memory Windows can promise to programs: RAM plus the page file.</dd></div><div><dt>Page file</dt><dd>disk space that adds to the memory Windows can promise.</dd></div><div><dt>Port</dt><dd>the number a local server listens on, such as 5173.</dd></div><div><dt>File watcher</dt><dd>the part of a dev server that notices changed files and reloads.</dd></div><div><dt>Integration</dt><dd>merging a finished branch into main after a full check.</dd></div><div><dt>Event 2004</dt><dd>the Windows warning "low virtual memory condition"; it names the three programs holding the most memory.</dd></div></dl></details>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>

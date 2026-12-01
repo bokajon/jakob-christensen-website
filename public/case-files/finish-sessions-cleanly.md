@@ -4,9 +4,9 @@
 
 **Relevant skills:** [/strays](https://jakobchristensen.com/skills/strays/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/case-closed](https://jakobchristensen.com/skills/case-closed/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/lanes](https://jakobchristensen.com/skills/lanes/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/), [/attic](https://jakobchristensen.com/skills/attic/)
 
-A session ends when I archive the chat, not when its work has landed.
+Archiving a chat does not mean its work has landed.
 
-Rule of thumb: **Done means committed, merged, pushed, and nothing left waiting.** All four count. An agent that says "done" after the first one leaves the rest for you to find later.
+Rule of thumb: **Done means committed, merged, pushed where you push, and nothing left waiting.** All four count. An agent that says "done" after the first one leaves the rest for you to find later.
 
 **Terms**
 
