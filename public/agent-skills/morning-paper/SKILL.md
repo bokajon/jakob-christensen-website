@@ -85,4 +85,4 @@ Short, in this order:
 6. **Scheduled tasks and usage.**
 7. **Not checked:** settled sessions as a count (their basis on request), sessions outside the scope, sessions the tools do not list (cloud, command line, editor), project folders outside the roots, remote state (no fetch), submodules inside a project, skipped or missing folders.
 
-End with at most one suggested next step.
+End with at most one suggested next step; when step 2 found no list, that ending is its question about the file names.

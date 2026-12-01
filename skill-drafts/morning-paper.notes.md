@@ -58,3 +58,12 @@ Generalised from the private skill `briefing` (Jakob, 2026-12-01: "Ja, Entwurf b
 - Not run before release: the test round with a baseline (checklist section 7) and a second outside review.
 - Card token figure (about 67,000 for the session part) comes from the second probe run, measured on the text before the blind-read fixes.
 - The private skill was not synced.
+
+## Third probe run (2026-12-01, published text)
+
+- A fresh Sonnet subagent (effort medium) ran the published skill as of ae220c6, with no settings file and nobody to answer: it scanned the suggested folder, saved nothing, announced the scope before reading, read 20 sessions (1 list_sessions and 21 list_events calls), resolved the session folders outside the roots with git, found no list, finished the report and ended with the list-file question. About 112 s.
+- Session part measured from the transcript's usage fields: context 77,565 before the list call, 144,635 before the report, 67,070 tokens. The card figure (about 67,000) stays.
+- Seen: on zero lists the text asked for two different endings (the list-file question and one next step); the run merged them. Fixed in one sentence under Report; that sentence has not been run by a session.
+- Observed, not changed: the report stays long under unfinished work.
+- Not exercised in this run: a settings file, a failing script, a user who answers.
+- The private skill was synced after this run.
