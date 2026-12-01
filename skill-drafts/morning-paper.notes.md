@@ -32,3 +32,11 @@ Generalised from the private skill `briefing` (Jakob, 2026-12-01: "Ja, Entwurf b
 - macOS, Linux, other agent tools.
 - Name collisions for "morning-paper" beyond the skills.sh search and a few web searches.
 - No review, no test round, no ZIP, no page card.
+
+## Reviews by Copilot, Gemini, ChatGPT (2026-12-01)
+
+- Full texts: temp/morning-paper-kritiken-2026-12-01.md (gitignored).
+- Built: data rule at the top plus no secrets in the report; consent before writing the settings file; one page of before_uuid only and a fourth block Unclear; policy flag only when execution is blocked; fenced code and + list markers; worktrees whose main checkout is outside the roots; exclude applied to worktrees; core.fsmonitor off, inherited GIT_ variables cleared; git failures named; wording 'commits on no remote branch'; leftover-copy heuristic removed; marked entries shown for old lists too.
+- Rejected: checkbox regex and broken sort code (paste damage, the file is correct); $HOME replacement; @{upstream}..HEAD (misses branches without upstream); total session count (the skill never asked for one); junction blocking; renaming; dropping marker, extras and the 21-day rule.
+- Confirmed from the tool schemas: list_events takes only session_id, limit and before_uuid (no filter, no size limit); list_sessions returns no total.
+- Not run: the changed skill text by a session; token cost still not measured.

@@ -7,11 +7,16 @@ param(
     [string[]]$Lists,
     [string]$Marker,
     [string]$Settings = (Join-Path $HOME '.morning-paper.json'),
-    [int]$Max = 6
+    [ValidateRange(1, 200)][int]$Max = 6
 )
 $ErrorActionPreference = 'Continue'
 $env:GIT_OPTIONAL_LOCKS = '0'
-[Console]::OutputEncoding = [Text.Encoding]::UTF8
+$env:GIT_NO_LAZY_FETCH = '1'
+# Inherited variables would point git at another repository than the one named with -C.
+foreach ($name in 'GIT_DIR', 'GIT_WORK_TREE', 'GIT_COMMON_DIR', 'GIT_INDEX_FILE') {
+    Remove-Item -LiteralPath "Env:$name" -ErrorAction SilentlyContinue
+}
+try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch { }
 
 if (Test-Path -LiteralPath $Settings -PathType Leaf) {
     try { $config = Get-Content -LiteralPath $Settings -Raw -Encoding utf8 | ConvertFrom-Json -ErrorAction Stop }
@@ -28,33 +33,41 @@ if (-not $Lists.Count) { $Lists = @('TODO*.md') }
 # GetFullPath turns forward slashes into the form FullName uses.
 $excluded = @($Exclude | Where-Object { $_ } | ForEach-Object { [IO.Path]::GetFullPath($_).TrimEnd('\', '/') })
 
-function Test-GitFolder($path) { Test-Path -LiteralPath (Join-Path $path '.git') -PathType Container }
+# .git is a folder in a main checkout and a file in a worktree or submodule.
+function Test-GitFolder($path) { Test-Path -LiteralPath (Join-Path $path '.git') }
+function Test-LinkedFolder($path) { Test-Path -LiteralPath (Join-Path $path '.git') -PathType Leaf }
 
 $notes = @()
 $folders = @(foreach ($root in $Roots) {
     $item = Get-Item -LiteralPath $root -ErrorAction SilentlyContinue
     if (-not $item) { $notes += "- $root : folder not found, not checked"; continue }
     if (Test-GitFolder $item.FullName) { $item; continue }
-    Get-ChildItem -LiteralPath $item.FullName -Directory -ErrorAction SilentlyContinue |
-        # A .git file marks a worktree or submodule: worktrees are checked through their repo.
-        Where-Object { -not (Test-Path -LiteralPath (Join-Path $_.FullName '.git') -PathType Leaf) }
+    Get-ChildItem -LiteralPath $item.FullName -Directory -ErrorAction SilentlyContinue
 })
 $folders = @($folders |
     Where-Object { $excluded -notcontains $_.FullName.TrimEnd('\', '/') } |
     Sort-Object FullName -Unique)
 
-# Skip leftover copies: a folder without .git that is named "<repo>-<something>".
-$repoNames = @($folders | Where-Object { Test-GitFolder $_.FullName } | ForEach-Object Name)
-$listFolders = @(foreach ($f in $folders) {
-    $copy = -not (Test-GitFolder $f.FullName) -and
-        @($repoNames | Where-Object { $f.Name.StartsWith("$_-", [StringComparison]::OrdinalIgnoreCase) }).Count
-    if ($copy) { $notes += "- $($f.FullName) : lists skipped, looks like a leftover copy of a repo" }
-    else { $f }
+# A worktree whose main checkout is scanned anyway is covered there. One whose main checkout
+# lies elsewhere stays in, once per repository.
+$mains = @($folders | Where-Object { (Test-GitFolder $_.FullName) -and -not (Test-LinkedFolder $_.FullName) } |
+    ForEach-Object { $_.FullName.TrimEnd('\', '/') })
+$seen = @{}
+$folders = @(foreach ($f in $folders) {
+    if (Test-LinkedFolder $f.FullName) {
+        $common = git -C $f.FullName rev-parse --git-common-dir 2>$null
+        if ($common) {
+            $common = [IO.Path]::GetFullPath([IO.Path]::Combine($f.FullName, $common))
+            if ($seen[$common] -or $mains -contains (Split-Path $common -Parent)) { continue }
+            $seen[$common] = $true
+        }
+    }
+    $f
 })
 
 '## Open-point lists'
 $found = 0
-foreach ($f in $listFolders) {
+foreach ($f in $folders) {
     $files = foreach ($dir in @($f.FullName, (Join-Path $f.FullName 'docs'), (Join-Path $f.FullName '.scratch'))) {
         foreach ($pattern in $Lists) {
             Get-ChildItem -LiteralPath $dir -File -Filter $pattern -ErrorAction SilentlyContinue
@@ -64,12 +77,18 @@ foreach ($f in $listFolders) {
         $found++
         try { $lines = @(Get-Content -LiteralPath $list.FullName -Encoding utf8 -ErrorAction Stop) }
         catch { $notes += "- $($list.FullName) : unreadable, not checked"; continue }
-        if (@($lines -match '^\s*([-*]|\d+\.)\s+\[[ xX]\]').Count) {
+        # Examples inside fenced code blocks are not open points.
+        $fenced = $false
+        $lines = @(foreach ($line in $lines) {
+            if ($line -match '^\s*(```|~~~)') { $fenced = -not $fenced }
+            elseif (-not $fenced) { $line }
+        })
+        if (@($lines -match '^\s*([-*+]|\d+[.)])\s+\[[ xX]\]').Count) {
             $kind = 'open checkboxes'
-            $entries = @($lines -match '^\s*([-*]|\d+\.)\s+\[ \]')
+            $entries = @($lines -match '^\s*([-*+]|\d+[.)])\s+\[ \]')
         } else {
             $kind = 'list lines'
-            $entries = @($lines -match '^\s*([-*]|\d+\.)\s+\S')
+            $entries = @($lines -match '^\s*([-*+]|\d+[.)])\s+\S')
         }
         $flagged = @()
         if ($Marker) { $flagged = @($entries | Where-Object { $_.Contains($Marker) }) }
@@ -86,7 +105,9 @@ foreach ($f in $listFolders) {
             {
                 $m = [regex]::Matches($_, '20\d\d-\d\d-\d\d')
                 if ($m.Count) { @($m | ForEach-Object Value | Sort-Object)[-1] } else { '' }
-            }
+            },
+            # Windows PowerShell does not keep equal entries in file order by itself.
+            { -[array]::IndexOf($entries, $_) }
         ) | Select-Object -First $Max }
         foreach ($e in $shown) {
             $t = $e.Trim()
@@ -104,19 +125,23 @@ foreach ($f in $folders) {
     if (-not (Test-GitFolder $f.FullName)) { continue }
     $checked++
     $path = $f.FullName
-    $dirty = @(git -C $path status --porcelain 2>$null)
+    # core.fsmonitor=false: a repository's config must not start a program during the scan.
+    $dirty = @(git -c core.fsmonitor=false -C $path status --porcelain 2>$null)
     if ($LASTEXITCODE -ne 0) { "- $path : git status FAILED, not checked"; continue }
 
     # Linked worktrees: their branch commits are counted below, their uncommitted files here.
     $porcelain = @(git -C $path worktree list --porcelain 2>$null)
+    if ($LASTEXITCODE -ne 0) { $notes += "- $path : worktrees not checked"; $porcelain = @() }
     $trees = $porcelain -match '^worktree ' -replace '^worktree ', ''
-    foreach ($tree in @($trees | Select-Object -Skip 1)) {
-        $tree = [IO.Path]::GetFullPath($tree)
+    foreach ($tree in @($trees)) {
+        $tree = [IO.Path]::GetFullPath($tree).TrimEnd('\', '/')
+        # Skip the folder itself, excluded folders and the git directory of a submodule.
+        if ($tree -eq $path.TrimEnd('\', '/') -or $excluded -contains $tree -or $tree -match '[\\/]\.git([\\/]|$)') { continue }
         if (-not (Test-Path -LiteralPath $tree)) {
             $notes += "- $tree : worktree of $path is missing on disk, not checked"
             continue
         }
-        $treeDirty = @(git -C $tree status --porcelain 2>$null)
+        $treeDirty = @(git -c core.fsmonitor=false -C $tree status --porcelain 2>$null)
         if ($LASTEXITCODE -ne 0) { "- $tree : git status FAILED, not checked" }
         elseif ($treeDirty.Count) { "- $tree : worktree of $path, $($treeDirty.Count) uncommitted paths" }
     }
@@ -124,7 +149,8 @@ foreach ($f in $folders) {
     # Stashes and detached HEADs are on no branch, so the branch count misses them.
     $extra = ''
     $stashes = @(git -C $path stash list 2>$null).Count
-    if ($stashes) { $extra += ", $stashes stashes" }
+    if ($LASTEXITCODE -ne 0) { $extra += ', stashes not checked' }
+    elseif ($stashes) { $extra += ", $stashes stashes" }
     $head = $null
     $detached = @(foreach ($line in $porcelain) {
         if ($line -match '^HEAD ([0-9a-f]+)') { $head = $Matches[1] }
@@ -137,6 +163,7 @@ foreach ($f in $folders) {
     }
 
     $remotes = @(git -C $path remote 2>$null)
+    if ($LASTEXITCODE -ne 0) { "- $path : remotes FAILED, not checked"; continue }
     if ($remotes.Count -eq 0) {
         "- $path : no remote, $($dirty.Count) uncommitted paths$extra"
         continue
@@ -144,7 +171,7 @@ foreach ($f in $folders) {
     $unpushed = git -C $path rev-list --count --branches --not --remotes 2>$null
     if ($LASTEXITCODE -ne 0) { "- $path : commit count FAILED, not checked"; continue }
     if ([int]$unpushed -gt 0 -or $dirty.Count -or $extra) {
-        "- $path : $unpushed unpushed commits, $($dirty.Count) uncommitted paths$extra"
+        "- $path : $unpushed commits on no remote branch, $($dirty.Count) uncommitted paths$extra"
     }
 }
 if ($notes.Count) {
