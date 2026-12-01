@@ -1,6 +1,6 @@
-# briefing: draft notes
+# morning-paper: draft notes
 
-Generalised from a private skill of the same name (Jakob, 2026-12-01: "Ja, Entwurf bauen"). Local draft only; not published, publication only on Jakob's word and then per tools/SKILL-CHECKLIST.md from section 0.
+Generalised from the private skill `briefing` (Jakob, 2026-12-01: "Ja, Entwurf bauen"). Named `morning-paper` by Jakob on 2026-12-01; the private skill keeps its name. Local draft only; not published, publication only on Jakob's word and then per tools/SKILL-CHECKLIST.md from section 0.
 
 ## Differences from the private skill
 
@@ -16,6 +16,10 @@ Generalised from a private skill of the same name (Jakob, 2026-12-01: "Ja, Entwu
 - scripts/scan.ps1 on a scratch fixture with PowerShell 7 and Windows PowerShell 5.1: counts, marker, exclusion, missing folder, leftover copy, worktree, no remote, no settings (exit 2).
 - Read-only run on real folders: 13 repositories, same number as the private script.
 
+## Name check (2026-12-01)
+
+- skills.sh search: two skills named exactly morning-paper, one install each. A journaling skill morning-paper-generator exists elsewhere.
+
 ## Probe run (2026-12-01)
 
 - A fresh Sonnet agent followed the skill with a filled settings file: report written, 100 sessions returned, 20 read, none unreadable. Session part about 80-90k tokens by its own estimate, not measured.
@@ -26,5 +30,5 @@ Generalised from a private skill of the same name (Jakob, 2026-12-01: "Ja, Entwu
 - First-run question with a user answering it, writing the settings file to the home folder, the PowerShell policy-flag path.
 - The skill text as changed after the probe run has not been run by a session again.
 - macOS, Linux, other agent tools.
-- Name collisions for "briefing" in skill indexes.
+- Name collisions for "morning-paper" beyond the skills.sh search and a few web searches.
 - No review, no test round, no ZIP, no page card.

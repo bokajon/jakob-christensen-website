@@ -1,12 +1,12 @@
-# Read-only scan for the briefing skill: open-point lists and local git state.
-# Writes nothing, never fetches. Reads its settings from .briefing.json in the home folder;
+# Read-only scan for the morning-paper skill: open-point lists and local git state.
+# Writes nothing, never fetches. Reads its settings from .morning-paper.json in the home folder;
 # parameters override the file. -Max caps the entries printed per list.
 param(
     [string[]]$Roots,
     [string[]]$Exclude,
     [string[]]$Lists,
     [string]$Marker,
-    [string]$Settings = (Join-Path $HOME '.briefing.json'),
+    [string]$Settings = (Join-Path $HOME '.morning-paper.json'),
     [int]$Max = 6
 )
 $ErrorActionPreference = 'Continue'

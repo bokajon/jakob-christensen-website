@@ -1,20 +1,20 @@
 ---
-name: briefing
+name: morning-paper
 license: MIT
-description: One read-only overview of where things stand, for coming back after a break - coding sessions waiting for you, open items in the TODO lists of all your projects, unpushed or uncommitted git work, scheduled tasks and usage, in one report. Use with /briefing, or when the user asks what is pending or open across projects ("what's pending", "where was I", "what's waiting on me", "catch me up after my break"). Changes nothing in projects or sessions. Not for cleaning up or archiving, not for answering the waiting questions, and not for checking whether one single task is finished.
+description: One read-only overview of where your own work stands (not a news digest), for coming back after a break - coding sessions waiting for you, open items in the TODO lists of all your projects, unpushed or uncommitted git work, scheduled tasks and usage, in one report. Use with /morning-paper, or when the user asks what is pending or open across projects ("what's pending", "where was I", "what's waiting on me", "catch me up after my break"). Changes nothing in projects or sessions. Not for cleaning up or archiving, not for answering the waiting questions, and not for checking whether one single task is finished.
 compatibility: Windows with git and PowerShell. The session part needs the Claude desktop app (Code tab) and its tools list_sessions and list_events; without them the report covers lists and git only.
 metadata:
   author: "Jakob Christensen"
   source: "https://jakobchristensen.com"
 ---
 
-# Briefing
+# Morning paper
 
 One report in the language the user writes in. Projects and sessions stay as they are: nothing is archived, pushed, committed, fetched, sent, started or answered. The only file this skill may write is its own settings file, on the first run or when the user changes a setting.
 
 ## 1. Settings
 
-The settings file is `.briefing.json` in the user's home folder. When it is missing, ask once: "Where are your projects?" Suggest the folder above the current project (above its main checkout when you are in a git worktree). Then write the file:
+The settings file is `.morning-paper.json` in the user's home folder. When it is missing, ask once: "Where are your projects?" Suggest the folder above the current project (above its main checkout when you are in a git worktree). Then write the file:
 
 ```json
 {
