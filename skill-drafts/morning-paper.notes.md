@@ -1,6 +1,6 @@
 # morning-paper: draft notes
 
-Generalised from the private skill `briefing` (Jakob, 2026-12-01: "Ja, Entwurf bauen"). Named `morning-paper` by Jakob on 2026-12-01; the private skill keeps its name. Local draft only; not published, publication only on Jakob's word and then per tools/SKILL-CHECKLIST.md from section 0.
+Generalised from the private skill `briefing` (Jakob, 2026-12-01: "Ja, Entwurf bauen"). Named `morning-paper` by Jakob on 2026-12-01; the private skill was renamed to the same name on 2026-12-01. Local draft only; not published, publication only on Jakob's word and then per tools/SKILL-CHECKLIST.md from section 0.
 
 ## Differences from the private skill
 
