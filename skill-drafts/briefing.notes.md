@@ -16,9 +16,15 @@ Generalised from a private skill of the same name (Jakob, 2026-12-01: "Ja, Entwu
 - scripts/scan.ps1 on a scratch fixture with PowerShell 7 and Windows PowerShell 5.1: counts, marker, exclusion, missing folder, leftover copy, worktree, no remote, no settings (exit 2).
 - Read-only run on real folders: 13 repositories, same number as the private script.
 
+## Probe run (2026-12-01)
+
+- A fresh Sonnet agent followed the skill with a filled settings file: report written, 100 sessions returned, 20 read, none unreadable. Session part about 80-90k tokens by its own estimate, not measured.
+- Fixed: exclude with forward slashes was ignored; no next step on zero lists; two list calls instead of one; short reads too short; running, interrupted and settled sessions not clearly placed; no check for project folders outside the roots; date sort on plain lists showed finished notes first; stashes, detached HEAD commits and missing worktrees not reported; no age limit for unchanged lists; deferred tools and report language.
+
 ## Not checked
 
-- The skill text has not been run by a session yet (first-run question, session part, report).
+- First-run question with a user answering it, writing the settings file to the home folder, the PowerShell policy-flag path.
+- The skill text as changed after the probe run has not been run by a session again.
 - macOS, Linux, other agent tools.
 - Name collisions for "briefing" in skill indexes.
 - No review, no test round, no ZIP, no page card.

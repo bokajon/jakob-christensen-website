@@ -25,7 +25,8 @@ $Roots = @($Roots | Where-Object { $_ })
 $Lists = @($Lists | Where-Object { $_ })
 if (-not $Roots.Count) { "NO SETTINGS: no project folders in $Settings and no -Roots given"; exit 2 }
 if (-not $Lists.Count) { $Lists = @('TODO*.md') }
-$excluded = @($Exclude | Where-Object { $_ } | ForEach-Object { $_.TrimEnd('\', '/') })
+# GetFullPath turns forward slashes into the form FullName uses.
+$excluded = @($Exclude | Where-Object { $_ } | ForEach-Object { [IO.Path]::GetFullPath($_).TrimEnd('\', '/') })
 
 function Test-GitFolder($path) { Test-Path -LiteralPath (Join-Path $path '.git') -PathType Container }
 
@@ -75,14 +76,18 @@ foreach ($f in $listFolders) {
         $count = "$($entries.Count) $kind"
         if ($Marker) { $count += ", $($flagged.Count) marked" }
         "### $($list.FullName) - $count, changed $($list.LastWriteTime.ToString('yyyy-MM-dd'))"
-        # Marked entries first, then by the latest date written in the line.
-        $shown = $entries | Sort-Object -Descending -Property @(
+        # Marked entries first. Checkboxes then go by the latest date in the line; plain list
+        # lines keep the file order, since their dates often belong to finished notes.
+        if ($kind -eq 'list lines') {
+            $plain = @($entries | Where-Object { -not ($Marker -and $_.Contains($Marker)) })
+            $shown = @($flagged) + $plain | Select-Object -First $Max
+        } else { $shown = $entries | Sort-Object -Descending -Property @(
             { [int]($Marker -and $_.Contains($Marker)) },
             {
                 $m = [regex]::Matches($_, '20\d\d-\d\d-\d\d')
                 if ($m.Count) { @($m | ForEach-Object Value | Sort-Object)[-1] } else { '' }
             }
-        ) | Select-Object -First $Max
+        ) | Select-Object -First $Max }
         foreach ($e in $shown) {
             $t = $e.Trim()
             if ($t.Length -gt 200) { $t = $t.Substring(0, 200) + ' ...' }
@@ -102,24 +107,44 @@ foreach ($f in $folders) {
     $dirty = @(git -C $path status --porcelain 2>$null)
     if ($LASTEXITCODE -ne 0) { "- $path : git status FAILED, not checked"; continue }
 
-    # Linked worktrees: their commits are counted below, their uncommitted files here.
-    $trees = @(git -C $path worktree list --porcelain 2>$null) -match '^worktree ' -replace '^worktree ', ''
+    # Linked worktrees: their branch commits are counted below, their uncommitted files here.
+    $porcelain = @(git -C $path worktree list --porcelain 2>$null)
+    $trees = $porcelain -match '^worktree ' -replace '^worktree ', ''
     foreach ($tree in @($trees | Select-Object -Skip 1)) {
-        if (-not (Test-Path -LiteralPath $tree)) { continue }
+        $tree = [IO.Path]::GetFullPath($tree)
+        if (-not (Test-Path -LiteralPath $tree)) {
+            $notes += "- $tree : worktree of $path is missing on disk, not checked"
+            continue
+        }
         $treeDirty = @(git -C $tree status --porcelain 2>$null)
         if ($LASTEXITCODE -ne 0) { "- $tree : git status FAILED, not checked" }
         elseif ($treeDirty.Count) { "- $tree : worktree of $path, $($treeDirty.Count) uncommitted paths" }
     }
 
+    # Stashes and detached HEADs are on no branch, so the branch count misses them.
+    $extra = ''
+    $stashes = @(git -C $path stash list 2>$null).Count
+    if ($stashes) { $extra += ", $stashes stashes" }
+    $head = $null
+    $detached = @(foreach ($line in $porcelain) {
+        if ($line -match '^HEAD ([0-9a-f]+)') { $head = $Matches[1] }
+        elseif ($line -eq 'detached') { $head }
+    })
+    if ($detached.Count) {
+        $loose = git -C $path rev-list --count @detached --not --branches --remotes 2>$null
+        if ($LASTEXITCODE -ne 0) { $extra += ', detached HEAD commits not checked' }
+        elseif ([int]$loose -gt 0) { $extra += ", $loose commits only on a detached HEAD" }
+    }
+
     $remotes = @(git -C $path remote 2>$null)
     if ($remotes.Count -eq 0) {
-        "- $path : no remote, $($dirty.Count) uncommitted paths"
+        "- $path : no remote, $($dirty.Count) uncommitted paths$extra"
         continue
     }
     $unpushed = git -C $path rev-list --count --branches --not --remotes 2>$null
     if ($LASTEXITCODE -ne 0) { "- $path : commit count FAILED, not checked"; continue }
-    if ([int]$unpushed -gt 0 -or $dirty.Count) {
-        "- $path : $unpushed unpushed commits, $($dirty.Count) uncommitted paths"
+    if ([int]$unpushed -gt 0 -or $dirty.Count -or $extra) {
+        "- $path : $unpushed unpushed commits, $($dirty.Count) uncommitted paths$extra"
     }
 }
 if ($notes.Count) {
