@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>9 Rules to speed up Agent Sessions | Jakob Christensen</title>
-  <meta name="description" content="Where the time in my Claude Code sessions went, measured from 2,455 local transcripts, and rules for faster sessions with AI agents.">
+  <meta name="description" content="Where the time in my Claude Code sessions went, measured from 2,659 local transcripts, and rules for faster sessions with AI agents.">
   <link rel="canonical" href="https://jakobchristensen.com/case-files/rules-for-faster-sessions/">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121110">
@@ -107,18 +107,18 @@ footer{text-align:right}
       <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
     </p>
     <ol class="rules" id="orders">
-      <li>Before a commit, run only the tests that cover the changed files (for example `vitest related --run &lt;files&gt;`), and the full check once, before merging.</li>
-      <li>Run any command that may take more than about two minutes in the background, end the turn, and let the notification wake the session. Never wait in a loop.</li>
-      <li>Do not ask for a go-ahead on routine steps (a commit of your own work, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.</li>
-      <li>Give a new script that runs over a large folder tree a time limit, or run it in the background with progress lines.</li>
-      <li>In an npm project, create a worktree by copying `node_modules` from the main checkout when the lockfile and the Node version match, and run `npm ci` otherwise.</li>
-      <li>When several sessions work in one repository, split the work by file so two branches never touch the same file.</li>
+      <li><span class="r">Before a commit, run only the tests that cover the changed files (for example `vitest related --run &lt;files&gt;`), and the full check once, before merging.</span><span class="why">Why: In my sessions, the related tests took a median of 24 s and the full check 62 s, and a commit waits for whichever you run.</span></li>
+      <li><span class="r">Run any command that may take more than about two minutes in the background, end the turn, and let the notification wake the session. Never wait in a loop.</span><span class="why">Why: The session stands still while a command runs. In my sessions, shell calls of 2 to 15 minutes were about 2 % of all calls but about half of the time spent in them, with longer calls left out.</span></li>
+      <li><span class="r">Do not ask for a go-ahead on routine steps (a commit of your own work, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.</span><span class="why">Why: Every question stops the session until I answer. In my sessions, about 4 % of my replies were a bare go-ahead such as "yes".</span></li>
+      <li><span class="r">Give a new script that runs over a large folder tree a time limit, or run it in the background with progress lines.</span><span class="why">Why: I do not know in advance how long a new script takes on a large tree. Without a limit or progress lines, a hang looks like slow work.</span></li>
+      <li><span class="r">In an npm project, create a worktree by copying `node_modules` from the main checkout when the lockfile and the Node version match, and run `npm ci` otherwise.</span><span class="why">Why: In a test of mine, the copy took 6 s and npm ci 11 s. The two conditions guard against copying packages that do not fit.</span></li>
+      <li><span class="r">When several sessions work in one repository, split the work by file so two branches never touch the same file.</span><span class="why">Why: Two branches that change the same file can end in a merge conflict that someone has to resolve before the work lands.</span></li>
     </ol>
     <h2>Habits for you (an agent cannot do these)</h2>
     <ol class="rules" id="habits">
-      <li>In my sessions, my reply time was about half of the clock (48 %). A question that waits for you stops the session. Have the agent put several decisions into one question. <a href="/skills/cold-case/">/cold-case</a> collects the open questions of all sessions into one pass.</li>
-      <li>Give the agent a brief it can finish without follow-up questions.</li>
-      <li>Collect small requests into one package, and run the slow checks once per package, not after every change.</li>
+      <li><span class="r">Have the agent put several decisions into one question. <a href="/skills/cold-case/">/cold-case</a> collects the open questions of all sessions into one pass.</span><span class="why">Why: In my sessions, my reply time was about half of the clock (48 %), and a question that waits for you stops the session.</span></li>
+      <li><span class="r">Give the agent a brief it can finish without follow-up questions.</span><span class="why">Why: Each follow-up question is another wait. In my sessions, a reply took me a median of 60 s.</span></li>
+      <li><span class="r">Collect small requests into one package, and run the slow checks once per package, not after every change.</span><span class="why">Why: The full check runs everything, however small the change. In my sessions it took a median of 62 s each time.</span></li>
     </ol>
 
     <details>
@@ -127,11 +127,11 @@ footer{text-align:right}
       <thead><tr><th>Claim</th><th>Measured</th></tr></thead>
       <tbody>
         <tr><td>"A worktree from copied <code>node_modules</code> is faster than <code>npm ci</code>."</td><td>In a separate test on 2026-11-14: 6 s (copy 4 s) against 11 s, earlier 16-20 s. The transcript medians (see how the numbers were measured) are close (8 s against 11 s) but are different calls, not a pairing.</td></tr>
-        <tr><td>"Running only the related tests is faster than the full check."</td><td>Medians 24 s against 63 s. These are different changes, not the same change run both ways, so the gap is not a saving per change.</td></tr>
-        <tr><td>"One project is much faster than the other." On 2026-11-05 I asked why one project felt much faster than another. The answer was a guess about old worktrees and large files, and speed was not measured.</td><td>Agent time per back-and-forth: median 45 s against 61 s, but the mean is 181 s against 180 s. The medians differ, the means do not.</td></tr>
+        <tr><td>"Running only the related tests is faster than the full check."</td><td>Medians 24 s against 62 s. These are different changes, not the same change run both ways, so the gap is not a saving per change.</td></tr>
+        <tr><td>"One project is much faster than the other." On 2026-11-05 I asked why one project felt much faster than another. The answer was a guess about old worktrees and large files, and speed was not measured.</td><td>Agent time per back-and-forth: median 45 s against 61 s, but the mean is 182 s against 180 s. The medians differ, the means do not.</td></tr>
       </tbody>
     </table></div>
-    <p>Week by week the median agent time per back-and-forth fell from 73 s (week 43) to 41 s (week 48). I did not check why. The kind of work changed over the same weeks.</p>
+    <p>Week by week the median agent time per back-and-forth fell from 73 s (week 43) to 42 s (week 48). I did not check why. The kind of work changed over the same weeks.</p>
     </details>
 
     <details>
@@ -139,27 +139,27 @@ footer{text-align:right}
 
       <h3>Summary</h3>
       <ul>
-        <li>Across 2,455 of my Claude Code sessions in October and November 2026, the agent worked in 52 % of the session time (351 h of 672 h) and I took the rest to reply.</li>
+        <li>Across 2,659 of my Claude Code sessions in October and November 2026, the agent worked in 52 % of the session time (367 h of 703 h) and I took the rest to reply.</li>
       </ul>
 
       <h3>Measurements</h3>
       <div class="tw"><table>
         <tbody>
-          <tr><th scope="row">Sessions</th><td>2,455, main conversations only, helper agents excluded</td></tr>
-          <tr><th scope="row">Agent time per back-and-forth (my message to the agent's last reply)</th><td>median 48 s, 90th percentile 514 s, 7,241 back-and-forths</td></tr>
-          <tr><th scope="row">My reply time per back-and-forth (agent's last reply to my next message)</th><td>median 61 s, 90th percentile 429 s, 7,135 back-and-forths</td></tr>
-          <tr><th scope="row">Share of agent time in agent time + reply time</th><td>52 % (351 h of 672 h)</td></tr>
+          <tr><th scope="row">Sessions</th><td>2,659, main conversations only, helper agents excluded</td></tr>
+          <tr><th scope="row">Agent time per back-and-forth (my message to the agent's last reply)</th><td>median 48 s, 90th percentile 516 s, 7,543 back-and-forths</td></tr>
+          <tr><th scope="row">My reply time per back-and-forth (agent's last reply to my next message)</th><td>median 60 s, 90th percentile 430 s, 7,437 back-and-forths</td></tr>
+          <tr><th scope="row">Share of agent time in agent time + reply time</th><td>52 % (367 h of 703 h)</td></tr>
         </tbody>
       </table></div>
       <h3>Commands (time from the call to its result)</h3>
       <div class="tw"><table class="wide">
         <thead><tr><th>Command</th><th>Calls</th><th>Median</th><th>90th percentile</th></tr></thead>
         <tbody>
-          <tr><td><code>npm run check</code> (lint, all tests, build)</td><td>1,182</td><td>63 s</td><td>150 s</td></tr>
-          <tr><td><code>npm run lint</code></td><td>893</td><td>16 s</td><td>68 s</td></tr>
-          <tr><td><code>vitest related</code></td><td>277</td><td>24 s</td><td>38 s</td></tr>
-          <tr><td><code>npm run worktree</code> (new worktree)</td><td>481</td><td>8 s</td><td>12 s</td></tr>
-          <tr><td><code>npm ci</code></td><td>459</td><td>11 s</td><td>19 s</td></tr>
+          <tr><td><code>npm run check</code> (lint, all tests, build)</td><td>1,207</td><td>62 s</td><td>151 s</td></tr>
+          <tr><td><code>npm run lint</code></td><td>971</td><td>16 s</td><td>66 s</td></tr>
+          <tr><td><code>vitest related</code></td><td>406</td><td>24 s</td><td>48 s</td></tr>
+          <tr><td><code>npm run worktree</code> (new worktree)</td><td>571</td><td>8 s</td><td>14 s</td></tr>
+          <tr><td><code>npm ci</code></td><td>465</td><td>11 s</td><td>19 s</td></tr>
         </tbody>
       </table></div>
       <p class="fine">My project's integration script (<code>npm run integrate</code>) is not in the table: it is often started in the background, so its recorded time says nothing about the integration.</p>

@@ -26,14 +26,36 @@ Rule of thumb: **Crashes came from what sessions left running, not from the sess
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
 1. After a branch is merged, stop the dev servers that its worktree started, and no others.
+
+   Why: Dev servers run as node.exe and keep their memory after the work is merged. Up to 13 November, node.exe was among the three largest memory users in 178 of 304 Windows warnings.
+
 2. At the start of a session, look for dev servers and headless browsers that run from a folder which no longer exists, and stop only those.
+
+   Why: A server whose folder is gone has nothing left to serve, so stopping it disturbs no other session.
+
 3. Give each dev server a fixed port and make it fail instead of moving to another one (in Vite: `strictPort`).
+
+   Why: A server that quietly moves to another port leaves you testing the wrong one, and old servers go unnoticed.
+
 4. Keep the worktree folders of other sessions, and the agent's own state folder, out of the dev server's file watcher (in Vite: `server.watch.ignored`).
-5. Run tests in forks (Vitest's default) rather than threads, with a few workers, and run tests that need no browser DOM without a DOM environment. In one project the DOM-free change cut one suite from 139 s to about 35 s. Forks alone were not measured.
+
+   Why: Other sessions' worktrees multiply the files the watcher has to follow, and none of them belong to your page.
+
+5. Run tests in forks (Vitest's default) rather than threads, with a few workers, and run tests that need no browser DOM without a DOM environment.
+
+   Why: Fewer workers means fewer processes holding memory at once. In one project the DOM-free change cut one suite from 139 s to about 35 s. Forks alone were not measured.
+
 6. Let a small commit test only the files it touches (`vitest related --run`). Run the full check when you integrate.
+
+   Why: A full suite on every commit starts test workers far more often than needed, and several sessions commit at the same time.
+
 7. Allow one integration at a time and enforce it with a lock.
+
+   Why: A full check starts many processes, and two at once need memory for both.
+
 8. If a check fails under load, repeat it once with a single worker. A second red stands. A green retry goes into the report as a possible concurrency problem.
 
+   Why: Under load a test can fail on timing alone. With a single worker most of that load is gone, so a second red points at the code.
 
 ## Claims checked
 
