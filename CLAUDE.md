@@ -22,7 +22,7 @@ Reader text names only what a reader has: describe Jakob's own files, hooks and 
 
 ## Deploy
 
-Small changes to the site (CSS, text, one page) that land on `main` are deployed at once after integration with `npx wrangler deploy`, without asking. Save the log to `D:\Temp`. Larger changes wait for Jakob's word. This also holds when Jakob is away (touch-grass): after a green check, with the undo command (previous version redeploy) in the log and the live file's SHA-256 compared with the repo file; push and publishing stay skipped.
+Small changes to the site (CSS, text, one page) that land on `main` are deployed at once after integration with `npx wrangler deploy`, without asking. Save the log to `D:\Temp`. Larger changes are deployed the same way: Jakob's standing permission (2026-12-01) is to publish finished work without asking, after a green check. This also holds when Jakob is away (touch-grass): after a green check, with the undo command (previous version redeploy) in the log and the live file's SHA-256 compared with the repo file; push and publishing stay skipped.
 
 Gotchas: on `Unable to authenticate (code 10001)` ask Jakob to run `npx wrangler login`, never `--temporary` (that deploys to a temporary account). Before `git merge --ff-only` in the main checkout it holds no untracked copy of a file the branch adds (the merge aborts): commit the file on the branch instead. Worktree files are CRLF and main is LF, so a size difference of one file is no content difference. The live hash matches the repo only after up to a few minutes: start one comparison loop with `run_in_background` and end the turn, never wait in the foreground.
 
