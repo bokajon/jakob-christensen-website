@@ -21,35 +21,35 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
-1. When you start a helper agent, set its model explicitly: Haiku for search and reading, Sonnet at medium effort for building from a clear brief, the top model only for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context.
+1. When I tell you the context is large (about 150k tokens, shown by /context or the status line), or when a long task reaches a natural break, write a handoff file (a short summary of the state) and suggest continuing in a fresh session.
 
-   Why: Each helper runs on its own model, so a big one costs on every request it makes. Example: Opus helpers took 36 % of one long session.
-
-   Skill: [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/) decides whether a helper is worth starting and picks the cheapest model that does its job.
-
-2. Search first. Use helpers only for the gaps, and have them report paths and line numbers.
-
-   Why: Every helper adds requests of its own. Example: 91 helpers made 83 % of one long session's usage.
-
-3. When I tell you the context is large (about 150k tokens, shown by /context or the status line), or when a long task reaches a natural break, write a handoff file (a short summary of the state) and suggest continuing in a fresh session.
-
-   Why: Each request costs more the longer the conversation is. Example: in one long session, half of all requests carried over 132k tokens.
+   Why: Each request costs more the longer the conversation is. In my sessions, requests carrying more than 150k tokens made up 46 % of all usage.
 
    Skill: [/fresh](https://jakobchristensen.com/skills/fresh/) notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's [/handoff](https://www.aihero.dev/skills-handoff).
 
-4. Never poll. Run long commands in the background, end the turn, and let the notification wake the session (Claude Code wakes the session when a background command finishes).
+2. Run only the tests that cover the changed files (for example `vitest related --run <files>`), and the project's full test and lint run before merging. Write long output to a log file and read only the relevant lines (grep), not the whole file.
 
-   Why: Each "is it done yet?" is a new request with the whole conversation. Over seven weeks a hook of mine would have blocked 1,194 of my 75,680 shell commands (1.6 %), some probably harmless.
+   Why: Whatever the agent reads is sent again with every later request. Tool results were about 21 % of everything sent in my sessions (an estimate), mostly shell output and file reads. Test output was only about 1 % of those results.
 
-5. Run only the tests that cover the changed files (for example `vitest related --run <files>`), and the project's full test and lint run before merging. Write long output to a log file and read only the relevant lines (grep), not the whole file.
+3. When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.
 
-   Why: Whatever the agent reads stays in the conversation and is sent again with every later request.
-
-6. When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.
-
-   Why: Images are large, and once too many pile up Claude Code drops the oldest and reprocesses the rest without cache.
+   Why: Images are large, about 5 % of everything sent in my sessions (an estimate), and once too many pile up Claude Code drops the oldest and reprocesses the rest without cache.
 
    Skill: [/measure-ui](https://jakobchristensen.com/skills/measure-ui/) checks a page's layout with measured element sizes and positions instead of screenshots.
+
+4. When you start a helper agent, set its model explicitly: Haiku for search and reading, Sonnet at medium effort for building from a clear brief, the top model only for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context.
+
+   Why: Each helper runs on its own model, so a big one costs on every request it makes. Across my sessions, a request by an Opus helper cost about 2.5 times as much as one by a Sonnet helper. All helpers together made 12 % of my usage.
+
+   Skill: [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/) decides whether a helper is worth starting and picks the cheapest model that does its job.
+
+5. Search first. Use helpers only for the gaps, and have them report paths and line numbers.
+
+   Why: Every helper adds requests of its own. A typical Sonnet or Opus helper in my sessions made 13 to 20 of them.
+
+6. Never poll. Run long commands in the background, end the turn, and let the notification wake the session (Claude Code wakes the session when a background command finishes).
+
+   Why: Each "is it done yet?" is a new request with the whole conversation. The share is small: requests that did nothing but sleep were 0.6 % of my usage, with other ways of waiting not counted.
 
 7. If you run several sessions on one repository at the same time, give each its own worktree and branch (`claude --worktree <name>`), and merge one branch at a time into the main branch.
 
@@ -61,13 +61,15 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 
 1. Pick model and effort at the start. A model switch loses the cache. An effort change does not on Fable 5.1 and later, Opus 5.5, Sonnet 5.5 and Haiku 5.5.
 
+   Why: In my sessions, a request right after a switch wrote 70 % of its context into the cache again, against 1 % otherwise. Switches were rare, 0.5 % of usage.
+
 2. Give each package of a multi-package task its own fresh session.
 
    Why: A new package rarely needs the old conversation, but every request would carry it along.
 
 3. After a break longer than the cache lifetime on a large context, start fresh from a handoff file. What counts as large is your call. I use about 100k tokens.
 
-   Why: On a subscription the main cache lasts one hour. Helpers and compaction get five minutes. After a longer pause the whole context is written again, at the higher write price.
+   Why: On a subscription the main cache lasts one hour. Helpers and compaction get five minutes. In my sessions, a request after a pause of an hour or more wrote 71 % of its context again and cost about 13 times as much as one within five minutes. Such requests made up 4.5 % of usage.
 
    Skill: [/fresh](https://jakobchristensen.com/skills/fresh/) also resumes work from a handoff file after a long pause.
 
@@ -89,7 +91,7 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 
 | Claim | Documented or measured |
 | --- | --- |
-| Helper agents save usage. | Each helper has its own context. Example: 91 helpers made 83 % of one long session's usage. Whether the same work without them would have cost less was not measured. |
+| Helper agents save usage. | Each helper has its own context. Across my sessions, helpers made 12 % of usage. Whether the same work without them would have cost less was not measured. |
 | /compact always saves. | It reads the whole conversation: cheap while the cache is warm, full price once it expired. |
 | Changing effort costs the cache. | Not on Fable 5.1 and later, Opus 5.5, Sonnet 5.5 and Haiku 5.5. A model switch does. |
 | More rules make a better agent. | Every line of an always-loaded file is sent with every request. |
@@ -109,41 +111,49 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 
 ### Summary
 
-- One long session is the example measured here. Of all my Claude Code usage in the 7 days before it ended, it alone made up an estimated 32.4 %. Each token is counted at what it would cost through the paid API (the API list price per model).
+- All my local Claude Code transcripts from 2026-10-07 to 2026-12-01 were read by script: 2,649 sessions with 167,649 requests. Each token is counted at what it would cost through the paid API (the API list price per model), so every share is an estimate.
+- A single session can differ a lot from the whole. One long one made up an estimated 32 % of my usage in the 7 days before it ended, and helpers made 83 % of it, against 12 % across all sessions.
 
 ### Measurements
 
 | Item | Value |
 | --- | --- |
-| Duration | 29.4 h, first to last message, pauses included |
-| Main-conversation requests | 855 |
-| Context per request (main conversation) | median 132k, max 167k tokens |
-| Helper agents | 91 (Sonnet 73, Opus 15, Haiku 3) |
+| Sessions | 2,649 |
+| Requests | 167,649 (143,781 main conversation, 23,868 helpers) |
+| Context per request (main conversation) | median 139k tokens, one in ten above 329k |
+| Requests over 150k tokens | 41 % of main-conversation requests, 46 % of all usage |
+| Cache hit rate (main conversation) | 98 % |
+| Requests after a pause of 1 h or more | 4.5 % of all usage |
+| Largest tenth of sessions | 64 % of all usage |
+| Rule of thumb | requests × average context matched 98 % of the differences in usage between 2,317 sessions with 5 or more requests (partly by construction) |
 
-The session ran from 2026-11-20 14:41 to 2026-11-21 20:05 UTC. All numbers are estimated from its local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects, one per conversation and per helper agent). Each token is counted at its API list price per model. Shares are not amounts paid. Claude Code writes some requests into the transcript more than once. Each was counted only once. Writing to the cache costs more when the cache is kept for one hour than for five minutes. I priced each write by the kind the transcript records. Input is 0.0 % because nearly all input was served from or written to the cache.
+All numbers are estimated from the local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects, one per conversation and per helper agent). Each token is counted at its API list price per model. Shares are not amounts paid. Claude Code writes some requests into the transcript more than once. Each was counted only once. Writing to the cache costs more when the cache is kept for one hour than for five minutes. I priced each write by the kind the transcript records. Input is 0.0 % because nearly all input was served from or written to the cache. Where Claude Code records its own cost for a session (1,138 sessions), my estimate matched it at the median.
+
+The sizes of tool results and images are rougher: four characters of text count as one token, images are counted by their pixel size, and each result counts again for every later request until the conversation is compacted. A script of mine shortens some long shell output, so those sizes may be low.
 
 The 100k and 150k token marks are working values, not documented limits: 100k is my rule of thumb for "long", 150k the point to switch.
 
-### Where that session's usage went
+### Where the usage went, all sessions
 
-By agent: helpers on Sonnet (73) 47.2 %, helpers on Opus (15) 36.0 %, main conversation (Opus) 16.8 %, helpers on Haiku (3) < 0.1 %.
+By agent: Opus main conversation 61.1 %, Sonnet main conversation 22.2 %, helpers of all models 11.9 %, Fable and Haiku main conversation 4.8 %.
 
-By token type: cache reads 41.6 %, cache writes 35.1 %, output 23.3 %, input 0.0 %.
+By token type: cache reads 47.3 %, cache writes 33.4 %, output 19.3 %, input 0.0 %.
 
 Estimated at API list prices, not what the subscription counted.
 
 ### Notes
 
-- Polling: the hook is a small script Claude Code runs before each shell command. It is not published. It blocks waiting loops and single waits over five seconds. It ran over my transcripts from 2026-10-07 to 2026-11-27. I did not review its hits one by one. Signs of polling are foreground sleep loops and turns that only say "still waiting". Not measured in this session.
+- Polling: only requests whose one action was a sleep in the foreground of the shell are counted. Such sleeps were 2.2 % of 98,753 shell calls. Waiting through other tools (monitors, listing sessions) is not counted.
 - Always loaded: CLAUDE.md here and in the folders above, rule files without a paths filter, the first 200 lines or 25 KB of MEMORY.md. Codex caps its AGENTS.md chain with a size limit (`project_doc_max_bytes`), and Antigravity at 24,000 bytes per rule file and 20,000 tokens for all always-on rules.
 - Loaded only when needed: CLAUDE.md files in subfolders, rule files with a `paths` filter, memory topic files. MCP tools (tools from external connectors) are by default loaded only when a task needs them, so toggling a server mid-session keeps the cache. With preloaded tools it does not. Plugin skills, commands, agents and hooks never invalidate the cache. CLAUDE.md files are instruction files Claude Code loads at the start of every session. MEMORY.md is the index of the memory folder.
 - A skill is a file of instructions that Claude Code follows when a task fits it, or when you type its name (for example /fresh).
 
 ### Method and limitations
 
-- Only one session was measured, as an example. The rules come from experience across many sessions, not from this measurement.
-- All shares on this page are estimates at API prices, not what the subscription limit counted. Anthropic does not document how the limit weighs each kind of token, and my 7 days do not line up with the week of the subscription's weekly limit. So the 32.4 % does not say how much of my weekly limit the session used.
-- I did not measure how much the rules save: that would need the same work done twice, with and without them.
+- All shares on this page are estimates at API prices, not what the subscription limit counted. Anthropic does not document how the limit weighs each kind of token, so a share of usage here is not a share of a weekly limit.
+- These are the sessions of one person, with my kind of work, my projects and my settings.
+- The shares show where usage went, not what a rule would save. I did not measure savings: that would need the same work done twice, with and without a rule.
+- The worktree rule was not measured.
 
 ## Sources
 
