@@ -6,7 +6,7 @@
 
 Archiving a chat does not mean its work has landed.
 
-Rule of thumb: **Done means committed, merged, pushed where you push, and nothing left waiting.** All four count. An agent that says "done" after the first one leaves the rest for you to find later.
+Rule of thumb: **Done means committed, merged, pushed and nothing waiting.** All four count. An agent that says "done" after the first one leaves the rest for you to find later.
 
 **Terms**
 
