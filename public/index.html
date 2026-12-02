@@ -236,8 +236,9 @@
     .fav { display: inline-block; width: 0.4125rem; height: 0.4125rem; margin-left: 0.45rem; vertical-align: middle; position: relative; top: -0.055em; background: var(--accent); }
     .fav-dot { border-radius: 50%; }
     .fav-diamond { width: 0.75rem; height: 0.75rem; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
-    .fav-legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.1rem 0.9rem; margin: 0 0 1.2rem; transition: opacity 0.2s ease; font-size: 0.77rem; line-height: 1.4; color: color-mix(in srgb, var(--muted) 75%, transparent); }
+    .fav-legend { display: grid; justify-content: end; justify-items: start; gap: 0.15rem; margin: 0 0 1.2rem; transition: opacity 0.2s ease; font-size: 0.77rem; line-height: 1.4; color: color-mix(in srgb, var(--muted) 75%, transparent); }
     .fav-legend .fav { margin: 0 0.35rem 0 0; }
+    .fav-legend .fav-dot { margin: 0 calc(0.35rem + 0.16875rem) 0 0.16875rem; }
     .skill-sum { flex-basis: 100%; margin-left: 1.1rem; font-size: 0.9rem; line-height: 1.45; color: var(--muted); }
     @media (min-width: 40rem) {
       .skill-head { display: grid; grid-template-columns: 11.25rem 5.5rem minmax(0, 1fr); gap: 0; align-items: baseline; padding-block: 0.675rem; }
