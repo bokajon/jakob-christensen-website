@@ -67,7 +67,7 @@ Rule of thumb: **Done means committed, merged, pushed and nothing waiting.** All
 
 A line in CLAUDE.md is a request: Claude Code's docs say there is no guarantee it is followed. A `Stop` hook is a script Claude Code runs every time the agent finishes responding. If it exits with code 2, the agent gets the script's message and keeps working.
 
-It runs after every answer, not only at the end of a session. So let the hook check only when the last message ends with your closing word, for example "Done." as its own paragraph (the hook gets the message as `last_assistant_message`), or every question to you gets blocked too. Let it pass when `stop_hook_active` is true, or it can loop. Each time the hook blocks the agent, it costs one more model call. A `SessionEnd` hook cannot block at all.
+It runs after every answer, not only at the end of a session. So let the hook check only when the last message ends with your closing word, for example "Done." as its own paragraph (the hook gets the message as `last_assistant_message`), or every question to you gets blocked too. Let it pass when `stop_hook_active` is true (Claude Code sets this field when the agent is already continuing because of an earlier block), or it can loop. Each time the hook blocks the agent, it costs one more model call. A `SessionEnd` hook cannot block at all.
 
 ## The four checks
 

@@ -25,7 +25,7 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
-1. When I tell you the context is large (about 150k tokens, shown by /context or the status line), or when a long task reaches a natural break, write a handoff file and suggest continuing in a fresh session.
+1. When I tell you the context is large (about 150k tokens, shown by /context, a Claude Code command that shows what fills the context window, or by the status line, the bar at the bottom of Claude Code), or when a long task reaches a natural break, write a handoff file and suggest continuing in a fresh session.
 
    Why: Each request costs more the longer the conversation is. In my sessions, requests carrying more than 150k tokens made up 46 % of all usage.
 
@@ -99,7 +99,7 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 | --- | --- |
 | Helper agents save usage. | Each helper has its own context. Across my sessions, helpers made 12 % of usage. Whether the same work without them would have cost less was not measured. |
 | /compact always saves. | It reads the whole conversation: cheap while the cache is still valid, full price once it expired. |
-| Changing effort costs the cache. | Not on Fable 5.1 and later, Opus 5.5, Sonnet 5.5 and Haiku 5.5. A model switch mid-session does. |
+| Changing effort costs the cache. | Not on Fable 5.1 and later (Fable is the Claude model line for the hardest and longest tasks), Opus 5.5, Sonnet 5.5 and Haiku 5.5. A model switch mid-session does. |
 | More rules make a better agent. | Every line of an always-loaded file is sent with every request. |
 
 ## Settings worth knowing
@@ -107,8 +107,8 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 | Setting | What it does |
 | --- | --- |
 | Cache lifetime | `promptCacheTtl` (main conversation) and `subagentPromptCacheTtl` (everything else), each `5m` or `1h`, Claude Code v2.1.242 or later. |
-| Silent drop to 5 min | Once your plan's usage limit is used up and Claude Code draws on usage credits, the main conversation drops from a 1-hour to a 5-minute cache. To keep 1 hour, set `promptCacheTtl` to `"1h"`. |
-| Cache breakers that look free | Switching fast mode, reloading plugins (/reload-plugins), denying a whole tool, updating Claude Code. |
+| Silent drop to 5 min | Once your plan's usage limit is used up and Claude Code draws on usage credits (extra usage billed beyond the plan limit), the main conversation drops from a 1-hour to a 5-minute cache. To keep 1 hour, set `promptCacheTtl` to `"1h"`. |
+| Cache breakers that look free | Switching fast mode (a faster setting at a higher cost per token, with its own cache), reloading plugins (/reload-plugins), denying a whole tool, updating Claude Code. |
 | /usage | Breaks usage down by skills, subagents, plugins and MCP servers. |
 
 ## How the numbers were measured
