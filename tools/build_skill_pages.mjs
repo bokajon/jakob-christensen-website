@@ -2,6 +2,9 @@
 // and public/llms.txt, and adds an "Open page" link to each skill card on the homepage (idempotent).
 // Run from the repo root: node tools/build_skill_pages.mjs
 // node tools/build_skill_pages.mjs --check  builds in memory, writes nothing, lists stale output files, exit 1 if any.
+// Both modes also check the homepage card text (cardProblems below) and exit 1 on a problem.
+// A file is written only when its content changes (line endings and sitemap dates do not count),
+// so a build in a CRLF worktree leaves unchanged files alone.
 // A skill page's long text comes from tools/skill-pages/<name>.html (one <p> per line), so the homepage card can stay short.
 // Without that file the page falls back to the card's paragraphs.
 import fs from "node:fs";
@@ -11,13 +14,11 @@ const CHECK = process.argv.includes("--check");
 const stale = [];
 const norm = (s) => s.replace(/\r\n/g, "\n").replace(/<lastmod>[^<]*<\/lastmod>/g, "<lastmod></lastmod>");
 function out(file, content) {
-  if (!CHECK) {
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, content);
-    return;
-  }
   const cur = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null;
-  if (cur === null || norm(cur) !== norm(content)) stale.push(path.relative(root, file));
+  if (cur !== null && norm(cur) === norm(content)) return;
+  if (CHECK) return void stale.push(path.relative(root, file));
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, content);
 }
 
 const ORIGIN = "https://jakobchristensen.com";
@@ -172,6 +173,30 @@ out(
     `\n\n## Optional\n\n- [Home](${ORIGIN}/): overview of all projects\n`
 );
 console.log(`${skills.length} skills, homepage links added: ${added}`);
+
+// Card text rule (CLAUDE.md, Jakob 2026-12-02): the first paragraph is bold and says what the skill
+// does in other words than the summary line right above it; the card holds 45-85 words.
+// Limits measured 2026-12-03: the live cards share at most 4 words with their summary line,
+// the version that repeated it (eb9b154) shared 5-8.
+const STOP = new Set("a an the and or of to in on for with it its your you that this is are be by as at from so not no".split(" "));
+const keyWords = (s) => new Set((strip(s).toLowerCase().match(/[a-z0-9]+/g) || []).filter((w) => w.length > 2 && !STOP.has(w)));
+function cardProblems(s) {
+  const p = [];
+  const first = s.descs[0] || "";
+  if (!first.startsWith("<strong>")) p.push("first paragraph is not bold");
+  if (/^this skill/i.test(strip(first))) p.push('first paragraph starts with "This skill"');
+  const sum = keyWords(s.sum);
+  const shared = [...keyWords(first)].filter((w) => sum.has(w));
+  if (shared.length >= 5) p.push(`first paragraph repeats the summary line (${shared.join(", ")})`);
+  const words = (strip(s.descs.join(" ")).match(/[A-Za-z0-9][^\s]*/g) || []).length;
+  if (words < 45 || words > 85) p.push(`${words} words, allowed 45-85`);
+  return p.map((x) => `  /${s.name}: ${x}`);
+}
+const cardIssues = skills.flatMap(cardProblems);
+if (cardIssues.length) {
+  console.log("Card text problems in public/index.html:\n" + cardIssues.join("\n"));
+  process.exitCode = 1;
+}
 if (CHECK) {
   if (stale.length) {
     console.log("Stale output, run: node tools/build_skill_pages.mjs\n" + stale.map((f) => "  " + f).join("\n"));
