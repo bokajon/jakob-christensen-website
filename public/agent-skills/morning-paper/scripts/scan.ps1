@@ -7,7 +7,9 @@ param(
     [string[]]$Lists,
     [string]$Marker,
     [string]$Settings = (Join-Path $HOME '.morning-paper.json'),
-    [ValidateRange(1, 200)][int]$Max = 6
+    [ValidateRange(1, 200)][int]$Max = 6,
+    # News mode: also list the commits of the last N hours per repository (0 = off).
+    [ValidateRange(0, 720)][int]$NewsHours = 0
 )
 $ErrorActionPreference = 'Continue'
 $env:GIT_OPTIONAL_LOCKS = '0'
@@ -173,6 +175,25 @@ foreach ($f in $folders) {
     if ([int]$unpushed -gt 0 -or $dirty.Count -or $extra) {
         "- $path : $unpushed commits on no remote branch, $($dirty.Count) uncommitted paths$extra"
     }
+}
+if ($NewsHours -gt 0) {
+    ''
+    "## News: commits of the last $NewsHours hours (all local branches, merges left out, newest first, at most 40 per repository)"
+    $newsRepos = 0
+    foreach ($f in $folders) {
+        if (-not (Test-GitFolder $f.FullName)) { continue }
+        $log = @(git -C $f.FullName log --all --no-merges --since="$NewsHours hours ago" --format='%h %ad %s' --date=format:'%m-%d %H:%M' 2>$null)
+        if ($LASTEXITCODE -ne 0) { $notes += "- $($f.FullName) : news log FAILED, not checked"; continue }
+        if (-not $log.Count) { continue }
+        $newsRepos++
+        "### $($f.FullName) - $($log.Count) commits"
+        foreach ($l in ($log | Select-Object -First 40)) {
+            $t = $l.Trim()
+            if ($t.Length -gt 200) { $t = $t.Substring(0, 200) + ' ...' }
+            "  $t"
+        }
+    }
+    "News repos with commits: $newsRepos"
 }
 if ($notes.Count) {
     ''
