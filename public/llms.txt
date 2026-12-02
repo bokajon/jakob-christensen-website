@@ -1,6 +1,6 @@
 # Jakob Christensen
 
-> Tools, toys and tinkering: free agent skills for Claude Code and other AI agents, teaching tools for visual effects, and a game in the making.
+> Tools, toys and tinkering: free skills for coding agents, teaching tools for visual effects, and a game in the making.
 
 ## Agent skills
 
@@ -11,7 +11,6 @@
 - [/touch-grass](https://jakobchristensen.com/skills/touch-grass/): Works through your plan alone while you are away, then reports back
 - [/morning-paper](https://jakobchristensen.com/skills/morning-paper/): After a break, shows where your work stands in one report
 - [/cold-case](https://jakobchristensen.com/skills/cold-case/): Collects every question your sessions are waiting on into clickable boxes
-- [/am-i-done](https://jakobchristensen.com/skills/am-i-done/): Checks whether the whole task is finished before you close the chat
 - [/workaround](https://jakobchristensen.com/skills/workaround/): Finds another route when the direct one is blocked
 - [/reroll](https://jakobchristensen.com/skills/reroll/): Asks again in a new chat that never saw the first answer
 - [/unrobot](https://jakobchristensen.com/skills/unrobot/): Makes a text read as if a person wrote it (WIP)
@@ -28,6 +27,7 @@
 - [/blindfold](https://jakobchristensen.com/skills/blindfold/): Blind-tests whether a changed prompt really is better
 - [/measure-ui](https://jakobchristensen.com/skills/measure-ui/): Checks a web page with measured numbers instead of by eye
 - [/media-review](https://jakobchristensen.com/skills/media-review/): Checks generated images, audio and video against your brief
+- [/am-i-done](https://jakobchristensen.com/skills/am-i-done/): Checks whether the whole task is finished before you close the chat
 
 ## Cases
 

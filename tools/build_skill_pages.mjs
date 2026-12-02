@@ -32,7 +32,7 @@ function frontDesc(name) {
   return d ? d[1].trim().replace(/^["']|["']$/g, "") : "";
 }
 function metaDesc(sum) {
-  const s = `${sum}. A free agent skill for Claude Code and other AI agents by Jakob Christensen.`;
+  const s = `${sum}. A free skill for coding agents by Jakob Christensen.`;
   return s.length > 160 ? s.slice(0, 157) + "..." : s;
 }
 
@@ -54,7 +54,7 @@ const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stro
 
 for (const s of skills) {
   const url = `${ORIGIN}/skills/${s.name}/`;
-  const title = `/${s.name} - agent skill for Claude Code | Jakob Christensen`;
+  const title = `/${s.name} - skill for coding agents | Jakob Christensen`;
   const desc = metaDesc(s.sum);
   const full = frontDesc(s.name);
   const dlPath = s.dl.startsWith("agent-skills/") ? s.dl : "agent-skills/" + s.dl;
@@ -146,7 +146,7 @@ fs.writeFileSync(
 // llms.txt
 fs.writeFileSync(
   path.join(pub, "llms.txt"),
-  `# Jakob Christensen\n\n> Tools, toys and tinkering: free agent skills for Claude Code and other AI agents, teaching tools for visual effects, and a game in the making.\n\n## Agent skills\n\n` +
+  `# Jakob Christensen\n\n> Tools, toys and tinkering: free skills for coding agents, teaching tools for visual effects, and a game in the making.\n\n## Agent skills\n\n` +
     skills.map((s) => `- [/${s.name}](${ORIGIN}/skills/${s.name}/): ${s.sum}`).join("\n") +
     `\n\n## Cases\n\n` +
     CASES.map((c) => `- [Case #${c.no}: ${c.title}](${ORIGIN}/case-files/${c.slug}/): ${c.sum}`).join("\n") +
