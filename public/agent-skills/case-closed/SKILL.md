@@ -1,7 +1,7 @@
 ---
 name: case-closed
 license: MIT
-description: Seals a finished chat session so it is easy to spot in the session list - puts a check mark at the very start of the session title, marks the session completed, and ends the last message with a short bullet report and the word "Done." as its own paragraph. Use when the user asks to mark a session as finished, done, sealed or ticked off, or says wrap up, finish or sign off for the session, or when another skill says to seal the session. The skill still checks every condition below itself before it seals. Not for a session that still has open work, pending operations, unresolved failures or open questions, not for archiving sessions (that is attic) or deleting them, and not for deciding whether the work is finished (that is a separate check).
+description: Seals a finished chat session so it is easy to spot in the session list - puts a check mark at the very start of the session title, marks the session completed, and ends the last message with a short bullet report and the word "Done." as its own paragraph. Use when the user asks to mark a session as finished, done, sealed or ticked off, or says wrap up, finish or sign off for the session, or when another skill says to seal the session. The skill still checks every condition below itself before it seals. Not for a session that still has open work that is not written down with a date, pending operations, unresolved failures or open questions, not for archiving sessions (that is attic) or deleting them, and not for deciding whether the work is finished (that is a separate check).
 compatibility: Renaming and completion marking need the Claude desktop app session tools set_session_title and mark_completed (plus get_session for the current title, and list_events to read another session). On agents without these tools the skill only writes the closing report, says in one line that the title and the completion state were not changed (naming which of the two were unavailable), and cannot seal other sessions.
 metadata:
   author: "Jakob Christensen"
@@ -18,6 +18,8 @@ Seal only when all of this holds. Read each point from the current state, never 
 
 - Every deliverable the user asked for was completed and shown, or explicitly declined or deferred by the user. Nothing was silently skipped.
 - Nothing is waiting for the user: no open question, no approval, no failed check, no tool failure or skipped mandatory step.
+- **Handed-over points do not block.** An open point that is written down with a date in the project's open-points file (or an equivalent open list the project keeps) counts as handed over: it does not block the seal, and it stays in the closing report as a line of its own marked with the attention colour. A point that is only said in the chat, or has no date or no list entry, is still an open point.
+- **Series parts.** A session that is one part of a numbered series (title ending in `part N` or `Part N`, or `Teil N`, with a follow-up session that the app lists as started by it, `startedBy` in `list_sessions` with `linked: true`) may be sealed when its own part is committed and integrated, the state is clean, and the follow-up session is running or finished. The follow-up carries the rest, so the part does not wait for it. Name the follow-up and what it carries in the report. A part with no follow-up, or one whose follow-up failed or was never started, is judged by the points above alone.
 - No background task, build or test run is still running, and the checks reflect the latest edits.
 - In a git repository with file changes: `git status` is clean (no uncommitted edits or unintended untracked files) and any requested push, merge or deploy has completed. Skip this point if the session changed no files.
 
@@ -33,7 +35,7 @@ The tools in steps 1 and 2 are often deferred: if their schemas are not loaded y
 
 ## Sealing another session
 
-Read its last messages first (`list_events`). If you cannot inspect that session, do not seal it. Check the conditions above against what you read, then run steps 1 and 2 with its session id instead of `"self"`. Tell the user the result in one line. Do not write `Done.` or the bullet report for the current session unless the current session is also finished.
+Read its last messages first (`list_events`). If you cannot inspect that session, do not seal it. Check the conditions above against what you read, then run steps 1 and 2 with its session id instead of `"self"`. This includes unticked leaves of a chain of series parts: read each one's events, apply the handed-over rule and the series rule above to it, and seal it when they hold. A leaf is the last session of a chain, so it has no follow-up: it is judged by the first three points and the handed-over rule alone, and its dated open points stay in the report. Sealing leaves lets a skill that archives ticked sessions reach the ticked parents above them. Tell the user the result in one line. Do not write `Done.` or the bullet report for the current session unless the current session is also finished.
 
 ## If work continues after sealing
 

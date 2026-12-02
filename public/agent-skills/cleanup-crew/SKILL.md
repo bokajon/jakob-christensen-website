@@ -57,7 +57,7 @@ Read `cold-case` Cost, steps 2 to 7 and Rules, working from the waiting sessions
 
 ## Step 9: case-closed
 
-Seal this session only when its conditions hold (`case-closed` "When to seal"): nothing waiting, nothing running, git clean. An open question or a pending push means no seal.
+Seal this session only when its conditions hold (`case-closed` "When to seal"): nothing waiting, nothing running, git clean. An open question or a pending push means no seal. Then seal the unticked leaves of ticked chains (`case-closed` "Sealing another session"): the sessions that step 2 reported as kept because a descendant is not ticked. Read their events once, apply the handed-over rule (dated points in the project's open list) and the series rule (a part whose follow-up runs or is finished), and seal only those that hold. In away or show-only mode, list them as "would seal" and change nothing. Say in the report which parents become archivable by this, so `/attic` can be run again.
 
 ## Report
 
