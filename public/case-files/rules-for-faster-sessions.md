@@ -13,17 +13,18 @@ Rule of thumb: **Session time ≈ back-and-forths × (agent time + your answer t
 - *Session*: one conversation with the agent, from your first message until you close it.
 - *Back-and-forth*: you send a message, the agent works, it replies.
 - *Check*: the project's test, lint and build run.
-- *Related tests*: only the tests that cover the files you changed.
 - *Background command*: a command that runs on its own while the session waits for its notification.
-- *Worktree*: a second folder of the same repository with its own branch, so parallel sessions do not collide.
+- *Worktree*: a second folder for the same project (repository), on its own branch (a separate line of changes), so parallel sessions do not collide.
+- *CLAUDE.md / AGENTS.md*: the file of standing instructions your agent reads at the start of every session.
+- *Skill*: a file of instructions the agent follows when a task fits it, or when you type its name, for example /fresh.
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
 1. Before a commit, run only the tests that cover the changed files (for example `vitest related --run <files>`), and the full check once, before merging.
 
-   Why: In my sessions, the related tests took a median of 24 s and the full check 62 s, and a commit waits for whichever you run.
+   Why: In my sessions, the related tests typically took 24 s and the full check 62 s, and a commit waits for whichever you run.
 
-2. Run any command that may take more than about two minutes in the background, end the turn, and let the notification wake the session. Never wait in a loop.
+2. Run any command that may take more than about two minutes in the background, end your reply, and let the notification wake the session when it finishes. Never wait in a loop.
 
    Why: The session stands still while a command runs. In my sessions, shell calls of 2 to 15 minutes were about 2 % of all calls but about half of the time spent in them, with longer calls left out.
 
@@ -35,7 +36,7 @@ Rule of thumb: **Session time ≈ back-and-forths × (agent time + your answer t
 
    Why: I do not know in advance how long a new script takes on a large tree. Without a limit or progress lines, a hang looks like slow work.
 
-5. In an npm project, create a worktree by copying `node_modules` from the main checkout when the lockfile and the Node version match, and run `npm ci` otherwise.
+5. In an npm (JavaScript) project, create a worktree by copying `node_modules` from the main checkout when the lockfile and the Node version match, and run `npm ci` otherwise.
 
    Why: In a test of mine, the copy took 6 s and npm ci 11 s. The two conditions guard against copying packages that do not fit.
 
@@ -47,25 +48,23 @@ Rule of thumb: **Session time ≈ back-and-forths × (agent time + your answer t
 
 1. Have the agent put several decisions into one question. [/cold-case](https://jakobchristensen.com/skills/cold-case/) collects the open questions of all sessions into one pass.
 
-   Why: In my sessions, my reply time was about half of the clock (48 %), and a question that waits for you stops the session.
+   Why: In my sessions, my reply time was about half of the session time (48 %), and a question that waits for you stops the session.
 
 2. Give the agent a brief it can finish without follow-up questions.
 
-   Why: Each follow-up question is another wait. In my sessions, a reply took me a median of 60 s.
+   Why: Each follow-up question is another wait. In my sessions, a reply typically took me 60 s.
 
 3. Collect small requests into one package, and run the slow checks once per package, not after every change.
 
-   Why: The full check runs everything, however small the change. In my sessions it took a median of 62 s each time.
+   Why: The full check runs everything, however small the change. In my sessions it typically took 62 s each time.
 
 ## Claims checked
 
 | Claim | Measured |
 | --- | --- |
-| "A worktree from copied `node_modules` is faster than `npm ci`." | In a separate test on 2026-11-14: 6 s (copy 4 s) against 11 s, earlier 16-20 s. The transcript medians (see How the numbers were measured) are close (8 s against 11 s) but are different calls, not a pairing. |
-| "Running only the related tests is faster than the full check." | Medians 24 s against 62 s. These are different changes, not the same change run both ways, so the gap is not a saving per change. |
-| "One project is much faster than the other." On 2026-11-05 I asked why one project felt much faster than another. The answer was a guess about old worktrees and large files, and speed was not measured. | Agent time per back-and-forth: median 45 s against 61 s, but the mean is 182 s against 180 s. The medians differ, the means do not. |
-
-Week by week the median agent time per back-and-forth fell from 73 s (week 43) to 42 s (week 48). I did not check why. The kind of work changed over the same weeks.
+| "A worktree from copied `node_modules` is faster than `npm ci`." | In a separate test on 2026-11-14: 6 s against 11 s (earlier runs: 16-20 s). The transcript values (8 s against 11 s) agree, but they come from different calls. |
+| "Running only the related tests is faster than the full check." | Typical times 24 s against 62 s. These are different changes, not the same change run both ways, so the gap is not a saving per change. |
+| "One project is much faster than the other." An agent once guessed this was due to old worktrees and large files, without measuring speed. | Agent time per back-and-forth: typically 45 s against 61 s, but on average 182 s against 180 s. Only the typical time differs. |
 
 ## How the numbers were measured
 
@@ -92,15 +91,12 @@ Week by week the median agent time per back-and-forth fell from 73 s (week 43) t
 | `npm run worktree` (new worktree) | 571 | 8 s | 14 s |
 | `npm ci` | 465 | 11 s | 19 s |
 
-My project's integration script (`npm run integrate`) is not in the table: it is often started in the background, so its recorded time says nothing about the integration.
-
-All numbers come from my local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects) for October and November 2026. Pauses over 30 minutes are left out of both time rows, otherwise nights would count as waiting.
+All numbers come from my local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects) for October and November 2026. Pauses over 30 minutes are left out of both time rows, otherwise nights would count as waiting. Median means the middle value (half of the values are lower), 90th percentile means nine in ten are lower.
 
 ### Method and limitations
 
 - Times come from the timestamps of the transcript entries. A command's time includes any wait for a permission prompt, so it can be longer than the command itself.
 - Agent time per back-and-forth includes my approvals of permission prompts and any time the agent waited for a background job. Reply time includes everything I did between back-and-forths, not only reading.
-- Message entries are written when the model has finished a block, so a back-and-forth's time is accurate to seconds, not to milliseconds.
 - I did not measure how much any rule saves. That would need the same work done twice, with and without the rule. The rules above come from experience. Only the worktree rule has its own measurement.
 - Only my work was measured: one person, one machine, two main projects and a website.
 

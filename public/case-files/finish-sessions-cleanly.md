@@ -12,20 +12,20 @@ Rule of thumb: **Done means committed, merged, pushed and nothing waiting.** All
 
 - *Session*: one conversation with the agent, from your first message until you close it.
 - *Commit*: a saved snapshot of your changes in git. Uncommitted work is not saved there yet.
-- *Merge*: bring a branch's commits into another branch, here main.
-- *Push*: send your local commits to the remote.
-- *Default branch*: main, or whatever your repository calls it.
+- *Merge*: bring a branch's commits into another branch, here the default branch (usually main).
+- *Push*: send your local commits to the remote (the server copy, for example on GitHub).
 - *Check*: the project's test, lint and build run.
 - *Background job*: a command that keeps running after the agent has replied.
-- *Worktree*: a second folder of the same repository with its own branch, so parallel sessions do not collide.
+- *Worktree*: a second folder for the same project (repository), on its own branch (a separate line of changes), so parallel sessions do not collide.
 - *Squash merge*: a merge that turns the whole branch into one new commit, so git no longer sees the branch as merged.
 - *Handoff note*: a note the session leaves for the next one.
-- *Remote*: the server copy, for example on GitHub.
 - *Stop hook*: a script Claude Code runs each time the agent finishes responding.
+- *CLAUDE.md / AGENTS.md*: the file of standing instructions your agent reads at the start of every session.
+- *Skill*: a file of instructions the agent follows when a task fits it, or when you type its name, for example /fresh.
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
-1. Commit your own finished work and merge it into the default branch before you report a session as done. Where your team reviews pull requests, open one instead and do not merge it yourself.
+1. Commit your own finished work and merge it into the default branch before you report a session as done. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.
 
    Why: A branch that is not merged is easy to forget once the chat is closed. On 1 December my repositories held 61 branches outside the default branch, some of them still in progress.
 
@@ -37,7 +37,7 @@ Rule of thumb: **Done means committed, merged, pushed and nothing waiting.** All
 
    Why: A worktree is the easiest place to finish a branch from. Once it is gone, an unmerged branch is only a name in a list.
 
-4. End with a short report: what is not pushed, what is not deployed, and for the rest the command you ran and its result, one line each.
+4. End with a short report: what is not pushed, what is not deployed (not live yet), and for the rest the command you ran and its result, one line each.
 
    Why: The report shows what is left without reading the chat again, and a command with its result can be checked.
 
@@ -51,7 +51,7 @@ Rule of thumb: **Done means committed, merged, pushed and nothing waiting.** All
 
 ## Habits for you (an agent cannot do these)
 
-1. Before you close a chat, run /am-i-done (a skill, linked above).
+1. Before you close a chat, run /am-i-done.
 
    Why: A closed chat takes its open points out of sight, and checking before you close is cheaper than finding them later.
 
@@ -59,7 +59,7 @@ Rule of thumb: **Done means committed, merged, pushed and nothing waiting.** All
 
    Why: A commit on no remote exists on one machine only.
 
-3. Add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs.
+3. Ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs.
 
    Why: A line in CLAUDE.md is a request. A hook is a script that runs every time.
 
@@ -67,7 +67,7 @@ Rule of thumb: **Done means committed, merged, pushed and nothing waiting.** All
 
 A line in CLAUDE.md is a request: Claude Code's docs say there is no guarantee it is followed. A `Stop` hook is a script Claude Code runs every time the agent finishes responding. If it exits with code 2, the agent gets the script's message and keeps working.
 
-It runs after every answer, not only at the end of a session. Check only when the last message ends with your closing word, for example "Done." as its own paragraph (the hook gets the message as `last_assistant_message`), or every question to you gets blocked too. Let it pass when `stop_hook_active` is true, or it can loop. Each block costs one more model call. A `SessionEnd` hook cannot block at all.
+It runs after every answer, not only at the end of a session. So check only when the last message ends with your closing word, for example "Done." as its own paragraph (the hook gets the message as `last_assistant_message`), or every question to you gets blocked too. Let it pass when `stop_hook_active` is true, or it can loop. Each block costs one more model call. A `SessionEnd` hook cannot block at all.
 
 ## The four checks
 
@@ -82,7 +82,7 @@ The rule of thumb above has four parts. You can ask your agent about each one in
 
 ### Summary
 
-- On 2026-12-01 my 14 repositories held 132 extra worktrees, 61 local branches not in the default branch, and 112 commits on no remote (in 3 of the 9 repositories with a remote). 1,051 of 2,659 main sessions in October and November ended with "Fertig." or "Done.". For the branches those sessions created, I cannot say how many were never merged.
+- On 2026-12-01 my 14 repositories held 132 extra worktrees, 61 local branches not in the default branch, and 112 commits on no remote (in 3 of the 9 repositories with a remote). 1,051 of 2,659 main sessions in October and November ended with my closing word, "Fertig." (German for "Done.") or "Done.". For the branches those sessions created, I cannot say how many were never merged.
 
 ### Measurements
 

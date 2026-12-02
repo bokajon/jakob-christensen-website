@@ -1,27 +1,27 @@
-# 8 Rules to keep many Agent Sessions stable
+# 8 Rules to keep parallel Agent Sessions stable
 
 Jakob Christensen · 2026-11-29
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/)
 
-Many Claude Code crashes came when Windows ran short of memory it can promise.
+Many Claude Code crashes came when Windows ran short of memory.
 
-Rule of thumb: **Crashes came from what sessions left running, not from the sessions.** Dev servers, test workers and browsers that nobody stopped filled the memory Windows can promise.
+Rule of thumb: **Crashes came from what sessions left running, not from the sessions.** Dev servers, test workers and browsers that nobody stopped filled up the computer's memory.
 
 **Terms**
 
 - *Session*: one conversation with the agent, from your first message until you close it.
 - *Parallel sessions*: several sessions open at the same time, usually each in its own worktree.
-- *Worktree*: a second folder of the same repository with its own branch, so parallel sessions do not collide.
+- *Worktree*: a second folder for the same project (repository), on its own branch (a separate line of changes), so parallel sessions do not collide.
 - *Dev server*: a program that serves your project locally while you work on it, for example Vite.
 - *Test worker*: a process that runs part of a test suite. A suite usually starts several at once.
 - *Headless browser*: a browser without a window that scripts and checks start in the background.
-- *Commit limit*: the most memory Windows can promise to programs: RAM plus the page file.
-- *Page file*: disk space that adds to the memory Windows can promise.
 - *Port*: the number a local server listens on, such as 5173.
 - *File watcher*: the part of a dev server that notices changed files and reloads.
 - *Integration*: merging a finished branch into main after a full check.
-- *Event 2004*: the Windows warning "low virtual memory condition". It names the three programs holding the most memory.
+- *Low-memory warning (event 2004)*: the Windows warning "low virtual memory condition" (virtual memory is RAM plus the page file on disk). It names the three programs holding the most memory.
+- *CLAUDE.md / AGENTS.md*: the file of standing instructions your agent reads at the start of every session.
+- *Skill*: a file of instructions the agent follows when a task fits it, or when you type its name, for example /fresh.
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
@@ -41,7 +41,7 @@ Rule of thumb: **Crashes came from what sessions left running, not from the sess
 
    Why: Other sessions' worktrees multiply the files the watcher has to follow, and none of them belong to your page.
 
-5. Run tests in forks (Vitest's default) rather than threads, with a few workers, and run tests that need no browser DOM without a DOM environment.
+5. Run tests in separate processes (forks, Vitest's default) rather than threads, with only a few workers. Run tests that need no browser page (DOM) without a DOM environment.
 
    Why: Fewer workers means fewer processes holding memory at once. In one project the DOM-free change cut one suite from 139 s to about 35 s. Forks alone were not measured.
 
@@ -53,7 +53,7 @@ Rule of thumb: **Crashes came from what sessions left running, not from the sess
 
    Why: A full check starts many processes, and two at once need memory for both.
 
-8. If a check fails under load, repeat it once with a single worker. A second red stands. A green retry goes into the report as a possible concurrency problem.
+8. If a check fails under load, repeat it once with a single worker. If it fails again, the failure counts. If the retry passes, put it into the report as a possible concurrency problem.
 
    Why: Under load a test can fail on timing alone. With a single worker most of that load is gone, so a second red points at the code.
 
@@ -155,8 +155,6 @@ The counts are a snapshot of 2026-11-29. Session numbers come from local transcr
 
 - The cleanup was not repeated on a clean machine, so "the leftovers caused it" is the likely cause, not a proven one. The cleanup and the new rules landed on the same evening, so their effects cannot be separated.
 - Claude Code itself changed in the same weeks: version 2.1.309 in the crash events until 7 Nov, 2.1.330 now. The official changelog lists memory and crash fixes from 2.1.326 (16 Nov), which is after the drop. The entries for 2.1.300-2.1.322 and 2.1.324 were not read.
-- Crashes were reported on 9 and 12 Nov, but the Windows log has no crash event of the Claude app on those days. Probably child processes crashed without writing an entry. Not checked.
-- From 30 Oct to 1 Nov `chrome.exe` stood in almost every warning. Probably headless browsers. Not checked.
 - Later peaks came from other work: Unreal (17-18 Nov, up to 10.9 GB), Python scripts (26-27 Nov, up to 32 GB), Firefox and `claude.exe` itself (up to 4.9 GB).
 - Only one setup was measured: one person, one Windows machine, one project at that time.
 - How much any single rule helps was not measured. The rules are what was changed. The table above gives the dates.
