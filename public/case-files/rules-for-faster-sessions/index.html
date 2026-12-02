@@ -98,7 +98,7 @@ footer{text-align:right}
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/cheap-agents/">/cheap-agents</a>, <a href="/skills/cold-case/">/cold-case</a>, <a href="/skills/lie-detector/">/lie-detector</a></p>
 
     <p>Most session time goes to two things: the agent working, and the agent waiting for you.</p>
-    <p class="formula"><span class="label">Rule of thumb</span>Session time ≈ back-and-forths × (agent time + your answer time)<small>One back-and-forth: you send a message, the agent works, it replies. Commands run inside the agent time.</small></p>
+    <p class="formula"><span class="label">Rule of thumb</span>Session time ≈ back-and-forths × (agent time + your reply time)<small>One back-and-forth: you send a message, the agent works, it replies. Commands run inside the agent time.</small></p>
     <details class="terms"><summary>Terms (7)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Back-and-forth</dt><dd>you send a message, the agent works, it replies.</dd></div><div><dt>Check</dt><dd>the project's test, lint and build run.</dd></div><div><dt>Background command</dt><dd>a command that runs on its own while the session waits for its notification.</dd></div><div><dt>Worktree</dt><dd>a second folder for the same project (repository), on its own branch (a separate line of changes), so parallel sessions do not collide.</dd></div><div><dt>CLAUDE.md / AGENTS.md</dt><dd>the file of standing instructions your agent reads at the start of every session.</dd></div><div><dt>Skill</dt><dd>a file of instructions the agent follows when a task fits it, or when you type its name, for example /fresh.</dd></div></dl></details>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
@@ -118,7 +118,7 @@ footer{text-align:right}
     <ol class="rules" id="habits">
       <li><span class="r">Have the agent put several decisions into one question. <a href="/skills/cold-case/">/cold-case</a> collects the open questions of all sessions into one pass.</span><span class="why">Why: In my sessions, my reply time was about half of the session time (48 %), and a question that waits for you stops the session.</span></li>
       <li><span class="r">Give the agent a brief it can finish without follow-up questions.</span><span class="why">Why: Each follow-up question is another wait. In my sessions, a reply typically took me 60 s.</span></li>
-      <li><span class="r">Collect small requests and send them as one batch, and run the slow checks once per batch, not after every change.</span><span class="why">Why: The full check runs everything, however small the change. In my sessions it typically took 62 s each time.</span></li>
+      <li><span class="r">Collect small requests and send them as one batch, and run the full check once per batch, not after every change.</span><span class="why">Why: The full check runs everything, however small the change. In my sessions it typically took 62 s each time.</span></li>
     </ol>
 
     <details>

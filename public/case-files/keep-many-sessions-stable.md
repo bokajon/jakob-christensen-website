@@ -4,7 +4,7 @@ Jakob Christensen · 2026-11-29
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/)
 
-Many Claude Code crashes came when Windows ran short of memory.
+Most of the Claude app crashes I measured (19 of 20) came within 30 minutes of a Windows low-memory warning.
 
 Rule of thumb: **Crashes came from what sessions left running, not from the sessions.** Dev servers, test workers and browsers that nobody stopped filled up the computer's memory.
 

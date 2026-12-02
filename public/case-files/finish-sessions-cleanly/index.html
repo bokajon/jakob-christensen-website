@@ -98,7 +98,7 @@ footer{text-align:right}
     <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-11-29">2026-11-29</time></p>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/strays/">/strays</a>, <a href="/skills/am-i-done/">/am-i-done</a>, <a href="/skills/case-closed/">/case-closed</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/lanes/">/lanes</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/tidy-sessions/">/tidy-sessions</a>, <a href="/skills/attic/">/attic</a></p>
 
-    <p>Archiving a chat does not mean its work has landed.</p>
+    <p>Archiving a chat does not mean its work has landed (been merged into the main branch).</p>
     <p class="formula"><span class="label">Rule of thumb</span>Done means committed, merged, pushed and nothing waiting.<small>All four count. An agent that says "done" after the first one leaves the rest for you to find later.</small></p>
     <details class="terms"><summary>Terms (12)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Commit</dt><dd>a saved snapshot of your changes in git. Uncommitted work is not saved there yet.</dd></div><div><dt>Merge</dt><dd>bring a branch's commits into another branch, here the default branch (usually main).</dd></div><div><dt>Push</dt><dd>send your local commits to the remote (the server copy, for example on GitHub).</dd></div><div><dt>Check</dt><dd>the project's test, lint and build run.</dd></div><div><dt>Background job</dt><dd>a command that keeps running after the agent has replied.</dd></div><div><dt>Worktree</dt><dd>a second folder for the same project (repository), on its own branch (a separate line of changes), so parallel sessions do not collide.</dd></div><div><dt>Squash merge</dt><dd>a merge that turns the whole branch into one new commit, so git no longer sees the branch as merged.</dd></div><div><dt>Handoff note</dt><dd>a note the session leaves for the next one.</dd></div><div><dt>Stop hook</dt><dd>a script Claude Code runs each time the agent finishes responding.</dd></div><div><dt>CLAUDE.md / AGENTS.md</dt><dd>the file of standing instructions your agent reads at the start of every session.</dd></div><div><dt>Skill</dt><dd>a file of instructions the agent follows when a task fits it, or when you type its name, for example /fresh.</dd></div></dl></details>
 
@@ -113,7 +113,7 @@ footer{text-align:right}
       <li><span class="r">Remove a worktree only after its branch is in main: <code>git merge-base --is-ancestor &lt;branch&gt; main</code> succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, the branch is in main when <code>git merge-tree --write-tree main &lt;branch&gt;</code> prints the same id as <code>git rev-parse main^{tree}</code>. Delete the branch with <code>git branch -d</code>. Use <code>-D</code> only after that second check.</span><span class="why">Why: A worktree is the easiest place to finish a branch from. Once it is gone, an unmerged branch is only a name in a list.</span></li>
       <li><span class="r">End with a short report: what is not pushed, what is not deployed (not live yet), and for each finished step the command you ran and its result, one line each.</span><span class="why">Why: The report shows what is left without reading the chat again, and a command with its result can be checked.</span></li>
       <li><span class="r">A handoff note names every open branch and what it is missing from main.</span><span class="why">Why: The next session does not see this conversation. What the note leaves out, it has to find out by itself.</span></li>
-      <li><span class="r">Write every step you put off into a to-do file in the repository, in the same turn.</span><span class="why">Why: A step that stands only in a chat is out of sight once the chat is closed. A file in the repository is there for the next session.</span></li>
+      <li><span class="r">Write every step you put off into a to-do file in the repository, in the same turn (one reply of the agent).</span><span class="why">Why: A step that stands only in a chat is out of sight once the chat is closed. A file in the repository is there for the next session.</span></li>
     </ol>
     <h2>Habits for you (an agent cannot do these)</h2>
     <ol class="rules" id="habits">
@@ -124,7 +124,7 @@ footer{text-align:right}
     <div>
     <h2>Why a hook</h2>
     <p>A line in CLAUDE.md is a request: Claude Code's docs say there is no guarantee it is followed. A <code>Stop</code> hook is a script Claude Code runs every time the agent finishes responding. If it exits with code 2, the agent gets the script's message and keeps working.</p>
-    <p>It runs after every answer, not only at the end of a session. So let the hook check only when the last message ends with your closing word, for example "Done." as its own paragraph (the hook gets the message as <code>last_assistant_message</code>), or every question to you gets blocked too. Let it pass when <code>stop_hook_active</code> is true, or it can loop. Each block costs one more model call. A <code>SessionEnd</code> hook cannot block at all.</p>
+    <p>It runs after every answer, not only at the end of a session. So let the hook check only when the last message ends with your closing word, for example "Done." as its own paragraph (the hook gets the message as <code>last_assistant_message</code>), or every question to you gets blocked too. Let it pass when <code>stop_hook_active</code> is true, or it can loop. Each time the hook blocks the agent, it costs one more model call. A <code>SessionEnd</code> hook cannot block at all.</p>
     </div>
 
     <h2>The four checks</h2>
@@ -139,7 +139,7 @@ footer{text-align:right}
       <section class="fix">
         <span class="n">Check 2</span>
         <h3>Merged into main?</h3>
-        <p>Ask: "Is all of this work in main?" If not, have the agent merge it before it removes any extra work folder.</p>
+        <p>Ask: "Is all of this work in main?" If not, have the agent merge it before it removes any extra worktree (work folder).</p>
         <p class="skill"><a href="/skills/lanes/">/lanes</a></p>
       </section>
       <section class="fix">
@@ -151,7 +151,7 @@ footer{text-align:right}
       <section class="fix">
         <span class="n">Check 4</span>
         <h3>Nothing waiting?</h3>
-        <p>Ask: "Are you still waiting for me or for a running job?" Look for leftover work folders too.</p>
+        <p>Ask: "Are you still waiting for me or for a running job?" Look for leftover worktrees (work folders) too.</p>
         <p class="skill"><a href="/skills/am-i-done/">/am-i-done</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/tidy-sessions/">/tidy-sessions</a>, <a href="/skills/attic/">/attic</a></p>
       </section>
     </div>
@@ -194,7 +194,7 @@ footer{text-align:right}
         <li>A branch counts as unmerged against the local default branch only. A branch landed by squash or cherry-pick can still show as unmerged.</li>
         <li>The 61 branches and 132 worktrees include work in progress that is not meant to be finished yet. They show how much is open at once, not how much was forgotten.</li>
         <li>A session counts as "done" when "Fertig." or "Done." stands as its own paragraph in its last message. That is my own closing word, not something Claude Code records.</li>
-        <li>A session's branches are found from the <code>git worktree add -b</code>, <code>git switch -c</code> and <code>git checkout -b</code> commands in its transcript. This is a loose match. I delete a branch after it is integrated, so most branches were gone and I could not check them. The result says nothing about how many sessions ended unfinished.</li>
+        <li>A session's branches are found from the <code>git worktree add -b</code>, <code>git switch -c</code> and <code>git checkout -b</code> commands in its transcript. This is a loose match. I delete a branch after it is merged, so most branches were gone and I could not check them. The result says nothing about how many sessions ended unfinished.</li>
         <li>Only my work was measured: one person, one machine, my own repositories.</li>
         <li>I did not measure how much any rule helps. The rules come from experience.</li>
       </ul>

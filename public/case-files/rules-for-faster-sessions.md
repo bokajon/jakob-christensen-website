@@ -6,7 +6,7 @@ Jakob Christensen · 2026-11-29
 
 Most session time goes to two things: the agent working, and the agent waiting for you.
 
-Rule of thumb: **Session time ≈ back-and-forths × (agent time + your answer time).** One back-and-forth: you send a message, the agent works, it replies. Commands run inside the agent time.
+Rule of thumb: **Session time ≈ back-and-forths × (agent time + your reply time).** One back-and-forth: you send a message, the agent works, it replies. Commands run inside the agent time.
 
 **Terms**
 
@@ -54,7 +54,7 @@ Rule of thumb: **Session time ≈ back-and-forths × (agent time + your answer t
 
    Why: Each follow-up question is another wait. In my sessions, a reply typically took me 60 s.
 
-3. Collect small requests and send them as one batch, and run the slow checks once per batch, not after every change.
+3. Collect small requests and send them as one batch, and run the full check once per batch, not after every change.
 
    Why: The full check runs everything, however small the change. In my sessions it typically took 62 s each time.
 

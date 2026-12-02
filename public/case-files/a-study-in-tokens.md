@@ -53,7 +53,7 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 
 6. Never poll (check again and again). Run long commands in the background, end your reply, and let the notification wake the session when the command finishes.
 
-   Why: Each "is it done yet?" is a new request with the whole conversation. The share is small: requests that did nothing but sleep were 0.6 % of my usage, with other ways of waiting not counted.
+   Why: Each "is it done yet?" is a new request with the whole conversation. The share is small: requests whose only action was a sleep command (a command that just waits) were 0.6 % of my usage, with other ways of waiting not counted.
 
 7. If you run several sessions on one repository at the same time, give each its own worktree and branch (`claude --worktree <name>`), and merge one branch at a time into the main branch.
 
@@ -65,7 +65,7 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 
 1. Pick model and effort at the start of a session. A model switch mid-session loses the cache. An effort change does not on current models (see Claims checked).
 
-   Why: In my sessions, a request right after a switch wrote 70 % of its context into the cache again, against 1 % otherwise. Requests right after a switch were rare: 0.5 % of usage.
+   Why: In my sessions, a request right after a switch wrote 70 % of its context into the cache again (a cache write costs more than a cache read), against 1 % otherwise. Requests right after a switch were rare: 0.5 % of usage.
 
 2. When a task has several separate parts, give each part its own fresh session.
 
@@ -81,7 +81,7 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 
    Why: Compacting reads the whole conversation: cheap while the cache is still valid, full price once it has expired.
 
-5. Keep the rule files the agent loads at the start of every session short: a small index, plus topic files that are read only when needed.
+5. Keep the rule files the agent loads at the start of every session short: a small index file that points to topic files, which are read only when needed.
 
    Why: Every line of an always-loaded file goes out with every request.
 
@@ -116,7 +116,7 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 ### Summary
 
 - All my local Claude Code transcripts from 2026-10-07 to 2026-12-01 were read by script: 2,649 sessions with 167,649 requests. Each token is counted at what it would cost through the paid API (the API list price per model), so every share is an estimate.
-- A single session can differ a lot from the whole. One long one made up an estimated 32 % of my usage in the 7 days before it ended, and helpers made 83 % of it, against 12 % across all sessions.
+- A single session can differ a lot from the whole. One long session made up an estimated 32 % of my usage in the 7 days before it ended, and helpers made 83 % of it, against 12 % across all sessions.
 
 ### Measurements
 
@@ -124,14 +124,14 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 | --- | --- |
 | Sessions | 2,649 |
 | Requests | 167,649 (143,781 main conversation, 23,868 helpers) |
-| Context per request (main conversation) | median 139k tokens, one in ten above 329k |
+| Context per request (main conversation) | median (middle value) 139k tokens, one in ten above 329k |
 | Requests over 150k tokens | 41 % of main-conversation requests, 46 % of all usage |
 | Cache hit rate (main conversation) | 98 % |
 | Requests after a pause of 1 h or more | 4.5 % of all usage |
 | Largest tenth of sessions | 64 % of all usage |
 | Rule of thumb | requests × average context matched 98 % of the differences in usage between 2,317 sessions with 5 or more requests (partly by construction) |
 
-All numbers are estimated from the local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects, one per conversation and per helper agent). Each token is counted at its API list price per model. Shares are not amounts paid. Claude Code writes some requests into the transcript more than once. Each was counted only once. Writing to the cache costs more when the cache is kept for one hour than for five minutes. I priced each write by the kind the transcript records. Input is 0.0 % because nearly all input was served from or written to the cache. Where Claude Code records its own cost for a session (1,138 sessions), my estimate matched it at the median.
+All numbers are estimated from the local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects, one per conversation and per helper agent). Each token is counted at its API list price per model. Shares are not amounts paid. Claude Code writes some requests into the transcript more than once. Each was counted only once. Writing to the cache costs more when the cache is kept for one hour than for five minutes. I priced each write by the kind the transcript records. Uncached input is 0.0 % because nearly all input was served from or written to the cache. Where Claude Code records its own cost for a session (1,138 sessions), my estimate matched it at the median.
 
 The sizes of tool results and images are rougher: four characters of text count as one token, images are counted by their pixel size, and each result counts again for every later request until the conversation is compacted. A script of mine shortens some long shell output, so those sizes may be low.
 

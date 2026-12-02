@@ -4,7 +4,7 @@ Jakob Christensen · 2026-11-29
 
 **Relevant skills:** [/strays](https://jakobchristensen.com/skills/strays/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/case-closed](https://jakobchristensen.com/skills/case-closed/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/lanes](https://jakobchristensen.com/skills/lanes/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/), [/attic](https://jakobchristensen.com/skills/attic/)
 
-Archiving a chat does not mean its work has landed.
+Archiving a chat does not mean its work has landed (been merged into the main branch).
 
 Rule of thumb: **Done means committed, merged, pushed and nothing waiting.** All four count. An agent that says "done" after the first one leaves the rest for you to find later.
 
@@ -45,7 +45,7 @@ Rule of thumb: **Done means committed, merged, pushed and nothing waiting.** All
 
    Why: The next session does not see this conversation. What the note leaves out, it has to find out by itself.
 
-6. Write every step you put off into a to-do file in the repository, in the same turn.
+6. Write every step you put off into a to-do file in the repository, in the same turn (one reply of the agent).
 
    Why: A step that stands only in a chat is out of sight once the chat is closed. A file in the repository is there for the next session.
 
@@ -67,16 +67,16 @@ Rule of thumb: **Done means committed, merged, pushed and nothing waiting.** All
 
 A line in CLAUDE.md is a request: Claude Code's docs say there is no guarantee it is followed. A `Stop` hook is a script Claude Code runs every time the agent finishes responding. If it exits with code 2, the agent gets the script's message and keeps working.
 
-It runs after every answer, not only at the end of a session. So let the hook check only when the last message ends with your closing word, for example "Done." as its own paragraph (the hook gets the message as `last_assistant_message`), or every question to you gets blocked too. Let it pass when `stop_hook_active` is true, or it can loop. Each block costs one more model call. A `SessionEnd` hook cannot block at all.
+It runs after every answer, not only at the end of a session. So let the hook check only when the last message ends with your closing word, for example "Done." as its own paragraph (the hook gets the message as `last_assistant_message`), or every question to you gets blocked too. Let it pass when `stop_hook_active` is true, or it can loop. Each time the hook blocks the agent, it costs one more model call. A `SessionEnd` hook cannot block at all.
 
 ## The four checks
 
 The rule of thumb above has four parts. You can ask your agent about each one in plain words, and for each there is a skill that does the work for you.
 
 - **Committed?** Ask your agent: "Is anything still not committed?" Ask in the chat that did the work: a chat in another folder cannot see it. Skill: [/case-closed](https://jakobchristensen.com/skills/case-closed/)
-- **Merged into main?** Ask: "Is all of this work in main?" If not, have the agent merge it before it removes any extra work folder. Skill: [/lanes](https://jakobchristensen.com/skills/lanes/)
+- **Merged into main?** Ask: "Is all of this work in main?" If not, have the agent merge it before it removes any extra worktree (work folder). Skill: [/lanes](https://jakobchristensen.com/skills/lanes/)
 - **Pushed?** Ask: "Is anything saved only on my computer?" Whatever is not pushed is missing from the server copy. Skill: [/strays](https://jakobchristensen.com/skills/strays/)
-- **Nothing waiting?** Ask: "Are you still waiting for me or for a running job?" Look for leftover work folders too. Skills: [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) looks for them before you close a chat, [/fresh](https://jakobchristensen.com/skills/fresh/) hands open work to the next session, [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/) and [/attic](https://jakobchristensen.com/skills/attic/) clean up afterwards
+- **Nothing waiting?** Ask: "Are you still waiting for me or for a running job?" Look for leftover worktrees (work folders) too. Skills: [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) looks for them before you close a chat, [/fresh](https://jakobchristensen.com/skills/fresh/) hands open work to the next session, [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/) and [/attic](https://jakobchristensen.com/skills/attic/) clean up afterwards
 
 ## How the numbers were measured
 
@@ -113,7 +113,7 @@ The counts are a snapshot of 2026-12-01, taken read-only. The session numbers co
 - A branch counts as unmerged against the local default branch only. A branch landed by squash or cherry-pick can still show as unmerged.
 - The 61 branches and 132 worktrees include work in progress that is not meant to be finished yet. They show how much is open at once, not how much was forgotten.
 - A session counts as "done" when "Fertig." or "Done." stands as its own paragraph in its last message. That is my own closing word, not something Claude Code records.
-- A session's branches are found from the `git worktree add -b`, `git switch -c` and `git checkout -b` commands in its transcript. This is a loose match. I delete a branch after it is integrated, so most branches were gone and I could not check them. The result says nothing about how many sessions ended unfinished.
+- A session's branches are found from the `git worktree add -b`, `git switch -c` and `git checkout -b` commands in its transcript. This is a loose match. I delete a branch after it is merged, so most branches were gone and I could not check them. The result says nothing about how many sessions ended unfinished.
 - Only my work was measured: one person, one machine, my own repositories.
 - I did not measure how much any rule helps. The rules come from experience.
 
