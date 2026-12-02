@@ -29,7 +29,7 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 
    Why: Each request costs more the longer the conversation is. In my sessions, requests carrying more than 150k tokens made up 46 % of all usage.
 
-   Skill: [/fresh](https://jakobchristensen.com/skills/fresh/) notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's [/handoff](https://www.aihero.dev/skills-handoff).
+   Skill: [/fresh](https://jakobchristensen.com/skills/fresh/) notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's fantastic [/handoff](https://www.aihero.dev/skills-handoff) skill.
 
 2. Run only the tests that cover the changed files (for example `vitest related --run <files>`), and the project's full test and lint run before merging. Write long output to a log file and read only the relevant lines, not the whole file.
 
