@@ -2,6 +2,8 @@
 // and public/llms.txt, and adds an "Open page" link to each skill card on the homepage (idempotent).
 // Run from the repo root: node tools/build_skill_pages.mjs
 // node tools/build_skill_pages.mjs --check  builds in memory, writes nothing, lists stale output files, exit 1 if any.
+// A skill page's long text comes from tools/skill-pages/<name>.html (one <p> per line), so the homepage card can stay short.
+// Without that file the page falls back to the card's paragraphs.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -40,6 +42,11 @@ while ((m = cardRe.exec(home))) {
 }
 if (!skills.length) throw new Error("no skill cards found");
 
+function pageText(s) {
+  const f = path.join(root, "tools", "skill-pages", `${s.name}.html`);
+  if (!fs.existsSync(f)) return s.descs.map((d) => `<p>${d}</p>`);
+  return fs.readFileSync(f, "utf8").replace(/\r\n/g, "\n").split("\n").map((l) => l.trim()).filter(Boolean);
+}
 function frontDesc(name) {
   const t = fs.readFileSync(path.join(pub, "agent-skills", name, "SKILL.md"), "utf8");
   const d = t.match(/^description:\s*(.+)$/m);
@@ -112,7 +119,7 @@ ${css}
     <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
     <h1>/${esc(s.name)}</h1>
     <p class="sum">${esc(s.sum)}</p>${assigned(s.name) ? "\n    " + assigned(s.name) : ""}
-    ${s.descs.map((d) => `<p>${d}</p>`).join("\n    ")}
+    ${pageText(s).join("\n    ")}
     <p class="dl">
       <a class="btn" href="/${dlPath}" download>${dlIcon} Download ${s.dl.endsWith(".zip") ? "ZIP" : "SKILL.md"}</a>
       <a href="/agent-skills/${s.name}/SKILL.md">Read SKILL.md</a>
