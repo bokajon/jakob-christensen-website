@@ -26,7 +26,7 @@ Rule of thumb: **Session time ≈ back-and-forths × (agent time + your answer t
 
 2. Run any command that may take more than about two minutes in the background, end your reply, and let the notification wake the session when it finishes. Never wait in a loop.
 
-   Why: The session stands still while a command runs. In my sessions, shell calls of 2 to 15 minutes were about 2 % of all calls but about half of the time spent in them, with longer calls left out.
+   Why: The session stands still while a command runs. In my sessions, shell calls of 2 to 15 minutes were about 2 % of all calls but about half of the time spent in shell calls, with longer calls left out.
 
 3. Do not ask for a go-ahead on routine steps (a commit of your own work, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.
 
@@ -54,7 +54,7 @@ Rule of thumb: **Session time ≈ back-and-forths × (agent time + your answer t
 
    Why: Each follow-up question is another wait. In my sessions, a reply typically took me 60 s.
 
-3. Collect small requests into one package, and run the slow checks once per package, not after every change.
+3. Collect small requests and send them as one batch, and run the slow checks once per batch, not after every change.
 
    Why: The full check runs everything, however small the change. In my sessions it typically took 62 s each time.
 

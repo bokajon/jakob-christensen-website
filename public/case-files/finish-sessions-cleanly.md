@@ -37,7 +37,7 @@ Rule of thumb: **Done means committed, merged, pushed and nothing waiting.** All
 
    Why: A worktree is the easiest place to finish a branch from. Once it is gone, an unmerged branch is only a name in a list.
 
-4. End with a short report: what is not pushed, what is not deployed (not live yet), and for the rest the command you ran and its result, one line each.
+4. End with a short report: what is not pushed, what is not deployed (not live yet), and for each finished step the command you ran and its result, one line each.
 
    Why: The report shows what is left without reading the chat again, and a command with its result can be checked.
 
@@ -57,7 +57,7 @@ Rule of thumb: **Done means committed, merged, pushed and nothing waiting.** All
 
 2. Push your local commits regularly, for example with /strays.
 
-   Why: A commit on no remote exists on one machine only.
+   Why: A commit that was never pushed exists on one machine only.
 
 3. Ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs.
 
@@ -67,7 +67,7 @@ Rule of thumb: **Done means committed, merged, pushed and nothing waiting.** All
 
 A line in CLAUDE.md is a request: Claude Code's docs say there is no guarantee it is followed. A `Stop` hook is a script Claude Code runs every time the agent finishes responding. If it exits with code 2, the agent gets the script's message and keeps working.
 
-It runs after every answer, not only at the end of a session. So check only when the last message ends with your closing word, for example "Done." as its own paragraph (the hook gets the message as `last_assistant_message`), or every question to you gets blocked too. Let it pass when `stop_hook_active` is true, or it can loop. Each block costs one more model call. A `SessionEnd` hook cannot block at all.
+It runs after every answer, not only at the end of a session. So let the hook check only when the last message ends with your closing word, for example "Done." as its own paragraph (the hook gets the message as `last_assistant_message`), or every question to you gets blocked too. Let it pass when `stop_hook_active` is true, or it can loop. Each block costs one more model call. A `SessionEnd` hook cannot block at all.
 
 ## The four checks
 

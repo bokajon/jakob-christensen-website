@@ -47,7 +47,7 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 
    Skill: [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/) decides whether a helper is worth starting and picks the cheapest model that does its job.
 
-5. Search first. Use helpers only for the gaps, and have them report paths and line numbers.
+5. Search yourself first. Start helpers only for what your search did not find, and have them report paths and line numbers.
 
    Why: Every helper adds requests of its own. A typical Sonnet or Opus helper in my sessions made 13 to 20 of them.
 
@@ -63,17 +63,17 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 
 ## Habits for you (an agent cannot do these)
 
-1. Pick model and effort at the start. A model switch loses the cache. An effort change does not on current models (see Claims checked).
+1. Pick model and effort at the start of a session. A model switch mid-session loses the cache. An effort change does not on current models (see Claims checked).
 
-   Why: In my sessions, a request right after a switch wrote 70 % of its context into the cache again, against 1 % otherwise. Switches were rare, 0.5 % of usage.
+   Why: In my sessions, a request right after a switch wrote 70 % of its context into the cache again, against 1 % otherwise. Requests right after a switch were rare: 0.5 % of usage.
 
-2. Give each package of a multi-package task its own fresh session.
+2. When a task has several separate parts, give each part its own fresh session.
 
-   Why: A new package rarely needs the old conversation, but every request would carry it along.
+   Why: A new part rarely needs the old conversation, but every request would carry it along.
 
 3. After a break of over an hour in a long conversation, start fresh from a handoff file. What counts as long is your call. I use about 100k tokens.
 
-   Why: On a subscription the main cache lasts one hour. Helpers and compaction get five minutes. In my sessions, a request after a pause of an hour or more wrote 71 % of its context again and cost about 13 times as much as one within five minutes. Such requests made up 4.5 % of usage.
+   Why: On a subscription the cache of the main conversation lasts one hour. Helpers and compaction get five minutes. In my sessions, a request after a pause of an hour or more wrote 71 % of its context again and cost about 13 times as much as one within five minutes. Such requests made up 4.5 % of usage.
 
    Skill: [/fresh](https://jakobchristensen.com/skills/fresh/) also resumes work from a handoff file after a long pause.
 
@@ -81,7 +81,7 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 
    Why: Compacting reads the whole conversation: cheap while the cache is still valid, full price once it has expired.
 
-5. Keep the rule files the agent loads at every start short: a small index, plus topic files that are read only when needed.
+5. Keep the rule files the agent loads at the start of every session short: a small index, plus topic files that are read only when needed.
 
    Why: Every line of an always-loaded file goes out with every request.
 
@@ -99,7 +99,7 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 | --- | --- |
 | Helper agents save usage. | Each helper has its own context. Across my sessions, helpers made 12 % of usage. Whether the same work without them would have cost less was not measured. |
 | /compact always saves. | It reads the whole conversation: cheap while the cache is still valid, full price once it expired. |
-| Changing effort costs the cache. | Not on Fable 5.1 and later, Opus 5.5, Sonnet 5.5 and Haiku 5.5. A model switch does. |
+| Changing effort costs the cache. | Not on Fable 5.1 and later, Opus 5.5, Sonnet 5.5 and Haiku 5.5. A model switch mid-session does. |
 | More rules make a better agent. | Every line of an always-loaded file is sent with every request. |
 
 ## Settings worth knowing
@@ -107,7 +107,7 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 | Setting | What it does |
 | --- | --- |
 | Cache lifetime | `promptCacheTtl` (main conversation) and `subagentPromptCacheTtl` (everything else), each `5m` or `1h`, Claude Code v2.1.242 or later. |
-| Silent drop to 5 min | Once usage credits are drawn, the main conversation drops to 5 minutes unless `promptCacheTtl` is `"1h"`. |
+| Silent drop to 5 min | Once usage credits are drawn, the cache of the main conversation drops to 5 minutes unless `promptCacheTtl` is `"1h"`. |
 | Cache breakers that look free | Switching fast mode, reloading plugins (/reload-plugins), denying a whole tool, updating Claude Code. |
 | /usage | Breaks usage down by skills, subagents, plugins and MCP servers. |
 
