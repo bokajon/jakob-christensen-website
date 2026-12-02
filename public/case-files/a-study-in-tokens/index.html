@@ -138,7 +138,7 @@ footer{text-align:right}
     <div class="tw"><table class="wide">
       <tbody>
         <tr><th scope="row">Cache lifetime</th><td><code>promptCacheTtl</code> (main conversation) and <code>subagentPromptCacheTtl</code> (everything else), each <code>5m</code> or <span class="nw"><code>1h</code>,</span> Claude Code v2.1.242 or later.</td></tr>
-        <tr><th scope="row">Silent drop to 5 min</th><td>Once usage credits are drawn, the cache of the main conversation drops to 5 minutes unless <code>promptCacheTtl</code> <span class="nw">is <code>"1h"</code>.</span></td></tr>
+        <tr><th scope="row">Silent drop to 5 min</th><td>Once your plan's usage limit is used up and Claude Code draws on usage credits, the main conversation drops from a 1-hour to a 5-minute cache. To keep 1 hour, set <code>promptCacheTtl</code> to <code>"1h"</code>.</td></tr>
         <tr><th scope="row">Cache breakers that look free</th><td>Switching fast mode, reloading plugins (<code>/reload-plugins</code>), denying a whole tool, updating Claude Code.</td></tr>
         <tr><th scope="row">/usage</th><td>Breaks usage down by skills, subagents, plugins and MCP servers.</td></tr>
       </tbody>

@@ -37,7 +37,7 @@ Rule of thumb: **Crashes came from what sessions left running, not from the sess
 
    Why: A server that quietly moves to another port leaves you testing the wrong one, and old servers go unnoticed.
 
-4. Keep the worktree folders of other sessions, and the agent's own state folder, out of the dev server's file watcher (in Vite: `server.watch.ignored`).
+4. Keep the worktree folders of other sessions, and the `.claude` folder Claude Code keeps in your project, out of the dev server's file watcher (in Vite: `server.watch.ignored`).
 
    Why: Other sessions' worktrees multiply the files the watcher has to follow, and none of them belong to your page.
 
@@ -135,7 +135,7 @@ Rule of thumb: **Crashes came from what sessions left running, not from the sess
 | --- | --- |
 | 6 Nov | Two agents in separate worktrees: one dev server per worktree |
 | 8 Nov | Integration in a temporary worktree behind a lock. DOM-free tests in `node` with 3 workers |
-| 10 Nov | Dev server ignores the agent's state folder |
+| 10 Nov | Dev server ignores the `.claude` folder |
 | 11 Nov | Tests in forks instead of threads |
 | 12 Nov | Integration retries a red check once with one worker |
 | 13 Nov | Fixed port with `strictPort`. Integration stops the worktree's dev servers. A cleanup command finds leftovers |

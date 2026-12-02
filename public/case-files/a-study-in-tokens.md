@@ -107,7 +107,7 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 | Setting | What it does |
 | --- | --- |
 | Cache lifetime | `promptCacheTtl` (main conversation) and `subagentPromptCacheTtl` (everything else), each `5m` or `1h`, Claude Code v2.1.242 or later. |
-| Silent drop to 5 min | Once usage credits are drawn, the cache of the main conversation drops to 5 minutes unless `promptCacheTtl` is `"1h"`. |
+| Silent drop to 5 min | Once your plan's usage limit is used up and Claude Code draws on usage credits, the main conversation drops from a 1-hour to a 5-minute cache. To keep 1 hour, set `promptCacheTtl` to `"1h"`. |
 | Cache breakers that look free | Switching fast mode, reloading plugins (/reload-plugins), denying a whole tool, updating Claude Code. |
 | /usage | Breaks usage down by skills, subagents, plugins and MCP servers. |
 
