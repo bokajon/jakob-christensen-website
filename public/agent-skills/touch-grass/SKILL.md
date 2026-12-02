@@ -37,7 +37,7 @@ Skip a step, and every step that depends on it, only when it is one of these:
 - Costs money.
 - Needs a more expensive model than the user's rules allow, or more agents or sessions at once than they allow (with no such rules: more than two).
 - Needs the user's eyes, ears or hands: signing in, a step known to need a permission prompt, a refused command (never retried in another form).
-- Is another session's work.
+- Is another session's work (not a session you started yourself: those belong to your plan, see section 5).
 
 Log it as 🟠 with the step's name, the dependent steps skipped, and the exact link or command the user needs. Then continue with everything independent. If nothing independent is left, go straight to section 6. Anything outside this list you decide yourself, as long as it stays local to the project and changes no requirement, security setting, cost or outside system.
 
@@ -50,6 +50,8 @@ Follow the user's model rules. With none, give each agent the cheapest model tha
 ## 5. Keep going
 
 You are done only when every item is done, skipped or failed. A step whose command exits non-zero, or whose stated result is not reached, has failed, even if you saved the output or can explain the error. A failure that the user's eyes or hands would not fix (a dead service, a missing dependency) is such a failure, not a skip. It gets at most three attempts, each a different approach (another fix, another tool, another dependency), never the same command again. Then log it as 🔴 with what was tried, skip the steps that need its result, and go on with the independent ones (never 🟢). After each checked step, commit locally and integrate as the project's Git rules say (integrating means only what those rules call it, usually a local merge into the default branch. Never a push or a pull request), so an abort by a usage limit costs nothing and "continue" resumes from the log file and the Git state. A permission prompt stops the session and cannot be avoided: the log shows where it stopped.
+
+**Sessions you started.** A session you started, and any session it started in turn (named in its report), belongs to your plan until it is done. A note that it "finished a turn" only means that turn ended, not that the work is done. Before you end a turn, list your linked sessions (in the Claude desktop app: `list_sessions` with `"linked": true`), read the latest events of each one that still runs or reported open parts, and follow up with a message or do the part yourself. Leave only when none runs and every report holds nothing but 🟠 items. While one still runs and you must end the turn to be woken, first schedule a recurring wake-up about every 20 minutes where the app has one (Claude desktop app: `CronCreate`) with the prompt "check the linked sessions and continue the plan", so a lost note cannot stall the run, and delete it (`CronDelete`) when all are done.
 
 ## 6. Finish
 
