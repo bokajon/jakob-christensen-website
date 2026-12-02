@@ -1,8 +1,22 @@
 // Builds one indexable page per skill (public/skills/<name>/index.html), public/sitemap.xml
 // and public/llms.txt, and adds an "Open page" link to each skill card on the homepage (idempotent).
 // Run from the repo root: node tools/build_skill_pages.mjs
+// node tools/build_skill_pages.mjs --check  builds in memory, writes nothing, lists stale output files, exit 1 if any.
 import fs from "node:fs";
 import path from "node:path";
+
+const CHECK = process.argv.includes("--check");
+const stale = [];
+const norm = (s) => s.replace(/\r\n/g, "\n").replace(/<lastmod>[^<]*<\/lastmod>/g, "<lastmod></lastmod>");
+function out(file, content) {
+  if (!CHECK) {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, content);
+    return;
+  }
+  const cur = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null;
+  if (cur === null || norm(cur) !== norm(content)) stale.push(path.relative(root, file));
+}
 
 const ORIGIN = "https://jakobchristensen.com";
 const root = process.cwd();
@@ -118,9 +132,7 @@ ${skills.filter((o) => o.name !== s.name).map((o) => `      <li><a href="/skills
 </body>
 </html>
 `;
-  const dir = path.join(pub, "skills", s.name);
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), page);
+  out(path.join(pub, "skills", s.name, "index.html"), page);
 }
 
 // Homepage: add an "Open page" link to every card (once).
@@ -132,11 +144,11 @@ for (const s of skills) {
   home = home.replace(re, (_, a, b) => `${a}\n              ${link}${b}`);
   added++;
 }
-if (added) fs.writeFileSync(path.join(pub, "index.html"), home);
+if (added) out(path.join(pub, "index.html"), home);
 
 // Sitemap
 const urls = [{ loc: ORIGIN + "/", pri: "1.0" }, ...skills.map((s) => ({ loc: `${ORIGIN}/skills/${s.name}/`, pri: "0.7" })), ...CASES.map((c) => ({ loc: `${ORIGIN}/case-files/${c.slug}/`, pri: "0.7" }))];
-fs.writeFileSync(
+out(
   path.join(pub, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     urls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${today}</lastmod><priority>${u.pri}</priority></url>`).join("\n") +
@@ -144,7 +156,7 @@ fs.writeFileSync(
 );
 
 // llms.txt
-fs.writeFileSync(
+out(
   path.join(pub, "llms.txt"),
   `# Jakob Christensen\n\n> Tools, toys and tinkering: free skills for coding agents, teaching tools for visual effects, and a game in the making.\n\n## Agent skills\n\n` +
     skills.map((s) => `- [/${s.name}](${ORIGIN}/skills/${s.name}/): ${s.sum}`).join("\n") +
@@ -153,3 +165,10 @@ fs.writeFileSync(
     `\n\n## Optional\n\n- [Home](${ORIGIN}/): overview of all projects\n`
 );
 console.log(`${skills.length} skills, homepage links added: ${added}`);
+if (CHECK) {
+  if (stale.length) {
+    console.log("Stale output, run: node tools/build_skill_pages.mjs\n" + stale.map((f) => "  " + f).join("\n"));
+    process.exit(1);
+  }
+  console.log("Build output is up to date.");
+}
