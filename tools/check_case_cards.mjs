@@ -1,5 +1,5 @@
-// Checks that every Case File card on the start page names the same rule
-// counts as its guide (HTML page and MD download), that every rule and habit has a "Why:" line
+// Checks that every Case File card on the start page names the same rule and
+// habit counts as its guide (HTML page and MD download), that every rule and habit has a "Why:" line
 // and that no case page says "my session". Run: node tools/check_case_cards.mjs
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -26,24 +26,27 @@ function mdCounts(md) {
   });
 }
 
-const cards = [...home.matchAll(/<a class="skill-head case-link" href="case-files\/([^/"]+)\/">((?:(?!<\/li>)[\s\S])*?)(?=<\/li>)/g)].map(([, slug, block]) => [null, slug, (() => { const m = block.match(/<span class="skill-sum">(\d+) Rules(?: \+ (\d+) Habits)?/); return m ? String(Number(m[1]) + Number(m[2] || 0)) : undefined; })()]);
+const cards = [...home.matchAll(/<a class="skill-head case-link" href="case-files\/([^/"]+)\/">((?:(?!<\/li>)[\s\S])*?)(?=<\/li>)/g)].map(([, slug, block]) => [null, slug, (() => { const m = block.match(/<span class="skill-sum">(\d+) Rules(?: \+ (\d+) Habits)?/); return m ? [Number(m[1]), Number(m[2] || 0)] : undefined; })()]);
 if (cards.length === 0) fail("no Case File card found in public/index.html");
 
+// The card names rules and habits separately ("6 Rules + 3 Habits"); each group must match on its own.
 for (const [, slug, n] of cards) {
   if (!n) { console.log(`SKIP: ${slug} (card line names no rule count, not checked)`); continue; }
-  const total = Number(n);
+  const [rules, habits] = n;
+  const total = rules + habits;
+  const label = habits ? `${rules} Rules + ${habits} Habits` : `${rules} Rules`;
   const page = join(pub, "case-files", slug, "index.html");
   const h = existsSync(page) ? htmlCounts(readFileSync(page, "utf8")) : null;
   if (!h || h.includes(null)) fail(`${slug}: guide page has no Rules section with both groups`);
-  else if (h[0] + h[1] !== total) fail(`${slug}: card says ${total} rules, guide page has ${h[0]} + ${h[1]}`);
+  else if (h[0] !== rules || h[1] !== habits) fail(`${slug}: card says ${label}, guide page has ${h[0]} rules + ${h[1]} habits`);
 
   const mdFile = join(pub, "case-files", `${slug}.md`);
   if (existsSync(mdFile)) {
     const m = mdCounts(readFileSync(mdFile, "utf8"));
     if (m.includes(null)) fail(`${slug}: MD download has no Rules section with both groups`);
-    else if (m[0] + m[1] !== total) fail(`${slug}: card says ${total} rules, MD download has ${m[0]} + ${m[1]}`);
+    else if (m[0] !== rules || m[1] !== habits) fail(`${slug}: card says ${label}, MD download has ${m[0]} rules + ${m[1]} habits`);
   }
-  if (!errors) console.log(`OK: ${slug} ${total} rules`);
+  if (!errors) console.log(`OK: ${slug} ${label}`);
 }
 // Every rule and habit carries a "Why:" line; case numbers never come from "my session".
 const oneSession = /\bmy session\b/i;

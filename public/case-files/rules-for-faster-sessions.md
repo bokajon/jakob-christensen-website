@@ -1,4 +1,4 @@
-# 9 Rules to speed up Agent Sessions
+# 6 Rules + 3 Habits to speed up Agent Sessions
 
 Jakob Christensen · 2026-11-29
 
