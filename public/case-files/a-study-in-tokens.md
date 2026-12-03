@@ -4,26 +4,15 @@ Jakob Christensen · 2026-11-27 · Online: https://jakobchristensen.com/case-fil
 
 **Relevant skills:** [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/lanes](https://jakobchristensen.com/skills/lanes/), [/measure-ui](https://jakobchristensen.com/skills/measure-ui/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/), [/blindfold](https://jakobchristensen.com/skills/blindfold/)
 
-Coding agents use up a subscription limit fast. I had a script read all my sessions from 7 October to 1 December 2026, 2,649 of them, to see where mine went. These 7 rules and 7 habits are what I took from it.
+Coding agents use up a subscription limit fast. To see where mine went, I had a script read every Claude Code session on my computer from 7 October to 1 December 2026, 2,649 of them. A session is one conversation with the agent, from the first message until I close it. These 7 rules and 7 habits are what I took from the results. By usage I mean how much of the limit a conversation eats up, which I estimated at API prices. The numbers show where usage went, not what a rule would save, because I did not measure savings. Under several rules you will find a skill: a file of instructions the agent follows when a task fits it, or when you type its name, for example /fresh.
 
 Rule of thumb: **Usage ≈ number of requests × average conversation length**, because every request re-reads the whole conversation.
 
-Why a long conversation costs so much: a request is each time the agent sends the conversation to the model. That happens for every reply and every tool step, and each time the whole conversation so far (the context) goes along. Request 5 re-reads everything requests 1 to 4 added.
+**Example**
 
-**Terms**
+A request is each time the agent sends the conversation to the model. That happens for every reply and every tool step, and each time the whole conversation so far (the context) goes along. Claude Code keeps a temporary copy of it (the cache) that makes re-reading cheaper, but only until the copy expires. Reading from the cache is cheap, writing the context into it again costs more. Here is how five requests in a row add up: Request 1 sends one block of text. Request 2 sends that block again plus one new block, and request 5 sends everything requests 1 to 4 added again plus one new block. Illustration with equal steps, not measured.
 
-- *Session*: one conversation with the agent, from your first message until you close it.
-- *Context*: everything the agent re-reads with each message: the whole conversation so far.
-- *Cache*: a temporary copy of the context that makes re-reading cheap, until it expires.
-- *Helper agent*: a second agent the main one starts for a side job, with its own context.
-- *Handoff file*: a short summary of the state, written so a fresh session can continue.
-- *Worktree*: a second folder for the same project (repository), on its own branch (a separate line of changes), so parallel sessions do not collide.
-- *MCP server*: a connection that gives the agent access to an external tool.
-- *Request*: each time the agent sends the conversation to the model, for every reply and every tool step.
-- *Token*: a small piece of text, about three quarters of a word. Usage is counted in tokens.
-- *Effort*: a setting for how long the model thinks before it answers.
-- *CLAUDE.md / AGENTS.md*: the file of standing instructions your agent reads at the start of every session.
-- *Skill*: a file of instructions the agent follows when a task fits it, or when you type its name, for example /fresh.
+Real conversations look the same, only longer. In my sessions the median request carried 139k tokens of context, and one in ten carried more than 329k. A token is a small piece of text, about three quarters of a word.
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
@@ -31,9 +20,9 @@ CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at 
 
 1. **Move long conversations to a fresh session.** When I tell you the context is large (about 150k tokens), or when a long task reaches a natural break, write a handoff file and suggest continuing in a fresh session.
 
-   Why: Each request costs more the longer the conversation is. 46 % of all usage in my sessions came from requests carrying more than 150k tokens.
+   Why: Every request re-reads the whole conversation, so the longer it gets, the more each request costs. 46 % of all usage in my sessions came from requests carrying more than 150k tokens.
 
-   Note: A token is a small piece of text, about three quarters of a word. A handoff file is a short summary of the state, written so a fresh session can continue. You see the context size with /context in Claude Code, or in the status line, the bar at the bottom.
+   Note: A handoff file is a short summary of the state, written so a fresh session can continue. You see the context size with /context in Claude Code, or in the status line, the bar at the bottom.
 
    Skill: [/fresh](https://jakobchristensen.com/skills/fresh/) notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's fantastic [/handoff](https://www.aihero.dev/skills-handoff) skill.
 
@@ -43,7 +32,7 @@ CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at 
 
 3. **Measure layouts, don't screenshot them.** When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.
 
-   Why: Images are large. Once too many pile up, Claude Code drops the oldest and re-reads the rest at full price. 5 % of everything sent in my sessions was images (an estimate).
+   Why: A screenshot is large and stays in the conversation. Once too many pile up, Claude Code drops the oldest ones, and the next request processes the conversation anew from that point instead of reading it from the cache. 5 % of everything sent in my sessions was images (an estimate).
 
    Skill: [/measure-ui](https://jakobchristensen.com/skills/measure-ui/) checks a page's layout with measured element sizes and positions instead of screenshots.
 
@@ -51,21 +40,21 @@ CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at 
 
    Why: Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 12 % of my usage. 2.5× is about what a request by an Opus helper cost, compared with one by a Sonnet helper, across my sessions.
 
-   Note: A helper agent is a second agent the main one starts for a side job. Haiku, Sonnet and Opus are Claude models, from small to large.
+   Note: A helper agent is a second agent the main one starts for a side job. Haiku, Sonnet and Opus are Claude models, from small to large. Effort is a setting for how long the model thinks before it answers.
 
    Skill: [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/) decides whether a helper is worth starting and picks the cheapest model that does its job.
 
 5. **Search first, then call helpers.** Search yourself first. Start helpers only for what your search did not find, and have them report paths and line numbers.
 
-   Why: Every helper adds requests of its own. 13 to 20 requests is what a typical Sonnet or Opus helper made in my sessions.
+   Why: Every helper adds requests of its own on top of the main conversation's. 13 to 20 requests is what a typical Sonnet or Opus helper made in my sessions.
 
 6. **Never wait in a loop.** Never poll (check again and again). Run long commands in the background, end your reply, and let the notification wake the session when the command finishes.
 
-   Why: Each "is it done yet?" is a new request with the whole conversation. The share is small. 0.6 % of my usage went to requests whose only action was a sleep command (a command that just waits). Other ways of waiting are not counted.
+   Why: Each time the agent checks whether a command is done, it sends a new request that carries the whole conversation. In my sessions this share was small. 0.6 % of my usage went to requests whose only action was a sleep command (a command that just waits). Other ways of waiting are not counted.
 
 7. **One worktree per parallel session.** If you run several sessions on one repository at the same time, give each its own worktree and branch (`claude --worktree <name>`), and merge one branch at a time into the main branch.
 
-   Why: Parallel sessions in one repository break each other's work, and repairs cost requests.
+   Why: Two sessions working in the same folder can overwrite each other's changes, and repairing that costs extra requests. I did not measure how many.
 
    Note: A worktree is a second folder for the same project (repository), on its own branch (a separate line of changes).
 
@@ -75,39 +64,41 @@ CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at 
 
 1. **Pick the model before you start.** Pick model and effort at the start of a session. A model switch mid-session loses the cache. An effort change does not on current models (see Claims checked).
 
-   Why: A cache write costs more than a cache read. Requests right after a switch were rare: 0.5 % of usage. 70 % of the context was written into the cache again by a request right after a switch in my sessions, against 1 % otherwise.
+   Why: A new model cannot use the old model's cache, so the whole context is written into the cache again, and a write costs more than a read. Such requests were rare in my sessions: 0.5 % of usage. 70 % of the context was written into the cache again by a request right after a switch in my sessions, against 1 % otherwise.
 
-   Note: The cache is a temporary copy of the context that makes re-reading cheap, until it expires. Effort is a setting for how long the model thinks before it answers.
+   Note: The cache is the temporary copy of the context that makes re-reading cheap, until it expires (see the example at the top).
 
 2. **One part, one session.** When a task has several separate parts, give each part its own fresh session.
 
-   Why: A new part rarely needs the old conversation, but every request would carry it along.
+   Why: A new part of a task rarely needs the old conversation, but if you stay in the same session, every request carries it along.
 
 3. **After a long break, start fresh.** After a break of over an hour in a long conversation, start fresh from a handoff file. What counts as long is your call. I use about 100k tokens.
 
-   Why: On a subscription the cache of the main conversation lasts one hour. Requests after a longer pause made up 4.5 % of usage. 71 % of the context was written again by a request after a pause of an hour or more in my sessions. It cost about 13 times as much as one within five minutes.
+   Why: On a subscription the cache of the main conversation expires after one hour, so after a longer pause the whole context is written again. Such requests made up 4.5 % of usage. 71 % of the context was written again by a request after a pause of an hour or more in my sessions. It cost about 13 times as much as one within five minutes.
 
    Skill: [/fresh](https://jakobchristensen.com/skills/fresh/) also resumes work from a handoff file after a long pause.
 
 4. **Compact while the cache is still valid.** Compact (summarise the conversation) at natural breaks while the cache is still valid, never right after a long pause. Use /rewind to drop a dead end, /clear for an empty conversation.
 
-   Why: Compacting reads the whole conversation: cheap while the cache is still valid, full price once it has expired.
+   Why: Compacting means the agent reads the whole conversation to summarise it. That is cheap while the cache is still valid and expensive once it has expired.
 
 5. **Keep always-loaded rule files short.** Keep the rule files the agent loads at the start of every session short: a small index file that points to topic files, which are read only when needed.
 
-   Why: Every line of an always-loaded file goes out with every request.
+   Why: Every line of a file that loads at the start of each session goes out with every request.
 
 6. **Switch off unused MCP servers.** Turn off MCP servers you do not use.
 
-   Why: On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise every tool definition goes out with each request.
+   Why: On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise the description of every tool (what it does and how to call it) goes out with each request.
 
    Note: An MCP server is a connection that gives the agent access to an external tool.
 
 7. **Watch the cache hit rate.** Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only).
 
-   Why: A low rate means context is being written again instead of read from the cache, which costs more.
+   Why: The cache hit rate is the share of the context that was read from the cache instead of written again. A low rate means you pay the higher write price too often.
 
 ## Claims checked
+
+Four statements that sound plausible, each checked against the documentation or my own measurements.
 
 | Claim | Documented or measured |
 | --- | --- |
@@ -145,7 +136,7 @@ CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at 
 | Largest tenth of sessions | 64 % of all usage |
 | Rule of thumb | requests × average context matched 98 % of the differences in usage between 2,317 sessions with 5 or more requests (partly by construction) |
 
-All numbers are estimated from the local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects, one per conversation and per helper agent). Each token is counted at its API list price per model. Shares are not amounts paid. Claude Code writes some requests into the transcript more than once. Each was counted only once. Writing to the cache costs more when the cache is kept for one hour than for five minutes. I priced each write by the kind the transcript records. Uncached input is 0.0 % because nearly all input was served from or written to the cache. Where Claude Code records its own cost for a session (1,138 sessions), my estimate matched it at the median.
+All numbers are estimated from the local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects, one per conversation and per helper agent). Each token is counted at its API list price per model. Shares are not amounts paid. Shares are weighted by price, so the 98 % cache hit rate (the share of tokens read from the cache) and the 33.4 % of usage that went to cache writes (which cost more per token) do not contradict each other. Claude Code writes some requests into the transcript more than once. Each was counted only once. Writing to the cache costs more when the cache is kept for one hour than for five minutes. I priced each write by the kind the transcript records. Uncached input is 0.0 % because nearly all input was served from or written to the cache. Where Claude Code records its own cost for a session (1,138 sessions), my estimate matched it at the median.
 
 The sizes of tool results and images are rougher: four characters of text count as one token, images are counted by their pixel size, and each result counts again for every later request until the conversation is compacted. A script of mine shortens some long shell output, so those sizes may be low.
 

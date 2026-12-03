@@ -137,10 +137,13 @@
     <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-11-27">2026-11-27</time></p>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/cheap-agents/">/cheap-agents</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/lanes/">/lanes</a>, <a href="/skills/measure-ui/">/measure-ui</a>, <a href="/skills/lie-detector/">/lie-detector</a>, <a href="/skills/blindfold/">/blindfold</a></p>
 
-    <p class="lede">Coding agents use up a subscription limit fast. I had a script read all my sessions from 7 October to 1 December 2026, 2,649 of them, to see where mine went. These 7 rules and 7 habits are what I took from it.</p>
+    <p class="lede">Coding agents use up a subscription limit fast. To see where mine went, I had a script read every Claude Code session on my computer from 7 October to 1 December 2026, 2,649 of them. A session is one conversation with the agent, from the first message until I close it. These 7 rules and 7 habits are what I took from the results. By usage I mean how much of the limit a conversation eats up, which I estimated at API prices. The numbers show where usage went, not what a rule would save, because I did not measure savings. Under several rules you will find a skill: a file of instructions the agent follows when a task fits it, or when you type its name, for example /fresh.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Usage ≈ number of requests × average conversation length<small>because every request re-reads the whole conversation.</small></p>
 
-    <figure class="figbox">
+    <p class="more" style="margin-top:2.25rem">Example</p>
+    <p>A request is each time the agent sends the conversation to the model. That happens for every reply and every tool step, and each time the whole conversation so far (the context) goes along. Claude Code keeps a temporary copy of it (the cache) that makes re-reading cheaper, but only until the copy expires. Reading from the cache is cheap, writing the context into it again costs more. Here is how five requests in a row add up:</p>
+
+    <figure class="figbox" style="margin-top:1rem">
       <p class="figt">Why a long conversation costs so much</p>
       <div class="row"><span>Request 1</span><span class="track"><i class="new" style="width:12%"></i></span></div>
       <div class="row"><span>Request 2</span><span class="track"><i class="old" style="width:12%"></i><i class="new" style="width:12%"></i></span></div>
@@ -148,9 +151,9 @@
       <div class="row"><span>Request 4</span><span class="track"><i class="old" style="width:36%"></i><i class="new" style="width:12%"></i></span></div>
       <div class="row"><span>Request 5</span><span class="track"><i class="old" style="width:48%"></i><i class="new" style="width:12%"></i></span></div>
       <ul class="legend"><li><i class="sw s3"></i>read again: everything said so far</li><li><i class="sw s1"></i>new</li></ul>
-      <figcaption class="cap">A request is each time the agent sends the conversation to the model. That happens for every reply and every tool step, and each time the whole conversation so far (the context) goes along. Illustration, not measured.</figcaption>
+      <figcaption class="cap">Each bar is one request: grey is what was already in the conversation and is read again, the colored part is new. Illustration with equal steps, not measured.</figcaption>
     </figure>
-    <details class="terms"><summary>Terms (12)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Context</dt><dd>everything the agent re-reads with each message: the whole conversation so far.</dd></div><div><dt>Cache</dt><dd>a temporary copy of the context that makes re-reading cheap, until it expires.</dd></div><div><dt>Helper agent</dt><dd>a second agent the main one starts for a side job, with its own context.</dd></div><div><dt>Handoff file</dt><dd>a short summary of the state, written so a fresh session can continue.</dd></div><div><dt>Worktree</dt><dd>a second folder for the same project (repository), on its own branch (a separate line of changes), so parallel sessions do not collide.</dd></div><div><dt>MCP server</dt><dd>a connection that gives the agent access to an external tool.</dd></div><div><dt>Request</dt><dd>each time the agent sends the conversation to the model, for every reply and every tool step.</dd></div><div><dt>Token</dt><dd>a small piece of text, about three quarters of a word. Usage is counted in tokens.</dd></div><div><dt>Effort</dt><dd>a setting for how long the model thinks before it answers.</dd></div><div><dt>CLAUDE.md / AGENTS.md</dt><dd>the file of standing instructions your agent reads at the start of every session.</dd></div><div><dt>Skill</dt><dd>a file of instructions the agent follows when a task fits it, or when you type its name, for example /fresh.</dd></div></dl></details>
+    <p style="margin-top:1rem">Real conversations look the same, only longer. In my sessions the median request carried 139k tokens of context, and one in ten carried more than 329k. A token is a small piece of text, about three quarters of a word.</p>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
     <p class="h2sub">CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at the start of every session. Paste the rules there, or download them.</p>
@@ -163,10 +166,10 @@
         <div class="what">
           <h3 class="t">Move long conversations to a fresh session</h3>
           <p class="r">When I tell you the context is large (about 150k tokens), or when a long task reaches a natural break, write a handoff file and suggest continuing in a fresh session.</p>
-          <p class="tip">A token is a small piece of text, about three quarters of a word. A handoff file is a short summary of the state, written so a fresh session can continue. You see the context size with /context in Claude Code, or in the status line, the bar at the bottom.</p>
+          <p class="tip">A handoff file is a short summary of the state, written so a fresh session can continue. You see the context size with /context in Claude Code, or in the status line, the bar at the bottom.</p>
           <p class="skill">Skill: <a href="/skills/fresh/">/fresh</a> notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's fantastic <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener">/handoff</a> skill.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Each request costs more the longer the conversation is.</p><p class="num"><b>46 %</b>of all usage in my sessions came from requests carrying more than 150k tokens.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Every request re-reads the whole conversation, so the longer it gets, the more each request costs.</p><p class="num"><b>46 %</b>of all usage in my sessions came from requests carrying more than 150k tokens.</p></div>
       </li>
       <li>
         <div class="what">
@@ -181,13 +184,13 @@
           <p class="r">When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.</p>
           <p class="skill">Skill: <a href="/skills/measure-ui/">/measure-ui</a> checks a page's layout with measured element sizes and positions instead of screenshots.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Images are large. Once too many pile up, Claude Code drops the oldest and re-reads the rest at full price.</p><p class="num"><b>5 %</b>of everything sent in my sessions was images (an estimate).</p></div>
+        <div class="why"><p class="lab">Why</p><p>A screenshot is large and stays in the conversation. Once too many pile up, Claude Code drops the oldest ones, and the next request processes the conversation anew from that point instead of reading it from the cache.</p><p class="num"><b>5 %</b>of everything sent in my sessions was images (an estimate).</p></div>
       </li>
       <li>
         <div class="what">
           <h3 class="t">Give every helper the cheapest model that does the job</h3>
           <p class="r">When you start a helper agent, set its model explicitly: Haiku (small) for search and reading, Sonnet (mid-size) at medium effort for building from a clear brief, the largest model only for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context.</p>
-          <p class="tip">A helper agent is a second agent the main one starts for a side job. Haiku, Sonnet and Opus are Claude models, from small to large.</p>
+          <p class="tip">A helper agent is a second agent the main one starts for a side job. Haiku, Sonnet and Opus are Claude models, from small to large. Effort is a setting for how long the model thinks before it answers.</p>
           <p class="skill">Skill: <a href="/skills/cheap-agents/">/cheap-agents</a> decides whether a helper is worth starting and picks the cheapest model that does its job.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 12 % of my usage.</p><p class="num"><b>2.5×</b>is about what a request by an Opus helper cost, compared with one by a Sonnet helper, across my sessions.</p></div>
@@ -197,14 +200,14 @@
           <h3 class="t">Search first, then call helpers</h3>
           <p class="r">Search yourself first. Start helpers only for what your search did not find, and have them report paths and line numbers.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Every helper adds requests of its own.</p><p class="num"><b>13 to 20</b>requests is what a typical Sonnet or Opus helper made in my sessions.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Every helper adds requests of its own on top of the main conversation's.</p><p class="num"><b>13 to 20</b>requests is what a typical Sonnet or Opus helper made in my sessions.</p></div>
       </li>
       <li>
         <div class="what">
           <h3 class="t">Never wait in a loop</h3>
           <p class="r">Never poll (check again and again). Run long commands in the background, end your reply, and let the notification wake the session when the command finishes.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Each "is it done yet?" is a new request with the whole conversation. The share is small.</p><p class="num"><b>0.6 %</b>of my usage went to requests whose only action was a sleep command (a command that just waits). Other ways of waiting are not counted.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Each time the agent checks whether a command is done, it sends a new request that carries the whole conversation. In my sessions this share was small.</p><p class="num"><b>0.6 %</b>of my usage went to requests whose only action was a sleep command (a command that just waits). Other ways of waiting are not counted.</p></div>
       </li>
       <li>
         <div class="what">
@@ -213,7 +216,7 @@
           <p class="tip">A worktree is a second folder for the same project (repository), on its own branch (a separate line of changes).</p>
           <p class="skill">Skill: <a href="/skills/lanes/">/lanes</a> gives each parallel session its own worktree and branch.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Parallel sessions in one repository break each other's work, and repairs cost requests.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Two sessions working in the same folder can overwrite each other's changes, and repairing that costs extra requests. I did not measure how many.</p></div>
       </li>
     </ol>
 
@@ -223,16 +226,16 @@
         <div class="what">
           <h3 class="t">Pick the model before you start</h3>
           <p class="r">Pick model and effort at the start of a session. A model switch mid-session loses the cache. An effort change does not on current models (see Claims checked).</p>
-          <p class="tip">The cache is a temporary copy of the context that makes re-reading cheap, until it expires. Effort is a setting for how long the model thinks before it answers.</p>
+          <p class="tip">The cache is the temporary copy of the context that makes re-reading cheap, until it expires (see the example at the top).</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A cache write costs more than a cache read. Requests right after a switch were rare: 0.5 % of usage.</p><p class="num"><b>70 %</b>of the context was written into the cache again by a request right after a switch in my sessions, against 1 % otherwise.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A new model cannot use the old model's cache, so the whole context is written into the cache again, and a write costs more than a read. Such requests were rare in my sessions: 0.5 % of usage.</p><p class="num"><b>70 %</b>of the context was written into the cache again by a request right after a switch in my sessions, against 1 % otherwise.</p></div>
       </li>
       <li>
         <div class="what">
           <h3 class="t">One part, one session</h3>
           <p class="r">When a task has several separate parts, give each part its own fresh session.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A new part rarely needs the old conversation, but every request would carry it along.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A new part of a task rarely needs the old conversation, but if you stay in the same session, every request carries it along.</p></div>
       </li>
       <li>
         <div class="what">
@@ -240,21 +243,21 @@
           <p class="r">After a break of over an hour in a long conversation, start fresh from a handoff file. What counts as long is your call. I use about 100k tokens.</p>
           <p class="skill">Skill: <a href="/skills/fresh/">/fresh</a> also resumes work from a handoff file after a long pause.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>On a subscription the cache of the main conversation lasts one hour. Requests after a longer pause made up 4.5 % of usage.</p><p class="num"><b>71 %</b>of the context was written again by a request after a pause of an hour or more in my sessions. It cost about 13 times as much as one within five minutes.</p></div>
+        <div class="why"><p class="lab">Why</p><p>On a subscription the cache of the main conversation expires after one hour, so after a longer pause the whole context is written again. Such requests made up 4.5 % of usage.</p><p class="num"><b>71 %</b>of the context was written again by a request after a pause of an hour or more in my sessions. It cost about 13 times as much as one within five minutes.</p></div>
       </li>
       <li>
         <div class="what">
           <h3 class="t">Compact while the cache is still valid</h3>
           <p class="r">Compact (summarise the conversation) at natural breaks while the cache is still valid, never right after a long pause. Use /rewind to drop a dead end, /clear for an empty conversation.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Compacting reads the whole conversation: cheap while the cache is still valid, full price once it has expired.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Compacting means the agent reads the whole conversation to summarise it. That is cheap while the cache is still valid and expensive once it has expired.</p></div>
       </li>
       <li>
         <div class="what">
           <h3 class="t">Keep always-loaded rule files short</h3>
           <p class="r">Keep the rule files the agent loads at the start of every session short: a small index file that points to topic files, which are read only when needed.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Every line of an always-loaded file goes out with every request.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Every line of a file that loads at the start of each session goes out with every request.</p></div>
       </li>
       <li>
         <div class="what">
@@ -262,14 +265,14 @@
           <p class="r">Turn off MCP servers you do not use.</p>
           <p class="tip">An MCP server is a connection that gives the agent access to an external tool.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise every tool definition goes out with each request.</p></div>
+        <div class="why"><p class="lab">Why</p><p>On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise the description of every tool (what it does and how to call it) goes out with each request.</p></div>
       </li>
       <li>
         <div class="what">
           <h3 class="t">Watch the cache hit rate</h3>
           <p class="r">Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only).</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A low rate means context is being written again instead of read from the cache, which costs more.</p></div>
+        <div class="why"><p class="lab">Why</p><p>The cache hit rate is the share of the context that was read from the cache instead of written again. A low rate means you pay the higher write price too often.</p></div>
       </li>
     </ol>
 
@@ -277,6 +280,7 @@
 
     <details>
       <summary>Claims checked</summary>
+    <p>Four statements that sound plausible, each checked against the documentation or my own measurements.</p>
     <div class="tw"><table class="wide">
       <thead><tr><th>Claim</th><th>Documented or measured</th></tr></thead>
       <tbody>
@@ -322,7 +326,7 @@
           <tr><th scope="row">Rule of thumb</th><td>requests × average context matched 98 % of the differences in usage between 2,317 sessions with 5 or more requests (partly by construction)</td></tr>
         </tbody>
       </table></div>
-      <p>All numbers are estimated from the local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects, one per conversation and per helper agent). Each token is counted at its API list price per model. Shares are not amounts paid. Claude Code writes some requests into the transcript more than once. Each was counted only once. Writing to the cache costs more when the cache is kept for one hour than for five minutes. I priced each write by the kind the transcript records. Uncached input is 0.0 % because nearly all input was served from or written to the cache. Where Claude Code records its own cost for a session (1,138 sessions), my estimate matched it at the median.</p>
+      <p>All numbers are estimated from the local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects, one per conversation and per helper agent). Each token is counted at its API list price per model. Shares are not amounts paid. Shares are weighted by price, so the 98 % cache hit rate (the share of tokens read from the cache) and the 33.4 % of usage that went to cache writes (which cost more per token) do not contradict each other. Claude Code writes some requests into the transcript more than once. Each was counted only once. Writing to the cache costs more when the cache is kept for one hour than for five minutes. I priced each write by the kind the transcript records. Uncached input is 0.0 % because nearly all input was served from or written to the cache. Where Claude Code records its own cost for a session (1,138 sessions), my estimate matched it at the median.</p>
       <p>The sizes of tool results and images are rougher: four characters of text count as one token, images are counted by their pixel size, and each result counts again for every later request until the conversation is compacted. A script of mine shortens some long shell output, so those sizes may be low.</p>
       <p>The 100k and 150k token marks are working values, not documented limits: 100k is my rule of thumb for "long", 150k the point to switch.</p>
 
