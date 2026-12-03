@@ -20,6 +20,7 @@
 #                    look like part of an installed program; big files and unverified ones only by number).
 #                    -Except "3,7" takes numbers out of "all". Dry run unless -Delete.
 #   -EmptyBin <X>    empty the recycle bin of drive X (permanent). Dry run unless -Delete.
+#   -Drive <X>       limit the biggest-folders report and the recycle bin lines to drive X (the table rows stay as they are)
 #   -Delete          do it: clean the table rows / remove the numbers / empty the bin
 # Rules: only files older than the row's minimum age, locked files stay, reparse points are skipped,
 # nothing is retried or forced. User files go only by number after the user's yes and are re-checked
@@ -29,7 +30,7 @@ param(
     [switch]$Delete, [switch]$Full, [switch]$Discover, [switch]$Find,
     [string[]]$Accept = @(), [string[]]$Ignore = @(),
     [string]$Keep = '', [string]$Root = '', [string]$Remove = '', [string]$Except = '', [string]$EmptyBin = '',
-    [int]$MinMB = 50, [int]$LargeMB = 500, [int]$BudgetSec = 900, [int]$TopN = 12, [int]$TopSec = 90
+    [int]$MinMB = 50, [int]$LargeMB = 500, [int]$BudgetSec = 900, [int]$TopN = 12, [int]$TopSec = 90, [string]$Drive = ''
 )
 
 $ErrorActionPreference = 'SilentlyContinue'
@@ -589,13 +590,15 @@ $result | Format-Table -AutoSize -Wrap | Out-String -Width 250
 $dl = Join-Path $env:USERPROFILE 'Downloads'
 $dm = Measure-Dir $dl 0
 "SHOW ONLY  Downloads ($dl): $(Fmt $dm.Total) in $($dm.Files) files"
-foreach ($L in $fixedDrives) {
+$reportDrives = if ($Drive) { @($fixedDrives | Where-Object { $_ -eq $Drive.Trim().Substring(0, 1).ToUpper() }) } else { $fixedDrives }
+if ($Drive -and -not $reportDrives.Count) { "NOT A FIXED DRIVE: $Drive (fixed drives: $($fixedDrives -join ', '))" }
+foreach ($L in $reportDrives) {
     $bm = Measure-Dir "$L`:\`$RECYCLE.BIN" 0
     if ($bm.Total -gt 0) { "SHOW ONLY  recycle bin of $L`: $(Fmt $bm.Total) (empty it with -EmptyBin $L, only after the user says yes)" }
 }
 
 if (-not $Delete) {
-    foreach ($L in $fixedDrives) { ''; Show-BigFolders $L $TopSec }
+    foreach ($L in $reportDrives) { ''; Show-BigFolders $L $TopSec }
 }
 
 if ($Full) {
