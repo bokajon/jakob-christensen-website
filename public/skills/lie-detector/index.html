@@ -48,9 +48,9 @@
     <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
     <h1>/lie-detector</h1>
     <p class="sum">Makes your agent measure claims like faster, smaller or unused</p>
-    <p>Agents like to report that something is now faster, smaller or unused after one run, or after none.</p>
+    <p>Agents often report that something is now faster, smaller or unused after one run, or after none at all. Such a claim sounds sure and is usually not measured.</p>
     <p><strong>This skill has the agent measure every claim about speed, size, share, ranking or unused code in your software, and mark what it could not measure as "not checked".</strong></p>
-    <p>For timings it checks the machine's load, warms up, repeats the run, and gives the middle value and how much the runs differ. A result counts as reproduced only after a second, separate set of runs, and a difference smaller than the variation between runs counts as no difference. Values come from the running app and never from made-up test data. Before it calls code unused, it searches code, tests, config, scripts and docs for it.</p>
+    <p>For timings it checks the machine's load, warms up (a first run that is not counted), repeats the run, and gives the middle value and how much the runs differ. A result counts as reproduced only after a second, separate set of runs, and a difference smaller than the variation between runs counts as no difference. Values come from the running app and never from made-up test data. Before it calls code unused, it searches code, tests, config, scripts and docs for it.</p>
     <p>It needs a shell. It changes no system settings, does not repeat commands that deploy, send or call a paid or shared service, and does not review other people's reports. Careful measuring takes longer than guessing.</p>
     <p>Start it with <code>/lie-detector</code>, or ask whether something really got faster, smaller or is unused.</p>
     <p class="dl">
