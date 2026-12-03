@@ -346,8 +346,8 @@
                 <a class="download" href="agent-skills/cheap-agents/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Decides if a helper agent is worth it, and which model is good enough</span>
               </summary>
-              <p class="skill-desc"><strong>Weighs the extra tokens and checking a helper costs against what it saves, and names the cheapest model and effort that still do the job well.</strong></p>
-              <p class="skill-desc">It waits for your yes before it starts helpers you did not ask for, more than two helpers or one on the strongest model, and first names how many, which models and a rough cost. It checks every report against the real files.</p>
+              <p class="skill-desc"><strong>Weighs what a second agent costs, in tokens and in checking its work, against what it saves, and names the cheapest model that still does the job well.</strong></p>
+              <p class="skill-desc">Before it starts helper agents you did not ask for, more than two, or one on the strongest model, it tells you how many, which models and a rough cost, and waits for your yes. It checks what each helper reports against the real files.</p>
               <p class="skill-desc">Start it with <code>/cheap-agents</code>, or ask your agent to use helpers.</p>
               <p class="skill-desc skill-more"><a href="skills/cheap-agents/" aria-label="Open the page for /cheap-agents">Full page →</a></p>
               </details>
@@ -359,8 +359,8 @@
                 <a class="download" href="agent-skills/lanes.zip" download="lanes.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">Keeps agent sessions from overwriting each other's work in one repo</span>
               </summary>
-              <p class="skill-desc"><strong>Puts every session in its own git worktree and branch, keeps the main checkout clean and lands finished work there one branch at a time.</strong></p>
-              <p class="skill-desc">A bundled script moves the main branch only when the project's full check on the merged result is green. Uncommitted work of other sessions stays untouched.</p>
+              <p class="skill-desc"><strong>Gives every session its own copy of the project folder (a git worktree) and its own branch, so no session edits files another one is working on.</strong></p>
+              <p class="skill-desc">Finished work is merged into the main branch one session at a time. A bundled script first runs your project's full check (tests, build) on the merged result and updates the main branch only when it passes.</p>
               <p class="skill-desc">The script needs Windows PowerShell and git and is set up only after your yes. Start it with <code>/lanes</code>.</p>
               <p class="skill-desc skill-more"><a href="skills/lanes/" aria-label="Open the page for /lanes">Full page →</a></p>
               </details>
@@ -372,9 +372,9 @@
                 <a class="download" href="agent-skills/fresh/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Spots when a session gets too long and hands the work to a fresh one</span>
               </summary>
-              <p class="skill-desc"><strong>Writes a summary of the work so far at a natural break, recommends a model and effort for the next session and offers to start it.</strong></p>
-              <p class="skill-desc">It also decides when it is time: after a long conversation, a long pause, a new topic or a finished task. When you continue after a crash or from a handoff, it first checks the real state and lists what differs.</p>
-              <p class="skill-desc">Four of its rules come from <a href="https://www.aihero.dev/" target="_blank" rel="noopener"><strong>Matt Pocock</strong></a>'s fantastic <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener"><code>/handoff</code></a> skill. Start it with <code>/fresh</code>.</p>
+              <p class="skill-desc"><strong>Writes a summary of the work at a natural break, recommends a model and effort level for the next session and offers to start it.</strong></p>
+              <p class="skill-desc">It decides when it is time: after a long conversation, a long pause, a new topic or a finished task. A session that continues from the summary, or after a crash, first lists where the summary no longer matches the real files.</p>
+              <p class="skill-desc">Four of its rules for the summary come from <a href="https://www.aihero.dev/" target="_blank" rel="noopener"><strong>Matt Pocock</strong></a>'s fantastic <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener"><code>/handoff</code></a> skill. Start it with <code>/fresh</code>.</p>
               <p class="skill-desc skill-more"><a href="skills/fresh/" aria-label="Open the page for /fresh">Full page →</a></p>
               </details>
             </li>
@@ -385,9 +385,9 @@
                 <a class="download" href="agent-skills/now-and-then/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Remembers decisions and open points, so every session knows them</span>
               </summary>
-              <p class="skill-desc"><strong>Writes each decision into a dated log (DECISIONS.md) the moment you state it, and keeps the current state in a short second file (STATE.md).</strong></p>
+              <p class="skill-desc"><strong>Writes each decision about a project into a dated log (DECISIONS.md) the moment you state it, and keeps the project's current state and open points in a short second file (STATE.md).</strong></p>
               <p class="skill-desc">When a request contradicts an earlier decision, it asks whether that decision changes. Both files are created or committed only with your yes.</p>
-              <p class="skill-desc">Start it with <code>/now-and-then</code> and say yes to the line it offers for your CLAUDE.md or AGENTS.md. Without that line it rarely starts on its own.</p>
+              <p class="skill-desc">Start it with <code>/now-and-then</code> and say yes to the line it offers to add to your agent's instruction file (CLAUDE.md or AGENTS.md). Without that line it rarely starts on its own.</p>
               <p class="skill-desc skill-more"><a href="skills/now-and-then/" aria-label="Open the page for /now-and-then">Full page →</a></p>
               </details>
             </li>
@@ -398,9 +398,9 @@
                 <a class="download" href="agent-skills/touch-grass/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Works through your plan alone while you are away, then reports back</span>
               </summary>
-              <p class="skill-desc"><strong>Answers every open question with its own recommendation and skips what only you can decide, so the work goes on without you.</strong></p>
+              <p class="skill-desc"><strong>Answers the questions it would normally ask you with its own recommendation and skips what only you can decide, so the work goes on without you.</strong></p>
               <p class="skill-desc">Every decision becomes its own small commit with a note on how to undo it. Pushing, publishing, spending money and deleting what has no backup wait for you.</p>
-              <p class="skill-desc">The colour-coded report at the end numbers every decision, so you can simply say "undo number 3". Start it with <code>/touch-grass</code>, or tell your agent you are away for a while.</p>
+              <p class="skill-desc">The colour-coded report at the end numbers every decision, so you can say "undo number 3". Start it with <code>/touch-grass</code>, or tell your agent you are away for a while.</p>
               <p class="skill-desc skill-more"><a href="skills/touch-grass/" aria-label="Open the page for /touch-grass">Full page →</a></p>
               </details>
             </li>
@@ -411,9 +411,9 @@
                 <a class="download" href="agent-skills/cold-case/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Collects every question your sessions are waiting on into clickable boxes</span>
               </summary>
-              <p class="skill-desc"><strong>Reads how each session ended and packs its open questions into boxes of up to four, each question with a link to its session.</strong></p>
-              <p class="skill-desc">The recommended option comes first, and answering "R" takes it. Your answers go back to the sessions they came from. It never answers for you.</p>
-              <p class="skill-desc">It reads sessions without a ✓ check mark from the last 3 days. Only for the Claude desktop app (Code tab). Start it with <code>/cold-case</code>.</p>
+              <p class="skill-desc"><strong>Reads how each session ended and puts the questions still waiting for your answer into boxes you click through, up to four per box, each with a link to its session.</strong></p>
+              <p class="skill-desc">The recommended option comes first, and answering "R" (for recommended) takes it. Your answers go back to their sessions. It never answers for you.</p>
+              <p class="skill-desc">It reads sessions from the last 3 days and skips those already marked finished with a ✓. Only for the Claude desktop app (Code tab). Start it with <code>/cold-case</code>.</p>
               <p class="skill-desc skill-more"><a href="skills/cold-case/" aria-label="Open the page for /cold-case">Full page →</a></p>
               </details>
             </li>
@@ -474,7 +474,7 @@
               </summary>
               <p class="skill-desc"><strong>Finds the marks of machine writing in a text, a folder or a whole site, like grand closing lines, brochure tone and em dashes, and rewrites those passages.</strong></p>
               <p class="skill-desc">It builds on the Wikipedia article "Signs of AI writing" and leaves wording you chose on purpose alone.</p>
-              <p class="skill-desc">The scanner needs Python 3 and reads English only. Start it with <code>/unrobot</code>.</p>
+              <p class="skill-desc">Its script that finds the marks needs Python 3 and reads English only. Start it with <code>/unrobot</code>.</p>
               <p class="skill-desc skill-more"><a href="skills/unrobot/" aria-label="Open the page for /unrobot">Full page →</a></p>
               </details>
             </li>
@@ -494,10 +494,10 @@
                 <a class="download" href="agent-skills/cleanup-crew.zip" download="cleanup-crew.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum"><span class="crew-pill">6 skills in 1</span>Calls six skills in a fixed order, bundles their questions</span>
               </summary>
-              <p class="skill-desc"><strong>Reads the state for all six skills before it changes anything, then asks all their questions in one round, so you answer once.</strong></p>
-              <p class="skill-desc">Pushing comes first, so the later git checks see the current state. Show-only mode changes nothing, and away mode skips pushes, deletions and questions.</p>
+              <p class="skill-desc"><strong>Tidies up after agent work: pushes forgotten commits, archives finished sessions, removes merged branches and collects your sessions' open questions.</strong></p>
+              <p class="skill-desc">It reads everything first and asks all its questions in one round. Say "show only" and nothing is changed.</p>
               <p class="skill-desc">In this order:</p><ol class="crew-run"><li><a href="/skills/strays/">/strays</a></li><li><a href="/skills/attic/">/attic</a></li><li><a href="/skills/tidy-sessions/">/tidy-sessions</a></li><li><a href="/skills/tidy-worktrees/">/tidy-worktrees</a></li><li><a href="/skills/tidy-worktrees/">/tidy-worktrees</a> again</li><li><a href="/skills/cold-case/">/cold-case</a></li><li><a href="/skills/case-closed/">/case-closed</a></li><li><a href="/skills/attic/">/attic</a> again</li></ol>
-              <p class="skill-desc">Only for the Claude desktop app (Code tab). The ZIP holds all seven skills. Start it with <code>/cleanup-crew</code>.</p>
+              <p class="skill-desc">Steps marked "again" pick up what earlier steps finished. Claude desktop app only. The ZIP includes the six skills it calls. Start it with <code>/cleanup-crew</code>.</p>
               <p class="skill-desc skill-more"><a href="skills/cleanup-crew/" aria-label="Open the page for /cleanup-crew">Full page →</a></p>
               </details>
             </li>
@@ -508,9 +508,9 @@
                 <a class="download" href="agent-skills/strays/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Finds commits you never pushed, and pushes them after your OK</span>
               </summary>
-              <p class="skill-desc"><strong>Looks on every branch and in every worktree for commits the remote does not have yet, and shows them in one table before anything is sent.</strong></p>
-              <p class="skill-desc">It never pushes by force. Diverged branches and uncommitted changes stay with you.</p>
-              <p class="skill-desc">Start it with <code>/strays</code>, or add "push everything" to skip the question.</p>
+              <p class="skill-desc"><strong>Looks on every branch and in every worktree for commits that exist only on your computer, and shows them in one table before anything is sent to the remote, such as GitHub.</strong></p>
+              <p class="skill-desc">It never force-pushes. Branches that also changed on the remote, and changes you have not committed, are left to you.</p>
+              <p class="skill-desc">Start it with <code>/strays</code>, or add "push everything" to give your OK up front.</p>
               <p class="skill-desc skill-more"><a href="skills/strays/" aria-label="Open the page for /strays">Full page →</a></p>
               </details>
             </li>
@@ -521,9 +521,9 @@
                 <a class="download" href="agent-skills/tidy-sessions/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Archives finished sessions in Claude Code Desktop, keeps the rest</span>
               </summary>
-              <p class="skill-desc"><strong>Reads how each session ended and, for a session with its own branch, checks in git that the branch has landed and the worktree is clean.</strong></p>
-              <p class="skill-desc">It never deletes a session and lists what needs your attention. The app removes an archived session's worktree after about 30 days.</p>
-              <p class="skill-desc">Ask it to tidy your sessions, or which ones would be archived.</p>
+              <p class="skill-desc"><strong>Reads how each session ended to tell finished from unfinished. For a session with its own git branch it also checks that the branch is merged and nothing is left uncommitted.</strong></p>
+              <p class="skill-desc">It never deletes a session and lists what needs your attention. The app removes an archived session's working folder (its worktree) after about 30 days.</p>
+              <p class="skill-desc">Only for the Claude desktop app (Code tab). Ask it to tidy your sessions, or which ones would be archived.</p>
               <p class="skill-desc skill-more"><a href="skills/tidy-sessions/" aria-label="Open the page for /tidy-sessions">Full page →</a></p>
               </details>
             </li>
@@ -534,7 +534,7 @@
                 <a class="download" href="agent-skills/tidy-worktrees/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Removes worktrees and branches that have landed, keeps the rest</span>
               </summary>
-              <p class="skill-desc"><strong>Checks each worktree and branch against the default branch and removes it only when its work is there and nothing is left uncommitted.</strong></p>
+              <p class="skill-desc"><strong>Removes a git worktree (an extra working folder of a repository) or a branch only when all its commits are in the default branch and nothing is left uncommitted.</strong></p>
               <p class="skill-desc">Locked worktrees, the one you are in and worktrees with local notes or .env files stay. It never pushes and never forces a removal.</p>
               <p class="skill-desc">Needs git 2.31 or newer. Start it with <code>/tidy-worktrees</code>, or ask which worktrees would go to see the list first.</p>
               <p class="skill-desc skill-more"><a href="skills/tidy-worktrees/" aria-label="Open the page for /tidy-worktrees">Full page →</a></p>
@@ -547,9 +547,9 @@
                 <a class="download" href="agent-skills/case-closed/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Puts a ✓ check mark on finished sessions in Claude Code Desktop</span>
               </summary>
-              <p class="skill-desc"><strong>Seals a session only after checking that nothing is open: results shown, no question waiting, no job running, git clean.</strong></p>
-              <p class="skill-desc">Then it sets the ✓ check mark at the very start of the title and ends the chat with a short report. It never archives or deletes.</p>
-              <p class="skill-desc">Renaming needs the Claude desktop app (Code tab). Start it with <code>/case-closed</code>. Pairs with <code>/attic</code>.</p>
+              <p class="skill-desc"><strong>Marks a session as finished only after checking that nothing is open: results shown, no question waiting, no job running, nothing uncommitted in git.</strong></p>
+              <p class="skill-desc">Then it puts the ✓ check mark at the very start of the session title and ends the chat with a short report. It never archives or deletes.</p>
+              <p class="skill-desc">Changing the title needs the Claude desktop app (Code tab). Start it with <code>/case-closed</code>. Pairs with <code>/attic</code>, which archives the marked sessions.</p>
               <p class="skill-desc skill-more"><a href="skills/case-closed/" aria-label="Open the page for /case-closed">Full page →</a></p>
               </details>
             </li>
@@ -560,8 +560,8 @@
                 <a class="download" href="agent-skills/attic/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Archives sessions that have a ✓ check mark in Claude Code Desktop</span>
               </summary>
-              <p class="skill-desc"><strong>Asks nothing and judges nothing, because the ✓ check mark is already your decision.</strong></p>
-              <p class="skill-desc">A ticked session stays while one of its sub-sessions has no check mark or still runs. It skips sessions active in the last 20 minutes, and archived sessions can be restored.</p>
+              <p class="skill-desc"><strong>Moves every session whose title starts with a ✓ into the archive in one go and asks nothing, because the check mark is already your decision.</strong></p>
+              <p class="skill-desc">A ✓ session stays if it started other sessions and one of them has no ✓ or still runs. It skips sessions active in the last 20 minutes, and archived sessions can be restored.</p>
               <p class="skill-desc">Needs the Claude desktop app (Code tab). Start it with <code>/attic</code>. Pairs with <code>/case-closed</code>, which sets the check mark.</p>
               <p class="skill-desc skill-more"><a href="skills/attic/" aria-label="Open the page for /attic">Full page →</a></p>
               </details>
@@ -574,7 +574,7 @@
                 <span class="skill-sum">Frees disk space on Windows drives, deletes only what you approve</span>
               </summary>
               <p class="skill-desc"><strong>Measures caches and temp files and shows them in a size table, and finds duplicates and the biggest files in folders you name.</strong></p>
-              <p class="skill-desc">Caches that programs rebuild go after one yes. Duplicates are proven identical by checksum first, and your own files go only by the numbers you pick.</p>
+              <p class="skill-desc">Caches that programs rebuild go after one yes. Duplicates are proven identical by checksum first. Your own files are listed with numbers, and only the ones you pick are deleted.</p>
               <p class="skill-desc">Windows only. Start it with <code>/sweep</code>, or ask for disk space.</p>
               <p class="skill-desc skill-more"><a href="skills/sweep/" aria-label="Open the page for /sweep">Full page →</a></p>
               </details>
@@ -595,7 +595,7 @@
                 <a class="download" href="agent-skills/morning-paper.zip" download="morning-paper.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">After a break, shows where your work stands in one report</span>
               </summary>
-              <p class="skill-desc"><strong>Lists sessions waiting for you, open TODO items in your projects, unpushed git work, scheduled tasks and usage.</strong></p>
+              <p class="skill-desc"><strong>Lists sessions waiting for you, open TODO items in your projects, git work that exists only on your machine, scheduled tasks and your token usage.</strong></p>
               <p class="skill-desc">It changes nothing. Add <code>news 10</code> (or any number of hours) and it also lists what happened in that time, grouped by project.</p>
               <p class="skill-desc">Reading your sessions uses a good number of tokens, so it is meant for after a break. Windows only. Start it with <code>/morning-paper</code>.</p>
               <p class="skill-desc skill-more"><a href="skills/morning-paper/" aria-label="Open the page for /morning-paper">Full page →</a></p>
@@ -635,7 +635,7 @@
                 <span class="skill-sum">Makes your agent measure claims like faster, smaller or unused</span>
               </summary>
               <p class="skill-desc"><strong>Backs every claim about speed, size or unused code with repeated measurements, and marks the rest as "not checked".</strong></p>
-              <p class="skill-desc">For timings it warms up, repeats the run and gives the median and the spread. A difference smaller than the noise counts as none. Before it calls code unused, it searches code, tests, config and docs.</p>
+              <p class="skill-desc">For timings it does a warm-up run, repeats the measurement and reports the median and how much the runs vary. A difference smaller than that variation counts as none. Before it calls code unused, it searches code, tests, config and docs.</p>
               <p class="skill-desc">Start it with <code>/lie-detector</code>, or ask whether something really got faster.</p>
               <p class="skill-desc skill-more"><a href="skills/lie-detector/" aria-label="Open the page for /lie-detector">Full page →</a></p>
               </details>
@@ -647,9 +647,9 @@
                 <a class="download" href="agent-skills/blindfold.zip" download="blindfold.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">Blind-tests whether a changed prompt really is better</span>
               </summary>
-              <p class="skill-desc"><strong>Compares a changed prompt, skill or agent with its old version and with no version at all, scored by two judges who do not know which wrote what.</strong></p>
-              <p class="skill-desc">The right answers are fixed before any result is read. It can also test blind readers on examples with a known answer before trusting them with many texts.</p>
-              <p class="skill-desc">Nothing starts before you have seen the cost and said OK. Needs Node.js 18 or newer. Start it with <code>/blindfold</code>.</p>
+              <p class="skill-desc"><strong>Runs the same tasks with the changed prompt, skill or agent, with the old version and with none, and two judges score the results without knowing which is which.</strong></p>
+              <p class="skill-desc">The right answers are written down before any result is read. It can also have AI readers check many texts for mistakes, and trusts a clean result only after they caught the mistakes in known bad examples.</p>
+              <p class="skill-desc">Nothing starts before you saw the cost and said OK. Needs Node.js 18 or newer. Start it with <code>/blindfold</code>.</p>
               <p class="skill-desc skill-more"><a href="skills/blindfold/" aria-label="Open the page for /blindfold">Full page →</a></p>
               </details>
             </li>
@@ -660,8 +660,8 @@
                 <a class="download" href="agent-skills/measure-ui/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Checks a web page with measured numbers instead of by eye</span>
               </summary>
-              <p class="skill-desc"><strong>Sets the viewport first, then reads sizes and positions from the running page instead of trusting a screenshot.</strong></p>
-              <p class="skill-desc">It switches between items in more than one order, so a layout that breaks on the way back shows up, and it reports what it did not check.</p>
+              <p class="skill-desc"><strong>Sets the browser window to a fixed size first, such as a phone's, then reads sizes and positions from the running page instead of trusting a screenshot.</strong></p>
+              <p class="skill-desc">It switches between tabs or menu entries in more than one order, so a layout that breaks on the way back shows up, and it reports what it did not check.</p>
               <p class="skill-desc">Needs a real browser. Start it with <code>/measure-ui</code>, or ask whether a layout works on a phone.</p>
               <p class="skill-desc skill-more"><a href="skills/measure-ui/" aria-label="Open the page for /measure-ui">Full page →</a></p>
               </details>
@@ -674,7 +674,7 @@
                 <span class="skill-sum">Checks generated images, audio and video against your brief</span>
               </summary>
               <p class="skill-desc"><strong>Turns each requirement into a measurable check and runs it on the actual files, not on the prompt that made them.</strong></p>
-              <p class="skill-desc">It says up front which parts only your eyes or ears can judge, and names every failed file with the requirement it missed. Before a paid run it names the cost and waits for your yes.</p>
+              <p class="skill-desc">It says up front which parts only your eyes or ears can judge, and names every failed file with the requirement it missed. Before a paid generation run it names the cost and waits for your yes.</p>
               <p class="skill-desc">The image check needs Python. Start it with <code>/media-review</code>.</p>
               <p class="skill-desc skill-more"><a href="skills/media-review/" aria-label="Open the page for /media-review">Full page →</a></p>
               </details>
@@ -688,7 +688,7 @@
               </summary>
               <p class="skill-desc"><strong>Lists what the chat left open: requests never done, sessions still running or waiting for you, work not committed, merged or deployed.</strong></p>
               <p class="skill-desc">It answers with a colour: green means you can close the chat, orange means nothing open was found but not everything was checked, red comes with the list. It fixes nothing.</p>
-              <p class="skill-desc">Not yet tested on real multi-session setups. Start it with <code>/am-i-done</code>, or ask "can I close this chat?".</p>
+              <p class="skill-desc">Not yet tested with several sessions working on one task. Start it with <code>/am-i-done</code>, or ask "can I close this chat?".</p>
               <p class="skill-desc skill-more"><a href="skills/am-i-done/" aria-label="Open the page for /am-i-done">Full page →</a></p>
               </details>
             </li>
