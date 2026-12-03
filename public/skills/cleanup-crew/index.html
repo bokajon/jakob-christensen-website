@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>/cleanup-crew - skill for coding agents | Jakob Christensen</title>
-  <meta name="description" content="Calls six skills in a fixed order, bundles their questions. A free skill for coding agents by Jakob Christensen.">
+  <meta name="description" content="Tidies up after agent work in one run: six skills, one round of questions. A free skill for coding agents by Jakob Christensen.">
   <link rel="canonical" href="https://jakobchristensen.com/skills/cleanup-crew/">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121110">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://jakobchristensen.com/skills/cleanup-crew/">
   <meta property="og:title" content="/cleanup-crew - skill for coding agents | Jakob Christensen">
-  <meta property="og:description" content="Calls six skills in a fixed order, bundles their questions. A free skill for coding agents by Jakob Christensen.">
+  <meta property="og:description" content="Tidies up after agent work in one run: six skills, one round of questions. A free skill for coding agents by Jakob Christensen.">
   <meta property="og:image" content="https://jakobchristensen.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/cleanup-crew","description":"Calls six skills in a fixed order, bundles their questions","url":"https://jakobchristensen.com/skills/cleanup-crew/","codeRepository":"https://jakobchristensen.com/agent-skills/cleanup-crew/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/cleanup-crew","description":"Tidies up after agent work in one run: six skills, one round of questions","url":"https://jakobchristensen.com/skills/cleanup-crew/","codeRepository":"https://jakobchristensen.com/agent-skills/cleanup-crew/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; }
     * { box-sizing: border-box; }
@@ -47,7 +47,7 @@
   <main>
     <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
     <h1>/cleanup-crew</h1>
-    <p class="sum">Calls six skills in a fixed order, bundles their questions</p>
+    <p class="sum">Tidies up after agent work in one run: six skills, one round of questions</p>
     <p>Agent work leaves a mess behind: forgotten commits, old chats, stale branches.</p>
     <p><strong>This skill tidies up after agent work: it pushes forgotten commits, archives finished sessions, removes merged branches and collects your sessions' open questions.</strong> It runs six skills in one fixed order, reads everything first and asks all its questions in one round.</p>
     <p>It does not copy the rules of those skills. For each step it reads that skill's own file. It starts by pushing your unpushed commits, after your OK, because the later checks compare your work with the copy on the remote (such as GitHub), and unpushed work would look unfinished to them. After the questions it runs tidy-worktrees a second time, for the worktrees of the sessions those answers archived. At the end it runs attic a second time, for the sessions case-closed has just marked as finished. Say "show only" and it changes nothing and lists what it would do. Say you are away from the computer and it skips pushes, deletions and questions, and puts the questions into its final report.</p>
@@ -76,7 +76,7 @@
       <li><a href="/skills/unrobot/">/unrobot</a> - Makes a text read as if a person wrote it (WIP)</li>
       <li><a href="/skills/strays/">/strays</a> - Finds commits you never pushed, and pushes them after your OK</li>
       <li><a href="/skills/tidy-sessions/">/tidy-sessions</a> - Archives finished sessions in Claude Code Desktop, keeps the rest</li>
-      <li><a href="/skills/tidy-worktrees/">/tidy-worktrees</a> - Removes worktrees and branches that have landed, keeps the rest</li>
+      <li><a href="/skills/tidy-worktrees/">/tidy-worktrees</a> - Removes worktrees and branches whose work is already merged, keeps the rest</li>
       <li><a href="/skills/case-closed/">/case-closed</a> - Puts a ✓ check mark on finished sessions in Claude Code Desktop</li>
       <li><a href="/skills/attic/">/attic</a> - Archives sessions that have a ✓ check mark in Claude Code Desktop</li>
       <li><a href="/skills/sweep/">/sweep</a> - Frees disk space on Windows drives, deletes only what you approve</li>
