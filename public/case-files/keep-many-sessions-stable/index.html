@@ -137,11 +137,14 @@
     <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-11-29">2026-11-29</time></p>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/am-i-done/">/am-i-done</a></p>
 
-    <p class="lede">With many agent sessions open at once, the Claude app kept crashing on my Windows computer. The sessions were not the cause. What they left running was.</p>
+    <p class="lede">With many agent sessions open at once, the Claude app on my Windows computer kept crashing. A session is one conversation with the agent, and I often had several running side by side, each in its own copy of the project (a worktree). The obvious suspect is the number of sessions. The cause was what they left running: on the evening of 13 November a session that cleaned up my computer found 42 Node processes (the programs that run JavaScript tools such as dev servers) before it started and 4 after it had stopped the leftovers.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Crashes came from what sessions left running, not from the sessions.<small>Dev servers, test workers and browsers that nobody stopped filled up the computer's memory.</small></p>
-    <p class="cap" style="margin:0 0 .5rem">What was left running: dev servers (programs that serve your project locally while you work on it, for example Vite), test workers (processes that each run part of a test suite) and headless browsers (browsers without a window that scripts start in the background).</p>
+    <p>Three kinds of program piled up. Dev servers serve your project on your own computer while you work on it, for example Vite, a common JavaScript development tool. Test workers are the processes that each run part of a test suite. Headless browsers are browsers without a window that scripts start in the background. Each of them holds memory until someone stops it, and in my sessions often nobody did.</p>
 
-    <figure class="figbox">
+    <p class="more" style="margin-top:2.25rem">Example</p>
+    <p>When Windows runs short of memory, it writes a warning to its event log (event 2004, "low virtual memory condition", where virtual memory is the RAM plus the page file on disk). The warning names the three programs holding the most memory. This is how many of those warnings my computer logged each day:</p>
+
+    <figure class="figbox" style="margin-top:1rem">
       <p class="figt">Windows low-memory warnings per day, 20 Oct to 29 Nov 2026</p>
       <div class="chart" role="img" aria-label="Bar chart of Windows low-memory warnings per day. Warnings are frequent until 13 November and rare afterwards."><span class="ymax">34</span><div class="bars"><i style="height:20.6%" title="20.10.: 7"></i><i style="height:0.0%" title="21.10.: 0"></i><i style="height:2.9%" title="22.10.: 1"></i><i style="height:2.9%" title="23.10.: 1"></i><i style="height:2.9%" title="24.10.: 1"></i><i style="height:8.8%" title="25.10.: 3"></i><i style="height:11.8%" title="26.10.: 4"></i><i style="height:5.9%" title="27.10.: 2"></i><i style="height:0.0%" title="28.10.: 0"></i><i style="height:0.0%" title="29.10.: 0"></i><i style="height:47.1%" title="30.10.: 16"></i><i style="height:97.1%" title="31.10.: 33"></i><i style="height:50.0%" title="01.11.: 17"></i><i style="height:8.8%" title="02.11.: 3"></i><i style="height:8.8%" title="03.11.: 3"></i><i style="height:14.7%" title="04.11.: 5"></i><i style="height:64.7%" title="05.11.: 22"></i><i style="height:70.6%" title="06.11.: 24"></i><i style="height:100.0%" title="07.11.: 34"></i><i style="height:94.1%" title="08.11.: 32"></i><i style="height:79.4%" title="09.11.: 27"></i><i style="height:50.0%" title="10.11.: 17"></i><i style="height:55.9%" title="11.11.: 19"></i><i style="height:32.4%" title="12.11.: 11"></i><i class="mark" style="height:70.6%" title="13.11.: 24"></i><i style="height:8.8%" title="14.11.: 3"></i><i style="height:5.9%" title="15.11.: 2"></i><i style="height:0.0%" title="16.11.: 0"></i><i style="height:5.9%" title="17.11.: 2"></i><i style="height:2.9%" title="18.11.: 1"></i><i style="height:0.0%" title="19.11.: 0"></i><i style="height:0.0%" title="20.11.: 0"></i><i style="height:0.0%" title="21.11.: 0"></i><i style="height:0.0%" title="22.11.: 0"></i><i style="height:0.0%" title="23.11.: 0"></i><i style="height:11.8%" title="24.11.: 4"></i><i style="height:14.7%" title="25.11.: 5"></i><i style="height:26.5%" title="26.11.: 9"></i><i style="height:11.8%" title="27.11.: 4"></i><i style="height:2.9%" title="28.11.: 1"></i><i style="height:2.9%" title="29.11.: 1"></i></div><span class="vline" style="left:59.76%"></span><span class="vlab" style="left:59.76%">13 Nov, evening: cleanup</span></div><div class="xax"><span>20 Oct</span><span>29 Nov</span></div>
       <figcaption class="cap">One bar is one day. On the evening of 13 November (highlighted) a cleanup stopped the leftover programs, and the new rules went in.</figcaption>
@@ -150,7 +153,7 @@
       <li><b>24 → 2</b><span>warnings a day (about), before and after the cleanup. More sessions were active per day afterwards, not fewer.</span></li>
       <li><b>19 of 20</b><span>crashes or hangs of the Claude app came within 30 minutes of a warning. That is a match in time, not proof of cause.</span></li>
     </ul>
-    <details class="terms"><summary>Terms (12)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Parallel sessions</dt><dd>several sessions open at the same time, usually each in its own worktree.</dd></div><div><dt>Worktree</dt><dd>a second folder for the same project (repository), on its own branch (a separate line of changes), so parallel sessions do not collide.</dd></div><div><dt>Dev server</dt><dd>a program that serves your project locally while you work on it, for example Vite.</dd></div><div><dt>Test worker</dt><dd>a process that runs part of a test suite. A suite usually starts several at once.</dd></div><div><dt>Headless browser</dt><dd>a browser without a window that scripts and checks start in the background.</dd></div><div><dt>Port</dt><dd>the number a local server listens on, such as 5173.</dd></div><div><dt>File watcher</dt><dd>the part of a dev server that notices changed files and reloads.</dd></div><div><dt>Integration</dt><dd>merging a finished branch into main after a full check.</dd></div><div><dt>Low-memory warning (event 2004)</dt><dd>the Windows warning &quot;low virtual memory condition&quot; (virtual memory is RAM plus the page file on disk). It names the three programs holding the most memory.</dd></div><div><dt>CLAUDE.md / AGENTS.md</dt><dd>the file of standing instructions your agent reads at the start of every session.</dd></div><div><dt>Skill</dt><dd>a file of instructions the agent follows when a task fits it, or when you type its name, for example /fresh.</dd></div></dl></details>
+    <p>The rules below are what I changed around 13 November, so the drop cannot be traced to a single rule. The skills linked at the top are ready-made instruction files for parts of this work. A skill is a file the agent follows when a task fits it, or when you type its name, for example /fresh.</p>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
     <p class="h2sub">CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at the start of every session. Paste the rules there, or download them.</p>
@@ -165,14 +168,14 @@
           <p class="r">After a branch is merged, stop the dev servers that its worktree started, and no others.</p>
           <p class="tip">A worktree is a second folder for the same project, on its own branch (a separate line of changes). Parallel sessions usually get one each.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Dev servers run as node.exe and keep their memory after the work is merged.</p><p class="num"><b>178 of 304</b>Windows warnings up to 13 November named node.exe among the three largest memory users.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A dev server is a node.exe process (node.exe is the Windows program that runs JavaScript outside a browser), and it keeps its memory until someone stops it, even after the branch it served is merged.</p><p class="num"><b>178 of 304</b>Windows warnings up to 13 November named node.exe among the three largest memory users.</p></div>
       </li>
       <li>
         <div class="what">
           <h3 class="t">Clean up leftovers at the start</h3>
           <p class="r">At the start of a session, look for dev servers and headless browsers that run from a folder which no longer exists, and stop only those.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A server whose folder is gone has nothing left to serve, so stopping it disturbs no other session.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A server whose folder is gone has nothing left to serve but still holds its memory, so stopping it disturbs no other session.</p></div>
       </li>
       <li>
         <div class="what">
@@ -180,7 +183,7 @@
           <p class="r">Give each dev server a fixed port and make it fail instead of moving to another one (in Vite: <code>strictPort</code>).</p>
           <p class="tip">A port is the number a local server listens on, such as 5173.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A server that quietly moves to another port leaves you testing the wrong one, and old servers go unnoticed.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Without a fixed port, a new server quietly starts on the next free port while the old one keeps running, and you may be looking at the old page without noticing.</p></div>
       </li>
       <li>
         <div class="what">
@@ -188,36 +191,38 @@
           <p class="r">Keep the worktree folders of other sessions, and the <code>.claude</code> folder Claude Code keeps in your project, out of the dev server's file watcher (in Vite: <code>server.watch.ignored</code>).</p>
           <p class="tip">The file watcher is the part of a dev server that notices changed files and reloads.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Other sessions' worktrees multiply the files the watcher has to follow, and none of them belong to your page.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Every other session's worktree is a full copy of the project, so the watcher has far more files to follow, and none of them belong to the page the server shows.</p></div>
       </li>
       <li>
         <div class="what">
           <h3 class="t">Run tests in few, separate processes</h3>
           <p class="r">Run tests in separate processes (forks, Vitest's default) rather than threads, with only a few workers. Run tests that need no browser page (DOM) without a DOM environment.</p>
+          <p class="tip">Vitest is a test runner for JavaScript projects. The DOM is the page structure a browser builds. A test that never touches a page does not need a simulated one. Forks run each worker as its own process, threads share one process.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Fewer workers means fewer processes holding memory at once. Forks alone were not measured.</p><p class="num"><b>139 s → 35 s</b>is roughly what the DOM-free change did to one test suite in one project.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Fewer workers means fewer processes holding memory at once.</p><p class="num"><b>139 s → 35 s</b>is roughly what the DOM-free change did to one test suite in one project.</p></div>
       </li>
       <li>
         <div class="what">
           <h3 class="t">Small commit, small test run</h3>
           <p class="r">Let a small commit test only the files it touches (<code>vitest related --run</code>). Run the full check when you integrate.</p>
-          <p class="tip">The full check is the project's whole test, lint and build run. Integrating means merging a finished branch into main after that check.</p>
+          <p class="tip">The full check is the project's whole run of tests, lint (a scan for likely mistakes in the code) and build. Integrating means merging a finished branch into main after that check.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A full suite on every commit starts test workers far more often than needed, and several sessions commit at the same time.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A full test run on every commit starts test workers far more often than needed, and when several sessions commit at the same time those runs stack up.</p></div>
       </li>
       <li>
         <div class="what">
           <h3 class="t">One integration at a time</h3>
           <p class="r">Allow one integration at a time and enforce it with a lock.</p>
+          <p class="tip">A lock makes a second integration wait until the first has finished.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A full check starts many processes, and two at once need memory for both.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A full check starts many processes at once, and two checks running at the same time need the memory for both.</p></div>
       </li>
       <li>
         <div class="what">
           <h3 class="t">Retry a red check once with one worker</h3>
           <p class="r">If a check fails under load, repeat it once with a single worker. If it fails again, the failure counts. If the retry passes, put it into the report as a possible concurrency problem.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Under load a test can fail on timing alone. With a single worker most of that load is gone, so a second red points at the code.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Under load a test can fail on timing alone, for example when it runs out of time because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code itself.</p></div>
       </li>
     </ol>
 
@@ -225,6 +230,7 @@
 
     <details>
       <summary>Claims checked</summary>
+    <p>Each row is something I claim on this page, next to what the logs showed.</p>
     <div class="tw"><table class="wide">
       <thead><tr><th>Claim</th><th>Measured</th></tr></thead>
       <tbody>
@@ -232,7 +238,7 @@
         <tr><td>"I work less, so there is less to crash."</td><td>No. Active sessions per day: 39-98 from 5 to 13 Nov, 85-295 from 22 to 29 Nov.</td></tr>
         <tr><td>"The crashes follow the warnings."</td><td>19 of 20 crash or hang events of the Claude app (Windows events 1000 and 1002) lie within 30 minutes of a warning. Only 16.8 % of all minutes from 30 Oct to 29 Nov are that close to one. That is a match in time, not proof of cause.</td></tr>
         <tr><td>"Leftover dev servers and test workers were the main memory users."</td><td>Until 13 Nov 19:37, <code>node.exe</code> stood in the top three of 304 warnings 420 times (one warning can name several <code>node.exe</code> processes). Afterwards 26 times in 34 warnings. The warning names programs, not whether they were leftovers.</td></tr>
-        <tr><td>"The cleanup freed the memory."</td><td>The session that ran it reported "10.9 GB commit free instead of 2.1 GB, 4 node processes instead of 42" (13 Nov, 19:37). The measurement was not repeated.</td></tr>
+        <tr><td>"The cleanup freed the memory."</td><td>The session that ran it reported "10.9 GB commit free instead of 2.1 GB, 4 node processes instead of 42" (13 Nov, 19:37). Commit is the memory Windows has promised to programs, so "commit free" is how much it can still promise. The measurement was not repeated.</td></tr>
       </tbody>
     </table></div>
     </details>
@@ -277,7 +283,7 @@
         <li>Claude Code itself changed in the same weeks: version 2.1.309 in the crash events until 7 Nov, 2.1.330 now. The official changelog lists memory and crash fixes from 2.1.326 (16 Nov), which is after the drop. The entries for 2.1.300-2.1.322 and 2.1.324 were not read.</li>
         <li>Later peaks came from other work: Unreal (17-18 Nov, up to 10.9 GB), Python scripts (26-27 Nov, up to 32 GB), Firefox and <code>claude.exe</code> itself (up to 4.9 GB).</li>
         <li>Only one setup was measured: one person, one Windows machine, one project at that time.</li>
-        <li>How much any single rule helps was not measured. The rules are what was changed. The table above gives the dates.</li>
+        <li>How much any single rule helps was not measured. The rules are what was changed. The table above gives the dates. Running tests in forks instead of threads was not measured on its own either.</li>
       </ul>
     </details>
 

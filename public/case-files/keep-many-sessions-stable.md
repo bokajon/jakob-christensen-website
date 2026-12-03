@@ -4,33 +4,22 @@ Jakob Christensen · 2026-11-29
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/)
 
-With many agent sessions open at once, the Claude app kept crashing on my Windows computer. The sessions were not the cause. What they left running was.
+With many agent sessions open at once, the Claude app on my Windows computer kept crashing. A session is one conversation with the agent, and I often had several running side by side, each in its own copy of the project (a worktree). The obvious suspect is the number of sessions. The cause was what they left running: on the evening of 13 November a session that cleaned up my computer found 42 Node processes (the programs that run JavaScript tools such as dev servers) before it started and 4 after it had stopped the leftovers.
 
 Rule of thumb: **Crashes came from what sessions left running, not from the sessions.** Dev servers, test workers and browsers that nobody stopped filled up the computer's memory.
 
-Windows low-memory warnings per day are listed in the table under "How the numbers were measured". On the evening of 13 November a cleanup stopped the leftover programs, and the new rules went in.
+Three kinds of program piled up. Dev servers serve your project on your own computer while you work on it, for example Vite, a common JavaScript development tool. Test workers are the processes that each run part of a test suite. Headless browsers are browsers without a window that scripts start in the background. Each of them holds memory until someone stops it, and in my sessions often nobody did.
+
+**Example**
+
+When Windows runs short of memory, it writes a warning to its event log (event 2004, "low virtual memory condition", where virtual memory is the RAM plus the page file on disk). The warning names the three programs holding the most memory. The daily counts of those warnings are listed in the table under "How the numbers were measured". On the evening of 13 November a cleanup stopped the leftover programs, and the new rules went in.
 
 **Key numbers**
 
 - 24 → 2 warnings a day (about), before and after the cleanup. More sessions were active per day afterwards, not fewer.
 - 19 of 20 crashes or hangs of the Claude app came within 30 minutes of a warning. That is a match in time, not proof of cause.
 
-What was left running: dev servers (programs that serve your project locally while you work on it, for example Vite), test workers (processes that each run part of a test suite) and headless browsers (browsers without a window that scripts start in the background).
-
-**Terms**
-
-- *Session*: one conversation with the agent, from your first message until you close it.
-- *Parallel sessions*: several sessions open at the same time, usually each in its own worktree.
-- *Worktree*: a second folder for the same project (repository), on its own branch (a separate line of changes), so parallel sessions do not collide.
-- *Dev server*: a program that serves your project locally while you work on it, for example Vite.
-- *Test worker*: a process that runs part of a test suite. A suite usually starts several at once.
-- *Headless browser*: a browser without a window that scripts and checks start in the background.
-- *Port*: the number a local server listens on, such as 5173.
-- *File watcher*: the part of a dev server that notices changed files and reloads.
-- *Integration*: merging a finished branch into main after a full check.
-- *Low-memory warning (event 2004)*: the Windows warning "low virtual memory condition" (virtual memory is RAM plus the page file on disk). It names the three programs holding the most memory.
-- *CLAUDE.md / AGENTS.md*: the file of standing instructions your agent reads at the start of every session.
-- *Skill*: a file of instructions the agent follows when a task fits it, or when you type its name, for example /fresh.
+The rules below are what I changed around 13 November, so the drop cannot be traced to a single rule. The skills linked at the top are ready-made instruction files for parts of this work. A skill is a file the agent follows when a task fits it, or when you type its name, for example /fresh.
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
@@ -38,45 +27,51 @@ CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at 
 
 1. **Stop your dev servers after the merge.** After a branch is merged, stop the dev servers that its worktree started, and no others.
 
-   Why: Dev servers run as node.exe and keep their memory after the work is merged. 178 of 304 Windows warnings up to 13 November named node.exe among the three largest memory users.
+   Why: A dev server is a node.exe process (node.exe is the Windows program that runs JavaScript outside a browser), and it keeps its memory until someone stops it, even after the branch it served is merged. 178 of 304 Windows warnings up to 13 November named node.exe among the three largest memory users.
 
    Note: A worktree is a second folder for the same project, on its own branch (a separate line of changes). Parallel sessions usually get one each.
 
 2. **Clean up leftovers at the start.** At the start of a session, look for dev servers and headless browsers that run from a folder which no longer exists, and stop only those.
 
-   Why: A server whose folder is gone has nothing left to serve, so stopping it disturbs no other session.
+   Why: A server whose folder is gone has nothing left to serve but still holds its memory, so stopping it disturbs no other session.
 
 3. **Give each dev server a fixed port.** Give each dev server a fixed port and make it fail instead of moving to another one (in Vite: `strictPort`).
 
-   Why: A server that quietly moves to another port leaves you testing the wrong one, and old servers go unnoticed.
+   Why: Without a fixed port, a new server quietly starts on the next free port while the old one keeps running, and you may be looking at the old page without noticing.
 
    Note: A port is the number a local server listens on, such as 5173.
 
 4. **Keep other sessions' folders out of the file watcher.** Keep the worktree folders of other sessions, and the `.claude` folder Claude Code keeps in your project, out of the dev server's file watcher (in Vite: `server.watch.ignored`).
 
-   Why: Other sessions' worktrees multiply the files the watcher has to follow, and none of them belong to your page.
+   Why: Every other session's worktree is a full copy of the project, so the watcher has far more files to follow, and none of them belong to the page the server shows.
 
    Note: The file watcher is the part of a dev server that notices changed files and reloads.
 
 5. **Run tests in few, separate processes.** Run tests in separate processes (forks, Vitest's default) rather than threads, with only a few workers. Run tests that need no browser page (DOM) without a DOM environment.
 
-   Why: Fewer workers means fewer processes holding memory at once. Forks alone were not measured. 139 s → 35 s is roughly what the DOM-free change did to one test suite in one project.
+   Why: Fewer workers means fewer processes holding memory at once. 139 s → 35 s is roughly what the DOM-free change did to one test suite in one project.
+
+   Note: Vitest is a test runner for JavaScript projects. The DOM is the page structure a browser builds. A test that never touches a page does not need a simulated one. Forks run each worker as its own process, threads share one process.
 
 6. **Small commit, small test run.** Let a small commit test only the files it touches (`vitest related --run`). Run the full check when you integrate.
 
-   Why: A full suite on every commit starts test workers far more often than needed, and several sessions commit at the same time.
+   Why: A full test run on every commit starts test workers far more often than needed, and when several sessions commit at the same time those runs stack up.
 
-   Note: The full check is the project's whole test, lint and build run. Integrating means merging a finished branch into main after that check.
+   Note: The full check is the project's whole run of tests, lint (a scan for likely mistakes in the code) and build. Integrating means merging a finished branch into main after that check.
 
 7. **One integration at a time.** Allow one integration at a time and enforce it with a lock.
 
-   Why: A full check starts many processes, and two at once need memory for both.
+   Note: A lock makes a second integration wait until the first has finished.
+
+   Why: A full check starts many processes at once, and two checks running at the same time need the memory for both.
 
 8. **Retry a red check once with one worker.** If a check fails under load, repeat it once with a single worker. If it fails again, the failure counts. If the retry passes, put it into the report as a possible concurrency problem.
 
-   Why: Under load a test can fail on timing alone. With a single worker most of that load is gone, so a second red points at the code.
+   Why: Under load a test can fail on timing alone, for example when it runs out of time because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code itself.
 
 ## Claims checked
+
+Each row is something I claim on this page, next to what the logs showed.
 
 | Claim | Measured |
 | --- | --- |
@@ -84,7 +79,7 @@ CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at 
 | "I work less, so there is less to crash." | No. Active sessions per day: 39-98 from 5 to 13 Nov, 85-295 from 22 to 29 Nov. |
 | "The crashes follow the warnings." | 19 of 20 crash or hang events of the Claude app (Windows events 1000 and 1002) lie within 30 minutes of a warning. Only 16.8 % of all minutes from 30 Oct to 29 Nov are that close to one. That is a match in time, not proof of cause. |
 | "Leftover dev servers and test workers were the main memory users." | Until 13 Nov 19:37, `node.exe` stood in the top three of 304 warnings 420 times (one warning can name several `node.exe` processes). Afterwards 26 times in 34 warnings. The warning names programs, not whether they were leftovers. |
-| "The cleanup freed the memory." | The session that ran it reported "10.9 GB commit free instead of 2.1 GB, 4 node processes instead of 42" (13 Nov, 19:37). The measurement was not repeated. |
+| "The cleanup freed the memory." | The session that ran it reported "10.9 GB commit free instead of 2.1 GB, 4 node processes instead of 42" (13 Nov, 19:37). Commit is the memory Windows has promised to programs, so "commit free" is how much it can still promise. The measurement was not repeated. |
 
 ## How the numbers were measured
 
@@ -176,7 +171,7 @@ The counts are a snapshot of 2026-11-29. Session numbers come from local transcr
 - Claude Code itself changed in the same weeks: version 2.1.309 in the crash events until 7 Nov, 2.1.330 now. The official changelog lists memory and crash fixes from 2.1.326 (16 Nov), which is after the drop. The entries for 2.1.300-2.1.322 and 2.1.324 were not read.
 - Later peaks came from other work: Unreal (17-18 Nov, up to 10.9 GB), Python scripts (26-27 Nov, up to 32 GB), Firefox and `claude.exe` itself (up to 4.9 GB).
 - Only one setup was measured: one person, one Windows machine, one project at that time.
-- How much any single rule helps was not measured. The rules are what was changed. The table above gives the dates.
+- How much any single rule helps was not measured. The rules are what was changed. The table above gives the dates. Running tests in forks instead of threads was not measured on its own either.
 
 ## Sources
 
