@@ -137,53 +137,53 @@
     <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-11-29">2026-11-29</time></p>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/strays/">/strays</a>, <a href="/skills/am-i-done/">/am-i-done</a>, <a href="/skills/case-closed/">/case-closed</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/lanes/">/lanes</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/tidy-sessions/">/tidy-sessions</a>, <a href="/skills/attic/">/attic</a></p>
 
-    <p class="lede">Archiving a chat does not mean its work has landed. Landed means merged into the main branch, the line of the project that everything else builds on. These rules make an agent finish all of it before it says "done".</p>
+    <p class="lede">Archiving a chat does not mean its work has landed. I learned this from an agent that told me its work was merged and then deleted its work folder. The check was still running, and the commit it had reported did not exist. The branch was still there, so nothing was lost. After that I counted what else was lying around in my repositories.</p>
+    <p>By landed I mean merged into main, the branch of the project that everything else builds on. Until then the work sits on a side branch, and closing the chat is the easiest way to forget it. The rules below make an agent finish all of it before it says "done". The habits after them are the part only you can do.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Done means committed, merged, pushed and nothing waiting.<small>All four count. An agent that says "done" after the first one leaves the rest for you to find later.</small></p>
 
     <figure class="figbox">
-      <p class="figt">The four checks, in plain words</p>
-      <p class="figs">You can ask your agent about each one. For each there is a skill that does the work for you.</p>
+      <p class="figt">Four questions to ask before you close a chat</p>
+      <p class="figs">You can ask your agent each of them in plain words. For each there is also a skill, a ready-made instruction file your agent follows when you type its name, that does the asking for you.</p>
       <div class="fixes">
         <section class="fix">
           <h3><span class="n">1</span>Committed?</h3>
-          <p>A commit is a saved snapshot of your changes in git, the tool that keeps the project's history.</p>
+          <p>A commit is a saved snapshot of your changes in git, the tool that keeps the project's history. Until then, the changes are only files on disk.</p>
           <p class="ask">Ask: "Is anything still not committed?"</p>
-          <p>Ask in the chat that did the work: a chat in another folder cannot see it.</p>
+          <p>Ask in the chat that did the work, because a chat in another folder cannot see its changes.</p>
           <p class="skill"><a href="/skills/case-closed/">/case-closed</a></p>
         </section>
         <section class="fix">
           <h3><span class="n">2</span>Merged into main?</h3>
-          <p>Agents work on a branch, a separate line of changes. Merging brings it into main.</p>
+          <p>Agents usually work on a branch, a separate line of changes, so they do not get in each other's way. Merging brings that branch back into main, the project's main line (also called the default branch).</p>
           <p class="ask">Ask: "Is all of this work in main?"</p>
-          <p>If not, have the agent merge it before it removes any extra work folder (a worktree).</p>
+          <p>If not, have the agent merge it before it deletes its extra work folder (a worktree).</p>
           <p class="skill"><a href="/skills/lanes/">/lanes</a></p>
         </section>
         <section class="fix">
           <h3><span class="n">3</span>Pushed?</h3>
-          <p>Pushing sends your commits to the remote, the server copy, for example on GitHub.</p>
+          <p>Pushing sends your commits to the remote, the copy on a server such as GitHub. Until then they exist on your computer only.</p>
           <p class="ask">Ask: "Is anything saved only on my computer?"</p>
-          <p>Whatever is not pushed is missing from the server copy.</p>
           <p class="skill"><a href="/skills/strays/">/strays</a></p>
         </section>
         <section class="fix">
           <h3><span class="n">4</span>Nothing waiting?</h3>
-          <p>No open question, no command still running, no folder left behind.</p>
+          <p>No open question, no command still running in the background, no folder left behind.</p>
           <p class="ask">Ask: "Are you still waiting for me or for a running job?"</p>
-          <p>Look for leftover work folders too.</p>
+          <p>In a list of chats, one that waits for your answer looks just like one that is finished.</p>
           <p class="skill"><a href="/skills/am-i-done/">/am-i-done</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/tidy-sessions/">/tidy-sessions</a>, <a href="/skills/attic/">/attic</a></p>
         </section>
       </div>
     </figure>
+    <p>When I counted my 14 repositories on 1 December, this was still open:</p>
     <ul class="tiles">
-      <li><b>61</b><span>branches in my repositories were not merged into the default branch (usually main).</span></li>
-      <li><b>132</b><span>extra work folders (worktrees) were still there, 20 of them with uncommitted changes.</span></li>
-      <li><b>112</b><span>commits existed on one machine only, as far as my last sync with the server showed.</span></li>
+      <li><b>61</b><span>branches had not been merged into main.</span></li>
+      <li><b>132</b><span>extra work folders (worktrees) were still there, 20 of them with changes nobody had committed.</span></li>
+      <li><b>112</b><span>commits existed only on my computer.</span></li>
     </ul>
-    <p class="cap">Counted in my 14 repositories on 1 December 2026. The numbers show how much was open at once, work in progress included, not how much was forgotten.</p>
-    <details class="terms"><summary>Terms (12)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Commit</dt><dd>a saved snapshot of your changes in git. Uncommitted work is not saved there yet.</dd></div><div><dt>Merge</dt><dd>bring a branch's commits into another branch, here the default branch (usually main).</dd></div><div><dt>Push</dt><dd>send your local commits to the remote (the server copy, for example on GitHub).</dd></div><div><dt>Check</dt><dd>the project's test, lint and build run.</dd></div><div><dt>Background job</dt><dd>a command that keeps running after the agent has replied.</dd></div><div><dt>Worktree</dt><dd>a second folder for the same project (repository), on its own branch (a separate line of changes), so parallel sessions do not collide.</dd></div><div><dt>Squash merge</dt><dd>a merge that turns the whole branch into one new commit, so git no longer sees the branch as merged.</dd></div><div><dt>Handoff note</dt><dd>a note the session leaves for the next one.</dd></div><div><dt>Stop hook</dt><dd>a script Claude Code runs each time the agent finishes responding.</dd></div><div><dt>CLAUDE.md / AGENTS.md</dt><dd>the file of standing instructions your agent reads at the start of every session.</dd></div><div><dt>Skill</dt><dd>a file of instructions the agent follows when a task fits it, or when you type its name, for example /fresh.</dd></div></dl></details>
+    <p class="cap">Not all of this was forgotten. Some of it was work in progress, some was on purpose. But a list of branches does not tell you which is which, and that is why the agent should finish its part before it says done.</p>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
-    <p class="h2sub">CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at the start of every session. Paste the rules there, or download them.</p>
+    <p class="h2sub">These rules are written for your agent, not for you, which is why they read like orders. Paste them into CLAUDE.md or AGENTS.md, the file of standing instructions your agent reads at the start of every session, or download them.</p>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
       <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
@@ -194,46 +194,45 @@
           <h3 class="t">Merge before you say done</h3>
           <p class="r">Commit your own finished work and merge it into the default branch before you report a session as done. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A branch that is not merged is easy to forget once the chat is closed. Of the 61 branches I counted outside the default branch, some were still in progress.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Once the chat is closed, nobody remembers the branch. An unmerged branch then looks the same whether it is still in progress or simply forgotten.</p></div>
       </li>
       <li>
         <div class="what">
           <h3 class="t">Never say done while something is open</h3>
           <p class="r">Never report "done" while a check is red, a question is open, work is uncommitted, or a background job still runs. A job counts as finished only when its own output shows it ended. If something is still open, end with what it waits for.</p>
-          <p class="tip">A check is the project's test, lint and build run. A background job is a command that keeps running after the agent has replied.</p>
+          <p class="tip">A check here means the project's tests, lint and build. A background job is a command that keeps running after the agent has replied, such as a long test run.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>"Done" reads like permission to close the chat. Whatever is still open then has nobody watching it.</p></div>
+        <div class="why"><p class="lab">Why</p><p>"Done" reads like permission to close the chat. If something is still running at that moment, nobody is watching it anymore.</p></div>
       </li>
       <li>
         <div class="what">
           <h3 class="t">Check the branch before you remove its worktree</h3>
-          <p class="tip">In plain words: the agent proves that the branch's changes are in main before it deletes the work folder. The commands below are for the agent.</p>
+          <p class="tip">In short: before the agent deletes a work folder, it proves that the folder's branch is already in main. The commands are for the agent. The second one is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged.</p>
           <p class="r">Remove a worktree only after its branch is in main: <code>git merge-base --is-ancestor &lt;branch&gt; main</code> succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, the branch is in main when <code>git merge-tree --write-tree main &lt;branch&gt;</code> prints the same id as <code>git rev-parse main^{tree}</code>. Delete the branch with <code>git branch -d</code>. Use <code>-D</code> only after that second check.</p>
-          <p class="tip">A worktree is a second folder for the same project, on its own branch. A squash merge turns the whole branch into one new commit, so git no longer sees the branch as merged.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A worktree is the easiest place to finish a branch from. Once it is gone, an unmerged branch is only a name in a list.</p></div>
+        <div class="why"><p class="lab">Why</p><p>The work folder is the easiest place to finish a branch from, because everything the agent was working on is still there. Once the folder is gone, an unmerged branch is only a name in a list.</p></div>
       </li>
       <li>
         <div class="what">
           <h3 class="t">Close with a report that can be checked</h3>
           <p class="r">End with a short report: what is not pushed, what is not deployed (not live yet), and for each finished step the command you ran and its result, one line each.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The report shows what is left without reading the chat again, and a command with its result can be checked.</p></div>
+        <div class="why"><p class="lab">Why</p><p>With a report like that you see what is left without scrolling through the whole chat, and you can rerun any command to check what the agent claims.</p></div>
       </li>
       <li>
         <div class="what">
           <h3 class="t">Name every open branch in the handoff note</h3>
           <p class="r">A handoff note names every open branch and what it is missing from main.</p>
-          <p class="tip">A handoff note is the note a session leaves for the next one.</p>
+          <p class="tip">A handoff note is what a session leaves for the next one, so the next one can continue without reading the old chat.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The next session does not see this conversation. What the note leaves out, it has to find out by itself.</p></div>
+        <div class="why"><p class="lab">Why</p><p>The next session has not seen this conversation. Whatever the note leaves out, it has to dig up again on its own.</p></div>
       </li>
       <li>
         <div class="what">
           <h3 class="t">Write down what you put off</h3>
           <p class="r">Write every step you put off into a to-do file in the repository, in the same turn (one reply of the agent).</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A step that stands only in a chat is out of sight once the chat is closed. A file in the repository is there for the next session.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A step that exists only in a chat disappears when the chat is closed. A file in the repository is still there when the next session starts.</p></div>
       </li>
     </ol>
 
@@ -245,7 +244,7 @@
           <p class="r">Before you close a chat, run /am-i-done.</p>
           <p class="skill">Skill: <a href="/skills/am-i-done/">/am-i-done</a> checks whether the whole task is finished and lists what is still open.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A closed chat takes its open points out of sight, and checking before you close is cheaper than finding them later.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Closing a chat takes its open points out of sight, and asking before you close is cheaper than finding them later.</p></div>
       </li>
       <li>
         <div class="what">
@@ -253,15 +252,15 @@
           <p class="r">Push your local commits regularly, for example with /strays.</p>
           <p class="skill">Skill: <a href="/skills/strays/">/strays</a> finds work that is only on your computer and pushes it safely.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A commit that was never pushed exists on one machine only.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A commit that was never pushed exists on one machine only. If that machine breaks, the work is gone with it.</p></div>
       </li>
       <li>
         <div class="what">
           <h3 class="t">Let a hook catch a false "done"</h3>
           <p class="r">Ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs.</p>
-          <p class="tip">A Stop hook is a script Claude Code runs each time the agent finishes responding. The chapter "Why a hook" further down has what to watch out for.</p>
+          <p class="tip">A Stop hook is a small script Claude Code runs every time the agent finishes a reply. "Why a hook" further down lists what to watch out for when you set one up.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A line in CLAUDE.md is a request. A hook is a script that runs every time.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time.</p></div>
       </li>
     </ol>
 
@@ -312,6 +311,7 @@
       <h3>Method and limitations</h3>
       <ul class="open">
         <li>No <code>git fetch</code> was run, so "on no remote" is relative to the remote state at my last fetch. Some of the 112 commits may already be pushed.</li>
+        <li>79 of the 112 commits are in one repository I deliberately do not push.</li>
         <li>A branch counts as unmerged against the local default branch only. A branch landed by squash or cherry-pick can still show as unmerged.</li>
         <li>The 61 branches and 132 worktrees include work in progress that is not meant to be finished yet. They show how much is open at once, not how much was forgotten.</li>
         <li>A session counts as "done" when "Fertig." or "Done." stands as its own paragraph in its last message. That is my own closing word, not something Claude Code records.</li>

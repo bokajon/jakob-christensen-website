@@ -4,98 +4,87 @@ Jakob Christensen · 2026-11-29
 
 **Relevant skills:** [/strays](https://jakobchristensen.com/skills/strays/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/case-closed](https://jakobchristensen.com/skills/case-closed/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/lanes](https://jakobchristensen.com/skills/lanes/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/), [/attic](https://jakobchristensen.com/skills/attic/)
 
-Archiving a chat does not mean its work has landed. Landed means merged into the main branch, the line of the project that everything else builds on. These rules make an agent finish all of it before it says "done".
+Archiving a chat does not mean its work has landed. I learned this from an agent that told me its work was merged and then deleted its work folder. The check was still running, and the commit it had reported did not exist. The branch was still there, so nothing was lost. After that I counted what else was lying around in my repositories.
+
+By landed I mean merged into main, the branch of the project that everything else builds on. Until then the work sits on a side branch, and closing the chat is the easiest way to forget it. The rules below make an agent finish all of it before it says "done". The habits after them are the part only you can do.
 
 Rule of thumb: **Done means committed, merged, pushed and nothing waiting.** All four count. An agent that says "done" after the first one leaves the rest for you to find later.
 
-**The four checks, in plain words**
+**Four questions to ask before you close a chat**
 
-You can ask your agent about each one. For each there is a skill that does the work for you.
+You can ask your agent each of them in plain words. For each there is also a skill, a ready-made instruction file your agent follows when you type its name, that does the asking for you.
 
-**1. Committed?** A commit is a saved snapshot of your changes in git, the tool that keeps the project's history. Ask: "Is anything still not committed?" Ask in the chat that did the work: a chat in another folder cannot see it. Skills: [/case-closed](https://jakobchristensen.com/skills/case-closed/)
+**1. Committed?** A commit is a saved snapshot of your changes in git, the tool that keeps the project's history. Until then, the changes are only files on disk. Ask: "Is anything still not committed?" Ask in the chat that did the work, because a chat in another folder cannot see its changes. Skills: [/case-closed](https://jakobchristensen.com/skills/case-closed/)
 
-**2. Merged into main?** Agents work on a branch, a separate line of changes. Merging brings it into main. Ask: "Is all of this work in main?" If not, have the agent merge it before it removes any extra work folder (a worktree). Skills: [/lanes](https://jakobchristensen.com/skills/lanes/)
+**2. Merged into main?** Agents usually work on a branch, a separate line of changes, so they do not get in each other's way. Merging brings that branch back into main, the project's main line (also called the default branch). Ask: "Is all of this work in main?" If not, have the agent merge it before it deletes its extra work folder (a worktree). Skills: [/lanes](https://jakobchristensen.com/skills/lanes/)
 
-**3. Pushed?** Pushing sends your commits to the remote, the server copy, for example on GitHub. Ask: "Is anything saved only on my computer?" Whatever is not pushed is missing from the server copy. Skills: [/strays](https://jakobchristensen.com/skills/strays/)
+**3. Pushed?** Pushing sends your commits to the remote, the copy on a server such as GitHub. Until then they exist on your computer only. Ask: "Is anything saved only on my computer?" Skills: [/strays](https://jakobchristensen.com/skills/strays/)
 
-**4. Nothing waiting?** No open question, no command still running, no folder left behind. Ask: "Are you still waiting for me or for a running job?" Look for leftover work folders too. Skills: [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/), [/attic](https://jakobchristensen.com/skills/attic/)
+**4. Nothing waiting?** No open question, no command still running in the background, no folder left behind. Ask: "Are you still waiting for me or for a running job?" In a list of chats, one that waits for your answer looks just like one that is finished. Skills: [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/), [/attic](https://jakobchristensen.com/skills/attic/)
 
 **Key numbers**
 
-- 61 branches in my repositories were not merged into the default branch (usually main).
-- 132 extra work folders (worktrees) were still there, 20 of them with uncommitted changes.
-- 112 commits existed on one machine only, as far as my last sync with the server showed.
+When I counted my 14 repositories on 1 December, this was still open:
 
-Counted in my 14 repositories on 1 December 2026. The numbers show how much was open at once, work in progress included, not how much was forgotten.
+- 61 branches had not been merged into main.
+- 132 extra work folders (worktrees) were still there, 20 of them with changes nobody had committed.
+- 112 commits existed only on my computer.
 
-**Terms**
-
-- *Session*: one conversation with the agent, from your first message until you close it.
-- *Commit*: a saved snapshot of your changes in git. Uncommitted work is not saved there yet.
-- *Merge*: bring a branch's commits into another branch, here the default branch (usually main).
-- *Push*: send your local commits to the remote (the server copy, for example on GitHub).
-- *Check*: the project's test, lint and build run.
-- *Background job*: a command that keeps running after the agent has replied.
-- *Worktree*: a second folder for the same project (repository), on its own branch (a separate line of changes), so parallel sessions do not collide.
-- *Squash merge*: a merge that turns the whole branch into one new commit, so git no longer sees the branch as merged.
-- *Handoff note*: a note the session leaves for the next one.
-- *Stop hook*: a script Claude Code runs each time the agent finishes responding.
-- *CLAUDE.md / AGENTS.md*: the file of standing instructions your agent reads at the start of every session.
-- *Skill*: a file of instructions the agent follows when a task fits it, or when you type its name, for example /fresh.
+Not all of this was forgotten. Some of it was work in progress, some was on purpose. But a list of branches does not tell you which is which, and that is why the agent should finish its part before it says done.
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
-CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at the start of every session. Paste the rules there, or download them.
+These rules are written for your agent, not for you, which is why they read like orders. Paste them into CLAUDE.md or AGENTS.md, the file of standing instructions your agent reads at the start of every session, or download them.
 
 1. **Merge before you say done.** Commit your own finished work and merge it into the default branch before you report a session as done. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.
 
-   Why: A branch that is not merged is easy to forget once the chat is closed. Of the 61 branches I counted outside the default branch, some were still in progress.
+   Why: Once the chat is closed, nobody remembers the branch. An unmerged branch then looks the same whether it is still in progress or simply forgotten.
 
 2. **Never say done while something is open.** Never report "done" while a check is red, a question is open, work is uncommitted, or a background job still runs. A job counts as finished only when its own output shows it ended. If something is still open, end with what it waits for.
 
-   Why: "Done" reads like permission to close the chat. Whatever is still open then has nobody watching it.
+   Why: "Done" reads like permission to close the chat. If something is still running at that moment, nobody is watching it anymore.
 
-   Note: A check is the project's test, lint and build run. A background job is a command that keeps running after the agent has replied.
+   Note: A check here means the project's tests, lint and build. A background job is a command that keeps running after the agent has replied, such as a long test run.
 
 3. **Check the branch before you remove its worktree.** Remove a worktree only after its branch is in main: `git merge-base --is-ancestor <branch> main` succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, the branch is in main when `git merge-tree --write-tree main <branch>` prints the same id as `git rev-parse main^{tree}`. Delete the branch with `git branch -d`. Use `-D` only after that second check.
 
-   Why: A worktree is the easiest place to finish a branch from. Once it is gone, an unmerged branch is only a name in a list.
+   Why: The work folder is the easiest place to finish a branch from, because everything the agent was working on is still there. Once the folder is gone, an unmerged branch is only a name in a list.
 
-   Note: In plain words: the agent proves that the branch's changes are in main before it deletes the work folder. The commands below are for the agent.
+   Note: In short: before the agent deletes a work folder, it proves that the folder's branch is already in main. The commands are for the agent. The second one is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged.
 
 4. **Close with a report that can be checked.** End with a short report: what is not pushed, what is not deployed (not live yet), and for each finished step the command you ran and its result, one line each.
 
-   Why: The report shows what is left without reading the chat again, and a command with its result can be checked.
+   Why: With a report like that you see what is left without scrolling through the whole chat, and you can rerun any command to check what the agent claims.
 
 5. **Name every open branch in the handoff note.** A handoff note names every open branch and what it is missing from main.
 
-   Why: The next session does not see this conversation. What the note leaves out, it has to find out by itself.
+   Why: The next session has not seen this conversation. Whatever the note leaves out, it has to dig up again on its own.
 
-   Note: A handoff note is the note a session leaves for the next one.
+   Note: A handoff note is what a session leaves for the next one, so the next one can continue without reading the old chat.
 
 6. **Write down what you put off.** Write every step you put off into a to-do file in the repository, in the same turn (one reply of the agent).
 
-   Why: A step that stands only in a chat is out of sight once the chat is closed. A file in the repository is there for the next session.
+   Why: A step that exists only in a chat disappears when the chat is closed. A file in the repository is still there when the next session starts.
 
 ## Habits for you (an agent cannot do these)
 
 1. **Ask before you close.** Before you close a chat, run /am-i-done.
 
-   Why: A closed chat takes its open points out of sight, and checking before you close is cheaper than finding them later.
+   Why: Closing a chat takes its open points out of sight, and asking before you close is cheaper than finding them later.
 
    Skill: [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) checks whether the whole task is finished and lists what is still open.
 
 2. **Push regularly.** Push your local commits regularly, for example with /strays.
 
-   Why: A commit that was never pushed exists on one machine only.
+   Why: A commit that was never pushed exists on one machine only. If that machine breaks, the work is gone with it.
 
    Skill: [/strays](https://jakobchristensen.com/skills/strays/) finds work that is only on your computer and pushes it safely.
 
 3. **Let a hook catch a false "done".** Ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs.
 
-   Why: A line in CLAUDE.md is a request. A hook is a script that runs every time.
+   Why: A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time.
 
-   Note: A Stop hook is a script Claude Code runs each time the agent finishes responding. The chapter "Why a hook" further down has what to watch out for.
+   Note: A Stop hook is a small script Claude Code runs every time the agent finishes a reply. "Why a hook" further down lists what to watch out for when you set one up.
 
 ## Why a hook
 
@@ -139,6 +128,7 @@ The counts are a snapshot of 2026-12-01, taken read-only. The session numbers co
 ### Method and limitations
 
 - No `git fetch` was run, so "on no remote" is relative to the remote state at my last fetch. Some of the 112 commits may already be pushed.
+- 79 of the 112 commits are in one repository I deliberately do not push.
 - A branch counts as unmerged against the local default branch only. A branch landed by squash or cherry-pick can still show as unmerged.
 - The 61 branches and 132 worktrees include work in progress that is not meant to be finished yet. They show how much is open at once, not how much was forgotten.
 - A session counts as "done" when "Fertig." or "Done." stands as its own paragraph in its last message. That is my own closing word, not something Claude Code records.
