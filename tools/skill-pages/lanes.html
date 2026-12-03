@@ -1,4 +1,4 @@
 <p>Agent sessions that change one git repository at the same time overwrite each other's work, causing lost changes and broken builds.</p>
-<p><strong>This skill gives every agent session its own worktree and branch, keeps the main checkout clean and lands finished work there one branch at a time.</strong></p>
-<p>A bundled script moves the main branch only when the project's full check on the merged result is green. Uncommitted work of other sessions stays untouched.</p>
+<p><strong>This skill gives every agent session its own copy of the project folder (a git worktree) and its own branch, keeps the main folder clean and merges finished work into the main branch one branch at a time.</strong></p>
+<p>A bundled script first runs your project's full check (tests and build) on the merged result and moves the main branch forward only when it is green. Uncommitted work of other sessions stays untouched.</p>
 <p>The script needs Windows PowerShell and git, and is set up only after your yes. Start it with <code>/lanes</code>. Unzip it into your skills folder.</p>
