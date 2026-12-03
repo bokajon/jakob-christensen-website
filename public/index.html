@@ -492,9 +492,9 @@
               <summary class="skill-head">
                 <h4><span class="fav fav-diamond" role="img" aria-label="Jakob's favorite for Claude Code Desktop" title="Jakob's favorite for Claude Code Desktop"></span>/cleanup-crew</h4>
                 <a class="download" href="agent-skills/cleanup-crew.zip" download="cleanup-crew.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
-                <span class="skill-sum"><span class="crew-pill">6 skills in 1</span>Calls six skills in a fixed order, bundles their questions</span>
+                <span class="skill-sum"><span class="crew-pill">6 skills in 1</span>Tidies up after agent work in one run: six skills, one round of questions</span>
               </summary>
-              <p class="skill-desc"><strong>Tidies up after agent work: pushes forgotten commits, archives finished sessions, removes merged branches and collects your sessions' open questions.</strong></p>
+              <p class="skill-desc"><strong>Pushes forgotten commits, archives finished sessions, removes merged branches and gathers the open questions of your sessions, all in one run.</strong></p>
               <p class="skill-desc">It reads everything first and asks all its questions in one round. Type the words "show only" after the command, as in <code>/cleanup-crew show only</code>, for a practice run: it lists what it would push, archive or remove and changes nothing.</p>
               <p class="skill-desc">In this order:</p><ol class="crew-run"><li><a href="/skills/strays/">/strays</a></li><li><a href="/skills/attic/">/attic</a></li><li><a href="/skills/tidy-sessions/">/tidy-sessions</a></li><li><a href="/skills/tidy-worktrees/">/tidy-worktrees</a></li><li><a href="/skills/tidy-worktrees/">/tidy-worktrees</a> again</li><li><a href="/skills/cold-case/">/cold-case</a></li><li><a href="/skills/case-closed/">/case-closed</a></li><li><a href="/skills/attic/">/attic</a> again</li></ol>
               <p class="skill-desc">Steps marked "again" run a second time for sessions the earlier steps just finished. Only for the Claude desktop app (Code tab). The ZIP holds this skill and the six it calls. Start it with <code>/cleanup-crew</code>.</p>
@@ -532,7 +532,7 @@
               <summary class="skill-head">
                 <h4><span class="fav fav-dot" role="img" aria-label="Jakob's favorite for any coding agent" title="Jakob's favorite for any coding agent"></span>/tidy-worktrees</h4>
                 <a class="download" href="agent-skills/tidy-worktrees/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
-                <span class="skill-sum">Removes worktrees and branches that have landed, keeps the rest</span>
+                <span class="skill-sum">Removes worktrees and branches whose work is already merged, keeps the rest</span>
               </summary>
               <p class="skill-desc"><strong>Removes a git worktree (an extra working folder of a repository) or a branch only when all its commits are already in the default branch (the main line of the repository, often called main) and nothing is left uncommitted.</strong></p>
               <p class="skill-desc">So every removal is safe, because the work is saved in the default branch. It keeps locked worktrees (ones git protects from removal), the worktree you are in, and worktrees holding local files git ignores, such as notes or a .env file. It never pushes and never forces a removal.</p>
