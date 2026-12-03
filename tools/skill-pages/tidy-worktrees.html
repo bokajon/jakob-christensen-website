@@ -1,4 +1,4 @@
-<p>Old worktrees (extra working folders of a git repository) and branches pile up, and it is hard to tell which ones are safe to delete.</p>
-<p><strong>This skill removes a worktree or branch only when all its commits are already in the default branch and the worktree has no uncommitted changes, and keeps everything else.</strong></p>
-<p>It never pushes or forces a removal, and leaves locked worktrees and the one you are in alone. A worktree that holds local files git ignores, such as notes or a .env settings file, is kept too. Build and dependency folders do not count.</p>
-<p>Start it with <code>/tidy-worktrees</code>. It then removes the safe ones without asking. Ask which worktrees would be removed to see the list first. It needs git 2.31 or newer.</p>
+<p>Old worktrees (extra working folders of a git repository) and branches pile up, and it is hard to tell which of them are safe to delete.</p>
+<p><strong>This skill removes a worktree or branch only when all its commits are already in the default branch and the worktree has no uncommitted changes. Everything else stays.</strong></p>
+<p>It never pushes and never forces a removal. It also leaves locked worktrees and the one you are working in alone. A worktree that holds local files git ignores, such as notes or a .env settings file, is kept too, because those files exist nowhere else. Build and dependency folders do not count.</p>
+<p>Start it with <code>/tidy-worktrees</code>. It then removes the safe ones without asking. If you want to see the list first, ask which worktrees it would remove. It needs git 2.31 or newer.</p>
