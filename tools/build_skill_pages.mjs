@@ -175,6 +175,8 @@ out(
 console.log(`${skills.length} skills, homepage links added: ${added}`);
 
 // Card text rule (CLAUDE.md, Jakob 2026-12-02): the first paragraph is bold and says what the skill
+// (Since 2026-12-03 it is a full sentence with a subject, not "starts with a verb". Not checked here:
+// a leading verb ("Weighs") and a plural noun ("Agents") look the same to a script.)
 // does in other words than the summary line right above it; the card holds 45-120 words (upper limit raised from 85 on 2026-12-03, Jakob: "lieber etwas länger falls es sonst unverständlich ist").
 // Limits measured 2026-12-03: the live cards share at most 4 words with their summary line,
 // the version that repeated it (eb9b154) shared 5-8.
