@@ -4,21 +4,15 @@ Jakob Christensen · 2026-11-29
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/cold-case](https://jakobchristensen.com/skills/cold-case/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/)
 
-Most session time goes to two things: the agent working, and the agent waiting for you. I measured both across 2,659 of my sessions. They came out almost equal.
+A session can feel slow for two reasons: the agent is busy working, or the agent is waiting for you to answer. I measured both across 2,659 of my own sessions, and they came out almost equal. That is why the rules below go after both. Some make the agent's work shorter, and some make it wait for you less often.
+
+A session is one conversation with the agent, from your first message until you close it. It is made of back-and-forths: you send a message, the agent works, and it replies. Here is how the time adds up.
 
 Rule of thumb: **Session time ≈ back-and-forths × (agent time + your reply time).** One back-and-forth: you send a message, the agent works, it replies. Commands run inside the agent time.
 
-Where the session time went: the agent was working in 52 % of it (367 h of 703 h), and it was waiting for my reply in 48 %. The same commit, two ways to test it: the related tests typically took 24 s, the full check 62 s. The full check is the project's whole test, lint and build run. Related tests are only the tests that cover the changed files.
+Where the session time went: the agent was working in 52 % of it (367 h of 703 h), and it was waiting for my reply in 48 %.
 
-**Terms**
-
-- *Session*: one conversation with the agent, from your first message until you close it.
-- *Back-and-forth*: you send a message, the agent works, it replies.
-- *Check*: the project's test, lint and build run.
-- *Background command*: a command that runs on its own while the session waits for its notification.
-- *Worktree*: a second folder for the same project (repository), on its own branch (a separate line of changes), so parallel sessions do not collide.
-- *CLAUDE.md / AGENTS.md*: the file of standing instructions your agent reads at the start of every session.
-- *Skill*: a file of instructions the agent follows when a task fits it, or when you type its name, for example /fresh.
+Speed rules mostly come down to cutting the checks. A check runs the project's tests, its lint (an automatic scan for style and coding errors) and its build. The agent often needs only the related tests, which are the tests that cover the changed files. Typically the related tests took 24 s and the full check 62 s. These were different changes, so the gap is not a saving per change, but it shows how much a check can cost.
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
@@ -26,49 +20,53 @@ CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at 
 
 1. **Test only what changed.** Before a commit, run only the tests that cover the changed files (for example `vitest related --run <files>`), and the full check once, before merging.
 
-   Why: The commit has to wait until the tests are through, so the shorter run is the shorter wait. 24 s vs 62 s is what the related tests and the full check typically took in my sessions.
+   Why: The commit has to wait until the tests are through, so a shorter test run means a shorter wait. 24 s vs 62 s is what the related tests and the full check typically took in my sessions.
 
-   Note: A commit is a saved snapshot of your changes. The full check is the project's whole test, lint and build run.
+   Note: A commit is a saved snapshot of your changes. The full check is the project's whole test, lint and build run, and the related tests are only the ones that cover the changed files. Vitest is a common JavaScript test runner.
 
 2. **Long commands go to the background.** Run any command that may take more than about two minutes in the background, end your reply, and let the notification wake the session when it finishes. Never wait in a loop.
 
-   Why: The session stands still while a command runs. About half of the time spent in shell calls (commands the agent runs) went to calls of 2 to 15 minutes. They were about 2 % of all calls, with longer calls left out.
+   Why: While a command runs, the session stands still, and a long command can hold it up for minutes. About half of the time spent in shell calls (the commands the agent runs) went to calls of 2 to 15 minutes. Those calls were about 2 % of all calls, with longer calls left out.
+
+   Note: A background command runs on its own while the session carries on. When it finishes, a notification tells the session.
 
 3. **No go-ahead questions for routine steps.** Do not ask for a go-ahead on routine steps (a commit of your own work, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.
 
-   Why: Every question stops the session until I answer. 4 % of my replies (about) were a bare go-ahead such as "yes".
+   Why: Every question stops the session until I answer, even when the answer is a plain "yes". About 4 % of my replies were nothing more than a go-ahead such as "yes".
 
 4. **Give new scripts a time limit.** Give a new script that runs over a large folder tree a time limit, or run it in the background with progress lines.
 
-   Why: I do not know in advance how long a new script takes on a large tree. Without a limit or progress lines, a hang looks like slow work.
+   Why: I cannot know in advance how long a new script takes on a large folder tree. Without a time limit or progress lines, a script that hangs looks just like one that is working slowly.
 
 5. **Copy node_modules into a new worktree.** In an npm (JavaScript) project, create a worktree by copying `node_modules` from the main checkout when the lockfile and the Node version match, and run `npm ci` otherwise.
 
-   Why: The checks of lockfile and Node version guard against copying packages that do not fit. 6 s vs 11 s is what the copy and npm ci took in a test of mine.
+   Why: The two checks, lockfile and Node version, guard against copying packages that do not fit the project. The copy is also quicker: 6 s vs 11 s is what the copy and `npm ci` took in a test of mine.
 
-   Note: A worktree is a second folder for the same project, on its own branch (a separate line of changes). `npm ci` installs all packages from scratch. The lockfile lists the exact package versions.
+   Note: A worktree is a second folder for the same project, on its own branch (a separate line of changes), so parallel sessions do not collide. `node_modules` is the folder where npm keeps the installed packages. `npm ci` installs all of them from scratch. The lockfile lists the exact package versions.
 
 6. **Split parallel work by file.** When several sessions work in one repository, split the work by file so two branches never touch the same file.
 
-   Why: Two branches that change the same file can end in a merge conflict that someone has to resolve before the work lands.
+   Why: Two branches that change the same file can end in a merge conflict, which means git cannot combine the two edits by itself and someone has to resolve it before the work lands.
 
 ## Habits for you (an agent cannot do these)
 
 1. **Bundle decisions into one question.** Have the agent put several decisions into one question.
 
-   Why: A question that waits for you stops the session. In my sessions, my reply time was about half of the session time.
+   Why: A question that waits for you stops the session. My reply time was about half of all session time, so every question that can be avoided or bundled saves a wait.
 
-   Skill: [/cold-case](https://jakobchristensen.com/skills/cold-case/) collects the open questions of all sessions into one pass.
+   Skill: [/cold-case](https://jakobchristensen.com/skills/cold-case/) collects the open questions of all your sessions into one pass. A skill is a ready-made instruction file your agent follows when you type its name.
 
 2. **Write a brief that needs no follow-up.** Give the agent a brief (your description of the task) it can finish without follow-up questions.
 
-   Why: Each follow-up question is another wait. 60 s is what a reply typically took me in my sessions.
+   Why: Each follow-up question is another wait for the agent. 60 s is what a reply typically took me in my sessions.
 
 3. **Batch small requests.** Collect small requests and send them as one batch, and run the full check once per batch, not after every change.
 
-   Why: The full check runs everything, however small the change. 62 s is what it typically took in my sessions, each time.
+   Why: The full check runs everything, however small the change, so running it after every tiny change adds that wait every time. 62 s is what it typically took in my sessions, each time.
 
 ## Claims checked
+
+Here are three statements about speed that sound plausible, and what the measurements say about each.
 
 | Claim | Measured |
 | --- | --- |
@@ -107,7 +105,7 @@ All numbers come from my local transcripts (the .jsonl files Claude Code stores 
 
 - Times come from the timestamps of the transcript entries. A command's time includes any wait for a permission prompt, so it can be longer than the command itself.
 - Agent time per back-and-forth includes my approvals of permission prompts and any time the agent waited for a background job. Reply time includes everything I did between back-and-forths, not only reading.
-- I did not measure how much any rule saves. That would need the same work done twice, with and without the rule. The rules above come from experience. Only the worktree rule has its own measurement.
+- I did not measure how much any rule saves. That would need the same work done twice, with and without the rule. The rules above come from experience. Only the worktree rule was tested on its own, with the same work done both ways.
 - Only my work was measured: one person, one machine, two main projects and a website.
 
 ## Sources
