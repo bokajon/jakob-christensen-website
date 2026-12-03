@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"6 Rules + 3 Habits to finish Agent Sessions cleanly","description":"When an agent session is really done, and rules to finish sessions cleanly.","datePublished":"2026-11-29","url":"https://jakobchristensen.com/case-files/finish-sessions-cleanly/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
-    :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+    :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --soft:#d3cfca; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -28,25 +28,86 @@
     a { color: var(--accent); text-decoration: none; }
     .crumb { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: .9rem; margin:0 0 1.5rem; }
     h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); margin:0 0 .25rem; letter-spacing:-.02em; }
-    h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
+    h2 { font-size: 1.4rem; margin: 3.25rem 0 .4rem; letter-spacing:-.01em; line-height: 1.3; }
     h3 { font-size: 1rem; margin: 1.5rem 0 .25rem; }
-    p, li, td, th { text-wrap: pretty; } h2, h3 { text-wrap: balance; } .formula, .formula small { text-wrap: pretty; } /* never balance body text: it ends lines early and leaves empty space on the right */ .nw { white-space: nowrap; }
-    .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
-    code { font-family: var(--mono); font-size: .9em; background: var(--surface); padding: .1rem .35rem; border-radius:.3rem; }
-    dl { margin: 0 0 1rem; }
-    dt { font-weight: 600; margin-top: .6rem; }
-    dd { margin: 0; }
+    p, li, td, th, figcaption { text-wrap: pretty; } h2, h3 { text-wrap: balance; } .formula, .formula small { text-wrap: pretty; } /* never balance body text: it ends lines early and leaves empty space on the right */ .nw { white-space: nowrap; }
+    code { font-family: var(--mono); font-size: .9em; background: var(--surface); padding: .1rem .35rem; border-radius:.3rem; overflow-wrap: anywhere; }
     pre { margin: 1rem 0; padding: .9rem 1rem; overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: .6rem; font-family: var(--mono); font-size: .8rem; line-height: 1.55; }
     pre code { background: none; padding: 0; font-size: inherit; }
-    .dl { display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; margin: 1rem 0; }
+    .lede { font-size: 1.2rem; line-height: 1.55; margin: 0 0 1.25rem; }
+    .h2sub { color: var(--muted); margin: 0 0 1rem; }
+    .dl { display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; margin: 1rem 0 1.5rem; }
     .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); color: var(--fg); font: inherit; text-decoration:none; cursor: pointer; }
     .btn:hover, .btn:focus-visible { border-color: var(--accent); }
-    .rules li + li, .open li + li { margin-top: .35rem; }
-    .rules .why { display: block; margin-top: .15rem; font-size: .85rem; color: var(--muted); text-wrap: pretty; }
-    .rules li:has(.why) { margin-bottom: .8rem; }
-    .src { font-size: .9rem; color: var(--muted); }
-    footer { max-width:52rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size:.9rem; }
-    .skills { font-size: .9rem; margin: 0 0 1.5rem; }
+    .dl .btn { color: var(--accent); }
+    .dl .btn.quiet { background:transparent; color:var(--muted); font-size:.85rem; padding:.35rem .7rem; }
+    .dl .btn.quiet:hover, .dl .btn.quiet:focus-visible { color:var(--fg); border-color:var(--muted); }
+    .open li + li { margin-top: .35rem; }
+    footer { max-width:52rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size:.9rem; text-align:right; }
+    .skills { font-size: .9rem; margin: 0 0 1.75rem; }
+    .byline { color:var(--muted); font-size:.9rem; margin:0 0 1.25rem; } .byline .sep { margin:0 .5rem; }
+    .crumb a, .crumb a.cases { color:var(--muted); } .crumb a:hover, .crumb a:focus-visible { color:var(--accent); }
+    .casenav { margin-left:.9rem; font-family:var(--mono); font-size:.85rem; white-space:nowrap; } .casenav a, .casenav span { margin-right:.55rem; } .casenav a { color:var(--muted); } .casenav a:hover, .casenav a:focus-visible { color:var(--accent); } .casenav span { color:var(--fg); }
+
+    /* Rule of thumb box */
+    .formula { margin: 1.25rem 0 1.5rem; padding: 1rem 1.1rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: .6rem; background: var(--surface); font-size: clamp(1.15rem, 4.5vw, 1.45rem); line-height: 1.35; color: var(--fg); font-weight: 600; }
+    .formula small { display: block; margin-top: .4rem; font-size: .9rem; font-weight: 400; color: var(--muted); }
+    .formula .label { display: block; margin-bottom: .35rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    @media (min-width: 52rem) { .formula, .formula small { white-space: nowrap; } } /* desktop: main and side sentence each on one line (Jakob, 2026-12-01); keep the main sentence under about 69 characters and the side sentence under about 115 */
+
+    /* Lead picture and number tiles */
+    .figbox { margin: 1.5rem 0 0; padding: 1.1rem 1.2rem 1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+    .figt { font-weight: 700; margin: 0 0 .7rem; }
+    .figt + .figs { margin-top: -.5rem; }
+    .figs { color: var(--muted); font-size: .9rem; margin: 0 0 .8rem; }
+    .cap, .fine { color: var(--muted); font-size: .85rem; margin: .7rem 0 0; }
+    .row { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: .7rem; font-size: .85rem; color: var(--muted); margin: .35rem 0; }
+    .track { display: flex; align-items: center; gap: .5rem; height: 1.1rem; min-width: 0; }
+    .track i { display: block; height: 100%; flex: none; }
+    .track .old { background: var(--muted); opacity: .5; border-radius: .2rem 0 0 .2rem; }
+    .track .new { background: var(--accent); border-radius: .2rem; }
+    .track .old + .new { border-radius: 0 .2rem .2rem 0; }
+    .track b { color: var(--fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .bar { display: flex; height: 1.6rem; border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; margin: .4rem 0 .5rem; }
+    .bar span { display: block; height: 100%; }
+    .s1 { background: var(--accent); } .s2 { background: var(--fg); } .s3 { background: var(--muted); }
+    .legend { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .85rem; color: var(--soft); }
+    .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: .15rem; margin-right: .4rem; vertical-align: -.05rem; border: 1px solid var(--border); }
+    .sw.s0 { background: var(--bg); }
+    .tiles { list-style: none; display: grid; grid-template-columns: 1fr; gap: .75rem; margin: .75rem 0 0; padding: 0; }
+    @media (min-width: 40rem) { .tiles { grid-template-columns: repeat(3, 1fr); } }
+    .tiles li { border: 1px solid var(--border); border-radius: .6rem; padding: .9rem 1rem 1rem; }
+    .tiles b { display: block; font-size: 2.2rem; line-height: 1.1; letter-spacing: -.02em; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .tiles span { display: block; margin-top: .4rem; font-size: .9rem; color: var(--soft); }
+    .fixes { display: grid; grid-template-columns: 1fr; gap: .75rem; margin: 0; }
+    @media (min-width: 40rem) { .fixes { grid-template-columns: 1fr 1fr; } }
+    .fix { border: 1px solid var(--border); border-radius: .6rem; padding: .8rem 1rem .9rem; background: var(--bg); }
+    .fix h3 { margin: 0 0 .3rem; font-size: 1.1rem; text-wrap: pretty; }
+    .fix h3 .n { color: var(--accent); font-family: var(--mono); margin-right: .5rem; }
+    .fix p { margin: 0 0 .4rem; font-size: .92rem; color: var(--soft); }
+    .fix .ask { color: var(--fg); font-weight: 600; font-size: 1rem; }
+    .fix .skill { color: var(--muted); font-size: .85rem; margin: .5rem 0 0; }
+    .chart{position:relative;margin:.8rem 0 .3rem;padding:1.4rem 0 0 0;border-bottom:1px solid var(--border)}.chart .bars{display:flex;align-items:flex-end;gap:2px;height:9rem;border-left:1px solid var(--border)}.chart .bars i{flex:1;background:var(--muted);opacity:.75;border-radius:2px 2px 0 0;min-width:2px}.chart .bars i.mark{background:var(--accent);opacity:1}.chart .ymax{position:absolute;top:.2rem;left:.3rem;font-size:.75rem;color:var(--muted)}.chart .vline{position:absolute;top:1.4rem;bottom:0;border-left:1px dashed var(--accent);opacity:.6}.chart .vlab{position:absolute;top:0;transform:translateX(.4rem);font-size:.75rem;color:var(--accent);white-space:nowrap}.xax{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin:.3rem 0 0}@media(max-width:34rem){.chart .vlab{transform:translateX(-100%);margin-left:-.4rem}}
+
+    /* Rule cards: number, the rule, and its reason beside it (below it on narrow screens) */
+    .rules { list-style: none; margin: 0; padding: 0; counter-reset: r; }
+    .rules > li { counter-increment: r; display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: .8rem; padding: 1.5rem 0; border-top: 1px solid var(--border); }
+    .rules > li::before { content: counter(r, decimal-leading-zero); font-family: var(--mono); font-weight: 700; color: var(--accent); line-height: 1.5rem; padding-top: .05rem; }
+    .rules .what { grid-column: 2; min-width: 0; }
+    .rules .t { font-size: 1.15rem; line-height: 1.5rem; margin: 0 0 .45rem; text-wrap: pretty; }
+    .rules .r { margin: 0; color: var(--soft); }
+    .rules .tip, .rules .skill { margin: .6rem 0 0; font-size: .85rem; color: var(--muted); }
+    .rules .why { grid-column: 2; margin: 1rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--border); font-size: .9rem; color: var(--muted); }
+    .rules .why p { margin: 0; }
+    .rules .why .lab { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .2rem; }
+    .rules .why .num { margin-top: .55rem; }
+    .rules .why .num b { display: block; font-size: 1.7rem; line-height: 1.15; letter-spacing: -.02em; color: var(--fg); font-variant-numeric: tabular-nums; }
+    @media (min-width: 52rem) {
+      .rules > li { grid-template-columns: 2.2rem minmax(0, 1fr) 17rem; column-gap: 1.1rem; }
+      .rules .why { grid-column: 3; grid-row: 1; margin: 0; align-self: start; }
+    }
+
+    /* Tables and collapsed chapters */
     .tw { overflow-x: auto; margin: .6rem 0 1rem; }
     table { border-collapse: collapse; width: 100%; font-size: .85rem; }
     th, td { border-bottom: 1px solid var(--border); padding: .4rem .6rem .4rem 0; text-align: left; vertical-align: top; }
@@ -55,41 +116,19 @@
     .wide { min-width: 30rem; }
     .notes li + li { margin-top: .5rem; }
     .notes { font-size: .85rem; padding-left: 1.2rem; }
-    .formula { margin: 1.25rem 0 1.5rem; padding: 1rem 1.1rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: .6rem; background: var(--surface); font-size: clamp(1.15rem, 4.5vw, 1.45rem); line-height: 1.35; color: var(--fg); font-weight: 600; }
-    .formula small { display: block; margin-top: .4rem; font-size: .9rem; font-weight: 400; color: var(--muted); }
-    .formula .label { display: block; margin-bottom: .35rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-    @media (min-width: 52rem) { .formula, .formula small { white-space: nowrap; } } /* desktop: main and side sentence each on one line (Jakob, 2026-12-01); keep the main sentence under about 69 characters and the side sentence under about 115 */
     .fig { margin: 1rem 0 1.5rem; padding: 0; }
     .fig h3 { margin-top: 1rem; }
-    .bar { display: flex; height: 1.6rem; border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; margin: .4rem 0 .5rem; }
-    .bar span { display: block; height: 100%; }
-    .s1 { background: var(--accent); } .s2 { background: var(--fg); } .s3 { background: var(--muted); }
-    .legend { list-style: none; margin: 0 0 .5rem; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .85rem; }
-    .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: .15rem; margin-right: .35rem; vertical-align: -.05rem; border: 1px solid var(--border); }
-    .sw.s0 { background: var(--bg); }
-    .cap, .fine { color: var(--muted); font-size: .85rem; margin: .4rem 0 0; }
-    .fixes { display: grid; grid-template-columns: 1fr; gap: .75rem; margin: .75rem 0; }
-    @media (min-width: 40rem) { .fixes { grid-template-columns: 1fr 1fr; } }
-    .fix { border: 1px solid var(--border); border-radius: .6rem; padding: .8rem 1rem; background: var(--surface); }
-    .fix .n { display: block; font-size: 1.8rem; font-weight: 700; line-height: 1; color: var(--accent); }
-    .fix h3 { margin: .3rem 0 .3rem; text-wrap: pretty; }
-    .fix p { margin: 0 0 .4rem; }
-    .fix .skill { color: var(--muted); font-size: .85rem; margin: .4rem 0 0; }
+    .fig h4 { font-size: .9rem; margin: 1rem 0 .25rem; }
+    .more { margin: 3.25rem 0 0; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
     /* Collapsed chapters form one list: a line above and below, one shared line between neighbours, no gaps. */
     details:not(.terms) { margin: 1.5rem 0 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .more + details:not(.terms) { margin-top: .6rem; }
     details:not(.terms) + details:not(.terms) { margin-top: 0; border-top: 0; }
     details:not(.terms):has(+ .others) { border-bottom: 0; }
     summary { cursor: pointer; font-weight: 600; font-size: 1.1rem; padding: .8rem 0; }
-  code{overflow-wrap:anywhere}
-.terms{font-size:.92em;border:1px solid var(--border);border-radius:.6rem;margin:1rem 0;padding:0 1rem}.terms summary{font-size:.95rem;padding:.6rem 0}.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.5rem;margin:0 0 .9rem}.tgrid dt{font-weight:600}.tgrid dd{margin:0;opacity:.85}@media(max-width:40rem){.tgrid{grid-template-columns:1fr}}
-.crumb a.cases{color:var(--muted)}.crumb a.cases:hover,.crumb a.cases:focus-visible{color:var(--accent)}.casenav{margin-left:.9rem;font-family:var(--mono);font-size:.85rem;white-space:nowrap}.casenav a,.casenav span{margin-right:.55rem}.casenav a{color:var(--muted)}.casenav a:hover,.casenav a:focus-visible{color:var(--accent)}.casenav span{color:var(--fg)}
-.others{margin:3rem 0 0;padding-top:0}.others h2{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.others ul{list-style:none;margin:0;padding:0}.others li{display:flex;flex-wrap:wrap;gap:.1rem 1.5rem;align-items:baseline;padding:.45rem 0}.others a{font-family:var(--mono);font-weight:700;color:var(--fg)}.others a:hover,.others a:focus-visible{color:var(--accent)}.others .cs{color:var(--muted);font-size:.9rem}
-footer{text-align:right}
-.crumb a,.crumb a.cases{color:var(--muted)}.crumb a:hover,.crumb a:focus-visible{color:var(--accent)}
-.byline{color:var(--muted);font-size:.9rem;margin:0 0 1.25rem}.byline .sep{margin:0 .5rem}
-.dl .btn{color:var(--accent)}
-.dl .btn.quiet{background:transparent;color:var(--muted);font-size:.85rem;padding:.35rem .7rem}.dl .btn.quiet:hover,.dl .btn.quiet:focus-visible{color:var(--fg);border-color:var(--muted)}
-</style>
+    .terms { font-size:.92em; border:1px solid var(--border); border-radius:.6rem; margin:.75rem 0 0; padding:0 1rem; } .terms summary { font-size:.95rem; padding:.6rem 0; } .tgrid { display:grid; grid-template-columns:1fr 1fr; gap:.6rem 1.5rem; margin:0 0 .9rem; } .tgrid dt { font-weight:600; } .tgrid dd { margin:0; opacity:.85; } @media(max-width:40rem){ .tgrid { grid-template-columns:1fr; } }
+    .others { margin:3rem 0 0; padding-top:0; } .others h2 { margin:0 0 .6rem; font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); } .others ul { list-style:none; margin:0; padding:0; } .others li { display:flex; flex-wrap:wrap; gap:.1rem 1.5rem; align-items:baseline; padding:.45rem 0; } .others a { font-family:var(--mono); font-weight:700; color:var(--fg); } .others a:hover, .others a:focus-visible { color:var(--accent); } .others .cs { color:var(--muted); font-size:.9rem; }
+  </style>
 </head>
 <body>
   <main>
@@ -98,63 +137,144 @@ footer{text-align:right}
     <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-11-29">2026-11-29</time></p>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/strays/">/strays</a>, <a href="/skills/am-i-done/">/am-i-done</a>, <a href="/skills/case-closed/">/case-closed</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/lanes/">/lanes</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/tidy-sessions/">/tidy-sessions</a>, <a href="/skills/attic/">/attic</a></p>
 
-    <p>Archiving a chat does not mean its work has landed (been merged into the main branch).</p>
+    <p class="lede">Archiving a chat does not mean its work has landed. Landed means merged into the main branch, the line of the project that everything else builds on. These rules make an agent finish all of it before it says "done".</p>
     <p class="formula"><span class="label">Rule of thumb</span>Done means committed, merged, pushed and nothing waiting.<small>All four count. An agent that says "done" after the first one leaves the rest for you to find later.</small></p>
+
+    <figure class="figbox">
+      <p class="figt">The four checks, in plain words</p>
+      <p class="figs">You can ask your agent about each one. For each there is a skill that does the work for you.</p>
+      <div class="fixes">
+        <section class="fix">
+          <h3><span class="n">1</span>Committed?</h3>
+          <p>A commit is a saved snapshot of your changes in git, the tool that keeps the project's history.</p>
+          <p class="ask">Ask: "Is anything still not committed?"</p>
+          <p>Ask in the chat that did the work: a chat in another folder cannot see it.</p>
+          <p class="skill"><a href="/skills/case-closed/">/case-closed</a></p>
+        </section>
+        <section class="fix">
+          <h3><span class="n">2</span>Merged into main?</h3>
+          <p>Agents work on a branch, a separate line of changes. Merging brings it into main.</p>
+          <p class="ask">Ask: "Is all of this work in main?"</p>
+          <p>If not, have the agent merge it before it removes any extra worktree (work folder).</p>
+          <p class="skill"><a href="/skills/lanes/">/lanes</a></p>
+        </section>
+        <section class="fix">
+          <h3><span class="n">3</span>Pushed?</h3>
+          <p>Pushing sends your commits to the remote, the server copy, for example on GitHub.</p>
+          <p class="ask">Ask: "Is anything saved only on my computer?"</p>
+          <p>Whatever is not pushed is missing from the server copy.</p>
+          <p class="skill"><a href="/skills/strays/">/strays</a></p>
+        </section>
+        <section class="fix">
+          <h3><span class="n">4</span>Nothing waiting?</h3>
+          <p>No open question, no command still running, no folder left behind.</p>
+          <p class="ask">Ask: "Are you still waiting for me or for a running job?"</p>
+          <p>Look for leftover worktrees (work folders) too.</p>
+          <p class="skill"><a href="/skills/am-i-done/">/am-i-done</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/tidy-sessions/">/tidy-sessions</a>, <a href="/skills/attic/">/attic</a></p>
+        </section>
+      </div>
+    </figure>
+    <ul class="tiles">
+      <li><b>61</b><span>branches in my repositories were not merged into the default branch (usually main).</span></li>
+      <li><b>132</b><span>extra worktrees (work folders) were still there, 20 of them with uncommitted changes.</span></li>
+      <li><b>112</b><span>commits were on no remote, as far as my computer knew. They existed on one machine only.</span></li>
+    </ul>
+    <p class="cap">Counted in my 14 repositories on 1 December 2026. The numbers show how much was open at once, work in progress included, not how much was forgotten.</p>
     <details class="terms"><summary>Terms (12)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Commit</dt><dd>a saved snapshot of your changes in git. Uncommitted work is not saved there yet.</dd></div><div><dt>Merge</dt><dd>bring a branch's commits into another branch, here the default branch (usually main).</dd></div><div><dt>Push</dt><dd>send your local commits to the remote (the server copy, for example on GitHub).</dd></div><div><dt>Check</dt><dd>the project's test, lint and build run.</dd></div><div><dt>Background job</dt><dd>a command that keeps running after the agent has replied.</dd></div><div><dt>Worktree</dt><dd>a second folder for the same project (repository), on its own branch (a separate line of changes), so parallel sessions do not collide.</dd></div><div><dt>Squash merge</dt><dd>a merge that turns the whole branch into one new commit, so git no longer sees the branch as merged.</dd></div><div><dt>Handoff note</dt><dd>a note the session leaves for the next one.</dd></div><div><dt>Stop hook</dt><dd>a script Claude Code runs each time the agent finishes responding.</dd></div><div><dt>CLAUDE.md / AGENTS.md</dt><dd>the file of standing instructions your agent reads at the start of every session.</dd></div><div><dt>Skill</dt><dd>a file of instructions the agent follows when a task fits it, or when you type its name, for example /fresh.</dd></div></dl></details>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
+    <p class="h2sub">CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at the start of every session. Paste the rules there, or download them.</p>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
       <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
     </p>
     <ol class="rules" id="orders">
-      <li><span class="r">Commit your own finished work and merge it into the default branch before you report a session as done. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.</span><span class="why">Why: A branch that is not merged is easy to forget once the chat is closed. On 1 December my repositories held 61 branches outside the default branch, some of them still in progress.</span></li>
-      <li><span class="r">Never report "done" while a check is red, a question is open, work is uncommitted, or a background job still runs. A job counts as finished only when its own output shows it ended. If something is still open, end with what it waits for.</span><span class="why">Why: "Done" reads like permission to close the chat. Whatever is still open then has nobody watching it.</span></li>
-      <li><span class="r">Remove a worktree only after its branch is in main: <code>git merge-base --is-ancestor &lt;branch&gt; main</code> succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, the branch is in main when <code>git merge-tree --write-tree main &lt;branch&gt;</code> prints the same id as <code>git rev-parse main^{tree}</code>. Delete the branch with <code>git branch -d</code>. Use <code>-D</code> only after that second check.</span><span class="why">Why: A worktree is the easiest place to finish a branch from. Once it is gone, an unmerged branch is only a name in a list.</span></li>
-      <li><span class="r">End with a short report: what is not pushed, what is not deployed (not live yet), and for each finished step the command you ran and its result, one line each.</span><span class="why">Why: The report shows what is left without reading the chat again, and a command with its result can be checked.</span></li>
-      <li><span class="r">A handoff note names every open branch and what it is missing from main.</span><span class="why">Why: The next session does not see this conversation. What the note leaves out, it has to find out by itself.</span></li>
-      <li><span class="r">Write every step you put off into a to-do file in the repository, in the same turn (one reply of the agent).</span><span class="why">Why: A step that stands only in a chat is out of sight once the chat is closed. A file in the repository is there for the next session.</span></li>
+      <li>
+        <div class="what">
+          <h3 class="t">Merge before you say done</h3>
+          <p class="r">Commit your own finished work and merge it into the default branch before you report a session as done. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>A branch that is not merged is easy to forget once the chat is closed.</p><p class="num"><b>61</b>branches outside the default branch sat in my repositories on 1 December, some of them still in progress.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Never say done while something is open</h3>
+          <p class="r">Never report "done" while a check is red, a question is open, work is uncommitted, or a background job still runs. A job counts as finished only when its own output shows it ended. If something is still open, end with what it waits for.</p>
+          <p class="tip">A check is the project's test, lint and build run. A background job is a command that keeps running after the agent has replied.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>"Done" reads like permission to close the chat. Whatever is still open then has nobody watching it.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Check the branch before you remove its worktree</h3>
+          <p class="r">Remove a worktree only after its branch is in main: <code>git merge-base --is-ancestor &lt;branch&gt; main</code> succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, the branch is in main when <code>git merge-tree --write-tree main &lt;branch&gt;</code> prints the same id as <code>git rev-parse main^{tree}</code>. Delete the branch with <code>git branch -d</code>. Use <code>-D</code> only after that second check.</p>
+          <p class="tip">The commands are for the agent. A worktree is a second folder for the same project, on its own branch. A squash merge turns the whole branch into one new commit, so git no longer sees the branch as merged.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>A worktree is the easiest place to finish a branch from. Once it is gone, an unmerged branch is only a name in a list.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Close with a report that can be checked</h3>
+          <p class="r">End with a short report: what is not pushed, what is not deployed (not live yet), and for each finished step the command you ran and its result, one line each.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>The report shows what is left without reading the chat again, and a command with its result can be checked.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Name every open branch in the handoff note</h3>
+          <p class="r">A handoff note names every open branch and what it is missing from main.</p>
+          <p class="tip">A handoff note is the note a session leaves for the next one.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>The next session does not see this conversation. What the note leaves out, it has to find out by itself.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Write down what you put off</h3>
+          <p class="r">Write every step you put off into a to-do file in the repository, in the same turn (one reply of the agent).</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>A step that stands only in a chat is out of sight once the chat is closed. A file in the repository is there for the next session.</p></div>
+      </li>
     </ol>
+
     <h2>Habits for you (an agent cannot do these)</h2>
     <ol class="rules" id="habits">
-      <li><span class="r">Before you close a chat, run /am-i-done.</span><span class="why">Why: A closed chat takes its open points out of sight, and checking before you close is cheaper than finding them later.</span></li>
-      <li><span class="r">Push your local commits regularly, for example with /strays.</span><span class="why">Why: A commit that was never pushed exists on one machine only.</span></li>
-      <li><span class="r">Ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs.</span><span class="why">Why: A line in CLAUDE.md is a request. A hook is a script that runs every time.</span></li>
+      <li>
+        <div class="what">
+          <h3 class="t">Ask before you close</h3>
+          <p class="r">Before you close a chat, run /am-i-done.</p>
+          <p class="skill">Skill: <a href="/skills/am-i-done/">/am-i-done</a> checks whether the whole task is finished and lists what is still open.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>A closed chat takes its open points out of sight, and checking before you close is cheaper than finding them later.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Push regularly</h3>
+          <p class="r">Push your local commits regularly, for example with /strays.</p>
+          <p class="skill">Skill: <a href="/skills/strays/">/strays</a> finds work that is only on your computer and pushes it safely.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>A commit that was never pushed exists on one machine only.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Let a hook catch a false "done"</h3>
+          <p class="r">Ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs.</p>
+          <p class="tip">A Stop hook is a script Claude Code runs each time the agent finishes responding. "Why a hook" below has what to watch out for.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>A line in CLAUDE.md is a request. A hook is a script that runs every time.</p></div>
+      </li>
     </ol>
-    <div>
-    <h2>Why a hook</h2>
-    <p>A line in CLAUDE.md is a request: Claude Code's docs say there is no guarantee it is followed. A <code>Stop</code> hook is a script Claude Code runs every time the agent finishes responding. If it exits with code 2, the agent gets the script's message and keeps working.</p>
-    <p>It runs after every answer, not only at the end of a session. So let the hook check only when the last message ends with your closing word, for example "Done." as its own paragraph (the hook gets the message as <code>last_assistant_message</code>), or every question to you gets blocked too. Let it pass when <code>stop_hook_active</code> is true (Claude Code sets this field when the agent is already continuing because of an earlier block), or it can loop. Each time the hook blocks the agent, it costs one more model call. A <code>SessionEnd</code> hook cannot block at all.</p>
-    </div>
 
-    <h2>The four checks</h2>
-    <p>The rule of thumb above has four parts. You can ask your agent about each one in plain words, and for each there is a skill that does the work for you.</p>
-    <div class="fixes">
-      <section class="fix">
-        <span class="n">Check 1</span>
-        <h3>Committed?</h3>
-        <p>Ask your agent: "Is anything still not committed?" Ask in the chat that did the work: a chat in another folder cannot see it.</p>
-        <p class="skill"><a href="/skills/case-closed/">/case-closed</a></p>
-      </section>
-      <section class="fix">
-        <span class="n">Check 2</span>
-        <h3>Merged into main?</h3>
-        <p>Ask: "Is all of this work in main?" If not, have the agent merge it before it removes any extra worktree (work folder).</p>
-        <p class="skill"><a href="/skills/lanes/">/lanes</a></p>
-      </section>
-      <section class="fix">
-        <span class="n">Check 3</span>
-        <h3>Pushed?</h3>
-        <p>Ask: "Is anything saved only on my computer?" Whatever is not pushed is missing from the server copy.</p>
-        <p class="skill"><a href="/skills/strays/">/strays</a></p>
-      </section>
-      <section class="fix">
-        <span class="n">Check 4</span>
-        <h3>Nothing waiting?</h3>
-        <p>Ask: "Are you still waiting for me or for a running job?" Look for leftover worktrees (work folders) too.</p>
-        <p class="skill"><a href="/skills/am-i-done/">/am-i-done</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/tidy-sessions/">/tidy-sessions</a>, <a href="/skills/attic/">/attic</a></p>
-      </section>
-    </div>
+    <p class="more">The details</p>
+    <details>
+      <summary>Why a hook</summary>
+      <p>A line in CLAUDE.md is a request: Claude Code's docs say there is no guarantee it is followed. A <code>Stop</code> hook is a script Claude Code runs every time the agent finishes responding. If it exits with code 2, the agent gets the script's message and keeps working.</p>
+      <p>Three things to get right when your agent sets it up:</p>
+      <ul class="open">
+        <li>The hook runs after every answer, not only at the end of a session. So let it check only when the last message ends with your closing word, for example "Done." as its own paragraph (the hook gets the message as <code>last_assistant_message</code>). Otherwise every question to you gets blocked too.</li>
+        <li>Let it pass when <code>stop_hook_active</code> is true. Claude Code sets this field when the agent is already continuing because of an earlier block. Otherwise the hook can loop.</li>
+        <li>Each time the hook blocks the agent, it costs one more model call. A <code>SessionEnd</code> hook cannot block at all.</li>
+      </ul>
+    </details>
 
     <details>
       <summary>How the numbers were measured</summary>

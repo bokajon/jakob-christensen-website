@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"7 Rules + 7 Habits to reduce Agent Usage","description":"Rules and habits for using less of your agent usage limit, each with its reason.","datePublished":"2026-11-27","url":"https://jakobchristensen.com/case-files/a-study-in-tokens/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
-    :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+    :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --soft:#d3cfca; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -28,25 +28,86 @@
     a { color: var(--accent); text-decoration: none; }
     .crumb { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: .9rem; margin:0 0 1.5rem; }
     h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); margin:0 0 .25rem; letter-spacing:-.02em; }
-    h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
+    h2 { font-size: 1.4rem; margin: 3.25rem 0 .4rem; letter-spacing:-.01em; line-height: 1.3; }
     h3 { font-size: 1rem; margin: 1.5rem 0 .25rem; }
-    p, li, td, th { text-wrap: pretty; } h2, h3 { text-wrap: balance; } .formula, .formula small { text-wrap: pretty; } /* never balance body text: it ends lines early and leaves empty space on the right */ .nw { white-space: nowrap; }
-    .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
-    code { font-family: var(--mono); font-size: .9em; background: var(--surface); padding: .1rem .35rem; border-radius:.3rem; }
-    dl { margin: 0 0 1rem; }
-    dt { font-weight: 600; margin-top: .6rem; }
-    dd { margin: 0; }
+    p, li, td, th, figcaption { text-wrap: pretty; } h2, h3 { text-wrap: balance; } .formula, .formula small { text-wrap: pretty; } /* never balance body text: it ends lines early and leaves empty space on the right */ .nw { white-space: nowrap; }
+    code { font-family: var(--mono); font-size: .9em; background: var(--surface); padding: .1rem .35rem; border-radius:.3rem; overflow-wrap: anywhere; }
     pre { margin: 1rem 0; padding: .9rem 1rem; overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: .6rem; font-family: var(--mono); font-size: .8rem; line-height: 1.55; }
     pre code { background: none; padding: 0; font-size: inherit; }
-    .dl { display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; margin: 1rem 0; }
+    .lede { font-size: 1.2rem; line-height: 1.55; margin: 0 0 1.25rem; }
+    .h2sub { color: var(--muted); margin: 0 0 1rem; }
+    .dl { display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; margin: 1rem 0 1.5rem; }
     .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); color: var(--fg); font: inherit; text-decoration:none; cursor: pointer; }
     .btn:hover, .btn:focus-visible { border-color: var(--accent); }
-    .rules li + li, .open li + li { margin-top: .35rem; }
-    .rules .why { display: block; margin-top: .15rem; font-size: .85rem; color: var(--muted); text-wrap: pretty; }
-    .rules li:has(.why) { margin-bottom: .8rem; }
-    .src { font-size: .9rem; color: var(--muted); }
-    footer { max-width:52rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size:.9rem; }
-    .skills { font-size: .9rem; margin: 0 0 1.5rem; }
+    .dl .btn { color: var(--accent); }
+    .dl .btn.quiet { background:transparent; color:var(--muted); font-size:.85rem; padding:.35rem .7rem; }
+    .dl .btn.quiet:hover, .dl .btn.quiet:focus-visible { color:var(--fg); border-color:var(--muted); }
+    .open li + li { margin-top: .35rem; }
+    footer { max-width:52rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size:.9rem; text-align:right; }
+    .skills { font-size: .9rem; margin: 0 0 1.75rem; }
+    .byline { color:var(--muted); font-size:.9rem; margin:0 0 1.25rem; } .byline .sep { margin:0 .5rem; }
+    .crumb a, .crumb a.cases { color:var(--muted); } .crumb a:hover, .crumb a:focus-visible { color:var(--accent); }
+    .casenav { margin-left:.9rem; font-family:var(--mono); font-size:.85rem; white-space:nowrap; } .casenav a, .casenav span { margin-right:.55rem; } .casenav a { color:var(--muted); } .casenav a:hover, .casenav a:focus-visible { color:var(--accent); } .casenav span { color:var(--fg); }
+
+    /* Rule of thumb box */
+    .formula { margin: 1.25rem 0 1.5rem; padding: 1rem 1.1rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: .6rem; background: var(--surface); font-size: clamp(1.15rem, 4.5vw, 1.45rem); line-height: 1.35; color: var(--fg); font-weight: 600; }
+    .formula small { display: block; margin-top: .4rem; font-size: .9rem; font-weight: 400; color: var(--muted); }
+    .formula .label { display: block; margin-bottom: .35rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    @media (min-width: 52rem) { .formula, .formula small { white-space: nowrap; } } /* desktop: main and side sentence each on one line (Jakob, 2026-12-01); keep the main sentence under about 69 characters and the side sentence under about 115 */
+
+    /* Lead picture and number tiles */
+    .figbox { margin: 1.5rem 0 0; padding: 1.1rem 1.2rem 1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+    .figt { font-weight: 700; margin: 0 0 .7rem; }
+    .figt + .figs { margin-top: -.5rem; }
+    .figs { color: var(--muted); font-size: .9rem; margin: 0 0 .8rem; }
+    .cap, .fine { color: var(--muted); font-size: .85rem; margin: .7rem 0 0; }
+    .row { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: .7rem; font-size: .85rem; color: var(--muted); margin: .35rem 0; }
+    .track { display: flex; align-items: center; gap: .5rem; height: 1.1rem; min-width: 0; }
+    .track i { display: block; height: 100%; flex: none; }
+    .track .old { background: var(--muted); opacity: .5; border-radius: .2rem 0 0 .2rem; }
+    .track .new { background: var(--accent); border-radius: .2rem; }
+    .track .old + .new { border-radius: 0 .2rem .2rem 0; }
+    .track b { color: var(--fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .bar { display: flex; height: 1.6rem; border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; margin: .4rem 0 .5rem; }
+    .bar span { display: block; height: 100%; }
+    .s1 { background: var(--accent); } .s2 { background: var(--fg); } .s3 { background: var(--muted); }
+    .legend { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .85rem; color: var(--soft); }
+    .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: .15rem; margin-right: .4rem; vertical-align: -.05rem; border: 1px solid var(--border); }
+    .sw.s0 { background: var(--bg); }
+    .tiles { list-style: none; display: grid; grid-template-columns: 1fr; gap: .75rem; margin: .75rem 0 0; padding: 0; }
+    @media (min-width: 40rem) { .tiles { grid-template-columns: repeat(3, 1fr); } }
+    .tiles li { border: 1px solid var(--border); border-radius: .6rem; padding: .9rem 1rem 1rem; }
+    .tiles b { display: block; font-size: 2.2rem; line-height: 1.1; letter-spacing: -.02em; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .tiles span { display: block; margin-top: .4rem; font-size: .9rem; color: var(--soft); }
+    .fixes { display: grid; grid-template-columns: 1fr; gap: .75rem; margin: 0; }
+    @media (min-width: 40rem) { .fixes { grid-template-columns: 1fr 1fr; } }
+    .fix { border: 1px solid var(--border); border-radius: .6rem; padding: .8rem 1rem .9rem; background: var(--bg); }
+    .fix h3 { margin: 0 0 .3rem; font-size: 1.1rem; text-wrap: pretty; }
+    .fix h3 .n { color: var(--accent); font-family: var(--mono); margin-right: .5rem; }
+    .fix p { margin: 0 0 .4rem; font-size: .92rem; color: var(--soft); }
+    .fix .ask { color: var(--fg); font-weight: 600; font-size: 1rem; }
+    .fix .skill { color: var(--muted); font-size: .85rem; margin: .5rem 0 0; }
+    .chart{position:relative;margin:.8rem 0 .3rem;padding:1.4rem 0 0 0;border-bottom:1px solid var(--border)}.chart .bars{display:flex;align-items:flex-end;gap:2px;height:9rem;border-left:1px solid var(--border)}.chart .bars i{flex:1;background:var(--muted);opacity:.75;border-radius:2px 2px 0 0;min-width:2px}.chart .bars i.mark{background:var(--accent);opacity:1}.chart .ymax{position:absolute;top:.2rem;left:.3rem;font-size:.75rem;color:var(--muted)}.chart .vline{position:absolute;top:1.4rem;bottom:0;border-left:1px dashed var(--accent);opacity:.6}.chart .vlab{position:absolute;top:0;transform:translateX(.4rem);font-size:.75rem;color:var(--accent);white-space:nowrap}.xax{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin:.3rem 0 0}@media(max-width:34rem){.chart .vlab{transform:translateX(-100%);margin-left:-.4rem}}
+
+    /* Rule cards: number, the rule, and its reason beside it (below it on narrow screens) */
+    .rules { list-style: none; margin: 0; padding: 0; counter-reset: r; }
+    .rules > li { counter-increment: r; display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: .8rem; padding: 1.5rem 0; border-top: 1px solid var(--border); }
+    .rules > li::before { content: counter(r, decimal-leading-zero); font-family: var(--mono); font-weight: 700; color: var(--accent); line-height: 1.5rem; padding-top: .05rem; }
+    .rules .what { grid-column: 2; min-width: 0; }
+    .rules .t { font-size: 1.15rem; line-height: 1.5rem; margin: 0 0 .45rem; text-wrap: pretty; }
+    .rules .r { margin: 0; color: var(--soft); }
+    .rules .tip, .rules .skill { margin: .6rem 0 0; font-size: .85rem; color: var(--muted); }
+    .rules .why { grid-column: 2; margin: 1rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--border); font-size: .9rem; color: var(--muted); }
+    .rules .why p { margin: 0; }
+    .rules .why .lab { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .2rem; }
+    .rules .why .num { margin-top: .55rem; }
+    .rules .why .num b { display: block; font-size: 1.7rem; line-height: 1.15; letter-spacing: -.02em; color: var(--fg); font-variant-numeric: tabular-nums; }
+    @media (min-width: 52rem) {
+      .rules > li { grid-template-columns: 2.2rem minmax(0, 1fr) 17rem; column-gap: 1.1rem; }
+      .rules .why { grid-column: 3; grid-row: 1; margin: 0; align-self: start; }
+    }
+
+    /* Tables and collapsed chapters */
     .tw { overflow-x: auto; margin: .6rem 0 1rem; }
     table { border-collapse: collapse; width: 100%; font-size: .85rem; }
     th, td { border-bottom: 1px solid var(--border); padding: .4rem .6rem .4rem 0; text-align: left; vertical-align: top; }
@@ -55,33 +116,19 @@
     .wide { min-width: 30rem; }
     .notes li + li { margin-top: .5rem; }
     .notes { font-size: .85rem; padding-left: 1.2rem; }
-    .formula { margin: 1.25rem 0 1.5rem; padding: 1rem 1.1rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: .6rem; background: var(--surface); font-size: clamp(1.15rem, 4.5vw, 1.45rem); line-height: 1.35; color: var(--fg); font-weight: 600; }
-    .formula small { display: block; margin-top: .4rem; font-size: .9rem; font-weight: 400; color: var(--muted); }
-    .formula .label { display: block; margin-bottom: .35rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-    @media (min-width: 52rem) { .formula, .formula small { white-space: nowrap; } } /* desktop: main and side sentence each on one line (Jakob, 2026-12-01); keep the main sentence under about 69 characters and the side sentence under about 115 */
     .fig { margin: 1rem 0 1.5rem; padding: 0; }
+    .fig h3 { margin-top: 1rem; }
     .fig h4 { font-size: .9rem; margin: 1rem 0 .25rem; }
-    .bar { display: flex; height: 1.6rem; border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; margin: .4rem 0 .5rem; }
-    .bar span { display: block; height: 100%; }
-    .s1 { background: var(--accent); } .s2 { background: var(--fg); } .s3 { background: var(--muted); }
-    .legend { list-style: none; margin: 0 0 .5rem; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .85rem; }
-    .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: .15rem; margin-right: .35rem; vertical-align: -.05rem; border: 1px solid var(--border); }
-    .sw.s0 { background: var(--bg); }
-    .cap, .fine { color: var(--muted); font-size: .85rem; margin: .4rem 0 0; }
+    .more { margin: 3.25rem 0 0; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
     /* Collapsed chapters form one list: a line above and below, one shared line between neighbours, no gaps. */
     details:not(.terms) { margin: 1.5rem 0 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .more + details:not(.terms) { margin-top: .6rem; }
     details:not(.terms) + details:not(.terms) { margin-top: 0; border-top: 0; }
     details:not(.terms):has(+ .others) { border-bottom: 0; }
     summary { cursor: pointer; font-weight: 600; font-size: 1.1rem; padding: .8rem 0; }
-  .terms{font-size:.92em;border:1px solid var(--border);border-radius:.6rem;margin:1rem 0;padding:0 1rem}.terms summary{font-size:.95rem;padding:.6rem 0}.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.5rem;margin:0 0 .9rem}.tgrid dt{font-weight:600}.tgrid dd{margin:0;opacity:.85}@media(max-width:40rem){.tgrid{grid-template-columns:1fr}}
-.crumb a.cases{color:var(--muted)}.crumb a.cases:hover,.crumb a.cases:focus-visible{color:var(--accent)}.casenav{margin-left:.9rem;font-family:var(--mono);font-size:.85rem;white-space:nowrap}.casenav a,.casenav span{margin-right:.55rem}.casenav a{color:var(--muted)}.casenav a:hover,.casenav a:focus-visible{color:var(--accent)}.casenav span{color:var(--fg)}
-.others{margin:3rem 0 0;padding-top:0}.others h2{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.others ul{list-style:none;margin:0;padding:0}.others li{display:flex;flex-wrap:wrap;gap:.1rem 1.5rem;align-items:baseline;padding:.45rem 0}.others a{font-family:var(--mono);font-weight:700;color:var(--fg)}.others a:hover,.others a:focus-visible{color:var(--accent)}.others .cs{color:var(--muted);font-size:.9rem}
-footer{text-align:right}
-.crumb a,.crumb a.cases{color:var(--muted)}.crumb a:hover,.crumb a:focus-visible{color:var(--accent)}
-.byline{color:var(--muted);font-size:.9rem;margin:0 0 1.25rem}.byline .sep{margin:0 .5rem}
-.dl .btn{color:var(--accent)}
-.dl .btn.quiet{background:transparent;color:var(--muted);font-size:.85rem;padding:.35rem .7rem}.dl .btn.quiet:hover,.dl .btn.quiet:focus-visible{color:var(--fg);border-color:var(--muted)}
-</style>
+    .terms { font-size:.92em; border:1px solid var(--border); border-radius:.6rem; margin:.75rem 0 0; padding:0 1rem; } .terms summary { font-size:.95rem; padding:.6rem 0; } .tgrid { display:grid; grid-template-columns:1fr 1fr; gap:.6rem 1.5rem; margin:0 0 .9rem; } .tgrid dt { font-weight:600; } .tgrid dd { margin:0; opacity:.85; } @media(max-width:40rem){ .tgrid { grid-template-columns:1fr; } }
+    .others { margin:3rem 0 0; padding-top:0; } .others h2 { margin:0 0 .6rem; font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); } .others ul { list-style:none; margin:0; padding:0; } .others li { display:flex; flex-wrap:wrap; gap:.1rem 1.5rem; align-items:baseline; padding:.45rem 0; } .others a { font-family:var(--mono); font-weight:700; color:var(--fg); } .others a:hover, .others a:focus-visible { color:var(--accent); } .others .cs { color:var(--muted); font-size:.9rem; }
+  </style>
 </head>
 <body>
   <main>
@@ -90,35 +137,148 @@ footer{text-align:right}
     <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-11-27">2026-11-27</time></p>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/cheap-agents/">/cheap-agents</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/lanes/">/lanes</a>, <a href="/skills/measure-ui/">/measure-ui</a>, <a href="/skills/lie-detector/">/lie-detector</a>, <a href="/skills/blindfold/">/blindfold</a></p>
 
-    <p>Coding agents use up a subscription limit fast. These 7 rules and 7 habits show where it goes and how to use less.</p>
+    <p class="lede">Coding agents use up a subscription limit fast. I had a script read all my sessions from 7 October to 1 December 2026, 2,649 of them, to see where mine went. These 7 rules and 7 habits are what I took from it.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Usage ≈ number of requests × average conversation length<small>because every request re-reads the whole conversation.</small></p>
+
+    <figure class="figbox">
+      <p class="figt">Why a long conversation costs so much</p>
+      <div class="row"><span>Request 1</span><span class="track"><i class="new" style="width:12%"></i></span></div>
+      <div class="row"><span>Request 2</span><span class="track"><i class="old" style="width:12%"></i><i class="new" style="width:12%"></i></span></div>
+      <div class="row"><span>Request 3</span><span class="track"><i class="old" style="width:24%"></i><i class="new" style="width:12%"></i></span></div>
+      <div class="row"><span>Request 4</span><span class="track"><i class="old" style="width:36%"></i><i class="new" style="width:12%"></i></span></div>
+      <div class="row"><span>Request 5</span><span class="track"><i class="old" style="width:48%"></i><i class="new" style="width:12%"></i></span></div>
+      <ul class="legend"><li><i class="sw s3"></i>read again: everything said so far</li><li><i class="sw s1"></i>new</li></ul>
+      <figcaption class="cap">A request is each time the agent sends the conversation to the model. That happens for every reply and every tool step, and each time the whole conversation so far (the context) goes along. Illustration, not measured.</figcaption>
+    </figure>
+    <ul class="tiles">
+      <li><b>46 %</b><span>of my usage came from requests that carried more than 150k tokens. A token is a small piece of text, about three quarters of a word.</span></li>
+      <li><b>13×</b><span>is about what a request cost after a pause of an hour or more, compared with one within five minutes.</span></li>
+      <li><b>12 %</b><span>of my usage went to helper agents. A helper is a second agent the main one starts for a side job.</span></li>
+    </ul>
+    <p class="cap">Estimates from my own sessions. How they were measured is at the end of the page.</p>
     <details class="terms"><summary>Terms (12)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Context</dt><dd>everything the agent re-reads with each message: the whole conversation so far.</dd></div><div><dt>Cache</dt><dd>a temporary copy of the context that makes re-reading cheap, until it expires.</dd></div><div><dt>Helper agent</dt><dd>a second agent the main one starts for a side job, with its own context.</dd></div><div><dt>Handoff file</dt><dd>a short summary of the state, written so a fresh session can continue.</dd></div><div><dt>Worktree</dt><dd>a second folder for the same project (repository), on its own branch (a separate line of changes), so parallel sessions do not collide.</dd></div><div><dt>MCP server</dt><dd>a connection that gives the agent access to an external tool.</dd></div><div><dt>Request</dt><dd>each time the agent sends the conversation to the model, for every reply and every tool step.</dd></div><div><dt>Token</dt><dd>a small piece of text, about three quarters of a word. Usage is counted in tokens.</dd></div><div><dt>Effort</dt><dd>a setting for how long the model thinks before it answers.</dd></div><div><dt>CLAUDE.md / AGENTS.md</dt><dd>the file of standing instructions your agent reads at the start of every session.</dd></div><div><dt>Skill</dt><dd>a file of instructions the agent follows when a task fits it, or when you type its name, for example /fresh.</dd></div></dl></details>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
+    <p class="h2sub">CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at the start of every session. Paste the rules there, or download them.</p>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
       <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
     </p>
     <ol class="rules" id="orders">
-      <li><span class="r">When I tell you the context is large (about 150k tokens, shown by /context, a Claude Code command that shows what fills the context window, or by the status line, the bar at the bottom of Claude Code), or when a long task reaches a natural break, write a handoff file and suggest continuing in a fresh session.</span><span class="why">Why: Each request costs more the longer the conversation is. In my sessions, requests carrying more than 150k tokens made up 46 % of all usage.</span><span class="why">Skill: <a href="/skills/fresh/">/fresh</a> notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's fantastic <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener">/handoff</a> skill.</span></li>
-      <li><span class="r">Run only the tests that cover the changed files (for example `vitest related --run &lt;files&gt;`), and the project's full test and lint run before merging. Write long output to a log file and read only the relevant lines, not the whole file.</span><span class="why">Why: Whatever the agent reads is sent again with every later request. Tool results (command output and file contents) were about 21 % of everything sent in my sessions (an estimate). Test output was only about 1 % of those results.</span></li>
-      <li><span class="r">When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.</span><span class="why">Why: Images are large, about 5 % of everything sent in my sessions (an estimate), and once too many pile up Claude Code drops the oldest and re-reads the rest at full price.</span><span class="why">Skill: <a href="/skills/measure-ui/">/measure-ui</a> checks a page's layout with measured element sizes and positions instead of screenshots.</span></li>
-      <li><span class="r">When you start a helper agent, set its model explicitly: Haiku (small) for search and reading, Sonnet (mid-size) at medium effort for building from a clear brief, the largest model only for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context.</span><span class="why">Why: Each helper runs on its own model, so a big one costs on every request it makes. Across my sessions, a request by an Opus helper cost about 2.5 times as much as one by a Sonnet helper. All helpers together made 12 % of my usage.</span><span class="why">Skill: <a href="/skills/cheap-agents/">/cheap-agents</a> decides whether a helper is worth starting and picks the cheapest model that does its job.</span></li>
-      <li><span class="r">Search yourself first. Start helpers only for what your search did not find, and have them report paths and line numbers.</span><span class="why">Why: Every helper adds requests of its own. A typical Sonnet or Opus helper in my sessions made 13 to 20 of them.</span></li>
-      <li><span class="r">Never poll (check again and again). Run long commands in the background, end your reply, and let the notification wake the session when the command finishes.</span><span class="why">Why: Each "is it done yet?" is a new request with the whole conversation. The share is small: requests whose only action was a sleep command (a command that just waits) were 0.6 % of my usage, with other ways of waiting not counted.</span></li>
-      <li><span class="r">If you run several sessions on one repository at the same time, give each its own worktree and branch (`claude --worktree &lt;name&gt;`), and merge one branch at a time into the main branch.</span><span class="why">Why: Parallel sessions in one repository break each other's work, and repairs cost requests.</span><span class="why">Skill: <a href="/skills/lanes/">/lanes</a> gives each parallel session its own worktree and branch.</span></li>
-    </ol>
-    <h2>Habits for you (an agent cannot do these)</h2>
-    <ol class="rules" id="habits">
-      <li><span class="r">Pick model and effort at the start of a session. A model switch mid-session loses the cache. An effort change does not on current models (see Claims checked).</span><span class="why">Why: In my sessions, a request right after a switch wrote 70 % of its context into the cache again (a cache write costs more than a cache read), against 1 % otherwise. Requests right after a switch were rare: 0.5 % of usage.</span></li>
-      <li><span class="r">When a task has several separate parts, give each part its own fresh session.</span><span class="why">Why: A new part rarely needs the old conversation, but every request would carry it along.</span></li>
-      <li><span class="r">After a break of over an hour in a long conversation, start fresh from a handoff file. What counts as long is your call. I use about 100k tokens.</span><span class="why">Why: On a subscription the cache of the main conversation lasts one hour. Helpers and compaction get five minutes. In my sessions, a request after a pause of an hour or more wrote 71 % of its context again and cost about 13 times as much as one within five minutes. Such requests made up 4.5 % of usage.</span><span class="why">Skill: <a href="/skills/fresh/">/fresh</a> also resumes work from a handoff file after a long pause.</span></li>
-      <li><span class="r">Compact (summarise the conversation) at natural breaks while the cache is still valid, never right after a long pause. Use /rewind to drop a dead end, /clear for an empty conversation.</span><span class="why">Why: Compacting reads the whole conversation: cheap while the cache is still valid, full price once it has expired.</span></li>
-      <li><span class="r">Keep the rule files the agent loads at the start of every session short: a small index file that points to topic files, which are read only when needed.</span><span class="why">Why: Every line of an always-loaded file goes out with every request.</span></li>
-      <li><span class="r">Turn off MCP servers you do not use.</span><span class="why">Why: On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise every tool definition goes out with each request.</span></li>
-      <li><span class="r">Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only).</span><span class="why">Why: A low rate means context is being written again instead of read from the cache, which costs more.</span></li>
+      <li>
+        <div class="what">
+          <h3 class="t">Move long conversations to a fresh session</h3>
+          <p class="r">When I tell you the context is large (about 150k tokens), or when a long task reaches a natural break, write a handoff file and suggest continuing in a fresh session.</p>
+          <p class="tip">A handoff file is a short summary of the state, written so a fresh session can continue. You see the context size with /context in Claude Code, or in the status line, the bar at the bottom.</p>
+          <p class="skill">Skill: <a href="/skills/fresh/">/fresh</a> notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's fantastic <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener">/handoff</a> skill.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>Each request costs more the longer the conversation is.</p><p class="num"><b>46 %</b>of all usage in my sessions came from requests carrying more than 150k tokens.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Keep long output out of the conversation</h3>
+          <p class="r">Run only the tests that cover the changed files (for example `vitest related --run &lt;files&gt;`), and the project's full test and lint run before merging. Write long output to a log file and read only the relevant lines, not the whole file.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>Whatever the agent reads is sent again with every later request.</p><p class="num"><b>21 %</b>of everything sent in my sessions was tool results: command output and file contents (an estimate). Test output was only about 1 % of those results.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Measure layouts, don't screenshot them</h3>
+          <p class="r">When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.</p>
+          <p class="skill">Skill: <a href="/skills/measure-ui/">/measure-ui</a> checks a page's layout with measured element sizes and positions instead of screenshots.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>Images are large. Once too many pile up, Claude Code drops the oldest and re-reads the rest at full price.</p><p class="num"><b>5 %</b>of everything sent in my sessions was images (an estimate).</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Give every helper the cheapest model that does the job</h3>
+          <p class="r">When you start a helper agent, set its model explicitly: Haiku (small) for search and reading, Sonnet (mid-size) at medium effort for building from a clear brief, the largest model only for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context.</p>
+          <p class="skill">Skill: <a href="/skills/cheap-agents/">/cheap-agents</a> decides whether a helper is worth starting and picks the cheapest model that does its job.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 12 % of my usage.</p><p class="num"><b>2.5×</b>is about what a request by an Opus helper cost, compared with one by a Sonnet helper, across my sessions.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Search first, then call helpers</h3>
+          <p class="r">Search yourself first. Start helpers only for what your search did not find, and have them report paths and line numbers.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>Every helper adds requests of its own.</p><p class="num"><b>13 to 20</b>requests is what a typical Sonnet or Opus helper made in my sessions.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Never wait in a loop</h3>
+          <p class="r">Never poll (check again and again). Run long commands in the background, end your reply, and let the notification wake the session when the command finishes.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>Each "is it done yet?" is a new request with the whole conversation. The share is small.</p><p class="num"><b>0.6 %</b>of my usage went to requests whose only action was a sleep command (a command that just waits). Other ways of waiting are not counted.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">One worktree per parallel session</h3>
+          <p class="r">If you run several sessions on one repository at the same time, give each its own worktree and branch (`claude --worktree &lt;name&gt;`), and merge one branch at a time into the main branch.</p>
+          <p class="tip">A worktree is a second folder for the same project (repository), on its own branch (a separate line of changes).</p>
+          <p class="skill">Skill: <a href="/skills/lanes/">/lanes</a> gives each parallel session its own worktree and branch.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>Parallel sessions in one repository break each other's work, and repairs cost requests.</p></div>
+      </li>
     </ol>
 
+    <h2>Habits for you (an agent cannot do these)</h2>
+    <ol class="rules" id="habits">
+      <li>
+        <div class="what">
+          <h3 class="t">Pick the model before you start</h3>
+          <p class="r">Pick model and effort at the start of a session. A model switch mid-session loses the cache. An effort change does not on current models (see Claims checked).</p>
+          <p class="tip">The cache is a temporary copy of the context that makes re-reading cheap, until it expires. Effort is a setting for how long the model thinks before it answers.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>A cache write costs more than a cache read. Requests right after a switch were rare: 0.5 % of usage.</p><p class="num"><b>70 %</b>of its context is what a request right after a switch wrote into the cache again in my sessions, against 1 % otherwise.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">One part, one session</h3>
+          <p class="r">When a task has several separate parts, give each part its own fresh session.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>A new part rarely needs the old conversation, but every request would carry it along.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">After a long break, start fresh</h3>
+          <p class="r">After a break of over an hour in a long conversation, start fresh from a handoff file. What counts as long is your call. I use about 100k tokens.</p>
+          <p class="skill">Skill: <a href="/skills/fresh/">/fresh</a> also resumes work from a handoff file after a long pause.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>On a subscription the cache of the main conversation lasts one hour. Requests after a longer pause made up 4.5 % of usage.</p><p class="num"><b>71 %</b>of its context is what a request after a pause of an hour or more wrote again in my sessions. It cost about 13 times as much as one within five minutes.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Compact while the cache is still valid</h3>
+          <p class="r">Compact (summarise the conversation) at natural breaks while the cache is still valid, never right after a long pause. Use /rewind to drop a dead end, /clear for an empty conversation.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>Compacting reads the whole conversation: cheap while the cache is still valid, full price once it has expired.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Keep always-loaded rule files short</h3>
+          <p class="r">Keep the rule files the agent loads at the start of every session short: a small index file that points to topic files, which are read only when needed.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>Every line of an always-loaded file goes out with every request.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Switch off unused MCP servers</h3>
+          <p class="r">Turn off MCP servers you do not use.</p>
+          <p class="tip">An MCP server is a connection that gives the agent access to an external tool.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise every tool definition goes out with each request.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Watch the cache hit rate</h3>
+          <p class="r">Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only).</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>A low rate means context is being written again instead of read from the cache, which costs more.</p></div>
+      </li>
+    </ol>
+
+    <p class="more">The details</p>
 
     <details>
       <summary>Claims checked</summary>
@@ -137,10 +297,10 @@ footer{text-align:right}
       <summary>Settings worth knowing</summary>
     <div class="tw"><table class="wide">
       <tbody>
-        <tr><th scope="row">Cache lifetime</th><td><code>promptCacheTtl</code> (main conversation) and <code>subagentPromptCacheTtl</code> (everything else), each <code>5m</code> or <span class="nw"><code>1h</code>,</span> Claude Code v2.1.242 or later.</td></tr>
+        <tr><th scope="row">Cache lifetime</th><td><code>promptCacheTtl</code> (main conversation) and <code>subagentPromptCacheTtl</code> (everything else), each <code>5m</code> or <span class="nw"><code>1h</code>,</span> Claude Code v2.1.242 or later. On a subscription the main conversation gets one hour, helpers and compaction (summarising the conversation) get five minutes.</td></tr>
         <tr><th scope="row">Silent drop to 5 min</th><td>Once your plan's usage limit is used up and Claude Code draws on usage credits (extra usage billed beyond the plan limit), the main conversation drops from a 1-hour to a 5-minute cache. To keep 1 hour, set <code>promptCacheTtl</code> to <code>"1h"</code>.</td></tr>
-        <tr><th scope="row">Cache breakers that look free</th><td>Switching fast mode (a faster setting at a higher cost per token, with its own cache), reloading plugins (<code>/reload-plugins</code>), denying a whole tool, updating Claude Code.</td></tr>
-        <tr><th scope="row">/usage</th><td>Breaks usage down by skills, subagents, plugins and MCP servers.</td></tr>
+        <tr><th scope="row">Actions that reset the cache without warning</th><td>Switching fast mode (a faster setting at a higher cost per token, with its own cache), reloading plugins (<code>/reload-plugins</code>), denying a whole tool, updating Claude Code.</td></tr>
+        <tr><th scope="row">/usage</th><td>Breaks usage down by skills, helper agents (Claude Code calls them subagents), plugins and MCP servers.</td></tr>
       </tbody>
     </table></div>
     </details>
@@ -185,7 +345,7 @@ footer{text-align:right}
       <h3>Notes</h3>
       <ul class="notes">
         <li>Polling: only requests whose one action was a sleep in the foreground of the shell are counted. Such sleeps were 2.2 % of 98,753 shell calls. Waiting through other tools (monitors, listing sessions) is not counted.</li>
-        <li>Always loaded: CLAUDE.md here and in the folders above, rule files without a <code>paths</code> filter, the first 200 lines or 25 KB of MEMORY.md. Codex caps its AGENTS.md chain with a size limit (<code>project_doc_max_bytes</code>), and Antigravity at 24,000 bytes per rule file and 20,000 tokens for all always-on rules.</li>
+        <li>Always loaded: CLAUDE.md here and in the folders above, rule files without a <code>paths</code> filter, the first 200 lines or 25 KB of MEMORY.md. Codex and Antigravity are two other coding agents. Codex caps its AGENTS.md chain with a size limit (<code>project_doc_max_bytes</code>), and Antigravity at 24,000 bytes per rule file and 20,000 tokens for all always-on rules.</li>
         <li>Loaded only when needed: CLAUDE.md files in subfolders, rule files with a <code>paths</code> filter, memory topic files. MCP tools (tools from external connectors) are by default loaded only when a task needs them, so toggling a server mid-session keeps the cache. With preloaded tools it does not. Plugin skills, commands, agents and hooks never invalidate the cache. MEMORY.md is the index of the memory folder.</li>
       </ul>
 

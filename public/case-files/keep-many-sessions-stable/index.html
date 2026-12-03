@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"8 Rules to keep parallel Agent Sessions stable","description":"Crashes came from what sessions left running, not from the sessions. Rules for your agent.","datePublished":"2026-11-29","url":"https://jakobchristensen.com/case-files/keep-many-sessions-stable/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
-    :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+    :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --soft:#d3cfca; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -28,25 +28,86 @@
     a { color: var(--accent); text-decoration: none; }
     .crumb { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: .9rem; margin:0 0 1.5rem; }
     h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); margin:0 0 .25rem; letter-spacing:-.02em; }
-    h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
+    h2 { font-size: 1.4rem; margin: 3.25rem 0 .4rem; letter-spacing:-.01em; line-height: 1.3; }
     h3 { font-size: 1rem; margin: 1.5rem 0 .25rem; }
-    p, li, td, th { text-wrap: pretty; } h2, h3 { text-wrap: balance; } .formula, .formula small { text-wrap: pretty; } /* never balance body text: it ends lines early and leaves empty space on the right */ .nw { white-space: nowrap; }
-    .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
-    code { font-family: var(--mono); font-size: .9em; background: var(--surface); padding: .1rem .35rem; border-radius:.3rem; }
-    dl { margin: 0 0 1rem; }
-    dt { font-weight: 600; margin-top: .6rem; }
-    dd { margin: 0; }
+    p, li, td, th, figcaption { text-wrap: pretty; } h2, h3 { text-wrap: balance; } .formula, .formula small { text-wrap: pretty; } /* never balance body text: it ends lines early and leaves empty space on the right */ .nw { white-space: nowrap; }
+    code { font-family: var(--mono); font-size: .9em; background: var(--surface); padding: .1rem .35rem; border-radius:.3rem; overflow-wrap: anywhere; }
     pre { margin: 1rem 0; padding: .9rem 1rem; overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: .6rem; font-family: var(--mono); font-size: .8rem; line-height: 1.55; }
     pre code { background: none; padding: 0; font-size: inherit; }
-    .dl { display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; margin: 1rem 0; }
+    .lede { font-size: 1.2rem; line-height: 1.55; margin: 0 0 1.25rem; }
+    .h2sub { color: var(--muted); margin: 0 0 1rem; }
+    .dl { display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; margin: 1rem 0 1.5rem; }
     .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); color: var(--fg); font: inherit; text-decoration:none; cursor: pointer; }
     .btn:hover, .btn:focus-visible { border-color: var(--accent); }
-    .rules li + li, .open li + li { margin-top: .35rem; }
-    .rules .why { display: block; margin-top: .15rem; font-size: .85rem; color: var(--muted); text-wrap: pretty; }
-    .rules li:has(.why) { margin-bottom: .8rem; }
-    .src { font-size: .9rem; color: var(--muted); }
-    footer { max-width:52rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size:.9rem; }
-    .skills { font-size: .9rem; margin: 0 0 1.5rem; }
+    .dl .btn { color: var(--accent); }
+    .dl .btn.quiet { background:transparent; color:var(--muted); font-size:.85rem; padding:.35rem .7rem; }
+    .dl .btn.quiet:hover, .dl .btn.quiet:focus-visible { color:var(--fg); border-color:var(--muted); }
+    .open li + li { margin-top: .35rem; }
+    footer { max-width:52rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size:.9rem; text-align:right; }
+    .skills { font-size: .9rem; margin: 0 0 1.75rem; }
+    .byline { color:var(--muted); font-size:.9rem; margin:0 0 1.25rem; } .byline .sep { margin:0 .5rem; }
+    .crumb a, .crumb a.cases { color:var(--muted); } .crumb a:hover, .crumb a:focus-visible { color:var(--accent); }
+    .casenav { margin-left:.9rem; font-family:var(--mono); font-size:.85rem; white-space:nowrap; } .casenav a, .casenav span { margin-right:.55rem; } .casenav a { color:var(--muted); } .casenav a:hover, .casenav a:focus-visible { color:var(--accent); } .casenav span { color:var(--fg); }
+
+    /* Rule of thumb box */
+    .formula { margin: 1.25rem 0 1.5rem; padding: 1rem 1.1rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: .6rem; background: var(--surface); font-size: clamp(1.15rem, 4.5vw, 1.45rem); line-height: 1.35; color: var(--fg); font-weight: 600; }
+    .formula small { display: block; margin-top: .4rem; font-size: .9rem; font-weight: 400; color: var(--muted); }
+    .formula .label { display: block; margin-bottom: .35rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    @media (min-width: 52rem) { .formula, .formula small { white-space: nowrap; } } /* desktop: main and side sentence each on one line (Jakob, 2026-12-01); keep the main sentence under about 69 characters and the side sentence under about 115 */
+
+    /* Lead picture and number tiles */
+    .figbox { margin: 1.5rem 0 0; padding: 1.1rem 1.2rem 1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+    .figt { font-weight: 700; margin: 0 0 .7rem; }
+    .figt + .figs { margin-top: -.5rem; }
+    .figs { color: var(--muted); font-size: .9rem; margin: 0 0 .8rem; }
+    .cap, .fine { color: var(--muted); font-size: .85rem; margin: .7rem 0 0; }
+    .row { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: .7rem; font-size: .85rem; color: var(--muted); margin: .35rem 0; }
+    .track { display: flex; align-items: center; gap: .5rem; height: 1.1rem; min-width: 0; }
+    .track i { display: block; height: 100%; flex: none; }
+    .track .old { background: var(--muted); opacity: .5; border-radius: .2rem 0 0 .2rem; }
+    .track .new { background: var(--accent); border-radius: .2rem; }
+    .track .old + .new { border-radius: 0 .2rem .2rem 0; }
+    .track b { color: var(--fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .bar { display: flex; height: 1.6rem; border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; margin: .4rem 0 .5rem; }
+    .bar span { display: block; height: 100%; }
+    .s1 { background: var(--accent); } .s2 { background: var(--fg); } .s3 { background: var(--muted); }
+    .legend { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .85rem; color: var(--soft); }
+    .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: .15rem; margin-right: .4rem; vertical-align: -.05rem; border: 1px solid var(--border); }
+    .sw.s0 { background: var(--bg); }
+    .tiles { list-style: none; display: grid; grid-template-columns: 1fr; gap: .75rem; margin: .75rem 0 0; padding: 0; }
+    @media (min-width: 40rem) { .tiles { grid-template-columns: repeat(3, 1fr); } }
+    .tiles li { border: 1px solid var(--border); border-radius: .6rem; padding: .9rem 1rem 1rem; }
+    .tiles b { display: block; font-size: 2.2rem; line-height: 1.1; letter-spacing: -.02em; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .tiles span { display: block; margin-top: .4rem; font-size: .9rem; color: var(--soft); }
+    .fixes { display: grid; grid-template-columns: 1fr; gap: .75rem; margin: 0; }
+    @media (min-width: 40rem) { .fixes { grid-template-columns: 1fr 1fr; } }
+    .fix { border: 1px solid var(--border); border-radius: .6rem; padding: .8rem 1rem .9rem; background: var(--bg); }
+    .fix h3 { margin: 0 0 .3rem; font-size: 1.1rem; text-wrap: pretty; }
+    .fix h3 .n { color: var(--accent); font-family: var(--mono); margin-right: .5rem; }
+    .fix p { margin: 0 0 .4rem; font-size: .92rem; color: var(--soft); }
+    .fix .ask { color: var(--fg); font-weight: 600; font-size: 1rem; }
+    .fix .skill { color: var(--muted); font-size: .85rem; margin: .5rem 0 0; }
+    .chart{position:relative;margin:.8rem 0 .3rem;padding:1.4rem 0 0 0;border-bottom:1px solid var(--border)}.chart .bars{display:flex;align-items:flex-end;gap:2px;height:9rem;border-left:1px solid var(--border)}.chart .bars i{flex:1;background:var(--muted);opacity:.75;border-radius:2px 2px 0 0;min-width:2px}.chart .bars i.mark{background:var(--accent);opacity:1}.chart .ymax{position:absolute;top:.2rem;left:.3rem;font-size:.75rem;color:var(--muted)}.chart .vline{position:absolute;top:1.4rem;bottom:0;border-left:1px dashed var(--accent);opacity:.6}.chart .vlab{position:absolute;top:0;transform:translateX(.4rem);font-size:.75rem;color:var(--accent);white-space:nowrap}.xax{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin:.3rem 0 0}@media(max-width:34rem){.chart .vlab{transform:translateX(-100%);margin-left:-.4rem}}
+
+    /* Rule cards: number, the rule, and its reason beside it (below it on narrow screens) */
+    .rules { list-style: none; margin: 0; padding: 0; counter-reset: r; }
+    .rules > li { counter-increment: r; display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: .8rem; padding: 1.5rem 0; border-top: 1px solid var(--border); }
+    .rules > li::before { content: counter(r, decimal-leading-zero); font-family: var(--mono); font-weight: 700; color: var(--accent); line-height: 1.5rem; padding-top: .05rem; }
+    .rules .what { grid-column: 2; min-width: 0; }
+    .rules .t { font-size: 1.15rem; line-height: 1.5rem; margin: 0 0 .45rem; text-wrap: pretty; }
+    .rules .r { margin: 0; color: var(--soft); }
+    .rules .tip, .rules .skill { margin: .6rem 0 0; font-size: .85rem; color: var(--muted); }
+    .rules .why { grid-column: 2; margin: 1rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--border); font-size: .9rem; color: var(--muted); }
+    .rules .why p { margin: 0; }
+    .rules .why .lab { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .2rem; }
+    .rules .why .num { margin-top: .55rem; }
+    .rules .why .num b { display: block; font-size: 1.7rem; line-height: 1.15; letter-spacing: -.02em; color: var(--fg); font-variant-numeric: tabular-nums; }
+    @media (min-width: 52rem) {
+      .rules > li { grid-template-columns: 2.2rem minmax(0, 1fr) 17rem; column-gap: 1.1rem; }
+      .rules .why { grid-column: 3; grid-row: 1; margin: 0; align-self: start; }
+    }
+
+    /* Tables and collapsed chapters */
     .tw { overflow-x: auto; margin: .6rem 0 1rem; }
     table { border-collapse: collapse; width: 100%; font-size: .85rem; }
     th, td { border-bottom: 1px solid var(--border); padding: .4rem .6rem .4rem 0; text-align: left; vertical-align: top; }
@@ -55,42 +116,19 @@
     .wide { min-width: 30rem; }
     .notes li + li { margin-top: .5rem; }
     .notes { font-size: .85rem; padding-left: 1.2rem; }
-    .formula { margin: 1.25rem 0 1.5rem; padding: 1rem 1.1rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: .6rem; background: var(--surface); font-size: clamp(1.15rem, 4.5vw, 1.45rem); line-height: 1.35; color: var(--fg); font-weight: 600; }
-    .formula small { display: block; margin-top: .4rem; font-size: .9rem; font-weight: 400; color: var(--muted); }
-    .formula .label { display: block; margin-bottom: .35rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-    @media (min-width: 52rem) { .formula, .formula small { white-space: nowrap; } } /* desktop: main and side sentence each on one line (Jakob, 2026-12-01); keep the main sentence under about 69 characters and the side sentence under about 115 */
     .fig { margin: 1rem 0 1.5rem; padding: 0; }
     .fig h3 { margin-top: 1rem; }
-    .bar { display: flex; height: 1.6rem; border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; margin: .4rem 0 .5rem; }
-    .bar span { display: block; height: 100%; }
-    .s1 { background: var(--accent); } .s2 { background: var(--fg); } .s3 { background: var(--muted); }
-    .legend { list-style: none; margin: 0 0 .5rem; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .85rem; }
-    .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: .15rem; margin-right: .35rem; vertical-align: -.05rem; border: 1px solid var(--border); }
-    .sw.s0 { background: var(--bg); }
-    .cap, .fine { color: var(--muted); font-size: .85rem; margin: .4rem 0 0; }
-    .fixes { display: grid; grid-template-columns: 1fr; gap: .75rem; margin: .75rem 0; }
-    @media (min-width: 40rem) { .fixes { grid-template-columns: 1fr 1fr; } }
-    .fix { border: 1px solid var(--border); border-radius: .6rem; padding: .8rem 1rem; background: var(--surface); }
-    .fix .n { display: block; font-size: 1.8rem; font-weight: 700; line-height: 1; color: var(--accent); }
-    .fix h3 { margin: .3rem 0 .3rem; text-wrap: pretty; }
-    .fix p { margin: 0 0 .4rem; }
-    .fix .skill { color: var(--muted); font-size: .85rem; margin: .4rem 0 0; }
+    .fig h4 { font-size: .9rem; margin: 1rem 0 .25rem; }
+    .more { margin: 3.25rem 0 0; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
     /* Collapsed chapters form one list: a line above and below, one shared line between neighbours, no gaps. */
     details:not(.terms) { margin: 1.5rem 0 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .more + details:not(.terms) { margin-top: .6rem; }
     details:not(.terms) + details:not(.terms) { margin-top: 0; border-top: 0; }
     details:not(.terms):has(+ .others) { border-bottom: 0; }
     summary { cursor: pointer; font-weight: 600; font-size: 1.1rem; padding: .8rem 0; }
-  code{overflow-wrap:anywhere}
-.terms{font-size:.92em;border:1px solid var(--border);border-radius:.6rem;margin:1rem 0;padding:0 1rem}.terms summary{font-size:.95rem;padding:.6rem 0}.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.5rem;margin:0 0 .9rem}.tgrid dt{font-weight:600}.tgrid dd{margin:0;opacity:.85}@media(max-width:40rem){.tgrid{grid-template-columns:1fr}}
-.crumb a.cases{color:var(--muted)}.crumb a.cases:hover,.crumb a.cases:focus-visible{color:var(--accent)}.casenav{margin-left:.9rem;font-family:var(--mono);font-size:.85rem;white-space:nowrap}.casenav a,.casenav span{margin-right:.55rem}.casenav a{color:var(--muted)}.casenav a:hover,.casenav a:focus-visible{color:var(--accent)}.casenav span{color:var(--fg)}
-.others{margin:3rem 0 0;padding-top:0}.others h2{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.others ul{list-style:none;margin:0;padding:0}.others li{display:flex;flex-wrap:wrap;gap:.1rem 1.5rem;align-items:baseline;padding:.45rem 0}.others a{font-family:var(--mono);font-weight:700;color:var(--fg)}.others a:hover,.others a:focus-visible{color:var(--accent)}.others .cs{color:var(--muted);font-size:.9rem}
-footer{text-align:right}
-.chart{position:relative;margin:.8rem 0 .3rem;padding:1.4rem 0 0 0;border-bottom:1px solid var(--border)}.chart .bars{display:flex;align-items:flex-end;gap:2px;height:9rem;border-left:1px solid var(--border)}.chart .bars i{flex:1;background:var(--muted);opacity:.75;border-radius:2px 2px 0 0;min-width:2px}.chart .bars i.mark{background:var(--accent);opacity:1}.chart .ymax{position:absolute;top:.2rem;left:.3rem;font-size:.75rem;color:var(--muted)}.chart .vline{position:absolute;top:1.4rem;bottom:0;border-left:1px dashed var(--accent);opacity:.6}.chart .vlab{position:absolute;top:0;transform:translateX(.4rem);font-size:.75rem;color:var(--accent);white-space:nowrap}.xax{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin:.3rem 0 0}.fig{margin:1rem 0}.fig .cap{font-size:.85rem;color:var(--muted);margin:.4rem 0 0}@media(max-width:34rem){.chart .vlab{transform:translateX(-100%);margin-left:-.4rem}}
-.crumb a,.crumb a.cases{color:var(--muted)}.crumb a:hover,.crumb a:focus-visible{color:var(--accent)}
-.byline{color:var(--muted);font-size:.9rem;margin:0 0 1.25rem}.byline .sep{margin:0 .5rem}
-.dl .btn{color:var(--accent)}
-.dl .btn.quiet{background:transparent;color:var(--muted);font-size:.85rem;padding:.35rem .7rem}.dl .btn.quiet:hover,.dl .btn.quiet:focus-visible{color:var(--fg);border-color:var(--muted)}
-</style>
+    .terms { font-size:.92em; border:1px solid var(--border); border-radius:.6rem; margin:.75rem 0 0; padding:0 1rem; } .terms summary { font-size:.95rem; padding:.6rem 0; } .tgrid { display:grid; grid-template-columns:1fr 1fr; gap:.6rem 1.5rem; margin:0 0 .9rem; } .tgrid dt { font-weight:600; } .tgrid dd { margin:0; opacity:.85; } @media(max-width:40rem){ .tgrid { grid-template-columns:1fr; } }
+    .others { margin:3rem 0 0; padding-top:0; } .others h2 { margin:0 0 .6rem; font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); } .others ul { list-style:none; margin:0; padding:0; } .others li { display:flex; flex-wrap:wrap; gap:.1rem 1.5rem; align-items:baseline; padding:.45rem 0; } .others a { font-family:var(--mono); font-weight:700; color:var(--fg); } .others a:hover, .others a:focus-visible { color:var(--accent); } .others .cs { color:var(--muted); font-size:.9rem; }
+  </style>
 </head>
 <body>
   <main>
@@ -99,25 +137,92 @@ footer{text-align:right}
     <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-11-29">2026-11-29</time></p>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/am-i-done/">/am-i-done</a></p>
 
-    <p>Most of the Claude app crashes I measured (19 of 20) came within 30 minutes of a Windows low-memory warning.</p>
+    <p class="lede">With many agent sessions open at once, the Claude app kept crashing on my Windows computer. The sessions were not the cause. What they left running was.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Crashes came from what sessions left running, not from the sessions.<small>Dev servers, test workers and browsers that nobody stopped filled up the computer's memory.</small></p>
+
+    <figure class="figbox">
+      <p class="figt">Windows low-memory warnings per day, 20 Oct to 29 Nov 2026</p>
+      <div class="chart" role="img" aria-label="Bar chart of Windows low-memory warnings per day. Warnings are frequent until 13 November and rare afterwards."><span class="ymax">34</span><div class="bars"><i style="height:20.6%" title="20.10.: 7"></i><i style="height:0.0%" title="21.10.: 0"></i><i style="height:2.9%" title="22.10.: 1"></i><i style="height:2.9%" title="23.10.: 1"></i><i style="height:2.9%" title="24.10.: 1"></i><i style="height:8.8%" title="25.10.: 3"></i><i style="height:11.8%" title="26.10.: 4"></i><i style="height:5.9%" title="27.10.: 2"></i><i style="height:0.0%" title="28.10.: 0"></i><i style="height:0.0%" title="29.10.: 0"></i><i style="height:47.1%" title="30.10.: 16"></i><i style="height:97.1%" title="31.10.: 33"></i><i style="height:50.0%" title="01.11.: 17"></i><i style="height:8.8%" title="02.11.: 3"></i><i style="height:8.8%" title="03.11.: 3"></i><i style="height:14.7%" title="04.11.: 5"></i><i style="height:64.7%" title="05.11.: 22"></i><i style="height:70.6%" title="06.11.: 24"></i><i style="height:100.0%" title="07.11.: 34"></i><i style="height:94.1%" title="08.11.: 32"></i><i style="height:79.4%" title="09.11.: 27"></i><i style="height:50.0%" title="10.11.: 17"></i><i style="height:55.9%" title="11.11.: 19"></i><i style="height:32.4%" title="12.11.: 11"></i><i class="mark" style="height:70.6%" title="13.11.: 24"></i><i style="height:8.8%" title="14.11.: 3"></i><i style="height:5.9%" title="15.11.: 2"></i><i style="height:0.0%" title="16.11.: 0"></i><i style="height:5.9%" title="17.11.: 2"></i><i style="height:2.9%" title="18.11.: 1"></i><i style="height:0.0%" title="19.11.: 0"></i><i style="height:0.0%" title="20.11.: 0"></i><i style="height:0.0%" title="21.11.: 0"></i><i style="height:0.0%" title="22.11.: 0"></i><i style="height:0.0%" title="23.11.: 0"></i><i style="height:11.8%" title="24.11.: 4"></i><i style="height:14.7%" title="25.11.: 5"></i><i style="height:26.5%" title="26.11.: 9"></i><i style="height:11.8%" title="27.11.: 4"></i><i style="height:2.9%" title="28.11.: 1"></i><i style="height:2.9%" title="29.11.: 1"></i></div><span class="vline" style="left:59.76%"></span><span class="vlab" style="left:59.76%">13 Nov, evening: cleanup</span></div><div class="xax"><span>20 Oct</span><span>29 Nov</span></div>
+      <figcaption class="cap">One bar is one day. On the evening of 13 November (highlighted) a cleanup stopped the leftover programs, and the new rules went in.</figcaption>
+    </figure>
+    <ul class="tiles">
+      <li><b>24 → 2</b><span>warnings a day (about), before and after the cleanup. More sessions were active per day afterwards, not fewer.</span></li>
+      <li><b>19 of 20</b><span>crashes or hangs of the Claude app came within 30 minutes of a warning. That is a match in time, not proof of cause.</span></li>
+      <li><b>42 → 4</b><span>node processes before and after the cleanup, as the session that ran it reported. This was not measured again.</span></li>
+    </ul>
+    <p class="cap">What was left running: dev servers (programs that serve your project locally while you work on it, for example Vite), test workers (processes that each run part of a test suite) and headless browsers (browsers without a window that scripts start in the background).</p>
     <details class="terms"><summary>Terms (12)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Parallel sessions</dt><dd>several sessions open at the same time, usually each in its own worktree.</dd></div><div><dt>Worktree</dt><dd>a second folder for the same project (repository), on its own branch (a separate line of changes), so parallel sessions do not collide.</dd></div><div><dt>Dev server</dt><dd>a program that serves your project locally while you work on it, for example Vite.</dd></div><div><dt>Test worker</dt><dd>a process that runs part of a test suite. A suite usually starts several at once.</dd></div><div><dt>Headless browser</dt><dd>a browser without a window that scripts and checks start in the background.</dd></div><div><dt>Port</dt><dd>the number a local server listens on, such as 5173.</dd></div><div><dt>File watcher</dt><dd>the part of a dev server that notices changed files and reloads.</dd></div><div><dt>Integration</dt><dd>merging a finished branch into main after a full check.</dd></div><div><dt>Low-memory warning (event 2004)</dt><dd>the Windows warning &quot;low virtual memory condition&quot; (virtual memory is RAM plus the page file on disk). It names the three programs holding the most memory.</dd></div><div><dt>CLAUDE.md / AGENTS.md</dt><dd>the file of standing instructions your agent reads at the start of every session.</dd></div><div><dt>Skill</dt><dd>a file of instructions the agent follows when a task fits it, or when you type its name, for example /fresh.</dd></div></dl></details>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
+    <p class="h2sub">CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at the start of every session. Paste the rules there, or download them.</p>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
       <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
     </p>
     <ol class="rules" id="orders">
-      <li><span class="r">After a branch is merged, stop the dev servers that its worktree started, and no others.</span><span class="why">Why: Dev servers run as node.exe and keep their memory after the work is merged. Up to 13 November, node.exe was among the three largest memory users in 178 of 304 Windows warnings.</span></li>
-      <li><span class="r">At the start of a session, look for dev servers and headless browsers that run from a folder which no longer exists, and stop only those.</span><span class="why">Why: A server whose folder is gone has nothing left to serve, so stopping it disturbs no other session.</span></li>
-      <li><span class="r">Give each dev server a fixed port and make it fail instead of moving to another one (in Vite: <code>strictPort</code>).</span><span class="why">Why: A server that quietly moves to another port leaves you testing the wrong one, and old servers go unnoticed.</span></li>
-      <li><span class="r">Keep the worktree folders of other sessions, and the <code>.claude</code> folder Claude Code keeps in your project, out of the dev server's file watcher (in Vite: <code>server.watch.ignored</code>).</span><span class="why">Why: Other sessions' worktrees multiply the files the watcher has to follow, and none of them belong to your page.</span></li>
-      <li><span class="r">Run tests in separate processes (forks, Vitest's default) rather than threads, with only a few workers. Run tests that need no browser page (DOM) without a DOM environment.</span><span class="why">Why: Fewer workers means fewer processes holding memory at once. In one project the DOM-free change cut one suite from 139 s to about 35 s. Forks alone were not measured.</span></li>
-      <li><span class="r">Let a small commit test only the files it touches (<code>vitest related --run</code>). Run the full check when you integrate.</span><span class="why">Why: A full suite on every commit starts test workers far more often than needed, and several sessions commit at the same time.</span></li>
-      <li><span class="r">Allow one integration at a time and enforce it with a lock.</span><span class="why">Why: A full check starts many processes, and two at once need memory for both.</span></li>
-      <li><span class="r">If a check fails under load, repeat it once with a single worker. If it fails again, the failure counts. If the retry passes, put it into the report as a possible concurrency problem.</span><span class="why">Why: Under load a test can fail on timing alone. With a single worker most of that load is gone, so a second red points at the code.</span></li>
+      <li>
+        <div class="what">
+          <h3 class="t">Stop your dev servers after the merge</h3>
+          <p class="r">After a branch is merged, stop the dev servers that its worktree started, and no others.</p>
+          <p class="tip">A worktree is a second folder for the same project, on its own branch (a separate line of changes). Parallel sessions usually get one each.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>Dev servers run as node.exe and keep their memory after the work is merged.</p><p class="num"><b>178 of 304</b>Windows warnings up to 13 November named node.exe among the three largest memory users.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Clean up leftovers at the start</h3>
+          <p class="r">At the start of a session, look for dev servers and headless browsers that run from a folder which no longer exists, and stop only those.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>A server whose folder is gone has nothing left to serve, so stopping it disturbs no other session.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Give each dev server a fixed port</h3>
+          <p class="r">Give each dev server a fixed port and make it fail instead of moving to another one (in Vite: <code>strictPort</code>).</p>
+          <p class="tip">A port is the number a local server listens on, such as 5173.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>A server that quietly moves to another port leaves you testing the wrong one, and old servers go unnoticed.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Keep other sessions' folders out of the file watcher</h3>
+          <p class="r">Keep the worktree folders of other sessions, and the <code>.claude</code> folder Claude Code keeps in your project, out of the dev server's file watcher (in Vite: <code>server.watch.ignored</code>).</p>
+          <p class="tip">The file watcher is the part of a dev server that notices changed files and reloads.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>Other sessions' worktrees multiply the files the watcher has to follow, and none of them belong to your page.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Run tests in few, separate processes</h3>
+          <p class="r">Run tests in separate processes (forks, Vitest's default) rather than threads, with only a few workers. Run tests that need no browser page (DOM) without a DOM environment.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>Fewer workers means fewer processes holding memory at once. Forks alone were not measured.</p><p class="num"><b>139 s → 35 s</b>is what the DOM-free change did to one test suite in one project (about 35 s).</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Small commit, small test run</h3>
+          <p class="r">Let a small commit test only the files it touches (<code>vitest related --run</code>). Run the full check when you integrate.</p>
+          <p class="tip">The full check is the project's whole test, lint and build run. Integrating means merging a finished branch into main after that check.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>A full suite on every commit starts test workers far more often than needed, and several sessions commit at the same time.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">One integration at a time</h3>
+          <p class="r">Allow one integration at a time and enforce it with a lock.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>A full check starts many processes, and two at once need memory for both.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Retry a red check once with one worker</h3>
+          <p class="r">If a check fails under load, repeat it once with a single worker. If it fails again, the failure counts. If the retry passes, put it into the report as a possible concurrency problem.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>Under load a test can fail on timing alone. With a single worker most of that load is gone, so a second red points at the code.</p></div>
+      </li>
     </ol>
+
+    <p class="more">The details</p>
 
     <details>
       <summary>Claims checked</summary>
@@ -138,11 +243,10 @@ footer{text-align:right}
 
       <h3>Summary</h3>
       <ul>
-        <li>Windows low-memory warnings fell from about 24 a day to about 2 a day on the evening of 13 November 2026, while more sessions were active per day, not fewer.</li>
+        <li>Windows low-memory warnings fell from about 24 a day to about 2 a day on the evening of 13 November 2026, while more sessions were active per day, not fewer. The chart at the top of the page shows every day.</li>
       </ul>
 
-      <figure class="fig"><h3>Windows low-memory warnings per day, 20 Oct to 29 Nov 2026</h3><div class="chart" role="img" aria-label="Bar chart of Windows low-memory warnings per day. Warnings are frequent until 13 November and rare afterwards."><span class="ymax">34</span><div class="bars"><i style="height:20.6%" title="20.10.: 7"></i><i style="height:0.0%" title="21.10.: 0"></i><i style="height:2.9%" title="22.10.: 1"></i><i style="height:2.9%" title="23.10.: 1"></i><i style="height:2.9%" title="24.10.: 1"></i><i style="height:8.8%" title="25.10.: 3"></i><i style="height:11.8%" title="26.10.: 4"></i><i style="height:5.9%" title="27.10.: 2"></i><i style="height:0.0%" title="28.10.: 0"></i><i style="height:0.0%" title="29.10.: 0"></i><i style="height:47.1%" title="30.10.: 16"></i><i style="height:97.1%" title="31.10.: 33"></i><i style="height:50.0%" title="01.11.: 17"></i><i style="height:8.8%" title="02.11.: 3"></i><i style="height:8.8%" title="03.11.: 3"></i><i style="height:14.7%" title="04.11.: 5"></i><i style="height:64.7%" title="05.11.: 22"></i><i style="height:70.6%" title="06.11.: 24"></i><i style="height:100.0%" title="07.11.: 34"></i><i style="height:94.1%" title="08.11.: 32"></i><i style="height:79.4%" title="09.11.: 27"></i><i style="height:50.0%" title="10.11.: 17"></i><i style="height:55.9%" title="11.11.: 19"></i><i style="height:32.4%" title="12.11.: 11"></i><i class="mark" style="height:70.6%" title="13.11.: 24"></i><i style="height:8.8%" title="14.11.: 3"></i><i style="height:5.9%" title="15.11.: 2"></i><i style="height:0.0%" title="16.11.: 0"></i><i style="height:5.9%" title="17.11.: 2"></i><i style="height:2.9%" title="18.11.: 1"></i><i style="height:0.0%" title="19.11.: 0"></i><i style="height:0.0%" title="20.11.: 0"></i><i style="height:0.0%" title="21.11.: 0"></i><i style="height:0.0%" title="22.11.: 0"></i><i style="height:0.0%" title="23.11.: 0"></i><i style="height:11.8%" title="24.11.: 4"></i><i style="height:14.7%" title="25.11.: 5"></i><i style="height:26.5%" title="26.11.: 9"></i><i style="height:11.8%" title="27.11.: 4"></i><i style="height:2.9%" title="28.11.: 1"></i><i style="height:2.9%" title="29.11.: 1"></i></div><span class="vline" style="left:59.76%"></span><span class="vlab" style="left:59.76%">13 Nov, evening: cleanup</span></div><div class="xax"><span>20 Oct</span><span>29 Nov</span></div><p class="cap">One bar is one day, counted from the Windows System log (event 2004). The highlighted bar is 13 November, the day the cleanup ran at 19:37.</p></figure>
-      <h3>Measurements</h3>
+            <h3>Measurements</h3>
       <div class="tw"><table><tbody>
           <tr><th scope="row">Windows warnings (event 2004)</th><td>338 from 20 Oct to 29 Nov, 208 from 5 Nov to 13 Nov 19:37, 34 after 13 Nov 19:37</td></tr>
           <tr><th scope="row">Active sessions per day</th><td>39-98 from 5 to 13 Nov, 85-295 from 22 to 29 Nov</td></tr>

@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"6 Rules + 3 Habits to speed up Agent Sessions","description":"Where the time in my Claude Code sessions went, and rules for faster sessions.","datePublished":"2026-11-29","url":"https://jakobchristensen.com/case-files/rules-for-faster-sessions/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
-    :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+    :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --soft:#d3cfca; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -28,25 +28,86 @@
     a { color: var(--accent); text-decoration: none; }
     .crumb { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: .9rem; margin:0 0 1.5rem; }
     h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); margin:0 0 .25rem; letter-spacing:-.02em; }
-    h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
+    h2 { font-size: 1.4rem; margin: 3.25rem 0 .4rem; letter-spacing:-.01em; line-height: 1.3; }
     h3 { font-size: 1rem; margin: 1.5rem 0 .25rem; }
-    p, li, td, th { text-wrap: pretty; } h2, h3 { text-wrap: balance; } .formula, .formula small { text-wrap: pretty; } /* never balance body text: it ends lines early and leaves empty space on the right */ .nw { white-space: nowrap; }
-    .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
-    code { font-family: var(--mono); font-size: .9em; background: var(--surface); padding: .1rem .35rem; border-radius:.3rem; }
-    dl { margin: 0 0 1rem; }
-    dt { font-weight: 600; margin-top: .6rem; }
-    dd { margin: 0; }
+    p, li, td, th, figcaption { text-wrap: pretty; } h2, h3 { text-wrap: balance; } .formula, .formula small { text-wrap: pretty; } /* never balance body text: it ends lines early and leaves empty space on the right */ .nw { white-space: nowrap; }
+    code { font-family: var(--mono); font-size: .9em; background: var(--surface); padding: .1rem .35rem; border-radius:.3rem; overflow-wrap: anywhere; }
     pre { margin: 1rem 0; padding: .9rem 1rem; overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: .6rem; font-family: var(--mono); font-size: .8rem; line-height: 1.55; }
     pre code { background: none; padding: 0; font-size: inherit; }
-    .dl { display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; margin: 1rem 0; }
+    .lede { font-size: 1.2rem; line-height: 1.55; margin: 0 0 1.25rem; }
+    .h2sub { color: var(--muted); margin: 0 0 1rem; }
+    .dl { display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; margin: 1rem 0 1.5rem; }
     .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); color: var(--fg); font: inherit; text-decoration:none; cursor: pointer; }
     .btn:hover, .btn:focus-visible { border-color: var(--accent); }
-    .rules li + li, .open li + li { margin-top: .35rem; }
-    .rules .why { display: block; margin-top: .15rem; font-size: .85rem; color: var(--muted); text-wrap: pretty; }
-    .rules li:has(.why) { margin-bottom: .8rem; }
-    .src { font-size: .9rem; color: var(--muted); }
-    footer { max-width:52rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size:.9rem; }
-    .skills { font-size: .9rem; margin: 0 0 1.5rem; }
+    .dl .btn { color: var(--accent); }
+    .dl .btn.quiet { background:transparent; color:var(--muted); font-size:.85rem; padding:.35rem .7rem; }
+    .dl .btn.quiet:hover, .dl .btn.quiet:focus-visible { color:var(--fg); border-color:var(--muted); }
+    .open li + li { margin-top: .35rem; }
+    footer { max-width:52rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size:.9rem; text-align:right; }
+    .skills { font-size: .9rem; margin: 0 0 1.75rem; }
+    .byline { color:var(--muted); font-size:.9rem; margin:0 0 1.25rem; } .byline .sep { margin:0 .5rem; }
+    .crumb a, .crumb a.cases { color:var(--muted); } .crumb a:hover, .crumb a:focus-visible { color:var(--accent); }
+    .casenav { margin-left:.9rem; font-family:var(--mono); font-size:.85rem; white-space:nowrap; } .casenav a, .casenav span { margin-right:.55rem; } .casenav a { color:var(--muted); } .casenav a:hover, .casenav a:focus-visible { color:var(--accent); } .casenav span { color:var(--fg); }
+
+    /* Rule of thumb box */
+    .formula { margin: 1.25rem 0 1.5rem; padding: 1rem 1.1rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: .6rem; background: var(--surface); font-size: clamp(1.15rem, 4.5vw, 1.45rem); line-height: 1.35; color: var(--fg); font-weight: 600; }
+    .formula small { display: block; margin-top: .4rem; font-size: .9rem; font-weight: 400; color: var(--muted); }
+    .formula .label { display: block; margin-bottom: .35rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    @media (min-width: 52rem) { .formula, .formula small { white-space: nowrap; } } /* desktop: main and side sentence each on one line (Jakob, 2026-12-01); keep the main sentence under about 69 characters and the side sentence under about 115 */
+
+    /* Lead picture and number tiles */
+    .figbox { margin: 1.5rem 0 0; padding: 1.1rem 1.2rem 1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+    .figt { font-weight: 700; margin: 0 0 .7rem; }
+    .figt + .figs { margin-top: -.5rem; }
+    .figs { color: var(--muted); font-size: .9rem; margin: 0 0 .8rem; }
+    .cap, .fine { color: var(--muted); font-size: .85rem; margin: .7rem 0 0; }
+    .row { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: .7rem; font-size: .85rem; color: var(--muted); margin: .35rem 0; }
+    .track { display: flex; align-items: center; gap: .5rem; height: 1.1rem; min-width: 0; }
+    .track i { display: block; height: 100%; flex: none; }
+    .track .old { background: var(--muted); opacity: .5; border-radius: .2rem 0 0 .2rem; }
+    .track .new { background: var(--accent); border-radius: .2rem; }
+    .track .old + .new { border-radius: 0 .2rem .2rem 0; }
+    .track b { color: var(--fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .bar { display: flex; height: 1.6rem; border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; margin: .4rem 0 .5rem; }
+    .bar span { display: block; height: 100%; }
+    .s1 { background: var(--accent); } .s2 { background: var(--fg); } .s3 { background: var(--muted); }
+    .legend { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .85rem; color: var(--soft); }
+    .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: .15rem; margin-right: .4rem; vertical-align: -.05rem; border: 1px solid var(--border); }
+    .sw.s0 { background: var(--bg); }
+    .tiles { list-style: none; display: grid; grid-template-columns: 1fr; gap: .75rem; margin: .75rem 0 0; padding: 0; }
+    @media (min-width: 40rem) { .tiles { grid-template-columns: repeat(3, 1fr); } }
+    .tiles li { border: 1px solid var(--border); border-radius: .6rem; padding: .9rem 1rem 1rem; }
+    .tiles b { display: block; font-size: 2.2rem; line-height: 1.1; letter-spacing: -.02em; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .tiles span { display: block; margin-top: .4rem; font-size: .9rem; color: var(--soft); }
+    .fixes { display: grid; grid-template-columns: 1fr; gap: .75rem; margin: 0; }
+    @media (min-width: 40rem) { .fixes { grid-template-columns: 1fr 1fr; } }
+    .fix { border: 1px solid var(--border); border-radius: .6rem; padding: .8rem 1rem .9rem; background: var(--bg); }
+    .fix h3 { margin: 0 0 .3rem; font-size: 1.1rem; text-wrap: pretty; }
+    .fix h3 .n { color: var(--accent); font-family: var(--mono); margin-right: .5rem; }
+    .fix p { margin: 0 0 .4rem; font-size: .92rem; color: var(--soft); }
+    .fix .ask { color: var(--fg); font-weight: 600; font-size: 1rem; }
+    .fix .skill { color: var(--muted); font-size: .85rem; margin: .5rem 0 0; }
+    .chart{position:relative;margin:.8rem 0 .3rem;padding:1.4rem 0 0 0;border-bottom:1px solid var(--border)}.chart .bars{display:flex;align-items:flex-end;gap:2px;height:9rem;border-left:1px solid var(--border)}.chart .bars i{flex:1;background:var(--muted);opacity:.75;border-radius:2px 2px 0 0;min-width:2px}.chart .bars i.mark{background:var(--accent);opacity:1}.chart .ymax{position:absolute;top:.2rem;left:.3rem;font-size:.75rem;color:var(--muted)}.chart .vline{position:absolute;top:1.4rem;bottom:0;border-left:1px dashed var(--accent);opacity:.6}.chart .vlab{position:absolute;top:0;transform:translateX(.4rem);font-size:.75rem;color:var(--accent);white-space:nowrap}.xax{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin:.3rem 0 0}@media(max-width:34rem){.chart .vlab{transform:translateX(-100%);margin-left:-.4rem}}
+
+    /* Rule cards: number, the rule, and its reason beside it (below it on narrow screens) */
+    .rules { list-style: none; margin: 0; padding: 0; counter-reset: r; }
+    .rules > li { counter-increment: r; display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: .8rem; padding: 1.5rem 0; border-top: 1px solid var(--border); }
+    .rules > li::before { content: counter(r, decimal-leading-zero); font-family: var(--mono); font-weight: 700; color: var(--accent); line-height: 1.5rem; padding-top: .05rem; }
+    .rules .what { grid-column: 2; min-width: 0; }
+    .rules .t { font-size: 1.15rem; line-height: 1.5rem; margin: 0 0 .45rem; text-wrap: pretty; }
+    .rules .r { margin: 0; color: var(--soft); }
+    .rules .tip, .rules .skill { margin: .6rem 0 0; font-size: .85rem; color: var(--muted); }
+    .rules .why { grid-column: 2; margin: 1rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--border); font-size: .9rem; color: var(--muted); }
+    .rules .why p { margin: 0; }
+    .rules .why .lab { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .2rem; }
+    .rules .why .num { margin-top: .55rem; }
+    .rules .why .num b { display: block; font-size: 1.7rem; line-height: 1.15; letter-spacing: -.02em; color: var(--fg); font-variant-numeric: tabular-nums; }
+    @media (min-width: 52rem) {
+      .rules > li { grid-template-columns: 2.2rem minmax(0, 1fr) 17rem; column-gap: 1.1rem; }
+      .rules .why { grid-column: 3; grid-row: 1; margin: 0; align-self: start; }
+    }
+
+    /* Tables and collapsed chapters */
     .tw { overflow-x: auto; margin: .6rem 0 1rem; }
     table { border-collapse: collapse; width: 100%; font-size: .85rem; }
     th, td { border-bottom: 1px solid var(--border); padding: .4rem .6rem .4rem 0; text-align: left; vertical-align: top; }
@@ -55,40 +116,19 @@
     .wide { min-width: 30rem; }
     .notes li + li { margin-top: .5rem; }
     .notes { font-size: .85rem; padding-left: 1.2rem; }
-    .formula { margin: 1.25rem 0 1.5rem; padding: 1rem 1.1rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: .6rem; background: var(--surface); font-size: clamp(1.15rem, 4.5vw, 1.45rem); line-height: 1.35; color: var(--fg); font-weight: 600; }
-    .formula small { display: block; margin-top: .4rem; font-size: .9rem; font-weight: 400; color: var(--muted); }
-    .formula .label { display: block; margin-bottom: .35rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-    @media (min-width: 52rem) { .formula, .formula small { white-space: nowrap; } } /* desktop: main and side sentence each on one line (Jakob, 2026-12-01); keep the main sentence under about 69 characters and the side sentence under about 115 */
     .fig { margin: 1rem 0 1.5rem; padding: 0; }
     .fig h3 { margin-top: 1rem; }
-    .bar { display: flex; height: 1.6rem; border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; margin: .4rem 0 .5rem; }
-    .bar span { display: block; height: 100%; }
-    .s1 { background: var(--accent); } .s2 { background: var(--fg); } .s3 { background: var(--muted); }
-    .legend { list-style: none; margin: 0 0 .5rem; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .85rem; }
-    .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: .15rem; margin-right: .35rem; vertical-align: -.05rem; border: 1px solid var(--border); }
-    .sw.s0 { background: var(--bg); }
-    .cap, .fine { color: var(--muted); font-size: .85rem; margin: .4rem 0 0; }
-    .fixes { display: grid; grid-template-columns: 1fr; gap: .75rem; margin: .75rem 0; }
-    @media (min-width: 40rem) { .fixes { grid-template-columns: 1fr 1fr; } }
-    .fix { border: 1px solid var(--border); border-radius: .6rem; padding: .8rem 1rem; background: var(--surface); }
-    .fix .n { display: block; font-size: 1.8rem; font-weight: 700; line-height: 1; color: var(--accent); }
-    .fix h3 { margin: .3rem 0 .3rem; text-wrap: pretty; }
-    .fix p { margin: 0 0 .4rem; }
-    .fix .skill { color: var(--muted); font-size: .85rem; margin: .4rem 0 0; }
+    .fig h4 { font-size: .9rem; margin: 1rem 0 .25rem; }
+    .more { margin: 3.25rem 0 0; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
     /* Collapsed chapters form one list: a line above and below, one shared line between neighbours, no gaps. */
     details:not(.terms) { margin: 1.5rem 0 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .more + details:not(.terms) { margin-top: .6rem; }
     details:not(.terms) + details:not(.terms) { margin-top: 0; border-top: 0; }
     details:not(.terms):has(+ .others) { border-bottom: 0; }
     summary { cursor: pointer; font-weight: 600; font-size: 1.1rem; padding: .8rem 0; }
-  .terms{font-size:.92em;border:1px solid var(--border);border-radius:.6rem;margin:1rem 0;padding:0 1rem}.terms summary{font-size:.95rem;padding:.6rem 0}.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.5rem;margin:0 0 .9rem}.tgrid dt{font-weight:600}.tgrid dd{margin:0;opacity:.85}@media(max-width:40rem){.tgrid{grid-template-columns:1fr}}
-.crumb a.cases{color:var(--muted)}.crumb a.cases:hover,.crumb a.cases:focus-visible{color:var(--accent)}.casenav{margin-left:.9rem;font-family:var(--mono);font-size:.85rem;white-space:nowrap}.casenav a,.casenav span{margin-right:.55rem}.casenav a{color:var(--muted)}.casenav a:hover,.casenav a:focus-visible{color:var(--accent)}.casenav span{color:var(--fg)}
-.others{margin:3rem 0 0;padding-top:0}.others h2{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.others ul{list-style:none;margin:0;padding:0}.others li{display:flex;flex-wrap:wrap;gap:.1rem 1.5rem;align-items:baseline;padding:.45rem 0}.others a{font-family:var(--mono);font-weight:700;color:var(--fg)}.others a:hover,.others a:focus-visible{color:var(--accent)}.others .cs{color:var(--muted);font-size:.9rem}
-footer{text-align:right}
-.crumb a,.crumb a.cases{color:var(--muted)}.crumb a:hover,.crumb a:focus-visible{color:var(--accent)}
-.byline{color:var(--muted);font-size:.9rem;margin:0 0 1.25rem}.byline .sep{margin:0 .5rem}
-.dl .btn{color:var(--accent)}
-.dl .btn.quiet{background:transparent;color:var(--muted);font-size:.85rem;padding:.35rem .7rem}.dl .btn.quiet:hover,.dl .btn.quiet:focus-visible{color:var(--fg);border-color:var(--muted)}
-</style>
+    .terms { font-size:.92em; border:1px solid var(--border); border-radius:.6rem; margin:.75rem 0 0; padding:0 1rem; } .terms summary { font-size:.95rem; padding:.6rem 0; } .tgrid { display:grid; grid-template-columns:1fr 1fr; gap:.6rem 1.5rem; margin:0 0 .9rem; } .tgrid dt { font-weight:600; } .tgrid dd { margin:0; opacity:.85; } @media(max-width:40rem){ .tgrid { grid-template-columns:1fr; } }
+    .others { margin:3rem 0 0; padding-top:0; } .others h2 { margin:0 0 .6rem; font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); } .others ul { list-style:none; margin:0; padding:0; } .others li { display:flex; flex-wrap:wrap; gap:.1rem 1.5rem; align-items:baseline; padding:.45rem 0; } .others a { font-family:var(--mono); font-weight:700; color:var(--fg); } .others a:hover, .others a:focus-visible { color:var(--accent); } .others .cs { color:var(--muted); font-size:.9rem; }
+  </style>
 </head>
 <body>
   <main>
@@ -97,29 +137,105 @@ footer{text-align:right}
     <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-11-29">2026-11-29</time></p>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/cheap-agents/">/cheap-agents</a>, <a href="/skills/cold-case/">/cold-case</a>, <a href="/skills/lie-detector/">/lie-detector</a></p>
 
-    <p>Most session time goes to two things: the agent working, and the agent waiting for you.</p>
+    <p class="lede">Most session time goes to two things: the agent working, and the agent waiting for you. I measured both across 2,659 of my sessions. They came out almost equal.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Session time ≈ back-and-forths × (agent time + your reply time)<small>One back-and-forth: you send a message, the agent works, it replies. Commands run inside the agent time.</small></p>
+
+    <figure class="figbox">
+      <p class="figt">Where the session time went</p>
+      <div class="bar" role="img" aria-label="Agent working 52 %, waiting for my reply 48 %"><span class="s1" style="width:52%"></span><span class="s3" style="width:48%"></span></div>
+      <ul class="legend"><li><i class="sw s1"></i>Agent working 52 % (367 h of 703 h)</li><li><i class="sw s3"></i>Waiting for my reply 48 %</li></ul>
+      <p class="figt" style="margin-top:1.4rem">The same commit, two ways to test it</p>
+      <div class="row"><span>Related tests</span><span class="track"><i class="new" style="width:33%"></i><b>24 s</b></span></div>
+      <div class="row"><span>Full check</span><span class="track"><i class="old" style="width:85%;border-radius:.2rem"></i><b>62 s</b></span></div>
+      <figcaption class="cap">Typical times in my sessions. The full check is the project's whole test, lint and build run. Related tests are only the tests that cover the changed files.</figcaption>
+    </figure>
+    <ul class="tiles">
+      <li><b>60 s</b><span>is what one reply typically took me. The agent waits that long for every question it asks.</span></li>
+      <li><b>2 %</b><span>of the commands the agent ran took 2 to 15 minutes (about). They made up about half of all the time spent in commands.</span></li>
+      <li><b>4 %</b><span>of my replies (about) were a bare go-ahead such as "yes".</span></li>
+    </ul>
+    <p class="cap">From my own sessions in October and November 2026. How they were measured is at the end of the page.</p>
     <details class="terms"><summary>Terms (7)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Back-and-forth</dt><dd>you send a message, the agent works, it replies.</dd></div><div><dt>Check</dt><dd>the project's test, lint and build run.</dd></div><div><dt>Background command</dt><dd>a command that runs on its own while the session waits for its notification.</dd></div><div><dt>Worktree</dt><dd>a second folder for the same project (repository), on its own branch (a separate line of changes), so parallel sessions do not collide.</dd></div><div><dt>CLAUDE.md / AGENTS.md</dt><dd>the file of standing instructions your agent reads at the start of every session.</dd></div><div><dt>Skill</dt><dd>a file of instructions the agent follows when a task fits it, or when you type its name, for example /fresh.</dd></div></dl></details>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
+    <p class="h2sub">CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at the start of every session. Paste the rules there, or download them.</p>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
       <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
     </p>
     <ol class="rules" id="orders">
-      <li><span class="r">Before a commit, run only the tests that cover the changed files (for example `vitest related --run &lt;files&gt;`), and the full check once, before merging.</span><span class="why">Why: In my sessions, the related tests typically took 24 s and the full check 62 s, and a commit waits for whichever you run.</span></li>
-      <li><span class="r">Run any command that may take more than about two minutes in the background, end your reply, and let the notification wake the session when it finishes. Never wait in a loop.</span><span class="why">Why: The session stands still while a command runs. In my sessions, shell calls of 2 to 15 minutes were about 2 % of all calls but about half of the time spent in shell calls, with longer calls left out.</span></li>
-      <li><span class="r">Do not ask for a go-ahead on routine steps (a commit of your own work, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.</span><span class="why">Why: Every question stops the session until I answer. In my sessions, about 4 % of my replies were a bare go-ahead such as "yes".</span></li>
-      <li><span class="r">Give a new script that runs over a large folder tree a time limit, or run it in the background with progress lines.</span><span class="why">Why: I do not know in advance how long a new script takes on a large tree. Without a limit or progress lines, a hang looks like slow work.</span></li>
-      <li><span class="r">In an npm (JavaScript) project, create a worktree by copying `node_modules` from the main checkout when the lockfile and the Node version match, and run `npm ci` otherwise.</span><span class="why">Why: In a test of mine, the copy took 6 s and npm ci 11 s. The two conditions guard against copying packages that do not fit.</span></li>
-      <li><span class="r">When several sessions work in one repository, split the work by file so two branches never touch the same file.</span><span class="why">Why: Two branches that change the same file can end in a merge conflict that someone has to resolve before the work lands.</span></li>
+      <li>
+        <div class="what">
+          <h3 class="t">Test only what changed</h3>
+          <p class="r">Before a commit, run only the tests that cover the changed files (for example `vitest related --run &lt;files&gt;`), and the full check once, before merging.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>A commit waits for whichever you run.</p><p class="num"><b>24 s vs 62 s</b>is what the related tests and the full check typically took in my sessions.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Long commands go to the background</h3>
+          <p class="r">Run any command that may take more than about two minutes in the background, end your reply, and let the notification wake the session when it finishes. Never wait in a loop.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>The session stands still while a command runs.</p><p class="num"><b>About half</b>of the time spent in shell calls (commands the agent runs) went to calls of 2 to 15 minutes. They were about 2 % of all calls, with longer calls left out.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">No go-ahead questions for routine steps</h3>
+          <p class="r">Do not ask for a go-ahead on routine steps (a commit of your own work, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>Every question stops the session until I answer.</p><p class="num"><b>4 %</b>of my replies (about) were a bare go-ahead such as "yes".</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Give new scripts a time limit</h3>
+          <p class="r">Give a new script that runs over a large folder tree a time limit, or run it in the background with progress lines.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>I do not know in advance how long a new script takes on a large tree. Without a limit or progress lines, a hang looks like slow work.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Copy node_modules into a new worktree</h3>
+          <p class="r">In an npm (JavaScript) project, create a worktree by copying `node_modules` from the main checkout when the lockfile and the Node version match, and run `npm ci` otherwise.</p>
+          <p class="tip">A worktree is a second folder for the same project, on its own branch (a separate line of changes). <code>npm ci</code> installs all packages from scratch.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>The two conditions guard against copying packages that do not fit.</p><p class="num"><b>6 s vs 11 s</b>is what the copy and npm ci took in a test of mine.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Split parallel work by file</h3>
+          <p class="r">When several sessions work in one repository, split the work by file so two branches never touch the same file.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>Two branches that change the same file can end in a merge conflict that someone has to resolve before the work lands.</p></div>
+      </li>
     </ol>
+
     <h2>Habits for you (an agent cannot do these)</h2>
     <ol class="rules" id="habits">
-      <li><span class="r">Have the agent put several decisions into one question. <a href="/skills/cold-case/">/cold-case</a> collects the open questions of all sessions into one pass.</span><span class="why">Why: In my sessions, my reply time was about half of the session time (48 %), and a question that waits for you stops the session.</span></li>
-      <li><span class="r">Give the agent a brief it can finish without follow-up questions.</span><span class="why">Why: Each follow-up question is another wait. In my sessions, a reply typically took me 60 s.</span></li>
-      <li><span class="r">Collect small requests and send them as one batch, and run the full check once per batch, not after every change.</span><span class="why">Why: The full check runs everything, however small the change. In my sessions it typically took 62 s each time.</span></li>
+      <li>
+        <div class="what">
+          <h3 class="t">Bundle decisions into one question</h3>
+          <p class="r">Have the agent put several decisions into one question.</p>
+          <p class="skill">Skill: <a href="/skills/cold-case/">/cold-case</a> collects the open questions of all sessions into one pass.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>A question that waits for you stops the session.</p><p class="num"><b>48 %</b>of the session time was my reply time in my sessions, about half.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Write a brief that needs no follow-up</h3>
+          <p class="r">Give the agent a brief (your description of the task) it can finish without follow-up questions.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>Each follow-up question is another wait.</p><p class="num"><b>60 s</b>is what a reply typically took me in my sessions.</p></div>
+      </li>
+      <li>
+        <div class="what">
+          <h3 class="t">Batch small requests</h3>
+          <p class="r">Collect small requests and send them as one batch, and run the full check once per batch, not after every change.</p>
+        </div>
+        <div class="why"><p class="lab">Why</p><p>The full check runs everything, however small the change.</p><p class="num"><b>62 s</b>is what it typically took in my sessions, each time.</p></div>
+      </li>
     </ol>
+
+    <p class="more">The details</p>
 
     <details>
       <summary>Claims checked</summary>

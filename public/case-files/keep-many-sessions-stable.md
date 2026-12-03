@@ -4,9 +4,19 @@ Jakob Christensen · 2026-11-29
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/)
 
-Most of the Claude app crashes I measured (19 of 20) came within 30 minutes of a Windows low-memory warning.
+With many agent sessions open at once, the Claude app kept crashing on my Windows computer. The sessions were not the cause. What they left running was.
 
 Rule of thumb: **Crashes came from what sessions left running, not from the sessions.** Dev servers, test workers and browsers that nobody stopped filled up the computer's memory.
+
+Windows low-memory warnings per day are listed in the table under "How the numbers were measured". On the evening of 13 November a cleanup stopped the leftover programs, and the new rules went in.
+
+**Key numbers**
+
+- 24 → 2 warnings a day (about), before and after the cleanup. More sessions were active per day afterwards, not fewer.
+- 19 of 20 crashes or hangs of the Claude app came within 30 minutes of a warning. That is a match in time, not proof of cause.
+- 42 → 4 node processes before and after the cleanup, as the session that ran it reported. This was not measured again.
+
+What was left running: dev servers (programs that serve your project locally while you work on it, for example Vite), test workers (processes that each run part of a test suite) and headless browsers (browsers without a window that scripts start in the background).
 
 **Terms**
 
@@ -25,35 +35,45 @@ Rule of thumb: **Crashes came from what sessions left running, not from the sess
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
-1. After a branch is merged, stop the dev servers that its worktree started, and no others.
+CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at the start of every session. Paste the rules there, or download them.
 
-   Why: Dev servers run as node.exe and keep their memory after the work is merged. Up to 13 November, node.exe was among the three largest memory users in 178 of 304 Windows warnings.
+1. **Stop your dev servers after the merge.** After a branch is merged, stop the dev servers that its worktree started, and no others.
 
-2. At the start of a session, look for dev servers and headless browsers that run from a folder which no longer exists, and stop only those.
+   Why: Dev servers run as node.exe and keep their memory after the work is merged. 178 of 304 Windows warnings up to 13 November named node.exe among the three largest memory users.
+
+   Note: A worktree is a second folder for the same project, on its own branch (a separate line of changes). Parallel sessions usually get one each.
+
+2. **Clean up leftovers at the start.** At the start of a session, look for dev servers and headless browsers that run from a folder which no longer exists, and stop only those.
 
    Why: A server whose folder is gone has nothing left to serve, so stopping it disturbs no other session.
 
-3. Give each dev server a fixed port and make it fail instead of moving to another one (in Vite: `strictPort`).
+3. **Give each dev server a fixed port.** Give each dev server a fixed port and make it fail instead of moving to another one (in Vite: `strictPort`).
 
    Why: A server that quietly moves to another port leaves you testing the wrong one, and old servers go unnoticed.
 
-4. Keep the worktree folders of other sessions, and the `.claude` folder Claude Code keeps in your project, out of the dev server's file watcher (in Vite: `server.watch.ignored`).
+   Note: A port is the number a local server listens on, such as 5173.
+
+4. **Keep other sessions' folders out of the file watcher.** Keep the worktree folders of other sessions, and the `.claude` folder Claude Code keeps in your project, out of the dev server's file watcher (in Vite: `server.watch.ignored`).
 
    Why: Other sessions' worktrees multiply the files the watcher has to follow, and none of them belong to your page.
 
-5. Run tests in separate processes (forks, Vitest's default) rather than threads, with only a few workers. Run tests that need no browser page (DOM) without a DOM environment.
+   Note: The file watcher is the part of a dev server that notices changed files and reloads.
 
-   Why: Fewer workers means fewer processes holding memory at once. In one project the DOM-free change cut one suite from 139 s to about 35 s. Forks alone were not measured.
+5. **Run tests in few, separate processes.** Run tests in separate processes (forks, Vitest's default) rather than threads, with only a few workers. Run tests that need no browser page (DOM) without a DOM environment.
 
-6. Let a small commit test only the files it touches (`vitest related --run`). Run the full check when you integrate.
+   Why: Fewer workers means fewer processes holding memory at once. Forks alone were not measured. 139 s → 35 s is what the DOM-free change did to one test suite in one project (about 35 s).
+
+6. **Small commit, small test run.** Let a small commit test only the files it touches (`vitest related --run`). Run the full check when you integrate.
 
    Why: A full suite on every commit starts test workers far more often than needed, and several sessions commit at the same time.
 
-7. Allow one integration at a time and enforce it with a lock.
+   Note: The full check is the project's whole test, lint and build run. Integrating means merging a finished branch into main after that check.
+
+7. **One integration at a time.** Allow one integration at a time and enforce it with a lock.
 
    Why: A full check starts many processes, and two at once need memory for both.
 
-8. If a check fails under load, repeat it once with a single worker. If it fails again, the failure counts. If the retry passes, put it into the report as a possible concurrency problem.
+8. **Retry a red check once with one worker.** If a check fails under load, repeat it once with a single worker. If it fails again, the failure counts. If the retry passes, put it into the report as a possible concurrency problem.
 
    Why: Under load a test can fail on timing alone. With a single worker most of that load is gone, so a second red points at the code.
 

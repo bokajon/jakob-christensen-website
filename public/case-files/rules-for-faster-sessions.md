@@ -4,9 +4,19 @@ Jakob Christensen · 2026-11-29
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/cold-case](https://jakobchristensen.com/skills/cold-case/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/)
 
-Most session time goes to two things: the agent working, and the agent waiting for you.
+Most session time goes to two things: the agent working, and the agent waiting for you. I measured both across 2,659 of my sessions. They came out almost equal.
 
 Rule of thumb: **Session time ≈ back-and-forths × (agent time + your reply time).** One back-and-forth: you send a message, the agent works, it replies. Commands run inside the agent time.
+
+Where the session time went: the agent was working in 52 % of it (367 h of 703 h), and it was waiting for my reply in 48 %. The same commit, two ways to test it: the related tests typically took 24 s, the full check 62 s. The full check is the project's whole test, lint and build run. Related tests are only the tests that cover the changed files.
+
+**Key numbers**
+
+- 60 s is what one reply typically took me. The agent waits that long for every question it asks.
+- 2 % of the commands the agent ran took 2 to 15 minutes (about). They made up about half of all the time spent in commands.
+- 4 % of my replies (about) were a bare go-ahead such as "yes".
+
+From my own sessions in October and November 2026. How they were measured is at the end of the page.
 
 **Terms**
 
@@ -20,43 +30,49 @@ Rule of thumb: **Session time ≈ back-and-forths × (agent time + your reply ti
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
-1. Before a commit, run only the tests that cover the changed files (for example `vitest related --run <files>`), and the full check once, before merging.
+CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at the start of every session. Paste the rules there, or download them.
 
-   Why: In my sessions, the related tests typically took 24 s and the full check 62 s, and a commit waits for whichever you run.
+1. **Test only what changed.** Before a commit, run only the tests that cover the changed files (for example `vitest related --run <files>`), and the full check once, before merging.
 
-2. Run any command that may take more than about two minutes in the background, end your reply, and let the notification wake the session when it finishes. Never wait in a loop.
+   Why: A commit waits for whichever you run. 24 s vs 62 s is what the related tests and the full check typically took in my sessions.
 
-   Why: The session stands still while a command runs. In my sessions, shell calls of 2 to 15 minutes were about 2 % of all calls but about half of the time spent in shell calls, with longer calls left out.
+2. **Long commands go to the background.** Run any command that may take more than about two minutes in the background, end your reply, and let the notification wake the session when it finishes. Never wait in a loop.
 
-3. Do not ask for a go-ahead on routine steps (a commit of your own work, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.
+   Why: The session stands still while a command runs. About half of the time spent in shell calls (commands the agent runs) went to calls of 2 to 15 minutes. They were about 2 % of all calls, with longer calls left out.
 
-   Why: Every question stops the session until I answer. In my sessions, about 4 % of my replies were a bare go-ahead such as "yes".
+3. **No go-ahead questions for routine steps.** Do not ask for a go-ahead on routine steps (a commit of your own work, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.
 
-4. Give a new script that runs over a large folder tree a time limit, or run it in the background with progress lines.
+   Why: Every question stops the session until I answer. 4 % of my replies (about) were a bare go-ahead such as "yes".
+
+4. **Give new scripts a time limit.** Give a new script that runs over a large folder tree a time limit, or run it in the background with progress lines.
 
    Why: I do not know in advance how long a new script takes on a large tree. Without a limit or progress lines, a hang looks like slow work.
 
-5. In an npm (JavaScript) project, create a worktree by copying `node_modules` from the main checkout when the lockfile and the Node version match, and run `npm ci` otherwise.
+5. **Copy node_modules into a new worktree.** In an npm (JavaScript) project, create a worktree by copying `node_modules` from the main checkout when the lockfile and the Node version match, and run `npm ci` otherwise.
 
-   Why: In a test of mine, the copy took 6 s and npm ci 11 s. The two conditions guard against copying packages that do not fit.
+   Why: The two conditions guard against copying packages that do not fit. 6 s vs 11 s is what the copy and npm ci took in a test of mine.
 
-6. When several sessions work in one repository, split the work by file so two branches never touch the same file.
+   Note: A worktree is a second folder for the same project, on its own branch (a separate line of changes). `npm ci` installs all packages from scratch.
+
+6. **Split parallel work by file.** When several sessions work in one repository, split the work by file so two branches never touch the same file.
 
    Why: Two branches that change the same file can end in a merge conflict that someone has to resolve before the work lands.
 
 ## Habits for you (an agent cannot do these)
 
-1. Have the agent put several decisions into one question. [/cold-case](https://jakobchristensen.com/skills/cold-case/) collects the open questions of all sessions into one pass.
+1. **Bundle decisions into one question.** Have the agent put several decisions into one question.
 
-   Why: In my sessions, my reply time was about half of the session time (48 %), and a question that waits for you stops the session.
+   Why: A question that waits for you stops the session. 48 % of the session time was my reply time in my sessions, about half.
 
-2. Give the agent a brief it can finish without follow-up questions.
+   Skill: [/cold-case](https://jakobchristensen.com/skills/cold-case/) collects the open questions of all sessions into one pass.
 
-   Why: Each follow-up question is another wait. In my sessions, a reply typically took me 60 s.
+2. **Write a brief that needs no follow-up.** Give the agent a brief (your description of the task) it can finish without follow-up questions.
 
-3. Collect small requests and send them as one batch, and run the full check once per batch, not after every change.
+   Why: Each follow-up question is another wait. 60 s is what a reply typically took me in my sessions.
 
-   Why: The full check runs everything, however small the change. In my sessions it typically took 62 s each time.
+3. **Batch small requests.** Collect small requests and send them as one batch, and run the full check once per batch, not after every change.
+
+   Why: The full check runs everything, however small the change. 62 s is what it typically took in my sessions, each time.
 
 ## Claims checked
 
