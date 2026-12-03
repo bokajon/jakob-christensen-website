@@ -313,7 +313,8 @@
   .crew-run li::before { content: counter(run); display: inline-grid; place-items: center; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--accent-tint); color: var(--accent); font-size: 0.7rem; font-weight: 700; }
   .crew-run li:not(:last-child)::after { content: "\2192"; color: var(--muted); margin-left: 0.1rem; }
   .crew-run a { color: var(--accent); }
-  </style>
+  .nw{white-space:nowrap}
+</style>
 </head>
 <body>
   <button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
@@ -348,7 +349,7 @@
               </summary>
               <p class="skill-desc"><strong><code>/cheap-agents</code> makes your agent stop and do the sums before it hands part of a job to a second session, because that costs tokens and what the helper reports has to be checked.</strong></p>
               <p class="skill-desc">Helpers are other agent sessions that take over a part of a job. Before it starts one you did not ask for, more than two, or any on the most expensive model, your agent tells you how many it wants, on which models and at roughly what cost (small, medium or large), and waits for your yes. Afterwards it checks each report against the real files instead of taking it on trust.</p>
-              <p class="skill-desc">Start it with&nbsp;<code>/cheap-agents</code>, or ask your agent to use helpers.</p>
+              <p class="skill-desc">Start it <span class="nw">with <code>/cheap-agents</code></span>, or ask your agent to use helpers.</p>
               <p class="skill-desc skill-more"><a href="skills/cheap-agents/" aria-label="Open the page for /cheap-agents">Full page →</a></p>
               </details>
             </li>
@@ -361,7 +362,7 @@
               </summary>
               <p class="skill-desc"><strong>Sessions that edit the same project folder at once eventually overwrite one another, so <code>/lanes</code> gives every session a private copy of the folder (a git worktree) on its own branch.</strong></p>
               <p class="skill-desc">When a session is done, its branch is merged into the main branch, one session at a time. First a bundled script runs your project's full check (tests and build) on the merged result, and the main branch moves only if that check passes. Work other sessions have not committed yet is never touched.</p>
-              <p class="skill-desc">The script needs Windows PowerShell and git and is installed only after your yes. Start it with&nbsp;<code>/lanes</code>.</p>
+              <p class="skill-desc">The script needs Windows PowerShell and git and is installed only after your yes. Start it <span class="nw">with <code>/lanes</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/lanes/" aria-label="Open the page for /lanes">Full page →</a></p>
               </details>
             </li>
@@ -374,7 +375,7 @@
               </summary>
               <p class="skill-desc"><strong>The longer a conversation runs, the slower and more forgetful an agent gets. At a natural break <code>/fresh</code> therefore writes a summary of the work (the handoff), suggests a model and an effort level (how hard the model thinks) for the next session and offers to start it.</strong></p>
               <p class="skill-desc">The skill decides on its own when a break is natural: after a long conversation, a long pause, a new topic or a finished task. If you continue from a summary, or after a crash, the new session first lists where the summary no longer matches the real files.</p>
-              <p class="skill-desc">Four of its rules for the summary come from <a href="https://www.aihero.dev/" target="_blank" rel="noopener"><strong>Matt Pocock</strong></a>'s fantastic <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener"><code>/handoff</code></a> skill. Start it with&nbsp;<code>/fresh</code>.</p>
+              <p class="skill-desc">Four of its rules for the summary come from <a href="https://www.aihero.dev/" target="_blank" rel="noopener"><strong>Matt Pocock</strong></a>'s fantastic <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener"><code>/handoff</code></a> skill. Start it <span class="nw">with <code>/fresh</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/fresh/" aria-label="Open the page for /fresh">Full page →</a></p>
               </details>
             </li>
@@ -387,7 +388,7 @@
               </summary>
               <p class="skill-desc"><strong>Agents forget what you settled last week, so <code>/now-and-then</code> writes each decision into a dated log file (DECISIONS.md) the moment you state it and keeps today's state in a short second file (STATE.md).</strong></p>
               <p class="skill-desc">Every new session starts from both files, so you stop explaining the same name or rule again. If a request contradicts an earlier decision, the agent stops and asks whether that decision has changed. Both files are created or committed only with your yes.</p>
-              <p class="skill-desc">Start it with&nbsp;<code>/now-and-then</code>. It then offers to add one line to your agent's instruction file (CLAUDE.md or AGENTS.md, the file your agent reads at the start). Say yes to that line, because without it the skill rarely starts on its own.</p>
+              <p class="skill-desc">Start it <span class="nw">with <code>/now-and-then</code></span>. It then offers to add one line to your agent's instruction file (CLAUDE.md or AGENTS.md, the file your agent reads at the start). Say yes to that line, because without it the skill rarely starts on its own.</p>
               <p class="skill-desc skill-more"><a href="skills/now-and-then/" aria-label="Open the page for /now-and-then">Full page →</a></p>
               </details>
             </li>
@@ -400,7 +401,7 @@
               </summary>
               <p class="skill-desc"><strong>Normally an agent stops at its next question and the session waits for hours, so <code>/touch-grass</code> lets it keep going: it answers those questions with its own recommendation and leaves aside what only you can decide.</strong></p>
               <p class="skill-desc">Each decision becomes its own small commit (a saved step in git) with a note on how to undo it. Pushing, publishing, spending money, signing in and deleting what has no backup are things the agent skips and leaves for you.</p>
-              <p class="skill-desc">The report is colour-coded (orange needs you, red failed, yellow means later steps build on it, green is easy to undo) and numbers every decision, so you can reply "undo number 3". Start it with&nbsp;<code>/touch-grass</code> or say you are away.</p>
+              <p class="skill-desc">The report is colour-coded (orange needs you, red failed, yellow means later steps build on it, green is easy to undo) and numbers every decision, so you can reply "undo number 3". Start it <span class="nw">with <code>/touch-grass</code></span> or say you are away.</p>
               <p class="skill-desc skill-more"><a href="skills/touch-grass/" aria-label="Open the page for /touch-grass">Full page →</a></p>
               </details>
             </li>
@@ -413,7 +414,7 @@
               </summary>
               <p class="skill-desc"><strong>Questions from your sessions in the Claude desktop app can sit unseen in the sidebar, so <code>/cold-case</code> reads how each session ended and puts the open questions into multiple-choice boxes of up to four, each question with a link back to its session.</strong></p>
               <p class="skill-desc">Each question is answered with a click. The recommended answer comes first, and typing R (for recommended) in the chat takes it for every question in that box. Your answers go back to the sessions they came from, and the skill never answers for you.</p>
-              <p class="skill-desc">It reads sessions from the last 3 days and skips those already marked finished with a ✓ in the title. Only for the Claude desktop app (Code tab). Start it with&nbsp;<code>/cold-case</code>.</p>
+              <p class="skill-desc">It reads sessions from the last 3 days and skips those already marked finished with a ✓ in the title. Only for the Claude desktop app (Code tab). Start it <span class="nw">with <code>/cold-case</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/cold-case/" aria-label="Open the page for /cold-case">Full page →</a></p>
               </details>
             </li>
@@ -435,7 +436,7 @@
               </summary>
               <p class="skill-desc"><strong>A generated or downloaded 3D model is usually one solid lump, say a car or a cupboard. <code>/chop-shop</code> separates it into named pieces with a pivot each (the point a piece turns around), adds simple motion clips and exports GLB (a common 3D format for the web and many game engines), FBX and STL.</strong></p>
               <p class="skill-desc">First you get a sheet with every piece in its own colour, to check the cuts. Then each piece moves the way its job suggests: wheels spin, arms swing, doors open. FBX suits game engines, STL 3D printing. It is not meant for soft characters that bend at the joints.</p>
-              <p class="skill-desc">Needs Blender 4.2 or newer (a 3D program) and Python 3. Start it with&nbsp;<code>/chop-shop</code>.</p>
+              <p class="skill-desc">Needs Blender 4.2 or newer (a 3D program) and Python 3. Start it <span class="nw">with <code>/chop-shop</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/chop-shop/" aria-label="Open the page for /chop-shop">Full page →</a></p>
               </details>
             </li>
@@ -448,7 +449,7 @@
               </summary>
               <p class="skill-desc"><strong>Agents sometimes run into the same wall again and again, so <code>/workaround</code> makes yours look for a different way to the goal when something outside your control is in the way, such as a failing tool, a missing feature or a bug you cannot fix.</strong></p>
               <p class="skill-desc">It is meant for routes that have really failed, not for ordinary errors you can debug yourself. It stops at permission and security checks and never tries to get around them, and it asks before system-wide changes or before deleting anything that cannot be restored.</p>
-              <p class="skill-desc">Start it with&nbsp;<code>/workaround</code>, or ask your agent for a workaround.</p>
+              <p class="skill-desc">Start it <span class="nw">with <code>/workaround</code></span>, or ask your agent for a workaround.</p>
               <p class="skill-desc skill-more"><a href="skills/workaround/" aria-label="Open the page for /workaround">Full page →</a></p>
               </details>
             </li>
@@ -474,7 +475,7 @@
               </summary>
               <p class="skill-desc"><strong>Machine-written text gives itself away through grand closing lines, inflated claims of importance, brochure tone and em dashes. <code>/unrobot</code> finds those marks in a text, a folder or a whole site and rewrites the passages.</strong></p>
               <p class="skill-desc">It builds on the Wikipedia article "Signs of AI writing". Wording you fixed on purpose stays as it is. The skill is still marked work in progress.</p>
-              <p class="skill-desc">The script that finds the marks needs Python 3 and reads English only. Start it with&nbsp;<code>/unrobot</code>, or ask to make a text sound less like AI.</p>
+              <p class="skill-desc">The script that finds the marks needs Python 3 and reads English only. Start it <span class="nw">with <code>/unrobot</code></span>, or ask to make a text sound less like AI.</p>
               <p class="skill-desc skill-more"><a href="skills/unrobot/" aria-label="Open the page for /unrobot">Full page →</a></p>
               </details>
             </li>
@@ -497,7 +498,7 @@
               <p class="skill-desc"><strong>Agent work leaves loose ends behind: unpushed commits, finished chats, merged branches. <code>/cleanup-crew</code> clears them in one pass: it pushes, archives, removes and collects the questions your sessions are still waiting on.</strong></p>
               <p class="skill-desc">It reads everything first, then asks all its questions in one round. Add "show only", as in <code>/cleanup-crew show only</code>, for a rehearsal that lists what it would do and changes nothing.</p>
               <p class="skill-desc">In this order:</p><ol class="crew-run"><li><a href="/skills/strays/">/strays</a></li><li><a href="/skills/attic/">/attic</a></li><li><a href="/skills/tidy-sessions/">/tidy-sessions</a></li><li><a href="/skills/tidy-worktrees/">/tidy-worktrees</a></li><li><a href="/skills/tidy-worktrees/">/tidy-worktrees</a> again</li><li><a href="/skills/cold-case/">/cold-case</a></li><li><a href="/skills/case-closed/">/case-closed</a></li><li><a href="/skills/attic/">/attic</a> again</li></ol>
-              <p class="skill-desc">Steps marked "again" run a second time for sessions the earlier steps just finished. Only for the Claude desktop app (Code tab). The ZIP holds this skill and the six it calls. Start it with&nbsp;<code>/cleanup-crew</code>.</p>
+              <p class="skill-desc">Steps marked "again" run a second time for sessions the earlier steps just finished. Only for the Claude desktop app (Code tab). The ZIP holds this skill and the six it calls. Start it <span class="nw">with <code>/cleanup-crew</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/cleanup-crew/" aria-label="Open the page for /cleanup-crew">Full page →</a></p>
               </details>
             </li>
@@ -510,7 +511,7 @@
               </summary>
               <p class="skill-desc"><strong>Work you committed but never sent to GitHub or another remote copy of your repository is easy to forget, so <code>/strays</code> looks on every branch and in every worktree (an extra working folder of a repository) for commits that exist only on your computer and lists them in one table.</strong></p>
               <p class="skill-desc">Nothing is sent before you say OK, and never by force. Branches that also changed on the remote copy, and changes you have not committed yet, are left to you.</p>
-              <p class="skill-desc">Start it with&nbsp;<code>/strays</code>. If you type <code>/strays push everything</code>, it shows the table and then pushes without asking again.</p>
+              <p class="skill-desc">Start it <span class="nw">with <code>/strays</code></span>. If you type <code>/strays push everything</code>, it shows the table and then pushes without asking again.</p>
               <p class="skill-desc skill-more"><a href="skills/strays/" aria-label="Open the page for /strays">Full page →</a></p>
               </details>
             </li>
@@ -523,7 +524,7 @@
               </summary>
               <p class="skill-desc"><strong>The sidebar fills up with chats that are long done, so <code>/tidy-sessions</code> reads how each one ended and archives the finished ones, which keeps your list short.</strong></p>
               <p class="skill-desc">For a session with its own git branch it also checks that the branch is merged into the main branch and that nothing is left uncommitted, so no unsaved work is archived. It never deletes a session and lists what needs your attention. The app removes an archived session's working folder (its worktree) after about 30 days.</p>
-              <p class="skill-desc">Only for the Claude desktop app (Code tab). Start it with&nbsp;<code>/tidy-sessions</code>, or ask which sessions would be archived.</p>
+              <p class="skill-desc">Only for the Claude desktop app (Code tab). Start it <span class="nw">with <code>/tidy-sessions</code></span>, or ask which sessions would be archived.</p>
               <p class="skill-desc skill-more"><a href="skills/tidy-sessions/" aria-label="Open the page for /tidy-sessions">Full page →</a></p>
               </details>
             </li>
@@ -536,7 +537,7 @@
               </summary>
               <p class="skill-desc"><strong>Old extra working folders of a git repository (worktrees) and side branches pile up, and nobody dares delete them. <code>/tidy-worktrees</code> deletes one only when all its commits already sit in the default branch (the main line, often called main) and nothing in it is uncommitted.</strong></p>
               <p class="skill-desc">It keeps locked worktrees (ones git protects from removal), the one you are working in, and worktrees holding local files git ignores, such as notes or a .env file. It never pushes and never forces a removal.</p>
-              <p class="skill-desc">Needs git 2.31 or newer. Start it with&nbsp;<code>/tidy-worktrees</code> and it removes the safe ones without asking. To see the list first, ask which worktrees would be removed.</p>
+              <p class="skill-desc">Needs git 2.31 or newer. Start it <span class="nw">with <code>/tidy-worktrees</code></span> and it removes the safe ones without asking. To see the list first, ask which worktrees would be removed.</p>
               <p class="skill-desc skill-more"><a href="skills/tidy-worktrees/" aria-label="Open the page for /tidy-worktrees">Full page →</a></p>
               </details>
             </li>
@@ -549,7 +550,7 @@
               </summary>
               <p class="skill-desc"><strong>In a long session list you cannot tell which chats are done, so <code>/case-closed</code> first checks that nothing is open (the results shown, no question waiting, no job running, nothing uncommitted in git) and only then marks the session as finished.</strong></p>
               <p class="skill-desc">Marking means two things: a ✓ at the very start of the session title, and the session marked as completed in the app. It also ends the chat with a short bullet report and the word "Done." It never archives or deletes a session.</p>
-              <p class="skill-desc">Changing the title needs the Claude desktop app (Code tab). Start it with&nbsp;<code>/case-closed</code>. Pairs with <code>/attic</code>, which archives the sessions that carry a ✓.</p>
+              <p class="skill-desc">Changing the title needs the Claude desktop app (Code tab). Start it <span class="nw">with <code>/case-closed</code></span>. Pairs with <code>/attic</code>, which archives the sessions that carry a ✓.</p>
               <p class="skill-desc skill-more"><a href="skills/case-closed/" aria-label="Open the page for /case-closed">Full page →</a></p>
               </details>
             </li>
@@ -562,7 +563,7 @@
               </summary>
               <p class="skill-desc"><strong>Finished chats pile up in the sidebar, and <code>/attic</code> clears them in one go: it moves every session whose title starts with a ✓ into the archive and asks nothing, because the ✓ is already your decision.</strong></p>
               <p class="skill-desc">If a ✓ session started other sessions and one of them has no ✓ or is still running, it stays, because the app archives a session together with the ones it started. Sessions active in the last 20 minutes are skipped. Nothing is deleted, and archived sessions can be restored.</p>
-              <p class="skill-desc">Needs the Claude desktop app (Code tab). Start it with&nbsp;<code>/attic</code>. Pairs with <code>/case-closed</code>, which puts the ✓ on finished sessions.</p>
+              <p class="skill-desc">Needs the Claude desktop app (Code tab). Start it <span class="nw">with <code>/attic</code></span>. Pairs with <code>/case-closed</code>, which puts the ✓ on finished sessions.</p>
               <p class="skill-desc skill-more"><a href="skills/attic/" aria-label="Open the page for /attic">Full page →</a></p>
               </details>
             </li>
@@ -575,7 +576,7 @@
               </summary>
               <p class="skill-desc"><strong>Windows slowly fills the system drive with caches and temp files that programs rebuild on their own, so <code>/sweep</code> measures how much room they take, shows the result in a size table and also finds duplicate files and the biggest files in folders you name.</strong></p>
               <p class="skill-desc">Caches and temp files that programs rebuild on their own are deleted after one yes for the whole table. Your own files are listed with numbers, and only the ones whose number you pick are deleted. Duplicates are proven identical by checksum (a fingerprint of the content) first. Files in use stay.</p>
-              <p class="skill-desc">Windows only. Start it with&nbsp;<code>/sweep</code>, or ask for disk space.</p>
+              <p class="skill-desc">Windows only. Start it <span class="nw">with <code>/sweep</code></span>, or ask for disk space.</p>
               <p class="skill-desc skill-more"><a href="skills/sweep/" aria-label="Open the page for /sweep">Full page →</a></p>
               </details>
             </li>
@@ -597,7 +598,7 @@
               </summary>
               <p class="skill-desc"><strong>Coming back from a pause, you would have to dig through chats, to-do lists and git repositories to see what is open. <code>/morning-paper</code> reads them for you and lists the sessions waiting for you, open to-do items, git work that exists only on your machine, scheduled tasks and your token usage.</strong></p>
               <p class="skill-desc">It only reads and changes nothing. Type the word news and a number of hours after the command, as in <code>/morning-paper news 10</code>, and the report also lists what happened in that time, grouped by project.</p>
-              <p class="skill-desc">Reading your sessions uses a good number of tokens, so use it after a break and not all day. Windows only, with git and PowerShell. Start it with&nbsp;<code>/morning-paper</code>.</p>
+              <p class="skill-desc">Reading your sessions uses a good number of tokens, so use it after a break and not all day. Windows only, with git and PowerShell. Start it <span class="nw">with <code>/morning-paper</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/morning-paper/" aria-label="Open the page for /morning-paper">Full page →</a></p>
               </details>
             </li>
@@ -610,7 +611,7 @@
               </summary>
               <p class="skill-desc"><strong>A folder you publish can carry a name, a home folder path or an API key without you noticing, so <code>/fingerprints</code> scans a skill, repository or website and lists what to fix: private words that you or the agent list (names, projects, machine names), home folder locations, email addresses, keys and tokens.</strong></p>
               <p class="skill-desc">It changes nothing unless you ask for fixes. It does not read the git history, so old commits are not checked, and it does not replace a dedicated secret scanner.</p>
-              <p class="skill-desc">Needs Python 3. Start it with&nbsp;<code>/fingerprints</code>, or ask whether a folder is safe to share.</p>
+              <p class="skill-desc">Needs Python 3. Start it <span class="nw">with <code>/fingerprints</code></span>, or ask whether a folder is safe to share.</p>
               <p class="skill-desc skill-more"><a href="skills/fingerprints/" aria-label="Open the page for /fingerprints">Full page →</a></p>
               </details>
             </li>
@@ -623,7 +624,7 @@
               </summary>
               <p class="skill-desc"><strong>Rewriting many documents can lose words or numbers unnoticed, so <code>/nothing-lost</code> commits the old state in git first, the agent moves text word for word and runs a script that searches the new files for every old line.</strong></p>
               <p class="skill-desc">The script lists every old line it finds nowhere and marks lines you changed on purpose. It does not check the order of lines or how often a line appears. Use it when a rewrite, such as splitting, merging or shortening documents, touches about 5 or more files or 100 or more lines.</p>
-              <p class="skill-desc">Needs Python 3 and git. Start it with&nbsp;<code>/nothing-lost</code>, or ask that nothing gets lost in a rewrite.</p>
+              <p class="skill-desc">Needs Python 3 and git. Start it <span class="nw">with <code>/nothing-lost</code></span>, or ask that nothing gets lost in a rewrite.</p>
               <p class="skill-desc skill-more"><a href="skills/nothing-lost/" aria-label="Open the page for /nothing-lost">Full page →</a></p>
               </details>
             </li>
@@ -636,7 +637,7 @@
               </summary>
               <p class="skill-desc"><strong>After a single run, or none at all, an agent often reports that something is quicker, lighter or dead code. <code>/lie-detector</code> makes it support every claim about speed, size or unused code with repeated measurements and mark what it could not measure as "not checked".</strong></p>
               <p class="skill-desc">For timings it checks that the machine is not busy, runs once as a warm-up (a first run that is not counted), repeats the measurement and reports the median (the middle value) and how much the runs differ. A difference smaller than that variation counts as no difference. Before it calls code unused, it searches code, tests, config, scripts and docs for it.</p>
-              <p class="skill-desc">Start it with&nbsp;<code>/lie-detector</code>, or ask whether something really got faster.</p>
+              <p class="skill-desc">Start it <span class="nw">with <code>/lie-detector</code></span>, or ask whether something really got faster.</p>
               <p class="skill-desc skill-more"><a href="skills/lie-detector/" aria-label="Open the page for /lie-detector">Full page →</a></p>
               </details>
             </li>
@@ -649,7 +650,7 @@
               </summary>
               <p class="skill-desc"><strong>A rewritten prompt feels better almost by default, so <code>/blindfold</code> runs the same tasks with the new prompt, skill or agent, with the old version and with none, and has two judges (separate AI agent runs) score the results without knowing which version wrote which.</strong></p>
               <p class="skill-desc">The right answers are written down before any result is read, so the agent cannot steer the judges. It can also have several AI readers check many texts for mistakes, but it trusts a clean result only after those readers found the known mistakes in test examples.</p>
-              <p class="skill-desc">You see the setup, its weak points and the cost first, and nothing starts before you say OK. Needs Node.js 18 or newer. Start it with&nbsp;<code>/blindfold</code>.</p>
+              <p class="skill-desc">You see the setup, its weak points and the cost first, and nothing starts before you say OK. Needs Node.js 18 or newer. Start it <span class="nw">with <code>/blindfold</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/blindfold/" aria-label="Open the page for /blindfold">Full page →</a></p>
               </details>
             </li>
@@ -662,7 +663,7 @@
               </summary>
               <p class="skill-desc"><strong>A layout can look fine in one screenshot and still overflow on a phone or break when you switch tabs and back, so <code>/measure-ui</code> first sets the browser window to a fixed size, such as a phone's, and reads sizes and positions from the running page as numbers.</strong></p>
               <p class="skill-desc">It then switches between tabs or menu entries in more than one order, because a layout can break only on the way back, and it reports what it did not check. It never signs in and never changes data.</p>
-              <p class="skill-desc">Needs a real browser that your agent can control. Start it with&nbsp;<code>/measure-ui</code>, or ask whether a layout works on a phone.</p>
+              <p class="skill-desc">Needs a real browser that your agent can control. Start it <span class="nw">with <code>/measure-ui</code></span>, or ask whether a layout works on a phone.</p>
               <p class="skill-desc skill-more"><a href="skills/measure-ui/" aria-label="Open the page for /measure-ui">Full page →</a></p>
               </details>
             </li>
@@ -675,7 +676,7 @@
               </summary>
               <p class="skill-desc"><strong>A good prompt does not guarantee a good result, so <code>/media-review</code> turns each requirement for an image, a sound or a clip that another model made into a check it can measure and runs that check on the actual files, not on the prompt behind them.</strong></p>
               <p class="skill-desc">It says up front which requirements only your eyes or ears can judge, and names every failed file with the requirement it missed. Before a run that costs money per image, second or call, it tells you the cost, waits for your yes and starts with one small sample of the generated result.</p>
-              <p class="skill-desc">The image check needs Python. Start it with&nbsp;<code>/media-review</code>, or ask whether a generated result is good enough.</p>
+              <p class="skill-desc">The image check needs Python. Start it <span class="nw">with <code>/media-review</code></span>, or ask whether a generated result is good enough.</p>
               <p class="skill-desc skill-more"><a href="skills/media-review/" aria-label="Open the page for /media-review">Full page →</a></p>
               </details>
             </li>
@@ -688,7 +689,7 @@
               </summary>
               <p class="skill-desc"><strong>Closing a chat can leave work behind that nobody remembers, so before you close one <code>/am-i-done</code> lists what it left open: requests that were never done, sessions still running or waiting for you, and work that is not yet committed (saved in git), merged into the main branch or deployed (put online).</strong></p>
               <p class="skill-desc">It answers with a colour: green means you can close the chat, orange means nothing open was found but not everything could be checked, red comes with the list of open points. It only reports and never fixes anything.</p>
-              <p class="skill-desc">It has not yet been tested with many sessions running at once. Start it with&nbsp;<code>/am-i-done</code>, or ask in your own words, for example "can I close this chat?".</p>
+              <p class="skill-desc">It has not yet been tested with many sessions running at once. Start it <span class="nw">with <code>/am-i-done</code></span>, or ask in your own words, for example "can I close this chat?".</p>
               <p class="skill-desc skill-more"><a href="skills/am-i-done/" aria-label="Open the page for /am-i-done">Full page →</a></p>
               </details>
             </li>
