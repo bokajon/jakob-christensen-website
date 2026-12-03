@@ -24,6 +24,8 @@ function out(file, content) {
 const ORIGIN = "https://jakobchristensen.com";
 const root = process.cwd();
 const pub = path.join(root, "public");
+// Share images from tools/build_og_images.mjs (public/og/manifest.json); pages fall back to the site image until it ran.
+const ogManifest = fs.existsSync(path.join(pub, "og", "manifest.json")) ? JSON.parse(fs.readFileSync(path.join(pub, "og", "manifest.json"), "utf8")) : {};
 let home = fs.readFileSync(path.join(pub, "index.html"), "utf8");
 const today = new Date().toISOString().slice(0, 10);
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -105,8 +107,12 @@ for (const s of skills) {
   <meta property="og:url" content="${url}">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(desc)}">
-  <meta property="og:image" content="${ORIGIN}/og.png">
+  <meta property="og:image" content="${ORIGIN}/${ogManifest["skills-" + s.name] ? "og/" + ogManifest["skills-" + s.name] : "og.png"}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${esc(title)}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="${ORIGIN}/${ogManifest["skills-" + s.name] ? "og/" + ogManifest["skills-" + s.name] : "og.png"}">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">

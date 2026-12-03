@@ -12,8 +12,12 @@
   <meta property="og:url" content="https://jakobchristensen.com/skills/morning-paper/">
   <meta property="og:title" content="/morning-paper - skill for coding agents | Jakob Christensen">
   <meta property="og:description" content="After a break, shows where your work stands in one report. A free skill for coding agents by Jakob Christensen.">
-  <meta property="og:image" content="https://jakobchristensen.com/og.png">
+  <meta property="og:image" content="https://jakobchristensen.com/og/skills-morning-paper-1b85c6a1.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="/morning-paper - skill for coding agents | Jakob Christensen">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://jakobchristensen.com/og/skills-morning-paper-1b85c6a1.png">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -40,6 +44,12 @@
     .more a:hover, .more a:focus-visible { color: var(--accent); }
     code { background: var(--surface); padding: .1rem .35rem; border-radius:.3rem; }
     footer { max-width:52rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size:.9rem; }
+/* Touch: every link and button has a 44 px tap area; inline links grow without changing the line height. */
+@media (pointer: coarse) {
+  .btn { min-height: 44px; }
+  .crumb a, .dl > a:not(.btn), .more a, footer a { display: inline-block; padding-block: .75rem; margin-block: -.75rem; }
+  .more li { padding: .45rem 0; }
+}
 
   </style>
 </head>
@@ -50,7 +60,7 @@
     <p class="sum">After a break, shows where your work stands in one report</p>
     <p>After a break, what is still open is spread over many places: chat sessions, to-do files and git repositories. Collecting it by hand takes a long time, and you may still miss something.</p>
     <p><strong>This skill reads all of them and gives you one report: sessions waiting for you, open items in the to-do lists of your projects, git work that exists only on your machine, scheduled tasks and your token usage.</strong></p>
-    <p>It changes nothing in your projects or sessions. On the first run it asks where your projects are and whether it may save that to a settings file in your home folder. It covers running sessions and the 20 newest other sessions of the last 14 days, and you can ask for more. Reading your sessions uses a good number of tokens, so it is meant for the moment after a break. If you add <code>news 10</code> (or any other number of hours), it also lists what happened in that time, grouped by project. With <code>crash</code> (<code>/morning-paper crash</code>), it lists only the sessions a crash interrupted mid-work, with their real git state, and resumes one only after you choose it.</p>
+    <p>It changes nothing in your projects or sessions. On the first run it asks where your projects are and whether it may save that to a settings file in your home folder. It covers running sessions and the 20 newest other sessions of the last 14 days, and you can ask for more. Reading your sessions uses a good number of tokens, so it is meant for the moment after a break. If you add <code>news 10</code> (or any other number of hours), it also lists what happened in that time, grouped by project.</p>
     <p>It works on Windows only, with git and PowerShell. Reading sessions needs the Claude desktop app (Code tab). Start it with <code>/morning-paper</code>, or ask "where was I?". To install it, unzip it into the folder where your agent keeps its skills.</p>
     <p class="dl">
       <a class="btn" href="/agent-skills/morning-paper.zip" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download ZIP</a>

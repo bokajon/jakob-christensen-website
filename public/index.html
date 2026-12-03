@@ -109,6 +109,7 @@
     }
     /* Light switch, top right. Dark stays the default, the choice is kept. */
     .theme-toggle { position: absolute; top: 0.9rem; right: 0.9rem; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; transition: color 0.15s, border-color 0.15s, background-color 0.15s; }
+    @media (pointer: coarse) { .theme-toggle { width: 2.75rem; height: 2.75rem; } }
     .theme-toggle:hover, .theme-toggle:focus-visible { color: var(--accent); border-color: var(--border-strong); background: var(--hover); }
     .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .theme-toggle svg { width: 1.15rem; height: 1.15rem; }
@@ -789,20 +790,31 @@
     <footer>© 2026 Jakob Christensen</footer>
 
     <div class="video">
-      <iframe id="clip" src="https://www.youtube-nocookie.com/embed/Ix6WHKxFWNw?enablejsapi=1&cc_load_policy=0&controls=0&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1&fs=0&playsinline=1" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <iframe id="clip" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe>
       <img id="cover" class="cover" alt="" src="https://i.ytimg.com/vi/Ix6WHKxFWNw/maxresdefault.jpg">
     </div>
   </main>
 <script>
     (function () {
       var clips = ["Ix6WHKxFWNw", "16GmbZe_PYQ", "3OmeWkcd5z4", "WzY2pWrXB_0", "Wu-d2TZHCY8", "_fxdDJYvVyE"];
+      var id = clips[0];
       try {
         var n = (parseInt(localStorage.getItem("visits"), 10) || 0) + 1;
         localStorage.setItem("visits", n);
-        var id = clips[(n - 1) % clips.length];
+        id = clips[(n - 1) % clips.length];
         document.querySelector(".video").classList.toggle("zoom", id === "3OmeWkcd5z4");
-        document.getElementById("clip").src = "https://www.youtube-nocookie.com/embed/" + id + "?enablejsapi=1&cc_load_policy=0&controls=0&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1&fs=0&playsinline=1";
       } catch (e) {}
+      // The YouTube player is about 4 MB of scripts. On a phone, on mobile data or with data saver on it is
+      // loaded only after a tap on the thumbnail; elsewhere it loads at once, as before.
+      var conn = navigator.connection || {};
+      var light = window.matchMedia("(pointer: coarse)").matches || conn.saveData === true || conn.type === "cellular" || /(^|slow-)(2g|3g)$/.test(conn.effectiveType || "");
+      var loaded = false;
+      function loadPlayer() {
+        if (loaded) return;
+        loaded = true;
+        document.getElementById("clip").src = "https://www.youtube-nocookie.com/embed/" + id + "?enablejsapi=1&cc_load_policy=0&controls=0&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1&fs=0&playsinline=1";
+      }
+      if (!light) loadPlayer();
       // cc_load_policy=0 does not keep captions off (a viewer preference or the video can still load them),
       // so unload the caption module whenever the player reports that it loaded a module or started playing.
       var clip = document.getElementById("clip");
@@ -822,8 +834,7 @@
         }
       });
       var cover = document.getElementById("cover");
-      var m = document.getElementById("clip").src.match(/embed\/([^?]+)/);
-      var vid = m && m[1];
+      var vid = id;
       cover.src = "https://i.ytimg.com/vi/" + vid + "/maxresdefault.jpg";
       function fallback() { cover.onerror = cover.onload = null; cover.src = "https://i.ytimg.com/vi/" + vid + "/hqdefault.jpg"; }
       cover.onerror = fallback;
@@ -831,6 +842,16 @@
       cover.onload = function () { if (cover.naturalWidth <= 120) fallback(); };
       cover.addEventListener("click", function () {
         cover.hidden = true;
+        if (!loaded) {
+          // The player is not loaded yet: load it, then start it once it reports ready.
+          loadPlayer();
+          clip.addEventListener("load", function start() {
+            clip.removeEventListener("load", start);
+            send({ event: "command", func: "playVideo", args: [] });
+            setTimeout(function () { send({ event: "command", func: "playVideo", args: [] }); }, 800);
+          });
+          return;
+        }
         listen();
         document.getElementById("clip").contentWindow.postMessage(JSON.stringify({ event: "command", func: "playVideo", args: [] }), "*");
       });
