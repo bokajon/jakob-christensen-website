@@ -24,6 +24,8 @@ You can ask your agent each of them in plain words. For each there is also a ski
 
 **Key numbers**
 
+**Example**
+
 When I counted my 14 repositories on 1 December, this was still open:
 
 - 61 branches had not been merged into main.
