@@ -137,7 +137,8 @@
     <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-11-29">2026-11-29</time></p>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/cheap-agents/">/cheap-agents</a>, <a href="/skills/cold-case/">/cold-case</a>, <a href="/skills/lie-detector/">/lie-detector</a></p>
 
-    <p class="lede">Most session time goes to two things: the agent working, and the agent waiting for you. I measured both across 2,659 of my sessions. They came out almost equal.</p>
+    <p class="lede">A session can feel slow for two reasons: the agent is busy working, or the agent is waiting for you to answer. I measured both across 2,659 of my own sessions, and they came out almost equal. That is why the rules below go after both. Some make the agent's work shorter, and some make it wait for you less often.</p>
+    <p>A session is one conversation with the agent, from your first message until you close it. It is made of back-and-forths: you send a message, the agent works, and it replies. Here is how the time adds up.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Session time ≈ back-and-forths × (agent time + your reply time)<small>One back-and-forth: you send a message, the agent works, it replies. Commands run inside the agent time.</small></p>
 
     <figure class="figbox">
@@ -146,7 +147,7 @@
       <ul class="legend"><li><i class="sw s1"></i>Agent working 52 % (367 h of 703 h)</li><li><i class="sw s3"></i>Waiting for my reply 48 %</li></ul>
       <figcaption class="cap">From my own sessions in October and November 2026. How this was measured is at the end of the page.</figcaption>
     </figure>
-    <details class="terms"><summary>Terms (7)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Back-and-forth</dt><dd>you send a message, the agent works, it replies.</dd></div><div><dt>Check</dt><dd>the project's test, lint and build run.</dd></div><div><dt>Background command</dt><dd>a command that runs on its own while the session waits for its notification.</dd></div><div><dt>Worktree</dt><dd>a second folder for the same project (repository), on its own branch (a separate line of changes), so parallel sessions do not collide.</dd></div><div><dt>CLAUDE.md / AGENTS.md</dt><dd>the file of standing instructions your agent reads at the start of every session.</dd></div><div><dt>Skill</dt><dd>a file of instructions the agent follows when a task fits it, or when you type its name, for example /fresh.</dd></div></dl></details>
+    <p>Speed rules mostly come down to cutting the checks. A check runs the project's tests, its lint (an automatic scan for style and coding errors) and its build. The agent often needs only the related tests, which are the tests that cover the changed files. Typically the related tests took 24 s and the full check 62 s. These were different changes, so the gap is not a saving per change, but it shows how much a check can cost.</p>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
     <p class="h2sub">CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at the start of every session. Paste the rules there, or download them.</p>
@@ -159,45 +160,46 @@
         <div class="what">
           <h3 class="t">Test only what changed</h3>
           <p class="r">Before a commit, run only the tests that cover the changed files (for example `vitest related --run &lt;files&gt;`), and the full check once, before merging.</p>
-          <p class="tip">A commit is a saved snapshot of your changes. The full check is the project's whole test, lint and build run.</p>
+          <p class="tip">A commit is a saved snapshot of your changes. The full check is the project's whole test, lint and build run, and the related tests are only the ones that cover the changed files. Vitest is a common JavaScript test runner.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The commit has to wait until the tests are through, so the shorter run is the shorter wait.</p><p class="num"><b>24 s vs 62 s</b>is what the related tests and the full check typically took in my sessions.</p></div>
+        <div class="why"><p class="lab">Why</p><p>The commit has to wait until the tests are through, so a shorter test run means a shorter wait.</p><p class="num"><b>24 s vs 62 s</b>is what the related tests and the full check typically took in my sessions.</p></div>
       </li>
       <li>
         <div class="what">
           <h3 class="t">Long commands go to the background</h3>
           <p class="r">Run any command that may take more than about two minutes in the background, end your reply, and let the notification wake the session when it finishes. Never wait in a loop.</p>
+          <p class="tip">A background command runs on its own while the session carries on. When it finishes, a notification tells the session.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The session stands still while a command runs.</p><p class="num"><b>About half</b>of the time spent in shell calls (commands the agent runs) went to calls of 2 to 15 minutes. They were about 2 % of all calls, with longer calls left out.</p></div>
+        <div class="why"><p class="lab">Why</p><p>While a command runs, the session stands still, and a long command can hold it up for minutes.</p><p class="num"><b>About half</b>of the time spent in shell calls (the commands the agent runs) went to calls of 2 to 15 minutes. Those calls were about 2 % of all calls, with longer calls left out.</p></div>
       </li>
       <li>
         <div class="what">
           <h3 class="t">No go-ahead questions for routine steps</h3>
           <p class="r">Do not ask for a go-ahead on routine steps (a commit of your own work, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Every question stops the session until I answer.</p><p class="num"><b>4 %</b>of my replies (about) were a bare go-ahead such as "yes".</p></div>
+        <div class="why"><p class="lab">Why</p><p>Every question stops the session until I answer, even when the answer is a plain "yes".</p><p class="num"><b>About 4 %</b>of my replies were nothing more than a go-ahead such as "yes".</p></div>
       </li>
       <li>
         <div class="what">
           <h3 class="t">Give new scripts a time limit</h3>
           <p class="r">Give a new script that runs over a large folder tree a time limit, or run it in the background with progress lines.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>I do not know in advance how long a new script takes on a large tree. Without a limit or progress lines, a hang looks like slow work.</p></div>
+        <div class="why"><p class="lab">Why</p><p>I cannot know in advance how long a new script takes on a large folder tree. Without a time limit or progress lines, a script that hangs looks just like one that is working slowly.</p></div>
       </li>
       <li>
         <div class="what">
           <h3 class="t">Copy node_modules into a new worktree</h3>
           <p class="r">In an npm (JavaScript) project, create a worktree by copying `node_modules` from the main checkout when the lockfile and the Node version match, and run `npm ci` otherwise.</p>
-          <p class="tip">A worktree is a second folder for the same project, on its own branch (a separate line of changes). <code>npm ci</code> installs all packages from scratch. The lockfile lists the exact package versions.</p>
+          <p class="tip">A worktree is a second folder for the same project, on its own branch (a separate line of changes), so parallel sessions do not collide. <code>node_modules</code> is the folder where npm keeps the installed packages. <code>npm ci</code> installs all of them from scratch. The lockfile lists the exact package versions.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The checks of lockfile and Node version guard against copying packages that do not fit.</p><p class="num"><b>6 s vs 11 s</b>is what the copy and npm ci took in a test of mine.</p></div>
+        <div class="why"><p class="lab">Why</p><p>The two checks, lockfile and Node version, guard against copying packages that do not fit the project. The copy is also quicker.</p><p class="num"><b>6 s vs 11 s</b>is what the copy and <code>npm ci</code> took in a test of mine.</p></div>
       </li>
       <li>
         <div class="what">
           <h3 class="t">Split parallel work by file</h3>
           <p class="r">When several sessions work in one repository, split the work by file so two branches never touch the same file.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Two branches that change the same file can end in a merge conflict that someone has to resolve before the work lands.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Two branches that change the same file can end in a merge conflict, which means git cannot combine the two edits by itself and someone has to resolve it before the work lands.</p></div>
       </li>
     </ol>
 
@@ -207,23 +209,23 @@
         <div class="what">
           <h3 class="t">Bundle decisions into one question</h3>
           <p class="r">Have the agent put several decisions into one question.</p>
-          <p class="skill">Skill: <a href="/skills/cold-case/">/cold-case</a> collects the open questions of all sessions into one pass.</p>
+          <p class="skill">Skill: <a href="/skills/cold-case/">/cold-case</a> collects the open questions of all your sessions into one pass. A skill is a ready-made instruction file your agent follows when you type its name.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A question that waits for you stops the session. In my sessions, my reply time was about half of the session time.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A question that waits for you stops the session. My reply time was about half of all session time, so every question that can be avoided or bundled saves a wait.</p></div>
       </li>
       <li>
         <div class="what">
           <h3 class="t">Write a brief that needs no follow-up</h3>
           <p class="r">Give the agent a brief (your description of the task) it can finish without follow-up questions.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Each follow-up question is another wait.</p><p class="num"><b>60 s</b>is what a reply typically took me in my sessions.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Each follow-up question is another wait for the agent.</p><p class="num"><b>60 s</b>is what a reply typically took me in my sessions.</p></div>
       </li>
       <li>
         <div class="what">
           <h3 class="t">Batch small requests</h3>
           <p class="r">Collect small requests and send them as one batch, and run the full check once per batch, not after every change.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The full check runs everything, however small the change.</p><p class="num"><b>62 s</b>is what it typically took in my sessions, each time.</p></div>
+        <div class="why"><p class="lab">Why</p><p>The full check runs everything, however small the change, so running it after every tiny change adds that wait every time.</p><p class="num"><b>62 s</b>is what it typically took in my sessions, each time.</p></div>
       </li>
     </ol>
 
@@ -231,6 +233,7 @@
 
     <details>
       <summary>Claims checked</summary>
+    <p>Here are three statements about speed that sound plausible, and what the measurements say about each.</p>
     <div class="tw"><table class="wide">
       <thead><tr><th>Claim</th><th>Measured</th></tr></thead>
       <tbody>
@@ -275,7 +278,7 @@
       <ul class="open">
         <li>Times come from the timestamps of the transcript entries. A command's time includes any wait for a permission prompt, so it can be longer than the command itself.</li>
         <li>Agent time per back-and-forth includes my approvals of permission prompts and any time the agent waited for a background job. Reply time includes everything I did between back-and-forths, not only reading.</li>
-        <li>I did not measure how much any rule saves. That would need the same work done twice, with and without the rule. The rules above come from experience. Only the worktree rule has its own measurement.</li>
+        <li>I did not measure how much any rule saves. That would need the same work done twice, with and without the rule. The rules above come from experience. Only the worktree rule was tested on its own, with the same work done both ways.</li>
         <li>Only my work was measured: one person, one machine, two main projects and a website.</li>
       </ul>
     </details>
