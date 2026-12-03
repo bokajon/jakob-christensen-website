@@ -493,7 +493,7 @@
               <summary class="skill-head">
                 <h4><span class="fav fav-diamond" role="img" aria-label="Jakob's favorite for Claude Code Desktop" title="Jakob's favorite for Claude Code Desktop"></span>/cleanup-crew</h4>
                 <a class="download" href="agent-skills/cleanup-crew.zip" download="cleanup-crew.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
-                <span class="skill-sum"><span class="crew-pill">6 skills in 1</span>Tidies up after agent work in one run: six skills, one round of questions</span>
+                <span class="skill-sum"><span class="crew-pill">6 skills in 1</span>Tidies up after agent work, asking all questions at once</span>
               </summary>
               <p class="skill-desc"><strong>Agent work leaves loose ends behind: unpushed commits, finished chats, merged branches. <code>/cleanup-crew</code> clears them in one pass: it pushes, archives, removes and collects the questions your sessions are still waiting on.</strong></p>
               <p class="skill-desc">It reads everything first, then asks all its questions in one round. Add "show only", as in <code>/cleanup-crew show only</code>, for a rehearsal that lists what it would do and changes nothing.</p>
@@ -533,7 +533,7 @@
               <summary class="skill-head">
                 <h4><span class="fav fav-dot" role="img" aria-label="Jakob's favorite for any coding agent" title="Jakob's favorite for any coding agent"></span>/tidy-worktrees</h4>
                 <a class="download" href="agent-skills/tidy-worktrees/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
-                <span class="skill-sum">Removes worktrees and branches whose work is already merged, keeps the rest</span>
+                <span class="skill-sum">Removes merged worktrees and branches, keeps the rest</span>
               </summary>
               <p class="skill-desc"><strong>Old extra working folders of a git repository (worktrees) and side branches pile up, and nobody dares delete them. <code>/tidy-worktrees</code> deletes one only when all its commits already sit in the default branch (the main line, often called main) and nothing in it is uncommitted.</strong></p>
               <p class="skill-desc">It keeps locked worktrees (ones git protects from removal), the one you are working in, and worktrees holding local files git ignores, such as notes or a .env file. It never pushes and never forces a removal.</p>
