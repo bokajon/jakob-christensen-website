@@ -62,9 +62,9 @@ function metaDesc(sum) {
 // and those skill pages get a "Featured in" line.
 const CASES = [
   { no: "001", title: "A Study in Tokens", slug: "a-study-in-tokens", sum: "7 Rules + 7 Habits to reduce Agent Usage", skills: ["cheap-agents", "fresh", "lanes", "measure-ui"] },
-  { no: "002", title: "The Resident Impatient", slug: "rules-for-faster-sessions", sum: "6 Rules + 3 Habits to speed up Agent Sessions", skills: [] },
-  { no: "003", title: "The Final Commit", slug: "finish-sessions-cleanly", sum: "6 Rules + 3 Habits to finish Agent Sessions cleanly", skills: ["strays", "am-i-done", "case-closed", "tidy-worktrees", "lanes", "fresh", "tidy-sessions", "attic"] },
-  { no: "004", title: "The Problem of Many Sessions", slug: "keep-many-sessions-stable", sum: "8 Rules to keep parallel Agent Sessions stable", skills: ["lanes", "tidy-worktrees", "am-i-done"] },
+  { no: "002", title: "A Scandal in Slow Motion", slug: "rules-for-faster-sessions", sum: "6 Rules + 3 Habits to speed up Agent Sessions", skills: [] },
+  { no: "003", title: "His Last Commit", slug: "finish-sessions-cleanly", sum: "6 Rules + 3 Habits to finish Agent Sessions cleanly", skills: ["strays", "am-i-done", "case-closed", "tidy-worktrees", "lanes", "fresh", "tidy-sessions", "attic"] },
+  { no: "004", title: "The Sign of the Four Sessions", slug: "keep-many-sessions-stable", sum: "8 Rules to keep parallel Agent Sessions stable", skills: ["lanes", "tidy-worktrees", "am-i-done"] },
 ];
 const assigned = (name) =>
   CASES.filter((c) => c.skills.includes(name))

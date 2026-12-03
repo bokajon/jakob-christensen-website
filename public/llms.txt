@@ -33,9 +33,9 @@
 ## Cases
 
 - [Case #001: A Study in Tokens](https://jakobchristensen.com/case-files/a-study-in-tokens/): 7 Rules + 7 Habits to reduce Agent Usage
-- [Case #002: The Resident Impatient](https://jakobchristensen.com/case-files/rules-for-faster-sessions/): 6 Rules + 3 Habits to speed up Agent Sessions
-- [Case #003: The Final Commit](https://jakobchristensen.com/case-files/finish-sessions-cleanly/): 6 Rules + 3 Habits to finish Agent Sessions cleanly
-- [Case #004: The Problem of Many Sessions](https://jakobchristensen.com/case-files/keep-many-sessions-stable/): 8 Rules to keep parallel Agent Sessions stable
+- [Case #002: A Scandal in Slow Motion](https://jakobchristensen.com/case-files/rules-for-faster-sessions/): 6 Rules + 3 Habits to speed up Agent Sessions
+- [Case #003: His Last Commit](https://jakobchristensen.com/case-files/finish-sessions-cleanly/): 6 Rules + 3 Habits to finish Agent Sessions cleanly
+- [Case #004: The Sign of the Four Sessions](https://jakobchristensen.com/case-files/keep-many-sessions-stable/): 8 Rules to keep parallel Agent Sessions stable
 
 ## Optional
 

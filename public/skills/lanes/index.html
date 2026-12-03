@@ -49,8 +49,8 @@
     <h1>/lanes</h1>
     <p class="sum">Keeps agent sessions from overwriting each other's work in one repo</p>
     <p class="case">Featured in <a href="/case-files/a-study-in-tokens/">Case #001: A Study in Tokens</a></p>
-    <p class="case">Featured in <a href="/case-files/finish-sessions-cleanly/">Case #003: The Final Commit</a></p>
-    <p class="case">Featured in <a href="/case-files/keep-many-sessions-stable/">Case #004: The Problem of Many Sessions</a></p>
+    <p class="case">Featured in <a href="/case-files/finish-sessions-cleanly/">Case #003: His Last Commit</a></p>
+    <p class="case">Featured in <a href="/case-files/keep-many-sessions-stable/">Case #004: The Sign of the Four Sessions</a></p>
     <p>Agent sessions that change one git repository at the same time overwrite each other's work, causing lost changes and broken builds.</p>
     <p><strong>This skill gives every agent session its own copy of the project folder (a git worktree) and its own branch, keeps the main folder clean and merges finished work into the main branch one branch at a time.</strong></p>
     <p>A bundled script first runs your project's full check (tests and build) on the merged result and moves the main branch forward only when it is green. Uncommitted work of other sessions stays untouched.</p>
