@@ -75,7 +75,7 @@
     .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: .15rem; margin-right: .4rem; vertical-align: -.05rem; border: 1px solid var(--border); }
     .sw.s0 { background: var(--bg); }
     .tiles { list-style: none; display: grid; grid-template-columns: 1fr; gap: .75rem; margin: .75rem 0 0; padding: 0; }
-    @media (min-width: 40rem) { .tiles { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 40rem) { .tiles { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); } }
     .tiles li { border: 1px solid var(--border); border-radius: .6rem; padding: .9rem 1rem 1rem; }
     .tiles b { display: block; font-size: 2.2rem; line-height: 1.1; letter-spacing: -.02em; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
     .tiles span { display: block; margin-top: .4rem; font-size: .9rem; color: var(--soft); }
@@ -155,7 +155,7 @@
           <h3><span class="n">2</span>Merged into main?</h3>
           <p>Agents work on a branch, a separate line of changes. Merging brings it into main.</p>
           <p class="ask">Ask: "Is all of this work in main?"</p>
-          <p>If not, have the agent merge it before it removes any extra worktree (work folder).</p>
+          <p>If not, have the agent merge it before it removes any extra work folder (a worktree).</p>
           <p class="skill"><a href="/skills/lanes/">/lanes</a></p>
         </section>
         <section class="fix">
@@ -169,15 +169,15 @@
           <h3><span class="n">4</span>Nothing waiting?</h3>
           <p>No open question, no command still running, no folder left behind.</p>
           <p class="ask">Ask: "Are you still waiting for me or for a running job?"</p>
-          <p>Look for leftover worktrees (work folders) too.</p>
+          <p>Look for leftover work folders too.</p>
           <p class="skill"><a href="/skills/am-i-done/">/am-i-done</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/tidy-sessions/">/tidy-sessions</a>, <a href="/skills/attic/">/attic</a></p>
         </section>
       </div>
     </figure>
     <ul class="tiles">
       <li><b>61</b><span>branches in my repositories were not merged into the default branch (usually main).</span></li>
-      <li><b>132</b><span>extra worktrees (work folders) were still there, 20 of them with uncommitted changes.</span></li>
-      <li><b>112</b><span>commits were on no remote, as far as my computer knew. They existed on one machine only.</span></li>
+      <li><b>132</b><span>extra work folders (worktrees) were still there, 20 of them with uncommitted changes.</span></li>
+      <li><b>112</b><span>commits existed on one machine only, as far as my last sync with the server showed.</span></li>
     </ul>
     <p class="cap">Counted in my 14 repositories on 1 December 2026. The numbers show how much was open at once, work in progress included, not how much was forgotten.</p>
     <details class="terms"><summary>Terms (12)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Commit</dt><dd>a saved snapshot of your changes in git. Uncommitted work is not saved there yet.</dd></div><div><dt>Merge</dt><dd>bring a branch's commits into another branch, here the default branch (usually main).</dd></div><div><dt>Push</dt><dd>send your local commits to the remote (the server copy, for example on GitHub).</dd></div><div><dt>Check</dt><dd>the project's test, lint and build run.</dd></div><div><dt>Background job</dt><dd>a command that keeps running after the agent has replied.</dd></div><div><dt>Worktree</dt><dd>a second folder for the same project (repository), on its own branch (a separate line of changes), so parallel sessions do not collide.</dd></div><div><dt>Squash merge</dt><dd>a merge that turns the whole branch into one new commit, so git no longer sees the branch as merged.</dd></div><div><dt>Handoff note</dt><dd>a note the session leaves for the next one.</dd></div><div><dt>Stop hook</dt><dd>a script Claude Code runs each time the agent finishes responding.</dd></div><div><dt>CLAUDE.md / AGENTS.md</dt><dd>the file of standing instructions your agent reads at the start of every session.</dd></div><div><dt>Skill</dt><dd>a file of instructions the agent follows when a task fits it, or when you type its name, for example /fresh.</dd></div></dl></details>
@@ -194,7 +194,7 @@
           <h3 class="t">Merge before you say done</h3>
           <p class="r">Commit your own finished work and merge it into the default branch before you report a session as done. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A branch that is not merged is easy to forget once the chat is closed.</p><p class="num"><b>61</b>branches outside the default branch sat in my repositories on 1 December, some of them still in progress.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A branch that is not merged is easy to forget once the chat is closed. Of the 61 branches I counted outside the default branch, some were still in progress.</p></div>
       </li>
       <li>
         <div class="what">
@@ -207,8 +207,9 @@
       <li>
         <div class="what">
           <h3 class="t">Check the branch before you remove its worktree</h3>
+          <p class="tip">In plain words: the agent proves that the branch's changes are in main before it deletes the work folder. The commands below are for the agent.</p>
           <p class="r">Remove a worktree only after its branch is in main: <code>git merge-base --is-ancestor &lt;branch&gt; main</code> succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, the branch is in main when <code>git merge-tree --write-tree main &lt;branch&gt;</code> prints the same id as <code>git rev-parse main^{tree}</code>. Delete the branch with <code>git branch -d</code>. Use <code>-D</code> only after that second check.</p>
-          <p class="tip">The commands are for the agent. A worktree is a second folder for the same project, on its own branch. A squash merge turns the whole branch into one new commit, so git no longer sees the branch as merged.</p>
+          <p class="tip">A worktree is a second folder for the same project, on its own branch. A squash merge turns the whole branch into one new commit, so git no longer sees the branch as merged.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>A worktree is the easiest place to finish a branch from. Once it is gone, an unmerged branch is only a name in a list.</p></div>
       </li>
@@ -258,7 +259,7 @@
         <div class="what">
           <h3 class="t">Let a hook catch a false "done"</h3>
           <p class="r">Ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs.</p>
-          <p class="tip">A Stop hook is a script Claude Code runs each time the agent finishes responding. "Why a hook" below has what to watch out for.</p>
+          <p class="tip">A Stop hook is a script Claude Code runs each time the agent finishes responding. The chapter "Why a hook" further down has what to watch out for.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>A line in CLAUDE.md is a request. A hook is a script that runs every time.</p></div>
       </li>

@@ -75,7 +75,7 @@
     .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: .15rem; margin-right: .4rem; vertical-align: -.05rem; border: 1px solid var(--border); }
     .sw.s0 { background: var(--bg); }
     .tiles { list-style: none; display: grid; grid-template-columns: 1fr; gap: .75rem; margin: .75rem 0 0; padding: 0; }
-    @media (min-width: 40rem) { .tiles { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 40rem) { .tiles { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); } }
     .tiles li { border: 1px solid var(--border); border-radius: .6rem; padding: .9rem 1rem 1rem; }
     .tiles b { display: block; font-size: 2.2rem; line-height: 1.1; letter-spacing: -.02em; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
     .tiles span { display: block; margin-top: .4rem; font-size: .9rem; color: var(--soft); }
@@ -150,12 +150,6 @@
       <ul class="legend"><li><i class="sw s3"></i>read again: everything said so far</li><li><i class="sw s1"></i>new</li></ul>
       <figcaption class="cap">A request is each time the agent sends the conversation to the model. That happens for every reply and every tool step, and each time the whole conversation so far (the context) goes along. Illustration, not measured.</figcaption>
     </figure>
-    <ul class="tiles">
-      <li><b>46 %</b><span>of my usage came from requests that carried more than 150k tokens. A token is a small piece of text, about three quarters of a word.</span></li>
-      <li><b>13×</b><span>is about what a request cost after a pause of an hour or more, compared with one within five minutes.</span></li>
-      <li><b>12 %</b><span>of my usage went to helper agents. A helper is a second agent the main one starts for a side job.</span></li>
-    </ul>
-    <p class="cap">Estimates from my own sessions. How they were measured is at the end of the page.</p>
     <details class="terms"><summary>Terms (12)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Context</dt><dd>everything the agent re-reads with each message: the whole conversation so far.</dd></div><div><dt>Cache</dt><dd>a temporary copy of the context that makes re-reading cheap, until it expires.</dd></div><div><dt>Helper agent</dt><dd>a second agent the main one starts for a side job, with its own context.</dd></div><div><dt>Handoff file</dt><dd>a short summary of the state, written so a fresh session can continue.</dd></div><div><dt>Worktree</dt><dd>a second folder for the same project (repository), on its own branch (a separate line of changes), so parallel sessions do not collide.</dd></div><div><dt>MCP server</dt><dd>a connection that gives the agent access to an external tool.</dd></div><div><dt>Request</dt><dd>each time the agent sends the conversation to the model, for every reply and every tool step.</dd></div><div><dt>Token</dt><dd>a small piece of text, about three quarters of a word. Usage is counted in tokens.</dd></div><div><dt>Effort</dt><dd>a setting for how long the model thinks before it answers.</dd></div><div><dt>CLAUDE.md / AGENTS.md</dt><dd>the file of standing instructions your agent reads at the start of every session.</dd></div><div><dt>Skill</dt><dd>a file of instructions the agent follows when a task fits it, or when you type its name, for example /fresh.</dd></div></dl></details>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
@@ -169,7 +163,7 @@
         <div class="what">
           <h3 class="t">Move long conversations to a fresh session</h3>
           <p class="r">When I tell you the context is large (about 150k tokens), or when a long task reaches a natural break, write a handoff file and suggest continuing in a fresh session.</p>
-          <p class="tip">A handoff file is a short summary of the state, written so a fresh session can continue. You see the context size with /context in Claude Code, or in the status line, the bar at the bottom.</p>
+          <p class="tip">A token is a small piece of text, about three quarters of a word. A handoff file is a short summary of the state, written so a fresh session can continue. You see the context size with /context in Claude Code, or in the status line, the bar at the bottom.</p>
           <p class="skill">Skill: <a href="/skills/fresh/">/fresh</a> notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's fantastic <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener">/handoff</a> skill.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>Each request costs more the longer the conversation is.</p><p class="num"><b>46 %</b>of all usage in my sessions came from requests carrying more than 150k tokens.</p></div>
@@ -193,6 +187,7 @@
         <div class="what">
           <h3 class="t">Give every helper the cheapest model that does the job</h3>
           <p class="r">When you start a helper agent, set its model explicitly: Haiku (small) for search and reading, Sonnet (mid-size) at medium effort for building from a clear brief, the largest model only for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context.</p>
+          <p class="tip">A helper agent is a second agent the main one starts for a side job. Haiku, Sonnet and Opus are Claude models, from small to large.</p>
           <p class="skill">Skill: <a href="/skills/cheap-agents/">/cheap-agents</a> decides whether a helper is worth starting and picks the cheapest model that does its job.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 12 % of my usage.</p><p class="num"><b>2.5×</b>is about what a request by an Opus helper cost, compared with one by a Sonnet helper, across my sessions.</p></div>
@@ -230,7 +225,7 @@
           <p class="r">Pick model and effort at the start of a session. A model switch mid-session loses the cache. An effort change does not on current models (see Claims checked).</p>
           <p class="tip">The cache is a temporary copy of the context that makes re-reading cheap, until it expires. Effort is a setting for how long the model thinks before it answers.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A cache write costs more than a cache read. Requests right after a switch were rare: 0.5 % of usage.</p><p class="num"><b>70 %</b>of its context is what a request right after a switch wrote into the cache again in my sessions, against 1 % otherwise.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A cache write costs more than a cache read. Requests right after a switch were rare: 0.5 % of usage.</p><p class="num"><b>70 %</b>of the context was written into the cache again by a request right after a switch in my sessions, against 1 % otherwise.</p></div>
       </li>
       <li>
         <div class="what">
@@ -245,7 +240,7 @@
           <p class="r">After a break of over an hour in a long conversation, start fresh from a handoff file. What counts as long is your call. I use about 100k tokens.</p>
           <p class="skill">Skill: <a href="/skills/fresh/">/fresh</a> also resumes work from a handoff file after a long pause.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>On a subscription the cache of the main conversation lasts one hour. Requests after a longer pause made up 4.5 % of usage.</p><p class="num"><b>71 %</b>of its context is what a request after a pause of an hour or more wrote again in my sessions. It cost about 13 times as much as one within five minutes.</p></div>
+        <div class="why"><p class="lab">Why</p><p>On a subscription the cache of the main conversation lasts one hour. Requests after a longer pause made up 4.5 % of usage.</p><p class="num"><b>71 %</b>of the context was written again by a request after a pause of an hour or more in my sessions. It cost about 13 times as much as one within five minutes.</p></div>
       </li>
       <li>
         <div class="what">

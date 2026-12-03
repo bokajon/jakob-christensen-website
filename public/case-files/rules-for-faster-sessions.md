@@ -10,14 +10,6 @@ Rule of thumb: **Session time ≈ back-and-forths × (agent time + your reply ti
 
 Where the session time went: the agent was working in 52 % of it (367 h of 703 h), and it was waiting for my reply in 48 %. The same commit, two ways to test it: the related tests typically took 24 s, the full check 62 s. The full check is the project's whole test, lint and build run. Related tests are only the tests that cover the changed files.
 
-**Key numbers**
-
-- 60 s is what one reply typically took me. The agent waits that long for every question it asks.
-- 2 % of the commands the agent ran took 2 to 15 minutes (about). They made up about half of all the time spent in commands.
-- 4 % of my replies (about) were a bare go-ahead such as "yes".
-
-From my own sessions in October and November 2026. How they were measured is at the end of the page.
-
 **Terms**
 
 - *Session*: one conversation with the agent, from your first message until you close it.
@@ -34,7 +26,9 @@ CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at 
 
 1. **Test only what changed.** Before a commit, run only the tests that cover the changed files (for example `vitest related --run <files>`), and the full check once, before merging.
 
-   Why: A commit waits for whichever you run. 24 s vs 62 s is what the related tests and the full check typically took in my sessions.
+   Why: The commit has to wait until the tests are through, so the shorter run is the shorter wait. 24 s vs 62 s is what the related tests and the full check typically took in my sessions.
+
+   Note: A commit is a saved snapshot of your changes. The full check is the project's whole test, lint and build run.
 
 2. **Long commands go to the background.** Run any command that may take more than about two minutes in the background, end your reply, and let the notification wake the session when it finishes. Never wait in a loop.
 
@@ -50,9 +44,9 @@ CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at 
 
 5. **Copy node_modules into a new worktree.** In an npm (JavaScript) project, create a worktree by copying `node_modules` from the main checkout when the lockfile and the Node version match, and run `npm ci` otherwise.
 
-   Why: The two conditions guard against copying packages that do not fit. 6 s vs 11 s is what the copy and npm ci took in a test of mine.
+   Why: The checks of lockfile and Node version guard against copying packages that do not fit. 6 s vs 11 s is what the copy and npm ci took in a test of mine.
 
-   Note: A worktree is a second folder for the same project, on its own branch (a separate line of changes). `npm ci` installs all packages from scratch.
+   Note: A worktree is a second folder for the same project, on its own branch (a separate line of changes). `npm ci` installs all packages from scratch. The lockfile lists the exact package versions.
 
 6. **Split parallel work by file.** When several sessions work in one repository, split the work by file so two branches never touch the same file.
 
@@ -62,7 +56,7 @@ CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at 
 
 1. **Bundle decisions into one question.** Have the agent put several decisions into one question.
 
-   Why: A question that waits for you stops the session. 48 % of the session time was my reply time in my sessions, about half.
+   Why: A question that waits for you stops the session. In my sessions, my reply time was about half of the session time.
 
    Skill: [/cold-case](https://jakobchristensen.com/skills/cold-case/) collects the open questions of all sessions into one pass.
 

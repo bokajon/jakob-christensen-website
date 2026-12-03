@@ -75,7 +75,7 @@
     .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: .15rem; margin-right: .4rem; vertical-align: -.05rem; border: 1px solid var(--border); }
     .sw.s0 { background: var(--bg); }
     .tiles { list-style: none; display: grid; grid-template-columns: 1fr; gap: .75rem; margin: .75rem 0 0; padding: 0; }
-    @media (min-width: 40rem) { .tiles { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 40rem) { .tiles { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); } }
     .tiles li { border: 1px solid var(--border); border-radius: .6rem; padding: .9rem 1rem 1rem; }
     .tiles b { display: block; font-size: 2.2rem; line-height: 1.1; letter-spacing: -.02em; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
     .tiles span { display: block; margin-top: .4rem; font-size: .9rem; color: var(--soft); }
@@ -144,17 +144,8 @@
       <p class="figt">Where the session time went</p>
       <div class="bar" role="img" aria-label="Agent working 52 %, waiting for my reply 48 %"><span class="s1" style="width:52%"></span><span class="s3" style="width:48%"></span></div>
       <ul class="legend"><li><i class="sw s1"></i>Agent working 52 % (367 h of 703 h)</li><li><i class="sw s3"></i>Waiting for my reply 48 %</li></ul>
-      <p class="figt" style="margin-top:1.4rem">The same commit, two ways to test it</p>
-      <div class="row"><span>Related tests</span><span class="track"><i class="new" style="width:33%"></i><b>24 s</b></span></div>
-      <div class="row"><span>Full check</span><span class="track"><i class="old" style="width:85%;border-radius:.2rem"></i><b>62 s</b></span></div>
-      <figcaption class="cap">Typical times in my sessions. The full check is the project's whole test, lint and build run. Related tests are only the tests that cover the changed files.</figcaption>
+      <figcaption class="cap">From my own sessions in October and November 2026. How this was measured is at the end of the page.</figcaption>
     </figure>
-    <ul class="tiles">
-      <li><b>60 s</b><span>is what one reply typically took me. The agent waits that long for every question it asks.</span></li>
-      <li><b>2 %</b><span>of the commands the agent ran took 2 to 15 minutes (about). They made up about half of all the time spent in commands.</span></li>
-      <li><b>4 %</b><span>of my replies (about) were a bare go-ahead such as "yes".</span></li>
-    </ul>
-    <p class="cap">From my own sessions in October and November 2026. How they were measured is at the end of the page.</p>
     <details class="terms"><summary>Terms (7)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Back-and-forth</dt><dd>you send a message, the agent works, it replies.</dd></div><div><dt>Check</dt><dd>the project's test, lint and build run.</dd></div><div><dt>Background command</dt><dd>a command that runs on its own while the session waits for its notification.</dd></div><div><dt>Worktree</dt><dd>a second folder for the same project (repository), on its own branch (a separate line of changes), so parallel sessions do not collide.</dd></div><div><dt>CLAUDE.md / AGENTS.md</dt><dd>the file of standing instructions your agent reads at the start of every session.</dd></div><div><dt>Skill</dt><dd>a file of instructions the agent follows when a task fits it, or when you type its name, for example /fresh.</dd></div></dl></details>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
@@ -168,8 +159,9 @@
         <div class="what">
           <h3 class="t">Test only what changed</h3>
           <p class="r">Before a commit, run only the tests that cover the changed files (for example `vitest related --run &lt;files&gt;`), and the full check once, before merging.</p>
+          <p class="tip">A commit is a saved snapshot of your changes. The full check is the project's whole test, lint and build run.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A commit waits for whichever you run.</p><p class="num"><b>24 s vs 62 s</b>is what the related tests and the full check typically took in my sessions.</p></div>
+        <div class="why"><p class="lab">Why</p><p>The commit has to wait until the tests are through, so the shorter run is the shorter wait.</p><p class="num"><b>24 s vs 62 s</b>is what the related tests and the full check typically took in my sessions.</p></div>
       </li>
       <li>
         <div class="what">
@@ -196,9 +188,9 @@
         <div class="what">
           <h3 class="t">Copy node_modules into a new worktree</h3>
           <p class="r">In an npm (JavaScript) project, create a worktree by copying `node_modules` from the main checkout when the lockfile and the Node version match, and run `npm ci` otherwise.</p>
-          <p class="tip">A worktree is a second folder for the same project, on its own branch (a separate line of changes). <code>npm ci</code> installs all packages from scratch.</p>
+          <p class="tip">A worktree is a second folder for the same project, on its own branch (a separate line of changes). <code>npm ci</code> installs all packages from scratch. The lockfile lists the exact package versions.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The two conditions guard against copying packages that do not fit.</p><p class="num"><b>6 s vs 11 s</b>is what the copy and npm ci took in a test of mine.</p></div>
+        <div class="why"><p class="lab">Why</p><p>The checks of lockfile and Node version guard against copying packages that do not fit.</p><p class="num"><b>6 s vs 11 s</b>is what the copy and npm ci took in a test of mine.</p></div>
       </li>
       <li>
         <div class="what">
@@ -217,7 +209,7 @@
           <p class="r">Have the agent put several decisions into one question.</p>
           <p class="skill">Skill: <a href="/skills/cold-case/">/cold-case</a> collects the open questions of all sessions into one pass.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A question that waits for you stops the session.</p><p class="num"><b>48 %</b>of the session time was my reply time in my sessions, about half.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A question that waits for you stops the session. In my sessions, my reply time was about half of the session time.</p></div>
       </li>
       <li>
         <div class="what">

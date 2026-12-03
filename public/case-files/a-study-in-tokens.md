@@ -10,14 +10,6 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 
 Why a long conversation costs so much: a request is each time the agent sends the conversation to the model. That happens for every reply and every tool step, and each time the whole conversation so far (the context) goes along. Request 5 re-reads everything requests 1 to 4 added.
 
-**Key numbers**
-
-- 46 % of my usage came from requests that carried more than 150k tokens. A token is a small piece of text, about three quarters of a word.
-- 13× is about what a request cost after a pause of an hour or more, compared with one within five minutes.
-- 12 % of my usage went to helper agents. A helper is a second agent the main one starts for a side job.
-
-Estimates from my own sessions. How they were measured is at the end of the page.
-
 **Terms**
 
 - *Session*: one conversation with the agent, from your first message until you close it.
@@ -41,7 +33,7 @@ CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at 
 
    Why: Each request costs more the longer the conversation is. 46 % of all usage in my sessions came from requests carrying more than 150k tokens.
 
-   Note: A handoff file is a short summary of the state, written so a fresh session can continue. You see the context size with /context in Claude Code, or in the status line, the bar at the bottom.
+   Note: A token is a small piece of text, about three quarters of a word. A handoff file is a short summary of the state, written so a fresh session can continue. You see the context size with /context in Claude Code, or in the status line, the bar at the bottom.
 
    Skill: [/fresh](https://jakobchristensen.com/skills/fresh/) notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's fantastic [/handoff](https://www.aihero.dev/skills-handoff) skill.
 
@@ -58,6 +50,8 @@ CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at 
 4. **Give every helper the cheapest model that does the job.** When you start a helper agent, set its model explicitly: Haiku (small) for search and reading, Sonnet (mid-size) at medium effort for building from a clear brief, the largest model only for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context.
 
    Why: Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 12 % of my usage. 2.5× is about what a request by an Opus helper cost, compared with one by a Sonnet helper, across my sessions.
+
+   Note: A helper agent is a second agent the main one starts for a side job. Haiku, Sonnet and Opus are Claude models, from small to large.
 
    Skill: [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/) decides whether a helper is worth starting and picks the cheapest model that does its job.
 
@@ -81,7 +75,7 @@ CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at 
 
 1. **Pick the model before you start.** Pick model and effort at the start of a session. A model switch mid-session loses the cache. An effort change does not on current models (see Claims checked).
 
-   Why: A cache write costs more than a cache read. Requests right after a switch were rare: 0.5 % of usage. 70 % of its context is what a request right after a switch wrote into the cache again in my sessions, against 1 % otherwise.
+   Why: A cache write costs more than a cache read. Requests right after a switch were rare: 0.5 % of usage. 70 % of the context was written into the cache again by a request right after a switch in my sessions, against 1 % otherwise.
 
    Note: The cache is a temporary copy of the context that makes re-reading cheap, until it expires. Effort is a setting for how long the model thinks before it answers.
 
@@ -91,7 +85,7 @@ CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at 
 
 3. **After a long break, start fresh.** After a break of over an hour in a long conversation, start fresh from a handoff file. What counts as long is your call. I use about 100k tokens.
 
-   Why: On a subscription the cache of the main conversation lasts one hour. Requests after a longer pause made up 4.5 % of usage. 71 % of its context is what a request after a pause of an hour or more wrote again in my sessions. It cost about 13 times as much as one within five minutes.
+   Why: On a subscription the cache of the main conversation lasts one hour. Requests after a longer pause made up 4.5 % of usage. 71 % of the context was written again by a request after a pause of an hour or more in my sessions. It cost about 13 times as much as one within five minutes.
 
    Skill: [/fresh](https://jakobchristensen.com/skills/fresh/) also resumes work from a handoff file after a long pause.
 

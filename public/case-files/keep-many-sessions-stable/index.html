@@ -75,7 +75,7 @@
     .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: .15rem; margin-right: .4rem; vertical-align: -.05rem; border: 1px solid var(--border); }
     .sw.s0 { background: var(--bg); }
     .tiles { list-style: none; display: grid; grid-template-columns: 1fr; gap: .75rem; margin: .75rem 0 0; padding: 0; }
-    @media (min-width: 40rem) { .tiles { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 40rem) { .tiles { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); } }
     .tiles li { border: 1px solid var(--border); border-radius: .6rem; padding: .9rem 1rem 1rem; }
     .tiles b { display: block; font-size: 2.2rem; line-height: 1.1; letter-spacing: -.02em; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
     .tiles span { display: block; margin-top: .4rem; font-size: .9rem; color: var(--soft); }
@@ -139,6 +139,7 @@
 
     <p class="lede">With many agent sessions open at once, the Claude app kept crashing on my Windows computer. The sessions were not the cause. What they left running was.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Crashes came from what sessions left running, not from the sessions.<small>Dev servers, test workers and browsers that nobody stopped filled up the computer's memory.</small></p>
+    <p class="cap" style="margin:0 0 .5rem">What was left running: dev servers (programs that serve your project locally while you work on it, for example Vite), test workers (processes that each run part of a test suite) and headless browsers (browsers without a window that scripts start in the background).</p>
 
     <figure class="figbox">
       <p class="figt">Windows low-memory warnings per day, 20 Oct to 29 Nov 2026</p>
@@ -148,9 +149,7 @@
     <ul class="tiles">
       <li><b>24 → 2</b><span>warnings a day (about), before and after the cleanup. More sessions were active per day afterwards, not fewer.</span></li>
       <li><b>19 of 20</b><span>crashes or hangs of the Claude app came within 30 minutes of a warning. That is a match in time, not proof of cause.</span></li>
-      <li><b>42 → 4</b><span>node processes before and after the cleanup, as the session that ran it reported. This was not measured again.</span></li>
     </ul>
-    <p class="cap">What was left running: dev servers (programs that serve your project locally while you work on it, for example Vite), test workers (processes that each run part of a test suite) and headless browsers (browsers without a window that scripts start in the background).</p>
     <details class="terms"><summary>Terms (12)</summary><dl class="tgrid"><div><dt>Session</dt><dd>one conversation with the agent, from your first message until you close it.</dd></div><div><dt>Parallel sessions</dt><dd>several sessions open at the same time, usually each in its own worktree.</dd></div><div><dt>Worktree</dt><dd>a second folder for the same project (repository), on its own branch (a separate line of changes), so parallel sessions do not collide.</dd></div><div><dt>Dev server</dt><dd>a program that serves your project locally while you work on it, for example Vite.</dd></div><div><dt>Test worker</dt><dd>a process that runs part of a test suite. A suite usually starts several at once.</dd></div><div><dt>Headless browser</dt><dd>a browser without a window that scripts and checks start in the background.</dd></div><div><dt>Port</dt><dd>the number a local server listens on, such as 5173.</dd></div><div><dt>File watcher</dt><dd>the part of a dev server that notices changed files and reloads.</dd></div><div><dt>Integration</dt><dd>merging a finished branch into main after a full check.</dd></div><div><dt>Low-memory warning (event 2004)</dt><dd>the Windows warning &quot;low virtual memory condition&quot; (virtual memory is RAM plus the page file on disk). It names the three programs holding the most memory.</dd></div><div><dt>CLAUDE.md / AGENTS.md</dt><dd>the file of standing instructions your agent reads at the start of every session.</dd></div><div><dt>Skill</dt><dd>a file of instructions the agent follows when a task fits it, or when you type its name, for example /fresh.</dd></div></dl></details>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
@@ -196,7 +195,7 @@
           <h3 class="t">Run tests in few, separate processes</h3>
           <p class="r">Run tests in separate processes (forks, Vitest's default) rather than threads, with only a few workers. Run tests that need no browser page (DOM) without a DOM environment.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Fewer workers means fewer processes holding memory at once. Forks alone were not measured.</p><p class="num"><b>139 s → 35 s</b>is what the DOM-free change did to one test suite in one project (about 35 s).</p></div>
+        <div class="why"><p class="lab">Why</p><p>Fewer workers means fewer processes holding memory at once. Forks alone were not measured.</p><p class="num"><b>139 s → 35 s</b>is roughly what the DOM-free change did to one test suite in one project.</p></div>
       </li>
       <li>
         <div class="what">

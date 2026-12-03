@@ -14,17 +14,17 @@ You can ask your agent about each one. For each there is a skill that does the w
 
 **1. Committed?** A commit is a saved snapshot of your changes in git, the tool that keeps the project's history. Ask: "Is anything still not committed?" Ask in the chat that did the work: a chat in another folder cannot see it. Skills: [/case-closed](https://jakobchristensen.com/skills/case-closed/)
 
-**2. Merged into main?** Agents work on a branch, a separate line of changes. Merging brings it into main. Ask: "Is all of this work in main?" If not, have the agent merge it before it removes any extra worktree (work folder). Skills: [/lanes](https://jakobchristensen.com/skills/lanes/)
+**2. Merged into main?** Agents work on a branch, a separate line of changes. Merging brings it into main. Ask: "Is all of this work in main?" If not, have the agent merge it before it removes any extra work folder (a worktree). Skills: [/lanes](https://jakobchristensen.com/skills/lanes/)
 
 **3. Pushed?** Pushing sends your commits to the remote, the server copy, for example on GitHub. Ask: "Is anything saved only on my computer?" Whatever is not pushed is missing from the server copy. Skills: [/strays](https://jakobchristensen.com/skills/strays/)
 
-**4. Nothing waiting?** No open question, no command still running, no folder left behind. Ask: "Are you still waiting for me or for a running job?" Look for leftover worktrees (work folders) too. Skills: [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/), [/attic](https://jakobchristensen.com/skills/attic/)
+**4. Nothing waiting?** No open question, no command still running, no folder left behind. Ask: "Are you still waiting for me or for a running job?" Look for leftover work folders too. Skills: [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/), [/attic](https://jakobchristensen.com/skills/attic/)
 
 **Key numbers**
 
 - 61 branches in my repositories were not merged into the default branch (usually main).
-- 132 extra worktrees (work folders) were still there, 20 of them with uncommitted changes.
-- 112 commits were on no remote, as far as my computer knew. They existed on one machine only.
+- 132 extra work folders (worktrees) were still there, 20 of them with uncommitted changes.
+- 112 commits existed on one machine only, as far as my last sync with the server showed.
 
 Counted in my 14 repositories on 1 December 2026. The numbers show how much was open at once, work in progress included, not how much was forgotten.
 
@@ -49,7 +49,7 @@ CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at 
 
 1. **Merge before you say done.** Commit your own finished work and merge it into the default branch before you report a session as done. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.
 
-   Why: A branch that is not merged is easy to forget once the chat is closed. 61 branches outside the default branch sat in my repositories on 1 December, some of them still in progress.
+   Why: A branch that is not merged is easy to forget once the chat is closed. Of the 61 branches I counted outside the default branch, some were still in progress.
 
 2. **Never say done while something is open.** Never report "done" while a check is red, a question is open, work is uncommitted, or a background job still runs. A job counts as finished only when its own output shows it ended. If something is still open, end with what it waits for.
 
@@ -61,7 +61,7 @@ CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at 
 
    Why: A worktree is the easiest place to finish a branch from. Once it is gone, an unmerged branch is only a name in a list.
 
-   Note: The commands are for the agent. A worktree is a second folder for the same project, on its own branch. A squash merge turns the whole branch into one new commit, so git no longer sees the branch as merged.
+   Note: In plain words: the agent proves that the branch's changes are in main before it deletes the work folder. The commands below are for the agent.
 
 4. **Close with a report that can be checked.** End with a short report: what is not pushed, what is not deployed (not live yet), and for each finished step the command you ran and its result, one line each.
 
@@ -95,7 +95,7 @@ CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at 
 
    Why: A line in CLAUDE.md is a request. A hook is a script that runs every time.
 
-   Note: A Stop hook is a script Claude Code runs each time the agent finishes responding. "Why a hook" below has what to watch out for.
+   Note: A Stop hook is a script Claude Code runs each time the agent finishes responding. The chapter "Why a hook" further down has what to watch out for.
 
 ## Why a hook
 

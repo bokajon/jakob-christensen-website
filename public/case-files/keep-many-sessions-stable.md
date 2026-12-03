@@ -14,7 +14,6 @@ Windows low-memory warnings per day are listed in the table under "How the numbe
 
 - 24 → 2 warnings a day (about), before and after the cleanup. More sessions were active per day afterwards, not fewer.
 - 19 of 20 crashes or hangs of the Claude app came within 30 minutes of a warning. That is a match in time, not proof of cause.
-- 42 → 4 node processes before and after the cleanup, as the session that ran it reported. This was not measured again.
 
 What was left running: dev servers (programs that serve your project locally while you work on it, for example Vite), test workers (processes that each run part of a test suite) and headless browsers (browsers without a window that scripts start in the background).
 
@@ -61,7 +60,7 @@ CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at 
 
 5. **Run tests in few, separate processes.** Run tests in separate processes (forks, Vitest's default) rather than threads, with only a few workers. Run tests that need no browser page (DOM) without a DOM environment.
 
-   Why: Fewer workers means fewer processes holding memory at once. Forks alone were not measured. 139 s → 35 s is what the DOM-free change did to one test suite in one project (about 35 s).
+   Why: Fewer workers means fewer processes holding memory at once. Forks alone were not measured. 139 s → 35 s is roughly what the DOM-free change did to one test suite in one project.
 
 6. **Small commit, small test run.** Let a small commit test only the files it touches (`vitest related --run`). Run the full check when you integrate.
 
