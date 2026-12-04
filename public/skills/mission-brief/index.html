@@ -3,25 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>/take-a-number - skill for coding agents | Jakob Christensen</title>
+  <title>/mission-brief - skill for coding agents | Jakob Christensen</title>
   <meta name="description" content="Collects small wishes and builds them together in one batch. A free skill for coding agents by Jakob Christensen.">
-  <link rel="canonical" href="https://jakobchristensen.com/skills/take-a-number/">
+  <link rel="canonical" href="https://jakobchristensen.com/skills/mission-brief/">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121110">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://jakobchristensen.com/skills/take-a-number/">
-  <meta property="og:title" content="/take-a-number - skill for coding agents | Jakob Christensen">
+  <meta property="og:url" content="https://jakobchristensen.com/skills/mission-brief/">
+  <meta property="og:title" content="/mission-brief - skill for coding agents | Jakob Christensen">
   <meta property="og:description" content="Collects small wishes and builds them together in one batch. A free skill for coding agents by Jakob Christensen.">
   <meta property="og:image" content="https://jakobchristensen.com/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="/take-a-number - skill for coding agents | Jakob Christensen">
+  <meta property="og:image:alt" content="/mission-brief - skill for coding agents | Jakob Christensen">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://jakobchristensen.com/og.png">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/take-a-number","description":"Collects small wishes and builds them together in one batch","url":"https://jakobchristensen.com/skills/take-a-number/","codeRepository":"https://jakobchristensen.com/agent-skills/take-a-number/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/mission-brief","description":"Collects small wishes and builds them together in one batch","url":"https://jakobchristensen.com/skills/mission-brief/","codeRepository":"https://jakobchristensen.com/agent-skills/mission-brief/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; }
     * { box-sizing: border-box; }
@@ -56,20 +56,20 @@
 <body>
   <main>
     <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
-    <h1>/take-a-number</h1>
+    <h1>/mission-brief</h1>
     <p class="sum">Collects small wishes and builds them together in one batch</p>
     <p>Small wishes are expensive when each one gets its own session, its own test run and its own merge. Most of the cost is the overhead around the change, not the change itself.</p>
     <p><strong>This skill lets you drop each small wish on a queue and build all of them together later, in one run.</strong></p>
-    <p>The queue is one file in your project, WARTESCHLANGE.md, kept under version control. A wish goes in as one dated line in your own words, with the chat it came from. Type <code>/take-a-number</code> on its own and it lists what is waiting. Type <code>/take-a-number go</code> and the agent reads all open lines, tells you what it will do with each, builds them as one batch and runs your project's checks once at the end.</p>
+    <p>The queue is one file in your project, WARTESCHLANGE.md, kept under version control. A wish goes in as one dated line in your own words, with the chat it came from. Type <code>/mission-brief</code> on its own and it lists what is waiting. Type <code>/mission-brief go</code> and the agent reads all open lines, tells you what it will do with each, builds them as one batch and runs your project's checks once at the end.</p>
     <p>Finished lines are removed from the file, and the commit that removes a line names it, so the history stays in git. For every line the agent reports done, not possible with the reason, or needs you with its question. A line that needs your taste or an irreversible step stays on the queue.</p>
     <p>Your project's own rules always come first. If your instruction file says where changes are committed or how small wishes are batched, the skill follows that. A wish in the queue never grants permission to push, deploy or delete.</p>
-    <p>Start it with <code>/take-a-number</code> followed by your wish, or say "put this on the queue: ...". When you want the batch built, send <code>/take-a-number go</code> or say "work the queue".</p>
+    <p>Start it with <code>/mission-brief</code> followed by your wish, or say "put this on the queue: ...". When you want the batch built, send <code>/mission-brief go</code> or say "work the queue".</p>
     <p class="dl">
-      <a class="btn" href="/agent-skills/take-a-number/SKILL.md" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download SKILL.md</a>
-      <a href="/agent-skills/take-a-number/SKILL.md">Read SKILL.md</a>
+      <a class="btn" href="/agent-skills/mission-brief/SKILL.md" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download SKILL.md</a>
+      <a href="/agent-skills/mission-brief/SKILL.md">Read SKILL.md</a>
     </p>
     <h2>When the agent uses it</h2>
-    <p>Keeps one wish queue per project in a file and works it off as a single package. &quot;/take-a-number &lt;wish&gt;&quot; or &quot;put this on the queue: ...&quot; appends a dated line, &quot;/take-a-number&quot; alone shows the open lines, &quot;/take-a-number go&quot; or &quot;work the queue&quot; does every open line in one run with one check at the end, strikes the finished lines and reports each as done or not possible. Not for a task the user wants done right now, and not for a to-do list the user keeps elsewhere.</p>
+    <p>Keeps one wish queue per project in a file and works it off as a single package. &quot;/mission-brief &lt;wish&gt;&quot; or &quot;put this on the queue: ...&quot; appends a dated line, &quot;/mission-brief&quot; alone shows the open lines, &quot;/mission-brief go&quot; or &quot;work the queue&quot; does every open line in one run with one check at the end, strikes the finished lines and reports each as done or not possible. Not for a task the user wants done right now, and not for a to-do list the user keeps elsewhere.</p>
     <h2>Install</h2>
     <p>Download the skill, drag it into your AI's chat and write "Install this skill."</p>
     <nav class="more-skills" aria-label="More skills">

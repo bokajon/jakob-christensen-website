@@ -1,13 +1,13 @@
 ---
-name: take-a-number
+name: mission-brief
 license: MIT
-description: Keeps one wish queue per project in a file and works it off as a single package. "/take-a-number <wish>" or "put this on the queue: ..." appends a dated line, "/take-a-number" alone shows the open lines, "/take-a-number go" or "work the queue" does every open line in one run with one check at the end, strikes the finished lines and reports each as done or not possible. Not for a task the user wants done right now, and not for a to-do list the user keeps elsewhere.
+description: Keeps one wish queue per project in a file and works it off as a single package. "/mission-brief <wish>" or "put this on the queue: ..." appends a dated line, "/mission-brief" alone shows the open lines, "/mission-brief go" or "work the queue" does every open line in one run with one check at the end, strikes the finished lines and reports each as done or not possible. Not for a task the user wants done right now, and not for a to-do list the user keeps elsewhere.
 metadata:
   author: "Jakob Christensen"
   source: "https://jakobchristensen.com"
 ---
 
-# Take a number
+# Mission brief
 
 Goal: small wishes wait in one list per project and are built together in one run, so the tests, gates and merges that every run costs happen once.
 
