@@ -26,7 +26,9 @@ Parts file fields (strings are Python expressions over `consts`; trusted local f
   parts             [{"name", "parent", "pivot", "role"}] parents before children. pivot = [x, y, z] in source
                     axes (numbers or expressions), or "top", "bottom", "center" of the part's own mesh. A part
                     without a rule match and with "empty": true becomes an empty node (root, groups).
-                    role = wheel, arm, antenna, hang, flame, door, turret, body, root (used by clips.py).
+                    role = wheel, arm, antenna, hang, flame, door, turret, body, root (used by clips.py),
+                    plus the soft roles rope, sack, canopy, hose, sling (simulated by a runtime, no clip).
+                    The role is written to the node as glTF extras.
 """
 import json
 import math
@@ -292,7 +294,11 @@ def main():
         else:
             o.location = pivot
 
-    bpy.ops.export_scene.gltf(filepath=dst, export_format='GLB', export_image_format='JPEG', export_image_quality=88)
+    for p in spec['parts']:
+        # The role travels with the node (glTF extras), so a runtime can find soft parts without a name list.
+        if p.get('role'):
+            objects[p['name']]['role'] = p['role']
+    bpy.ops.export_scene.gltf(filepath=dst, export_format='GLB', export_image_format='JPEG', export_image_quality=88, export_extras=True)
     total = 0
     for name, (parent, pivot) in tree.items():
         o = objects[name]

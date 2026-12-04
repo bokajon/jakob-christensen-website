@@ -162,6 +162,10 @@ def add_show():
     glb.add_clip(f'{name}_show', round(start, 3), frame)
 
 
+SOFT_ROLES = ('rope', 'sack', 'canopy', 'hose', 'sling')
+for role in SOFT_ROLES:
+    if role in by_role:
+        print('soft part, simulated at runtime (no clip channel):', role, by_role[role])
 print('roles', {r: len(v) for r, v in by_role.items()}, 'unit (model height)', round(UNIT, 3))
 moods = only or list(tmpl['moods'])
 add_show()

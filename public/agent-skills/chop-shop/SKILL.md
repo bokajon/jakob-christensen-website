@@ -38,7 +38,7 @@ Poor fit: a soft skinned figure (a person, an animal that bends). Rigid parts ca
    - `mode`: `loose` when the model is made of thousands of separate islands, so each island goes to one part. `faces` when it is one connected piece, so you also give `cuts` (planes) and every triangle goes to the first rule that matches.
    - `rules`: a list of `{part, when}`. `when` is a Python expression over `x, y, z` (centre of the face or island), `wx, wy, wz` (its size), `lo, hi` (its bounding box) and `polys`. The first rule that matches wins. `default` takes the rest.
    - `parts`: `name`, `parent`, `pivot` (three numbers, or `center` or `top`), `role` and `empty: true` for a node without mesh.
-   - Roles: `root`, `body`, `arm`, `antenna`, `hang`, `flame`, `wheel`, `door`, `turret`. The role decides which clip channels a part gets, so give every part one.
+   - Roles: `root`, `body`, `arm`, `antenna`, `hang`, `flame`, `wheel`, `door`, `turret`, and the soft roles `rope`, `sack`, `canopy`, `hose`, `sling` (see Soft parts below). The role decides which clip channels a part gets, so give every part one; a soft role gets none.
 4. **Cut.** `python -I scripts/chop.py cut <parts.json> <source> <cut.glb>`. Read the `OBJ` lines and `TOTAL`. A part with 0 triangles or one part holding almost everything means a rule is wrong. Fix the rule and cut again under a new name.
 5. **Parts sheet.** `python -I scripts/chop.py preview <cut.glb> <folder>` renders the colour views and the exploded views, then `python -I scripts/chop.py sheet <folder> <sheet-folder> "<title>"` builds the sheets with a legend (needs Pillow).
 
@@ -66,6 +66,14 @@ The cut caps close the faces where the model was cut. Holes that were already in
 
 When the model comes from Tripo, its part-segmentation tool can give a first guess for where the parts are. Treat it only as a hint, check it against the probe numbers and render the sheet to see it. The rules in the parts file decide the cut.
 
+## Soft parts
+
+A rope, a sack, a canopy, a hose or a sling cannot be animated with a fixed clip, because how it moves depends on what happens to it. chop-shop therefore cuts such a part like any other (mesh and pivot) and marks it with a soft role. The movement is left to a simulation that runs in your game or viewer.
+
+- **The roles.** `rope` (a hanging cord), `sack` (a bag with contents), `canopy` (a sheet of cloth such as an umbrella shade), `hose` (a tube held at both ends), `sling` (a leather band with a pouch). Put the pivot where the part is held, for example `"pivot": "top"` for something that hangs.
+- **What the scripts do.** `cut` writes the role of every part into its node as glTF extras (`extras.role`), so a runtime finds the soft parts without a name list. `clips` gives these parts no clip channel and prints one line per soft role, so a skipped part is never a silent surprise.
+- **What the runtime does.** It reads the nodes with a soft role, takes the pivot as the anchor and the parent node as the thing that carries the part, and simulates the part live. This skill ships no simulation, because it depends on your engine. Wear and damage are yours to define; a common choice is a rope that frays and tears at the last hit, a sack that loses content per hit, a canopy whose hole grows, a hose that starts to leak and a sling whose pouch empties.
+
 ## Limits
 
-Hard-surface things only. Parts move as rigid pieces. Open source meshes make open STL parts. The default clip moods are a starting point and every number lives in the moods file.
+Hard-surface things plus the soft roles above, which need a runtime of their own. Parts move as rigid pieces unless they carry a soft role. Open source meshes make open STL parts. The default clip moods are a starting point and every number lives in the moods file.
