@@ -4,12 +4,12 @@
 
 ## Agent skills
 
+- [/mission-brief](https://jakobchristensen.com/skills/mission-brief/): Collects small wishes and builds them together in one batch
 - [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/): Decides if a helper agent is worth it, and which model is good enough
 - [/lanes](https://jakobchristensen.com/skills/lanes/): Keeps agent sessions from overwriting each other's work in one repo
 - [/fresh](https://jakobchristensen.com/skills/fresh/): Spots when a session gets too long and hands the work to a fresh one
 - [/now-and-then](https://jakobchristensen.com/skills/now-and-then/): Remembers decisions and open points, so every session knows them
 - [/touch-grass](https://jakobchristensen.com/skills/touch-grass/): Works through your plan alone while you are away, then reports back
-- [/mission-brief](https://jakobchristensen.com/skills/mission-brief/): Collects small wishes and builds them together in one batch
 - [/cold-case](https://jakobchristensen.com/skills/cold-case/): Collects every question your sessions are waiting on into clickable boxes
 - [/chop-shop](https://jakobchristensen.com/skills/chop-shop/): Cuts a one-piece 3D model into parts that move
 - [/workaround](https://jakobchristensen.com/skills/workaround/): Finds another route when the direct one is blocked
