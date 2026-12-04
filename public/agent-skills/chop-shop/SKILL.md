@@ -1,8 +1,8 @@
 ---
 name: chop-shop
 license: MIT
-description: Cut a single-mesh 3D model (a robot, vehicle, turret, machine or piece of furniture from an AI generator or any file Blender imports) into named parts with pivots, give the parts moving clips without a skeleton, and export GLB, optional FBX for Unreal or Unity, and optional STL per part for 3D printing. Use when a 3D model that is one solid piece should get wheels, arms, doors, drawers, antennas or hanging lamps that move on their own, when you need an exploded view of a machine, or when you want a quick motion test of a model. Soft parts such as rope, sack, canopy, hose or sling are cut and marked with a soft role but get no clip (a runtime simulates them). Not for soft skinned characters that bend at the joints (use an auto-rigger), not for textures or modelling from scratch.
-compatibility: Needs Blender 4.2 or newer (free) and Python 3. Pillow is needed only for the parts sheet. Set CHOP_BLENDER to the Blender executable if it is not on the PATH.
+description: Cut a single-mesh 3D model (a robot, vehicle, turret, machine or piece of furniture from an AI generator or any file Blender imports) into named parts with pivots, give the parts moving clips without a skeleton, and export GLB, optional FBX for Unreal or Unity, and optional STL per part for 3D printing. Use when a 3D model that is one solid piece should get wheels, arms, doors, drawers, antennas or hanging lamps that move on their own, when you need an exploded view of a machine, or when you want a quick motion test of a model. Soft parts such as rope, sack, canopy, hose or sling are cut and marked with a soft role, and a small bundled runtime simulates them in your game or viewer instead of a clip. Not for soft skinned characters that bend at the joints (use an auto-rigger), not for textures or modelling from scratch.
+compatibility: Needs Blender 4.2 or newer (free) and Python 3; the soft-part runtime needs a current Node.js, or a browser. Pillow is needed only for the parts sheet. Set CHOP_BLENDER to the Blender executable if it is not on the PATH.
 metadata:
   author: "Jakob Christensen"
   source: "https://jakobchristensen.com"
@@ -68,12 +68,18 @@ When the model comes from Tripo, its part-segmentation tool can give a first gue
 
 ## Soft parts
 
-A rope, a sack, a canopy, a hose or a sling cannot be animated with a fixed clip, because how it moves depends on what happens to it. chop-shop therefore cuts such a part like any other (mesh and pivot) and marks it with a soft role. The movement is left to a simulation that runs in your game or viewer.
+A rope, a sack, a canopy, a hose or a sling cannot be animated with a fixed clip, because how it moves depends on what happens to it. chop-shop therefore cuts such a part like any other (mesh and pivot) and marks it with a soft role. The movement comes from a small simulation in `runtime/`, which runs in your game or viewer.
 
 - **The roles.** `rope` (a hanging cord), `sack` (a bag with contents), `canopy` (a sheet of cloth such as an umbrella shade), `hose` (a tube held at both ends), `sling` (a leather band with a pouch). Put the pivot where the part is held, for example `"pivot": "top"` for something that hangs.
-- **What the scripts do.** `cut` writes the role of every part into its node as glTF extras (`extras.role`), so a runtime finds the soft parts without a name list. `clips` gives these parts no clip channel and prints one line per soft role, so a skipped part is never a silent surprise.
-- **What the runtime does.** It reads the nodes with a soft role, takes the pivot as the anchor and the parent node as the thing that carries the part, and simulates the part live. This skill ships no simulation, because it depends on your engine. Wear and damage are yours to define; a common choice is a rope that frays and tears at the last hit, a sack that loses content per hit, a canopy whose hole grows, a hose that starts to leak and a sling whose pouch empties.
+- **What the scripts do.** `cut` writes the role of every part into its node as glTF extras (`extras.role`), so the runtime finds the soft parts without a name list. `clips` gives these parts no clip channel and prints one line per soft role, so a skipped part is never a silent surprise.
+- **The runtime.** `runtime/softrig.js` is plain ES modules with pure maths: no three.js, no DOM, no dependencies. It reads the nodes with a soft role, takes the pivot as the anchor and the parent node as the thing that carries the part, and simulates the part live. Each part is scaled to its cut mesh, so everything you read is in model units.
+  - `readSoftSpecs(gltfJson, { roles? })` finds the soft parts (`glbJson(bytes)` gives the JSON of a .glb; with three.js use `gltf.parser.json`). `roles` maps node names to roles for a model cut before the roles existed, for example `{ schlauch: 'hose' }`.
+  - `new SoftRig(specs, { ground, rocks, wind, durability })`, then every frame `rig.step(dt)` and `rig.positions(name)`: the particle positions of the part, three numbers each, from the anchor to the free end. Draw them as a line, a ribbon or skin your mesh onto them; the runtime does not draw.
+  - `rig.follow(parentName, [dx, dy, dz])` tells the runtime that the host moved, so the parts get dragged along.
+  - Optional wear: `rig.hit(name, point, 'enemy' | 'terrain' | 'fire')` frays a rope until it tears, empties a sack, grows a hole in a canopy, makes a hose leak. `rig.status()`, `rig.traces` and `rig.onTrace` report the result, `rig.repair()` resets it. A game that wants no damage never calls `hit`.
+  - `node examples/soft-demo.mjs [model.glb]` runs it in Node and prints the free ends, as a quick check.
+- **What the skill does not do.** It does not skin your mesh onto the simulated points and ignores rotation and scale on nodes, because cuts carry translations only. The sling's pouch does not lose its load per hit.
 
 ## Limits
 
-Hard-surface things plus the soft roles above, which need a runtime of their own. Parts move as rigid pieces unless they carry a soft role. Open source meshes make open STL parts. The default clip moods are a starting point and every number lives in the moods file.
+Hard-surface things plus the five soft roles above, which the runtime simulates. Parts move as rigid pieces unless they carry a soft role. Open source meshes make open STL parts. The default clip moods are a starting point and every number lives in the moods file.
