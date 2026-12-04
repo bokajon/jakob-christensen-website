@@ -11,7 +11,7 @@ metadata:
 
 Goal: small wishes wait in one list per project and are built together in one run, so the tests, gates and merges that every run costs happen once.
 
-The queue is the file `WARTESCHLANGE.md` in the project root, under version control. If the project's instruction file (`CLAUDE.md`, `AGENTS.md`) names another file or another way to batch small wishes, use that. The project's instruction file always wins over this skill: its commit, branch, check and gate rules apply to every step below.
+The queue is the file `QUEUE.md` in the project root, under version control. If the project's instruction file (`CLAUDE.md`, `AGENTS.md`) names another file or another way to batch small wishes, use that. The project's instruction file always wins over this skill: its commit, branch, check and gate rules apply to every step below.
 
 Line format, one wish per line, newest last:
 
@@ -28,7 +28,7 @@ Source is the source the user names, else the chat title, else `chat`. Take the 
 ## Add
 
 1. Read the project's instruction file for how changes are made (own worktree, own branch, integration script). Make the change that way, touching only the queue file.
-2. If `WARTESCHLANGE.md` does not exist, create it with the heading `# Queue` and one line saying the line format above.
+2. If `QUEUE.md` does not exist, create it with the heading `# Queue` and one line saying the line format above.
 3. Append the line. Quote the wish verbatim. If the user added nothing but a pronoun ("do that later"), write the wish in full from the chat and say what you wrote.
 4. Commit only the queue file and integrate the way the project integrates. Without any project rule, commit on the current branch. Another session may edit the file at the same time: re-read it right before appending and add after any newer line.
 5. Answer in one line: the number of open lines and the line you added.
