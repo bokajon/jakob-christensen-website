@@ -322,6 +322,30 @@
   .crew-run li:not(:last-child)::after { content: "\2192"; color: var(--muted); margin-left: 0.1rem; }
   .crew-run a { color: var(--accent); }
   .nw{white-space:nowrap}
+  .kits { margin: 0.2rem 0 1.1rem; }
+  .kits-label { margin: 0 0 0.6rem; font-size: 0.78rem; font-weight: 650; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .kit-track { display: flex; flex-wrap: wrap; gap: 0.45rem 0; align-items: center; }
+  .kit-step { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.75rem 0.4rem 0.55rem; border: 1px solid var(--border-strong); border-radius: 999px; background: transparent; color: var(--fg); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: border-color 0.15s, color 0.15s, background-color 0.15s; }
+  .kit-step + .kit-step { margin-left: 1.35rem; position: relative; }
+  .kit-step + .kit-step::before { content: ""; position: absolute; left: -1.2rem; top: 50%; width: 1.05rem; height: 1px; background: var(--border-strong); }
+  .kit-icon svg { width: 1.15rem; height: 1.15rem; display: block; color: var(--accent); }
+  .kit-step:hover { border-color: var(--accent); color: var(--accent); }
+  .kit-step[aria-expanded="true"] { border-color: var(--accent); background: var(--accent-tint); color: var(--accent); }
+  @media (max-width: 40rem) { .kit-track { gap: 0.45rem; } .kit-step + .kit-step { margin-left: 0; } .kit-step + .kit-step::before { display: none; } }
+  .kit-panel { margin-top: 0.8rem; padding: 0.9rem 1rem 1rem; border: 1px solid var(--border); border-radius: 0.8rem; background: var(--hover); animation: group-in 0.25s ease; }
+  .kit-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+  .kit-when { margin: 0; flex: 1 1 18rem; font-size: 1rem; color: var(--fg); text-wrap: pretty; }
+  .kit-crews { margin: 0.35rem 0 0.7rem; font-size: 0.8rem; color: var(--muted); }
+  .kit-members { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+  .kit-member { display: inline-flex; align-items: baseline; gap: 0.5rem; padding: 0.3rem 0.65rem; border: 1px solid var(--border-strong); border-radius: 0.5rem; background: transparent; color: var(--fg); font: inherit; cursor: pointer; }
+  .kit-member:hover { border-color: var(--accent); }
+  .km-name { font-family: var(--f-names); font-size: 0.9rem; }
+  .km-crew { font-size: 0.68rem; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+  .download.pack-dl { border-color: var(--border-strong); color: var(--accent); }
+  .download.pack-dl:hover { border-color: var(--accent); background: var(--accent-tint); }
+  .crew-zip { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin: -0.55rem 0 0.7rem; font-size: 0.95rem; color: var(--fg); }
+  .group.is-closing > .crew-zip { opacity: 0; }
+  .skills details.kit-flash { box-shadow: 0 0 0 2px var(--accent); }
 </style>
 </head>
 <body>
@@ -340,12 +364,43 @@
         <div class="card card-main">
           <h2>Jakob's Agent Skills</h2>
           <p class="desc">Agent skills that grow out of my own workflow and get sharper with every project. Some run through almost everything I do with AI. Take what fits and adapt it to how you work.</p>
-          <p class="install">Installation: download a skill, drag it into your AI's chat and write "Install this skill."</p>
+          <p class="install">Installation: download a skill, a crew or a kit, drag it into your AI's chat and write "Install this skill."</p>
+          <div class="kits">
+            <p class="kits-label">Or grab a kit for one stage of the case</p>
+            <div class="kit-track"><button class="kit-step" type="button" data-kit="opened" aria-expanded="false"><span class="kit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5h15l2-8H7.2L5 18"/><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h5l2 2h6A1.5 1.5 0 0 1 19 9.5v2"/></svg></span><span class="kit-name">Case Opened</span></button><button class="kit-step" type="button" data-kit="investigation" aria-expanded="false"><span class="kit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l5.5 5.5a1.5 1.5 0 0 0 2-2L17 13"/></svg></span><span class="kit-name">Investigation</span></button><button class="kit-step" type="button" data-kit="evidence" aria-expanded="false"><span class="kit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v6l-2 2v10H8V11L6 9z"/><path d="M6 9h12M10 15h4"/></svg></span><span class="kit-name">Evidence</span></button><button class="kit-step" type="button" data-kit="closed" aria-expanded="false"><span class="kit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 18V9a1.5 1.5 0 0 0-1.5-1.5h-7.2L10.5 5H4.5A1.5 1.5 0 0 0 3 6.5z"/><path d="m8.5 13.5 2.5 2.5 4.5-4.5"/></svg></span><span class="kit-name">Case Closed</span></button><button class="kit-step" type="button" data-kit="storage" aria-expanded="false"><span class="kit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18v12H3zM2 4h20v4H2z"/><path d="M10 12h4"/></svg></span><span class="kit-name">Clear Desk</span></button></div>
+            <div class="kit-panel" id="kit-opened" hidden>
+            <div class="kit-top"><p class="kit-when">When you sit down: what waits for you, what was decided, what is queued.</p>
+            <a class="download pack-dl" href="agent-skills/kit-case-opened.zip" download="kit-case-opened.zip" aria-label="Download kit ZIP" title="Download kit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Kit ZIP · 4</span></a></div>
+            <p class="kit-crews">On this job: 1 Detective, 3 Handlers</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="morning-paper"><span class="km-name">/morning-paper</span><span class="km-crew">Detective</span></button></li><li><button type="button" class="kit-member" data-skill="cold-case"><span class="km-name">/cold-case</span><span class="km-crew">Handler</span></button></li><li><button type="button" class="kit-member" data-skill="now-and-then"><span class="km-name">/now-and-then</span><span class="km-crew">Handler</span></button></li><li><button type="button" class="kit-member" data-skill="mission-brief"><span class="km-name">/mission-brief</span><span class="km-crew">Handler</span></button></li></ul>
+          </div><div class="kit-panel" id="kit-investigation" hidden>
+            <div class="kit-top"><p class="kit-when">While the work runs: helpers, parallel sessions, blocked tools, a second try, time away.</p>
+            <a class="download pack-dl" href="agent-skills/kit-investigation.zip" download="kit-investigation.zip" aria-label="Download kit ZIP" title="Download kit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Kit ZIP · 5</span></a></div>
+            <p class="kit-crews">On this job: 3 Handlers, 2 Fixers</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cheap-agents"><span class="km-name">/cheap-agents</span><span class="km-crew">Handler</span></button></li><li><button type="button" class="kit-member" data-skill="lanes"><span class="km-name">/lanes</span><span class="km-crew">Handler</span></button></li><li><button type="button" class="kit-member" data-skill="workaround"><span class="km-name">/workaround</span><span class="km-crew">Fixer</span></button></li><li><button type="button" class="kit-member" data-skill="reroll"><span class="km-name">/reroll</span><span class="km-crew">Fixer</span></button></li><li><button type="button" class="kit-member" data-skill="touch-grass"><span class="km-name">/touch-grass</span><span class="km-crew">Handler</span></button></li></ul>
+          </div><div class="kit-panel" id="kit-evidence" hidden>
+            <div class="kit-top"><p class="kit-when">Before you believe or publish it: measured numbers, blind tests, nothing lost, nothing private.</p>
+            <a class="download pack-dl" href="agent-skills/kit-evidence.zip" download="kit-evidence.zip" aria-label="Download kit ZIP" title="Download kit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Kit ZIP · 7</span></a></div>
+            <p class="kit-crews">On this job: 6 Detectives, 1 Fixer</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="lie-detector"><span class="km-name">/lie-detector</span><span class="km-crew">Detective</span></button></li><li><button type="button" class="kit-member" data-skill="measure-ui"><span class="km-name">/measure-ui</span><span class="km-crew">Detective</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span><span class="km-crew">Detective</span></button></li><li><button type="button" class="kit-member" data-skill="blindfold"><span class="km-name">/blindfold</span><span class="km-crew">Detective</span></button></li><li><button type="button" class="kit-member" data-skill="nothing-lost"><span class="km-name">/nothing-lost</span><span class="km-crew">Detective</span></button></li><li><button type="button" class="kit-member" data-skill="fingerprints"><span class="km-name">/fingerprints</span><span class="km-crew">Detective</span></button></li><li><button type="button" class="kit-member" data-skill="unrobot"><span class="km-name">/unrobot</span><span class="km-crew">Fixer</span></button></li></ul>
+          </div><div class="kit-panel" id="kit-closed" hidden>
+            <div class="kit-top"><p class="kit-when">When a chat ends: is it really done, is the work pushed, who picks it up next.</p>
+            <a class="download pack-dl" href="agent-skills/kit-case-closed.zip" download="kit-case-closed.zip" aria-label="Download kit ZIP" title="Download kit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Kit ZIP · 4</span></a></div>
+            <p class="kit-crews">On this job: 1 Detective, 2 Cleaners, 1 Handler</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="am-i-done"><span class="km-name">/am-i-done</span><span class="km-crew">Detective</span></button></li><li><button type="button" class="kit-member" data-skill="strays"><span class="km-name">/strays</span><span class="km-crew">Cleaner</span></button></li><li><button type="button" class="kit-member" data-skill="stamped"><span class="km-name">/stamped</span><span class="km-crew">Cleaner</span></button></li><li><button type="button" class="kit-member" data-skill="fresh"><span class="km-name">/fresh</span><span class="km-crew">Handler</span></button></li></ul>
+          </div><div class="kit-panel" id="kit-storage" hidden>
+            <div class="kit-top"><p class="kit-when">Once a week: archive finished chats, remove landed copies, free disk space.</p>
+            <a class="download pack-dl" href="agent-skills/kit-clear-desk.zip" download="kit-clear-desk.zip" aria-label="Download kit ZIP" title="Download kit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Kit ZIP · 5</span></a></div>
+            <p class="kit-crews">On this job: 5 Cleaners</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cleanup-crew"><span class="km-name">/cleanup-crew</span><span class="km-crew">Cleaner</span></button></li><li><button type="button" class="kit-member" data-skill="attic"><span class="km-name">/attic</span><span class="km-crew">Cleaner</span></button></li><li><button type="button" class="kit-member" data-skill="tidy-sessions"><span class="km-name">/tidy-sessions</span><span class="km-crew">Cleaner</span></button></li><li><button type="button" class="kit-member" data-skill="tidy-worktrees"><span class="km-name">/tidy-worktrees</span><span class="km-crew">Cleaner</span></button></li><li><button type="button" class="kit-member" data-skill="sweep"><span class="km-name">/sweep</span><span class="km-crew">Cleaner</span></button></li></ul>
+          </div>
+          </div>
           <details class="group">
           <summary class="group-head">
             <h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="11" width="3" height="6" rx="1.5"/><rect x="18.5" y="11" width="3" height="6" rx="1.5"/><path d="M20 17c0 2-2 3-5 3"/><circle cx="13.5" cy="20" r="1.5"/></svg><span>Handlers</span></h3>
             <span class="group-meta"><span class="group-count"></span><span class="group-sign" aria-hidden="true"></span></span>
           </summary>
+          <div class="crew-zip"><span>Hire the whole crew</span><a class="download pack-dl" href="agent-skills/crew-handlers.zip" download="crew-handlers.zip" aria-label="Download crew ZIP" title="Download crew ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Crew ZIP · 7</span></a></div>
           <p class="fav-legend"><span><span class="fav fav-dot fav-off" aria-hidden="true"></span>for any coding agent</span><span><span class="fav fav-diamond fav-off" aria-hidden="true"></span>for Claude Code Desktop</span><span><span class="fav fav-dot" aria-hidden="true"></span><span class="fav fav-diamond" aria-hidden="true"></span>Jakob's favorites</span></p>
           <ul class="skills">
             <li>
@@ -446,6 +501,7 @@
             <h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20a2.4 2.4 0 0 1 0-3.4l7.2-7.2a2.4 2.4 0 0 1 3.4 3.4l-7.2 7.2A2.4 2.4 0 0 1 4 20Z"/><path d="m14 10 3-3 3-2c1.5-1 1-2.5-.5-2.5"/><circle cx="5.8" cy="18.2" r=".5"/></svg><span>Fixers</span></h3>
             <span class="group-meta"><span class="group-count"></span><span class="group-sign" aria-hidden="true"></span></span>
           </summary>
+          <div class="crew-zip"><span>Hire the whole crew</span><a class="download pack-dl" href="agent-skills/crew-fixers.zip" download="crew-fixers.zip" aria-label="Download crew ZIP" title="Download crew ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Crew ZIP · 4</span></a></div>
           <p class="fav-legend"><span><span class="fav fav-dot fav-off" aria-hidden="true"></span>for any coding agent</span><span><span class="fav fav-diamond fav-off" aria-hidden="true"></span>for Claude Code Desktop</span><span><span class="fav fav-dot" aria-hidden="true"></span><span class="fav fav-diamond" aria-hidden="true"></span>Jakob's favorites</span></p>
           <ul class="skills">
             <li>
@@ -507,6 +563,7 @@
             <h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 11V3.5a1.5 1.5 0 0 1 3 0V11M7 14l-2 7h14l-2-7M7 14l.6-2a1.5 1.5 0 0 1 1.4-1h6a1.5 1.5 0 0 1 1.4 1l.6 2H7ZM9 21l.7-3M12 21v-3M15 21l-.7-3"/></svg><span>Cleaners</span></h3>
             <span class="group-meta"><span class="group-count"></span><span class="group-sign" aria-hidden="true"></span></span>
           </summary>
+          <div class="crew-zip"><span>Hire the whole crew</span><a class="download pack-dl" href="agent-skills/crew-cleaners.zip" download="crew-cleaners.zip" aria-label="Download crew ZIP" title="Download crew ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Crew ZIP · 7</span></a></div>
           <p class="fav-legend"><span><span class="fav fav-dot fav-off" aria-hidden="true"></span>for any coding agent</span><span><span class="fav fav-diamond fav-off" aria-hidden="true"></span>for Claude Code Desktop</span><span><span class="fav fav-dot" aria-hidden="true"></span><span class="fav fav-diamond" aria-hidden="true"></span>Jakob's favorites</span></p>
           <ul class="skills">
             <li>
@@ -518,7 +575,7 @@
               </summary>
               <p class="skill-desc"><strong>Agent work leaves loose ends behind: unpushed commits, finished chats, merged branches. <code>/cleanup-crew</code> clears them in one pass: it pushes, archives, removes and collects the questions your sessions are still waiting on.</strong></p>
               <p class="skill-desc">It reads everything first, then asks all its questions in one round. Add "show only", as in <code>/cleanup-crew show only</code>, for a rehearsal that lists what it would do and changes nothing.</p>
-              <p class="skill-desc">In this order:</p><ol class="crew-run"><li><a href="/skills/strays/">/strays</a></li><li><a href="/skills/attic/">/attic</a></li><li><a href="/skills/tidy-sessions/">/tidy-sessions</a></li><li><a href="/skills/tidy-worktrees/">/tidy-worktrees</a></li><li><a href="/skills/tidy-worktrees/">/tidy-worktrees</a> again</li><li><a href="/skills/cold-case/">/cold-case</a></li><li><a href="/skills/case-closed/">/case-closed</a></li><li><a href="/skills/attic/">/attic</a> again</li></ol>
+              <p class="skill-desc">In this order:</p><ol class="crew-run"><li><a href="/skills/strays/">/strays</a></li><li><a href="/skills/attic/">/attic</a></li><li><a href="/skills/tidy-sessions/">/tidy-sessions</a></li><li><a href="/skills/tidy-worktrees/">/tidy-worktrees</a></li><li><a href="/skills/tidy-worktrees/">/tidy-worktrees</a> again</li><li><a href="/skills/cold-case/">/cold-case</a></li><li><a href="/skills/stamped/">/stamped</a></li><li><a href="/skills/attic/">/attic</a> again</li></ol>
               <p class="skill-desc">Steps marked "again" run a second time for sessions the earlier steps just finished. Only for the Claude desktop app (Code tab). The ZIP holds this skill and the six it calls. Start it <span class="nw">with <code>/cleanup-crew</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/cleanup-crew/" aria-label="Open the page for /cleanup-crew">Full page →</a></p>
               </details>
@@ -565,14 +622,14 @@
             <li>
               <details>
               <summary class="skill-head">
-                <h4><span class="fav fav-diamond fav-off" role="img" aria-label="For Claude Code Desktop" title="For Claude Code Desktop"></span>/case-closed</h4>
-                <a class="download" href="agent-skills/case-closed/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
+                <h4><span class="fav fav-diamond fav-off" role="img" aria-label="For Claude Code Desktop" title="For Claude Code Desktop"></span>/stamped</h4>
+                <a class="download" href="agent-skills/stamped/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Puts a ✓ check mark on finished sessions in Claude Code Desktop</span>
               </summary>
-              <p class="skill-desc"><strong>In a long session list you cannot tell which chats are done, so <code>/case-closed</code> first checks that nothing is open (the results shown, no question waiting, no job running, nothing uncommitted in git) and only then marks the session as finished.</strong></p>
+              <p class="skill-desc"><strong>In a long session list you cannot tell which chats are done, so <code>/stamped</code> first checks that nothing is open (the results shown, no question waiting, no job running, nothing uncommitted in git) and only then marks the session as finished.</strong></p>
               <p class="skill-desc">Marking means two things: a ✓ at the very start of the session title, and the session marked as completed in the app. It also ends the chat with a short bullet report and the word "Done." It never archives or deletes a session.</p>
-              <p class="skill-desc">Changing the title needs the Claude desktop app (Code tab). Start it <span class="nw">with <code>/case-closed</code></span>. Pairs with <code>/attic</code>, which archives the sessions that carry a ✓.</p>
-              <p class="skill-desc skill-more"><a href="skills/case-closed/" aria-label="Open the page for /case-closed">Full page →</a></p>
+              <p class="skill-desc">Changing the title needs the Claude desktop app (Code tab). Start it <span class="nw">with <code>/stamped</code></span>. Pairs with <code>/attic</code>, which archives the sessions that carry a ✓.</p>
+              <p class="skill-desc skill-more"><a href="skills/stamped/" aria-label="Open the page for /stamped">Full page →</a></p>
               </details>
             </li>
             <li>
@@ -584,7 +641,7 @@
               </summary>
               <p class="skill-desc"><strong>Finished chats pile up in the sidebar, and <code>/attic</code> clears them in one go: it moves every session whose title starts with a ✓ into the archive and asks nothing, because the ✓ is already your decision.</strong></p>
               <p class="skill-desc">If a ✓ session started other sessions and one of them has no ✓ or is still running, it stays, because the app archives a session together with the ones it started. Sessions active in the last 20 minutes are skipped. Nothing is deleted, and archived sessions can be restored.</p>
-              <p class="skill-desc">Needs the Claude desktop app (Code tab). Start it <span class="nw">with <code>/attic</code></span>. Pairs with <code>/case-closed</code>, which puts the ✓ on finished sessions.</p>
+              <p class="skill-desc">Needs the Claude desktop app (Code tab). Start it <span class="nw">with <code>/attic</code></span>. Pairs with <code>/stamped</code>, which puts the ✓ on finished sessions.</p>
               <p class="skill-desc skill-more"><a href="skills/attic/" aria-label="Open the page for /attic">Full page →</a></p>
               </details>
             </li>
@@ -608,6 +665,7 @@
             <h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l5.5 5.5a1.5 1.5 0 0 0 2-2L17 13M6 9a4 4 0 0 1 4-4"/></svg><span>Detectives</span></h3>
             <span class="group-meta"><span class="group-count"></span><span class="group-sign" aria-hidden="true"></span></span>
           </summary>
+          <div class="crew-zip"><span>Hire the whole crew</span><a class="download pack-dl" href="agent-skills/crew-detectives.zip" download="crew-detectives.zip" aria-label="Download crew ZIP" title="Download crew ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Crew ZIP · 8</span></a></div>
           <p class="fav-legend"><span><span class="fav fav-dot fav-off" aria-hidden="true"></span>for any coding agent</span><span><span class="fav fav-diamond fav-off" aria-hidden="true"></span>for Claude Code Desktop</span><span><span class="fav fav-dot" aria-hidden="true"></span><span class="fav fav-diamond" aria-hidden="true"></span>Jakob's favorites</span></p>
           <ul class="skills">
             <li>
@@ -967,5 +1025,29 @@
       btn.addEventListener("click", function () { apply(root.getAttribute("data-theme") !== "light", true); });
     })();
   </script>
+<script>
+(function () {
+  var steps = document.querySelectorAll(".kit-step");
+  steps.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var open = b.getAttribute("aria-expanded") === "true";
+      steps.forEach(function (s) { s.setAttribute("aria-expanded", "false"); });
+      document.querySelectorAll(".kit-panel").forEach(function (p) { p.hidden = true; });
+      if (!open) { b.setAttribute("aria-expanded", "true"); document.getElementById("kit-" + b.dataset.kit).hidden = false; }
+    });
+  });
+  document.querySelectorAll(".kit-member").forEach(function (m) {
+    m.addEventListener("click", function () {
+      var name = "/" + m.dataset.skill;
+      var h = [].find.call(document.querySelectorAll("ul.skills h4"), function (x) { return x.textContent.trim() === name; });
+      if (!h) return;
+      var d = h.closest("details"), g = d.parentElement.closest("details.group");
+      g.open = true; d.open = true;
+      d.classList.add("kit-flash"); setTimeout(function () { d.classList.remove("kit-flash"); }, 1600);
+      setTimeout(function () { d.scrollIntoView({ block: "center", behavior: "smooth" }); }, 60);
+    });
+  });
+})();
+</script>
 </body>
 </html>

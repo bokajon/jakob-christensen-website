@@ -2,7 +2,7 @@
 
 Jakob Christensen · 2026-11-29
 
-**Relevant skills:** [/strays](https://jakobchristensen.com/skills/strays/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/case-closed](https://jakobchristensen.com/skills/case-closed/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/lanes](https://jakobchristensen.com/skills/lanes/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/), [/attic](https://jakobchristensen.com/skills/attic/)
+**Relevant skills:** [/strays](https://jakobchristensen.com/skills/strays/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/stamped](https://jakobchristensen.com/skills/stamped/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/lanes](https://jakobchristensen.com/skills/lanes/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/), [/attic](https://jakobchristensen.com/skills/attic/)
 
 Archiving a chat does not mean its work has landed. I learned this from an agent that told me its work was merged and then deleted its work folder. The check was still running, and the commit it had reported did not exist. The branch was still there, so nothing was lost. After that I counted what else was lying around in my repositories.
 
@@ -14,7 +14,7 @@ Rule of thumb: **Done means committed, merged, pushed and nothing waiting.** All
 
 You can ask your agent each of them in plain words. For each there is also a skill, a ready-made instruction file your agent follows when you type its name, that does the asking for you.
 
-**1. Committed?** A commit is a saved snapshot of your changes in git, the tool that keeps the project's history. Until then, the changes are only files on disk. Ask: "Is anything still not committed?" Ask in the chat that did the work, because a chat in another folder cannot see its changes. Skills: [/case-closed](https://jakobchristensen.com/skills/case-closed/)
+**1. Committed?** A commit is a saved snapshot of your changes in git, the tool that keeps the project's history. Until then, the changes are only files on disk. Ask: "Is anything still not committed?" Ask in the chat that did the work, because a chat in another folder cannot see its changes. Skills: [/stamped](https://jakobchristensen.com/skills/stamped/)
 
 **2. Merged into main?** Agents usually work on a branch, a separate line of changes, so they do not get in each other's way. Merging brings that branch back into main, the project's main line (also called the default branch). Ask: "Is all of this work in main?" If not, have the agent merge it before it deletes its extra work folder (a worktree). Skills: [/lanes](https://jakobchristensen.com/skills/lanes/)
 

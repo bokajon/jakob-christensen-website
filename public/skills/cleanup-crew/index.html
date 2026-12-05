@@ -60,16 +60,16 @@
     <p class="sum">Tidies up after agent work, asking all questions at once</p>
     <p>Agent work leaves a mess behind: commits you forgot to send anywhere, old chats in the sidebar, branches nobody needs any more. Cleaning that up means running several small skills one after another and answering their questions one by one.</p>
     <p><strong>This skill runs six clean-up skills in one fixed order. It pushes forgotten commits, archives finished sessions, removes merged branches and collects your sessions' open questions, and it asks you everything in one round.</strong></p>
-    <p>It does not copy the rules of those skills. For each step it reads that skill's own file, so the steps behave exactly as they do on their own. It starts by pushing your unpushed commits, after your OK, because the later checks compare your work with the copy on the remote (such as GitHub), and unpushed work would look unfinished to them. After you have answered the questions it runs tidy-worktrees a second time, for the worktrees of the sessions those answers archived. At the end it runs attic a second time, for the sessions case-closed has just marked as finished.</p>
+    <p>It does not copy the rules of those skills. For each step it reads that skill's own file, so the steps behave exactly as they do on their own. It starts by pushing your unpushed commits, after your OK, because the later checks compare your work with the copy on the remote (such as GitHub), and unpushed work would look unfinished to them. After you have answered the questions it runs tidy-worktrees a second time, for the worktrees of the sessions those answers archived. At the end it runs attic a second time, for the sessions stamped has just marked as finished.</p>
     <p>Two modes help when you do not want it to act right away. Say "show only" and it changes nothing and lists what it would do. Say you are away from the computer and it skips pushes, deletions and questions, and puts the questions into its final report.</p>
-    <p>Runs them in this order: <a href="/skills/strays/">/strays</a> &rarr; <a href="/skills/attic/">/attic</a> &rarr; <a href="/skills/tidy-sessions/">/tidy-sessions</a> &rarr; <a href="/skills/tidy-worktrees/">/tidy-worktrees</a> &rarr; <a href="/skills/tidy-worktrees/">/tidy-worktrees</a> again &rarr; <a href="/skills/cold-case/">/cold-case</a> &rarr; <a href="/skills/case-closed/">/case-closed</a> &rarr; <a href="/skills/attic/">/attic</a> again</p>
+    <p>Runs them in this order: <a href="/skills/strays/">/strays</a> &rarr; <a href="/skills/attic/">/attic</a> &rarr; <a href="/skills/tidy-sessions/">/tidy-sessions</a> &rarr; <a href="/skills/tidy-worktrees/">/tidy-worktrees</a> &rarr; <a href="/skills/tidy-worktrees/">/tidy-worktrees</a> again &rarr; <a href="/skills/cold-case/">/cold-case</a> &rarr; <a href="/skills/stamped/">/stamped</a> &rarr; <a href="/skills/attic/">/attic</a> again</p>
     <p>It works only in the Claude desktop app (Code tab). The ZIP holds this skill and the six it calls, so unzip it into your skills folder. Start it with <code>/cleanup-crew</code>, or ask for the whole clean-up at once.</p>
     <p class="dl">
       <a class="btn" href="/agent-skills/cleanup-crew.zip" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download ZIP</a>
       <a href="/agent-skills/cleanup-crew/SKILL.md">Read SKILL.md</a>
     </p>
     <h2>When the agent uses it</h2>
-    <p>Runs the whole tidy-up in one fixed order by conducting six single skills - strays, attic, tidy-sessions, tidy-worktrees (a second time after the questions), cold-case, case-closed, attic (a second time after the seals). Reads everything first, then asks its questions bundled. Use with /cleanup-crew, or when the user asks to clean up everything at once. Modes &quot;show only&quot; (changes nothing) and away mode. Not a replacement for the single skills and not for one clean-up alone.</p>
+    <p>Runs the whole tidy-up in one fixed order by conducting six single skills - strays, attic, tidy-sessions, tidy-worktrees (a second time after the questions), cold-case, stamped, attic (a second time after the seals). Reads everything first, then asks its questions bundled. Use with /cleanup-crew, or when the user asks to clean up everything at once. Modes &quot;show only&quot; (changes nothing) and away mode. Not a replacement for the single skills and not for one clean-up alone.</p>
     <h2>Install</h2>
     <p>Download the skill, drag it into your AI's chat and write "Install this skill."</p>
     <nav class="more-skills" aria-label="More skills">
@@ -89,7 +89,7 @@
       <li><a href="/skills/strays/">/strays</a> - Finds commits you never pushed, and pushes them after your OK</li>
       <li><a href="/skills/tidy-sessions/">/tidy-sessions</a> - Archives finished sessions in Claude Code Desktop, keeps the rest</li>
       <li><a href="/skills/tidy-worktrees/">/tidy-worktrees</a> - Removes merged worktrees and branches, keeps the rest</li>
-      <li><a href="/skills/case-closed/">/case-closed</a> - Puts a ✓ check mark on finished sessions in Claude Code Desktop</li>
+      <li><a href="/skills/stamped/">/stamped</a> - Puts a ✓ check mark on finished sessions in Claude Code Desktop</li>
       <li><a href="/skills/attic/">/attic</a> - Archives sessions that have a ✓ check mark in Claude Code Desktop</li>
       <li><a href="/skills/sweep/">/sweep</a> - Frees disk space on Windows drives, deletes only what you approve</li>
       <li><a href="/skills/morning-paper/">/morning-paper</a> - After a break, shows where your work stands in one report</li>

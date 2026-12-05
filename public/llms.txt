@@ -19,7 +19,7 @@
 - [/strays](https://jakobchristensen.com/skills/strays/): Finds commits you never pushed, and pushes them after your OK
 - [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/): Archives finished sessions in Claude Code Desktop, keeps the rest
 - [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/): Removes merged worktrees and branches, keeps the rest
-- [/case-closed](https://jakobchristensen.com/skills/case-closed/): Puts a ✓ check mark on finished sessions in Claude Code Desktop
+- [/stamped](https://jakobchristensen.com/skills/stamped/): Puts a ✓ check mark on finished sessions in Claude Code Desktop
 - [/attic](https://jakobchristensen.com/skills/attic/): Archives sessions that have a ✓ check mark in Claude Code Desktop
 - [/sweep](https://jakobchristensen.com/skills/sweep/): Frees disk space on Windows drives, deletes only what you approve
 - [/morning-paper](https://jakobchristensen.com/skills/morning-paper/): After a break, shows where your work stands in one report
