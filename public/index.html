@@ -255,6 +255,11 @@
     /* Case Files stand apart from the four skill groups: a little more air above, a stronger rule, and a wider title column for the long case titles. */
     .group.group-cases { margin-top: 0.3rem; }
     .group-cases .group-head { border-top: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+    /* Labelled dividers Toolkits / Field Notes (Jakob, 2026-12-06): the row right after a divider drops its own top border, so there is one line. */
+    .group-divider { display: flex; align-items: center; gap: 0.9rem; margin: 1.6rem 0 0.2rem; }
+    .group-divider::before, .group-divider::after { content: ""; flex: 1; height: 1px; background: var(--border-strong); }
+    .group-divider span { font-size: 0.66rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--accent); opacity: 0.85; }
+    .group-divider + .kits, .group-divider + .group-cases .group-head { border-top-color: transparent; }
     .group-cases .skills h4 { white-space: normal; }
     @media (min-width: 40rem) {
       .group-cases .skill-head { grid-template-columns: minmax(0, 1fr); row-gap: 0.15rem; /* description sits on its own line under the title (Jakob, 2026-12-01) */ }
@@ -773,6 +778,7 @@
           </ul>
           <p class="fav-legend"><span><span class="fav fav-dot fav-off" aria-hidden="true"></span>for any coding agent</span><span><span class="fav fav-diamond fav-off" aria-hidden="true"></span>for Claude Code Desktop</span><span><span class="fav fav-dot" aria-hidden="true"></span><span class="fav fav-diamond" aria-hidden="true"></span>Jakob's favorites</span></p>
           </details>
+          <div class="group-divider" role="presentation"><span>Toolkits</span></div>
           <div class="kits is-collapsed">
             <div class="kits-head" id="bundles-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="kits-body"><h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/><path d="M8 5.25l8 4.5v3.5"/></svg><span class="group-text"><span>Bundles</span></span></h3><span class="group-meta"><span class="group-sign" aria-hidden="true"></span></span></div>
             <div class="kits-body" id="kits-body">
@@ -805,6 +811,7 @@
           </div>
           </div>
           </div>
+          <div class="group-divider" role="presentation"><span>Field Notes</span></div>
           <details class="group group-cases" id="cases" data-unit="case">
           <summary class="group-head">
             <h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 18V9a1.5 1.5 0 0 0-1.5-1.5h-7.2L10.5 5H4.5A1.5 1.5 0 0 0 3 6.5z"/><path d="M3 10.5h18"/></svg><span class="group-text"><span>Cases</span></span></h3>
