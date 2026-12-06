@@ -4,7 +4,9 @@ Jakob Christensen · 2026-11-29
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/cold-case](https://jakobchristensen.com/skills/cold-case/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/)
 
-A session can feel slow for two reasons: the agent is busy working, or the agent is waiting for you to answer. I measured both across 2,659 of my own sessions, and they came out almost equal. That is why the rules below go after both. Some make the agent's work shorter, and some make it wait for you less often.
+A session can feel slow for two reasons: the agent is busy working, or the agent is waiting for you to answer. I measured both across 2,659 of my own sessions, and they came out almost equal.
+
+That is why the rules below go after both. Some make the agent's work shorter, and some make it wait for you less often.
 
 A session is one conversation with the agent. It is made of back-and-forths: you send a message, the agent works, and it replies. Here is how the time adds up.
 
