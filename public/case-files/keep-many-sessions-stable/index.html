@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"8 Rules to keep parallel Agent Sessions stable","description":"Crashes came from what sessions left running, not from the sessions. Rules for your agent.","datePublished":"2026-11-29","dateModified":"2026-12-06","url":"https://jakobchristensen.com/case-files/keep-many-sessions-stable/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
-    :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --soft:#d3cfca; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+    :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --soft:#d3cfca; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --learn:#96b4d7; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -145,9 +145,9 @@
     .glance li::before { content: counter(g, decimal-leading-zero); font-family: var(--mono); font-weight: 700; font-size: .85rem; color: var(--accent); margin-right: .6rem; }
     .glance a { color: var(--fg); } .glance a:hover, .glance a:focus-visible { color: var(--accent); }
     .rules > li { scroll-margin-top: 1rem; }
-    .rules .why { grid-column: 2; margin: .9rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--border); font-size: .9rem; color: var(--muted); }
+    .rules .why { grid-column: 2; margin: .9rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--learn); font-size: .9rem; color: var(--muted); }
     .rules .why p { margin: 0; }
-    .rules .why .lab { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .2rem; }
+    .rules .why .lab { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--learn); margin-bottom: .2rem; }
     .box { margin: 1.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); max-width: none; }
     .box .gl { margin: 0 0 .5rem; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
     .box ul { margin: 0; padding-left: 1.2rem; } .box li + li { margin-top: .35rem; }
@@ -155,7 +155,7 @@
     .box pre.prompt { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .85rem; margin: .6rem 0; }
     .box .btn.copy { font-size: .85rem; padding: .35rem .7rem; color: var(--accent); }
     .rules .kind { margin: 0 0 .45rem; font-size: .85rem; color: var(--muted); }
-    .rules .kind span { display: inline-block; margin-right: .4rem; padding: .05rem .5rem; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border)); border-radius: 999px; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--accent); }
+    .rules .kind span { display: inline-block; margin-right: .4rem; padding: .05rem .5rem; border: 1px solid color-mix(in srgb, var(--learn) 45%, var(--border)); border-radius: 999px; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--learn); }
     .changelog { margin: 3rem 0 0; font-size: .85rem; color: var(--muted); max-width: none; }
     .changelog span + span::before { content: "·"; margin: 0 .6rem; }
     @media (min-width: 52rem) {
