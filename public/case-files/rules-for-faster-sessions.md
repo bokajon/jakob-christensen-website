@@ -48,7 +48,7 @@ CLAUDE.md or AGENTS.md is the file your agent reads at the start of every sessio
 
    Why: A question that waits for you stops the session. My reply time was about half of all session time, so every question that can be avoided or bundled saves a wait.
 
-   Skill: [/cold-case](https://jakobchristensen.com/skills/cold-case/) collects the open questions of all your sessions into one pass. A skill is an instruction file your agent follows when you type its name.
+   Or use the [/cold-case](https://jakobchristensen.com/skills/cold-case/) skill: it collects the open questions of all your sessions into one pass. A skill is an instruction file your agent follows when you type its name.
 
 2. **Write a brief that needs no follow-up.** Give the agent a brief (your description of the task) it can finish without follow-up questions.
 

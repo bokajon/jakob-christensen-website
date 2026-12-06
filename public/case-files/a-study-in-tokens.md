@@ -24,7 +24,7 @@ Cost: the seven rules come to about 350 tokens (1,387 characters). Like every li
 
    Why: A handoff file is a short summary of the state, written so a fresh session can continue. You see the context size with /context in Claude Code, or in the status line, the bar at the bottom. Every request re-reads the whole conversation, so the longer it gets, the more each request costs.
 
-   Skill: [/fresh](https://jakobchristensen.com/skills/fresh/) notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's fantastic [/handoff](https://www.aihero.dev/skills-handoff) skill.
+   Or use the [/fresh](https://jakobchristensen.com/skills/fresh/) skill: it notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's fantastic [/handoff](https://www.aihero.dev/skills-handoff) skill.
 
 2. **Keep long output out of the conversation.** Run only the tests that cover the changed files (for example `vitest related --run <files>`), and the project's full test and lint run before merging. Write long output to a log file and read only the relevant lines, not the whole file.
 
@@ -34,13 +34,13 @@ Cost: the seven rules come to about 350 tokens (1,387 characters). Like every li
 
    Why: A screenshot is large and stays in the conversation. Once too many pile up, Claude Code drops the oldest ones, and the next request processes the conversation anew from that point instead of reading it from the cache.
 
-   Skill: [/measure-ui](https://jakobchristensen.com/skills/measure-ui/) checks a page's layout with measured element sizes and positions instead of screenshots.
+   Or use the [/measure-ui](https://jakobchristensen.com/skills/measure-ui/) skill: it checks a page's layout with measured element sizes and positions instead of screenshots.
 
 4. **Give every helper the cheapest model that does the job.** When you start a helper agent, set its model explicitly: Haiku (small) for search and reading, Sonnet (mid-size) at medium effort for building from a clear brief, the largest model only for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context.
 
    Why: A helper agent is a second agent the main one starts for a side job. Haiku, Sonnet and Opus are Claude models, from small to large. Effort is a setting for how long the model thinks before it answers. Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 12 % of my usage.
 
-   Skill: [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/) decides whether a helper is worth starting and picks the cheapest model that does its job.
+   Or use the [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/) skill: it decides whether a helper is worth starting and picks the cheapest model that does its job.
 
 5. **Search first, then call helpers.** Search yourself first. Start helpers only for what your search did not find, and have them report paths and line numbers.
 
@@ -54,7 +54,7 @@ Cost: the seven rules come to about 350 tokens (1,387 characters). Like every li
 
    Why: A worktree is a second folder for the same project (repository), on its own branch. Two sessions working in the same folder can overwrite each other's changes, and repairing that costs extra requests.
 
-   Skill: [/lanes](https://jakobchristensen.com/skills/lanes/) gives each parallel session its own worktree and branch.
+   Or use the [/lanes](https://jakobchristensen.com/skills/lanes/) skill: it gives each parallel session its own worktree and branch.
 
 ## Habits for you (an agent cannot do these)
 
@@ -70,7 +70,7 @@ Cost: the seven rules come to about 350 tokens (1,387 characters). Like every li
 
    Why: On a subscription the cache of the main conversation expires after one hour, so after a longer pause the whole context is written again. Such requests made up 4.5 % of usage.
 
-   Skill: [/fresh](https://jakobchristensen.com/skills/fresh/) also resumes work from a handoff file after a long pause.
+   The [/fresh](https://jakobchristensen.com/skills/fresh/) skill also resumes work from a handoff file after a long pause.
 
 4. **Compact while the cache is still valid.** Compact (summarise the conversation) at natural breaks while the cache is still valid, never right after a long pause. Use /rewind to drop a dead end, /clear for an empty conversation.
 

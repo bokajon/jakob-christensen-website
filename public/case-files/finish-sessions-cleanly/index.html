@@ -186,34 +186,34 @@
 
     <figure class="figbox">
       <p class="figt">Four questions to ask before you close a chat</p>
-      <p class="figs">You can ask your agent each of them in plain words. For each there is also a skill, a ready-made instruction file your agent follows when you type its name, that does the asking for you.</p>
+      <p class="figs">You can ask your agent each of them in plain words. I don't ask any more: I type a skill instead, a ready-made instruction file my agent follows when I type its name. Each card names the one I use. They are free: download one from its page, drag it into your agent's chat and write "Install this skill."</p>
       <div class="fixes">
         <section class="fix">
           <h3><span class="n">1</span>Committed?</h3>
           <p>A commit is a saved snapshot of your changes in git, the tool that keeps the project's history. Until then, the changes are only files on disk.</p>
           <p class="ask">Ask: "Is anything still not committed?"</p>
           <p>Ask in the chat that did the work, because a chat in another folder cannot see its changes.</p>
-          <p class="skill"><a href="/skills/stamped/">/stamped</a></p>
+          <p class="skill">Or use the <a href="/skills/stamped/">/stamped</a> skill: it checks that nothing is left uncommitted, then puts a ✓ on the finished chat. <a href="/skills/stamped/">Get it here</a>.</p>
         </section>
         <section class="fix">
           <h3><span class="n">2</span>Merged into main?</h3>
           <p>Agents usually work on a branch, a separate line of changes, so they do not get in each other's way. Merging brings that branch back into main, the project's main line (also called the default branch).</p>
           <p class="ask">Ask: "Is all of this work in main?"</p>
           <p>If not, have the agent merge it before it deletes its extra work folder (a worktree).</p>
-          <p class="skill"><a href="/skills/lanes/">/lanes</a></p>
+          <p class="skill">Or use the <a href="/skills/lanes/">/lanes</a> skill: it gives each parallel session its own worktree and branch, so they do not overwrite each other's work. <a href="/skills/lanes/">Get it here</a>.</p>
         </section>
         <section class="fix">
           <h3><span class="n">3</span>Pushed?</h3>
           <p>Pushing sends your commits to the remote, the copy on a server such as GitHub. Until then they exist on your computer only.</p>
           <p class="ask">Ask: "Is anything saved only on my computer?"</p>
-          <p class="skill"><a href="/skills/strays/">/strays</a></p>
+          <p class="skill">Or use the <a href="/skills/strays/">/strays</a> skill: it finds commits you never pushed and pushes them after your OK. <a href="/skills/strays/">Get it here</a>.</p>
         </section>
         <section class="fix">
           <h3><span class="n">4</span>Nothing waiting?</h3>
           <p>No open question, no command still running in the background, no folder left behind.</p>
           <p class="ask">Ask: "Are you still waiting for me or for a running job?"</p>
           <p>In a list of chats, one that waits for your answer looks just like one that is finished.</p>
-          <p class="skill"><a href="/skills/am-i-done/">/am-i-done</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/tidy-sessions/">/tidy-sessions</a>, <a href="/skills/attic/">/attic</a></p>
+          <p class="skill">Or use the <a href="/skills/am-i-done/">/am-i-done</a> skill: it checks whether the whole task is finished before you close the chat. <a href="/skills/am-i-done/">Get it here</a>. For tidying up afterwards there are <a href="/skills/fresh/">/fresh</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/tidy-sessions/">/tidy-sessions</a> and <a href="/skills/attic/">/attic</a>.</p>
         </section>
       </div>
     </figure>
@@ -306,7 +306,7 @@
         <div class="what">
           <h3 class="t">Ask before you close</h3>
           <p class="r">Before you close a chat, run /am-i-done.</p>
-          <p class="skill">Skill: <a href="/skills/am-i-done/">/am-i-done</a> checks whether the whole task is finished and lists what is still open.</p>
+          <p class="skill">Or use the <a href="/skills/am-i-done/">/am-i-done</a> skill: it checks whether the whole task is finished and lists what is still open.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>Closing a chat takes its open points out of sight, and asking before you close is cheaper than finding them later.</p></div>
       </li>
@@ -314,7 +314,7 @@
         <div class="what">
           <h3 class="t">Push regularly</h3>
           <p class="r">Push your local commits regularly, for example with /strays.</p>
-          <p class="skill">Skill: <a href="/skills/strays/">/strays</a> finds work that is only on your computer and pushes it safely.</p>
+          <p class="skill">Or use the <a href="/skills/strays/">/strays</a> skill: it finds work that is only on your computer and pushes it safely.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>A commit that was never pushed exists on one machine only. If that machine breaks, the work is gone with it.</p></div>
       </li>

@@ -12,15 +12,15 @@ Rule of thumb: **Done means committed, merged, pushed and nothing waiting.** All
 
 **Four questions to ask before you close a chat**
 
-You can ask your agent each of them in plain words. For each there is also a skill, a ready-made instruction file your agent follows when you type its name, that does the asking for you.
+You can ask your agent each of them in plain words. I don't ask any more: I type a skill instead, a ready-made instruction file my agent follows when I type its name. Each card names the one I use. They are free: download one from its page, drag it into your agent's chat and write "Install this skill."
 
-**1. Committed?** A commit is a saved snapshot of your changes in git, the tool that keeps the project's history. Until then, the changes are only files on disk. Ask: "Is anything still not committed?" Ask in the chat that did the work, because a chat in another folder cannot see its changes. Skills: [/stamped](https://jakobchristensen.com/skills/stamped/)
+**1. Committed?** A commit is a saved snapshot of your changes in git, the tool that keeps the project's history. Until then, the changes are only files on disk. Ask: "Is anything still not committed?" Ask in the chat that did the work, because a chat in another folder cannot see its changes. Or use the [/stamped](https://jakobchristensen.com/skills/stamped/) skill: it checks that nothing is left uncommitted, then puts a ✓ on the finished chat. [Get it here](https://jakobchristensen.com/skills/stamped/).
 
-**2. Merged into main?** Agents usually work on a branch, a separate line of changes, so they do not get in each other's way. Merging brings that branch back into main, the project's main line (also called the default branch). Ask: "Is all of this work in main?" If not, have the agent merge it before it deletes its extra work folder (a worktree). Skills: [/lanes](https://jakobchristensen.com/skills/lanes/)
+**2. Merged into main?** Agents usually work on a branch, a separate line of changes, so they do not get in each other's way. Merging brings that branch back into main, the project's main line (also called the default branch). Ask: "Is all of this work in main?" If not, have the agent merge it before it deletes its extra work folder (a worktree). Or use the [/lanes](https://jakobchristensen.com/skills/lanes/) skill: it gives each parallel session its own worktree and branch, so they do not overwrite each other's work. [Get it here](https://jakobchristensen.com/skills/lanes/).
 
-**3. Pushed?** Pushing sends your commits to the remote, the copy on a server such as GitHub. Until then they exist on your computer only. Ask: "Is anything saved only on my computer?" Skills: [/strays](https://jakobchristensen.com/skills/strays/)
+**3. Pushed?** Pushing sends your commits to the remote, the copy on a server such as GitHub. Until then they exist on your computer only. Ask: "Is anything saved only on my computer?" Or use the [/strays](https://jakobchristensen.com/skills/strays/) skill: it finds commits you never pushed and pushes them after your OK. [Get it here](https://jakobchristensen.com/skills/strays/).
 
-**4. Nothing waiting?** No open question, no command still running in the background, no folder left behind. Ask: "Are you still waiting for me or for a running job?" In a list of chats, one that waits for your answer looks just like one that is finished. Skills: [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/), [/attic](https://jakobchristensen.com/skills/attic/)
+**4. Nothing waiting?** No open question, no command still running in the background, no folder left behind. Ask: "Are you still waiting for me or for a running job?" In a list of chats, one that waits for your answer looks just like one that is finished. Or use the [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) skill: it checks whether the whole task is finished before you close the chat. [Get it here](https://jakobchristensen.com/skills/am-i-done/). For tidying up afterwards there are [/fresh](https://jakobchristensen.com/skills/fresh/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/) and [/attic](https://jakobchristensen.com/skills/attic/).
 
 **Key numbers**
 
@@ -88,13 +88,13 @@ I tested this prompt in a practice repository. The result is under Claims checke
 
    Why: Closing a chat takes its open points out of sight, and asking before you close is cheaper than finding them later.
 
-   Skill: [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) checks whether the whole task is finished and lists what is still open.
+   Or use the [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) skill: it checks whether the whole task is finished and lists what is still open.
 
 2. **Push regularly.** Push your local commits regularly, for example with /strays.
 
    Why: A commit that was never pushed exists on one machine only. If that machine breaks, the work is gone with it.
 
-   Skill: [/strays](https://jakobchristensen.com/skills/strays/) finds work that is only on your computer and pushes it safely.
+   Or use the [/strays](https://jakobchristensen.com/skills/strays/) skill: it finds work that is only on your computer and pushes it safely.
 
 3. **Let a hook catch a false "done".** Ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs.
 
