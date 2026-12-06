@@ -216,6 +216,8 @@
     .group > .skills { margin: -0.55rem 0 0; padding-bottom: 1.85rem; transition: opacity 0.2s ease; }
     .group:last-of-type > .skills { padding-bottom: calc(var(--pad) + 0.3rem); }
     .group[open] > .skills { animation: group-in 0.3s ease; }
+    /* The legend closes the list from below, right-aligned, and takes over the gap that the list kept before. */
+    .group > .skills:has(+ .fav-legend) { padding-bottom: 0.7rem; }
     .group.is-closing > .skills, .group.is-closing > .fav-legend { opacity: 0; }
     @keyframes group-in { from { opacity: 0; transform: translateY(-4px); } }
     /* One row per skill. The whole row opens it, the pill downloads it. */
@@ -228,23 +230,18 @@
     .skill-head:hover { background: var(--hover); }
     .skill-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
     .skills h4 { margin: 0 auto 0 0; font-family: var(--f-names); font-size: 0.95rem; font-weight: var(--w-names); line-height: 1.5; white-space: nowrap; }
-    /* Drawn, not a "▸" glyph: a glyph sits off the middle of its box and jumps up when it turns. */
-    .skills h4::before { content: ""; display: inline-block; width: 0.375rem; height: 0.375rem; margin: 0 0.475rem 0 0.25rem; vertical-align: middle; position: relative; top: -0.055em; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); color: var(--muted); opacity: 0.7; transition: transform 0.15s, color 0.15s, opacity 0.15s; }
-    /* Rows are grey at rest. Yellow marks the row under the pointer and the open one. */
-    .skill-head:hover h4::before, .skill-head:focus-visible h4::before, .skills details[open]:not(.is-closing) h4::before { color: var(--accent); opacity: 1; }
-    .skills details[open]:not(.is-closing) h4::before { transform: rotate(90deg); }
     /* Jakob's favorites: one mark in front of every name, grey, gold for Jakob's favorites, dot = any agent, star = Claude Code Desktop, explained once at the foot of the card (Jakob, 2026-12-01). */
     .fav { display: inline-block; width: 0.4125rem; height: 0.4125rem; margin-left: 0.45rem; vertical-align: middle; position: relative; top: -0.055em; background: var(--accent); }
     .fav-dot { border-radius: 50%; }
     .fav-diamond { width: 0.75rem; height: 0.75rem; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
-    .fav-legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.15rem 1.1rem; margin: 0 0 1.2rem; transition: opacity 0.2s ease; font-size: 0.77rem; line-height: 1.4; color: color-mix(in srgb, var(--muted) 75%, transparent); }
+    .fav-legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.15rem 1.1rem; margin: 0 0 1.85rem; transition: opacity 0.2s ease; font-size: 0.77rem; line-height: 1.4; color: color-mix(in srgb, var(--muted) 75%, transparent); }
     .fav-off { background: color-mix(in srgb, var(--muted) 60%, transparent); }
     .skills h4 .fav { margin: 0 0.45rem 0 0; }
     .skills h4 .fav-dot { margin: 0 calc(0.45rem + 0.16875rem) 0 0.16875rem; }
     .fav-legend .fav { margin: 0 0.35rem 0 0; }
     .fav-legend .fav-dot { margin: 0 0.35rem 0 0.16875rem; }
     .fav-legend .fav-dot + .fav-diamond { margin-left: 0; }
-    .skill-sum { flex-basis: 100%; margin-left: 1.1rem; font-size: 0.9rem; line-height: 1.45; color: var(--muted); }
+    .skill-sum { flex-basis: 100%; margin-left: 0; font-size: 0.9rem; line-height: 1.45; color: var(--muted); }
     @media (min-width: 40rem) {
       .skill-head { display: grid; grid-template-columns: 11.25rem 5.5rem minmax(0, 1fr); gap: 0; align-items: baseline; padding-block: 0.675rem; }
       .skills h4 { margin: 0; }
@@ -261,11 +258,10 @@
       .group-cases .skills h4 { white-space: nowrap; }
     }
     .group-cases .case-link { text-decoration: none; color: inherit; }
-    .group-cases .case-link h4::before { display: none; }
     .group-cases .case-link h4 { transition: color 0.15s; }
     .group-cases .case-link:hover h4, .group-cases .case-link:focus-visible h4 { color: var(--accent); }
     .group-cases .case-link .skill-sum { margin-left: 0; }
-    .skill-desc { margin: 0.6rem 0.65rem 0 1.75rem; color: var(--muted); }
+    .skill-desc { margin: 0.6rem 0.65rem 0 0.65rem; color: var(--muted); }
     .skill-head + .skill-desc { margin-top: 0.35rem; }
     .skill-desc strong { font-weight: 400; color: var(--fg); }
     .download { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.62rem 0.3rem 0.5rem; border: 1px solid transparent; border-radius: 999px; color: var(--muted); line-height: 1; text-decoration: none; transition: color 0.15s, border-color 0.15s, background-color 0.15s; }
@@ -311,7 +307,7 @@
       .card.card-main h2 { font-size: 1.45rem; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .card, .link, .link::after, .theme-toggle, .download, .skill-head, .skills details, .skills h4::before, .skill-group, .group-sign::before, .group-sign::after, .group > .skills { transition: none; }
+      .card, .link, .link::after, .theme-toggle, .download, .skill-head, .skills details, .skill-group, .group-sign::before, .group-sign::after, .group > .skills { transition: none; }
       .group[open] > .skills { animation: none; }
       a.card:hover, a.card:focus-visible { transform: none; }
     }
@@ -402,7 +398,6 @@
             <h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="11" width="3" height="6" rx="1.5"/><rect x="18.5" y="11" width="3" height="6" rx="1.5"/><path d="M20 17c0 2-2 3-5 3"/><circle cx="13.5" cy="20" r="1.5"/></svg><span class="group-text"><span>Handlers</span></span></h3>
             <span class="group-meta"><span class="crew-zip"><span>Hire the whole crew</span><a class="download pack-dl" href="agent-skills/crew-handlers.zip" download="crew-handlers.zip" aria-label="Download crew ZIP" title="Download crew ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a></span><span class="group-count"></span><span class="group-sign" aria-hidden="true"></span></span>
           </summary>
-          <p class="fav-legend"><span><span class="fav fav-dot fav-off" aria-hidden="true"></span>for any coding agent</span><span><span class="fav fav-diamond fav-off" aria-hidden="true"></span>for Claude Code Desktop</span><span><span class="fav fav-dot" aria-hidden="true"></span><span class="fav fav-diamond" aria-hidden="true"></span>Jakob's favorites</span></p>
           <ul class="skills">
             <li>
               <details>
@@ -496,13 +491,13 @@
               </details>
             </li>
           </ul>
+          <p class="fav-legend"><span><span class="fav fav-dot fav-off" aria-hidden="true"></span>for any coding agent</span><span><span class="fav fav-diamond fav-off" aria-hidden="true"></span>for Claude Code Desktop</span><span><span class="fav fav-dot" aria-hidden="true"></span><span class="fav fav-diamond" aria-hidden="true"></span>Jakob's favorites</span></p>
           </details>
           <details class="group">
           <summary class="group-head">
             <h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20a2.4 2.4 0 0 1 0-3.4l7.2-7.2a2.4 2.4 0 0 1 3.4 3.4l-7.2 7.2A2.4 2.4 0 0 1 4 20Z"/><path d="m14 10 3-3 3-2c1.5-1 1-2.5-.5-2.5"/><circle cx="5.8" cy="18.2" r=".5"/></svg><span class="group-text"><span>Fixers</span></span></h3>
             <span class="group-meta"><span class="crew-zip"><span>Hire the whole crew</span><a class="download pack-dl" href="agent-skills/crew-fixers.zip" download="crew-fixers.zip" aria-label="Download crew ZIP" title="Download crew ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a></span><span class="group-count"></span><span class="group-sign" aria-hidden="true"></span></span>
           </summary>
-          <p class="fav-legend"><span><span class="fav fav-dot fav-off" aria-hidden="true"></span>for any coding agent</span><span><span class="fav fav-diamond fav-off" aria-hidden="true"></span>for Claude Code Desktop</span><span><span class="fav fav-dot" aria-hidden="true"></span><span class="fav fav-diamond" aria-hidden="true"></span>Jakob's favorites</span></p>
           <ul class="skills">
             <li>
               <details>
@@ -557,13 +552,13 @@
               </details>
             </li>
           </ul>
+          <p class="fav-legend"><span><span class="fav fav-dot fav-off" aria-hidden="true"></span>for any coding agent</span><span><span class="fav fav-diamond fav-off" aria-hidden="true"></span>for Claude Code Desktop</span><span><span class="fav fav-dot" aria-hidden="true"></span><span class="fav fav-diamond" aria-hidden="true"></span>Jakob's favorites</span></p>
           </details>
           <details class="group">
           <summary class="group-head">
             <h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 11V3.5a1.5 1.5 0 0 1 3 0V11M7 14l-2 7h14l-2-7M7 14l.6-2a1.5 1.5 0 0 1 1.4-1h6a1.5 1.5 0 0 1 1.4 1l.6 2H7ZM9 21l.7-3M12 21v-3M15 21l-.7-3"/></svg><span class="group-text"><span>Cleaners</span></span></h3>
             <span class="group-meta"><span class="crew-zip"><span>Hire the whole crew</span><a class="download pack-dl" href="agent-skills/crew-cleaners.zip" download="crew-cleaners.zip" aria-label="Download crew ZIP" title="Download crew ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a></span><span class="group-count"></span><span class="group-sign" aria-hidden="true"></span></span>
           </summary>
-          <p class="fav-legend"><span><span class="fav fav-dot fav-off" aria-hidden="true"></span>for any coding agent</span><span><span class="fav fav-diamond fav-off" aria-hidden="true"></span>for Claude Code Desktop</span><span><span class="fav fav-dot" aria-hidden="true"></span><span class="fav fav-diamond" aria-hidden="true"></span>Jakob's favorites</span></p>
           <ul class="skills">
             <li>
               <details>
@@ -658,13 +653,13 @@
               </details>
             </li>
           </ul>
+          <p class="fav-legend"><span><span class="fav fav-dot fav-off" aria-hidden="true"></span>for any coding agent</span><span><span class="fav fav-diamond fav-off" aria-hidden="true"></span>for Claude Code Desktop</span><span><span class="fav fav-dot" aria-hidden="true"></span><span class="fav fav-diamond" aria-hidden="true"></span>Jakob's favorites</span></p>
           </details>
           <details class="group">
           <summary class="group-head">
             <h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l5.5 5.5a1.5 1.5 0 0 0 2-2L17 13M6 9a4 4 0 0 1 4-4"/></svg><span class="group-text"><span>Detectives</span></span></h3>
             <span class="group-meta"><span class="crew-zip"><span>Hire the whole crew</span><a class="download pack-dl" href="agent-skills/crew-detectives.zip" download="crew-detectives.zip" aria-label="Download crew ZIP" title="Download crew ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a></span><span class="group-count"></span><span class="group-sign" aria-hidden="true"></span></span>
           </summary>
-          <p class="fav-legend"><span><span class="fav fav-dot fav-off" aria-hidden="true"></span>for any coding agent</span><span><span class="fav fav-diamond fav-off" aria-hidden="true"></span>for Claude Code Desktop</span><span><span class="fav fav-dot" aria-hidden="true"></span><span class="fav fav-diamond" aria-hidden="true"></span>Jakob's favorites</span></p>
           <ul class="skills">
             <li>
               <details>
@@ -771,6 +766,7 @@
               </details>
             </li>
           </ul>
+          <p class="fav-legend"><span><span class="fav fav-dot fav-off" aria-hidden="true"></span>for any coding agent</span><span><span class="fav fav-diamond fav-off" aria-hidden="true"></span>for Claude Code Desktop</span><span><span class="fav fav-dot" aria-hidden="true"></span><span class="fav fav-diamond" aria-hidden="true"></span>Jakob's favorites</span></p>
           </details>
           <div class="kits">
             <p class="kits-label">The skills for each stage, bundled as kits:</p>
