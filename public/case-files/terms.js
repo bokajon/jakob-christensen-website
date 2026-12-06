@@ -34,7 +34,7 @@
     "script": "A script is a short program, usually a plain text file, that does one fixed job when you start it."
   }/*TERMS-END*/;
 
-  var OPEN_MS = 400, NEST_OPEN_MS = 250, CLOSE_MS = 120, NEST_CLOSE_MS = 250, GAP = 8, EDGE = 8;
+  var OPEN_MS = 400, NEST_OPEN_MS = 250, CLOSE_MS = 200, NEST_CLOSE_MS = 400, GAP = 8, EDGE = 8, SLACK = 14;
 
   var css = document.createElement("style");
   css.textContent =
@@ -43,6 +43,7 @@
     ".term:focus-visible { outline: 1px solid var(--learn, #7fb9cc); outline-offset: 2px; }" +
     ".term-tip { position: absolute; z-index: 50; left: 0; top: 0; width: max-content; max-width: min(22rem, calc(100vw - " + (2 * EDGE) + "px)); padding: .55rem .75rem; background: #262321; color: var(--soft); border: 1px solid #3d3936; border-top: 2px solid var(--learn, #7fb9cc); border-radius: .5rem; box-shadow: 0 .4rem 1.2rem rgba(0,0,0,.5); font-family: \"Figtree\", system-ui, -apple-system, \"Segoe UI\", sans-serif; font-size: .9rem; font-weight: 400; font-style: normal; line-height: 1.45; letter-spacing: 0; text-transform: none; text-align: left; text-wrap: wrap; visibility: hidden; }" +
     ".term-tip.show { visibility: visible; }" +
+    ".term-tip::before { content: \"\"; position: absolute; inset: -" + SLACK + "px; z-index: -1; }" + /* invisible margin: the pointer may stray a little outside the card */
     "@media print { .term { text-decoration: none; } .term-tip { display: none; } }";
   document.head.appendChild(css);
 
