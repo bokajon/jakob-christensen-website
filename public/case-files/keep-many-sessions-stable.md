@@ -2,7 +2,7 @@
 
 Jakob Christensen · 2026-11-29
 
-Running many agent sessions at once kept crashing my Claude app, and the cause was the programs they left running, not the sessions. These 8 rules stop the leftovers, so you can work side by side.
+My Claude app kept crashing whenever I ran many agent sessions side by side. The problem was not the sessions but the programs they left running. These 8 rules clean up those leftovers.
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/)
 
