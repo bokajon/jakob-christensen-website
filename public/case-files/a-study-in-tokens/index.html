@@ -48,6 +48,7 @@
     .dl .btn.quiet:hover, .dl .btn.quiet:focus-visible { color:var(--fg); border-color:var(--muted); }
     .open li + li { margin-top: .35rem; }
     footer { max-width:52rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size:.9rem; text-align:right; }
+    .tldr { font-size: 1.05rem; line-height: 1.5; margin: 0 0 1rem; }
     .skills { font-size: .9rem; margin: 0 0 1.75rem; }
     .byline { color:var(--muted); font-size:.9rem; margin:0 0 1.25rem; } .byline .sep { margin:0 .5rem; }
     .crumb a, .crumb a.cases { color:var(--muted); } .crumb a:hover, .crumb a:focus-visible { color:var(--accent); }
@@ -176,6 +177,7 @@
     <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><span aria-current="page">#001</span><span class="casename">A Study in Tokens</span><a href="/case-files/rules-for-faster-sessions/" title="Case #002: A Scandal in Slow Motion">#002</a><a href="/case-files/finish-sessions-cleanly/" title="Case #003: His Last Commit">#003</a><a href="/case-files/keep-many-sessions-stable/" title="Case #004: The Sign of the Four Sessions">#004</a></span></span></p>
     <h1>7 Rules + 7 Habits to reduce Agent Usage</h1>
     <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-11-27">2026-11-27</time></p>
+    <p class="tldr">Agent usage runs out fast because every request re-reads the whole conversation. Here are 7 rules for your agent and 7 habits for you that cut it, each with the numbers behind it.</p>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/cheap-agents/">/cheap-agents</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/lanes/">/lanes</a>, <a href="/skills/measure-ui/">/measure-ui</a>, <a href="/skills/lie-detector/">/lie-detector</a>, <a href="/skills/blindfold/">/blindfold</a></p>
 
     <p class="lede">Coding <span class="term" data-term="agent">agents</span> use up a <span class="term" data-term="usage-limit">subscription limit</span> fast. To see where mine went, I had a script read every Claude Code session on my computer from 7 October to 1 December 2026, 2,649 of them.</p>
