@@ -1,0 +1,176 @@
+// Turns the published skills of the website into a Claude Code plugin marketplace repo.
+// Run from the repo root: node tools/build_marketplace.mjs [--out <dir>]   (default D:/Projects/agent-skills)
+// node tools/build_marketplace.mjs --check  changes nothing, lists differences, exit 1 if the output differs from a build.
+// A skill is published when public/agent-skills/<name>/SKILL.md exists and public/index.html has a skill card for it
+// (the same card pattern as tools/build_skill_pages.mjs, so "card is-soon" blocks never count).
+// Output: .claude-plugin/marketplace.json, plugins/<name>/.claude-plugin/plugin.json, plugins/<name>/skills/<name>/ (byte copy),
+// README.md and LICENSE. No version field anywhere, so the commit SHA is the version.
+import fs from "node:fs";
+import path from "node:path";
+
+const args = process.argv.slice(2);
+const CHECK = args.includes("--check");
+const oi = args.indexOf("--out");
+const OUT = path.resolve(oi >= 0 && args[oi + 1] ? args[oi + 1] : "D:/Projects/agent-skills");
+const root = process.cwd();
+const ORIGIN = "https://jakobchristensen.com";
+const MARKET = "jakob-christensen";
+
+const unesc = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+const strip = (s) => unesc(s.replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
+const json = (o) => Buffer.from(JSON.stringify(o, null, 2) + "\n");
+
+const home = fs.readFileSync(path.join(root, "public", "index.html"), "utf8");
+const cardRe = /<li>\s*<details>\s*<summary class="skill-head">\s*<h4>(?:<span class="fav [^>]*><\/span>)?\/([a-z0-9-]+)<\/h4>\s*<a class="download" href="([^"]+)"[\s\S]*?<span class="skill-sum">([\s\S]*?)<\/span>\s*<\/summary>/g;
+const cards = new Map();
+for (let m; (m = cardRe.exec(home)); ) cards.set(m[1], strip(m[3].replace(/<span class="crew-pill">[^<]*<\/span>/, "")));
+
+const srcRoot = path.join(root, "public", "agent-skills");
+const names = [...cards.keys()].filter((n) => fs.existsSync(path.join(srcRoot, n, "SKILL.md"))).sort();
+if (!names.length) throw new Error("no published skills found");
+
+function listFiles(dir, base = "") {
+  const res = [];
+  for (const e of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) {
+    const rel = base ? base + "/" + e.name : e.name;
+    if (e.isDirectory()) res.push(...listFiles(path.join(dir, e.name), rel));
+    else res.push(rel);
+  }
+  return res;
+}
+function frontDesc(name) {
+  const t = fs.readFileSync(path.join(srcRoot, name, "SKILL.md"), "utf8").replace(/\r\n/g, "\n");
+  const d = t.match(/^description:\s*(.+)$/m);
+  if (!d) throw new Error(`no description in ${name}/SKILL.md`);
+  return d[1].trim().replace(/^["']|["']$/g, "");
+}
+
+// Expected output: relative path (forward slashes) -> Buffer
+const exp = new Map();
+exp.set(".claude-plugin/marketplace.json", json({
+  name: MARKET,
+  owner: { name: "Jakob Christensen", url: ORIGIN },
+  description: "Free skills for coding agents by Jakob Christensen, one plugin per skill.",
+  plugins: names.map((n) => ({ name: n, source: `./plugins/${n}`, description: frontDesc(n), homepage: `${ORIGIN}/skills/${n}/` })),
+}));
+for (const n of names) {
+  exp.set(`plugins/${n}/.claude-plugin/plugin.json`, json({
+    name: n,
+    description: frontDesc(n),
+    author: { name: "Jakob Christensen", url: ORIGIN },
+    homepage: `${ORIGIN}/skills/${n}/`,
+    license: "MIT",
+  }));
+  for (const f of listFiles(path.join(srcRoot, n))) exp.set(`plugins/${n}/skills/${n}/${f}`, fs.readFileSync(path.join(srcRoot, n, f)));
+}
+const rows = names.map((n) => `| \`${n}\` | ${cards.get(n).replace(/\|/g, "\\|")} |`).join("\n");
+exp.set("README.md", Buffer.from(`# Agent skills by Jakob Christensen
+
+This repo is a Claude Code plugin marketplace with ${names.length} free skills for coding agents. Each skill is its own plugin, so you install only the ones you want. The repo is generated from the skill files published on ${ORIGIN}, so please do not edit it by hand.
+
+## Install
+
+Add the marketplace once:
+
+\`\`\`
+/plugin marketplace add bokajon/agent-skills
+\`\`\`
+
+Then install a skill by name:
+
+\`\`\`
+/plugin install <skill>@${MARKET}
+\`\`\`
+
+## Skills
+
+| Skill | What it does |
+| --- | --- |
+${rows}
+
+More about each skill, with examples, is on ${ORIGIN}.
+
+## License
+
+All skills are MIT licensed.
+`));
+// Keeps LF in every checkout (skill files are byte copies, so git must not convert them on Windows).
+exp.set(".gitattributes", Buffer.from("* -text\n"));
+const licFile =path.join(OUT, "LICENSE");
+const oldLic = fs.existsSync(licFile) ? fs.readFileSync(licFile, "utf8").match(/Copyright \(c\) (\d{4})/) : null;
+const year = oldLic ? oldLic[1] : String(new Date().getFullYear());
+exp.set("LICENSE", Buffer.from(`MIT License
+
+Copyright (c) ${year} Jakob Christensen
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+`));
+
+console.log(`${names.length} skills: ${names.join(", ")}`);
+
+function actualFiles() {
+  const res = [];
+  const walk = (dir, base) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (!base && e.name === ".git") continue;
+      const rel = base ? base + "/" + e.name : e.name;
+      if (e.isDirectory()) walk(path.join(dir, e.name), rel);
+      else res.push(rel);
+    }
+  };
+  walk(OUT, "");
+  return res.sort();
+}
+
+if (CHECK) {
+  if (!fs.existsSync(OUT)) {
+    console.warn(`warning: output folder ${OUT} does not exist, nothing to check`);
+    process.exit(0);
+  }
+  const act = new Set(actualFiles());
+  const diffs = [];
+  for (const [rel, buf] of exp) {
+    if (!act.has(rel)) diffs.push(`missing: ${rel}`);
+    else if (!fs.readFileSync(path.join(OUT, rel)).equals(buf)) diffs.push(`different: ${rel}`);
+  }
+  for (const rel of act) if (!exp.has(rel)) diffs.push(`extra: ${rel}`);
+  if (diffs.length) {
+    console.error(`${OUT} differs from a build:\n` + diffs.join("\n"));
+    process.exit(1);
+  }
+  console.log(`${OUT} matches a build`);
+  process.exit(0);
+}
+
+fs.mkdirSync(OUT, { recursive: true });
+if (fs.existsSync(path.join(OUT, "plugins"))) {
+  for (const rel of actualFiles()) if (rel.startsWith("plugins/") && !exp.has(rel)) fs.rmSync(path.join(OUT, rel));
+  const prune = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) if (e.isDirectory()) prune(path.join(dir, e.name));
+    if (dir !== OUT && !fs.readdirSync(dir).length) fs.rmdirSync(dir);
+  };
+  prune(path.join(OUT, "plugins"));
+}
+for (const [rel, buf] of exp) {
+  const f = path.join(OUT, rel);
+  if (fs.existsSync(f) && fs.readFileSync(f).equals(buf)) continue;
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, buf);
+}
+console.log(`built ${exp.size} files in ${OUT}`);
