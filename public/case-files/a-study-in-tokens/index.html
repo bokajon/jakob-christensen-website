@@ -176,7 +176,7 @@
     <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-11-27">2026-11-27</time></p>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/cheap-agents/">/cheap-agents</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/lanes/">/lanes</a>, <a href="/skills/measure-ui/">/measure-ui</a>, <a href="/skills/lie-detector/">/lie-detector</a>, <a href="/skills/blindfold/">/blindfold</a></p>
 
-    <p class="lede">Coding agents use up a subscription limit fast. To see where mine went, I had a script read every Claude Code session (one conversation with the agent) on my computer from 7 October to 1 December 2026, 2,649 of them. These 7 rules and 7 habits are what I took from the results. By usage I mean how much of the limit a conversation eats up, estimated at API prices. The numbers show where my usage went, not what a rule would save (more under What this does not show). Under several rules you will find a skill, a file of instructions the agent follows when a task fits, for example /fresh.</p>
+    <p class="lede">Coding agents use up a subscription limit fast. To see where mine went, I had a script read every Claude Code session (one conversation with the agent) on my computer from 7 October to 1 December 2026, 2,649 of them. These 7 rules and 7 habits are what I took from the results. By usage I mean how much of the limit a conversation eats up, estimated at API prices. Under several rules you will find a skill, a file of instructions the agent follows when a task fits, for example /fresh.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Usage ≈ number of requests × average conversation length<small>because every request re-reads the whole conversation.</small></p>
 
     <nav class="glance" aria-label="The rules at a glance"><p class="gl">The rules at a glance</p><ol><li><a href="#rule-1">Move long conversations to a fresh session</a></li><li><a href="#rule-2">Keep long output out of the conversation</a></li><li><a href="#rule-3">Measure layouts, don't screenshot them</a></li><li><a href="#rule-4">Give every helper the cheapest model that does the job</a></li><li><a href="#rule-5">Search first, then call helpers</a></li><li><a href="#rule-6">Never wait in a loop</a></li><li><a href="#rule-7">One worktree per parallel session</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Pick the model before you start</a></li><li><a href="#habit-2">One part, one session</a></li><li><a href="#habit-3">After a long break, start fresh</a></li><li><a href="#habit-4">Compact while the cache is still valid</a></li><li><a href="#habit-5">Keep always-loaded rule files short</a></li><li><a href="#habit-6">Switch off unused MCP servers</a></li><li><a href="#habit-7">Watch the cache hit rate</a></li></ol></nav>
@@ -192,15 +192,15 @@
       <div class="row"><span>Request 4</span><span class="track"><i class="old" style="width:36%"></i><i class="new" style="width:12%"></i></span></div>
       <div class="row"><span>Request 5</span><span class="track"><i class="old" style="width:48%"></i><i class="new" style="width:12%"></i></span></div>
       <ul class="legend"><li><i class="sw s3"></i>read again: everything said so far</li><li><i class="sw s1"></i>new</li></ul>
-      <figcaption class="cap">Each bar is one request: grey is what was already in the conversation and is read again, the colored part is new. Illustration with equal steps, not measured.</figcaption>
+      <figcaption class="cap">Each bar is one request: grey is what was already in the conversation and is read again, the colored part is new. Illustration with equal steps.</figcaption>
     </figure>
     <p style="margin-top:1rem">Real conversations look the same, only longer. In my sessions the median request carried 139k tokens of context, and one in ten carried more than 329k. A token is a small piece of text, about three quarters of a word.</p>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
     <p class="h2sub">CLAUDE.md or AGENTS.md is the file your agent reads at the start of every session. Paste the rules there, or download them.</p>
-    <p class="h2sub">Each rule carries a label. <b>Setting</b> means Claude Code can do it for you through a setting. <b>Hook</b> means a script that Claude Code runs itself, so the agent cannot forget it. <b>One line</b> means a sentence in the file is enough. Anthropic's best-practices page says a rule that must hold every time belongs in a hook, because CLAUDE.md holds guidelines the agent may decide not to apply. I gave none of these rules the hook label, because each one leaves room for judgement. Rule 6 comes closest: a hook could block sleep commands, which I did not test.</p>
+    <p class="h2sub">Each rule carries a label. <b>Setting</b> means Claude Code can do it for you through a setting. <b>Hook</b> means a script that Claude Code runs itself, so the agent cannot forget it. <b>One line</b> means a sentence in the file is enough. Anthropic's best-practices page says a rule that must hold every time belongs in a hook, because CLAUDE.md holds guidelines the agent may decide not to apply. I gave none of these rules the hook label, because each one leaves room for judgement. Rule 6 comes closest: a hook could block sleep commands.</p>
     <div class="box costbox"><p class="bt">What these rules cost</p>
-      <p>The seven rules below come to about 350 tokens (1,387 characters divided by four, a rough estimate). Like every line of an always-loaded file, they go out with every request, which is the reason for Habit 5. So check them against your own rule file before you paste them. This prompt does that:</p>
+      <p>The seven rules below come to about 350 tokens (1,387 characters divided by four). Like every line of an always-loaded file, they go out with every request, which is the reason for Habit 5. So check them against your own rule file before you paste them. This prompt does that:</p>
       <pre class="prompt"><code>Read my CLAUDE.md (or AGENTS.md) and the rules in the file claude-code-usage-rules.md. Compare them and give me three lists: which of these rules I already have, which contradict something I wrote, and which are missing. Change nothing.</code></pre>
       <p>Save the downloaded rules as claude-code-usage-rules.md in your project first. I ran this prompt on Sonnet in a scratch folder with a four-line CLAUDE.md and the first three rules. It found one rule already there (hand over long sessions), two contradictions (helpers always on the largest model, full tests after every change) and two gaps (long output into a log file, the 150k mark).</p>
       <p>Claude Code also has <code>/doctor prompt-audit</code>, which flags instructions written for older models, files that no longer exist and instructions that contradict each other.</p></div>
@@ -270,7 +270,7 @@
           <p class="tip">A worktree is a second folder for the same project (repository), on its own branch (a separate line of changes).</p>
           <p class="skill">Skill: <a href="/skills/lanes/">/lanes</a> gives each parallel session its own worktree and branch.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Two sessions working in the same folder can overwrite each other's changes, and repairing that costs extra requests. I did not measure how many.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Two sessions working in the same folder can overwrite each other's changes, and repairing that costs extra requests.</p></div>
       </li>
     </ol>
 
@@ -363,18 +363,6 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
   }
 }</code></pre>
     <p>I tested the script with the sample data from the documentation, not inside a running session, so check that the line shows up. If your status line already shows something, add the cache part to that script instead. It covers the main conversation only.</p>
-    </div>
-
-    <h2 id="not-shown">What this does not show</h2>
-    <div class="box">
-      <ul>
-        <li>The numbers show where my usage went, not what a rule would save. I did not measure savings, because that needs the same work done twice, with and without the rule.</li>
-        <li>Usage is an estimate at API list prices, not what my plan's limit counted. Anthropic does not document how the limit weighs each kind of token, so a share here is not a share of a weekly limit.</li>
-        <li>They are the sessions of one person, with my kind of work, my projects and my settings.</li>
-        <li>The shares for tool results (21 %) and images (5 %) are rougher still, because their sizes are guessed from characters and pixels.</li>
-        <li>Rule 6 counts only sleep commands, not other ways of waiting. Rule 7, the worktree rule, was not measured. Whether helpers cost less than the same work without them was not measured either.</li>
-        <li>The table of what resets the cache follows the Claude Code documentation of 6 December 2026. I did not measure it, and Claude Code changes often.</li>
-      </ul>
     </div>
 
     <p class="more">The details</p>
@@ -488,7 +476,10 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
         <li>All shares on this page are estimates at API prices, not what the subscription limit counted. Anthropic does not document how the limit weighs each kind of token, so a share of usage here is not a share of a weekly limit.</li>
         <li>These are the sessions of one person, with my kind of work, my projects and my settings.</li>
         <li>The shares show where usage went, not what a rule would save. I did not measure savings: that would need the same work done twice, with and without a rule.</li>
-        <li>The worktree rule was not measured.</li>
+        <li>The worktree rule was not measured. Whether helpers cost less than the same work without them was not measured either.</li>
+        <li>The shares for tool results (21 %) and images (5 %) are rougher still, because their sizes are guessed from characters and pixels.</li>
+        <li>Rule 6 counts only sleep commands, not other ways of waiting. A hook that blocks them was not tested.</li>
+        <li>The table of what resets the cache follows the Claude Code documentation of 6 December 2026. It was not measured, and Claude Code changes often.</li>
       </ul>
     </details>
 
@@ -504,7 +495,7 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
       <li><a href="https://www.aihero.dev/skills-handoff">Matt Pocock: /handoff</a></li>
     </ul>
     </details>
-    <p class="changelog"><span>Measured: 7 October to 1 December 2026</span><span>Updated: 2026-12-06</span><span>What changed: added a check of your own cache numbers, a status line that shows the cache, a table of what resets the cache and what uses usage in the background, a label per rule, the cost of the rules with a prompt to compare them with your own file, and a box of what the numbers do not show. The lede lost its two limits to that box and two explanations became half sentences. Rule texts and numbers are unchanged.</span></p>
+    <p class="changelog"><span>Measured: 7 October to 1 December 2026</span><span>Updated: 2026-12-06</span><span>What changed: added a check of your own cache numbers, a status line that shows the cache, a table of what resets the cache and what uses usage in the background, a label per rule, the cost of the rules with a prompt to compare them with your own file, and the limits moved into the chapter on how the numbers were measured. Rule texts and numbers are unchanged.</span></p>
     <nav class="others" aria-label="Other cases">
       <h2>Other cases</h2>
       <ul>

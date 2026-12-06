@@ -12,7 +12,7 @@ Rule of thumb: **Session time ≈ back-and-forths × (agent time + your reply ti
 
 Where the session time went: the agent was working in 52 % of it (367 h of 703 h), and it was waiting for my reply in 48 %.
 
-Speed rules mostly come down to cutting the checks. A check runs the project's tests, its lint (an automatic scan for style and coding errors) and its build. The agent often needs only the related tests, which are the tests that cover the changed files. Typically the related tests took 24 s and the full check 62 s (different changes, see "What this does not show" below).
+Speed rules mostly come down to cutting the checks. A check runs the project's tests, its lint (an automatic scan for style and coding errors) and its build. The agent often needs only the related tests, which are the tests that cover the changed files. Typically the related tests took 24 s and the full check 62 s.
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
@@ -64,13 +64,6 @@ CLAUDE.md or AGENTS.md is the file your agent reads at the start of every sessio
 
    Why: The full check runs everything, however small the change, so running it after every tiny change adds that wait every time.
 
-## What this does not show
-
-- The gap between related tests (24 s) and the full check (62 s) compares different changes. It is not the same change run both ways, so it is not a saving per change.
-- No rule's saving was measured. That would need the same work done twice, with and without the rule. The rules come from experience, and only the worktree rule was tested on its own (6 s against 11 s, while the transcript values of 8 s against 11 s come from different calls).
-- The numbers describe one person on one machine, with two main projects and a website. Yours may differ.
-- How each number was measured is in the chapter "How the numbers were measured" below.
-
 ## Claims checked
 
 Here are three statements about speed that sound plausible, and what the measurements say about each.
@@ -114,6 +107,8 @@ All numbers come from my local transcripts (the .jsonl files Claude Code stores 
 - Agent time per back-and-forth includes my approvals of permission prompts and any time the agent waited for a background job. Reply time includes everything I did between back-and-forths, not only reading.
 - I did not measure how much any rule saves. That would need the same work done twice, with and without the rule. The rules above come from experience. Only the worktree rule was tested on its own, with the same work done both ways.
 - Only my work was measured: one person, one machine, two main projects and a website.
+- The gap between related tests (24 s) and the full check (62 s) compares different changes. It is not the same change run both ways, so it is not a saving per change.
+- The worktree test gave 6 s against 11 s. The transcript values of 8 s against 11 s come from different calls.
 
 ## Sources
 

@@ -19,15 +19,9 @@ When Windows runs short of memory, it writes a warning to its event log (event 2
 Warnings fell from about 24 to 2 a day after the cleanup (the 24 is the average of 5 November to 13 November 19:37, the 2 the average of the days after that up to 29 November).
 
 - 24 → 2 warnings a day (about), before and after the cleanup. More sessions were active per day afterwards, not fewer.
-- 19 of 20 crashes or hangs of the Claude app came within 30 minutes of a warning. That is a match in time, not proof of cause.
+- 19 of 20 crashes or hangs of the Claude app came within 30 minutes of a warning.
 
-**What this does not show**
-
-- The rules below are what I changed around 13 November, so the drop cannot be traced to a single rule.
-- That 19 of 20 crashes or hangs came within 30 minutes of a warning is a match in time, not proof of cause.
-- The warning names the programs holding the most memory, not whether they were leftovers.
-
-More limits are listed under "Method and limitations" below. The skills linked at the top are ready-made instruction files (a skill is a file the agent follows when a task fits it).
+The skills linked at the top are ready-made instruction files (a skill is a file the agent follows when a task fits it).
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
@@ -193,6 +187,7 @@ The counts are a snapshot of 2026-11-29. Session numbers come from local transcr
 - The cleanup was not repeated on a clean machine, so "the leftovers caused it" is the likely cause, not a proven one. The cleanup and the new rules landed on the same evening, so their effects cannot be separated.
 - Claude Code itself changed in the same weeks: version 2.1.309 in the crash events until 7 Nov, 2.1.330 now. The official changelog lists memory and crash fixes from 2.1.326 (16 Nov), which is after the drop. The entries for 2.1.300-2.1.322 and 2.1.324 were not read.
 - Later peaks came from other work: Unreal (17-18 Nov, up to 10.9 GB), Python scripts (26-27 Nov, up to 32 GB), Firefox and `claude.exe` itself (up to 4.9 GB).
+- The warning names the programs holding the most memory, not whether they were leftovers.
 - Only one setup was measured: one person, one Windows machine, one project at that time.
 - How much any single rule helps was not measured. The rules are what was changed. The table above gives the dates. Running tests in forks instead of threads was not measured on its own either.
 

@@ -4,7 +4,7 @@ Jakob Christensen · 2026-11-27 · Online: https://jakobchristensen.com/case-fil
 
 **Relevant skills:** [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/lanes](https://jakobchristensen.com/skills/lanes/), [/measure-ui](https://jakobchristensen.com/skills/measure-ui/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/), [/blindfold](https://jakobchristensen.com/skills/blindfold/)
 
-Coding agents use up a subscription limit fast. To see where mine went, I had a script read every Claude Code session (one conversation with the agent) on my computer from 7 October to 1 December 2026, 2,649 of them. These 7 rules and 7 habits are what I took from the results. By usage I mean how much of the limit a conversation eats up, estimated at API prices. The numbers show where my usage went, not what a rule would save (more under What this does not show). Under several rules you will find a skill, a file of instructions the agent follows when a task fits, for example /fresh.
+Coding agents use up a subscription limit fast. To see where mine went, I had a script read every Claude Code session (one conversation with the agent) on my computer from 7 October to 1 December 2026, 2,649 of them. These 7 rules and 7 habits are what I took from the results. By usage I mean how much of the limit a conversation eats up, estimated at API prices. Under several rules you will find a skill, a file of instructions the agent follows when a task fits, for example /fresh.
 
 Rule of thumb: **Usage ≈ number of requests × average conversation length**, because every request re-reads the whole conversation.
 
@@ -18,7 +18,7 @@ Real conversations look the same, only longer. In my sessions the median request
 
 CLAUDE.md or AGENTS.md is the file your agent reads at the start of every session. Paste the rules there, or download them.
 
-Cost: the seven rules come to about 350 tokens (1,387 characters divided by four, a rough estimate). Like every line of an always-loaded file, they go out with every request, which is the reason for Habit 5. To check them against your own rule file, save the downloaded rules as claude-code-usage-rules.md in your project and give your agent this prompt: "Read my CLAUDE.md (or AGENTS.md) and the rules in the file claude-code-usage-rules.md. Compare them and give me three lists: which of these rules I already have, which contradict something I wrote, and which are missing. Change nothing." Claude Code also has `/doctor prompt-audit`, which flags instructions written for older models, files that no longer exist and instructions that contradict each other.
+Cost: the seven rules come to about 350 tokens (1,387 characters divided by four). Like every line of an always-loaded file, they go out with every request, which is the reason for Habit 5. To check them against your own rule file, save the downloaded rules as claude-code-usage-rules.md in your project and give your agent this prompt: "Read my CLAUDE.md (or AGENTS.md) and the rules in the file claude-code-usage-rules.md. Compare them and give me three lists: which of these rules I already have, which contradict something I wrote, and which are missing. Change nothing." Claude Code also has `/doctor prompt-audit`, which flags instructions written for older models, files that no longer exist and instructions that contradict each other.
 
 1. **Move long conversations to a fresh session.** When I tell you the context is large (about 150k tokens), or when a long task reaches a natural break, write a handoff file and suggest continuing in a fresh session.
 
@@ -56,7 +56,7 @@ Cost: the seven rules come to about 350 tokens (1,387 characters divided by four
 
 7. **One worktree per parallel session.** If you run several sessions on one repository at the same time, give each its own worktree and branch (`claude --worktree <name>`), and merge one branch at a time into the main branch.
 
-   Why: Two sessions working in the same folder can overwrite each other's changes, and repairing that costs extra requests. I did not measure how many.
+   Why: Two sessions working in the same folder can overwrite each other's changes, and repairing that costs extra requests.
 
    Note: A worktree is a second folder for the same project (repository), on its own branch (a separate line of changes).
 
@@ -148,15 +148,6 @@ Then point your settings file (`~/.claude/settings.json`) at it:
 ```
 
 I tested the script with the sample data from the documentation, not inside a running session, so check that the line shows up. If your status line already shows something, add the cache part to that script instead. It covers the main conversation only.
-
-## What this does not show
-
-- The numbers show where my usage went, not what a rule would save. I did not measure savings, because that needs the same work done twice, with and without the rule.
-- Usage is an estimate at API list prices, not what my plan's limit counted. Anthropic does not document how the limit weighs each kind of token, so a share here is not a share of a weekly limit.
-- They are the sessions of one person, with my kind of work, my projects and my settings.
-- The shares for tool results (21 %) and images (5 %) are rougher still, because their sizes are guessed from characters and pixels.
-- Rule 6 counts only sleep commands, not other ways of waiting. Rule 7, the worktree rule, was not measured. Whether helpers cost less than the same work without them was not measured either.
-- The table of what resets the cache follows the Claude Code documentation of 6 December 2026. I did not measure it, and Claude Code changes often.
 
 ## Claims checked
 
@@ -253,7 +244,10 @@ Estimated at API list prices, not what the subscription counted.
 - All shares on this page are estimates at API prices, not what the subscription limit counted. Anthropic does not document how the limit weighs each kind of token, so a share of usage here is not a share of a weekly limit.
 - These are the sessions of one person, with my kind of work, my projects and my settings.
 - The shares show where usage went, not what a rule would save. I did not measure savings: that would need the same work done twice, with and without a rule.
-- The worktree rule was not measured.
+- The worktree rule was not measured. Whether helpers cost less than the same work without them was not measured either.
+- The shares for tool results (21 %) and images (5 %) are rougher still, because their sizes are guessed from characters and pixels.
+- Rule 6 counts only sleep commands, not other ways of waiting. A hook that blocks them was not tested.
+- The table of what resets the cache follows the Claude Code documentation of 6 December 2026. It was not measured, and Claude Code changes often.
 
 ## Sources
 
