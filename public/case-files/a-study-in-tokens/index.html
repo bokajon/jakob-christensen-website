@@ -424,7 +424,7 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
       <tbody>
         <tr><th scope="row">Cache lifetime</th><td><code>promptCacheTtl</code> (main conversation) and <code>subagentPromptCacheTtl</code> (everything else), each <code>5m</code> or <span class="nw"><code>1h</code>,</span> Claude Code v2.1.242 or later. On a subscription the main conversation gets one hour, helpers and compaction (summarising the conversation) get five minutes.</td></tr>
         <tr><th scope="row">Silent drop to 5 min</th><td>Once your plan's usage limit is used up and Claude Code draws on usage credits (extra usage billed beyond the plan limit), the main conversation drops from a 1-hour to a 5-minute cache. To keep 1 hour, set <code>promptCacheTtl</code> to <code>"1h"</code>.</td></tr>
-        <tr><th scope="row">Actions that reset the cache without warning</th><td>Switching fast mode (a faster setting at a higher cost per token, with its own cache), reloading plugins (<code>/reload-plugins</code>), denying a whole tool, updating Claude Code.</td></tr>
+        <tr><th scope="row">Actions that always reset the cache</th><td>Switching fast mode (a faster setting at a higher cost per token, with its own cache), updating Claude Code. Reloading plugins and denying a whole tool only sometimes reset it, see the table above.</td></tr>
         <tr><th scope="row">/usage</th><td>Breaks usage down by skills, helper agents (Claude Code calls them subagents), plugins and MCP servers.</td></tr>
       </tbody>
     </table></div>
