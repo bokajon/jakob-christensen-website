@@ -73,5 +73,25 @@ for (const [, slug] of cards) {
     if (oneSession.test(md)) fail(`${slug}: MD download says "my session" (case numbers describe all sessions)`);
   }
 }
-if (!errors) console.log("OK: every rule has a Why line, no case speaks of one session");
+// A token count of rules is worked out from characters (divided by four) and is an estimate, so in the visible
+// text it keeps its "about" (Jakob, 2026-12-06). Collapsed chapters and the MD part from
+// "Claims checked" on are method text and may state it without.
+const estimate = (slug, where, text) => {
+  for (const s of text.replace(/\s+/g, " ").split(/(?<=[.!?:])\s+/)) {
+    if (!/characters|\brules?\b/i.test(s)) continue;
+    for (const m of s.matchAll(/(\S+)\s+(\d[\d,.]*k?)\s+tokens/gi)) {
+      if (!/^\W*(about|roughly|around)$/i.test(m[1])) fail(`${slug}: ${where} gives "${m[2]} tokens" (characters divided by four) without "about": ${s.slice(0, 120)}`);
+    }
+  }
+};
+for (const [, slug] of cards) {
+  const page = join(pub, "case-files", slug, "index.html");
+  const mdFile = join(pub, "case-files", `${slug}.md`);
+  if (existsSync(page)) {
+    const body = readFileSync(page, "utf8").replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<details[\s\S]*?<\/details>|<pre[\s\S]*?<\/pre>/g, " ");
+    estimate(slug, "guide page", body.replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;/g, " "));
+  }
+  if (existsSync(mdFile)) estimate(slug, "MD download", readFileSync(mdFile, "utf8").split(/^## (?:Claims checked|How the numbers were measured)\s*$/m)[0]);
+}
+if (!errors) console.log("OK: every rule has a Why line, no case speaks of one session, token estimates keep about");
 process.exit(errors ? 1 : 0);
