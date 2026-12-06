@@ -241,6 +241,9 @@
     .fav-legend .fav { margin: 0 0.35rem 0 0; }
     .fav-legend .fav-dot { margin: 0 0.35rem 0 0.16875rem; }
     .fav-legend .fav-dot + .fav-diamond { margin-left: 0; }
+    /* Own tooltip for the marks: the native title is thin to hit (clip-path star) and not shown everywhere (Jakob, 2026-12-06). */
+    .fav-tip { position: fixed; z-index: 50; pointer-events: none; padding: 0.3rem 0.55rem; border-radius: 0.4rem; border: 1px solid var(--border-strong); background: var(--surface); color: var(--fg); font-size: 0.77rem; line-height: 1.3; white-space: nowrap; opacity: 0; transition: opacity 0.12s; }
+    .fav-tip.is-on { opacity: 1; }
     .skill-sum { flex-basis: 100%; margin-left: 0; font-size: 0.9rem; line-height: 1.45; color: var(--muted); }
     @media (min-width: 40rem) {
       .skill-head { display: grid; grid-template-columns: 11.25rem 5.5rem minmax(0, 1fr); gap: 0; align-items: baseline; padding-block: 0.675rem; }
@@ -449,7 +452,7 @@
               </summary>
               <p class="skill-desc"><strong>The longer a conversation runs, the slower and more forgetful an agent gets. At a natural break <code>/fresh</code> therefore writes a summary of the work (the handoff), suggests a model and an effort level (how hard the model thinks) for the next session and offers to start it.</strong></p>
               <p class="skill-desc">The skill decides on its own when a break is natural: after a long conversation, a long pause, a new topic or a finished task. If you continue from a summary, or after a crash, the new session first lists where the summary no longer matches the real files.</p>
-              <p class="skill-desc">Four of its rules for the summary come from <a href="https://www.aihero.dev/" target="_blank" rel="noopener"><strong>Matt Pocock</strong></a>'s fantastic <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener"><code>/handoff</code></a> skill. Start it <span class="nw">with <code>/fresh</code></span>.</p>
+              <p class="skill-desc">Four of its rules for the summary come from <a href="https://www.aihero.dev/" target="_blank" rel="noopener"><strong>Matt Pocock</strong></a>'s fantastic <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener"><code>/handoff</code></a> skill. To use this one, <span class="nw">type <code>/fresh</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/fresh/" aria-label="Open the page for /fresh">Full page →</a></p>
               </details>
             </li>
@@ -1075,6 +1078,39 @@
     ta.remove();
     if (ok) done(); else openMail();
   });
+})();
+</script>
+<script>
+(function () {
+  var favs = Array.prototype.slice.call(document.querySelectorAll('.skills h4 .fav[title], .fav-legend .fav'));
+  if (!favs.length) return;
+  favs.forEach(function (f) {
+    var t = f.getAttribute('title') || f.parentNode.textContent;
+    f.setAttribute('data-tip', t);
+    f.removeAttribute('title');
+  });
+  var tip = document.createElement('div');
+  tip.className = 'fav-tip';
+  tip.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(tip);
+  var current = null;
+  function hit(e) {
+    for (var i = 0; i < favs.length; i++) {
+      var r = favs[i].getBoundingClientRect();
+      if (r.width && e.clientX >= r.left - r.width * 0.65 && e.clientX <= r.right + r.width * 0.65 && e.clientY >= r.top - r.height * 0.65 && e.clientY <= r.bottom + r.height * 0.65) return favs[i];
+    }
+    return null;
+  }
+  document.addEventListener('mousemove', function (e) {
+    var f = hit(e);
+    if (!f) { if (current) { tip.classList.remove('is-on'); current = null; } return; }
+    if (f !== current) { tip.textContent = f.getAttribute('data-tip'); current = f; }
+    var w = tip.offsetWidth;
+    tip.style.left = Math.max(8, Math.min(e.clientX + 12, window.innerWidth - w - 8)) + 'px';
+    tip.style.top = (e.clientY + 18) + 'px';
+    tip.classList.add('is-on');
+  });
+  document.addEventListener('mouseleave', function () { tip.classList.remove('is-on'); current = null; });
 })();
 </script>
 <script>
