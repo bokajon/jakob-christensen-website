@@ -400,6 +400,9 @@
   .frame { max-width: var(--frame); padding-top: clamp(2.5rem, 7vw, 4rem); padding-bottom: 5rem; }
   header { margin-bottom: clamp(1.75rem, 5vw, 2.75rem); text-align: center; }
   .group-divider { margin-top: 1.1rem; }
+  /* Equal optical distance (Jakob, 2026-12-07): the text of Detectives, Toolkits and Cases sits 60 px from the line next to it. */
+  .group-divider:has(+ .kits) { margin-top: 0.225rem; margin-bottom: 0.825rem; }
+  .group-divider:has(+ .group-cases) { margin-bottom: -0.05rem; }
   .card-main { margin-bottom: 0; }
   footer { margin-top: 2rem; }
   /* Layout: content card on the left, navigation column on the right. */
