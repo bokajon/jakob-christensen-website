@@ -180,7 +180,7 @@
 
     <p class="lede">Archiving a chat does not mean its work has landed.</p>
     <p class="lede">I learned this from an agent that told me its work was merged and then deleted its work folder. The check was still running, and the commit it had reported did not exist. The branch was still there, so nothing was lost. After that I counted what else was lying around in my repositories.</p>
-    <p>By landed I mean merged into main, the branch of the project that everything else builds on. Until then the work sits on a side branch, and closing the chat is the easiest way to forget it. The rules below make an agent finish all of it before it says "done". The habits after them are the part only you can do.</p>
+    <p class="lede">By landed I mean merged into main, the branch of the project that everything else builds on. Until then the work sits on a side branch, and closing the chat is the easiest way to forget it. The rules below make an agent finish all of it before it says "done". The habits after them are the part only you can do.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Done means committed, merged, pushed and nothing waiting.<small>All four count. An agent that says "done" after the first one leaves the rest for you to find later.</small></p>
 
     <nav class="glance" aria-label="The agent rules at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Merge before you say done</a></li><li><a href="#rule-2">Never say done while something is open</a></li><li><a href="#rule-3">Check the branch before removing its worktree</a></li><li><a href="#rule-4">Close with a report that can be checked</a></li><li><a href="#rule-5">Name every open branch in the handoff note</a></li><li><a href="#rule-6">Write down what you put off</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Ask before you close</a></li><li><a href="#habit-2">Push regularly</a></li><li><a href="#habit-3">Let a hook catch a false "done"</a></li></ol></nav>
@@ -306,16 +306,14 @@
       <li id="habit-1">
         <div class="what">
           <h3 class="t">Ask before you close</h3>
-          <p class="r">Before you close a chat, run /am-i-done.</p>
-          <p class="skill">Or use the <a href="/skills/am-i-done/">/am-i-done</a> skill: it checks whether the whole task is finished and lists what is still open.</p>
+          <p class="r">Before you close a chat, run <a href="/skills/am-i-done/">/am-i-done</a>. It checks whether the whole task is finished and lists what is still open.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>Closing a chat takes its open points out of sight, and asking before you close is cheaper than finding them later.</p></div>
       </li>
       <li id="habit-2">
         <div class="what">
           <h3 class="t">Push regularly</h3>
-          <p class="r">Push your local commits regularly, for example with /strays.</p>
-          <p class="skill">Or use the <a href="/skills/strays/">/strays</a> skill: it finds work that is only on your computer and pushes it safely.</p>
+          <p class="r">Push your local commits regularly, for example with <a href="/skills/strays/">/strays</a>. It finds work that is only on your computer and pushes it safely.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>A commit that was never pushed exists on one machine only. If that machine breaks, the work is gone with it.</p></div>
       </li>

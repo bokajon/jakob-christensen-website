@@ -998,12 +998,13 @@
         run(d, from, d.offsetHeight, function () {});
       }
       // Opening d closes the others in its set. If that pushes d's head above the screen, scroll back to it.
-      function bind(d, others) {
+      function bind(d, others, onOpen) {
         d.querySelector("summary").addEventListener("click", function (e) {
           if (e.target.closest("a")) return;
           e.preventDefault();
           if (d.open && !d.classList.contains("is-closing")) return closeIt(d);
           others.forEach(function (o) { if (o !== d && !o.contains(d)) closeIt(o); });
+          if (onOpen) onOpen();
           openIt(d);
           setTimeout(function () {
             if (!window.__kitNav && d.getBoundingClientRect().top < 0) d.scrollIntoView();
@@ -1016,7 +1017,12 @@
         var n = g.querySelectorAll("ul.skills > li").length;
         var unit = g.dataset.unit || "skill";
         g.querySelector(".group-count").textContent = n + " " + unit + (n === 1 ? "" : "s");
-        bind(g, groups);
+        // The top-level sections are Skills groups, Bundles and Cases: one is open at a time. Bundles is not a <details>, so both sides talk through this event.
+        bind(g, groups, function () { document.dispatchEvent(new CustomEvent("section-open", { detail: g })); });
+      });
+      document.addEventListener("section-open", function (e) {
+        if (e.detail && e.detail.matches && e.detail.matches("details.group")) return;
+        groups.forEach(closeIt);
       });
       // /#cases (link from the case pages) opens the Cases group and its parents.
       function showHash() {
@@ -1083,7 +1089,13 @@
     });
   });
   var kits = document.querySelector(".kits"), kh = document.getElementById("bundles-toggle");
-  function flip() { var c = kits.classList.toggle("is-collapsed"); kh.setAttribute("aria-expanded", c ? "false" : "true"); }
+  function setBundles(open) { kits.classList.toggle("is-collapsed", !open); kh.setAttribute("aria-expanded", open ? "true" : "false"); }
+  function flip() {
+    var open = kits.classList.contains("is-collapsed");
+    setBundles(open);
+    if (open) document.dispatchEvent(new CustomEvent("section-open", { detail: kits }));
+  }
+  document.addEventListener("section-open", function (e) { if (e.detail !== kits && !window.__kitNav) setBundles(false); });
   kh.addEventListener("click", flip);
   kh.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
   document.querySelectorAll(".kit-member").forEach(function (m) {
