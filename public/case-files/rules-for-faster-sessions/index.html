@@ -100,6 +100,7 @@
     .rules .what { grid-column: 2; min-width: 0; }
     .rules .t { font-size: 1.15rem; line-height: 1.5rem; margin: 0 0 .45rem; text-wrap: pretty; }
     .rules .r { margin: 0; color: var(--soft); }
+    .rules .kind { margin: 0 0 .3rem; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
     .rules .tip, .rules .skill { margin: .6rem 0 0; font-size: .85rem; color: var(--muted); }
 
     /* Tables and collapsed chapters */
@@ -150,6 +151,12 @@
     .rules .why { grid-column: 2; margin: .9rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--border); font-size: .9rem; color: var(--muted); }
     .rules .why p { margin: 0; }
     .rules .why .lab { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .2rem; }
+    .box { margin: 2.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+    .box h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
+    .box p, .box ul { max-width: 70ch; margin: .5rem 0 0; }
+    .box ul { padding-left: 1.2rem; } .box li + li { margin-top: .4rem; }
+    .box pre { white-space: pre-wrap; margin: .75rem 0 .25rem; font-size: .85rem; background: var(--bg); }
+    .box .fine { margin: .5rem 0 0; }
     .changelog { margin: 3rem 0 0; font-size: .85rem; color: var(--muted); max-width: none; }
     .changelog span + span::before { content: "·"; margin: 0 .6rem; }
     @media (min-width: 52rem) {
@@ -169,7 +176,7 @@
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/cheap-agents/">/cheap-agents</a>, <a href="/skills/cold-case/">/cold-case</a>, <a href="/skills/lie-detector/">/lie-detector</a></p>
 
     <p class="lede">A session can feel slow for two reasons: the agent is busy working, or the agent is waiting for you to answer. I measured both across 2,659 of my own sessions, and they came out almost equal. That is why the rules below go after both. Some make the agent's work shorter, and some make it wait for you less often.</p>
-    <p>A session is one conversation with the agent, from your first message until you close it. It is made of back-and-forths: you send a message, the agent works, and it replies. Here is how the time adds up.</p>
+    <p>A session is one conversation with the agent. It is made of back-and-forths: you send a message, the agent works, and it replies. Here is how the time adds up.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Session time ≈ back-and-forths × (agent time + your reply time)<small>One back-and-forth: you send a message, the agent works, it replies. Commands run inside the agent time.</small></p>
 
     <nav class="glance" aria-label="The rules at a glance"><p class="gl">The rules at a glance</p><ol><li><a href="#rule-1">Test only what changed</a></li><li><a href="#rule-2">Long commands go to the background</a></li><li><a href="#rule-3">No go-ahead questions for routine steps</a></li><li><a href="#rule-4">Give new scripts a time limit</a></li><li><a href="#rule-5">Copy node_modules into a new worktree</a></li><li><a href="#rule-6">Split parallel work by file</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Bundle decisions into one question</a></li><li><a href="#habit-2">Write a brief that needs no follow-up</a></li><li><a href="#habit-3">Batch small requests</a></li></ol></nav>
@@ -180,10 +187,11 @@
       <ul class="legend"><li><i class="sw s1"></i>Agent working 52 % (367 h of 703 h)</li><li><i class="sw s3"></i>Waiting for my reply 48 %</li></ul>
       <figcaption class="cap">From my own sessions in October and November 2026. How this was measured is at the end of the page.</figcaption>
     </figure>
-    <p>Speed rules mostly come down to cutting the checks. A check runs the project's tests, its lint (an automatic scan for style and coding errors) and its build. The agent often needs only the related tests, which are the tests that cover the changed files. Typically the related tests took 24 s and the full check 62 s. These were different changes, so the gap is not a saving per change, but it shows how much a check can cost.</p>
+    <p>Speed rules mostly come down to cutting the checks. A check runs the project's tests, its lint (an automatic scan for style and coding errors) and its build. The agent often needs only the related tests, which are the tests that cover the changed files. Typically the related tests took 24 s and the full check 62 s (different changes, see "What this does not show" below).</p>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
-    <p class="h2sub">CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at the start of every session. Paste the rules there, or download them.</p>
+    <p class="h2sub">CLAUDE.md or AGENTS.md is the file your agent reads at the start of every session. Paste the rules there, or download them.</p>
+    <p class="h2sub">Each rule carries a small label for the cheapest way to make it stick. Anthropic's best practices page says a line in this file is a request the agent usually follows, and that a rule without exceptions belongs in a hook instead: a script Claude Code itself runs at a fixed moment, so the agent cannot forget it. The same page says to delete hooks for things that are only preferences. All six rules below depend on judgment (which tests cover a change, which command counts as long, which step is routine), so I read them as one-line rules. Rule 5 is the one with a setting nearby: <code>worktree.symlinkDirectories</code> links large folders such as <code>node_modules</code> into a new worktree instead of copying them. I have not tested it, so the rule stays as written.</p>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
       <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
@@ -191,6 +199,7 @@
     <ol class="rules" id="orders">
       <li id="rule-1">
         <div class="what">
+          <p class="kind">One line</p>
           <h3 class="t">Test only what changed</h3>
           <p class="r">Before a commit, run only the tests that cover the changed files (for example <code>vitest related --run &lt;files&gt;</code>), and the full check once, before merging.</p>
           <p class="tip">A commit is a saved snapshot of your changes. The full check is the project's whole test, lint and build run, and the related tests are only the ones that cover the changed files. Vitest is a common JavaScript test runner.</p>
@@ -200,6 +209,7 @@
       </li>
       <li id="rule-2">
         <div class="what">
+          <p class="kind">One line</p>
           <h3 class="t">Long commands go to the background</h3>
           <p class="r">Run any command that may take more than about two minutes in the background, end your reply, and let the notification wake the session when it finishes. Never wait in a loop.</p>
           <p class="tip">A background command runs on its own while the session carries on. When it finishes, a notification tells the session.</p>
@@ -209,6 +219,7 @@
       </li>
       <li id="rule-3">
         <div class="what">
+          <p class="kind">One line</p>
           <h3 class="t">No go-ahead questions for routine steps</h3>
           <p class="r">Do not ask for a go-ahead on routine steps (a commit of your own work, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.</p>
         </div>
@@ -217,6 +228,7 @@
       </li>
       <li id="rule-4">
         <div class="what">
+          <p class="kind">One line</p>
           <h3 class="t">Give new scripts a time limit</h3>
           <p class="r">Give a new script that runs over a large folder tree a time limit, or run it in the background with progress lines.</p>
         </div>
@@ -224,6 +236,7 @@
       </li>
       <li id="rule-5">
         <div class="what">
+          <p class="kind">One line, or a setting</p>
           <h3 class="t">Copy node_modules into a new worktree</h3>
           <p class="r">In an npm (JavaScript) project, create a worktree by copying <code>node_modules</code> from the main checkout when the lockfile and the Node version match, and run <code>npm ci</code> otherwise.</p>
           <p class="tip">A worktree is a second folder for the same project, on its own branch (a separate line of changes), so parallel sessions do not collide. <code>node_modules</code> is the folder where npm keeps the installed packages. <code>npm ci</code> installs all of them from scratch. The lockfile lists the exact package versions.</p>
@@ -233,6 +246,7 @@
       </li>
       <li id="rule-6">
         <div class="what">
+          <p class="kind">One line</p>
           <h3 class="t">Split parallel work by file</h3>
           <p class="r">When several sessions work in one repository, split the work by file so two branches never touch the same file.</p>
         </div>
@@ -246,7 +260,7 @@
         <div class="what">
           <h3 class="t">Bundle decisions into one question</h3>
           <p class="r">Have the agent put several decisions into one question.</p>
-          <p class="skill">Skill: <a href="/skills/cold-case/">/cold-case</a> collects the open questions of all your sessions into one pass. A skill is a ready-made instruction file your agent follows when you type its name.</p>
+          <p class="skill">Skill: <a href="/skills/cold-case/">/cold-case</a> collects the open questions of all your sessions into one pass. A skill is an instruction file your agent follows when you type its name.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>A question that waits for you stops the session. My reply time was about half of all session time, so every question that can be avoided or bundled saves a wait.</p></div>
       </li>
@@ -267,6 +281,31 @@
         <div class="why"><p class="lab">Why</p><p>The full check runs everything, however small the change, so running it after every tiny change adds that wait every time.</p></div>
       </li>
     </ol>
+
+    <section class="box" id="check-your-setup">
+      <h2>Check your own setup</h2>
+      <p>My numbers are mine, so here is how to get yours. Give this to your agent in a project that has tests. It runs your full check once and the tests for your latest change once, so it takes about as long as one check.</p>
+<pre><code>Find out how long my project's full check takes, and how long the tests that belong to my latest change take. Look in package.json for the full check (the command that runs tests, lint and build together) and run it once. Then run only the tests that cover the files I changed since my last commit, or the last commit if nothing is changed. Report both times in seconds, as two numbers side by side. Do not edit files, do not commit, and say if you could not find a full check or related tests.</code></pre>
+      <p class="fine">Tested on 2026-12-06 in a small throwaway project with Claude Code 2.1.268: it found the full check, ran only the one test file for the changed file, edited nothing, and reported about 10.0 s against 5.4 s. Each number is one run, so read the two as a rough comparison.</p>
+    </section>
+
+    <section class="box" id="rule-cost">
+      <h2>What these rules cost</h2>
+      <p>Every line in a rule file is read on every request, and Anthropic's best practices page says the file works best short. The six rules above are 1,140 characters, which is about 285 tokens (tokens are the units the model counts, roughly four characters each). All 27 rules of the four cases together come to about 1,400 tokens by the same estimate. That is a size estimate, not a measured cost, so treat it as the order of magnitude.</p>
+      <p>You may already have rules of your own, and some may overlap or disagree. Give your agent this before you paste anything, followed by the rules from the download button above:</p>
+<pre><code>Compare my CLAUDE.md with the rules below. For each rule, tell me whether I already have it (even in other words), whether it contradicts something in my file, or whether it is missing. Quote the line of my file you matched it with. Do not change any file.</code></pre>
+      <p class="fine">Tested on 2026-12-06 in a throwaway project whose file said "run the full test suite before every commit", "always ask me before you commit anything" and "run commands that take more than a few minutes in the background". It marked rules 1 and 3 as contradicting, rule 2 as already there, rules 4 to 6 as missing, and changed no file.</p>
+    </section>
+
+    <section class="box" id="not-shown">
+      <h2>What this does not show</h2>
+      <ul>
+        <li>The gap between related tests (24 s) and the full check (62 s) compares different changes. It is not the same change run both ways, so it is not a saving per change.</li>
+        <li>No rule's saving was measured. That would need the same work done twice, with and without the rule. The rules come from experience, and only the worktree rule was tested on its own (6 s against 11 s, while the transcript values of 8 s against 11 s come from different calls).</li>
+        <li>The numbers describe one person on one machine, with two main projects and a website. Yours may differ, which is what the first box above is for.</li>
+        <li>How each number was measured is in the collapsed chapters below.</li>
+      </ul>
+    </section>
 
     <p class="more">The details</p>
 
@@ -327,9 +366,10 @@
     <ul class="open">
       <li><a href="https://code.claude.com/docs/en/interactive-mode#background-bash-commands">Interactive mode: Background Bash commands</a></li>
       <li><a href="https://code.claude.com/docs/en/tools-reference">Tools reference</a>, <code>run_in_background</code> and the time limit for background commands</li>
+      <li><a href="https://code.claude.com/docs/en/best-practices">Best practices</a>, the sections on hooks against instructions, keeping CLAUDE.md short and worktrees</li>
     </ul>
     </details>
-    <p class="changelog"><span>Measured: October and November 2026</span><span>Updated: 2026-12-06</span><span>What changed: added the rules list at the top and one address per rule, moved each number above its reason, set the text in the start page's fonts. Text and numbers are unchanged.</span></p>
+    <p class="changelog"><span>Measured: October and November 2026</span><span>Updated: 2026-12-06</span><span>What changed: added a label per rule, a check-your-own-setup prompt, the cost of the rules with a prompt to compare them with your own file, and a "What this does not show" box. Rule text and numbers are unchanged.</span></p>
     <nav class="others" aria-label="Other cases">
       <h2>Other cases</h2>
       <ul>
