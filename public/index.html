@@ -1239,6 +1239,7 @@
   function setBundles(open, instant) {
     function change() { kits.classList.toggle("is-collapsed", !open); kh.setAttribute("aria-expanded", open ? "true" : "false"); }
     if (instant) { if (kits._glide) kits._glide.cancel(); change(); } else glide(kits, change);
+    document.dispatchEvent(new CustomEvent('bundles-changed'));
   }
   window.__setBundles = setBundles;
   function flip() {
@@ -1380,6 +1381,15 @@
     links.forEach(function (a) { a.classList.toggle("is-here", !!open && a.getAttribute("href") === "#" + open.id); });
   }
   document.querySelectorAll("details.group, details[id^='s-']").forEach(function (d) { d.addEventListener("toggle", function () { setTimeout(function () { mark(); spy(); }, 0); }); });
+  // A group opened in the main text (Handlers, Cases, Toolkits ...) opens the same list in the navigation, and shuts it again when the group shuts.
+  function follow() {
+    var o = groups.filter(function (d) { return d.open && !d.classList.contains('is-closing') && byId[d.id]; })[0];
+    var kits = document.querySelector('.kits');
+    var head = o ? byId[o.id] : (kits && !kits.classList.contains('is-collapsed') ? byId.bundles : null);
+    setOpen(head || null);
+  }
+  groups.forEach(function (d) { d.addEventListener('toggle', function () { setTimeout(follow, 0); }); });
+  document.addEventListener('bundles-changed', function () { setTimeout(follow, 0); });
   spy();
 })();
 </script>
