@@ -48,7 +48,7 @@ I tested this prompt in a practice repository; the result is under Claims checke
 
 These rules are written for your agent, not for you, which is why they read like orders. Paste them into CLAUDE.md or AGENTS.md, the file of standing instructions your agent reads at the start of every session, or download them.
 
-**What these rules cost, and how to add them without doubling up.** Your agent reads its rules file at the start of every session, so every line in it costs space each time. These six rules come to 300 tokens (the units a model reads). That is small, but case #001 recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:
+**What these rules cost, and how to add them without doubling up.** Your agent reads its rules file at the start of every session, so every line in it costs space each time. These six rules come to about 300 tokens (the units a model reads). That is small, but case #001 recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:
 
 ```
 Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me three things: which of these rules I already have in other words, which of them contradict a rule of mine, and which are missing from my file. Change nothing.
