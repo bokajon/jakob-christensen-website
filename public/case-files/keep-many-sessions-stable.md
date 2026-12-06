@@ -41,7 +41,7 @@ Paste the rules into CLAUDE.md or AGENTS.md (the file of standing instructions y
 
    Why: Without a fixed port, a new server quietly starts on the next free port while the old one keeps running, and you may be looking at the old page without noticing.
 
-4. **Keep other sessions' folders out of the file watcher.** Keep the worktree folders of other sessions, and the `.claude` folder Claude Code keeps in your project, out of the dev server's file watcher (in Vite: `server.watch.ignored`).
+4. **Keep other sessions' folders out of the watcher.** Keep the worktree folders of other sessions, and the `.claude` folder Claude Code keeps in your project, out of the dev server's file watcher (in Vite: `server.watch.ignored`).
 
    Why: The file watcher is the part of a dev server that notices changed files and reloads. Every other session's worktree is a full copy of the project, so the watcher has far more files to follow, and none of them belong to the page the server shows.
 

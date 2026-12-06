@@ -38,7 +38,7 @@ Cost: the seven rules come to about 350 tokens (1,387 characters). Like every li
 
    Or use the [/measure-ui](https://jakobchristensen.com/skills/measure-ui/) skill: it checks a page's layout with measured element sizes and positions instead of screenshots.
 
-4. **Give every helper the cheapest model that does the job.** When you start a helper agent, set its model explicitly: Haiku (small) for search and reading, Sonnet (mid-size) at medium effort for building from a clear brief, the largest model only for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context.
+4. **Give helpers the cheapest model that works.** When you start a helper agent, set its model explicitly: Haiku (small) for search and reading, Sonnet (mid-size) at medium effort for building from a clear brief, the largest model only for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context.
 
    Why: A helper agent is a second agent the main one starts for a side job. Haiku, Sonnet and Opus are Claude models, from small to large. Effort is a setting for how long the model thinks before it answers. Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 12 % of my usage.
 
