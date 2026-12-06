@@ -4,7 +4,7 @@ Jakob Christensen · 2026-11-29
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/)
 
-With many agent sessions open at once, the Claude app on my Windows computer kept crashing. A session is one conversation with the agent, and I often had several running side by side, each in its own copy of the project (a worktree). The obvious suspect is the number of sessions. The cause was what they left running: on the evening of 13 November a session that cleaned up my computer found 42 Node processes (the programs that run JavaScript tools such as dev servers) before it started and 4 after it had stopped the leftovers.
+With many agent sessions (conversations with the agent) open at once, the Claude app on my Windows computer kept crashing. I often had several running side by side, each in its own copy of the project (a worktree). The obvious suspect is the number of sessions. The cause was what they left running: on the evening of 13 November a session that cleaned up my computer found 42 Node processes (the programs that run JavaScript tools such as dev servers) before it started and 4 after it had stopped the leftovers.
 
 Rule of thumb: **Crashes came from what sessions left running, not from the sessions.** Dev servers, test workers and browsers that nobody stopped filled up the computer's memory.
 
@@ -16,14 +16,22 @@ When Windows runs short of memory, it writes a warning to its event log (event 2
 
 **Key numbers**
 
+Warnings fell from about 24 to 2 a day after the cleanup (the 24 is the average of 5 November to 13 November 19:37, the 2 the average of the days after that up to 29 November).
+
 - 24 → 2 warnings a day (about), before and after the cleanup. More sessions were active per day afterwards, not fewer.
 - 19 of 20 crashes or hangs of the Claude app came within 30 minutes of a warning. That is a match in time, not proof of cause.
 
-The rules below are what I changed around 13 November, so the drop cannot be traced to a single rule. The skills linked at the top are ready-made instruction files for parts of this work. A skill is a file the agent follows when a task fits it, or when you type its name, for example /fresh.
+**What this does not show**
+
+- The rules below are what I changed around 13 November, so the drop cannot be traced to a single rule.
+- That 19 of 20 crashes or hangs came within 30 minutes of a warning is a match in time, not proof of cause.
+- The warning names the programs holding the most memory, not whether they were leftovers.
+
+More limits are listed under "Method and limitations" below. The skills linked at the top are ready-made instruction files (a skill is a file the agent follows when a task fits it).
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
-CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at the start of every session. Paste the rules there, or download them.
+Paste the rules into CLAUDE.md or AGENTS.md (the file of standing instructions your agent reads at every start), or download them.
 
 1. **Stop your dev servers after the merge.** After a branch is merged, stop the dev servers that its worktree started, and no others.
 
@@ -80,6 +88,21 @@ Each row is something I claim on this page, next to what the logs showed.
 | "The crashes follow the warnings." | 19 of 20 crash or hang events of the Claude app (Windows events 1000 and 1002) lie within 30 minutes of a warning. Only 16.8 % of all minutes from 30 Oct to 29 Nov are that close to one. That is a match in time, not proof of cause. |
 | "Leftover dev servers and test workers were the main memory users." | Until 13 Nov 19:37, `node.exe` stood in the top three of 304 warnings 420 times (one warning can name several `node.exe` processes). Afterwards 26 times in 34 warnings. The warning names programs, not whether they were leftovers. |
 | "The cleanup freed the memory." | The session that ran it reported "10.9 GB commit free instead of 2.1 GB, 4 node processes instead of 42" (13 Nov, 19:37). Commit is the memory Windows has promised to programs, so "commit free" is how much it can still promise. The measurement was not repeated. |
+
+## Why crashes can happen while memory looks free
+
+What limits Windows is the memory it has promised to programs (its commit charge), which cannot exceed the commit limit. The limit is the RAM plus the page file, the space on disk that Windows uses as overflow. When a program asks for more memory than the limit allows, the request fails, even if Task Manager shows RAM that nobody is using. That fits what I saw, but I did not record the commit figures at the moment of a crash, so it is the likely mechanism, not a proven one. The warning (event 2004) is Windows telling you the commit charge has reached a critical level, and each warning names the three programs with the largest share.
+
+Programs that a tool starts do not stop when the tool stops. Windows does not end a process's child processes when it ends the process, which is why a dev server can outlive the session that started it. Claude Code adds only partial cover. On macOS and Linux it stops background shell commands when the operating system reports critical memory pressure and the session has been idle for 30 minutes. Windows has no such signal, so on my computer that setting does nothing.
+
+| What | Where it comes from | Year |
+|---|---|---|
+| The commit limit is the sum of physical memory and the page files (not quite all of the RAM counts), and allocations fail when the commit charge reaches it. | Mark Russinovich, "Pushing the Limits of Windows: Virtual Memory", Microsoft blog. It describes Windows Vista and Server 2008, so check your own Windows version. | 2008 |
+| The warning names the top three consumers of committed memory when the commit charge reaches a critical level. The same page calls it a normal condition. | Microsoft Learn, "Event ID 2004 - Resource Exhaustion Detector", for Windows Server 2008 R2. I did not check that Windows 10 and 11 word it the same way. | 2010 |
+| Ending a process does not end the child processes it created. A job object with the kill-on-close flag ends all of its processes when its last handle closes. | Microsoft Learn, "Terminating a Process" and "Job Objects" | 2025 |
+| macOS and Linux: Claude Code stops background shells under critical memory pressure after 30 idle minutes (`CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1` turns it off, v2.1.193 and later). Windows: no memory-pressure signal, so no effect. | Claude Code docs, environment variables page, read on 6 December 2026 | 2026 |
+
+The years are the dates the pages carry, so the two oldest describe the Windows of their time. Whether Claude Code also stops detached programs on Windows when it exits is not stated on the pages I read, so I treat it as not guaranteed. I did not look up what macOS and Linux do on their own beyond that setting.
 
 ## How the numbers were measured
 
