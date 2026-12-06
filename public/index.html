@@ -986,7 +986,7 @@
           others.forEach(function (o) { if (o !== d && !o.contains(d)) closeIt(o); });
           openIt(d);
           setTimeout(function () {
-            if (d.getBoundingClientRect().top < 0) d.scrollIntoView();
+            if (!window.__kitNav && d.getBoundingClientRect().top < 0) d.scrollIntoView();
           }, still ? 0 : opts.duration + 30);
         });
       }
@@ -1042,9 +1042,16 @@
       var h = [].find.call(document.querySelectorAll("ul.skills h4"), function (x) { return x.textContent.trim() === name; });
       if (!h) return;
       var d = h.closest("details"), g = d.parentElement.closest("details.group");
-      g.open = true; d.open = true;
-      d.classList.add("kit-flash"); setTimeout(function () { d.classList.remove("kit-flash"); }, 1600);
-      setTimeout(function () { d.scrollIntoView({ block: "center", behavior: "smooth" }); }, 60);
+      // Use the page's own summary handlers, so the other group and skill close with the same animation, then glide to the skill once the layout has settled.
+      window.__kitNav = true;
+      if (!g.open || g.classList.contains("is-closing")) g.querySelector("summary").click();
+      if (!d.open || d.classList.contains("is-closing")) d.querySelector("summary").click();
+      var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setTimeout(function () {
+        d.scrollIntoView({ block: d.offsetHeight > window.innerHeight * 0.8 ? "start" : "center", behavior: still ? "auto" : "smooth" });
+        d.classList.add("kit-flash"); setTimeout(function () { d.classList.remove("kit-flash"); }, 1600);
+        setTimeout(function () { window.__kitNav = false; }, 900);
+      }, still ? 0 : 340);
     });
   });
 })();
