@@ -4,7 +4,7 @@ Jakob Christensen · 2026-11-27 · Online: https://jakobchristensen.com/case-fil
 
 **Relevant skills:** [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/lanes](https://jakobchristensen.com/skills/lanes/), [/measure-ui](https://jakobchristensen.com/skills/measure-ui/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/), [/blindfold](https://jakobchristensen.com/skills/blindfold/)
 
-Coding agents use up a subscription limit fast. To see where mine went, I had a script read every Claude Code session on my computer from 7 October to 1 December 2026, 2,649 of them. A session is one conversation with the agent, from the first message until I close it. These 7 rules and 7 habits are what I took from the results. By usage I mean how much of the limit a conversation eats up, which I estimated at API prices. The numbers show where usage went, not what a rule would save, because I did not measure savings. Under several rules you will find a skill: a file of instructions the agent follows when a task fits it, or when you type its name, for example /fresh.
+Coding agents use up a subscription limit fast. To see where mine went, I had a script read every Claude Code session (one conversation with the agent) on my computer from 7 October to 1 December 2026, 2,649 of them. These 7 rules and 7 habits are what I took from the results. By usage I mean how much of the limit a conversation eats up, estimated at API prices. The numbers show where my usage went, not what a rule would save (more under What this does not show). Under several rules you will find a skill, a file of instructions the agent follows when a task fits, for example /fresh.
 
 Rule of thumb: **Usage ≈ number of requests × average conversation length**, because every request re-reads the whole conversation.
 
@@ -16,7 +16,9 @@ Real conversations look the same, only longer. In my sessions the median request
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
-CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at the start of every session. Paste the rules there, or download them.
+CLAUDE.md or AGENTS.md is the file your agent reads at the start of every session. Paste the rules there, or download them.
+
+Cost: the seven rules come to about 350 tokens (1,387 characters divided by four, a rough estimate). Like every line of an always-loaded file, they go out with every request, which is the reason for Habit 5. To check them against your own rule file, save the downloaded rules as claude-code-usage-rules.md in your project and give your agent this prompt: "Read my CLAUDE.md (or AGENTS.md) and the rules in the file claude-code-usage-rules.md. Compare them and give me three lists: which of these rules I already have, which contradict something I wrote, and which are missing. Change nothing." Claude Code also has `/doctor prompt-audit`, which flags instructions written for older models, files that no longer exist and instructions that contradict each other.
 
 1. **Move long conversations to a fresh session.** When I tell you the context is large (about 150k tokens), or when a long task reaches a natural break, write a handoff file and suggest continuing in a fresh session.
 
@@ -96,6 +98,66 @@ CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at 
 
    Why: The cache hit rate is the share of the context that was read from the cache instead of written again. A low rate means you pay the higher write price too often.
 
+## Check your own setup
+
+The numbers above are mine. These checks give you yours, and they only read your own computer.
+
+### 1. Read the cache line
+
+Type `/usage` in Claude Code and look under Session for the line that starts with Prompt cache (main). It appears with Claude Code v2.1.251 and counts the main conversation only, not helpers. The documentation shows this example:
+
+```text
+Prompt cache (main):   14 requests · 91% of input tokens from cache · 2 misses (last 6m 10s ago, 310.2k tokens re-cached) · 1 expected rebuild (compaction or tool-result clearing) · warm (1h TTL, last activity 40s ago)
+```
+
+14 requests were sent, and 91 % of their input tokens came from the cache. A miss is a request that read again what the cache already held. Here there were 2, the last one 6 minutes 10 seconds ago, and it wrote 310.2k tokens back into the cache. An expected rebuild is a miss that follows a compaction or the clearing of old tool results, so it is not a surprise. At the end the line says whether the cache is still warm and how long it lives (1h TTL means one hour). For comparison, about 98 % of the input in my main conversations came from the cache. A low share with many misses is the sign to read the table What resets the cache below.
+
+### 2. Let your agent add it up
+
+If /usage has no such line, or you want the sums yourself, give your agent this prompt:
+
+> Look at this session's transcript file (the newest .jsonl file for this project under .claude/projects in my home folder). The file can repeat the same request several times, so count each request once (by its message id). For those requests add up three token sums: tokens read from the cache, tokens written to the cache, and tokens sent uncached. Then calculate the share of input that came from the cache as cache reads divided by the sum of all three, and count how many requests were sent more than five minutes after the one before. Show the three sums, the share and the count in a small table. Read only the numbers, and do not show me any conversation text.
+
+I ran it on a short session of about 30 requests. The agent reported 1,020,626 tokens read from the cache, 29,644 written and 256 uncached, a share of 97.14 % and no request after a pause of more than five minutes. My own script counted the same, give or take the requests the answer itself added. A first version of this prompt without the sentence about repeated requests counted some twice and reported a share of 99.97 %, so keep that sentence.
+
+### 3. Show the cache in the status line
+
+The status line is the bar at the bottom of Claude Code. A script can fill it, and from v2.1.251 Claude Code hands that script a `prompt_cache` object. These fields are the useful ones: `warm` says whether the cache is still alive, `expires_at` when it goes cold (in epoch seconds, the seconds since 1 January 1970), `hit_ratio` the share of input from the cache (0 to 1), and, from v2.1.260, `last_miss_cause` the likely reason for the last miss, for example `tools_changed`, `system_prompt_changed`, `ttl_expired_5m` or `likely_server_side`. Claude Code runs the script again when a warm cache reaches its expiry time, so the line switches to cold by itself. This script (it needs Node.js) prints something like `cache warm until 14:32 · hit 91% · last miss: tools_changed`. Save it as `~/.claude/cache-line.js`:
+
+```js
+let s = "";
+process.stdin.on("data", d => s += d).on("end", () => {
+  const c = JSON.parse(s).prompt_cache;
+  if (!c) return console.log("cache: no data yet");
+  const until = c.warm && c.expires_at ? "warm until " + new Date(c.expires_at * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "cold";
+  const hit = c.hit_ratio == null ? "?" : Math.round(c.hit_ratio * 100) + "%";
+  const miss = c.last_miss_cause ? " · last miss: " + c.last_miss_cause.causes.join(", ") : "";
+  console.log("cache " + until + " · hit " + hit + miss);
+});
+```
+
+Then point your settings file (`~/.claude/settings.json`) at it:
+
+```json
+{
+  "statusLine": {
+    "type": "command",
+    "command": "node ~/.claude/cache-line.js"
+  }
+}
+```
+
+I tested the script with the sample data from the documentation, not inside a running session, so check that the line shows up. If your status line already shows something, add the cache part to that script instead. It covers the main conversation only.
+
+## What this does not show
+
+- The numbers show where my usage went, not what a rule would save. I did not measure savings, because that needs the same work done twice, with and without the rule.
+- Usage is an estimate at API list prices, not what my plan's limit counted. Anthropic does not document how the limit weighs each kind of token, so a share here is not a share of a weekly limit.
+- They are the sessions of one person, with my kind of work, my projects and my settings.
+- The shares for tool results (21 %) and images (5 %) are rougher still, because their sizes are guessed from characters and pixels.
+- Rule 6 counts only sleep commands, not other ways of waiting. Rule 7, the worktree rule, was not measured. Whether helpers cost less than the same work without them was not measured either.
+- The table of what resets the cache follows the Claude Code documentation of 6 December 2026. I did not measure it, and Claude Code changes often.
+
 ## Claims checked
 
 Four statements that sound plausible, each checked against the documentation or my own measurements.
@@ -106,6 +168,36 @@ Four statements that sound plausible, each checked against the documentation or 
 | /compact always saves. | It reads the whole conversation: cheap while the cache is still valid, full price once it expired. |
 | Changing effort costs the cache. | Not on Fable 5.1 and later (Fable is the Claude model line for the hardest and longest tasks), Opus 5.5, Sonnet 5.5 and Haiku 5.5. A model switch mid-session does. |
 | More rules make a better agent. | Every line of an always-loaded file is sent with every request. |
+
+## What resets the cache, and what uses usage in the background
+
+Checked against the Claude Code documentation on 2026-12-06. Claude Code changes often, so this table can be out of date. Every reset means the next request reads the whole conversation again at the higher write price.
+
+| What you do | Cache | Why |
+| --- | --- | --- |
+| Switch model with `/model` | Reset | Each model has its own cache. The same goes for plan mode with the `opusplan` setting, for a skill that names its own model (for that turn) and for an automatic fallback to another model. |
+| Change the effort level | Depends | Reset on most models. Kept on Fable 5.1 and later, Opus 5.5, Sonnet 5.5 and Haiku 5.5 with an API key or a subscription. |
+| Turn fast mode on or off | Reset | Fast mode and standard speed keep separate caches. |
+| Connect or remove an MCP server, deny a whole tool | Depends | Kept by default on supported models, because tool search loads MCP tools only when needed. Reset when the tools are loaded upfront. |
+| Enable or disable a plugin | Depends | Skills, commands, agents, hooks, monitors and themes keep it. A plugin that brings MCP servers follows the MCP rule above. When a reload would force a full re-read, Claude Code warns first. |
+| Compact the conversation | Reset | The history is replaced by a summary. Cheap while the cache is warm. |
+| Many screenshots pile up | Reset | At the size limit Claude Code drops a batch of the oldest images, and the next request reprocesses the conversation from the earliest of them. |
+| Update Claude Code | Reset | The first conversation after the restart builds its cache from the top. |
+| Edit a file the agent already read, change the permission mode, switch the output style, run a skill, `/recap` | Kept | These append to the conversation or do not touch the request. Plan mode with `opusplan` and a skill with its own model are the exceptions. |
+| Edit CLAUDE.md mid-session | Kept | Claude Code reads it at the start and keeps it in memory, so the edit only applies after `/clear`, `/compact` or a restart. |
+| `/rewind` | Kept | It goes back to a prefix that is already cached. |
+| Start a helper agent | Kept | Your cache stays. The helper builds its own, and its cache lasts five minutes unless you choose longer. |
+
+Some turns also run without you. These are the ones the documentation lists as using usage while a session sits idle:
+
+| What runs | What it does |
+| --- | --- |
+| Scheduled task in the session | Fires on its interval even while you are away and sends the whole conversation each time. |
+| Check-ins on a background command | On some accounts Claude checks a command that stopped printing output. You end them by stopping the command in `/tasks`. |
+| Messages from your other sessions | Arrive as a new turn when this session is idle. The setting `crossSessionInbound` set to `hold` holds them back. |
+| Goal check-ins | At most three per goal while background work is waiting. `CLAUDE_CODE_GOAL_CHECKIN_MINUTES=0` turns them off. |
+| Session recap, idle compaction, prompt suggestions | Short requests while you are idle. Idle compaction can be turned off with `idleCompaction` (v2.1.290 or later). Prompt suggestions mostly read from the cache. |
+| Agent teammates | Each active teammate keeps using tokens until it exits. |
 
 ## Settings worth knowing
 
