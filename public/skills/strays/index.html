@@ -26,7 +26,13 @@
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; }
     * { box-sizing: border-box; }
     body { margin:0; background:var(--bg); color:var(--fg); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.6; }
-    main { max-width: 52rem; margin:0 auto; padding: 3rem 1rem 2rem; }
+    :root { --border-strong: #423e3b; --f-names: ui-monospace, "Cascadia Mono", Consolas, monospace; --f-body: system-ui, -apple-system, "Segoe UI", sans-serif; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .gnav .gn-group > ul { transition: none; } }
+.frame { max-width: 76rem; margin: 0 auto; padding: 3rem 1rem 2rem; }
+.skill-card { border: 1px solid var(--border); border-radius: 1rem; background: var(--surface); padding: 1.75rem; }
+@media (max-width: 60rem) { .layout-nav { grid-template-columns: minmax(0, 1fr); } .layout-nav > :not(.gnav) { grid-column: 1; } .gnav { display: none; } }
+@media (max-width: 30rem) { .frame { padding-inline: 0.75rem; } .skill-card { padding: 1.25rem; } }
     a { color: var(--accent); }
     .crumb { color: var(--muted); font-size: .9rem; margin:0 0 1.5rem; }
     h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); margin:0 0 .25rem; letter-spacing:-.02em; }
@@ -43,7 +49,7 @@
     .more a { color: var(--fg); text-decoration: none; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-weight: 700; }
     .more a:hover, .more a:focus-visible { color: var(--accent); }
     code { background: var(--surface); padding: .1rem .35rem; border-radius:.3rem; }
-    footer { max-width:52rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size:.9rem; }
+    footer { max-width:76rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size:.9rem; }
 /* Touch: every link and button has a 44 px tap area; inline links grow without changing the line height. */
 @media (pointer: coarse) {
   .btn { min-height: 44px; }
@@ -51,10 +57,33 @@
   .more li { padding: .45rem 0; }
 }
 
+  .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 33rem))) minmax(0, 1fr); align-items: start; }
+  .layout-nav > * { min-width: 0; }
+  .layout-nav > :not(.gnav) { grid-column: 2; }
+  .layout-nav > .gnav { grid-column: 3; grid-row: 1; width: 14rem; margin-left: 2.5rem; }
+  .gnav { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto; padding: 0.25rem 0 1rem 0.75rem; scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+  .gn-group { margin: 0 0 0.55rem; }
+  .gn-head { display: block; padding: 0.2rem 0; font-size: 0.78rem; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg); transition: color 0.15s; }
+  .gn-head:hover, .gn-head:focus-visible, .gn-head.is-here { color: var(--accent); }
+  .gnav ul { list-style: none; margin: 0.15rem 0 0; padding: 0; border-left: 1px solid var(--border); }
+  .gnav li a, .gnav li .gn-soon { display: block; padding: 0.14rem 0 0.14rem 0.75rem; margin-left: -1px; border-left: 1px solid transparent; font-family: var(--f-names); font-size: 0.78rem; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
+  .gnav li a.gn-text, .gnav li .gn-soon { font-family: var(--f-body); font-size: 0.82rem; }
+  .gnav li a:hover, .gnav li a:focus-visible, .gnav li a.is-here { color: var(--accent); border-left-color: var(--accent); }
+  .gnav li .gn-soon { color: color-mix(in srgb, var(--muted) 55%, transparent); cursor: default; }
+  .gnav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+  .gn-sep { display: flex; align-items: center; gap: 0.6rem; margin: 1.1rem 0 0.9rem; }
+  .gn-sep::before, .gn-sep::after { content: ""; height: 1px; background: var(--border); }
+  .gn-sep::before { width: 0.5rem; flex: none; }
+  .gn-sep::after { flex: 1; }
+  .gn-sep span { font-size: 0.62rem; font-weight: 650; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+  .gnav .gn-group > ul { overflow: hidden; max-height: 0; margin-top: 0; opacity: 0; transition: max-height 250ms ease, opacity 250ms ease, margin-top 250ms ease; }
+  .gnav .gn-head.is-open + ul { max-height: 24rem; opacity: 1; margin-top: 0.15rem; }
   </style>
 </head>
 <body>
-  <main>
+  <div class="frame"><div class="layout-nav">
+  <nav class="gnav" aria-label="Skills and projects"><div class="gn-block"><div class="gn-group"><a class="gn-head" href="/#g-handlers">Handlers</a><ul><li><a href="/skills/mission-brief/">/mission-brief</a></li><li><a href="/skills/cheap-agents/">/cheap-agents</a></li><li><a href="/skills/lanes/">/lanes</a></li><li><a href="/skills/fresh/">/fresh</a></li><li><a href="/skills/now-and-then/">/now-and-then</a></li><li><a href="/skills/touch-grass/">/touch-grass</a></li><li><a href="/skills/cold-case/">/cold-case</a></li></ul></div><div class="gn-group"><a class="gn-head" href="/#g-fixers">Fixers</a><ul><li><a href="/skills/chop-shop/">/chop-shop</a></li><li><a href="/skills/workaround/">/workaround</a></li><li><a href="/skills/reroll/">/reroll</a></li><li><a href="/skills/unrobot/">/unrobot</a></li></ul></div><div class="gn-group"><a class="gn-head is-open" href="/#g-cleaners">Cleaners</a><ul><li><a href="/skills/cleanup-crew/">/cleanup-crew</a></li><li><a href="/skills/strays/" class="is-here" aria-current="page">/strays</a></li><li><a href="/skills/tidy-sessions/">/tidy-sessions</a></li><li><a href="/skills/tidy-worktrees/">/tidy-worktrees</a></li><li><a href="/skills/stamped/">/stamped</a></li><li><a href="/skills/attic/">/attic</a></li><li><a href="/skills/sweep/">/sweep</a></li></ul></div><div class="gn-group"><a class="gn-head" href="/#g-detectives">Detectives</a><ul><li><a href="/skills/morning-paper/">/morning-paper</a></li><li><a href="/skills/fingerprints/">/fingerprints</a></li><li><a href="/skills/nothing-lost/">/nothing-lost</a></li><li><a href="/skills/lie-detector/">/lie-detector</a></li><li><a href="/skills/blindfold/">/blindfold</a></li><li><a href="/skills/measure-ui/">/measure-ui</a></li><li><a href="/skills/media-review/">/media-review</a></li><li><a href="/skills/am-i-done/">/am-i-done</a></li></ul></div><div class="gn-sep" aria-hidden="true"><span>Bundles</span></div><div class="gn-group"><a class="gn-head" href="/#bundles">Toolkits</a><ul><li><a class="gn-text" href="/#bundles">Case Opened</a></li><li><a class="gn-text" href="/#bundles">Investigation</a></li><li><a class="gn-text" href="/#bundles">Evidence</a></li><li><a class="gn-text" href="/#bundles">Case Closed</a></li><li><a class="gn-text" href="/#bundles">Clear Desk</a></li></ul></div><div class="gn-sep" aria-hidden="true"><span>Reading</span></div><div class="gn-group"><a class="gn-head" href="/#cases">Cases</a><ul><li><a class="gn-text" href="case-files/a-study-in-tokens/">Case #001: A Study in Tokens</a></li><li><a class="gn-text" href="case-files/rules-for-faster-sessions/">Case #002: A Scandal in Slow Motion</a></li><li><a class="gn-text" href="case-files/finish-sessions-cleanly/">Case #003: His Last Commit</a></li><li><a class="gn-text" href="case-files/keep-many-sessions-stable/">Case #004: The Sign of the Many</a></li></ul></div></div><div class="gn-block"><div class="gn-sep" aria-hidden="true"><span>Experiments</span></div><div class="gn-group"><a class="gn-head" href="/#projects">Projects</a><ul><li><span class="gn-text gn-soon" aria-disabled="true">Little Lights: An Alpine Retreat</span></li><li><span class="gn-text gn-soon" aria-disabled="true">TinkerLodge</span></li><li><a class="gn-text" href="/#p-niagara-workshop">Niagara Workshop</a></li><li><a class="gn-text" href="/#p-choir-critique-orchestrator">Choir · Critique Orchestrator</a></li><li><a class="gn-text" href="/#p-students-on-the-loose">Students on the Loose</a></li><li><a class="gn-text" href="/#p-student-handbook">Student Handbook</a></li></ul></div></div></nav>
+  <main class="skill-card">
     <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
     <h1>/strays</h1>
     <p class="sum">Finds commits you never pushed, and pushes them after your OK</p>
@@ -103,6 +132,18 @@
     </ul>
     </nav>
   </main>
+  </div></div>
+  <script>
+(function () {
+  var heads = [].slice.call(document.querySelectorAll(".gnav a.gn-head"));
+  heads.forEach(function (h) {
+    h.addEventListener("click", function (e) {
+      e.preventDefault();
+      heads.forEach(function (o) { o.classList.toggle("is-open", o === h); });
+    });
+  });
+})();
+</script>
   <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
 </body>
 </html>
