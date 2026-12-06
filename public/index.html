@@ -216,6 +216,8 @@
     .group > .skills { margin: -0.55rem 0 0; padding-bottom: 1.85rem; transition: opacity 0.2s ease; }
     .group:last-of-type > .skills { padding-bottom: calc(var(--pad) + 0.3rem); }
     .group[open] > .skills { animation: group-in 0.3s ease; }
+    /* The legend closes the list from below, right-aligned, and takes over the gap that the list kept before. */
+    .group > .skills:has(+ .fav-legend) { padding-bottom: 0.7rem; }
     .group.is-closing > .skills, .group.is-closing > .fav-legend { opacity: 0; }
     @keyframes group-in { from { opacity: 0; transform: translateY(-4px); } }
     /* One row per skill. The whole row opens it, the pill downloads it. */
@@ -228,23 +230,18 @@
     .skill-head:hover { background: var(--hover); }
     .skill-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
     .skills h4 { margin: 0 auto 0 0; font-family: var(--f-names); font-size: 0.95rem; font-weight: var(--w-names); line-height: 1.5; white-space: nowrap; }
-    /* Drawn, not a "▸" glyph: a glyph sits off the middle of its box and jumps up when it turns. */
-    .skills h4::before { content: ""; display: inline-block; width: 0.375rem; height: 0.375rem; margin: 0 0.475rem 0 0.25rem; vertical-align: middle; position: relative; top: -0.055em; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); color: var(--muted); opacity: 0.7; transition: transform 0.15s, color 0.15s, opacity 0.15s; }
-    /* Rows are grey at rest. Yellow marks the row under the pointer and the open one. */
-    .skill-head:hover h4::before, .skill-head:focus-visible h4::before, .skills details[open]:not(.is-closing) h4::before { color: var(--accent); opacity: 1; }
-    .skills details[open]:not(.is-closing) h4::before { transform: rotate(90deg); }
     /* Jakob's favorites: one mark in front of every name, grey, gold for Jakob's favorites, dot = any agent, star = Claude Code Desktop, explained once at the foot of the card (Jakob, 2026-12-01). */
     .fav { display: inline-block; width: 0.4125rem; height: 0.4125rem; margin-left: 0.45rem; vertical-align: middle; position: relative; top: -0.055em; background: var(--accent); }
     .fav-dot { border-radius: 50%; }
     .fav-diamond { width: 0.75rem; height: 0.75rem; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
-    .fav-legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.15rem 1.1rem; margin: 0 0 1.2rem; transition: opacity 0.2s ease; font-size: 0.77rem; line-height: 1.4; color: color-mix(in srgb, var(--muted) 75%, transparent); }
+    .fav-legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.15rem 1.1rem; margin: 0 0 1.85rem; transition: opacity 0.2s ease; font-size: 0.77rem; line-height: 1.4; color: color-mix(in srgb, var(--muted) 75%, transparent); }
     .fav-off { background: color-mix(in srgb, var(--muted) 60%, transparent); }
     .skills h4 .fav { margin: 0 0.45rem 0 0; }
     .skills h4 .fav-dot { margin: 0 calc(0.45rem + 0.16875rem) 0 0.16875rem; }
     .fav-legend .fav { margin: 0 0.35rem 0 0; }
     .fav-legend .fav-dot { margin: 0 0.35rem 0 0.16875rem; }
     .fav-legend .fav-dot + .fav-diamond { margin-left: 0; }
-    .skill-sum { flex-basis: 100%; margin-left: 1.1rem; font-size: 0.9rem; line-height: 1.45; color: var(--muted); }
+    .skill-sum { flex-basis: 100%; margin-left: 0; font-size: 0.9rem; line-height: 1.45; color: var(--muted); }
     @media (min-width: 40rem) {
       .skill-head { display: grid; grid-template-columns: 11.25rem 5.5rem minmax(0, 1fr); gap: 0; align-items: baseline; padding-block: 0.675rem; }
       .skills h4 { margin: 0; }
@@ -261,11 +258,10 @@
       .group-cases .skills h4 { white-space: nowrap; }
     }
     .group-cases .case-link { text-decoration: none; color: inherit; }
-    .group-cases .case-link h4::before { display: none; }
     .group-cases .case-link h4 { transition: color 0.15s; }
     .group-cases .case-link:hover h4, .group-cases .case-link:focus-visible h4 { color: var(--accent); }
     .group-cases .case-link .skill-sum { margin-left: 0; }
-    .skill-desc { margin: 0.6rem 0.65rem 0 1.75rem; color: var(--muted); }
+    .skill-desc { margin: 0.6rem 0.65rem 0 0.65rem; color: var(--muted); }
     .skill-head + .skill-desc { margin-top: 0.35rem; }
     .skill-desc strong { font-weight: 400; color: var(--fg); }
     .download { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.62rem 0.3rem 0.5rem; border: 1px solid transparent; border-radius: 999px; color: var(--muted); line-height: 1; text-decoration: none; transition: color 0.15s, border-color 0.15s, background-color 0.15s; }
@@ -311,7 +307,7 @@
       .card.card-main h2 { font-size: 1.45rem; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .card, .link, .link::after, .theme-toggle, .download, .skill-head, .skills details, .skills h4::before, .skill-group, .group-sign::before, .group-sign::after, .group > .skills { transition: none; }
+      .card, .link, .link::after, .theme-toggle, .download, .skill-head, .skills details, .skill-group, .group-sign::before, .group-sign::after, .group > .skills { transition: none; }
       .group[open] > .skills { animation: none; }
       a.card:hover, a.card:focus-visible { transform: none; }
     }
@@ -402,12 +398,11 @@
             <h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="11" width="3" height="6" rx="1.5"/><rect x="18.5" y="11" width="3" height="6" rx="1.5"/><path d="M20 17c0 2-2 3-5 3"/><circle cx="13.5" cy="20" r="1.5"/></svg><span class="group-text"><span>Handlers</span></span></h3>
             <span class="group-meta"><span class="crew-zip"><span>Hire the whole crew</span><a class="download pack-dl" href="agent-skills/crew-handlers.zip" download="crew-handlers.zip" aria-label="Download crew ZIP" title="Download crew ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a></span><span class="group-count"></span><span class="group-sign" aria-hidden="true"></span></span>
           </summary>
-          <p class="fav-legend"><span><span class="fav fav-dot fav-off" aria-hidden="true"></span>for any coding agent</span><span><span class="fav fav-diamond fav-off" aria-hidden="true"></span>for Claude Code Desktop</span><span><span class="fav fav-dot" aria-hidden="true"></span><span class="fav fav-diamond" aria-hidden="true"></span>Jakob's favorites</span></p>
           <ul class="skills">
             <li>
               <details>
               <summary class="skill-head">
-                <h4><span class="fav fav-dot fav-off" role="img" aria-label="For any coding agent" title="For any coding agent"></span>/mission-brief</h4>
+                <h4><span class="fav fav-dot fav-off" role="img" aria-label="for any coding agent" title="for any coding agent"></span>/mission-brief</h4>
                 <a class="download" href="agent-skills/mission-brief/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Collects small wishes and builds them together in one batch</span>
               </summary>
@@ -420,7 +415,7 @@
             <li>
               <details>
               <summary class="skill-head">
-                <h4><span class="fav fav-dot" role="img" aria-label="Jakob's favorite for any coding agent" title="Jakob's favorite for any coding agent"></span>/cheap-agents</h4>
+                <h4><span class="fav fav-dot" role="img" aria-label="Jakob's favorites, for any coding agent" title="Jakob's favorites, for any coding agent"></span>/cheap-agents</h4>
                 <a class="download" href="agent-skills/cheap-agents/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Decides if a helper agent is worth it, and which model is good enough</span>
               </summary>
@@ -433,7 +428,7 @@
             <li>
               <details>
               <summary class="skill-head">
-                <h4><span class="fav fav-dot fav-off" role="img" aria-label="For any coding agent" title="For any coding agent"></span>/lanes</h4>
+                <h4><span class="fav fav-dot fav-off" role="img" aria-label="for any coding agent" title="for any coding agent"></span>/lanes</h4>
                 <a class="download" href="agent-skills/lanes.zip" download="lanes.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">Keeps agent sessions from overwriting each other's work in one repo</span>
               </summary>
@@ -446,7 +441,7 @@
             <li>
               <details>
               <summary class="skill-head">
-                <h4><span class="fav fav-dot" role="img" aria-label="Jakob's favorite for any coding agent" title="Jakob's favorite for any coding agent"></span>/fresh</h4>
+                <h4><span class="fav fav-dot" role="img" aria-label="Jakob's favorites, for any coding agent" title="Jakob's favorites, for any coding agent"></span>/fresh</h4>
                 <a class="download" href="agent-skills/fresh/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Spots when a session gets too long and hands the work to a fresh one</span>
               </summary>
@@ -459,7 +454,7 @@
             <li>
               <details>
               <summary class="skill-head">
-                <h4><span class="fav fav-dot fav-off" role="img" aria-label="For any coding agent" title="For any coding agent"></span>/now-and-then</h4>
+                <h4><span class="fav fav-dot fav-off" role="img" aria-label="for any coding agent" title="for any coding agent"></span>/now-and-then</h4>
                 <a class="download" href="agent-skills/now-and-then/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Remembers decisions and open points, so every session knows them</span>
               </summary>
@@ -472,7 +467,7 @@
             <li>
               <details>
               <summary class="skill-head">
-                <h4><span class="fav fav-dot fav-off" role="img" aria-label="For any coding agent" title="For any coding agent"></span>/touch-grass</h4>
+                <h4><span class="fav fav-dot fav-off" role="img" aria-label="for any coding agent" title="for any coding agent"></span>/touch-grass</h4>
                 <a class="download" href="agent-skills/touch-grass/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Works through your plan alone while you are away, then reports back</span>
               </summary>
@@ -485,7 +480,7 @@
             <li>
               <details>
               <summary class="skill-head">
-                <h4><span class="fav fav-diamond" role="img" aria-label="Jakob's favorite for Claude Code Desktop" title="Jakob's favorite for Claude Code Desktop"></span>/cold-case</h4>
+                <h4><span class="fav fav-diamond" role="img" aria-label="Jakob's favorites, for Claude Code Desktop" title="Jakob's favorites, for Claude Code Desktop"></span>/cold-case</h4>
                 <a class="download" href="agent-skills/cold-case/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Collects every question your sessions are waiting on into clickable boxes</span>
               </summary>
@@ -496,18 +491,18 @@
               </details>
             </li>
           </ul>
+          <p class="fav-legend"><span><span class="fav fav-dot fav-off" aria-hidden="true"></span>for any coding agent</span><span><span class="fav fav-diamond fav-off" aria-hidden="true"></span>for Claude Code Desktop</span><span><span class="fav fav-dot" aria-hidden="true"></span><span class="fav fav-diamond" aria-hidden="true"></span>Jakob's favorites</span></p>
           </details>
           <details class="group">
           <summary class="group-head">
             <h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20a2.4 2.4 0 0 1 0-3.4l7.2-7.2a2.4 2.4 0 0 1 3.4 3.4l-7.2 7.2A2.4 2.4 0 0 1 4 20Z"/><path d="m14 10 3-3 3-2c1.5-1 1-2.5-.5-2.5"/><circle cx="5.8" cy="18.2" r=".5"/></svg><span class="group-text"><span>Fixers</span></span></h3>
             <span class="group-meta"><span class="crew-zip"><span>Hire the whole crew</span><a class="download pack-dl" href="agent-skills/crew-fixers.zip" download="crew-fixers.zip" aria-label="Download crew ZIP" title="Download crew ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a></span><span class="group-count"></span><span class="group-sign" aria-hidden="true"></span></span>
           </summary>
-          <p class="fav-legend"><span><span class="fav fav-dot fav-off" aria-hidden="true"></span>for any coding agent</span><span><span class="fav fav-diamond fav-off" aria-hidden="true"></span>for Claude Code Desktop</span><span><span class="fav fav-dot" aria-hidden="true"></span><span class="fav fav-diamond" aria-hidden="true"></span>Jakob's favorites</span></p>
           <ul class="skills">
             <li>
               <details>
               <summary class="skill-head">
-                <h4><span class="fav fav-dot" role="img" aria-label="Jakob's favorite for any coding agent" title="Jakob's favorite for any coding agent"></span>/chop-shop</h4>
+                <h4><span class="fav fav-dot" role="img" aria-label="Jakob's favorites, for any coding agent" title="Jakob's favorites, for any coding agent"></span>/chop-shop</h4>
                 <a class="download" href="agent-skills/chop-shop.zip" download="chop-shop.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">Cuts a one-piece 3D model into parts that move</span>
               </summary>
@@ -520,7 +515,7 @@
             <li>
               <details>
               <summary class="skill-head">
-                <h4><span class="fav fav-dot fav-off" role="img" aria-label="For any coding agent" title="For any coding agent"></span>/workaround</h4>
+                <h4><span class="fav fav-dot fav-off" role="img" aria-label="for any coding agent" title="for any coding agent"></span>/workaround</h4>
                 <a class="download" href="agent-skills/workaround/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Finds another route when the direct one is blocked</span>
               </summary>
@@ -533,7 +528,7 @@
             <li>
               <details>
               <summary class="skill-head">
-                <h4><span class="fav fav-dot fav-off" role="img" aria-label="For any coding agent" title="For any coding agent"></span>/reroll</h4>
+                <h4><span class="fav fav-dot fav-off" role="img" aria-label="for any coding agent" title="for any coding agent"></span>/reroll</h4>
                 <a class="download" href="agent-skills/reroll/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Asks again in a new chat that never saw the first answer</span>
               </summary>
@@ -546,7 +541,7 @@
             <li>
               <details>
               <summary class="skill-head">
-                <h4><span class="fav fav-dot fav-off" role="img" aria-label="For any coding agent" title="For any coding agent"></span>/unrobot</h4>
+                <h4><span class="fav fav-dot fav-off" role="img" aria-label="for any coding agent" title="for any coding agent"></span>/unrobot</h4>
                 <a class="download" href="agent-skills/unrobot.zip" download="unrobot.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">Makes a text read as if a person wrote it (WIP)</span>
               </summary>
@@ -557,18 +552,18 @@
               </details>
             </li>
           </ul>
+          <p class="fav-legend"><span><span class="fav fav-dot fav-off" aria-hidden="true"></span>for any coding agent</span><span><span class="fav fav-diamond fav-off" aria-hidden="true"></span>for Claude Code Desktop</span><span><span class="fav fav-dot" aria-hidden="true"></span><span class="fav fav-diamond" aria-hidden="true"></span>Jakob's favorites</span></p>
           </details>
           <details class="group">
           <summary class="group-head">
             <h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 11V3.5a1.5 1.5 0 0 1 3 0V11M7 14l-2 7h14l-2-7M7 14l.6-2a1.5 1.5 0 0 1 1.4-1h6a1.5 1.5 0 0 1 1.4 1l.6 2H7ZM9 21l.7-3M12 21v-3M15 21l-.7-3"/></svg><span class="group-text"><span>Cleaners</span></span></h3>
             <span class="group-meta"><span class="crew-zip"><span>Hire the whole crew</span><a class="download pack-dl" href="agent-skills/crew-cleaners.zip" download="crew-cleaners.zip" aria-label="Download crew ZIP" title="Download crew ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a></span><span class="group-count"></span><span class="group-sign" aria-hidden="true"></span></span>
           </summary>
-          <p class="fav-legend"><span><span class="fav fav-dot fav-off" aria-hidden="true"></span>for any coding agent</span><span><span class="fav fav-diamond fav-off" aria-hidden="true"></span>for Claude Code Desktop</span><span><span class="fav fav-dot" aria-hidden="true"></span><span class="fav fav-diamond" aria-hidden="true"></span>Jakob's favorites</span></p>
           <ul class="skills">
             <li>
               <details>
               <summary class="skill-head">
-                <h4><span class="fav fav-diamond" role="img" aria-label="Jakob's favorite for Claude Code Desktop" title="Jakob's favorite for Claude Code Desktop"></span>/cleanup-crew</h4>
+                <h4><span class="fav fav-diamond" role="img" aria-label="Jakob's favorites, for Claude Code Desktop" title="Jakob's favorites, for Claude Code Desktop"></span>/cleanup-crew</h4>
                 <a class="download" href="agent-skills/cleanup-crew.zip" download="cleanup-crew.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum"><span class="crew-pill">6 skills in 1</span>Tidies up after agent work, asking all questions at once</span>
               </summary>
@@ -582,7 +577,7 @@
             <li>
               <details>
               <summary class="skill-head">
-                <h4><span class="fav fav-dot" role="img" aria-label="Jakob's favorite for any coding agent" title="Jakob's favorite for any coding agent"></span>/strays</h4>
+                <h4><span class="fav fav-dot" role="img" aria-label="Jakob's favorites, for any coding agent" title="Jakob's favorites, for any coding agent"></span>/strays</h4>
                 <a class="download" href="agent-skills/strays/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Finds commits you never pushed, and pushes them after your OK</span>
               </summary>
@@ -595,7 +590,7 @@
             <li>
               <details>
               <summary class="skill-head">
-                <h4><span class="fav fav-diamond fav-off" role="img" aria-label="For Claude Code Desktop" title="For Claude Code Desktop"></span>/tidy-sessions</h4>
+                <h4><span class="fav fav-diamond fav-off" role="img" aria-label="for Claude Code Desktop" title="for Claude Code Desktop"></span>/tidy-sessions</h4>
                 <a class="download" href="agent-skills/tidy-sessions/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Archives finished sessions in Claude Code Desktop, keeps the rest</span>
               </summary>
@@ -608,7 +603,7 @@
             <li>
               <details>
               <summary class="skill-head">
-                <h4><span class="fav fav-dot" role="img" aria-label="Jakob's favorite for any coding agent" title="Jakob's favorite for any coding agent"></span>/tidy-worktrees</h4>
+                <h4><span class="fav fav-dot" role="img" aria-label="Jakob's favorites, for any coding agent" title="Jakob's favorites, for any coding agent"></span>/tidy-worktrees</h4>
                 <a class="download" href="agent-skills/tidy-worktrees/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Removes merged worktrees and branches, keeps the rest</span>
               </summary>
@@ -621,7 +616,7 @@
             <li>
               <details>
               <summary class="skill-head">
-                <h4><span class="fav fav-diamond fav-off" role="img" aria-label="For Claude Code Desktop" title="For Claude Code Desktop"></span>/stamped</h4>
+                <h4><span class="fav fav-diamond fav-off" role="img" aria-label="for Claude Code Desktop" title="for Claude Code Desktop"></span>/stamped</h4>
                 <a class="download" href="agent-skills/stamped/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Puts a ✓ check mark on finished sessions in Claude Code Desktop</span>
               </summary>
@@ -634,7 +629,7 @@
             <li>
               <details>
               <summary class="skill-head">
-                <h4><span class="fav fav-diamond fav-off" role="img" aria-label="For Claude Code Desktop" title="For Claude Code Desktop"></span>/attic</h4>
+                <h4><span class="fav fav-diamond fav-off" role="img" aria-label="for Claude Code Desktop" title="for Claude Code Desktop"></span>/attic</h4>
                 <a class="download" href="agent-skills/attic/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Archives sessions that have a ✓ check mark in Claude Code Desktop</span>
               </summary>
@@ -647,7 +642,7 @@
             <li>
               <details>
               <summary class="skill-head">
-                <h4><span class="fav fav-dot fav-off" role="img" aria-label="For any coding agent" title="For any coding agent"></span>/sweep</h4>
+                <h4><span class="fav fav-dot fav-off" role="img" aria-label="for any coding agent" title="for any coding agent"></span>/sweep</h4>
                 <a class="download" href="agent-skills/sweep.zip" download="sweep.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">Frees disk space on Windows drives, deletes only what you approve</span>
               </summary>
@@ -658,18 +653,18 @@
               </details>
             </li>
           </ul>
+          <p class="fav-legend"><span><span class="fav fav-dot fav-off" aria-hidden="true"></span>for any coding agent</span><span><span class="fav fav-diamond fav-off" aria-hidden="true"></span>for Claude Code Desktop</span><span><span class="fav fav-dot" aria-hidden="true"></span><span class="fav fav-diamond" aria-hidden="true"></span>Jakob's favorites</span></p>
           </details>
           <details class="group">
           <summary class="group-head">
             <h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l5.5 5.5a1.5 1.5 0 0 0 2-2L17 13M6 9a4 4 0 0 1 4-4"/></svg><span class="group-text"><span>Detectives</span></span></h3>
             <span class="group-meta"><span class="crew-zip"><span>Hire the whole crew</span><a class="download pack-dl" href="agent-skills/crew-detectives.zip" download="crew-detectives.zip" aria-label="Download crew ZIP" title="Download crew ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a></span><span class="group-count"></span><span class="group-sign" aria-hidden="true"></span></span>
           </summary>
-          <p class="fav-legend"><span><span class="fav fav-dot fav-off" aria-hidden="true"></span>for any coding agent</span><span><span class="fav fav-diamond fav-off" aria-hidden="true"></span>for Claude Code Desktop</span><span><span class="fav fav-dot" aria-hidden="true"></span><span class="fav fav-diamond" aria-hidden="true"></span>Jakob's favorites</span></p>
           <ul class="skills">
             <li>
               <details>
               <summary class="skill-head">
-                <h4><span class="fav fav-diamond" role="img" aria-label="Jakob's favorite for Claude Code Desktop" title="Jakob's favorite for Claude Code Desktop"></span>/morning-paper</h4>
+                <h4><span class="fav fav-diamond" role="img" aria-label="Jakob's favorites, for Claude Code Desktop" title="Jakob's favorites, for Claude Code Desktop"></span>/morning-paper</h4>
                 <a class="download" href="agent-skills/morning-paper.zip" download="morning-paper.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">After a break, shows where your work stands in one report</span>
               </summary>
@@ -682,7 +677,7 @@
             <li>
               <details>
               <summary class="skill-head">
-                <h4><span class="fav fav-dot fav-off" role="img" aria-label="For any coding agent" title="For any coding agent"></span>/fingerprints</h4>
+                <h4><span class="fav fav-dot fav-off" role="img" aria-label="for any coding agent" title="for any coding agent"></span>/fingerprints</h4>
                 <a class="download" href="agent-skills/fingerprints.zip" download="fingerprints.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">Checks a folder for names, paths and keys before you share it</span>
               </summary>
@@ -695,7 +690,7 @@
             <li>
               <details>
               <summary class="skill-head">
-                <h4><span class="fav fav-dot fav-off" role="img" aria-label="For any coding agent" title="For any coding agent"></span>/nothing-lost</h4>
+                <h4><span class="fav fav-dot fav-off" role="img" aria-label="for any coding agent" title="for any coding agent"></span>/nothing-lost</h4>
                 <a class="download" href="agent-skills/nothing-lost.zip" download="nothing-lost.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">Backs up before a big rewrite, then checks that no line got lost</span>
               </summary>
@@ -708,7 +703,7 @@
             <li>
               <details>
               <summary class="skill-head">
-                <h4><span class="fav fav-dot fav-off" role="img" aria-label="For any coding agent" title="For any coding agent"></span>/lie-detector</h4>
+                <h4><span class="fav fav-dot fav-off" role="img" aria-label="for any coding agent" title="for any coding agent"></span>/lie-detector</h4>
                 <a class="download" href="agent-skills/lie-detector/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Makes your agent measure claims like faster, smaller or unused</span>
               </summary>
@@ -721,7 +716,7 @@
             <li>
               <details>
               <summary class="skill-head">
-                <h4><span class="fav fav-dot fav-off" role="img" aria-label="For any coding agent" title="For any coding agent"></span>/blindfold</h4>
+                <h4><span class="fav fav-dot fav-off" role="img" aria-label="for any coding agent" title="for any coding agent"></span>/blindfold</h4>
                 <a class="download" href="agent-skills/blindfold.zip" download="blindfold.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">Blind-tests whether a changed prompt really is better</span>
               </summary>
@@ -734,7 +729,7 @@
             <li>
               <details>
               <summary class="skill-head">
-                <h4><span class="fav fav-dot fav-off" role="img" aria-label="For any coding agent" title="For any coding agent"></span>/measure-ui</h4>
+                <h4><span class="fav fav-dot fav-off" role="img" aria-label="for any coding agent" title="for any coding agent"></span>/measure-ui</h4>
                 <a class="download" href="agent-skills/measure-ui/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Checks a web page with measured numbers instead of by eye</span>
               </summary>
@@ -747,7 +742,7 @@
             <li>
               <details>
               <summary class="skill-head">
-                <h4><span class="fav fav-dot fav-off" role="img" aria-label="For any coding agent" title="For any coding agent"></span>/media-review</h4>
+                <h4><span class="fav fav-dot fav-off" role="img" aria-label="for any coding agent" title="for any coding agent"></span>/media-review</h4>
                 <a class="download" href="agent-skills/media-review.zip" download="media-review.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">Checks generated images, audio and video against your brief</span>
               </summary>
@@ -760,7 +755,7 @@
             <li>
               <details>
               <summary class="skill-head">
-                <h4><span class="fav fav-diamond" role="img" aria-label="Jakob's favorite for Claude Code Desktop" title="Jakob's favorite for Claude Code Desktop"></span>/am-i-done</h4>
+                <h4><span class="fav fav-diamond" role="img" aria-label="Jakob's favorites, for Claude Code Desktop" title="Jakob's favorites, for Claude Code Desktop"></span>/am-i-done</h4>
                 <a class="download" href="agent-skills/am-i-done/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Checks whether the whole task is finished before you close the chat</span>
               </summary>
@@ -771,6 +766,7 @@
               </details>
             </li>
           </ul>
+          <p class="fav-legend"><span><span class="fav fav-dot fav-off" aria-hidden="true"></span>for any coding agent</span><span><span class="fav fav-diamond fav-off" aria-hidden="true"></span>for Claude Code Desktop</span><span><span class="fav fav-dot" aria-hidden="true"></span><span class="fav fav-diamond" aria-hidden="true"></span>Jakob's favorites</span></p>
           </details>
           <div class="kits">
             <p class="kits-label">The skills for each stage, bundled as kits:</p>

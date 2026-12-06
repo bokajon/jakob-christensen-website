@@ -66,7 +66,7 @@
     .figs { color: var(--muted); font-size: .9rem; margin: 0 0 .8rem; }
     .cap, .fine { color: var(--muted); font-size: .85rem; margin: .7rem 0 0; }
     .row { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: .7rem; font-size: .85rem; color: var(--muted); margin: .35rem 0; }
-    .track { display: flex; align-items: center; gap: .5rem; height: 1.1rem; min-width: 0; }
+    .track { display: flex; align-items: center; gap: 0; height: 1.1rem; min-width: 0; } /* no gap: the new block of one request must end exactly where the grey of the next request ends */
     .track i { display: block; height: 100%; flex: none; }
     .track .old { background: var(--muted); opacity: .5; border-radius: .2rem 0 0 .2rem; }
     .track .new { background: var(--accent); border-radius: .2rem; }
@@ -230,7 +230,7 @@
           <p class="kind"><b>One line</b></p>
           <p class="r">Run only the tests that cover the changed files (for example <code>vitest related --run &lt;files&gt;</code>), and the project's full test and lint run before merging. Write long output to a log file and read only the relevant lines, not the whole file.</p>
         </div>
-        <div class="stat"><p class="num"><b>21 %</b>of everything sent in my sessions was tool results: command output and file contents (an estimate). Test output was only about 1 % of those results.</p></div>
+        <div class="stat"><p class="num"><b>21 %</b>of everything sent in my sessions was tool results: command output and file contents. Test output was only about 1 % of those results.</p></div>
         <div class="why"><p class="lab">Why</p><p>Whatever the agent reads is sent again with every later request.</p></div>
       </li>
       <li id="rule-3">
@@ -240,7 +240,7 @@
           <p class="r">When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.</p>
           <p class="skill">Skill: <a href="/skills/measure-ui/">/measure-ui</a> checks a page's layout with measured element sizes and positions instead of screenshots.</p>
         </div>
-        <div class="stat"><p class="num"><b>5 %</b>of everything sent in my sessions was images (an estimate).</p></div>
+        <div class="stat"><p class="num"><b>5 %</b>of everything sent in my sessions was images.</p></div>
         <div class="why"><p class="lab">Why</p><p>A screenshot is large and stays in the conversation. Once too many pile up, Claude Code drops the oldest ones, and the next request processes the conversation anew from that point instead of reading it from the cache.</p></div>
       </li>
       <li id="rule-4">

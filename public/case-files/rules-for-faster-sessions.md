@@ -6,17 +6,17 @@ Jakob Christensen · 2026-11-29
 
 A session can feel slow for two reasons: the agent is busy working, or the agent is waiting for you to answer. I measured both across 2,659 of my own sessions, and they came out almost equal. That is why the rules below go after both. Some make the agent's work shorter, and some make it wait for you less often.
 
-A session is one conversation with the agent, from your first message until you close it. It is made of back-and-forths: you send a message, the agent works, and it replies. Here is how the time adds up.
+A session is one conversation with the agent. It is made of back-and-forths: you send a message, the agent works, and it replies. Here is how the time adds up.
 
 Rule of thumb: **Session time ≈ back-and-forths × (agent time + your reply time).** One back-and-forth: you send a message, the agent works, it replies. Commands run inside the agent time.
 
 Where the session time went: the agent was working in 52 % of it (367 h of 703 h), and it was waiting for my reply in 48 %.
 
-Speed rules mostly come down to cutting the checks. A check runs the project's tests, its lint (an automatic scan for style and coding errors) and its build. The agent often needs only the related tests, which are the tests that cover the changed files. Typically the related tests took 24 s and the full check 62 s. These were different changes, so the gap is not a saving per change, but it shows how much a check can cost.
+Speed rules mostly come down to cutting the checks. A check runs the project's tests, its lint (an automatic scan for style and coding errors) and its build. The agent often needs only the related tests, which are the tests that cover the changed files. Typically the related tests took 24 s and the full check 62 s (different changes, see "What this does not show" below).
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
-CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at the start of every session. Paste the rules there, or download them.
+CLAUDE.md or AGENTS.md is the file your agent reads at the start of every session. Paste the rules there, or download them.
 
 1. **Test only what changed.** Before a commit, run only the tests that cover the changed files (for example `vitest related --run <files>`), and the full check once, before merging.
 
@@ -54,7 +54,7 @@ CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at 
 
    Why: A question that waits for you stops the session. My reply time was about half of all session time, so every question that can be avoided or bundled saves a wait.
 
-   Skill: [/cold-case](https://jakobchristensen.com/skills/cold-case/) collects the open questions of all your sessions into one pass. A skill is a ready-made instruction file your agent follows when you type its name.
+   Skill: [/cold-case](https://jakobchristensen.com/skills/cold-case/) collects the open questions of all your sessions into one pass. A skill is an instruction file your agent follows when you type its name.
 
 2. **Write a brief that needs no follow-up.** Give the agent a brief (your description of the task) it can finish without follow-up questions.
 
@@ -63,6 +63,13 @@ CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at 
 3. **Batch small requests.** Collect small requests and send them as one batch, and run the full check once per batch, not after every change.
 
    Why: The full check runs everything, however small the change, so running it after every tiny change adds that wait every time. 62 s is what it typically took in my sessions, each time.
+
+## What this does not show
+
+- The gap between related tests (24 s) and the full check (62 s) compares different changes. It is not the same change run both ways, so it is not a saving per change.
+- No rule's saving was measured. That would need the same work done twice, with and without the rule. The rules come from experience, and only the worktree rule was tested on its own (6 s against 11 s, while the transcript values of 8 s against 11 s come from different calls).
+- The numbers describe one person on one machine, with two main projects and a website. Yours may differ.
+- How each number was measured is in the chapter "How the numbers were measured" below.
 
 ## Claims checked
 
