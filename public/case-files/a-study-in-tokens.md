@@ -14,25 +14,25 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 
 **Example**
 
-A request is each time the agent sends the conversation to the model. That happens for every reply and every tool step, and each time the whole conversation so far (the context) goes along. Claude Code keeps a temporary copy of it (the cache) that makes re-reading cheaper, but only until the copy expires. Reading from the cache is cheap, writing the context into it again costs more. Here is how five requests in a row add up: Request 1 sends one block of text. Request 2 sends that block again plus one new block, and request 5 sends everything requests 1 to 4 added again plus one new block. Illustration with equal steps.
+A request is each time the agent sends the conversation to the model. That happens for every reply and every tool step, and each time the whole conversation so far (the context) goes along. The model service keeps a temporary copy of it (the cache) that makes re-reading cheaper, but only until the copy expires. Reading from the cache is cheap, writing the context into it again costs more. Here is how five requests in a row add up: Request 1 sends one block of text. Request 2 sends that block again plus one new block, and request 5 sends everything requests 1 to 4 added again plus one new block. The illustration on the live page uses equal steps.
 
-Real conversations look the same, only longer. In my sessions the median request carried 139k tokens of context, and one in ten carried more than 329k. A token is a small piece of text, about three quarters of a word.
+Real conversations look the same, only longer. In my sessions requests carried far more context than in this example: the median request carried 139k tokens of context, and one in ten carried more than 329k. A token is a small piece of text, about three quarters of a word.
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
-CLAUDE.md or AGENTS.md is the file your agent reads at the start of every session. Paste the rules there, or download them.
+Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session, and Claude Code reads AGENTS.md only when there is no CLAUDE.md. Paste the rules into the file your agent reads, or download them.
 
-Cost: the seven rules come to about 350 tokens (1,387 characters). Like every line of an always-loaded file, they go out with every request, which is the reason for Habit 5. To check them against your own rule file, save the downloaded rules as claude-code-usage-rules.md in your project and give your agent this prompt: "Read my CLAUDE.md (or AGENTS.md) and the rules in the file claude-code-usage-rules.md. Compare them and give me three lists: which of these rules I already have, which contradict something I wrote, and which are missing. Change nothing." I tested this prompt in a scratch folder. The result is under Claims checked. Claude Code also has `/doctor prompt-audit`, which flags instructions written for older models, files that no longer exist and instructions that contradict each other.
+Cost: the seven rules come to about 360 tokens (1,452 characters). Like every line of an always-loaded file, they go out with every request, which is the reason for Habit 5. To check them against your own rule file, save the downloaded rules as claude-code-usage-rules.md in your project and give your agent this prompt: "Read my CLAUDE.md (or AGENTS.md) and the rules in the file claude-code-usage-rules.md. Compare them and give me three lists: which of these rules I already have, which contradict something I wrote, and which are missing. Change nothing." I tested this prompt in a scratch folder. The result is under Claims checked. Claude Code also has `/doctor prompt-audit` (v2.1.283 or later), which audits your instructions.
 
 1. **Move long conversations to a fresh session.** When I tell you the context is large (about 150k tokens), or when a long task reaches a natural break, write a handoff file and suggest continuing in a fresh session.
 
    Why: A handoff file is a short summary of the state, written so a fresh session can continue. You see the context size with /context in Claude Code, or in the status line, the bar at the bottom. Every request re-reads the whole conversation, so the longer it gets, the more each request costs.
 
-   The [/fresh](https://jakobchristensen.com/skills/fresh/) skill notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's fantastic [/handoff](https://www.aihero.dev/skills-handoff) skill.
+   The [/fresh](https://jakobchristensen.com/skills/fresh/) skill notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's [/handoff](https://www.aihero.dev/skills-handoff) skill.
 
-2. **Keep long output out of the conversation.** Run only the tests that cover the changed files (for example `vitest related --run <files>`), and the project's full test and lint run before merging. Write long output to a log file and read only the relevant lines, not the whole file.
+2. **Keep long output out of the conversation.** Run targeted tests when your test runner supports it, and the project's full test and lint run before merging. Write long output to a log file and read only the relevant lines, not the whole file.
 
-   Why: Whatever the agent reads is sent again with every later request.
+   Why: Whatever the agent reads is sent again with every later request. For example, `vitest related --run <files>` runs only the tests that cover the changed files.
 
 3. **Measure layouts, don't screenshot them.** When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.
 
@@ -40,9 +40,9 @@ Cost: the seven rules come to about 350 tokens (1,387 characters). Like every li
 
    The [/measure-ui](https://jakobchristensen.com/skills/measure-ui/) skill checks a page's layout with measured element sizes and positions instead of screenshots.
 
-4. **Give helpers the cheapest model that works.** When you start a helper agent, set its model explicitly: Haiku (small) for search and reading, Sonnet (mid-size) at medium effort for building from a clear brief, the largest model only for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context.
+4. **Give helpers the cheapest model that works.** When you start a helper agent, set its model explicitly and use the cheapest model that can do the job, escalating only when it cannot. For example Haiku (small) for search and reading, Sonnet (mid-size) at medium effort for building from a clear brief, the largest model for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context.
 
-   Why: A helper agent is a second agent the main one starts for a side job. Haiku, Sonnet and Opus are Claude models, from small to large. Effort is a setting for how long the model thinks before it answers. Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 12 % of my usage.
+   Why: A helper agent is a second agent the main one starts for a side job. Haiku, Sonnet and Opus are Claude models, from small to large. Effort is a setting for how long the model thinks before it answers. Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 11.9 % of my usage.
 
    The [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/) skill decides whether a helper is worth starting and picks the cheapest model that does its job.
 
@@ -54,7 +54,7 @@ Cost: the seven rules come to about 350 tokens (1,387 characters). Like every li
 
    Why: Each time the agent checks whether a command is done, it sends a new request that carries the whole conversation. In my sessions this share was small: 0.6 % of my usage.
 
-7. **One worktree per parallel session.** If you run several sessions on one repository at the same time, give each its own worktree and branch (`claude --worktree <name>`), and merge one branch at a time into the main branch.
+7. **One worktree per parallel session.** If you run several sessions on one repository at the same time, give each its own worktree and branch (`claude --worktree <name>` in Claude Code), and merge one branch at a time into the main branch.
 
    Why: A worktree is a second folder for the same project (repository), on its own branch. Two sessions working in the same folder can overwrite each other's changes, and repairing that costs extra requests.
 
@@ -72,7 +72,7 @@ Cost: the seven rules come to about 350 tokens (1,387 characters). Like every li
 
 3. **After a long break, start fresh.** After a break of over an hour in a long conversation, start fresh from a handoff file. What counts as long is your call. I use about 100k tokens.
 
-   Why: On a subscription the cache of the main conversation expires after one hour, so after a longer pause the whole context is written again. Such requests made up 4.5 % of usage.
+   Why: On a subscription the cache of the main conversation expires after one hour (while you use your plan's included usage), so after a longer pause the whole context is written again. Such requests made up 4.5 % of usage.
 
    The [/fresh](https://jakobchristensen.com/skills/fresh/) skill also resumes work from a handoff file after a long pause.
 
@@ -82,7 +82,7 @@ Cost: the seven rules come to about 350 tokens (1,387 characters). Like every li
 
 5. **Keep always-loaded rule files short.** Keep the rule files the agent loads at the start of every session short: a small index file that points to topic files, which are read only when needed.
 
-   Why: Every line of a file that loads at the start of each session goes out with every request.
+   Why: Every line of a file that loads at the start of each session goes out with every request. Mention topic files by path in the index and do not `@import` them, because an imported file loads together with the file that imports it.
 
 6. **Switch off unused MCP servers.** Turn off MCP servers you do not use.
 
@@ -94,7 +94,7 @@ Cost: the seven rules come to about 350 tokens (1,387 characters). Like every li
 
 ## Check your own setup
 
-The numbers above are mine. These checks give you yours, and they only read your own computer.
+The numbers above are mine. You can check your own session's cache usage in three ways, and they only read your own computer.
 
 ### 1. Read the cache line
 
@@ -104,25 +104,26 @@ Type `/usage` in Claude Code and look under Session for the line that starts wit
 Prompt cache (main):   14 requests · 91% of input tokens from cache · 2 misses (last 6m 10s ago, 310.2k tokens re-cached) · 1 expected rebuild (compaction or tool-result clearing) · warm (1h TTL, last activity 40s ago)
 ```
 
-14 requests were sent, and 91 % of their input tokens came from the cache. A miss is a request that read again what the cache already held. Here there were 2, the last one 6 minutes 10 seconds ago, and it wrote 310.2k tokens back into the cache. An expected rebuild is a miss that follows a compaction or the clearing of old tool results, so it is not a surprise. At the end the line says whether the cache is still warm and how long it lives (1h TTL means one hour). For comparison, about 98 % of the input in my main conversations came from the cache. A low share with many misses is the sign to read the table What resets the cache below.
+14 requests were sent, and 91 % of their input tokens came from the cache. A miss is a request that read again what the cache already held. Here there were 2, the last one 6 minutes 10 seconds ago, and together they wrote 310.2k tokens back into the cache. An expected rebuild is a miss that follows a compaction or the clearing of old tool results, so it is not a surprise. At the end the line says whether the cache is still warm and how long it lives (1h TTL means one hour). For comparison, about 98 % of the input in my main conversations came from the cache. Reads cost far less per token than writes, so even then 33.4 % of my usage went to cache writes. A low share with many misses is the sign to read the table What resets the cache, and what uses usage in the background below.
 
 ### 2. Let your agent add it up
 
 If /usage has no such line, or you want the sums yourself, give your agent this prompt:
 
-> Look at this session's transcript file (the newest .jsonl file for this project under .claude/projects in my home folder). The file can repeat the same request several times, so count each request once (by its message id). For those requests add up three token sums: tokens read from the cache, tokens written to the cache, and tokens sent uncached. Then calculate the share of input that came from the cache as cache reads divided by the sum of all three, and count how many requests were sent more than five minutes after the one before. Show the three sums, the share and the count in a small table. Read only the numbers, and do not show me any conversation text.
+> Look at this session's transcript file (the newest .jsonl file for this project under .claude/projects in my home folder, and if several sessions run, ask me which). The file can repeat the same request several times, so count each request once (by its message id). For those requests add up three token sums: tokens read from the cache, tokens written to the cache, and tokens sent uncached. Then calculate the share of input that came from the cache as cache reads divided by the sum of all three, and count how many requests were sent more than one hour after the one before. Show the three sums, the share and the count in a small table. Read only the numbers, and do not show me any conversation text.
 
 Keep the sentence about repeated requests in the prompt, because without it the agent can count the same request twice. I ran this prompt on a short session. The result is under Claims checked.
 
 ### 3. Show the cache in the status line
 
-The status line is the bar at the bottom of Claude Code. A script can fill it, and from v2.1.251 Claude Code hands that script a `prompt_cache` object. These fields are the useful ones: `warm` says whether the cache is still alive, `expires_at` when it goes cold (in epoch seconds, the seconds since 1 January 1970), `hit_ratio` the share of input from the cache (0 to 1), and, from v2.1.260, `last_miss_cause` the likely reason for the last miss, for example `tools_changed`, `system_prompt_changed`, `ttl_expired_5m` or `likely_server_side`. Claude Code runs the script again when a warm cache reaches its expiry time, so the line switches to cold by itself. This script (it needs Node.js) prints something like `cache warm until 14:32 · hit 91% · last miss: tools_changed`. Save it as `~/.claude/cache-line.js`:
+The status line is the bar at the bottom of Claude Code. A script can fill it, and from v2.1.251 Claude Code hands that script a `prompt_cache` object. These fields are the useful ones: `warm` says whether the cache is still alive, `expires_at` when it goes cold (in epoch seconds, the seconds since 1 January 1970), `hit_ratio` the share of input from the cache (0 to 1), and, from v2.1.260, `last_miss_cause` the likely reason for the last miss, for example `tools_changed`, `system_prompt_changed`, `ttl_expired_5m` or `likely_server_side`. `caching_observed` is `false` when prompt caching is off or your provider does not report it. Claude Code runs the script again when a warm cache reaches its expiry time, so the line switches to cold by itself. This script (it needs Node.js) prints something like `cache warm until 14:32 · hit 91% · last miss: tools_changed`. Save it as `~/.claude/cache-line.js`:
 
 ```js
 let s = "";
 process.stdin.on("data", d => s += d).on("end", () => {
   const c = JSON.parse(s).prompt_cache;
   if (!c) return console.log("cache: no data yet");
+  if (c.caching_observed === false) return console.log("cache: not reported");
   const until = c.warm && c.expires_at ? "warm until " + new Date(c.expires_at * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "cold";
   const hit = c.hit_ratio == null ? "?" : Math.round(c.hit_ratio * 100) + "%";
   const miss = c.last_miss_cause ? " · last miss: " + c.last_miss_cause.causes.join(", ") : "";
@@ -130,7 +131,7 @@ process.stdin.on("data", d => s += d).on("end", () => {
 });
 ```
 
-Then point your settings file (`~/.claude/settings.json`) at it:
+Then add this to your existing settings file (`~/.claude/settings.json`):
 
 ```json
 {
@@ -149,18 +150,18 @@ Four statements that sound plausible, each checked against the documentation or 
 
 | Claim | Documented or measured |
 | --- | --- |
-| Helper agents save usage. | Each helper has its own context. Across my sessions, helpers made 12 % of usage. Whether the same work without them would have cost less was not measured. |
+| Helper agents save usage. | Each helper has its own context. Across my sessions, helpers made 11.9 % of usage. Whether the same work without them would have cost less was not measured. |
 | /compact always saves. | It reads the whole conversation: cheap while the cache is still valid, full price once it expired. |
 | Changing effort costs the cache. | Not on Fable 5.1 and later (Fable is the Claude model line for the hardest and longest tasks), Opus 5.5, Sonnet 5.5 and Haiku 5.5. A model switch mid-session does. |
-| More rules make a better agent. | Every line of an always-loaded file is sent with every request. |
+| More rules make a better agent. | I did not measure how well agents follow more rules. Every line of an always-loaded file is sent with every request, so more rules cost more. |
 
-### Compare your rules with the downloaded rules (the prompt under What these rules cost)
+### Compare your rules with the downloaded rules (the prompt under Rules for your agent)
 
-I ran this prompt on Sonnet in a scratch folder with a four-line CLAUDE.md and the first three rules. It found one rule already there (hand over long sessions), two contradictions (helpers always on the largest model, full tests after every change) and two gaps (long output into a log file, the 150k mark).
+I ran this prompt on Sonnet in a scratch folder with a four-line CLAUDE.md (hand over to a fresh session when the conversation gets long, run every helper on the largest model, run the full test suite after every change, answer in short sentences) and all seven rules. It found Rule 1 already there, two contradictions (Rule 2 against the full tests after every change, Rule 4 against the helpers on the largest model) and four rules missing (3, 5, 6 and 7).
 
 ### Let your agent add it up (prompt 2 under Check your own setup)
 
-I ran it on a short session of about 30 requests. The agent reported 1,020,626 tokens read from the cache, 29,644 written and 256 uncached, a share of 97.14 % and no request after a pause of more than five minutes. My own script counted the same, give or take the requests the answer itself added. A first version of this prompt without the sentence about repeated requests counted some twice and reported a share of 99.97 %, so keep that sentence.
+I ran it on a short session of 20 requests. The agent reported 1,146,849 tokens read from the cache, 34,508 written and 40 uncached, a share of 97.08 % and no request after a pause of more than one hour. My own script counted the same, give or take the requests the answer itself added. A first version of this prompt without the sentence about repeated requests counted some twice and reported a share of 99.97 %, so keep that sentence.
 
 ### Show the cache in the status line (the script)
 
@@ -168,39 +169,39 @@ I tested the script with the sample data from the documentation, not inside a ru
 
 ## What resets the cache, and what uses usage in the background
 
-Checked against the Claude Code documentation on 2026-12-06. Claude Code changes often, so this table can be out of date. Every reset means the next request reads the whole conversation again at the higher write price.
+Checked against the Claude Code documentation on 2026-12-06. Claude Code changes often, so this table can be out of date. A reset means the next request has to process some or all of its context again, at the higher write price.
 
 | What you do | Cache | Why |
 | --- | --- | --- |
-| Switch model with `/model` | Reset | Each model has its own cache. The same goes for plan mode with the `opusplan` setting, for a skill that names its own model (for that turn) and for an automatic fallback to another model. |
+| Switch model with `/model` | Reset | Each model has its own cache. The same goes for plan mode with the `opusplan` setting (Opus for planning, Sonnet for the rest), for a skill that names its own model (for that turn) and for an automatic fallback to another model. |
 | Change the effort level | Depends | Reset on most models. Kept on Fable 5.1 and later, Opus 5.5, Sonnet 5.5 and Haiku 5.5 with an API key or a subscription. |
 | Turn fast mode on or off | Reset | Fast mode and standard speed keep separate caches. |
 | Connect or remove an MCP server, deny a whole tool | Depends | Kept by default on supported models, because tool search loads MCP tools only when needed. Reset when the tools are loaded upfront. |
 | Enable or disable a plugin | Depends | Skills, commands, agents, hooks, monitors and themes keep it. A plugin that brings MCP servers follows the MCP rule above. When a reload would force a full re-read, Claude Code warns first. |
-| Compact the conversation | Reset | The history is replaced by a summary. Cheap while the cache is warm. |
-| Many screenshots pile up | Reset | At the size limit Claude Code drops a batch of the oldest images, and the next request reprocesses the conversation from the earliest of them. |
+| Compact the conversation | Partial | The history is replaced by a summary. Cheap while the cache is warm. |
+| Many screenshots pile up | Partial | At the size limit Claude Code drops a batch of the oldest images, and the next request reprocesses the conversation from the earliest of them. |
 | Update Claude Code | Reset | The first conversation after the restart builds its cache from the top. |
 | Edit a file the agent already read, change the permission mode, switch the output style, run a skill, `/recap` | Kept | These append to the conversation or do not touch the request. Plan mode with `opusplan` and a skill with its own model are the exceptions. |
 | Edit CLAUDE.md mid-session | Kept | Claude Code reads it at the start and keeps it in memory, so the edit only applies after `/clear`, `/compact` or a restart. |
 | `/rewind` | Kept | It goes back to a prefix that is already cached. |
 | Start a helper agent | Kept | Your cache stays. The helper builds its own, and its cache lasts five minutes unless you choose longer. |
 
-Some turns also run without you. These are the ones the documentation lists as using usage while a session sits idle:
+Claude Code can also send requests while you are away. The documentation lists these cases:
 
 | What runs | What it does |
 | --- | --- |
 | Scheduled task in the session | Fires on its interval even while you are away and sends the whole conversation each time. |
-| Check-ins on a background command | On some accounts Claude checks a command that stopped printing output. You end them by stopping the command in `/tasks`. |
+| Check-ins on a background command | On some accounts Claude checks a command that stopped printing output. You end them by stopping the command in `/tasks`, or by sending a message if the main conversation started the command. |
 | Messages from your other sessions | Arrive as a new turn when this session is idle. The setting `crossSessionInbound` set to `hold` holds them back. |
-| Goal check-ins | At most three per goal while background work is waiting. `CLAUDE_CODE_GOAL_CHECKIN_MINUTES=0` turns them off. |
-| Session recap, idle compaction, prompt suggestions | Short requests while you are idle. Idle compaction can be turned off with `idleCompaction` (v2.1.290 or later). Prompt suggestions mostly read from the cache. |
+| Goal check-ins | At most three idle check-ins per goal between your prompts, while background work is waiting. `CLAUDE_CODE_GOAL_CHECKIN_MINUTES=0` turns them off. |
+| Session recap, idle compaction, prompt suggestions | Requests while you are idle. Idle compaction can be turned off with `idleCompaction` (v2.1.290 or later). Prompt suggestions mostly read from the cache. |
 | Agent teammates | Each active teammate keeps using tokens until it exits. |
 
 ## Settings worth knowing
 
 | Setting | What it does |
 | --- | --- |
-| Cache lifetime | `promptCacheTtl` (main conversation) and `subagentPromptCacheTtl` (everything else), each `5m` or `1h`, Claude Code v2.1.242 or later. On a subscription the main conversation gets one hour, helpers and compaction (summarising the conversation) get five minutes. |
+| Cache lifetime | `promptCacheTtl` (main conversation) and `subagentPromptCacheTtl` (everything else), each `5m` or `1h`, Claude Code v2.1.242 or later. On a subscription the main conversation gets one hour, most helper requests and compaction (summarising the conversation) get five minutes. |
 | Silent drop to 5 min | Once your plan's usage limit is used up and Claude Code draws on usage credits (extra usage billed beyond the plan limit), the main conversation drops from a 1-hour to a 5-minute cache. To keep 1 hour, set `promptCacheTtl` to `"1h"`. |
 | Actions that always reset the cache | Switching fast mode (a faster setting at a higher cost per token, with its own cache), updating Claude Code. Reloading plugins and denying a whole tool only sometimes reset it, see the table above. |
 | /usage | Breaks usage down by skills, helper agents (Claude Code calls them subagents), plugins and MCP servers. |
@@ -210,7 +211,7 @@ Some turns also run without you. These are the ones the documentation lists as u
 ### Summary
 
 - All my local Claude Code transcripts from 2026-10-07 to 2026-12-01 were read by script: 2,649 sessions with 167,649 requests. Each token is counted at what it would cost through the paid API (the API list price per model), so every share is an estimate.
-- A single session can differ a lot from the whole. One long session made up an estimated 32 % of my usage in the 7 days before it ended, and helpers made 83 % of it, against 12 % across all sessions.
+- A single session can differ a lot from the whole. One long session made up an estimated 32 % of my usage in the 7 days before it ended, and helpers made 83 % of it, against 11.9 % across all sessions.
 
 ### Measurements
 
@@ -220,8 +221,10 @@ Some turns also run without you. These are the ones the documentation lists as u
 | Requests | 167,649 (143,781 main conversation, 23,868 helpers) |
 | Context per request (main conversation) | median (middle value) 139k tokens, one in ten above 329k |
 | Requests over 150k tokens | 41 % of main-conversation requests, 46 % of all usage |
-| Cache hit rate (main conversation) | 98 % |
+| Cache hit rate (main conversation) | 98 % of input tokens |
 | Requests after a pause of 1 h or more | 4.5 % of all usage |
+| Requests after a model switch | 0.5 % of all usage |
+| Requests that only slept in the foreground | 0.6 % of all usage |
 | Largest tenth of sessions | 64 % of all usage |
 | Rule of thumb | requests × average context matched 98 % of the differences in usage between 2,317 sessions with 5 or more requests (partly by construction) |
 
@@ -237,8 +240,6 @@ By agent: Opus main conversation 61.1 %, Sonnet main conversation 22.2 %, helper
 
 By token type: cache reads 47.3 %, cache writes 33.4 %, output 19.3 %, input 0.0 %.
 
-Estimated at API list prices, not what the subscription counted.
-
 ### Notes
 
 - Polling: only requests whose one action was a sleep in the foreground of the shell are counted. Such sleeps were 2.2 % of 98,753 shell calls. Waiting through other tools (monitors, listing sessions) is not counted.
@@ -248,19 +249,19 @@ Estimated at API list prices, not what the subscription counted.
 ### Method and limitations
 
 - Usage on this page means how much of the limit a conversation eats up, estimated at API prices.
-- The size of the rules is about 350 tokens (1,387 characters divided by four), not a measurement.
+- The size of the rules is about 360 tokens (1,452 characters divided by four), not a measurement.
 - The five-request illustration at the top uses equal steps and is not measured.
 - All shares on this page are estimates at API prices, not what the subscription limit counted. Anthropic does not document how the limit weighs each kind of token, so a share of usage here is not a share of a weekly limit.
 - These are the sessions of one person, with my kind of work, my projects and my settings.
 - The shares show where usage went, not what a rule would save. I did not measure savings: that would need the same work done twice, with and without a rule.
 - The worktree rule was not measured. Whether helpers cost less than the same work without them was not measured either.
-- The shares for tool results (21 %) and images (5 %) are rougher still, because their sizes are guessed from characters and pixels.
+- The shares for tool results (21 %) and images (5 %) are less exact than the other shares, because their sizes are guessed from characters and pixels.
 - Rule 6 counts only sleep commands, not other ways of waiting. A hook that blocks them was not tested.
 - The table of what resets the cache follows the Claude Code documentation of 6 December 2026. It was not measured, and Claude Code changes often.
 
 ### Changes to this page
 
-What changed: added a check of your own cache numbers, a status line that shows the cache, a table of what resets the cache and what uses usage in the background, a label per rule, the cost of the rules with a prompt to compare them with your own file, and the limits moved into the chapter on how the numbers were measured. Rule texts and numbers are unchanged.
+What changed: added a check of your own cache numbers, a status line that shows the cache, a table of what resets the cache and what uses usage in the background, a label per rule, the cost of the rules with a prompt to compare them with your own file, and the limits moved into the chapter on how the numbers were measured. On 6 December I reworded Rules 2 and 4 so that they fit any test runner and any model line, and corrected small details after outside reviews.
 
 ## Sources
 
@@ -268,6 +269,9 @@ What changed: added a check of your own cache numbers, a status line that shows 
 - How Claude remembers your project: https://code.claude.com/docs/en/memory
 - Anthropic pricing page: https://platform.claude.com/docs/en/about-claude/pricing (API list prices per model)
 - Manage costs effectively (/usage breakdown): https://code.claude.com/docs/en/costs
+- Customize your status line (the prompt_cache fields): https://code.claude.com/docs/en/statusline
+- Settings reference (promptCacheTtl and subagentPromptCacheTtl): https://code.claude.com/docs/en/settings-reference
+- Commands (/usage and /doctor): https://code.claude.com/docs/en/commands
 - Codex: AGENTS.md (size limit): https://learn.chatgpt.com/docs/agent-configuration/agents-md
 - Antigravity: rules (size limits): https://antigravity.google/docs/rules.md
 - Matt Pocock: /handoff: https://www.aihero.dev/skills-handoff

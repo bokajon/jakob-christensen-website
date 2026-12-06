@@ -20,7 +20,7 @@ Speed rules mostly come down to cutting the checks. A check runs the project's t
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
-CLAUDE.md or AGENTS.md is the file your agent reads at the start of every session. Paste the rules there, or download them.
+Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session, and Claude Code reads AGENTS.md only when there is no CLAUDE.md. Paste the rules into the file your agent reads, or download them.
 
 1. **Test only what changed.** Before a commit, run only the tests that cover the changed files (for example `vitest related --run <files>`), and the full check once, before merging.
 

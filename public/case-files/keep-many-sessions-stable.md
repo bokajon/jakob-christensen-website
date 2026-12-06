@@ -29,7 +29,7 @@ The skills linked at the top are ready-made instruction files (a skill is a file
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
-Paste the rules into CLAUDE.md or AGENTS.md (the file of standing instructions your agent reads at every start), or download them.
+Paste the rules into the file your agent reads at every start: CLAUDE.md for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. You can also download them.
 
 1. **Stop your dev servers after the merge.** After a branch is merged, stop the dev servers that its worktree started, and no others.
 

@@ -50,7 +50,7 @@ I tested this prompt in a practice repository. The result is under Claims checke
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
-These rules are written for your agent, not for you, which is why they read like orders. Paste them into CLAUDE.md or AGENTS.md, the file of standing instructions your agent reads at the start of every session, or download them.
+These rules are written for your agent, not for you, which is why they read like orders. Paste them into the file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. You can also download them.
 
 **What these rules cost, and how to add them without doubling up.** Your agent reads its rules file at the start of every session, so every line in it costs space each time. These six rules come to about 300 tokens (the units a model reads). That is small, but case #001 recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:
 
