@@ -36,9 +36,9 @@ CLAUDE.md or AGENTS.md is the file your agent reads at the start of every sessio
 
    Why: I cannot know in advance how long a new script takes on a large folder tree. Without a time limit or progress lines, a script that hangs looks just like one that is working slowly.
 
-5. **Copy node_modules into a new worktree.** In an npm (JavaScript) project, create a worktree by copying `node_modules` from the main checkout when the lockfile and the Node version match, and run `npm ci` otherwise.
+5. **Link node_modules into a new worktree.** In an npm (JavaScript) project, create a worktree by linking `node_modules` from the main checkout when the lockfile and the Node version match (on Windows a junction, in Claude Code the setting `worktree.symlinkDirectories`), and run `npm ci` otherwise.
 
-   Why: A worktree is a second folder for the same project, on its own branch, so parallel sessions do not collide. The two checks, lockfile and Node version, guard against copying packages that do not fit the project. The copy is also quicker.
+   Why: A worktree is a second folder for the same project, on its own branch, so parallel sessions do not collide. The two checks, lockfile and Node version, guard against copying packages that do not fit the project. A link is also quicker: in my test it took 0.02 s, against 4.4 s for a copy and 8.6 s for `npm ci`. Because a link shares one folder, an `npm install` in the worktree replaces the link with the worktree's own folder and leaves the main checkout alone.
 
 6. **Split parallel work by file.** When several sessions work in one repository, split the work by file so two branches never touch the same file.
 
@@ -66,7 +66,7 @@ Here are three statements about speed that sound plausible, and what the measure
 
 | Claim | Measured |
 | --- | --- |
-| "A worktree from copied `node_modules` is faster than `npm ci`." | In a separate test on 2026-11-14: 6 s against 11 s (earlier runs: 16-20 s). The transcript values (8 s against 11 s) agree, but they come from different calls. |
+| "A worktree with copied or linked `node_modules` is faster than `npm ci`." | Yes, and a link is faster still. Test of 2026-12-06, median of five runs: link 0.02 s, copy 4.4 s, `npm ci` 8.6 s. The transcript values (8 s for a new worktree, 11 s for `npm ci`) come from different calls. |
 | "Running only the related tests is faster than the full check." | Typical times 24 s against 62 s. These are different changes, not the same change run both ways, so the gap is not a saving per change. |
 | "One project is much faster than the other." An agent once guessed this was due to old worktrees and large files, without measuring speed. | Agent time per back-and-forth: typically 45 s against 61 s, but on average 182 s against 180 s. Only the typical time differs. |
 
@@ -97,6 +97,14 @@ Here are three statements about speed that sound plausible, and what the measure
 
 All numbers come from my local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects) for October and November 2026. Pauses over 30 minutes are left out of both time rows, otherwise nights would count as waiting. Median means the middle value (half of the values are lower), 90th percentile means nine in ten are lower.
 
+The worktree test, run on 2026-12-06 in one npm project (540 MB of packages, 20,370 files) on Windows 10 with Node 24, five fresh worktrees per variant, time for the node_modules step only:
+
+| Variant | Median | Range |
+| --- | --- | --- |
+| Link (an NTFS junction to the main checkout's folder) | 0.02 s | 0.02-0.02 s |
+| Copy (robocopy) | 4.4 s | 4.1-4.6 s |
+| `npm ci --prefer-offline` | 8.6 s | 8.5-9.1 s |
+
 ### Method and limitations
 
 - Times come from the timestamps of the transcript entries. A command's time includes any wait for a permission prompt, so it can be longer than the command itself.
@@ -104,9 +112,11 @@ All numbers come from my local transcripts (the .jsonl files Claude Code stores 
 - I did not measure how much any rule saves. That would need the same work done twice, with and without the rule. The rules above come from experience. Only the worktree rule was tested on its own, with the same work done both ways.
 - Only my work was measured: one person, one machine, two main projects and a website.
 - The gap between related tests (24 s) and the full check (62 s) compares different changes. It is not the same change run both ways, so it is not a saving per change.
-- The worktree test gave 6 s against 11 s. The transcript values of 8 s against 11 s come from different calls.
+- The worktree test is five runs per variant in one project on one machine. Each run started from a fresh worktree and timed only the node_modules step. Vitest ran through the link and finished, but I did not time a full check. A link shares one folder, so a tool that writes a cache into node_modules writes it for every worktree, and I did not test that. The setting worktree.symlinkDirectories was not run, I made the link by hand. A hand-made link and the setting should do the same thing, but that comes from the documentation, not from a test.
 
 ## Sources
 
+- [Settings reference: `worktree.symlinkDirectories`](https://code.claude.com/docs/en/settings-reference#worktree-symlinkdirectories), an array of directory paths relative to the repository root, default unset, so no directory is linked
+- [Worktrees](https://code.claude.com/docs/en/worktrees), removing a worktree deletes only the link when a folder inside it is an NTFS junction or a directory symlink
 - [Interactive mode: Background Bash commands](https://code.claude.com/docs/en/interactive-mode#background-bash-commands)
 - [Tools reference](https://code.claude.com/docs/en/tools-reference), `run_in_background` and the time limit for background commands
