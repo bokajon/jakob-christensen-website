@@ -144,9 +144,6 @@
     .glance li::before { content: counter(g, decimal-leading-zero); font-family: var(--mono); font-weight: 700; font-size: .85rem; color: var(--accent); margin-right: .6rem; }
     .glance a { color: var(--fg); } .glance a:hover, .glance a:focus-visible { color: var(--accent); }
     .rules > li { scroll-margin-top: 1rem; }
-    .rules .stat { grid-column: 2; margin: .9rem 0 0; }
-    .rules .stat .num { margin: 0; font-size: .9rem; color: var(--muted); }
-    .rules .stat .num b { display: block; font-size: 1.9rem; line-height: 1.1; letter-spacing: -.02em; color: var(--accent); font-variant-numeric: tabular-nums; margin-bottom: .25rem; }
     .rules .why { grid-column: 2; margin: .9rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--border); font-size: .9rem; color: var(--muted); }
     .rules .why p { margin: 0; }
     .rules .why .lab { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .2rem; }
@@ -161,11 +158,10 @@
     .changelog { margin: 3rem 0 0; font-size: .85rem; color: var(--muted); max-width: none; }
     .changelog span + span::before { content: "·"; margin: 0 .6rem; }
     @media (min-width: 52rem) {
-      .rules > li { grid-template-columns: 2.2rem minmax(0, 1fr) 13rem; column-gap: 1.1rem; }
+      .rules > li { grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: 1.1rem; }
       .rules .what { grid-row: 1; }
-      .rules .stat { grid-column: 3; grid-row: 1; margin: 0; align-self: start; }
       .rules .why { grid-column: 2 / -1; grid-row: 2; }
-      .rules > li:not(:has(.stat)) .what { grid-column: 2 / -1; }
+      .rules .what { grid-column: 2 / -1; }
     }
   </style>
 </head>
@@ -214,7 +210,6 @@
           <p class="r">After a branch is merged, stop the dev servers that its worktree started, and no others.</p>
           <p class="tip">A worktree is a second folder for the same project, on its own branch (a separate line of changes). Parallel sessions usually get one each.</p>
         </div>
-        <div class="stat"><p class="num"><b>178 of 304</b>Windows warnings up to 13 November named node.exe among the three largest memory users.</p></div>
         <div class="why"><p class="lab">Why</p><p>A dev server is a node.exe process (node.exe is the Windows program that runs JavaScript outside a browser), and it keeps its memory until someone stops it, even after the branch it served is merged.</p></div>
       </li>
       <li id="rule-2">
@@ -250,7 +245,6 @@
           <p class="r">Run tests in separate processes (forks, Vitest's default) rather than threads, with only a few workers. Run tests that need no browser page (DOM) without a DOM environment.</p>
           <p class="tip">Vitest is a test runner for JavaScript projects. The DOM is the page structure a browser builds. A test that never touches a page does not need a simulated one. Forks run each worker as its own process, threads share one process.</p>
         </div>
-        <div class="stat"><p class="num"><b>139 s → 35 s</b>is what the DOM-free change did to one test suite in one project.</p></div>
         <div class="why"><p class="lab">Why</p><p>Fewer workers means fewer processes holding memory at once.</p></div>
       </li>
       <li id="rule-6">

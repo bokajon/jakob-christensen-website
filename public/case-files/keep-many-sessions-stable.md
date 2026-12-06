@@ -35,7 +35,7 @@ Paste the rules into CLAUDE.md or AGENTS.md (the file of standing instructions y
 
 1. **Stop your dev servers after the merge.** After a branch is merged, stop the dev servers that its worktree started, and no others.
 
-   Why: A dev server is a node.exe process (node.exe is the Windows program that runs JavaScript outside a browser), and it keeps its memory until someone stops it, even after the branch it served is merged. 178 of 304 Windows warnings up to 13 November named node.exe among the three largest memory users.
+   Why: A dev server is a node.exe process (node.exe is the Windows program that runs JavaScript outside a browser), and it keeps its memory until someone stops it, even after the branch it served is merged.
 
    Note: A worktree is a second folder for the same project, on its own branch (a separate line of changes). Parallel sessions usually get one each.
 
@@ -57,7 +57,7 @@ Paste the rules into CLAUDE.md or AGENTS.md (the file of standing instructions y
 
 5. **Run tests in few, separate processes.** Run tests in separate processes (forks, Vitest's default) rather than threads, with only a few workers. Run tests that need no browser page (DOM) without a DOM environment.
 
-   Why: Fewer workers means fewer processes holding memory at once. 139 s → 35 s is what the DOM-free change did to one test suite in one project.
+   Why: Fewer workers means fewer processes holding memory at once.
 
    Note: Vitest is a test runner for JavaScript projects. The DOM is the page structure a browser builds. A test that never touches a page does not need a simulated one. Forks run each worker as its own process, threads share one process.
 

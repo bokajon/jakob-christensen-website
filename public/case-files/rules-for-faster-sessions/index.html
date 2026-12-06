@@ -145,9 +145,6 @@
     .glance li::before { content: counter(g, decimal-leading-zero); font-family: var(--mono); font-weight: 700; font-size: .85rem; color: var(--accent); margin-right: .6rem; }
     .glance a { color: var(--fg); } .glance a:hover, .glance a:focus-visible { color: var(--accent); }
     .rules > li { scroll-margin-top: 1rem; }
-    .rules .stat { grid-column: 2; margin: .9rem 0 0; }
-    .rules .stat .num { margin: 0; font-size: .9rem; color: var(--muted); }
-    .rules .stat .num b { display: block; font-size: 1.9rem; line-height: 1.1; letter-spacing: -.02em; color: var(--accent); font-variant-numeric: tabular-nums; margin-bottom: .25rem; }
     .rules .why { grid-column: 2; margin: .9rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--border); font-size: .9rem; color: var(--muted); }
     .rules .why p { margin: 0; }
     .rules .why .lab { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .2rem; }
@@ -160,11 +157,10 @@
     .changelog { margin: 3rem 0 0; font-size: .85rem; color: var(--muted); max-width: none; }
     .changelog span + span::before { content: "·"; margin: 0 .6rem; }
     @media (min-width: 52rem) {
-      .rules > li { grid-template-columns: 2.2rem minmax(0, 1fr) 13rem; column-gap: 1.1rem; }
+      .rules > li { grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: 1.1rem; }
       .rules .what { grid-row: 1; }
-      .rules .stat { grid-column: 3; grid-row: 1; margin: 0; align-self: start; }
       .rules .why { grid-column: 2 / -1; grid-row: 2; }
-      .rules > li:not(:has(.stat)) .what { grid-column: 2 / -1; }
+      .rules .what { grid-column: 2 / -1; }
     }
   </style>
 </head>
@@ -204,7 +200,6 @@
           <p class="r">Before a commit, run only the tests that cover the changed files (for example <code>vitest related --run &lt;files&gt;</code>), and the full check once, before merging.</p>
           <p class="tip">A commit is a saved snapshot of your changes. The full check is the project's whole test, lint and build run, and the related tests are only the ones that cover the changed files. Vitest is a common JavaScript test runner.</p>
         </div>
-        <div class="stat"><p class="num"><b>24 s vs 62 s</b>is what the related tests and the full check typically took in my sessions.</p></div>
         <div class="why"><p class="lab">Why</p><p>The commit has to wait until the tests are through, so a shorter test run means a shorter wait.</p></div>
       </li>
       <li id="rule-2">
@@ -214,7 +209,6 @@
           <p class="r">Run any command that may take more than about two minutes in the background, end your reply, and let the notification wake the session when it finishes. Never wait in a loop.</p>
           <p class="tip">A background command runs on its own while the session carries on. When it finishes, a notification tells the session.</p>
         </div>
-        <div class="stat"><p class="num"><b>About half</b>of the time spent in shell calls (the commands the agent runs) went to calls of 2 to 15 minutes. Those calls were about 2 % of all calls, with longer calls left out.</p></div>
         <div class="why"><p class="lab">Why</p><p>While a command runs, the session stands still, and a long command can hold it up for minutes.</p></div>
       </li>
       <li id="rule-3">
@@ -223,7 +217,6 @@
           <h3 class="t">No go-ahead questions for routine steps</h3>
           <p class="r">Do not ask for a go-ahead on routine steps (a commit of your own work, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.</p>
         </div>
-        <div class="stat"><p class="num"><b>About 4 %</b>of my replies were nothing more than a go-ahead such as "yes".</p></div>
         <div class="why"><p class="lab">Why</p><p>Every question stops the session until I answer, even when the answer is a plain "yes".</p></div>
       </li>
       <li id="rule-4">
@@ -241,7 +234,6 @@
           <p class="r">In an npm (JavaScript) project, create a worktree by copying <code>node_modules</code> from the main checkout when the lockfile and the Node version match, and run <code>npm ci</code> otherwise.</p>
           <p class="tip">A worktree is a second folder for the same project, on its own branch (a separate line of changes), so parallel sessions do not collide. <code>node_modules</code> is the folder where npm keeps the installed packages. <code>npm ci</code> installs all of them from scratch. The lockfile lists the exact package versions.</p>
         </div>
-        <div class="stat"><p class="num"><b>6 s vs 11 s</b>is what the copy and <code>npm ci</code> took in a test of mine.</p></div>
         <div class="why"><p class="lab">Why</p><p>The two checks, lockfile and Node version, guard against copying packages that do not fit the project. The copy is also quicker.</p></div>
       </li>
       <li id="rule-6">
@@ -269,7 +261,6 @@
           <h3 class="t">Write a brief that needs no follow-up</h3>
           <p class="r">Give the agent a brief (your description of the task) it can finish without follow-up questions.</p>
         </div>
-        <div class="stat"><p class="num"><b>60 s</b>is what a reply typically took me in my sessions.</p></div>
         <div class="why"><p class="lab">Why</p><p>Each follow-up question is another wait for the agent.</p></div>
       </li>
       <li id="habit-3">
@@ -277,7 +268,6 @@
           <h3 class="t">Batch small requests</h3>
           <p class="r">Collect small requests and send them as one batch, and run the full check once per batch, not after every change.</p>
         </div>
-        <div class="stat"><p class="num"><b>62 s</b>is what it typically took in my sessions, each time.</p></div>
         <div class="why"><p class="lab">Why</p><p>The full check runs everything, however small the change, so running it after every tiny change adds that wait every time.</p></div>
       </li>
     </ol>

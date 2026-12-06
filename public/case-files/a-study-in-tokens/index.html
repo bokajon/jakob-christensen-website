@@ -144,20 +144,16 @@
     .glance li::before { content: counter(g, decimal-leading-zero); font-family: var(--mono); font-weight: 700; font-size: .85rem; color: var(--accent); margin-right: .6rem; }
     .glance a { color: var(--fg); } .glance a:hover, .glance a:focus-visible { color: var(--accent); }
     .rules > li { scroll-margin-top: 1rem; }
-    .rules .stat { grid-column: 2; margin: .9rem 0 0; }
-    .rules .stat .num { margin: 0; font-size: .9rem; color: var(--muted); }
-    .rules .stat .num b { display: block; font-size: 1.9rem; line-height: 1.1; letter-spacing: -.02em; color: var(--accent); font-variant-numeric: tabular-nums; margin-bottom: .25rem; }
     .rules .why { grid-column: 2; margin: .9rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--border); font-size: .9rem; color: var(--muted); }
     .rules .why p { margin: 0; }
     .rules .why .lab { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .2rem; }
     .changelog { margin: 3rem 0 0; font-size: .85rem; color: var(--muted); max-width: none; }
     .changelog span + span::before { content: "·"; margin: 0 .6rem; }
     @media (min-width: 52rem) {
-      .rules > li { grid-template-columns: 2.2rem minmax(0, 1fr) 13rem; column-gap: 1.1rem; }
+      .rules > li { grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: 1.1rem; }
       .rules .what { grid-row: 1; }
-      .rules .stat { grid-column: 3; grid-row: 1; margin: 0; align-self: start; }
       .rules .why { grid-column: 2 / -1; grid-row: 2; }
-      .rules > li:not(:has(.stat)) .what { grid-column: 2 / -1; }
+      .rules .what { grid-column: 2 / -1; }
     }
 
     /* Content pass 2026-12-06: rule labels, boxes, prompts */
@@ -221,7 +217,6 @@
           <p class="tip">A handoff file is a short summary of the state, written so a fresh session can continue. You see the context size with /context in Claude Code, or in the status line, the bar at the bottom.</p>
           <p class="skill">Skill: <a href="/skills/fresh/">/fresh</a> notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's fantastic <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener">/handoff</a> skill.</p>
         </div>
-        <div class="stat"><p class="num"><b>46 %</b>of all usage in my sessions came from requests carrying more than 150k tokens.</p></div>
         <div class="why"><p class="lab">Why</p><p>Every request re-reads the whole conversation, so the longer it gets, the more each request costs.</p></div>
       </li>
       <li id="rule-2">
@@ -230,7 +225,6 @@
           <p class="kind"><b>One line</b></p>
           <p class="r">Run only the tests that cover the changed files (for example <code>vitest related --run &lt;files&gt;</code>), and the project's full test and lint run before merging. Write long output to a log file and read only the relevant lines, not the whole file.</p>
         </div>
-        <div class="stat"><p class="num"><b>21 %</b>of everything sent in my sessions was tool results: command output and file contents. Test output was only about 1 % of those results.</p></div>
         <div class="why"><p class="lab">Why</p><p>Whatever the agent reads is sent again with every later request.</p></div>
       </li>
       <li id="rule-3">
@@ -240,7 +234,6 @@
           <p class="r">When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.</p>
           <p class="skill">Skill: <a href="/skills/measure-ui/">/measure-ui</a> checks a page's layout with measured element sizes and positions instead of screenshots.</p>
         </div>
-        <div class="stat"><p class="num"><b>5 %</b>of everything sent in my sessions was images.</p></div>
         <div class="why"><p class="lab">Why</p><p>A screenshot is large and stays in the conversation. Once too many pile up, Claude Code drops the oldest ones, and the next request processes the conversation anew from that point instead of reading it from the cache.</p></div>
       </li>
       <li id="rule-4">
@@ -251,7 +244,6 @@
           <p class="tip">A helper agent is a second agent the main one starts for a side job. Haiku, Sonnet and Opus are Claude models, from small to large. Effort is a setting for how long the model thinks before it answers.</p>
           <p class="skill">Skill: <a href="/skills/cheap-agents/">/cheap-agents</a> decides whether a helper is worth starting and picks the cheapest model that does its job.</p>
         </div>
-        <div class="stat"><p class="num"><b>2.5×</b>is about what a request by an Opus helper cost, compared with one by a Sonnet helper, across my sessions.</p></div>
         <div class="why"><p class="lab">Why</p><p>Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 12 % of my usage.</p></div>
       </li>
       <li id="rule-5">
@@ -260,7 +252,6 @@
           <p class="kind"><b>One line</b></p>
           <p class="r">Search yourself first. Start helpers only for what your search did not find, and have them report paths and line numbers.</p>
         </div>
-        <div class="stat"><p class="num"><b>13 to 20</b>requests is what a typical Sonnet or Opus helper made in my sessions.</p></div>
         <div class="why"><p class="lab">Why</p><p>Every helper adds requests of its own on top of the main conversation's.</p></div>
       </li>
       <li id="rule-6">
@@ -269,8 +260,7 @@
           <p class="kind"><b>One line</b></p>
           <p class="r">Never poll (check again and again). Run long commands in the background, end your reply, and let the notification wake the session when the command finishes.</p>
         </div>
-        <div class="stat"><p class="num"><b>0.6 %</b>of my usage went to requests whose only action was a sleep command (a command that just waits). Other ways of waiting are not counted.</p></div>
-        <div class="why"><p class="lab">Why</p><p>Each time the agent checks whether a command is done, it sends a new request that carries the whole conversation. In my sessions this share was small.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Each time the agent checks whether a command is done, it sends a new request that carries the whole conversation. In my sessions this share was small: 0.6 % of my usage.</p></div>
       </li>
       <li id="rule-7">
         <div class="what">
@@ -294,7 +284,6 @@
           <p class="r">Pick model and effort at the start of a session. A model switch mid-session loses the cache. An effort change does not on current models (see Claims checked).</p>
           <p class="tip">The cache is the temporary copy of the context that makes re-reading cheap, until it expires (see the example at the top).</p>
         </div>
-        <div class="stat"><p class="num"><b>70 %</b>of the context was written into the cache again by a request right after a switch in my sessions, against 1 % otherwise.</p></div>
         <div class="why"><p class="lab">Why</p><p>A new model cannot use the old model's cache, so the whole context is written into the cache again, and a write costs more than a read. Such requests were rare in my sessions: 0.5 % of usage.</p></div>
       </li>
       <li id="habit-2">
@@ -310,7 +299,6 @@
           <p class="r">After a break of over an hour in a long conversation, start fresh from a handoff file. What counts as long is your call. I use about 100k tokens.</p>
           <p class="skill">Skill: <a href="/skills/fresh/">/fresh</a> also resumes work from a handoff file after a long pause.</p>
         </div>
-        <div class="stat"><p class="num"><b>71 %</b>of the context was written again by a request after a pause of an hour or more in my sessions. It cost about 13 times as much as one within five minutes.</p></div>
         <div class="why"><p class="lab">Why</p><p>On a subscription the cache of the main conversation expires after one hour, so after a longer pause the whole context is written again. Such requests made up 4.5 % of usage.</p></div>
       </li>
       <li id="habit-4">

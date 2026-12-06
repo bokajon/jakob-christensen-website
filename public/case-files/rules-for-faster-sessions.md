@@ -20,19 +20,19 @@ CLAUDE.md or AGENTS.md is the file your agent reads at the start of every sessio
 
 1. **Test only what changed.** Before a commit, run only the tests that cover the changed files (for example `vitest related --run <files>`), and the full check once, before merging.
 
-   Why: The commit has to wait until the tests are through, so a shorter test run means a shorter wait. 24 s vs 62 s is what the related tests and the full check typically took in my sessions.
+   Why: The commit has to wait until the tests are through, so a shorter test run means a shorter wait.
 
    Note: A commit is a saved snapshot of your changes. The full check is the project's whole test, lint and build run, and the related tests are only the ones that cover the changed files. Vitest is a common JavaScript test runner.
 
 2. **Long commands go to the background.** Run any command that may take more than about two minutes in the background, end your reply, and let the notification wake the session when it finishes. Never wait in a loop.
 
-   Why: While a command runs, the session stands still, and a long command can hold it up for minutes. About half of the time spent in shell calls (the commands the agent runs) went to calls of 2 to 15 minutes. Those calls were about 2 % of all calls, with longer calls left out.
+   Why: While a command runs, the session stands still, and a long command can hold it up for minutes.
 
    Note: A background command runs on its own while the session carries on. When it finishes, a notification tells the session.
 
 3. **No go-ahead questions for routine steps.** Do not ask for a go-ahead on routine steps (a commit of your own work, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.
 
-   Why: Every question stops the session until I answer, even when the answer is a plain "yes". About 4 % of my replies were nothing more than a go-ahead such as "yes".
+   Why: Every question stops the session until I answer, even when the answer is a plain "yes".
 
 4. **Give new scripts a time limit.** Give a new script that runs over a large folder tree a time limit, or run it in the background with progress lines.
 
@@ -40,7 +40,7 @@ CLAUDE.md or AGENTS.md is the file your agent reads at the start of every sessio
 
 5. **Copy node_modules into a new worktree.** In an npm (JavaScript) project, create a worktree by copying `node_modules` from the main checkout when the lockfile and the Node version match, and run `npm ci` otherwise.
 
-   Why: The two checks, lockfile and Node version, guard against copying packages that do not fit the project. The copy is also quicker: 6 s vs 11 s is what the copy and `npm ci` took in a test of mine.
+   Why: The two checks, lockfile and Node version, guard against copying packages that do not fit the project. The copy is also quicker.
 
    Note: A worktree is a second folder for the same project, on its own branch (a separate line of changes), so parallel sessions do not collide. `node_modules` is the folder where npm keeps the installed packages. `npm ci` installs all of them from scratch. The lockfile lists the exact package versions.
 
@@ -58,11 +58,11 @@ CLAUDE.md or AGENTS.md is the file your agent reads at the start of every sessio
 
 2. **Write a brief that needs no follow-up.** Give the agent a brief (your description of the task) it can finish without follow-up questions.
 
-   Why: Each follow-up question is another wait for the agent. 60 s is what a reply typically took me in my sessions.
+   Why: Each follow-up question is another wait for the agent.
 
 3. **Batch small requests.** Collect small requests and send them as one batch, and run the full check once per batch, not after every change.
 
-   Why: The full check runs everything, however small the change, so running it after every tiny change adds that wait every time. 62 s is what it typically took in my sessions, each time.
+   Why: The full check runs everything, however small the change, so running it after every tiny change adds that wait every time.
 
 ## What this does not show
 

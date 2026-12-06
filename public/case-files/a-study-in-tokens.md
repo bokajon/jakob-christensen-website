@@ -22,7 +22,7 @@ Cost: the seven rules come to about 350 tokens (1,387 characters divided by four
 
 1. **Move long conversations to a fresh session.** When I tell you the context is large (about 150k tokens), or when a long task reaches a natural break, write a handoff file and suggest continuing in a fresh session.
 
-   Why: Every request re-reads the whole conversation, so the longer it gets, the more each request costs. 46 % of all usage in my sessions came from requests carrying more than 150k tokens.
+   Why: Every request re-reads the whole conversation, so the longer it gets, the more each request costs.
 
    Note: A handoff file is a short summary of the state, written so a fresh session can continue. You see the context size with /context in Claude Code, or in the status line, the bar at the bottom.
 
@@ -30,17 +30,17 @@ Cost: the seven rules come to about 350 tokens (1,387 characters divided by four
 
 2. **Keep long output out of the conversation.** Run only the tests that cover the changed files (for example `vitest related --run <files>`), and the project's full test and lint run before merging. Write long output to a log file and read only the relevant lines, not the whole file.
 
-   Why: Whatever the agent reads is sent again with every later request. 21 % of everything sent in my sessions was tool results: command output and file contents. Test output was only about 1 % of those results.
+   Why: Whatever the agent reads is sent again with every later request.
 
 3. **Measure layouts, don't screenshot them.** When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.
 
-   Why: A screenshot is large and stays in the conversation. Once too many pile up, Claude Code drops the oldest ones, and the next request processes the conversation anew from that point instead of reading it from the cache. 5 % of everything sent in my sessions was images.
+   Why: A screenshot is large and stays in the conversation. Once too many pile up, Claude Code drops the oldest ones, and the next request processes the conversation anew from that point instead of reading it from the cache.
 
    Skill: [/measure-ui](https://jakobchristensen.com/skills/measure-ui/) checks a page's layout with measured element sizes and positions instead of screenshots.
 
 4. **Give every helper the cheapest model that does the job.** When you start a helper agent, set its model explicitly: Haiku (small) for search and reading, Sonnet (mid-size) at medium effort for building from a clear brief, the largest model only for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context.
 
-   Why: Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 12 % of my usage. 2.5× is about what a request by an Opus helper cost, compared with one by a Sonnet helper, across my sessions.
+   Why: Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 12 % of my usage.
 
    Note: A helper agent is a second agent the main one starts for a side job. Haiku, Sonnet and Opus are Claude models, from small to large. Effort is a setting for how long the model thinks before it answers.
 
@@ -48,11 +48,11 @@ Cost: the seven rules come to about 350 tokens (1,387 characters divided by four
 
 5. **Search first, then call helpers.** Search yourself first. Start helpers only for what your search did not find, and have them report paths and line numbers.
 
-   Why: Every helper adds requests of its own on top of the main conversation's. 13 to 20 requests is what a typical Sonnet or Opus helper made in my sessions.
+   Why: Every helper adds requests of its own on top of the main conversation's.
 
 6. **Never wait in a loop.** Never poll (check again and again). Run long commands in the background, end your reply, and let the notification wake the session when the command finishes.
 
-   Why: Each time the agent checks whether a command is done, it sends a new request that carries the whole conversation. In my sessions this share was small. 0.6 % of my usage went to requests whose only action was a sleep command (a command that just waits). Other ways of waiting are not counted.
+   Why: Each time the agent checks whether a command is done, it sends a new request that carries the whole conversation. In my sessions this share was small: 0.6 % of my usage.
 
 7. **One worktree per parallel session.** If you run several sessions on one repository at the same time, give each its own worktree and branch (`claude --worktree <name>`), and merge one branch at a time into the main branch.
 
@@ -66,7 +66,7 @@ Cost: the seven rules come to about 350 tokens (1,387 characters divided by four
 
 1. **Pick the model before you start.** Pick model and effort at the start of a session. A model switch mid-session loses the cache. An effort change does not on current models (see Claims checked).
 
-   Why: A new model cannot use the old model's cache, so the whole context is written into the cache again, and a write costs more than a read. Such requests were rare in my sessions: 0.5 % of usage. 70 % of the context was written into the cache again by a request right after a switch in my sessions, against 1 % otherwise.
+   Why: A new model cannot use the old model's cache, so the whole context is written into the cache again, and a write costs more than a read. Such requests were rare in my sessions: 0.5 % of usage.
 
    Note: The cache is the temporary copy of the context that makes re-reading cheap, until it expires (see the example at the top).
 
@@ -76,7 +76,7 @@ Cost: the seven rules come to about 350 tokens (1,387 characters divided by four
 
 3. **After a long break, start fresh.** After a break of over an hour in a long conversation, start fresh from a handoff file. What counts as long is your call. I use about 100k tokens.
 
-   Why: On a subscription the cache of the main conversation expires after one hour, so after a longer pause the whole context is written again. Such requests made up 4.5 % of usage. 71 % of the context was written again by a request after a pause of an hour or more in my sessions. It cost about 13 times as much as one within five minutes.
+   Why: On a subscription the cache of the main conversation expires after one hour, so after a longer pause the whole context is written again. Such requests made up 4.5 % of usage.
 
    Skill: [/fresh](https://jakobchristensen.com/skills/fresh/) also resumes work from a handoff file after a long pause.
 
