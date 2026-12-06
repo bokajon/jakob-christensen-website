@@ -177,7 +177,7 @@
     .desc { margin: 0; color: var(--muted); flex: 1; }
     /* A touch more air between the title row and the text (Jakob, 2026-11-29). */
     .card-head + .desc { margin-top: 0.2rem; }
-    .desc, .install, .skill-desc { font-size: 1rem; text-wrap: pretty; }
+    .desc, .install, .skill-desc { font-size: 1rem; text-wrap: wrap; }
     .link, .coming { font-size: 0.82rem; font-weight: 400; line-height: 1.3; text-align: right; }
     /* The address sits in a pill like "Coming soon", so it reads as a label and not as body text (Jakob, 2026-11-29). */
     .link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.14rem 0.7rem; border: 1px solid var(--border-strong); border-radius: 999px; color: var(--muted); overflow-wrap: anywhere; transition: color 0.2s, border-color 0.2s; }
@@ -190,7 +190,7 @@
     a.card:hover .link::after, a.card:focus-visible .link::after { transform: translateX(3px); }
     a.card[href^="http"]:hover .link::after, a.card[href^="http"]:focus-visible .link::after { transform: translate(2px, -2px); }
     .coming { padding: 0.14rem 0.7rem; border: 1px solid var(--border-strong); border-radius: 999px; color: var(--muted); white-space: nowrap; }
-    .install { margin: 0 0 0.4rem; font-style: italic; color: var(--muted); text-wrap: balance; }
+    .install { margin: 0 0 0.4rem; font-style: italic; color: var(--muted); text-wrap: wrap; }
     /* The groups start closed and one is open at a time (Jakob, 2026-12-01). */
     .group { margin: 0 -0.65rem; padding: 0 0.65rem; }
     /* A closed group head sits centred between its two lines (measured, 2026-11-26): the -0.6rem cancels the card's flex gap, the last group reaches into the card padding, and the head's bottom padding is 0.06rem larger because the caps sit 1px high in their line box. */
@@ -342,7 +342,7 @@
   @media (max-width: 40rem) { .kit-track { gap: 0.45rem; } .kit-step + .kit-step { margin-left: 0; } .kit-step + .kit-step::before { display: none; } }
   .kit-panel { margin-top: 0.8rem; padding: 0.9rem 1rem 1rem; border: 1px solid var(--border); border-radius: 0.8rem; background: var(--hover); animation: group-in 0.25s ease; }
   .kit-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
-  .kit-when { margin: 0; flex: 1 1 18rem; font-size: 1rem; color: var(--fg); text-wrap: pretty; }
+  .kit-when { margin: 0; flex: 1 1 18rem; font-size: 1rem; color: var(--fg); text-wrap: wrap; }
   .kit-crews { margin: 0.35rem 0 0.7rem; font-size: 0.8rem; color: var(--muted); }
   .kit-members { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
   .kit-member { display: inline-flex; align-items: baseline; gap: 0.5rem; padding: 0.3rem 0.65rem; border: 1px solid var(--border-strong); border-radius: 0.5rem; background: transparent; color: var(--fg); font: inherit; cursor: pointer; }
@@ -399,7 +399,6 @@
   :root { --frame: 76rem; }
   .frame { max-width: var(--frame); padding-top: clamp(2.5rem, 7vw, 4rem); padding-bottom: 5rem; }
   header { margin-bottom: clamp(1.75rem, 5vw, 2.75rem); text-align: left; }
-  .skill-desc, .desc { max-width: 42rem; }
   .group-divider { margin-top: 1.1rem; }
   .card-main { margin-bottom: 0; }
   footer { margin-top: 2rem; }
