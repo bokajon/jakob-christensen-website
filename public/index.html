@@ -348,13 +348,10 @@
   .skills details.kit-flash { box-shadow: 0 0 0 2px var(--accent); }
   /* Quiet polish (Jakob, 2026-12-06: direction 1 chosen). The connector between kit steps stays short, as before. */
   :root .group-text { display: inline-flex; flex-direction: column; min-width: 0; }
-  /* The row of skill names under a closed group title. */
   :root .skill-group { display: flex; flex: 1 1 auto; min-width: 0; }
   :root .group-text { flex: 1 1 auto; }
-  :root .group-teaser { display: block; margin-top: 0.2rem; font-family: var(--f-names); font-size: 0.75rem; font-weight: 500; line-height: 1.5; letter-spacing: 0; text-transform: none; color: color-mix(in srgb, var(--muted) 78%, transparent); white-space: nowrap; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 3.5rem), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 3.5rem), transparent); transition: opacity 0.2s ease; }
   :root .group-meta { flex: none; white-space: nowrap; }
   :root .crew-pill { font-size: 0.75rem; }
-  :root .group[open]:not(.is-closing) .group-teaser { opacity: 0; }
 
   /* Surface: the card stands off the page (1.14:1 instead of 1.06:1), still neutral grey. */
   :root:not([data-theme="light"]) { --bg: #101010; --surface: #1e1e1e; --surface-2: #1e1e1e; }
@@ -363,10 +360,6 @@
   :root .skill-group, :root .list-label h2, :root .group-cases .skill-more, :root .contact-btn { font-size: 1rem; }
   :root .skills h4, :root .skill-sum, :root .km-name, :root .crew-zip, :root footer { font-size: 0.875rem; }
   :root .group-count, :root .fav-legend, :root .download .ext, :root .kit-crews, :root .contact h2, :root .link, :root .coming { font-size: 0.75rem; }
-  :root .group-head { padding: 1.1rem 0 1.16rem; }
-  /* Open group: the names fade out and the title glides to the middle of the icon. */
-  :root .group-text > span:first-child { transition: transform 0.2s ease; }
-  :root .group[open]:not(.is-closing) .group-text > span:first-child { transform: translateY(0.66rem); }
   /* Installation: upright, in a quiet strip, the sentence to type in the skill-name font. */
   :root .install { margin: 0.35rem 0 0.5rem; padding: 0.7rem 0.9rem; border-radius: 0.6rem; background: var(--hover); font-style: normal; font-size: 0.875rem; text-wrap: pretty; }
   :root .install-label { font-weight: 600; color: var(--fg); }
@@ -402,7 +395,7 @@
           <p class="install"><span class="install-label">Installation<span class="install-colon">:</span></span> download a skill, a crew or a kit, drag it into your AI's chat and write <span class="install-cmd">"Install this skill."</span></p>
           <details class="group">
           <summary class="group-head">
-            <h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="11" width="3" height="6" rx="1.5"/><rect x="18.5" y="11" width="3" height="6" rx="1.5"/><path d="M20 17c0 2-2 3-5 3"/><circle cx="13.5" cy="20" r="1.5"/></svg><span class="group-text"><span>Handlers</span><span class="group-teaser" aria-hidden="true">/mission-brief  /cheap-agents  /lanes  /fresh  /now-and-then  /touch-grass  /cold-case</span></span></h3>
+            <h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="11" width="3" height="6" rx="1.5"/><rect x="18.5" y="11" width="3" height="6" rx="1.5"/><path d="M20 17c0 2-2 3-5 3"/><circle cx="13.5" cy="20" r="1.5"/></svg><span class="group-text"><span>Handlers</span></span></h3>
             <span class="group-meta"><span class="group-count"></span><span class="group-sign" aria-hidden="true"></span></span>
           </summary>
           <div class="crew-zip"><span>Hire the whole crew</span><a class="download pack-dl" href="agent-skills/crew-handlers.zip" download="crew-handlers.zip" aria-label="Download crew ZIP" title="Download crew ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP · 7</span></a></div>
@@ -503,7 +496,7 @@
           </details>
           <details class="group">
           <summary class="group-head">
-            <h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20a2.4 2.4 0 0 1 0-3.4l7.2-7.2a2.4 2.4 0 0 1 3.4 3.4l-7.2 7.2A2.4 2.4 0 0 1 4 20Z"/><path d="m14 10 3-3 3-2c1.5-1 1-2.5-.5-2.5"/><circle cx="5.8" cy="18.2" r=".5"/></svg><span class="group-text"><span>Fixers</span><span class="group-teaser" aria-hidden="true">/chop-shop  /workaround  /reroll  /unrobot</span></span></h3>
+            <h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20a2.4 2.4 0 0 1 0-3.4l7.2-7.2a2.4 2.4 0 0 1 3.4 3.4l-7.2 7.2A2.4 2.4 0 0 1 4 20Z"/><path d="m14 10 3-3 3-2c1.5-1 1-2.5-.5-2.5"/><circle cx="5.8" cy="18.2" r=".5"/></svg><span class="group-text"><span>Fixers</span></span></h3>
             <span class="group-meta"><span class="group-count"></span><span class="group-sign" aria-hidden="true"></span></span>
           </summary>
           <div class="crew-zip"><span>Hire the whole crew</span><a class="download pack-dl" href="agent-skills/crew-fixers.zip" download="crew-fixers.zip" aria-label="Download crew ZIP" title="Download crew ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP · 4</span></a></div>
@@ -565,7 +558,7 @@
           </details>
           <details class="group">
           <summary class="group-head">
-            <h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 11V3.5a1.5 1.5 0 0 1 3 0V11M7 14l-2 7h14l-2-7M7 14l.6-2a1.5 1.5 0 0 1 1.4-1h6a1.5 1.5 0 0 1 1.4 1l.6 2H7ZM9 21l.7-3M12 21v-3M15 21l-.7-3"/></svg><span class="group-text"><span>Cleaners</span><span class="group-teaser" aria-hidden="true">/cleanup-crew  /strays  /tidy-sessions  /tidy-worktrees  /stamped  /attic  /sweep</span></span></h3>
+            <h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 11V3.5a1.5 1.5 0 0 1 3 0V11M7 14l-2 7h14l-2-7M7 14l.6-2a1.5 1.5 0 0 1 1.4-1h6a1.5 1.5 0 0 1 1.4 1l.6 2H7ZM9 21l.7-3M12 21v-3M15 21l-.7-3"/></svg><span class="group-text"><span>Cleaners</span></span></h3>
             <span class="group-meta"><span class="group-count"></span><span class="group-sign" aria-hidden="true"></span></span>
           </summary>
           <div class="crew-zip"><span>Hire the whole crew</span><a class="download pack-dl" href="agent-skills/crew-cleaners.zip" download="crew-cleaners.zip" aria-label="Download crew ZIP" title="Download crew ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP · 7</span></a></div>
@@ -667,7 +660,7 @@
           </details>
           <details class="group">
           <summary class="group-head">
-            <h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l5.5 5.5a1.5 1.5 0 0 0 2-2L17 13M6 9a4 4 0 0 1 4-4"/></svg><span class="group-text"><span>Detectives</span><span class="group-teaser" aria-hidden="true">/morning-paper  /fingerprints  /nothing-lost  /lie-detector  /blindfold  /measure-ui  /media-review  /am-i-done</span></span></h3>
+            <h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l5.5 5.5a1.5 1.5 0 0 0 2-2L17 13M6 9a4 4 0 0 1 4-4"/></svg><span class="group-text"><span>Detectives</span></span></h3>
             <span class="group-meta"><span class="group-count"></span><span class="group-sign" aria-hidden="true"></span></span>
           </summary>
           <div class="crew-zip"><span>Hire the whole crew</span><a class="download pack-dl" href="agent-skills/crew-detectives.zip" download="crew-detectives.zip" aria-label="Download crew ZIP" title="Download crew ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP · 8</span></a></div>
@@ -780,7 +773,7 @@
           </ul>
           </details>
           <div class="kits">
-            <p class="kits-label">The skills for each stage, bundled as kits</p>
+            <p class="kits-label">The skills for each stage, bundled as kits:</p>
             <div class="kit-track"><button class="kit-step" type="button" data-kit="opened" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Case Opened</span></button><button class="kit-step" type="button" data-kit="investigation" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Investigation</span></button><button class="kit-step" type="button" data-kit="evidence" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Evidence</span></button><button class="kit-step" type="button" data-kit="closed" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Case Closed</span></button><button class="kit-step" type="button" data-kit="storage" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Clear Desk</span></button></div>
             <div class="kit-panel" id="kit-opened" hidden>
             <div class="kit-top"><p class="kit-when">When you sit down: what waits for you, what was decided, what is queued.</p>
@@ -811,7 +804,7 @@
           </div>
           <details class="group group-cases" id="cases" data-unit="case">
           <summary class="group-head">
-            <h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 18V9a1.5 1.5 0 0 0-1.5-1.5h-7.2L10.5 5H4.5A1.5 1.5 0 0 0 3 6.5z"/><path d="M3 10.5h18"/></svg><span class="group-text"><span>Cases</span><span class="group-teaser" aria-hidden="true">A Study in Tokens · A Scandal in Slow Motion · His Last Commit · The Sign of the Four Sessions</span></span></h3>
+            <h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 18V9a1.5 1.5 0 0 0-1.5-1.5h-7.2L10.5 5H4.5A1.5 1.5 0 0 0 3 6.5z"/><path d="M3 10.5h18"/></svg><span class="group-text"><span>Cases</span></span></h3>
             <span class="group-meta"><span class="group-count"></span><span class="group-sign" aria-hidden="true"></span></span>
           </summary>
           <ul class="skills">
