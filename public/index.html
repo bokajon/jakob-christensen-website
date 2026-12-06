@@ -356,7 +356,17 @@
   @keyframes crew-in { from { opacity: 0; transform: translateX(0.6rem); } }
   @media (prefers-reduced-motion: reduce) { .group[open] .crew-zip { animation: none; transition: none; } }
   @media (max-width: 40rem) { .group-head { flex-wrap: wrap; } .group-meta { display: contents; } .group-count { margin-left: auto; } .crew-zip { order: 3; flex: 1 0 100%; margin: 0.7rem 0 0; } }
-  .skills details.kit-flash { box-shadow: 0 0 0 2px var(--accent); }
+  .skills details { transition: box-shadow .6s ease; }
+  .skills details.kit-flash { box-shadow: 0 0 0 2px var(--accent), 0 0 28px -4px var(--accent-soft); }
+  .kit-chip-flash { animation: chip-flash 1.4s ease; }
+  @keyframes chip-flash { 30% { box-shadow: 0 0 0 2px var(--accent); } }
+  .kit-trail { position: fixed; left: 50%; bottom: 1.25rem; z-index: 30; display: flex; align-items: center; gap: .85rem; max-width: calc(100vw - 1.5rem); padding: .5rem .5rem .5rem 1rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface); color: var(--fg); box-shadow: var(--rest); font-size: .9rem; opacity: 0; transform: translate(-50%, .75rem); pointer-events: none; transition: opacity .35s ease, transform .35s ease; }
+  .kit-trail.is-on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .kit-trail .where { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kit-trail .where b { color: var(--fg); font-weight: 600; }
+  .kit-trail button { flex: none; display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .85rem; border: 1px solid var(--accent-soft); border-radius: 999px; background: var(--accent-tint); color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; transition: background .2s ease; }
+  .kit-trail button:hover, .kit-trail button:focus-visible { background: var(--accent-soft); color: var(--fg); outline: none; }
+  @media (prefers-reduced-motion: reduce) { .kit-trail, .skills details { transition: none; } .kit-chip-flash { animation: none; } }
   /* Quiet polish (Jakob, 2026-12-06: direction 1 chosen). The connector between kit steps stays short, as before. */
   :root .group-text { display: inline-flex; flex-direction: column; min-width: 0; }
   :root .skill-group { display: flex; flex: 1 1 auto; min-width: 0; }
@@ -1122,17 +1132,32 @@
 </script>
 <script>
 (function () {
+  // Same motion as the skill groups (250 ms, ease): whatever grows or shrinks glides, nothing pops. Use glide() for every new expand or collapse on this page.
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function glide(el, change) {
+    var from = el.offsetHeight;
+    if (el._glide) el._glide.cancel();
+    change();
+    var to = el.offsetHeight;
+    if (calm || from === to) return;
+    el.style.overflow = "hidden";
+    var a = el._glide = el.animate({ height: [from + "px", to + "px"] }, { duration: 250, easing: "ease" });
+    a.onfinish = a.oncancel = function () { if (el._glide !== a) return; el._glide = null; el.style.overflow = ""; };
+  }
   var steps = document.querySelectorAll(".kit-step");
+  var kitsBody = document.getElementById("kits-body");
   steps.forEach(function (b) {
     b.addEventListener("click", function () {
       var open = b.getAttribute("aria-expanded") === "true";
-      steps.forEach(function (s) { s.setAttribute("aria-expanded", "false"); });
-      document.querySelectorAll(".kit-panel").forEach(function (p) { p.hidden = true; });
-      if (!open) { b.setAttribute("aria-expanded", "true"); document.getElementById("kit-" + b.dataset.kit).hidden = false; }
+      glide(kitsBody, function () {
+        steps.forEach(function (s) { s.setAttribute("aria-expanded", "false"); });
+        document.querySelectorAll(".kit-panel").forEach(function (p) { p.hidden = true; });
+        if (!open) { b.setAttribute("aria-expanded", "true"); document.getElementById("kit-" + b.dataset.kit).hidden = false; }
+      });
     });
   });
   var kits = document.querySelector(".kits"), kh = document.getElementById("bundles-toggle");
-  function setBundles(open) { kits.classList.toggle("is-collapsed", !open); kh.setAttribute("aria-expanded", open ? "true" : "false"); }
+  function setBundles(open) { glide(kits, function () { kits.classList.toggle("is-collapsed", !open); kh.setAttribute("aria-expanded", open ? "true" : "false"); }); }
   function flip() {
     var open = kits.classList.contains("is-collapsed");
     setBundles(open);
@@ -1144,6 +1169,7 @@
   document.querySelectorAll(".kit-member").forEach(function (m) {
     m.addEventListener("click", function () {
       var name = "/" + m.dataset.skill;
+      var origin = m;
       var h = [].find.call(document.querySelectorAll("ul.skills h4"), function (x) { return x.textContent.trim() === name; });
       if (!h) return;
       var d = h.closest("details"), g = d.parentElement.closest("details.group");
@@ -1152,13 +1178,53 @@
       if (!g.open || g.classList.contains("is-closing")) g.querySelector("summary").click();
       if (!d.open || d.classList.contains("is-closing")) d.querySelector("summary").click();
       var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      setTimeout(function () {
+      // Wait until the closing and opening animations have stopped moving the page, so the scroll aims at the final position.
+      var lastTop = null, waited = 0;
+      (function settle() {
+        var top = d.getBoundingClientRect().top + window.scrollY;
+        var busy = document.querySelector(".is-closing") || top !== lastTop;
+        lastTop = top; waited += 60;
+        if (busy && waited < 1500 && !still) return setTimeout(settle, 60);
+        land();
+      })();
+      function land() {
         d.scrollIntoView({ block: d.offsetHeight > window.innerHeight * 0.8 ? "start" : "center", behavior: still ? "auto" : "smooth" });
         d.classList.add("kit-flash"); setTimeout(function () { d.classList.remove("kit-flash"); }, 1600);
         setTimeout(function () { window.__kitNav = false; }, 900);
-      }, still ? 0 : 340);
+        showTrail(g, name, origin);
+        // If the page was still shifting while we scrolled, aim once more at the final position.
+        if (!still) setTimeout(function () {
+          var r = d.getBoundingClientRect(), want = d.offsetHeight > window.innerHeight * 0.8 ? 0 : (window.innerHeight - r.height) / 2;
+          if (Math.abs(r.top - want) > 60) d.scrollIntoView({ block: d.offsetHeight > window.innerHeight * 0.8 ? "start" : "center", behavior: "smooth" });
+        }, 1100);
+      }
     });
   });
+  // After a jump from a Toolkits chip to a skill: say where we landed and offer the way back.
+  var trail = document.createElement("div"), trailWatch = null;
+  trail.className = "kit-trail"; trail.setAttribute("role", "status");
+  trail.innerHTML = '<span class="where"></span><button type="button">↑ Back to Toolkits</button>';
+  document.body.appendChild(trail);
+  function hideTrail() { trail.classList.remove("is-on"); if (trailWatch) { trailWatch.disconnect(); trailWatch = null; } }
+  function showTrail(g, name, origin) {
+    var label = g.querySelector("summary .group-text span");
+    trail.querySelector(".where").innerHTML = "You are in <b></b> › <b></b>";
+    var bs = trail.querySelectorAll(".where b");
+    bs[0].textContent = label ? label.textContent : "Skills"; bs[1].textContent = name;
+    trail.querySelector("button").onclick = function () {
+      hideTrail();
+      if (kits.classList.contains("is-collapsed")) setBundles(true);
+      var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      origin.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
+      origin.classList.add("kit-chip-flash"); setTimeout(function () { origin.classList.remove("kit-chip-flash"); }, 1500);
+    };
+    trail.classList.add("is-on");
+    if (trailWatch) trailWatch.disconnect();
+    if ("IntersectionObserver" in window) {
+      trailWatch = new IntersectionObserver(function (es) { if (es[0].isIntersecting && !window.__kitNav) hideTrail(); }, { threshold: 0.6 });
+      setTimeout(function () { if (trailWatch) trailWatch.observe(origin); }, 1600);
+    }
+  }
 })();
 </script>
 </body>
