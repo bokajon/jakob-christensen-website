@@ -73,7 +73,7 @@ This repo is a Claude Code plugin marketplace with ${names.length} free skills f
 Add the marketplace once:
 
 \`\`\`
-/plugin marketplace add bokajon/agent-skills
+/plugin marketplace add bokajon/skills
 \`\`\`
 
 Then install a skill by name:
