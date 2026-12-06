@@ -34,7 +34,7 @@
     h1 { font-size: clamp(1.6rem, 6vw, 2rem); margin:0 0 .25rem; letter-spacing:0; word-spacing:.12em; } /* Plus Jakarta Sans has a narrow space, so the words of a bold title touched (Jakob, 2026-12-06) */
     h2 { font-size: 1.4rem; margin: 3.25rem 0 .4rem; letter-spacing:-.01em; line-height: 1.3; }
     h3 { font-size: 1rem; margin: 1.5rem 0 .25rem; }
-    p, li, td, th, figcaption { text-wrap: pretty; } h2, h3 { text-wrap: balance; } .formula, .formula small { text-wrap: pretty; } /* never balance body text: it ends lines early and leaves empty space on the right */ .nw { white-space: nowrap; }
+    p, li, td, th, figcaption { text-wrap: wrap; } h2, h3 { text-wrap: balance; } .formula, .formula small { text-wrap: wrap; } /* body text wraps greedily (Jakob, 2026-12-06): pretty and balance both end lines early, noOrphans() keeps the last two words together instead */ .nw { white-space: nowrap; }
     code { font-family: var(--mono); font-size: .9em; background: var(--surface); padding: .1rem .35rem; border-radius:.3rem; overflow-wrap: anywhere; }
     pre { margin: 1rem 0; padding: .9rem 1rem; overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: .6rem; font-family: var(--mono); font-size: .8rem; line-height: 1.55; }
     pre code { background: none; padding: 0; font-size: inherit; }
@@ -86,7 +86,7 @@
     .fixes { display: grid; grid-template-columns: 1fr; gap: .75rem; margin: 0; }
     @media (min-width: 40rem) { .fixes { grid-template-columns: 1fr 1fr; } }
     .fix { border: 1px solid var(--border); border-radius: .6rem; padding: .8rem 1rem .9rem; background: var(--bg); }
-    .fix h3 { margin: 0 0 .3rem; font-size: 1.1rem; text-wrap: pretty; }
+    .fix h3 { margin: 0 0 .3rem; font-size: 1.1rem; text-wrap: wrap; }
     .fix h3 .n { color: var(--accent); font-family: var(--mono); margin-right: .5rem; }
     .fix p { margin: 0 0 .4rem; font-size: .92rem; color: var(--soft); }
     .fix .ask { color: var(--fg); font-weight: 600; font-size: 1rem; }
@@ -98,7 +98,7 @@
     .rules > li { counter-increment: r; display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: .8rem; padding: 1.5rem 0; border-top: 1px solid var(--border); }
     .rules > li::before { content: counter(r, decimal-leading-zero); font-family: var(--mono); font-weight: 700; color: var(--accent); line-height: 1.5rem; padding-top: .05rem; }
     .rules .what { grid-column: 2; min-width: 0; }
-    .rules .t { font-size: 1.15rem; line-height: 1.5rem; margin: 0 0 .45rem; text-wrap: pretty; }
+    .rules .t { font-size: 1.15rem; line-height: 1.5rem; margin: 0 0 .45rem; text-wrap: wrap; }
     .rules .r { margin: 0; color: var(--soft); }
     .rules .tip, .rules .skill { margin: .6rem 0 0; font-size: .85rem; color: var(--muted); }
 
@@ -401,12 +401,14 @@
       function list(id) {
         return Array.prototype.map.call(document.querySelectorAll("#" + id + " li"), function (li, i) { return (i + 1) + ". " + rText(li.querySelector(".r") || li); }).join("\n");
       }
-      /* Firefox ignores text-wrap: pretty: keep the last two words of each text block together so no line holds a single word */
+      /* Firefox ignores text-wrap: wrap: keep the last two words of each text block together so no line holds a single word */
       function noOrphans() {
+        var done = [];
         Array.prototype.forEach.call(document.querySelectorAll("main li, main p, main td, main summary, main .r"), function (el) {
           var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null;
           while ((n = w.nextNode())) { if (n.nodeValue.trim() && !(n.parentNode.closest && n.parentNode.closest("pre"))) last = n; }
-          if (!last) return;
+          if (!last || done.indexOf(last) > -1) return; /* a text node sits inside several of the elements above: glue it once, or three or four words end up bound together */
+          done.push(last);
           var v = last.nodeValue, t = v.replace(/\s+$/, ""), i = t.lastIndexOf(" ");
           if (i > 0 && t.slice(0, i).trim()) last.nodeValue = t.slice(0, i) + "\u00a0" + t.slice(i + 1) + v.slice(t.length);
         });
