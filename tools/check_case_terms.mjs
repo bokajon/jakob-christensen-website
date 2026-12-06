@@ -20,6 +20,21 @@ for (const [k, v] of Object.entries(terms)) {
   if (!/[.]$/.test(v)) errors.push(`terms.js: "${k}" does not end with a full stop`)
 }
 
+// [[key]] or [[key|shown words]] inside an explanation opens a nested tooltip
+const nested = new Set()
+for (const [k, v] of Object.entries(terms)) {
+  const seenHere = {}
+  for (const m of v.matchAll(/\[\[([^\]|]*)(?:\|[^\]]*)?\]\]/g)) {
+    const t = m[1]
+    nested.add(t)
+    if (!(t in terms)) errors.push(`terms.js: "${k}" links [[${t}]], which has no entry`)
+    if (t === k) errors.push(`terms.js: "${k}" links itself`)
+    seenHere[t] = (seenHere[t] || 0) + 1
+  }
+  for (const [t, n] of Object.entries(seenHere)) if (n > 1) errors.push(`terms.js: "${k}" links [[${t}]] ${n} times, once per explanation is the rule`)
+  if (/\[\[|\]\]/.test(v.replace(/\[\[([^\]|]*)(?:\|[^\]]*)?\]\]/g, ''))) errors.push(`terms.js: "${k}" has a broken [[ ]] mark`)
+}
+
 const used = new Set()
 let pages = 0
 for (const name of readdirSync(dir)) {
@@ -37,7 +52,7 @@ for (const name of readdirSync(dir)) {
   const loads = html.includes('<script src="/case-files/terms.js" defer></script>')
   if (Object.keys(seen).length && !loads) errors.push(`${name}: marked terms but terms.js is not loaded`)
 }
-for (const k of Object.keys(terms)) if (!used.has(k)) errors.push(`terms.js: "${k}" is used on no page`)
+for (const k of Object.keys(terms)) if (!used.has(k) && !nested.has(k)) errors.push(`terms.js: "${k}" is used on no page and in no other explanation`)
 
 if (errors.length) { console.error(errors.join('\n')); process.exit(1) }
 console.log(`case terms OK: ${Object.keys(terms).length} terms, ${pages} pages`)
