@@ -2963,11 +2963,12 @@ html.rm .egg-crt-msg{animation:none}
    /* Would become on one line; the switch moves below when narrow */
 </style>
 <style>/* the page header and its two buttons */
-.ban-title{margin:0 0 .6em;font-size:clamp(1.6rem,4vw,2.4rem)}
-.ban-tools{display:flex;gap:10px;flex-wrap:wrap}
-.ban-btn{font:inherit;padding:8px 18px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.banner:has(> .ban-tools:only-child){grid-template-columns:minmax(0,1fr);justify-items:center}   /* the big title is gone (Jakob, 06.12.2026): the two buttons sit alone, in the middle of the header */
+.ban-tools{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.ban-btn{font:inherit;font-size:1.2rem;padding:11px 26px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
 .ban-btn:hover{background:rgba(127,180,255,.15)}
 .ban-btn:focus-visible{outline:2px solid #7ab4ff;outline-offset:2px}
+html.egg-app-open .ban-tools{visibility:hidden}   /* in the middle they would show between Inca's or Pict's top bars (06.12.2026) */
 .ask-list>div{min-height:2.5rem}
 .page-frame{max-width:1000px;margin-inline:auto}
 .ask-list{column-gap:0}
@@ -3016,7 +3017,6 @@ html.rm .egg-crt-msg{animation:none}
 </svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-corridor" viewBox="0 0 24 24"><path d="M3 5h18M3 9.5h18M3 14.5h18M3 19h18"/><circle cx="8" cy="12" r="1.6" fill="currentColor" stroke="none"/></symbol></svg>
 <header class="banner">
-  <h1 class="ban-title">Students on the Loose</h1>
   <div class="ban-tools" role="group" aria-label="Programs">
     <button class="ban-btn" id="open-inca" type="button">Inca</button>
     <button class="ban-btn" id="open-pict" type="button">Pict</button>
@@ -3024,9 +3024,8 @@ html.rm .egg-crt-msg{animation:none}
 </header>
 <main id="main" class="wrap">
 <section class="page-frame" aria-label="Campus Corridor">
-  <aside class="ask" id="who-to-ask" aria-labelledby="ask-h">
+  <aside class="ask" id="who-to-ask" aria-label="Campus Corridor">
     <div class="ask-top">
-    <h2 id="ask-h"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-corridor"/></svg></span>Campus Corridor</h2>
     </div>
     <dl class="ask-list">
       <div></div>
