@@ -33,7 +33,7 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 const unesc = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 const strip = (s) => unesc(s.replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
 
-const cardRe = /<li>\s*<details>\s*<summary class="skill-head">\s*<h4>(?:<span class="fav [^>]*><\/span>)?\/([a-z0-9-]+)<\/h4>\s*<a class="download" href="([^"]+)"[\s\S]*?<span class="skill-sum">([\s\S]*?)<\/span>\s*<\/summary>([\s\S]*?)<\/details>\s*<\/li>/g;
+const cardRe = /<li>\s*<details(?: id="[^"]*")?>\s*<summary class="skill-head">\s*<h4>(?:<span class="fav [^>]*><\/span>)?\/([a-z0-9-]+)<\/h4>\s*<a class="download" href="([^"]+)"[\s\S]*?<span class="skill-sum">([\s\S]*?)<\/span>\s*<\/summary>([\s\S]*?)<\/details>\s*<\/li>/g;
 const skills = [];
 let m;
 while ((m = cardRe.exec(home))) {
