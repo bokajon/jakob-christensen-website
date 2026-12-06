@@ -292,14 +292,11 @@
     .video .cover[hidden] { display: none; }
     /* Clip with a red channel banner baked into the top left: zoom in a bit further so it stays cropped out. */
     .video.zoom iframe, .video.zoom .cover { width: 145%; height: 145%; left: -22.5%; top: -27.5%; }
-    .contact { margin: 3rem 0 0; text-align: center; }
-    .contact h2 { margin: 0 0 0.9rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-    .contact-btn { display: flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.5rem; padding: 0.8rem 1.2rem; border: 1px solid var(--border-strong); border-radius: 0.8rem; background: var(--surface); color: var(--text, inherit); font-size: 1.05rem; font-weight: 600; text-decoration: none; transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease; }
-    .contact-btn svg { flex: none; width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-    .contact-btn:active, .contact-btn:focus-visible { border-color: var(--accent); color: var(--accent); }
-    @media (hover: hover) { .contact-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--hover); } }
-    @media (min-width: 40rem) { .contact-btn { display: inline-flex; min-width: 22rem; } }
     footer { margin-top: 3rem; font-size: 0.85rem; color: var(--muted); text-align: center; }
+    footer .mail-copy { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 0.2em; cursor: copy; transition: color 0.15s ease; }
+    footer .mail-copy:hover, footer .mail-copy:focus-visible { color: var(--accent); text-decoration-color: currentColor; }
+    footer .mail-copied { position: absolute; margin-left: 0.6em; color: var(--accent); opacity: 0; transition: opacity 0.2s ease; }
+    footer .mail-copied.on { opacity: 1; }
     @media (max-width: 30rem) {
       .card { --pad: 1.15rem; }
       .list-label h2 { padding-left: calc(1.15rem + 1px); }
@@ -357,9 +354,9 @@
   :root:not([data-theme="light"]) { --bg: #101010; --surface: #1e1e1e; --surface-2: #1e1e1e; }
   /* Type: six sizes (54 / 26 / 20 / 16 / 14 / 12 px) instead of eleven, inline code stays relative to its text. */
   :root header .subtitle { font-size: 1.25rem; }
-  :root .skill-group, :root .list-label h2, :root .group-cases .skill-more, :root .contact-btn { font-size: 1rem; }
+  :root .skill-group, :root .list-label h2, :root .group-cases .skill-more { font-size: 1rem; }
   :root .skills h4, :root .skill-sum, :root .km-name, :root .crew-zip, :root footer { font-size: 0.875rem; }
-  :root .group-count, :root .fav-legend, :root .download .ext, :root .kit-crews, :root .contact h2, :root .link, :root .coming { font-size: 0.75rem; }
+  :root .group-count, :root .fav-legend, :root .download .ext, :root .kit-crews, :root .link, :root .coming { font-size: 0.75rem; }
   /* Installation: upright, in a quiet strip, the sentence to type in the skill-name font. */
   :root .install { margin: 0.35rem 0 0.5rem; padding: 0.7rem 0.9rem; border: 1px solid var(--border); border-radius: 0.6rem; background: none; color: var(--muted); font-style: normal; font-size: 0.875rem; text-wrap: pretty; }
   :root .install-label { font-weight: 500; color: var(--muted); }
@@ -889,15 +886,7 @@
       </li>
     </ul>
 
-    <section class="contact" aria-labelledby="contact-h">
-      <h2 id="contact-h">Contact</h2>
-      <a class="contact-btn" href="mailto:jak.christensen@gmail.com">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
-        <span>jak.christensen@gmail.com</span>
-      </a>
-    </section>
-
-    <footer>© 2026 Jakob Christensen</footer>
+    <footer>© 2026 <a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a><span class="mail-copied" role="status" aria-live="polite"></span></footer>
 
     <div class="video">
       <iframe id="clip" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -1049,6 +1038,32 @@
       btn.addEventListener("click", function () { apply(root.getAttribute("data-theme") !== "light", true); });
     })();
   </script>
+<script>
+(function () {
+  var a = document.querySelector("footer .mail-copy"), note = document.querySelector("footer .mail-copied"), timer;
+  if (!a) return;
+  function done() {
+    note.textContent = "Email copied";
+    note.classList.add("on");
+    clearTimeout(timer);
+    timer = setTimeout(function () { note.classList.remove("on"); }, 1800);
+  }
+  function openMail() { location.href = a.href; }
+  a.addEventListener("click", function (e) {
+    e.preventDefault();
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(a.dataset.mail).then(done, openMail); return; }
+    var ta = document.createElement("textarea"), ok = false;
+    ta.value = a.dataset.mail;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { ok = document.execCommand("copy"); } catch (err) {}
+    ta.remove();
+    if (ok) done(); else openMail();
+  });
+})();
+</script>
 <script>
 (function () {
   var steps = document.querySelectorAll(".kit-step");
