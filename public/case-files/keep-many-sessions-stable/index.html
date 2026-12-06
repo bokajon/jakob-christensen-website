@@ -178,7 +178,7 @@
     <p class="formula"><span class="label">Rule of thumb</span>Crashes came from what sessions left running, not from the sessions.<small>Dev servers, test workers and browsers that nobody stopped filled up the computer's memory.</small></p>
 
     <nav class="glance" aria-label="The agent rules at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Stop your dev servers after the merge</a></li><li><a href="#rule-2">Clean up leftovers at the start</a></li><li><a href="#rule-3">Give each dev server a fixed port</a></li><li><a href="#rule-4">Keep other sessions' folders out of the watcher</a></li><li><a href="#rule-5">Run tests in few, separate processes</a></li><li><a href="#rule-6">Small commit, small test run</a></li><li><a href="#rule-7">One integration at a time</a></li><li><a href="#rule-8">Retry a red check once with one worker</a></li></ol></nav>
-    <p>Three kinds of program piled up. Dev servers serve your project on your own computer while you work on it, for example Vite, a common JavaScript development tool. Test workers are the processes that each run part of a test suite. Headless browsers are browsers without a window that scripts start in the background. Each of them holds memory until someone stops it, and in my sessions often nobody did.</p>
+    <p>Three kinds of program piled up: <span class="term" data-term="dev-server">dev servers</span>, <span class="term" data-term="test-worker">test workers</span> and <span class="term" data-term="headless-browser">headless browsers</span>. Each of them holds memory until someone stops it, and in my sessions often nobody did.</p>
 
     <p class="more" style="margin-top:2.25rem">Example</p>
     <p>When Windows runs short of memory, it writes a warning to its event log (event 2004, "low virtual memory condition", where virtual memory is the RAM plus the page file on disk). The warning names the three programs holding the most memory. This is how many of those warnings my computer logged each day:</p>
@@ -192,10 +192,10 @@
       <li><b>24 → 2</b><span>warnings a day, before and after the cleanup. More sessions were active per day afterwards, not fewer.</span></li>
       <li><b>19 of 20</b><span>crashes or hangs of the Claude app came within 30 minutes of a warning.</span></li>
     </ul>
-    <p class="fine">The skills linked at the top are ready-made instruction files (a skill is a file the agent follows when a task fits it).</p>
+    <p class="fine">The <span class="term" data-term="skill">skills</span> linked at the top are ready-made instruction files.</p>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
-    <p class="h2sub">Paste the rules into CLAUDE.md or AGENTS.md (the file of standing instructions your agent reads at every start), or download them. The small label on each rule says where it holds best: <b>setting</b> is a line in a tool's config file, <b>hook</b> is a script that runs every time instead of relying on the agent to remember (Anthropic's best-practices page advises this for rules that can have no exceptions), <b>one line</b> is a sentence in the rules file.</p>
+    <p class="h2sub">Paste the rules into <span class="term" data-term="rules-file">CLAUDE.md or AGENTS.md</span>, or download them. The small label on each rule says where it holds best: <b>setting</b> is a line in a tool's config file, <b>hook</b> is a script that runs every time instead of relying on the agent to remember (Anthropic's best-practices page advises this for rules that can have no exceptions), <b>one line</b> is a sentence in the rules file.</p>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
       <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
@@ -205,9 +205,9 @@
         <div class="what">
           <h3 class="t">Stop your dev servers after the merge</h3>
           <p class="kind"><span>hook</span> a script after every merge</p>
-          <p class="r">After a branch is merged, stop the dev servers that its worktree started, and no others.</p>
+          <p class="r">After a branch is merged, stop the dev servers that its <span class="term" data-term="worktree">worktree</span> started, and no others.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A worktree is a second folder for the same project, on its own branch. Parallel sessions usually get one each.</p><p>A dev server is a node.exe process (node.exe is the Windows program that runs JavaScript outside a browser), and it keeps its memory until someone stops it, even after the branch it served is merged.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A dev server is a <span class="term" data-term="node-exe">node.exe</span> process, and it keeps its memory until someone stops it, even after the branch it served is merged.</p></div>
       </li>
       <li id="rule-2">
         <div class="what">
@@ -229,9 +229,9 @@
         <div class="what">
           <h3 class="t">Keep other sessions' folders out of the watcher</h3>
           <p class="kind"><span>setting</span> watch ignore list in the dev server config</p>
-          <p class="r">Keep the worktree folders of other sessions, and the <code>.claude</code> folder Claude Code keeps in your project, out of the dev server's file watcher (in Vite: <code>server.watch.ignored</code>).</p>
+          <p class="r">Keep the worktree folders of other sessions, and the <code>.claude</code> folder Claude Code keeps in your project, out of the dev server's <span class="term" data-term="file-watcher">file watcher</span> (in Vite: <code>server.watch.ignored</code>).</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The file watcher is the part of a dev server that notices changed files and reloads.</p><p>Every other session's worktree is a full copy of the project, so the watcher has far more files to follow, and none of them belong to the page the server shows.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Every other session's worktree is a full copy of the project, so the watcher has far more files to follow, and none of them belong to the page the server shows.</p></div>
       </li>
       <li id="rule-5">
         <div class="what">
@@ -245,9 +245,9 @@
         <div class="what">
           <h3 class="t">Small commit, small test run</h3>
           <p class="kind"><span>one line</span> which tests a small commit needs is a judgement</p>
-          <p class="r">Let a small commit test only the files it touches (<code>vitest related --run</code>). Run the full check when you integrate.</p>
+          <p class="r">Let a small commit test only the files it touches (<code>vitest related --run</code>). Run the <span class="term" data-term="full-check">full check</span> when you integrate.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The full check is the project's whole run of tests, lint and build. Integrating means merging a finished branch into main after that check.</p><p>A full test run on every commit starts test workers far more often than needed, and when several sessions commit at the same time those runs stack up.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Integrating means merging a finished branch into main after the full check.</p><p>A full test run on every commit starts test workers far more often than needed, and when several sessions commit at the same time those runs stack up.</p></div>
       </li>
       <li id="rule-7">
         <div class="what">
@@ -484,5 +484,6 @@
   });
 })();
 </script>
+<script src="/case-files/terms.js" defer></script>
 </body>
 </html>

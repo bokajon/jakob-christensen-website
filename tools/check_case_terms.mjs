@@ -1,0 +1,43 @@
+// Checks the term tooltips of the Case Files: every marked term has an explanation in
+// public/case-files/terms.js, a term is marked at most once per page, no explanation is
+// unused, a page with marked terms loads the script, and no explanation holds a semicolon.
+import { readFileSync, readdirSync, existsSync } from 'node:fs'
+import { join, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const dir = join(root, 'public', 'case-files')
+const js = readFileSync(join(dir, 'terms.js'), 'utf8')
+const block = js.match(/\/\*TERMS-START\*\/([\s\S]*?)\/\*TERMS-END\*\//)
+const errors = []
+let terms = {}
+if (!block) errors.push('terms.js: no TERMS-START / TERMS-END block')
+else {
+  try { terms = JSON.parse(block[1]) } catch (e) { errors.push('terms.js: the term list is not valid JSON (' + e.message + ')') }
+}
+for (const [k, v] of Object.entries(terms)) {
+  if (v.includes(';')) errors.push(`terms.js: "${k}" holds a semicolon`)
+  if (!/[.]$/.test(v)) errors.push(`terms.js: "${k}" does not end with a full stop`)
+}
+
+const used = new Set()
+let pages = 0
+for (const name of readdirSync(dir)) {
+  const p = join(dir, name, 'index.html')
+  if (!existsSync(p)) continue
+  pages++
+  const html = readFileSync(p, 'utf8')
+  const seen = {}
+  for (const m of html.matchAll(/class="term" data-term="([^"]+)"/g)) seen[m[1]] = (seen[m[1]] || 0) + 1
+  for (const [k, n] of Object.entries(seen)) {
+    used.add(k)
+    if (!(k in terms)) errors.push(`${name}: term "${k}" has no explanation in terms.js`)
+    if (n > 1) errors.push(`${name}: term "${k}" is marked ${n} times, once per page is the rule`)
+  }
+  const loads = html.includes('<script src="/case-files/terms.js" defer></script>')
+  if (Object.keys(seen).length && !loads) errors.push(`${name}: marked terms but terms.js is not loaded`)
+}
+for (const k of Object.keys(terms)) if (!used.has(k)) errors.push(`terms.js: "${k}" is used on no page`)
+
+if (errors.length) { console.error(errors.join('\n')); process.exit(1) }
+console.log(`case terms OK: ${Object.keys(terms).length} terms, ${pages} pages`)

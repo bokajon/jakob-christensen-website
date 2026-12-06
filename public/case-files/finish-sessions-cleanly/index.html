@@ -187,7 +187,7 @@
 
     <figure class="figbox">
       <p class="figt">Four questions to ask before you close a chat</p>
-      <p class="figs">You can ask your agent each of them in plain words. I don't ask any more: I type a skill instead, a ready-made instruction file my agent follows when I type its name. Each card names the one I use. They are free: download one from its page, drag it into your agent's chat and write "Install this skill."</p>
+      <p class="figs">You can ask your agent each of them in plain words. I don't ask any more: I type a <span class="term" data-term="skill">skill</span> instead. Each card names the one I use. They are free: download one from its page, drag it into your agent's chat and write "Install this skill."</p>
       <div class="fixes">
         <section class="fix">
           <h3><span class="n">1</span>Committed?</h3>
@@ -236,7 +236,7 @@
     </figure>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
-    <p class="h2sub">These rules are written for your agent, not for you, which is why they read like orders. Paste them into CLAUDE.md or AGENTS.md, the file of standing instructions your agent reads at the start of every session, or download them. Each rule is tagged with the way it is best enforced. "One line" means a line in the file is enough. "Hook" means the rule has no exceptions, and Anthropic's best-practices page says such a rule belongs in a hook, a script Claude Code runs itself, because a line in a rules file is only a request that the agent can miss.</p>
+    <p class="h2sub">These rules are written for your agent, not for you, which is why they read like orders. Paste them into <span class="term" data-term="rules-file">CLAUDE.md or AGENTS.md</span>, or download them. Each rule is tagged with the way it is best enforced. "One line" means a line in the file is enough. "Hook" means the rule has no exceptions, and Anthropic's best-practices page says such a rule belongs in a hook, a script Claude Code runs itself, because a line in a rules file is only a request that the agent can miss.</p>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
       <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
@@ -263,9 +263,9 @@
         <div class="what">
           <h3 class="t">Never say done while something is open</h3>
           <p class="kind">Fits best: <span>hook</span></p>
-          <p class="r">Never report "done" while a check is red, a question is open, work is uncommitted, or a background job still runs. A job counts as finished only when its own output shows it ended. If something is still open, end with what it waits for.</p>
+          <p class="r">Never report "done" while a <span class="term" data-term="check">check</span> is red, a question is open, work is uncommitted, or a background job still runs. A job counts as finished only when its own output shows it ended. If something is still open, end with what it waits for.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A check here means the project's tests, lint and build.</p><p>"Done" reads like permission to close the chat. If something is still running at that moment, nobody is watching it anymore.</p></div>
+        <div class="why"><p class="lab">Why</p><p>"Done" reads like permission to close the chat. If something is still running at that moment, nobody is watching it anymore.</p></div>
       </li>
       <li id="rule-3">
         <div class="what">
@@ -287,9 +287,9 @@
         <div class="what">
           <h3 class="t">Name every open branch in the handoff note</h3>
           <p class="kind">Fits best: <span>one line</span></p>
-          <p class="r">A handoff note names every open branch and what it is missing from main.</p>
+          <p class="r">A <span class="term" data-term="handoff">handoff note</span> names every open branch and what it is missing from main.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A handoff note is what a session leaves for the next one, so the next one can continue without reading the old chat.</p><p>The next session has not seen this conversation. Whatever the note leaves out, it has to dig up again on its own.</p></div>
+        <div class="why"><p class="lab">Why</p><p>The next session has not seen this conversation. Whatever the note leaves out, it has to dig up again on its own.</p></div>
       </li>
       <li id="rule-6">
         <div class="what">
@@ -322,9 +322,9 @@
       <li id="habit-3">
         <div class="what">
           <h3 class="t">Let a hook catch a false "done"</h3>
-          <p class="r">Ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs.</p>
+          <p class="r">Ask your agent to add a <span class="term" data-term="stop-hook">Stop hook</span> that sends the agent back when it says "done" while work is uncommitted or a job still runs.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A Stop hook is a small script Claude Code runs every time the agent finishes a reply. "Why a hook" further down lists what to watch out for when you set one up.</p><p>A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time.</p></div>
+        <div class="why"><p class="lab">Why</p><p>"Why a hook" further down lists what to watch out for when you set one up.</p><p>A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time.</p></div>
       </li>
     </ol>
 
@@ -521,5 +521,6 @@
   });
 })();
 </script>
+<script src="/case-files/terms.js" defer></script>
 </body>
 </html>

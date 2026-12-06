@@ -185,10 +185,10 @@
       <ul class="legend"><li><i class="sw s1"></i>Agent working 52 % (367 h of 703 h)</li><li><i class="sw s3"></i>Waiting for my reply 48 %</li></ul>
       <figcaption class="cap">From my own sessions in October and November 2026. How this was measured is at the end of the page.</figcaption>
     </figure>
-    <p>Speed rules mostly come down to cutting the checks. A check runs the project's tests, its lint (an automatic scan for style and coding errors) and its build. The agent often needs only the related tests, which are the tests that cover the changed files. Typically the related tests took 24 s and the full check 62 s.</p>
+    <p>Speed rules mostly come down to cutting the checks. A check runs the project's tests, its <span class="term" data-term="lint">lint</span> and its build. The agent often needs only the related tests, which are the tests that cover the changed files. Typically the related tests took 24 s and the full check 62 s.</p>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
-    <p class="h2sub">CLAUDE.md or AGENTS.md is the file your agent reads at the start of every session. Paste the rules there, or download them.</p>
+    <p class="h2sub">Paste the rules into <span class="term" data-term="rules-file">CLAUDE.md or AGENTS.md</span>, or download them.</p>
     <p class="h2sub">Each rule carries a small label for the cheapest way to make it stick. Anthropic's best practices page says a line in this file is a request the agent usually follows, and that a rule without exceptions belongs in a hook instead: a script Claude Code itself runs at a fixed moment, so the agent cannot forget it. The same page says to delete hooks for things that are only preferences. All six rules below depend on judgment (which tests cover a change, which command counts as long, which step is routine), so I read them as one-line rules. Rule 5 is the one with a setting nearby: <code>worktree.symlinkDirectories</code> links large folders such as <code>node_modules</code> into a new worktree instead of copying them.</p>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
@@ -231,9 +231,9 @@
         <div class="what">
           <p class="kind">One line, or a setting</p>
           <h3 class="t">Copy node_modules into a new worktree</h3>
-          <p class="r">In an npm (JavaScript) project, create a worktree by copying <code>node_modules</code> from the main checkout when the lockfile and the Node version match, and run <code>npm ci</code> otherwise.</p>
+          <p class="r">In an npm (JavaScript) project, create a <span class="term" data-term="worktree">worktree</span> by copying <code>node_modules</code> from the main checkout when the lockfile and the Node version match, and run <code>npm ci</code> otherwise.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A worktree is a second folder for the same project, on its own branch, so parallel sessions do not collide.</p><p>The two checks, lockfile and Node version, guard against copying packages that do not fit the project. The copy is also quicker.</p></div>
+        <div class="why"><p class="lab">Why</p><p>The two checks, lockfile and Node version, guard against copying packages that do not fit the project. The copy is also quicker.</p></div>
       </li>
       <li id="rule-6">
         <div class="what">
@@ -251,7 +251,7 @@
         <div class="what">
           <h3 class="t">Bundle decisions into one question</h3>
           <p class="r">Have the agent put several decisions into one question.</p>
-          <p class="skill">Or use the <a href="/skills/cold-case/">/cold-case</a> skill: it collects the open questions of all your sessions into one pass. A skill is a free instruction file: you download it once from its page, and from then on your agent follows it when you type its name.</p>
+          <p class="skill">Or use the <a href="/skills/cold-case/">/cold-case</a> <span class="term" data-term="skill">skill</span>: it collects the open questions of all your sessions into one pass.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>A question that waits for you stops the session. My reply time was about half of all session time, so every question that can be avoided or bundled saves a wait.</p></div>
       </li>
@@ -280,7 +280,7 @@
 
     <section class="box" id="rule-cost">
       <h2>What these rules cost</h2>
-      <p>Every line in a rule file is read on every request, and Anthropic's best practices page says the file works best short. The six rules above are 1,140 characters, which is about 285 tokens (tokens are the units the model counts, roughly four characters each). All 27 rules of the four cases together come to about 1,400 tokens by the same count.</p>
+      <p>Every line in a rule file is read on every request, and Anthropic's best practices page says the file works best short. The six rules above are 1,140 characters, which is about 285 <span class="term" data-term="token">tokens</span>. All 27 rules of the four cases together come to about 1,400 tokens by the same count.</p>
       <p>You may already have rules of your own, and some may overlap or disagree. Give your agent this before you paste anything, followed by the rules from the download button above:</p>
 <pre><code>Compare my CLAUDE.md with the rules below. For each rule, tell me whether I already have it (even in other words), whether it contradicts something in my file, or whether it is missing. Quote the line of my file you matched it with. Do not change any file.</code></pre>
       <p class="fine">I tested this prompt on 2026-12-06 in a scratch project. The result is under Claims checked.</p>
@@ -455,5 +455,6 @@
   });
 })();
 </script>
+<script src="/case-files/terms.js" defer></script>
 </body>
 </html>
