@@ -34,9 +34,29 @@ When I counted my 14 repositories on 1 December, this was still open:
 
 Not all of this was forgotten. Some of it was work in progress, some was on purpose. But a list of branches does not tell you which is which, and that is why the agent should finish its part before it says done.
 
+**Check your own setup**
+
+The numbers above are mine. To get yours, give your agent this prompt in a repository you work in. It only looks and changes nothing.
+
+```
+Look at this repository and tell me three numbers: how many local branches are not merged into the main branch, how many extra work folders (git worktrees) exist besides this one and how many of those have changes nobody has committed, and how many commits exist only on this computer and not on the remote. Only look, change nothing, and do not run git fetch. Answer in three short lines.
+```
+
+I tried the commands this leads to in a practice repository with 2 unmerged branches, one extra work folder holding one uncommitted file, and 3 commits that were not on the remote. They counted exactly that: 2, 1 folder with 1 changed file, and 3. Because nothing is fetched, "only on this computer" is measured against what your computer last heard from the remote.
+
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
 These rules are written for your agent, not for you, which is why they read like orders. Paste them into CLAUDE.md or AGENTS.md, the file of standing instructions your agent reads at the start of every session, or download them.
+
+**What these rules cost, and how to add them without doubling up.** Your agent reads its rules file at the start of every session, so every line in it costs space each time. These six rules are about 300 tokens (the units a model reads, estimated here as the number of characters divided by four). That is small, but case #001 recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:
+
+```
+Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me three things: which of these rules I already have in other words, which of them contradict a rule of mine, and which are missing from my file. Change nothing.
+
+[paste the six rules here]
+```
+
+I tried it in a practice repository whose rules file said "never merge anything yourself", "run the tests before you commit" and "write down open to-dos in TODO.md". It found the to-do rule as already there, flagged rule 1 as a contradiction of the merge ban, and listed rules 3, 4 and 5 as missing. It also counted rule 2 as already there because of the test rule, which is a looser match than I would make, so read its answer before you act on it.
 
 1. **Merge before you say done.** Commit your own finished work and merge it into the default branch before you report a session as done. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.
 
@@ -87,6 +107,18 @@ These rules are written for your agent, not for you, which is why they read like
    Why: A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time.
 
    Note: A Stop hook is a small script Claude Code runs every time the agent finishes a reply. "Why a hook" further down lists what to watch out for when you set one up.
+
+## How long the safety nets hold
+
+If a branch is deleted or a chat closed too early, a few things can still bring the work back. Each of them runs out, and each has a gap. I checked these against the Claude Code and git documentation on 2026-12-06. The times are defaults, yours may differ.
+
+| Safety net | Holds for | What it does not catch |
+| --- | --- | --- |
+| Git's log of recent moves (the reflog) | 30 days by default for commits that no branch points to anymore | It lives on this computer only, so it does not help if the disk is lost. |
+| The chat itself (its transcript) | 30 days by default (setting `cleanupPeriodDays`) | After that the old chat disappears from `/resume` and its record of what the agent did is deleted. Chats started in Claude Desktop are kept longer by default. |
+| Undo in Claude Code (`/rewind`) | The 100 most recent checkpoints | A file that only a shell command changed is not tracked. The docs themselves point to git for that. |
+| A work folder Claude Code removes for you | Until the session ends | Files git ignores, such as `.env`, do not count as work, so they are deleted with the folder. |
+| Git's safe delete (`git branch -d`) | At the moment you delete | If the branch has a copy on the server, it is compared with that copy, not with main. A branch can pass while main still lacks its work. |
 
 ## Why a hook
 
@@ -143,4 +175,4 @@ The counts are a snapshot of 2026-12-01, taken read-only. The session numbers co
 - [git-worktree](https://git-scm.com/docs/git-worktree)
 - [git-merge-base](https://git-scm.com/docs/git-merge-base), `--is-ancestor`
 - [git-push](https://git-scm.com/docs/git-push)
-- [git-merge-tree](https://git-scm.com/docs/git-merge-tree), [git-branch](https://git-scm.com/docs/git-branch), [Claude Code: Hooks](https://code.claude.com/docs/en/hooks), [Best practices](https://code.claude.com/docs/en/best-practices), [Sessions](https://code.claude.com/docs/en/sessions), [Simon Willison: code proven to work](https://simonwillison.net/2025/Dec/18/code-proven-to-work)
+- [git-merge-tree](https://git-scm.com/docs/git-merge-tree), [git-branch](https://git-scm.com/docs/git-branch), [Settings: cleanupPeriodDays](https://code.claude.com/docs/en/settings-reference#cleanupperioddays), [Checkpointing](https://code.claude.com/docs/en/checkpointing), [Worktrees](https://code.claude.com/docs/en/worktrees), [git-config](https://git-scm.com/docs/git-config) (`gc.reflogExpireUnreachable`), [Claude Code: Hooks](https://code.claude.com/docs/en/hooks), [Best practices](https://code.claude.com/docs/en/best-practices), [Sessions](https://code.claude.com/docs/en/sessions), [Simon Willison: code proven to work](https://simonwillison.net/2025/Dec/18/code-proven-to-work)
