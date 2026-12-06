@@ -86,17 +86,13 @@ I tested this prompt in a practice repository. The result is under Claims checke
 
 ## Habits for you (an agent cannot do these)
 
-1. **Ask before you close.** Before you close a chat, run /am-i-done.
+1. **Ask before you close.** Before you close a chat, run [/am-i-done](https://jakobchristensen.com/skills/am-i-done/). It checks whether the whole task is finished and lists what is still open.
 
    Why: Closing a chat takes its open points out of sight, and asking before you close is cheaper than finding them later.
 
-   Or use the [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) skill: it checks whether the whole task is finished and lists what is still open.
-
-2. **Push regularly.** Push your local commits regularly, for example with /strays.
+2. **Push regularly.** Push your local commits regularly, for example with [/strays](https://jakobchristensen.com/skills/strays/). It finds work that is only on your computer and pushes it safely.
 
    Why: A commit that was never pushed exists on one machine only. If that machine breaks, the work is gone with it.
-
-   Or use the [/strays](https://jakobchristensen.com/skills/strays/) skill: it finds work that is only on your computer and pushes it safely.
 
 3. **Let a hook catch a false "done".** Ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs.
 
