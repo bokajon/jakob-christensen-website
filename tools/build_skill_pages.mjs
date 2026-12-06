@@ -75,32 +75,7 @@ const assigned = (name) =>
     .join("\n    ");
 
 const css = fs.readFileSync(path.join(root, "tools", "skill-page.css"), "utf8");
-// Same shell as the homepage (Jakob, 2026-12-07: "wieso sind es immer noch zwei komplett verschiedene seiten"): the navigation markup and its CSS come straight from public/index.html, so the two cannot drift apart.
-const homeNavHtml = (home.match(/<nav class="gnav"[\s\S]*?<\/nav>/) || [""])[0];
-const homeNavCss = [...home.matchAll(/^ {2}(\.layout-nav[^\n]*|\.gnav[^\n]*|\.gn-[^\n]*)$/gm)].map((x) => "  " + x[1]).join("\n");
-function navFor(name) {
-  let h = homeNavHtml.replace(/ data-(?:jump|spy)(?:="[^"]*")?/g, "").replace(/ data-kit="[^"]*"/g, "");
-  h = h.replace(/href="#s-([a-z0-9-]+)"/g, (_, s) => `href="/skills/${s}/"`).replace(/href="#([^"]+)"/g, 'href="/#$1"');
-  h = h.replace(`href="/skills/${name}/"`, `href="/skills/${name}/" class="is-here" aria-current="page"`);
-  // the group of this skill starts open
-  h = h.replace(new RegExp(`<a class="gn-head" (href="/#g-[a-z]+")>([A-Za-z]+)</a>(<ul>(?:(?!</ul>)[\\s\\S])*?href="/skills/${name}/")`), '<a class="gn-head is-open" $1>$2</a>$3');
-  return h;
-}
-const navJs = `<script>
-(function () {
-  var heads = [].slice.call(document.querySelectorAll(".gnav a.gn-head"));
-  heads.forEach(function (h) {
-    h.addEventListener("click", function (e) {
-      e.preventDefault();
-      heads.forEach(function (o) { o.classList.toggle("is-open", o === h); });
-    });
-  });
-})();
-</script>`;
-const themeToggle = (home.match(/<button class="theme-toggle"[\s\S]*?<\/button>/) || [""])[0];
-const homeFooter = (home.match(/<footer>[\s\S]*?<\/footer>/) || [""])[0];
-const themeJs = ["<script>", (home.match(/\(function \(\) \{\s*\/\/ Light switch[\s\S]*?\}\)\(\);/) || [""])[0], (home.match(/\(function \(\) \{\s*var a = document\.querySelector\("footer \.mail-copy"\)[\s\S]*?\}\)\(\);/) || [""])[0], "</script>"].join("\n");
-const dlIcon =  '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg>';
+const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg>';
 
 for (const s of skills) {
   const url = `${ORIGIN}/skills/${s.name}/`;
@@ -129,7 +104,6 @@ for (const s of skills) {
   <link rel="canonical" href="${url}">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121110">
-  <script>try { if (localStorage.getItem("home-theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}</script>
   <meta property="og:type" content="article">
   <meta property="og:url" content="${url}">
   <meta property="og:title" content="${esc(title)}">
@@ -140,23 +114,17 @@ for (const s of skills) {
   <meta property="og:image:alt" content="${esc(title)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="${ORIGIN}/${ogManifest["skills-" + s.name] ? "og/" + ogManifest["skills-" + s.name] : "og.png"}">
-  <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
   <style>
-${homeNavCss}
 ${css}
   </style>
 </head>
 <body>
-  ${themeToggle}
-  <div class="frame"><header class="site"><a class="site-name" href="/" style="text-decoration:none">Jakob Christensen</a><p class="subtitle">Tools, Toys &amp; Tinkering</p></header><div class="layout-nav">
-  ${navFor(s.name)}
-  <main class="skill-card">
-    <p class="crumb"><a href="/">&larr; All skills</a></p>
+  <main>
+    <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
     <h1>/${esc(s.name)}</h1>
     <p class="sum">${esc(s.sum)}</p>${assigned(s.name) ? "\n    " + assigned(s.name) : ""}
     ${pageText(s).join("\n    ")}
@@ -176,11 +144,7 @@ ${skills.filter((o) => o.name !== s.name).map((o) => `      <li><a href="/skills
     </ul>
     </nav>
   </main>
-  </div>
-  ${homeFooter}
-  </div>
-  ${navJs}
-  ${themeJs}
+  <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
 </body>
 </html>
 `;
