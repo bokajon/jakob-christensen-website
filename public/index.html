@@ -257,7 +257,7 @@
     .group-cases .group-head { border-top: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
     /* Labelled dividers Bundles / Field Notes (Jakob, 2026-12-06): the row right after a divider drops its own top border, so there is one line. */
     .group-divider { display: flex; align-items: center; gap: 0.9rem; margin: 1.6rem 0 0.2rem; }
-    .group-divider::before, .group-divider::after { content: ""; flex: 1; height: 1px; background: var(--border-strong); }
+    .group-divider::before, .group-divider::after { content: ""; flex: 1; height: 0; border-top: 1px solid var(--border-strong); /* a border never rounds down to 0 device pixels at browser zoom, a 1px background can (Jakob, 2026-12-06: line missing at Field Notes) */ }
     .group-divider span { font-size: 0.66rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--accent); opacity: 0.85; }
     .group-divider + .kits, .group-divider + .group-cases .group-head { border-top-color: transparent; }
     .group-cases .skills h4 { white-space: normal; }
