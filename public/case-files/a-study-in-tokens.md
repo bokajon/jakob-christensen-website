@@ -22,9 +22,7 @@ Cost: the seven rules come to about 350 tokens (1,387 characters divided by four
 
 1. **Move long conversations to a fresh session.** When I tell you the context is large (about 150k tokens), or when a long task reaches a natural break, write a handoff file and suggest continuing in a fresh session.
 
-   Why: Every request re-reads the whole conversation, so the longer it gets, the more each request costs.
-
-   Note: A handoff file is a short summary of the state, written so a fresh session can continue. You see the context size with /context in Claude Code, or in the status line, the bar at the bottom.
+   Why: A handoff file is a short summary of the state, written so a fresh session can continue. You see the context size with /context in Claude Code, or in the status line, the bar at the bottom. Every request re-reads the whole conversation, so the longer it gets, the more each request costs.
 
    Skill: [/fresh](https://jakobchristensen.com/skills/fresh/) notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's fantastic [/handoff](https://www.aihero.dev/skills-handoff) skill.
 
@@ -40,9 +38,7 @@ Cost: the seven rules come to about 350 tokens (1,387 characters divided by four
 
 4. **Give every helper the cheapest model that does the job.** When you start a helper agent, set its model explicitly: Haiku (small) for search and reading, Sonnet (mid-size) at medium effort for building from a clear brief, the largest model only for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context.
 
-   Why: Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 12 % of my usage.
-
-   Note: A helper agent is a second agent the main one starts for a side job. Haiku, Sonnet and Opus are Claude models, from small to large. Effort is a setting for how long the model thinks before it answers.
+   Why: A helper agent is a second agent the main one starts for a side job. Haiku, Sonnet and Opus are Claude models, from small to large. Effort is a setting for how long the model thinks before it answers. Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 12 % of my usage.
 
    Skill: [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/) decides whether a helper is worth starting and picks the cheapest model that does its job.
 
@@ -56,9 +52,7 @@ Cost: the seven rules come to about 350 tokens (1,387 characters divided by four
 
 7. **One worktree per parallel session.** If you run several sessions on one repository at the same time, give each its own worktree and branch (`claude --worktree <name>`), and merge one branch at a time into the main branch.
 
-   Why: Two sessions working in the same folder can overwrite each other's changes, and repairing that costs extra requests.
-
-   Note: A worktree is a second folder for the same project (repository), on its own branch (a separate line of changes).
+   Why: A worktree is a second folder for the same project (repository), on its own branch. Two sessions working in the same folder can overwrite each other's changes, and repairing that costs extra requests.
 
    Skill: [/lanes](https://jakobchristensen.com/skills/lanes/) gives each parallel session its own worktree and branch.
 
@@ -66,9 +60,7 @@ Cost: the seven rules come to about 350 tokens (1,387 characters divided by four
 
 1. **Pick the model before you start.** Pick model and effort at the start of a session. A model switch mid-session loses the cache. An effort change does not on current models (see Claims checked).
 
-   Why: A new model cannot use the old model's cache, so the whole context is written into the cache again, and a write costs more than a read. Such requests were rare in my sessions: 0.5 % of usage.
-
-   Note: The cache is the temporary copy of the context that makes re-reading cheap, until it expires (see the example at the top).
+   Why: The cache is the temporary copy of the context that makes re-reading cheap, until it expires (see the example at the top). A new model cannot use the old model's cache, so the whole context is written into the cache again, and a write costs more than a read. Such requests were rare in my sessions: 0.5 % of usage.
 
 2. **One part, one session.** When a task has several separate parts, give each part its own fresh session.
 
@@ -90,9 +82,7 @@ Cost: the seven rules come to about 350 tokens (1,387 characters divided by four
 
 6. **Switch off unused MCP servers.** Turn off MCP servers you do not use.
 
-   Why: On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise the description of every tool (what it does and how to call it) goes out with each request.
-
-   Note: An MCP server is a connection that gives the agent access to an external tool.
+   Why: An MCP server is a connection that gives the agent access to an external tool. On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise the description of every tool (what it does and how to call it) goes out with each request.
 
 7. **Watch the cache hit rate.** Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only).
 

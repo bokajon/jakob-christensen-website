@@ -20,15 +20,11 @@ CLAUDE.md or AGENTS.md is the file your agent reads at the start of every sessio
 
 1. **Test only what changed.** Before a commit, run only the tests that cover the changed files (for example `vitest related --run <files>`), and the full check once, before merging.
 
-   Why: The commit has to wait until the tests are through, so a shorter test run means a shorter wait.
-
-   Note: A commit is a saved snapshot of your changes. The full check is the project's whole test, lint and build run, and the related tests are only the ones that cover the changed files. Vitest is a common JavaScript test runner.
+   Why: The full check is the project's whole test, lint and build run, and the related tests are only the ones that cover the changed files. The commit has to wait until the tests are through, so a shorter test run means a shorter wait.
 
 2. **Long commands go to the background.** Run any command that may take more than about two minutes in the background, end your reply, and let the notification wake the session when it finishes. Never wait in a loop.
 
    Why: While a command runs, the session stands still, and a long command can hold it up for minutes.
-
-   Note: A background command runs on its own while the session carries on. When it finishes, a notification tells the session.
 
 3. **No go-ahead questions for routine steps.** Do not ask for a go-ahead on routine steps (a commit of your own work, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.
 
@@ -40,9 +36,7 @@ CLAUDE.md or AGENTS.md is the file your agent reads at the start of every sessio
 
 5. **Copy node_modules into a new worktree.** In an npm (JavaScript) project, create a worktree by copying `node_modules` from the main checkout when the lockfile and the Node version match, and run `npm ci` otherwise.
 
-   Why: The two checks, lockfile and Node version, guard against copying packages that do not fit the project. The copy is also quicker.
-
-   Note: A worktree is a second folder for the same project, on its own branch (a separate line of changes), so parallel sessions do not collide. `node_modules` is the folder where npm keeps the installed packages. `npm ci` installs all of them from scratch. The lockfile lists the exact package versions.
+   Why: A worktree is a second folder for the same project, on its own branch, so parallel sessions do not collide. The two checks, lockfile and Node version, guard against copying packages that do not fit the project. The copy is also quicker.
 
 6. **Split parallel work by file.** When several sessions work in one repository, split the work by file so two branches never touch the same file.
 

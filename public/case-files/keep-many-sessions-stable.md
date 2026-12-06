@@ -29,9 +29,7 @@ Paste the rules into CLAUDE.md or AGENTS.md (the file of standing instructions y
 
 1. **Stop your dev servers after the merge.** After a branch is merged, stop the dev servers that its worktree started, and no others.
 
-   Why: A dev server is a node.exe process (node.exe is the Windows program that runs JavaScript outside a browser), and it keeps its memory until someone stops it, even after the branch it served is merged.
-
-   Note: A worktree is a second folder for the same project, on its own branch (a separate line of changes). Parallel sessions usually get one each.
+   Why: A worktree is a second folder for the same project, on its own branch. Parallel sessions usually get one each. A dev server is a node.exe process (node.exe is the Windows program that runs JavaScript outside a browser), and it keeps its memory until someone stops it, even after the branch it served is merged.
 
 2. **Clean up leftovers at the start.** At the start of a session, look for dev servers and headless browsers that run from a folder which no longer exists, and stop only those.
 
@@ -41,31 +39,21 @@ Paste the rules into CLAUDE.md or AGENTS.md (the file of standing instructions y
 
    Why: Without a fixed port, a new server quietly starts on the next free port while the old one keeps running, and you may be looking at the old page without noticing.
 
-   Note: A port is the number a local server listens on, such as 5173.
-
 4. **Keep other sessions' folders out of the file watcher.** Keep the worktree folders of other sessions, and the `.claude` folder Claude Code keeps in your project, out of the dev server's file watcher (in Vite: `server.watch.ignored`).
 
-   Why: Every other session's worktree is a full copy of the project, so the watcher has far more files to follow, and none of them belong to the page the server shows.
-
-   Note: The file watcher is the part of a dev server that notices changed files and reloads.
+   Why: The file watcher is the part of a dev server that notices changed files and reloads. Every other session's worktree is a full copy of the project, so the watcher has far more files to follow, and none of them belong to the page the server shows.
 
 5. **Run tests in few, separate processes.** Run tests in separate processes (forks, Vitest's default) rather than threads, with only a few workers. Run tests that need no browser page (DOM) without a DOM environment.
 
-   Why: Fewer workers means fewer processes holding memory at once.
-
-   Note: Vitest is a test runner for JavaScript projects. The DOM is the page structure a browser builds. A test that never touches a page does not need a simulated one. Forks run each worker as its own process, threads share one process.
+   Why: A test that never touches a page does not need a simulated one. Fewer workers means fewer processes holding memory at once.
 
 6. **Small commit, small test run.** Let a small commit test only the files it touches (`vitest related --run`). Run the full check when you integrate.
 
-   Why: A full test run on every commit starts test workers far more often than needed, and when several sessions commit at the same time those runs stack up.
-
-   Note: The full check is the project's whole run of tests, lint (a scan for likely mistakes in the code) and build. Integrating means merging a finished branch into main after that check.
+   Why: The full check is the project's whole run of tests, lint and build. Integrating means merging a finished branch into main after that check. A full test run on every commit starts test workers far more often than needed, and when several sessions commit at the same time those runs stack up.
 
 7. **One integration at a time.** Allow one integration at a time and enforce it with a lock.
 
-   Note: A lock makes a second integration wait until the first has finished.
-
-   Why: A full check starts many processes at once, and two checks running at the same time need the memory for both.
+   Why: A lock makes a second integration wait until the first has finished. A full check starts many processes at once, and two checks running at the same time need the memory for both.
 
 8. **Retry a red check once with one worker.** If a check fails under load, repeat it once with a single worker. If it fails again, the failure counts. If the retry passes, put it into the report as a possible concurrency problem.
 

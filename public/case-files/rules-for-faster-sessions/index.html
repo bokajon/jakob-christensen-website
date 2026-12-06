@@ -198,16 +198,14 @@
           <p class="kind">One line</p>
           <h3 class="t">Test only what changed</h3>
           <p class="r">Before a commit, run only the tests that cover the changed files (for example <code>vitest related --run &lt;files&gt;</code>), and the full check once, before merging.</p>
-          <p class="tip">A commit is a saved snapshot of your changes. The full check is the project's whole test, lint and build run, and the related tests are only the ones that cover the changed files. Vitest is a common JavaScript test runner.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The commit has to wait until the tests are through, so a shorter test run means a shorter wait.</p></div>
+        <div class="why"><p class="lab">Why</p><p>The full check is the project's whole test, lint and build run, and the related tests are only the ones that cover the changed files.</p><p>The commit has to wait until the tests are through, so a shorter test run means a shorter wait.</p></div>
       </li>
       <li id="rule-2">
         <div class="what">
           <p class="kind">One line</p>
           <h3 class="t">Long commands go to the background</h3>
           <p class="r">Run any command that may take more than about two minutes in the background, end your reply, and let the notification wake the session when it finishes. Never wait in a loop.</p>
-          <p class="tip">A background command runs on its own while the session carries on. When it finishes, a notification tells the session.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>While a command runs, the session stands still, and a long command can hold it up for minutes.</p></div>
       </li>
@@ -232,9 +230,8 @@
           <p class="kind">One line, or a setting</p>
           <h3 class="t">Copy node_modules into a new worktree</h3>
           <p class="r">In an npm (JavaScript) project, create a worktree by copying <code>node_modules</code> from the main checkout when the lockfile and the Node version match, and run <code>npm ci</code> otherwise.</p>
-          <p class="tip">A worktree is a second folder for the same project, on its own branch (a separate line of changes), so parallel sessions do not collide. <code>node_modules</code> is the folder where npm keeps the installed packages. <code>npm ci</code> installs all of them from scratch. The lockfile lists the exact package versions.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The two checks, lockfile and Node version, guard against copying packages that do not fit the project. The copy is also quicker.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A worktree is a second folder for the same project, on its own branch, so parallel sessions do not collide.</p><p>The two checks, lockfile and Node version, guard against copying packages that do not fit the project. The copy is also quicker.</p></div>
       </li>
       <li id="rule-6">
         <div class="what">

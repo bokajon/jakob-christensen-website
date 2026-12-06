@@ -64,15 +64,11 @@ I tried it in a practice repository whose rules file said "never merge anything 
 
 2. **Never say done while something is open.** Never report "done" while a check is red, a question is open, work is uncommitted, or a background job still runs. A job counts as finished only when its own output shows it ended. If something is still open, end with what it waits for.
 
-   Why: "Done" reads like permission to close the chat. If something is still running at that moment, nobody is watching it anymore.
-
-   Note: A check here means the project's tests, lint and build. A background job is a command that keeps running after the agent has replied, such as a long test run.
+   Why: A check here means the project's tests, lint and build. "Done" reads like permission to close the chat. If something is still running at that moment, nobody is watching it anymore.
 
 3. **Check the branch before you remove its worktree.** Remove a worktree only after its branch is in main: `git merge-base --is-ancestor <branch> main` succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, the branch is in main when `git merge-tree --write-tree main <branch>` prints the same id as `git rev-parse main^{tree}`. Delete the branch with `git branch -d`. Use `-D` only after that second check.
 
-   Why: The work folder is the easiest place to finish a branch from, because everything the agent was working on is still there. Once the folder is gone, an unmerged branch is only a name in a list.
-
-   Note: In short: before the agent deletes a work folder, it proves that the folder's branch is already in main. The commands are for the agent. The second one is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged.
+   Why: In short: before the agent deletes a work folder, it proves that the folder's branch is already in main. The commands are for the agent. The second one is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged. The work folder is the easiest place to finish a branch from, because everything the agent was working on is still there. Once the folder is gone, an unmerged branch is only a name in a list.
 
 4. **Close with a report that can be checked.** End with a short report: what is not pushed, what is not deployed (not live yet), and for each finished step the command you ran and its result, one line each.
 
@@ -80,9 +76,7 @@ I tried it in a practice repository whose rules file said "never merge anything 
 
 5. **Name every open branch in the handoff note.** A handoff note names every open branch and what it is missing from main.
 
-   Why: The next session has not seen this conversation. Whatever the note leaves out, it has to dig up again on its own.
-
-   Note: A handoff note is what a session leaves for the next one, so the next one can continue without reading the old chat.
+   Why: A handoff note is what a session leaves for the next one, so the next one can continue without reading the old chat. The next session has not seen this conversation. Whatever the note leaves out, it has to dig up again on its own.
 
 6. **Write down what you put off.** Write every step you put off into a to-do file in the repository, in the same turn (one reply of the agent).
 
@@ -104,9 +98,7 @@ I tried it in a practice repository whose rules file said "never merge anything 
 
 3. **Let a hook catch a false "done".** Ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs.
 
-   Why: A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time.
-
-   Note: A Stop hook is a small script Claude Code runs every time the agent finishes a reply. "Why a hook" further down lists what to watch out for when you set one up.
+   Why: A Stop hook is a small script Claude Code runs every time the agent finishes a reply. "Why a hook" further down lists what to watch out for when you set one up. A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time.
 
 ## How long the safety nets hold
 

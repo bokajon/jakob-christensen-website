@@ -214,10 +214,9 @@
           <h3 class="t">Move long conversations to a fresh session</h3>
           <p class="kind"><b>One line</b></p>
           <p class="r">When I tell you the context is large (about 150k tokens), or when a long task reaches a natural break, write a handoff file and suggest continuing in a fresh session.</p>
-          <p class="tip">A handoff file is a short summary of the state, written so a fresh session can continue. You see the context size with /context in Claude Code, or in the status line, the bar at the bottom.</p>
           <p class="skill">Skill: <a href="/skills/fresh/">/fresh</a> notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's fantastic <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener">/handoff</a> skill.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Every request re-reads the whole conversation, so the longer it gets, the more each request costs.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A handoff file is a short summary of the state, written so a fresh session can continue. You see the context size with /context in Claude Code, or in the status line, the bar at the bottom.</p><p>Every request re-reads the whole conversation, so the longer it gets, the more each request costs.</p></div>
       </li>
       <li id="rule-2">
         <div class="what">
@@ -241,10 +240,9 @@
           <h3 class="t">Give every helper the cheapest model that does the job</h3>
           <p class="kind"><b>Setting</b><code>CLAUDE_CODE_SUBAGENT_MODEL</code> sets the model helpers get when nothing else names one.</p>
           <p class="r">When you start a helper agent, set its model explicitly: Haiku (small) for search and reading, Sonnet (mid-size) at medium effort for building from a clear brief, the largest model only for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context.</p>
-          <p class="tip">A helper agent is a second agent the main one starts for a side job. Haiku, Sonnet and Opus are Claude models, from small to large. Effort is a setting for how long the model thinks before it answers.</p>
           <p class="skill">Skill: <a href="/skills/cheap-agents/">/cheap-agents</a> decides whether a helper is worth starting and picks the cheapest model that does its job.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 12 % of my usage.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A helper agent is a second agent the main one starts for a side job. Haiku, Sonnet and Opus are Claude models, from small to large. Effort is a setting for how long the model thinks before it answers.</p><p>Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 12 % of my usage.</p></div>
       </li>
       <li id="rule-5">
         <div class="what">
@@ -267,10 +265,9 @@
           <h3 class="t">One worktree per parallel session</h3>
           <p class="kind"><b>One line</b></p>
           <p class="r">If you run several sessions on one repository at the same time, give each its own worktree and branch (<code>claude --worktree &lt;name&gt;</code>), and merge one branch at a time into the main branch.</p>
-          <p class="tip">A worktree is a second folder for the same project (repository), on its own branch (a separate line of changes).</p>
           <p class="skill">Skill: <a href="/skills/lanes/">/lanes</a> gives each parallel session its own worktree and branch.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Two sessions working in the same folder can overwrite each other's changes, and repairing that costs extra requests.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A worktree is a second folder for the same project (repository), on its own branch.</p><p>Two sessions working in the same folder can overwrite each other's changes, and repairing that costs extra requests.</p></div>
       </li>
     </ol>
 
@@ -282,9 +279,8 @@
           <h3 class="t">Pick the model before you start</h3>
           <p class="kind"><b>Setting</b><code>model</code> sets the model Claude Code starts with, <code>effortLevel</code> a default effort level.</p>
           <p class="r">Pick model and effort at the start of a session. A model switch mid-session loses the cache. An effort change does not on current models (see Claims checked).</p>
-          <p class="tip">The cache is the temporary copy of the context that makes re-reading cheap, until it expires (see the example at the top).</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A new model cannot use the old model's cache, so the whole context is written into the cache again, and a write costs more than a read. Such requests were rare in my sessions: 0.5 % of usage.</p></div>
+        <div class="why"><p class="lab">Why</p><p>The cache is the temporary copy of the context that makes re-reading cheap, until it expires (see the example at the top).</p><p>A new model cannot use the old model's cache, so the whole context is written into the cache again, and a write costs more than a read. Such requests were rare in my sessions: 0.5 % of usage.</p></div>
       </li>
       <li id="habit-2">
         <div class="what">
@@ -319,9 +315,8 @@
         <div class="what">
           <h3 class="t">Switch off unused MCP servers</h3>
           <p class="r">Turn off MCP servers you do not use.</p>
-          <p class="tip">An MCP server is a connection that gives the agent access to an external tool.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise the description of every tool (what it does and how to call it) goes out with each request.</p></div>
+        <div class="why"><p class="lab">Why</p><p>An MCP server is a connection that gives the agent access to an external tool.</p><p>On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise the description of every tool (what it does and how to call it) goes out with each request.</p></div>
       </li>
       <li id="habit-7">
         <div class="what">
