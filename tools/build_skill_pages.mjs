@@ -136,6 +136,8 @@ for (const s of skills) {
   <meta property="og:image:alt" content="${esc(title)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="${ORIGIN}/${ogManifest["skills-" + s.name] ? "og/" + ogManifest["skills-" + s.name] : "og.png"}">
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -146,7 +148,7 @@ ${homeNavCss}
   </style>
 </head>
 <body>
-  <div class="frame"><div class="layout-nav">
+  <div class="frame"><header class="site"><a class="site-name" href="/" style="text-decoration:none">Jakob Christensen</a><p class="subtitle">Tools, Toys &amp; Tinkering</p></header><div class="layout-nav">
   ${navFor(s.name)}
   <main class="skill-card">
     <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
