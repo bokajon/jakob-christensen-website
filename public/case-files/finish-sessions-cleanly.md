@@ -42,13 +42,13 @@ The numbers above are mine. To get yours, give your agent this prompt in a repos
 Look at this repository and tell me three numbers: how many local branches are not merged into the main branch, how many extra work folders (git worktrees) exist besides this one and how many of those have changes nobody has committed, and how many commits exist only on this computer and not on the remote. Only look, change nothing, and do not run git fetch. Answer in three short lines.
 ```
 
-I tried the commands this leads to in a practice repository with 2 unmerged branches, one extra work folder holding one uncommitted file, and 3 commits that were not on the remote. They counted exactly that: 2, 1 folder with 1 changed file, and 3. Because nothing is fetched, "only on this computer" is measured against what your computer last heard from the remote.
+I tested this prompt in a practice repository; the result is under Claims checked. Because the prompt fetches nothing, "only on this computer" is measured against what your computer last heard from the remote.
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
 These rules are written for your agent, not for you, which is why they read like orders. Paste them into CLAUDE.md or AGENTS.md, the file of standing instructions your agent reads at the start of every session, or download them.
 
-**What these rules cost, and how to add them without doubling up.** Your agent reads its rules file at the start of every session, so every line in it costs space each time. These six rules are about 300 tokens (the units a model reads, estimated here as the number of characters divided by four). That is small, but case #001 recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:
+**What these rules cost, and how to add them without doubling up.** Your agent reads its rules file at the start of every session, so every line in it costs space each time. These six rules come to 300 tokens (the units a model reads). That is small, but case #001 recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:
 
 ```
 Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me three things: which of these rules I already have in other words, which of them contradict a rule of mine, and which are missing from my file. Change nothing.
@@ -56,7 +56,7 @@ Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me thr
 [paste the six rules here]
 ```
 
-I tried it in a practice repository whose rules file said "never merge anything yourself", "run the tests before you commit" and "write down open to-dos in TODO.md". It found the to-do rule as already there, flagged rule 1 as a contradiction of the merge ban, and listed rules 3, 4 and 5 as missing. It also counted rule 2 as already there because of the test rule, which is a looser match than I would make, so read its answer before you act on it.
+I tested this prompt in a practice repository; the result is under Claims checked. Read its answer before you act on it, because it can count a rule as already there on a looser match than you would make.
 
 1. **Merge before you say done.** Commit your own finished work and merge it into the default branch before you report a session as done. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.
 
@@ -112,6 +112,16 @@ If a branch is deleted or a chat closed too early, a few things can still bring 
 | A work folder Claude Code removes for you | Until the session ends | Files git ignores, such as `.env`, do not count as work, so they are deleted with the folder. |
 | Git's safe delete (`git branch -d`) | At the moment you delete | If the branch has a copy on the server, it is compared with that copy, not with main. A branch can pass while main still lacks its work. |
 
+## Claims checked
+
+### Check your own setup (the counting prompt)
+
+I tried the commands this leads to in a practice repository with 2 unmerged branches, one extra work folder holding one uncommitted file, and 3 commits that were not on the remote. They counted exactly that: 2, 1 folder with 1 changed file, and 3.
+
+### What these rules cost (the comparison prompt)
+
+I tried it in a practice repository whose rules file said "never merge anything yourself", "run the tests before you commit" and "write down open to-dos in TODO.md". It found the to-do rule as already there, flagged rule 1 as a contradiction of the merge ban, and listed rules 3, 4 and 5 as missing. It also counted rule 2 as already there because of the test rule, which is a looser match than I would make, so read its answer before you act on it.
+
 ## Why a hook
 
 A line in CLAUDE.md is a request: Claude Code's docs say there is no guarantee it is followed. A `Stop` hook is a script Claude Code runs every time the agent finishes responding. If it exits with code 2, the agent gets the script's message and keeps working.
@@ -161,6 +171,11 @@ The counts are a snapshot of 2026-12-01, taken read-only. The session numbers co
 - A session's branches are found from the `git worktree add -b`, `git switch -c` and `git checkout -b` commands in its transcript. This is a loose match. I delete a branch after it is merged, so most branches were gone and I could not check them. The result says nothing about how many sessions ended unfinished.
 - Only my work was measured: one person, one machine, my own repositories.
 - I did not measure how much any rule helps. The rules come from experience.
+- The token count of the rules (about 300) is estimated as the number of characters divided by four, not a measurement.
+
+### Changes to this page
+
+What changed: added a self-check prompt, a tag on each rule, a note on what the rules cost with a prompt to compare them with your own file, and a table of how long the safety nets hold. Rule texts and numbers are unchanged.
 
 ## Sources
 

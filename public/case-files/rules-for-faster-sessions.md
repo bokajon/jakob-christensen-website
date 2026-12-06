@@ -52,7 +52,7 @@ CLAUDE.md or AGENTS.md is the file your agent reads at the start of every sessio
 
 2. **Write a brief that needs no follow-up.** Give the agent a brief (your description of the task) it can finish without follow-up questions.
 
-   Why: Each follow-up question is another wait for the agent.
+   Why: Each follow-up question stops the agent until you have answered, so a brief that settles the open points up front saves those waits.
 
 3. **Batch small requests.** Collect small requests and send them as one batch, and run the full check once per batch, not after every change.
 

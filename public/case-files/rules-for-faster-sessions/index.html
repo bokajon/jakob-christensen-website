@@ -258,7 +258,7 @@
           <h3 class="t">Write a brief that needs no follow-up</h3>
           <p class="r">Give the agent a brief (your description of the task) it can finish without follow-up questions.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Each follow-up question is another wait for the agent.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Each follow-up question stops the agent until you have answered, so a brief that settles the open points up front saves those waits.</p></div>
       </li>
       <li id="habit-3">
         <div class="what">
@@ -273,7 +273,7 @@
       <h2>Check your own setup</h2>
       <p>My numbers are mine, so here is how to get yours. Give this to your agent in a project that has tests. It runs your full check once and the tests for your latest change once, so it takes about as long as one check.</p>
 <pre><code>Find out how long my project's full check takes, and how long the tests that belong to my latest change take. Look in package.json for the full check (the command that runs tests, lint and build together) and run it once. Then run only the tests that cover the files I changed since my last commit, or the last commit if nothing is changed. Report both times in seconds, as two numbers side by side. Do not edit files, do not commit, and say if you could not find a full check or related tests.</code></pre>
-      <p class="fine">Tested on 2026-12-06 in a small throwaway project with Claude Code 2.1.268: it found the full check, ran only the one test file for the changed file, edited nothing, and reported about 10.0 s against 5.4 s.</p>
+      <p class="fine">I tested this prompt on 2026-12-06 in a scratch project; the result is under Claims checked.</p>
     </section>
 
     <section class="box" id="rule-cost">
@@ -281,7 +281,7 @@
       <p>Every line in a rule file is read on every request, and Anthropic's best practices page says the file works best short. The six rules above are 1,140 characters, which is about 285 tokens (tokens are the units the model counts, roughly four characters each). All 27 rules of the four cases together come to about 1,400 tokens by the same count.</p>
       <p>You may already have rules of your own, and some may overlap or disagree. Give your agent this before you paste anything, followed by the rules from the download button above:</p>
 <pre><code>Compare my CLAUDE.md with the rules below. For each rule, tell me whether I already have it (even in other words), whether it contradicts something in my file, or whether it is missing. Quote the line of my file you matched it with. Do not change any file.</code></pre>
-      <p class="fine">Tested on 2026-12-06 in a throwaway project whose file said "run the full test suite before every commit", "always ask me before you commit anything" and "run commands that take more than a few minutes in the background". It marked rules 1 and 3 as contradicting, rule 2 as already there, rules 4 to 6 as missing, and changed no file.</p>
+      <p class="fine">I tested this prompt on 2026-12-06 in a scratch project; the result is under Claims checked.</p>
     </section>
 
     <p class="more">The details</p>
@@ -297,6 +297,10 @@
         <tr><td>"One project is much faster than the other." An agent once guessed this was due to old worktrees and large files, without measuring speed.</td><td>Agent time per back-and-forth: typically 45 s against 61 s, but on average 182 s against 180 s. Only the typical time differs.</td></tr>
       </tbody>
     </table></div>
+    <h3>Check your own setup (the timing prompt)</h3>
+    <p>Tested on 2026-12-06 in a small throwaway project with Claude Code 2.1.268: it found the full check, ran only the one test file for the changed file, edited nothing, and reported about 10.0 s against 5.4 s.</p>
+    <h3>What these rules cost (the comparison prompt)</h3>
+    <p>Tested on 2026-12-06 in a throwaway project whose file said "run the full test suite before every commit", "always ask me before you commit anything" and "run commands that take more than a few minutes in the background". It marked rules 1 and 3 as contradicting, rule 2 as already there, rules 4 to 6 as missing, and changed no file.</p>
     </details>
 
     <details>
@@ -341,6 +345,9 @@
         <li>The cost of the rules is a size estimate in tokens, not a measured cost.</li>
         <li>The setting <code>worktree.symlinkDirectories</code> was not tested.</li>
       </ul>
+
+      <h3>Changes to this page</h3>
+      <p>What changed: added a label per rule, a check-your-own-setup prompt, the cost of the rules with a prompt to compare them with your own file. Rule text and numbers are unchanged.</p>
     </details>
 
     <details>
@@ -351,7 +358,7 @@
       <li><a href="https://code.claude.com/docs/en/best-practices">Best practices</a>, the sections on hooks against instructions, keeping CLAUDE.md short and worktrees</li>
     </ul>
     </details>
-    <p class="changelog"><span>Measured: October and November 2026</span><span>Updated: 2026-12-06</span><span>What changed: added a label per rule, a check-your-own-setup prompt, the cost of the rules with a prompt to compare them with your own file. Rule text and numbers are unchanged.</span></p>
+    <p class="changelog"><span>Measured: October and November 2026</span><span>Updated: 2026-12-06</span></p>
     <nav class="others" aria-label="Other cases">
       <h2>Other cases</h2>
       <ul>

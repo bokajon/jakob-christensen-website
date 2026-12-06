@@ -4,13 +4,13 @@ Jakob Christensen · 2026-11-27 · Online: https://jakobchristensen.com/case-fil
 
 **Relevant skills:** [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/lanes](https://jakobchristensen.com/skills/lanes/), [/measure-ui](https://jakobchristensen.com/skills/measure-ui/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/), [/blindfold](https://jakobchristensen.com/skills/blindfold/)
 
-Coding agents use up a subscription limit fast. To see where mine went, I had a script read every Claude Code session (one conversation with the agent) on my computer from 7 October to 1 December 2026, 2,649 of them. These 7 rules and 7 habits are what I took from the results. By usage I mean how much of the limit a conversation eats up, estimated at API prices. Under several rules you will find a skill, a file of instructions the agent follows when a task fits, for example /fresh.
+Coding agents use up a subscription limit fast. To see where mine went, I had a script read every Claude Code session (one conversation with the agent) on my computer from 7 October to 1 December 2026, 2,649 of them. These 7 rules and 7 habits are what I took from the results. By usage I mean how much of the limit a conversation eats up. Under several rules you will find a skill, a file of instructions the agent follows when a task fits, for example /fresh.
 
 Rule of thumb: **Usage ≈ number of requests × average conversation length**, because every request re-reads the whole conversation.
 
 **Example**
 
-A request is each time the agent sends the conversation to the model. That happens for every reply and every tool step, and each time the whole conversation so far (the context) goes along. Claude Code keeps a temporary copy of it (the cache) that makes re-reading cheaper, but only until the copy expires. Reading from the cache is cheap, writing the context into it again costs more. Here is how five requests in a row add up: Request 1 sends one block of text. Request 2 sends that block again plus one new block, and request 5 sends everything requests 1 to 4 added again plus one new block. Illustration with equal steps, not measured.
+A request is each time the agent sends the conversation to the model. That happens for every reply and every tool step, and each time the whole conversation so far (the context) goes along. Claude Code keeps a temporary copy of it (the cache) that makes re-reading cheaper, but only until the copy expires. Reading from the cache is cheap, writing the context into it again costs more. Here is how five requests in a row add up: Request 1 sends one block of text. Request 2 sends that block again plus one new block, and request 5 sends everything requests 1 to 4 added again plus one new block. Illustration with equal steps.
 
 Real conversations look the same, only longer. In my sessions the median request carried 139k tokens of context, and one in ten carried more than 329k. A token is a small piece of text, about three quarters of a word.
 
@@ -18,7 +18,7 @@ Real conversations look the same, only longer. In my sessions the median request
 
 CLAUDE.md or AGENTS.md is the file your agent reads at the start of every session. Paste the rules there, or download them.
 
-Cost: the seven rules come to about 350 tokens (1,387 characters divided by four). Like every line of an always-loaded file, they go out with every request, which is the reason for Habit 5. To check them against your own rule file, save the downloaded rules as claude-code-usage-rules.md in your project and give your agent this prompt: "Read my CLAUDE.md (or AGENTS.md) and the rules in the file claude-code-usage-rules.md. Compare them and give me three lists: which of these rules I already have, which contradict something I wrote, and which are missing. Change nothing." Claude Code also has `/doctor prompt-audit`, which flags instructions written for older models, files that no longer exist and instructions that contradict each other.
+Cost: the seven rules come to 350 tokens (1,387 characters). Like every line of an always-loaded file, they go out with every request, which is the reason for Habit 5. To check them against your own rule file, save the downloaded rules as claude-code-usage-rules.md in your project and give your agent this prompt: "Read my CLAUDE.md (or AGENTS.md) and the rules in the file claude-code-usage-rules.md. Compare them and give me three lists: which of these rules I already have, which contradict something I wrote, and which are missing. Change nothing." I tested this prompt in a scratch folder; the result is under Claims checked. Claude Code also has `/doctor prompt-audit`, which flags instructions written for older models, files that no longer exist and instructions that contradict each other.
 
 1. **Move long conversations to a fresh session.** When I tell you the context is large (about 150k tokens), or when a long task reaches a natural break, write a handoff file and suggest continuing in a fresh session.
 
@@ -108,7 +108,7 @@ If /usage has no such line, or you want the sums yourself, give your agent this 
 
 > Look at this session's transcript file (the newest .jsonl file for this project under .claude/projects in my home folder). The file can repeat the same request several times, so count each request once (by its message id). For those requests add up three token sums: tokens read from the cache, tokens written to the cache, and tokens sent uncached. Then calculate the share of input that came from the cache as cache reads divided by the sum of all three, and count how many requests were sent more than five minutes after the one before. Show the three sums, the share and the count in a small table. Read only the numbers, and do not show me any conversation text.
 
-I ran it on a short session of about 30 requests. The agent reported 1,020,626 tokens read from the cache, 29,644 written and 256 uncached, a share of 97.14 % and no request after a pause of more than five minutes. My own script counted the same, give or take the requests the answer itself added. A first version of this prompt without the sentence about repeated requests counted some twice and reported a share of 99.97 %, so keep that sentence.
+Keep the sentence about repeated requests in the prompt, because without it the agent can count the same request twice. I ran this prompt on a short session; the result is under Claims checked.
 
 ### 3. Show the cache in the status line
 
@@ -137,7 +137,7 @@ Then point your settings file (`~/.claude/settings.json`) at it:
 }
 ```
 
-I tested the script with the sample data from the documentation, not inside a running session, so check that the line shows up. If your status line already shows something, add the cache part to that script instead. It covers the main conversation only.
+Check that the line shows up in your status line. If your status line already shows something, add the cache part to that script instead. It covers the main conversation only. I tested this script with sample data; the result is under Claims checked.
 
 ## Claims checked
 
@@ -149,6 +149,18 @@ Four statements that sound plausible, each checked against the documentation or 
 | /compact always saves. | It reads the whole conversation: cheap while the cache is still valid, full price once it expired. |
 | Changing effort costs the cache. | Not on Fable 5.1 and later (Fable is the Claude model line for the hardest and longest tasks), Opus 5.5, Sonnet 5.5 and Haiku 5.5. A model switch mid-session does. |
 | More rules make a better agent. | Every line of an always-loaded file is sent with every request. |
+
+### Compare your rules with the downloaded rules (the prompt under What these rules cost)
+
+I ran this prompt on Sonnet in a scratch folder with a four-line CLAUDE.md and the first three rules. It found one rule already there (hand over long sessions), two contradictions (helpers always on the largest model, full tests after every change) and two gaps (long output into a log file, the 150k mark).
+
+### Let your agent add it up (prompt 2 under Check your own setup)
+
+I ran it on a short session of about 30 requests. The agent reported 1,020,626 tokens read from the cache, 29,644 written and 256 uncached, a share of 97.14 % and no request after a pause of more than five minutes. My own script counted the same, give or take the requests the answer itself added. A first version of this prompt without the sentence about repeated requests counted some twice and reported a share of 99.97 %, so keep that sentence.
+
+### Show the cache in the status line (the script)
+
+I tested the script with the sample data from the documentation, not inside a running session, so check that the line shows up.
 
 ## What resets the cache, and what uses usage in the background
 
@@ -231,6 +243,9 @@ Estimated at API list prices, not what the subscription counted.
 
 ### Method and limitations
 
+- Usage on this page means how much of the limit a conversation eats up, estimated at API prices.
+- The size of the rules is about 350 tokens (1,387 characters divided by four), not a measurement.
+- The five-request illustration at the top uses equal steps and is not measured.
 - All shares on this page are estimates at API prices, not what the subscription limit counted. Anthropic does not document how the limit weighs each kind of token, so a share of usage here is not a share of a weekly limit.
 - These are the sessions of one person, with my kind of work, my projects and my settings.
 - The shares show where usage went, not what a rule would save. I did not measure savings: that would need the same work done twice, with and without a rule.
@@ -238,6 +253,10 @@ Estimated at API list prices, not what the subscription counted.
 - The shares for tool results (21 %) and images (5 %) are rougher still, because their sizes are guessed from characters and pixels.
 - Rule 6 counts only sleep commands, not other ways of waiting. A hook that blocks them was not tested.
 - The table of what resets the cache follows the Claude Code documentation of 6 December 2026. It was not measured, and Claude Code changes often.
+
+### Changes to this page
+
+What changed: added a check of your own cache numbers, a status line that shows the cache, a table of what resets the cache and what uses usage in the background, a label per rule, the cost of the rules with a prompt to compare them with your own file, and the limits moved into the chapter on how the numbers were measured. Rule texts and numbers are unchanged.
 
 ## Sources
 

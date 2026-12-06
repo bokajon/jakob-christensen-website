@@ -230,7 +230,7 @@
       <p class="figs">The numbers above are mine. To get yours, give your agent this prompt in a repository you work in. It only looks and changes nothing.</p>
       <pre id="selftest">Look at this repository and tell me three numbers: how many local branches are not merged into the main branch, how many extra work folders (git worktrees) exist besides this one and how many of those have changes nobody has committed, and how many commits exist only on this computer and not on the remote. Only look, change nothing, and do not run git fetch. Answer in three short lines.</pre>
       <button class="btn" type="button" data-copy="selftest">Copy the prompt</button>
-      <p class="cap">I tried the commands this leads to in a practice repository with 2 unmerged branches, one extra work folder holding one uncommitted file, and 3 commits that were not on the remote. They counted exactly that: 2, 1 folder with 1 changed file, and 3. Because nothing is fetched, "only on this computer" is measured against what your computer last heard from the remote.</p>
+      <p class="cap">I tested this prompt in a practice repository; the result is under Claims checked. Because the prompt fetches nothing, "only on this computer" is measured against what your computer last heard from the remote.</p>
     </figure>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
@@ -241,12 +241,12 @@
     </p>
     <div class="costbox">
       <p class="figt">What these rules cost, and how to add them without doubling up</p>
-      <p>Your agent reads its rules file at the start of every session, so every line in it costs space each time. These six rules are about 300 tokens (the units a model reads, estimated here as the number of characters divided by four). That is small, but case #001 recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:</p>
+      <p>Your agent reads its rules file at the start of every session, so every line in it costs space each time. These six rules come to 300 tokens (the units a model reads). That is small, but case #001 recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:</p>
       <pre id="checkprompt">Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me three things: which of these rules I already have in other words, which of them contradict a rule of mine, and which are missing from my file. Change nothing.
 
 [paste the six rules here]</pre>
       <button class="btn" type="button" data-copy="checkprompt">Copy the prompt</button>
-      <p>I tried it in a practice repository whose rules file said "never merge anything yourself", "run the tests before you commit" and "write down open to-dos in TODO.md". It found the to-do rule as already there, flagged rule 1 as a contradiction of the merge ban, and listed rules 3, 4 and 5 as missing. It also counted rule 2 as already there because of the test rule, which is a looser match than I would make, so read its answer before you act on it.</p>
+      <p>I tested this prompt in a practice repository; the result is under Claims checked. Read its answer before you act on it, because it can count a rule as already there on a looser match than you would make.</p>
     </div>
     <ol class="rules" id="orders">
       <li id="rule-1">
@@ -341,6 +341,14 @@
 
     <p class="more">The details</p>
     <details>
+      <summary>Claims checked</summary>
+      <h3>Check your own setup (the counting prompt)</h3>
+      <p>I tried the commands this leads to in a practice repository with 2 unmerged branches, one extra work folder holding one uncommitted file, and 3 commits that were not on the remote. They counted exactly that: 2, 1 folder with 1 changed file, and 3.</p>
+      <h3>What these rules cost (the comparison prompt)</h3>
+      <p>I tried it in a practice repository whose rules file said "never merge anything yourself", "run the tests before you commit" and "write down open to-dos in TODO.md". It found the to-do rule as already there, flagged rule 1 as a contradiction of the merge ban, and listed rules 3, 4 and 5 as missing. It also counted rule 2 as already there because of the test rule, which is a looser match than I would make, so read its answer before you act on it.</p>
+    </details>
+
+    <details>
       <summary>Why a hook</summary>
       <p>A line in CLAUDE.md is a request: Claude Code's docs say there is no guarantee it is followed. A <code>Stop</code> hook is a script Claude Code runs every time the agent finishes responding. If it exits with code 2, the agent gets the script's message and keeps working.</p>
       <p>Three things to get right when your agent sets it up:</p>
@@ -393,7 +401,11 @@
         <li>A session's branches are found from the <code>git worktree add -b</code>, <code>git switch -c</code> and <code>git checkout -b</code> commands in its transcript. This is a loose match. I delete a branch after it is merged, so most branches were gone and I could not check them. The result says nothing about how many sessions ended unfinished.</li>
         <li>Only my work was measured: one person, one machine, my own repositories.</li>
         <li>I did not measure how much any rule helps. The rules come from experience.</li>
+        <li>The token count of the rules (about 300) is estimated as the number of characters divided by four, not a measurement.</li>
       </ul>
+
+      <h3>Changes to this page</h3>
+      <p>What changed: added a self-check prompt, a tag on each rule, a note on what the rules cost with a prompt to compare them with your own file, and a table of how long the safety nets hold. Rule texts and numbers are unchanged.</p>
     </details>
 
     <details>
@@ -405,7 +417,7 @@
       <li><a href="https://git-scm.com/docs/git-merge-tree">git-merge-tree</a>, <a href="https://git-scm.com/docs/git-branch">git-branch</a>, <a href="https://code.claude.com/docs/en/hooks">Claude Code: Hooks</a>, <a href="https://code.claude.com/docs/en/best-practices">Best practices</a>, <a href="https://code.claude.com/docs/en/sessions">Sessions</a>, <a href="https://code.claude.com/docs/en/settings-reference#cleanupperioddays">Settings: cleanupPeriodDays</a>, <a href="https://code.claude.com/docs/en/checkpointing">Checkpointing</a>, <a href="https://code.claude.com/docs/en/worktrees">Worktrees</a>, <a href="https://git-scm.com/docs/git-config">git-config</a> (<code>gc.reflogExpireUnreachable</code>), <a href="https://simonwillison.net/2025/Dec/18/code-proven-to-work">Simon Willison: code proven to work</a></li>
     </ul>
     </details>
-    <p class="changelog"><span>Measured: October and November 2026</span><span>Updated: 2026-12-06</span><span>What changed: added a self-check prompt, a tag on each rule, a note on what the rules cost with a prompt to compare them with your own file, and a table of how long the safety nets hold. Rule texts and numbers are unchanged.</span></p>
+    <p class="changelog"><span>Measured: October and November 2026</span><span>Updated: 2026-12-06</span></p>
     <nav class="others" aria-label="Other cases">
       <h2>Other cases</h2>
       <ul>

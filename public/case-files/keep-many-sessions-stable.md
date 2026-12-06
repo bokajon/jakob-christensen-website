@@ -16,9 +16,9 @@ When Windows runs short of memory, it writes a warning to its event log (event 2
 
 **Key numbers**
 
-Warnings fell from about 24 to 2 a day after the cleanup (the 24 is the average of 5 November to 13 November 19:37, the 2 the average of the days after that up to 29 November).
+Warnings fell from about 24 to 2 a day after the cleanup.
 
-- 24 → 2 warnings a day (about), before and after the cleanup. More sessions were active per day afterwards, not fewer.
+- 24 → 2 warnings a day, before and after the cleanup. More sessions were active per day afterwards, not fewer.
 - 19 of 20 crashes or hangs of the Claude app came within 30 minutes of a warning.
 
 The skills linked at the top are ready-made instruction files (a skill is a file the agent follows when a task fits it).
@@ -178,6 +178,7 @@ The counts are a snapshot of 2026-11-29. Session numbers come from local transcr
 - The warning names the programs holding the most memory, not whether they were leftovers.
 - Only one setup was measured: one person, one Windows machine, one project at that time.
 - How much any single rule helps was not measured. The rules are what was changed. The table above gives the dates. Running tests in forks instead of threads was not measured on its own either.
+- The 24 is the average of 5 November to 13 November 19:37, the 2 the average of the days after that up to 29 November.
 
 ## Sources
 
