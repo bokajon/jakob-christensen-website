@@ -183,11 +183,11 @@
       <ul class="legend"><li><i class="sw s1"></i>Agent working 52 % (367 h of 703 h)</li><li><i class="sw s3"></i>Waiting for my reply 48 %</li></ul>
       <figcaption class="cap">From my own sessions in October and November 2026. How this was measured is at the end of the page.</figcaption>
     </figure>
-    <p>Speed rules mostly come down to cutting the checks. A check runs the project's tests, its lint (an automatic scan for style and coding errors) and its build. The agent often needs only the related tests, which are the tests that cover the changed files. Typically the related tests took 24 s and the full check 62 s (different changes, see "What this does not show" below).</p>
+    <p>Speed rules mostly come down to cutting the checks. A check runs the project's tests, its lint (an automatic scan for style and coding errors) and its build. The agent often needs only the related tests, which are the tests that cover the changed files. Typically the related tests took 24 s and the full check 62 s.</p>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
     <p class="h2sub">CLAUDE.md or AGENTS.md is the file your agent reads at the start of every session. Paste the rules there, or download them.</p>
-    <p class="h2sub">Each rule carries a small label for the cheapest way to make it stick. Anthropic's best practices page says a line in this file is a request the agent usually follows, and that a rule without exceptions belongs in a hook instead: a script Claude Code itself runs at a fixed moment, so the agent cannot forget it. The same page says to delete hooks for things that are only preferences. All six rules below depend on judgment (which tests cover a change, which command counts as long, which step is routine), so I read them as one-line rules. Rule 5 is the one with a setting nearby: <code>worktree.symlinkDirectories</code> links large folders such as <code>node_modules</code> into a new worktree instead of copying them. I have not tested it, so the rule stays as written.</p>
+    <p class="h2sub">Each rule carries a small label for the cheapest way to make it stick. Anthropic's best practices page says a line in this file is a request the agent usually follows, and that a rule without exceptions belongs in a hook instead: a script Claude Code itself runs at a fixed moment, so the agent cannot forget it. The same page says to delete hooks for things that are only preferences. All six rules below depend on judgment (which tests cover a change, which command counts as long, which step is routine), so I read them as one-line rules. Rule 5 is the one with a setting nearby: <code>worktree.symlinkDirectories</code> links large folders such as <code>node_modules</code> into a new worktree instead of copying them.</p>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
       <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
@@ -276,25 +276,15 @@
       <h2>Check your own setup</h2>
       <p>My numbers are mine, so here is how to get yours. Give this to your agent in a project that has tests. It runs your full check once and the tests for your latest change once, so it takes about as long as one check.</p>
 <pre><code>Find out how long my project's full check takes, and how long the tests that belong to my latest change take. Look in package.json for the full check (the command that runs tests, lint and build together) and run it once. Then run only the tests that cover the files I changed since my last commit, or the last commit if nothing is changed. Report both times in seconds, as two numbers side by side. Do not edit files, do not commit, and say if you could not find a full check or related tests.</code></pre>
-      <p class="fine">Tested on 2026-12-06 in a small throwaway project with Claude Code 2.1.268: it found the full check, ran only the one test file for the changed file, edited nothing, and reported about 10.0 s against 5.4 s. Each number is one run, so read the two as a rough comparison.</p>
+      <p class="fine">Tested on 2026-12-06 in a small throwaway project with Claude Code 2.1.268: it found the full check, ran only the one test file for the changed file, edited nothing, and reported about 10.0 s against 5.4 s.</p>
     </section>
 
     <section class="box" id="rule-cost">
       <h2>What these rules cost</h2>
-      <p>Every line in a rule file is read on every request, and Anthropic's best practices page says the file works best short. The six rules above are 1,140 characters, which is about 285 tokens (tokens are the units the model counts, roughly four characters each). All 27 rules of the four cases together come to about 1,400 tokens by the same estimate. That is a size estimate, not a measured cost, so treat it as the order of magnitude.</p>
+      <p>Every line in a rule file is read on every request, and Anthropic's best practices page says the file works best short. The six rules above are 1,140 characters, which is about 285 tokens (tokens are the units the model counts, roughly four characters each). All 27 rules of the four cases together come to about 1,400 tokens by the same count.</p>
       <p>You may already have rules of your own, and some may overlap or disagree. Give your agent this before you paste anything, followed by the rules from the download button above:</p>
 <pre><code>Compare my CLAUDE.md with the rules below. For each rule, tell me whether I already have it (even in other words), whether it contradicts something in my file, or whether it is missing. Quote the line of my file you matched it with. Do not change any file.</code></pre>
       <p class="fine">Tested on 2026-12-06 in a throwaway project whose file said "run the full test suite before every commit", "always ask me before you commit anything" and "run commands that take more than a few minutes in the background". It marked rules 1 and 3 as contradicting, rule 2 as already there, rules 4 to 6 as missing, and changed no file.</p>
-    </section>
-
-    <section class="box" id="not-shown">
-      <h2>What this does not show</h2>
-      <ul>
-        <li>The gap between related tests (24 s) and the full check (62 s) compares different changes. It is not the same change run both ways, so it is not a saving per change.</li>
-        <li>No rule's saving was measured. That would need the same work done twice, with and without the rule. The rules come from experience, and only the worktree rule was tested on its own (6 s against 11 s, while the transcript values of 8 s against 11 s come from different calls).</li>
-        <li>The numbers describe one person on one machine, with two main projects and a website. Yours may differ, which is what the first box above is for.</li>
-        <li>How each number was measured is in the collapsed chapters below.</li>
-      </ul>
     </section>
 
     <p class="more">The details</p>
@@ -348,6 +338,11 @@
         <li>Agent time per back-and-forth includes my approvals of permission prompts and any time the agent waited for a background job. Reply time includes everything I did between back-and-forths, not only reading.</li>
         <li>I did not measure how much any rule saves. That would need the same work done twice, with and without the rule. The rules above come from experience. Only the worktree rule was tested on its own, with the same work done both ways.</li>
         <li>Only my work was measured: one person, one machine, two main projects and a website.</li>
+        <li>The gap between related tests (24 s) and the full check (62 s) compares different changes. It is not the same change run both ways, so it is not a saving per change.</li>
+        <li>The worktree test gave 6 s against 11 s. The transcript values of 8 s against 11 s come from different calls.</li>
+        <li>The test of the check-your-own-setup prompt is one run per number (10.0 s against 5.4 s), so it is a rough comparison.</li>
+        <li>The cost of the rules is a size estimate in tokens, not a measured cost.</li>
+        <li>The setting <code>worktree.symlinkDirectories</code> was not tested.</li>
       </ul>
     </details>
 
@@ -359,7 +354,7 @@
       <li><a href="https://code.claude.com/docs/en/best-practices">Best practices</a>, the sections on hooks against instructions, keeping CLAUDE.md short and worktrees</li>
     </ul>
     </details>
-    <p class="changelog"><span>Measured: October and November 2026</span><span>Updated: 2026-12-06</span><span>What changed: added a label per rule, a check-your-own-setup prompt, the cost of the rules with a prompt to compare them with your own file, and a "What this does not show" box. Rule text and numbers are unchanged.</span></p>
+    <p class="changelog"><span>Measured: October and November 2026</span><span>Updated: 2026-12-06</span><span>What changed: added a label per rule, a check-your-own-setup prompt, the cost of the rules with a prompt to compare them with your own file. Rule text and numbers are unchanged.</span></p>
     <nav class="others" aria-label="Other cases">
       <h2>Other cases</h2>
       <ul>
