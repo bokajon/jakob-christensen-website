@@ -179,7 +179,7 @@
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/strays/">/strays</a>, <a href="/skills/am-i-done/">/am-i-done</a>, <a href="/skills/stamped/">/stamped</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/lanes/">/lanes</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/tidy-sessions/">/tidy-sessions</a>, <a href="/skills/attic/">/attic</a></p>
 
     <p class="lede">Archiving a chat does not mean its work has landed.</p>
-    <p class="lede">I learned this from an agent that told me its work was merged and then deleted its work folder. The check was still running, and the commit it had reported did not exist. The branch was still there, so nothing was lost. After that I counted what else was lying around in my repositories.</p>
+    <p class="lede">I learned this from an <span class="term" data-term="agent">agent</span> that told me its work was merged and then deleted its <span class="term" data-term="worktree">worktree</span>. The check was still running, and the commit it had reported did not exist. The branch was still there, so nothing was lost. After that I counted what else was lying around in my repositories.</p>
     <p class="lede">By landed I mean merged into main, the branch of the project that everything else builds on. Until then the work sits on a side branch, and closing the chat is the easiest way to forget it. The rules below make an agent finish all of it before it says "done". The habits after them are the part only you can do.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Done means committed, merged, pushed and nothing waiting.<small>All four count. An agent that says "done" after the first one leaves the rest for you to find later.</small></p>
 
@@ -191,16 +191,16 @@
       <div class="fixes">
         <section class="fix">
           <h3><span class="n">1</span>Committed?</h3>
-          <p>A commit is a saved snapshot of your changes in git, the tool that keeps the project's history. Until then, the changes are only files on disk.</p>
+          <p>Until the changes are committed, they are only files on disk.</p>
           <p class="ask">Ask: "Is anything still not committed?"</p>
           <p>Ask in the chat that did the work, because a chat in another folder cannot see its changes.</p>
           <p class="skill">Or use the <a href="/skills/stamped/">/stamped</a> skill: it checks that nothing is left uncommitted, then puts a ✓ on the finished chat.</p>
         </section>
         <section class="fix">
           <h3><span class="n">2</span>Merged into main?</h3>
-          <p>Agents usually work on a branch, a separate line of changes, so they do not get in each other's way. Merging brings that branch back into main, the project's main line (also called the default branch).</p>
+          <p>Agents usually work on a <span class="term" data-term="branch">branch</span> so they do not get in each other's way. Merging brings that branch back into main, the project's main line (also called the default branch).</p>
           <p class="ask">Ask: "Is all of this work in main?"</p>
-          <p>If not, have the agent merge it before it deletes its extra work folder (a worktree).</p>
+          <p>If not, have the agent merge it before it deletes its worktree.</p>
           <p class="skill">Or use the <a href="/skills/lanes/">/lanes</a> skill: it gives each parallel session its own worktree and branch, so they do not overwrite each other's work.</p>
         </section>
         <section class="fix">
@@ -222,7 +222,7 @@
     <p>When I counted my 14 repositories on 1 December, this was still open:</p>
     <ul class="tiles">
       <li><b>61</b><span>branches had not been merged into main.</span></li>
-      <li><b>132</b><span>extra work folders (worktrees) were still there, 20 of them with changes nobody had committed.</span></li>
+      <li><b>132</b><span>extra worktrees were still there, 20 of them with changes nobody had committed.</span></li>
       <li><b>112</b><span>commits existed only on my computer.</span></li>
     </ul>
     <p class="cap">Not all of this was forgotten. Some of it was work in progress, some was on purpose. But a list of branches does not tell you which is which, and that is why the agent should finish its part before it says done.</p>
@@ -243,7 +243,7 @@
     </p>
     <div class="costbox">
       <p class="figt">What these rules cost, and how to add them without doubling up</p>
-      <p>Your agent reads its rules file at the start of every session, so every line in it costs space each time. These six rules come to about 300 tokens (the units a model reads). That is small, but case #001 recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:</p>
+      <p>Your agent reads its rules file at the start of every session, so every line in it costs space each time. These six rules come to about 300 <span class="term" data-term="token">tokens</span>. That is small, but case #001 recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:</p>
       <pre id="checkprompt">Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me three things: which of these rules I already have in other words, which of them contradict a rule of mine, and which are missing from my file. Change nothing.
 
 [paste the six rules here]</pre>
@@ -350,7 +350,7 @@
 
     <details>
       <summary>Why a hook</summary>
-      <p>A line in CLAUDE.md is a request: Claude Code's docs say there is no guarantee it is followed. A <code>Stop</code> hook is a script Claude Code runs every time the agent finishes responding. If it exits with code 2, the agent gets the script's message and keeps working.</p>
+      <p>A line in CLAUDE.md is a request: Claude Code's docs say there is no guarantee it is followed. If a <code>Stop</code> hook exits with code 2, the agent gets the script's message and keeps working.</p>
       <p>Three things to get right when your agent sets it up:</p>
       <ul class="open">
         <li>The hook runs after every answer, not only at the end of a session. So let it check only when the last message ends with your closing word, for example "Done." as its own paragraph (the hook gets the message as <code>last_assistant_message</code>). Otherwise every question to you gets blocked too.</li>

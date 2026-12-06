@@ -173,8 +173,8 @@
     <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-11-29">2026-11-29</time></p>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/am-i-done/">/am-i-done</a></p>
 
-    <p class="lede">With many agent sessions (conversations with the agent) open at once, the Claude app on my Windows computer kept crashing. I often had several running side by side, each in its own copy of the project (a worktree).</p>
-    <p class="lede">The obvious suspect is the number of sessions. The cause was what they left running: on the evening of 13 November a session that cleaned up my computer found 42 Node processes (the programs that run JavaScript tools such as dev servers) before it started and 4 after it had stopped the leftovers.</p>
+    <p class="lede">With many <span class="term" data-term="agent">agent</span> <span class="term" data-term="session">sessions</span> open at once, the Claude app on my Windows computer kept crashing. I often had several running side by side, each in its own <span class="term" data-term="worktree">worktree</span>.</p>
+    <p class="lede">The obvious suspect is the number of sessions. The cause was what they left running: on the evening of 13 November a session that cleaned up my computer found 42 <span class="term" data-term="node-exe">Node processes</span> before it started and 4 after it had stopped the leftovers.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Crashes came from what sessions left running, not from the sessions.<small>Dev servers, test workers and browsers that nobody stopped filled up the computer's memory.</small></p>
 
     <nav class="glance" aria-label="The agent rules at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Stop your dev servers after the merge</a></li><li><a href="#rule-2">Clean up leftovers at the start</a></li><li><a href="#rule-3">Give each dev server a fixed port</a></li><li><a href="#rule-4">Keep other sessions' folders out of the watcher</a></li><li><a href="#rule-5">Run tests in few, separate processes</a></li><li><a href="#rule-6">Small commit, small test run</a></li><li><a href="#rule-7">One integration at a time</a></li><li><a href="#rule-8">Retry a red check once with one worker</a></li></ol></nav>
@@ -205,9 +205,9 @@
         <div class="what">
           <h3 class="t">Stop your dev servers after the merge</h3>
           <p class="kind"><span>hook</span> a script after every merge</p>
-          <p class="r">After a branch is merged, stop the dev servers that its <span class="term" data-term="worktree">worktree</span> started, and no others.</p>
+          <p class="r">After a branch is merged, stop the dev servers that its worktree started, and no others.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A dev server is a <span class="term" data-term="node-exe">node.exe</span> process, and it keeps its memory until someone stops it, even after the branch it served is merged.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A dev server is a node.exe process, and it keeps its memory until someone stops it, even after the branch it served is merged.</p></div>
       </li>
       <li id="rule-2">
         <div class="what">
