@@ -8,6 +8,7 @@
   <link rel="canonical" href="https://jakobchristensen.com/skills/blindfold/">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121110">
+  <script>try { if (localStorage.getItem("home-theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}</script>
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://jakobchristensen.com/skills/blindfold/">
   <meta property="og:title" content="/blindfold - skill for coding agents | Jakob Christensen">
@@ -25,49 +26,6 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/blindfold","description":"Blind-tests whether a changed prompt really is better","url":"https://jakobchristensen.com/skills/blindfold/","codeRepository":"https://jakobchristensen.com/agent-skills/blindfold/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
-    @font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2"); }
-    @font-face { font-family: "Figtree"; font-style: normal; font-weight: 300 900; font-display: swap; src: url("/fonts/figtree-latin.woff2") format("woff2"); }
-    @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/jetbrains-mono-latin-500.woff2") format("woff2"); }
-    /* Same colours, fonts and header as the homepage (Jakob, 2026-12-07: "die beiden wirken als wäre ich auf zwei verschiedenen seiten"). */
-    :root { color-scheme: dark; --bg:#101010; --surface:#1e1e1e; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --border-strong:#423e3b; --accent:#daae46; --hover:rgba(255,255,255,0.045); --rest:0 12px 28px -8px rgba(0,0,0,0.65), 0 2px 6px rgba(0,0,0,0.35);
-      --f-display:"Plus Jakarta Sans", system-ui, sans-serif; --f-body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; --f-names:"JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace; --w-display:700; --ls-display:-0.035em; }
-    * { box-sizing: border-box; }
-    body { margin:0; background:var(--bg); color:var(--fg); font-family:var(--f-body); font-size:1rem; line-height:1.6; -webkit-font-smoothing:antialiased; }
-    header.site { margin-bottom: clamp(1.75rem, 5vw, 2.75rem); text-align:center; text-shadow: 0 2px 8px rgba(0,0,0,0.65); }
-    header.site .site-name { display:block; margin:0; font-family:var(--f-display); font-weight:var(--w-display); font-size:clamp(2.1rem, 7.5vw, 3.4rem); line-height:1.08; letter-spacing:var(--ls-display); color:var(--fg); }
-    header.site .subtitle { margin:0.7rem 0 0; color:var(--muted); font-family:var(--f-display); font-weight:500; font-size:1.25rem; line-height:1.3; }
-    a { text-decoration:none; }
-    .skill-card a:not(.btn):not(.more a) { text-decoration:underline; }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .gnav .gn-group > ul { transition: none; } }
-.frame { max-width: 83rem; margin: 0 auto; padding: clamp(2.5rem, 7vw, 4rem) 1rem 5rem; }
-.skill-card { border: 1px solid var(--border); border-radius: 1rem; background: var(--surface); padding: 1.75rem; box-shadow: var(--rest); }
-@media (max-width: 60rem) { .layout-nav { grid-template-columns: minmax(0, 1fr); } .layout-nav > :not(.gnav) { grid-column: 1; } .gnav { display: none; } }
-@media (max-width: 30rem) { .frame { padding-inline: 0.75rem; } .skill-card { padding: 1.25rem; } }
-    a { color: var(--accent); }
-    .crumb { color: var(--muted); font-size: .9rem; margin:0 0 1.5rem; }
-    h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); margin:0 0 .25rem; letter-spacing:-.02em; }
-    h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
-    .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
-    .case { margin: -0.75rem 0 1.5rem; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-    .dl { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin: 1.5rem 0; }
-    .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); text-decoration:none; }
-    .btn:hover { border-color: var(--accent); }
-    .more-skills { margin: 3.5rem 0 0; padding-top: 1.1rem; border-top: 1px solid var(--border); }
-    .more-skills h2 { margin: 0 0 .6rem; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-    .more { list-style: none; margin: 0; padding: 0; color: var(--muted); font-size: .92rem; }
-    .more li { padding: .3rem 0; }
-    .more a { color: var(--fg); text-decoration: none; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-weight: 700; }
-    .more a:hover, .more a:focus-visible { color: var(--accent); }
-    code { background: var(--surface); padding: .1rem .35rem; border-radius:.3rem; }
-    footer { max-width:83rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size:.9rem; }
-/* Touch: every link and button has a 44 px tap area; inline links grow without changing the line height. */
-@media (pointer: coarse) {
-  .btn { min-height: 44px; }
-  .crumb a, .dl > a:not(.btn), .more a, footer a { display: inline-block; padding-block: .75rem; margin-block: -.75rem; }
-  .more li { padding: .45rem 0; }
-}
-
   .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 26rem))) minmax(0, 1fr); align-items: start; }
   .layout-nav > * { min-width: 0; }
   .layout-nav > :not(.gnav) { grid-column: 2; }
@@ -89,13 +47,81 @@ html { scroll-behavior: smooth; }
   .gn-sep span { font-size: 0.62rem; font-weight: 650; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
   .gnav .gn-group > ul { overflow: hidden; max-height: 0; margin-top: 0; opacity: 0; transition: max-height 250ms ease, opacity 250ms ease, margin-top 250ms ease; }
   .gnav .gn-head.is-open + ul { max-height: 24rem; opacity: 1; margin-top: 0.15rem; }
+    @font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2"); }
+    @font-face { font-family: "Figtree"; font-style: normal; font-weight: 300 900; font-display: swap; src: url("/fonts/figtree-latin.woff2") format("woff2"); }
+    @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/jetbrains-mono-latin-500.woff2") format("woff2"); }
+    /* Same colours, fonts and header as the homepage (Jakob, 2026-12-07: "die beiden wirken als wäre ich auf zwei verschiedenen seiten"). */
+    :root { color-scheme: dark; --bg:#101010; --surface:#1e1e1e; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --border-strong:#423e3b; --accent:#daae46; --hover:rgba(255,255,255,0.045); --rest:0 12px 28px -8px rgba(0,0,0,0.65), 0 2px 6px rgba(0,0,0,0.35);
+      --f-display:"Plus Jakarta Sans", system-ui, sans-serif; --f-body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; --f-names:"JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace; --w-display:700; --ls-display:-0.035em; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font-family:var(--f-body); font-size:1rem; line-height:1.6; -webkit-font-smoothing:antialiased; }
+    header.site { margin-bottom: clamp(1.75rem, 5vw, 2.75rem); text-align:center; text-shadow: 0 2px 8px rgba(0,0,0,0.65); }
+    header.site .site-name { display:block; margin:0; font-family:var(--f-display); font-weight:var(--w-display); font-size:clamp(2.1rem, 7.5vw, 3.4rem); line-height:1.08; letter-spacing:var(--ls-display); color:var(--fg); }
+    header.site .subtitle { margin:0.7rem 0 0; color:var(--muted); font-family:var(--f-display); font-weight:500; font-size:1.25rem; line-height:1.3; }
+    a { text-decoration:none; }
+    /* No link on the site is underlined, as on the homepage (Jakob, 2026-11-28). */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .gnav .gn-group > ul, .theme-toggle::after { transition: none; } }
+.frame { max-width: 83rem; margin: 0 auto; padding: clamp(2.5rem, 7vw, 4rem) 1rem 5rem; }
+.skill-card { border: 1px solid var(--border); border-radius: 1rem; background: var(--surface); padding: 1.75rem; box-shadow: var(--rest); }
+@media (max-width: 60rem) { .layout-nav { grid-template-columns: minmax(0, 1fr); } .layout-nav > :not(.gnav) { grid-column: 1; } .gnav { display: none; } }
+@media (max-width: 30rem) { .frame { padding-inline: 0.75rem; } .skill-card { padding: 1.25rem; } }
+    a { color: var(--accent); }
+    .crumb { color: var(--muted); font-size: .9rem; margin:0 0 1.5rem; }
+    h1 { font-family:var(--f-display); font-weight:700; font-size:1.65rem; line-height:1.2; margin:0 0 .15rem; letter-spacing:-.02em; }
+    h2 { font-family:var(--f-display); font-weight:700; font-size:1.1rem; margin: 2rem 0 .5rem; letter-spacing:-.01em; }
+    .skill-card > p:not(.crumb):not(.case):not(.dl) { color: var(--muted); }
+    .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
+    .case { margin: -0.75rem 0 1.5rem; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .dl { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin: 1.5rem 0; }
+    .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); text-decoration:none; }
+    .btn:hover { border-color: var(--accent); }
+    .more-skills { margin: 3.5rem 0 0; padding-top: 1.1rem; border-top: 1px solid var(--border); }
+    .more-skills h2 { margin: 0 0 .6rem; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .more { list-style: none; margin: 0; padding: 0; color: var(--muted); font-size: .92rem; }
+    .more li { padding: .3rem 0; }
+    .more a { color: var(--fg); text-decoration: none; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-weight: 700; }
+    .more a:hover, .more a:focus-visible { color: var(--accent); }
+    code { background: var(--surface); padding: .1rem .35rem; border-radius:.3rem; }
+    :root[data-theme="light"] { color-scheme: light; --bg:#fafaf9; --surface:#ffffff; --fg:#1c1917; --muted:#6b6560; --border:#e7e5e4; --border-strong:#d6d3d1; --accent:#915806; --accent-tint:rgba(145,88,6,0.08); --hover:rgba(28,25,23,0.04); --rest:0 1px 2px rgba(28,25,23,0.04); }
+    :root:not([data-theme="light"]) header.site { text-shadow: 0 2px 8px rgba(0,0,0,0.65); }
+    :root[data-theme="light"] header.site { text-shadow: none; }
+    :root:not([data-theme="light"]) { --accent-tint:rgba(218,174,70,0.1); }
+    ::selection { background: var(--accent); color: var(--bg); }
+    /* Same light switch, footer and tooltip as the homepage (Jakob, 2026-12-07: both pages must be the same page). */
+    .theme-toggle { position: absolute; top: 0.9rem; right: 0.9rem; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; transition: color 0.15s, border-color 0.15s, background-color 0.15s; }
+    @media (pointer: coarse) { .theme-toggle { width: 2.75rem; height: 2.75rem; } }
+    .theme-toggle:hover, .theme-toggle:focus-visible { color: var(--accent); border-color: var(--border-strong); background: var(--hover); }
+    .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .theme-toggle svg { width: 1.15rem; height: 1.15rem; }
+    .theme-toggle .moon, :root[data-theme="light"] .theme-toggle .sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .moon { display: block; }
+    .theme-toggle[data-tip]::after { content: attr(data-tip); position: absolute; right: 0; top: calc(100% + 6px); padding: 0.3rem 0.6rem; border: 1px solid var(--border-strong); border-radius: 0.5rem; background: var(--surface); color: var(--fg); font-size: 0.75rem; font-weight: 500; line-height: 1.3; white-space: nowrap; opacity: 0; transform: translateY(2px); pointer-events: none; transition: opacity 0.15s, transform 0.15s; z-index: 5; }
+    .theme-toggle[data-tip]:hover::after, .theme-toggle[data-tip]:focus-visible::after { opacity: 1; transform: none; }
+    footer { margin-top: 2rem; font-size: 0.875rem; color: var(--muted); text-align: center; }
+    footer a { color: inherit; }
+    footer .mail-copy { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 0.2em; cursor: copy; transition: color 0.15s ease; }
+    footer .mail-copy:hover, footer .mail-copy:focus-visible { color: var(--accent); text-decoration-color: currentColor; }
+    footer .mail-copied { position: absolute; margin-left: 0.6em; color: var(--accent); opacity: 0; transition: opacity 0.2s ease; }
+    footer .mail-copied.on { opacity: 1; }
+/* Touch: every link and button has a 44 px tap area; inline links grow without changing the line height. */
+@media (pointer: coarse) {
+  .btn { min-height: 44px; }
+  .crumb a, .dl > a:not(.btn), .more a, footer a { display: inline-block; padding-block: .75rem; margin-block: -.75rem; }
+  .more li { padding: .45rem 0; }
+}
+
   </style>
 </head>
 <body>
+  <button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme" data-tip="Switch to light theme">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2z"/></svg>
+  </button>
   <div class="frame"><header class="site"><a class="site-name" href="/" style="text-decoration:none">Jakob Christensen</a><p class="subtitle">Tools, Toys &amp; Tinkering</p></header><div class="layout-nav">
   <nav class="gnav" aria-label="Skills and projects"><div class="gn-block"><div class="gn-group"><a class="gn-head" href="/#g-handlers">Handlers</a><ul><li><a href="/skills/mission-brief/">/mission-brief</a></li><li><a href="/skills/cheap-agents/">/cheap-agents</a></li><li><a href="/skills/lanes/">/lanes</a></li><li><a href="/skills/fresh/">/fresh</a></li><li><a href="/skills/now-and-then/">/now-and-then</a></li><li><a href="/skills/touch-grass/">/touch-grass</a></li><li><a href="/skills/cold-case/">/cold-case</a></li></ul></div><div class="gn-group"><a class="gn-head" href="/#g-fixers">Fixers</a><ul><li><a href="/skills/chop-shop/">/chop-shop</a></li><li><a href="/skills/workaround/">/workaround</a></li><li><a href="/skills/reroll/">/reroll</a></li><li><a href="/skills/unrobot/">/unrobot</a></li></ul></div><div class="gn-group"><a class="gn-head" href="/#g-cleaners">Cleaners</a><ul><li><a href="/skills/cleanup-crew/">/cleanup-crew</a></li><li><a href="/skills/strays/">/strays</a></li><li><a href="/skills/tidy-sessions/">/tidy-sessions</a></li><li><a href="/skills/tidy-worktrees/">/tidy-worktrees</a></li><li><a href="/skills/stamped/">/stamped</a></li><li><a href="/skills/attic/">/attic</a></li><li><a href="/skills/sweep/">/sweep</a></li></ul></div><div class="gn-group"><a class="gn-head is-open" href="/#g-detectives">Detectives</a><ul><li><a href="/skills/morning-paper/">/morning-paper</a></li><li><a href="/skills/fingerprints/">/fingerprints</a></li><li><a href="/skills/nothing-lost/">/nothing-lost</a></li><li><a href="/skills/lie-detector/">/lie-detector</a></li><li><a href="/skills/blindfold/" class="is-here" aria-current="page">/blindfold</a></li><li><a href="/skills/measure-ui/">/measure-ui</a></li><li><a href="/skills/media-review/">/media-review</a></li><li><a href="/skills/am-i-done/">/am-i-done</a></li></ul></div><div class="gn-sep" aria-hidden="true"></div><div class="gn-group"><a class="gn-head" href="/#bundles">Toolkits</a><ul><li><a class="gn-text" href="/#bundles">Case Opened</a></li><li><a class="gn-text" href="/#bundles">Investigation</a></li><li><a class="gn-text" href="/#bundles">Evidence</a></li><li><a class="gn-text" href="/#bundles">Case Closed</a></li><li><a class="gn-text" href="/#bundles">Clear Desk</a></li></ul></div><div class="gn-sep" aria-hidden="true"></div><div class="gn-group"><a class="gn-head" href="/#cases">Cases</a><ul><li><a class="gn-text" href="case-files/a-study-in-tokens/">Case #001: A Study in Tokens</a></li><li><a class="gn-text" href="case-files/rules-for-faster-sessions/">Case #002: A Scandal in Slow Motion</a></li><li><a class="gn-text" href="case-files/finish-sessions-cleanly/">Case #003: His Last Commit</a></li><li><a class="gn-text" href="case-files/keep-many-sessions-stable/">Case #004: The Sign of the Many</a></li></ul></div></div><div class="gn-block"><div class="gn-sep" aria-hidden="true"></div><div class="gn-group"><a class="gn-head" href="/#projects">Projects</a><ul><li><span class="gn-text gn-soon" aria-disabled="true">Little Lights: An Alpine Retreat</span></li><li><span class="gn-text gn-soon" aria-disabled="true">TinkerLodge</span></li><li><a class="gn-text" href="/#p-niagara-workshop">Niagara Workshop</a></li><li><a class="gn-text" href="/#p-choir-critique-orchestrator">Choir · Critique Orchestrator</a></li><li><a class="gn-text" href="/#p-students-on-the-loose">Students on the Loose</a></li><li><a class="gn-text" href="/#p-student-handbook">Student Handbook</a></li></ul></div></div></nav>
   <main class="skill-card">
-    <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
+    <p class="crumb"><a href="/">&larr; All skills</a></p>
     <h1>/blindfold</h1>
     <p class="sum">Blind-tests whether a changed prompt really is better</p>
     <p>After you rewrite a prompt, it is easy to believe it helped, and hard to know. A new version feels better almost by default.</p>
@@ -142,7 +168,9 @@ html { scroll-behavior: smooth; }
     </ul>
     </nav>
   </main>
-  </div></div>
+  </div>
+  <footer>© 2026 <a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a><span class="mail-copied" role="status" aria-live="polite"></span></footer>
+  </div>
   <script>
 (function () {
   var heads = [].slice.call(document.querySelectorAll(".gnav a.gn-head"));
@@ -154,6 +182,48 @@ html { scroll-behavior: smooth; }
   });
 })();
 </script>
-  <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
+  <script>
+(function () {
+      // Light switch: dark is the default, an explicit choice is kept.
+      var root = document.documentElement;
+      var btn = document.querySelector(".theme-toggle");
+      function apply(light, store) {
+        if (light) root.setAttribute("data-theme", "light"); else root.removeAttribute("data-theme");
+        document.querySelector('meta[name="color-scheme"]').content = light ? "light" : "dark";
+        document.querySelector('meta[name="theme-color"]').content = light ? "#fafaf9" : "#121110";
+        var label = light ? "Switch to dark theme" : "Switch to light theme";
+        btn.setAttribute("aria-label", label);
+        btn.title = label;
+        btn.setAttribute("data-tip", label);
+        if (store) { try { localStorage.setItem("home-theme", light ? "light" : "dark"); } catch (e) {} }
+      }
+      apply(root.getAttribute("data-theme") === "light", false);
+      btn.addEventListener("click", function () { apply(root.getAttribute("data-theme") !== "light", true); });
+    })();
+(function () {
+  var a = document.querySelector("footer .mail-copy"), note = document.querySelector("footer .mail-copied"), timer;
+  if (!a) return;
+  function done() {
+    note.textContent = "Email copied";
+    note.classList.add("on");
+    clearTimeout(timer);
+    timer = setTimeout(function () { note.classList.remove("on"); }, 1800);
+  }
+  function openMail() { location.href = a.href; }
+  a.addEventListener("click", function (e) {
+    e.preventDefault();
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(a.dataset.mail).then(done, openMail); return; }
+    var ta = document.createElement("textarea"), ok = false;
+    ta.value = a.dataset.mail;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { ok = document.execCommand("copy"); } catch (err) {}
+    ta.remove();
+    if (ok) done(); else openMail();
+  });
+})();
+</script>
 </body>
 </html>

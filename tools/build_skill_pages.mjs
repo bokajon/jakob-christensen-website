@@ -97,6 +97,9 @@ const navJs = `<script>
   });
 })();
 </script>`;
+const themeToggle = (home.match(/<button class="theme-toggle"[\s\S]*?<\/button>/) || [""])[0];
+const homeFooter = (home.match(/<footer>[\s\S]*?<\/footer>/) || [""])[0];
+const themeJs = ["<script>", (home.match(/\(function \(\) \{\s*\/\/ Light switch[\s\S]*?\}\)\(\);/) || [""])[0], (home.match(/\(function \(\) \{\s*var a = document\.querySelector\("footer \.mail-copy"\)[\s\S]*?\}\)\(\);/) || [""])[0], "</script>"].join("\n");
 const dlIcon =  '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg>';
 
 for (const s of skills) {
@@ -126,6 +129,7 @@ for (const s of skills) {
   <link rel="canonical" href="${url}">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121110">
+  <script>try { if (localStorage.getItem("home-theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}</script>
   <meta property="og:type" content="article">
   <meta property="og:url" content="${url}">
   <meta property="og:title" content="${esc(title)}">
@@ -143,15 +147,16 @@ for (const s of skills) {
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
   <style>
-${css}
 ${homeNavCss}
+${css}
   </style>
 </head>
 <body>
+  ${themeToggle}
   <div class="frame"><header class="site"><a class="site-name" href="/" style="text-decoration:none">Jakob Christensen</a><p class="subtitle">Tools, Toys &amp; Tinkering</p></header><div class="layout-nav">
   ${navFor(s.name)}
   <main class="skill-card">
-    <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
+    <p class="crumb"><a href="/">&larr; All skills</a></p>
     <h1>/${esc(s.name)}</h1>
     <p class="sum">${esc(s.sum)}</p>${assigned(s.name) ? "\n    " + assigned(s.name) : ""}
     ${pageText(s).join("\n    ")}
@@ -171,9 +176,11 @@ ${skills.filter((o) => o.name !== s.name).map((o) => `      <li><a href="/skills
     </ul>
     </nav>
   </main>
-  </div></div>
+  </div>
+  ${homeFooter}
+  </div>
   ${navJs}
-  <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
+  ${themeJs}
 </body>
 </html>
 `;
