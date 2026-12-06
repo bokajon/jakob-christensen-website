@@ -22,6 +22,7 @@ function out(file, content) {
 }
 
 const ORIGIN = "https://jakobchristensen.com";
+const GITHUB = "https://github.com/bokajon/skills/tree/main";
 const root = process.cwd();
 const pub = path.join(root, "public");
 // Share images from tools/build_og_images.mjs (public/og/manifest.json); pages fall back to the site image until it ran.
@@ -130,6 +131,7 @@ ${css}
     <p class="dl">
       <a class="btn" href="/${dlPath}" download>${dlIcon} Download ${s.dl.endsWith(".zip") ? "ZIP" : "SKILL.md"}</a>
       <a href="/agent-skills/${s.name}/SKILL.md">Read SKILL.md</a>
+      <a href="${GITHUB}/plugins/${s.name}/skills/${s.name}">GitHub Source</a>
     </p>
     <h2>When the agent uses it</h2>
     <p>${esc(full)}</p>
