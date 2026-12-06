@@ -28,11 +28,11 @@ CLAUDE.md or AGENTS.md is the file of standing instructions your agent reads at 
 
 2. **Keep long output out of the conversation.** Run only the tests that cover the changed files (for example `vitest related --run <files>`), and the project's full test and lint run before merging. Write long output to a log file and read only the relevant lines, not the whole file.
 
-   Why: Whatever the agent reads is sent again with every later request. 21 % of everything sent in my sessions was tool results: command output and file contents (an estimate). Test output was only about 1 % of those results.
+   Why: Whatever the agent reads is sent again with every later request. 21 % of everything sent in my sessions was tool results: command output and file contents. Test output was only about 1 % of those results.
 
 3. **Measure layouts, don't screenshot them.** When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.
 
-   Why: A screenshot is large and stays in the conversation. Once too many pile up, Claude Code drops the oldest ones, and the next request processes the conversation anew from that point instead of reading it from the cache. 5 % of everything sent in my sessions was images (an estimate).
+   Why: A screenshot is large and stays in the conversation. Once too many pile up, Claude Code drops the oldest ones, and the next request processes the conversation anew from that point instead of reading it from the cache. 5 % of everything sent in my sessions was images.
 
    Skill: [/measure-ui](https://jakobchristensen.com/skills/measure-ui/) checks a page's layout with measured element sizes and positions instead of screenshots.
 

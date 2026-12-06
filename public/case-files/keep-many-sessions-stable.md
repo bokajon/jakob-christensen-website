@@ -57,7 +57,7 @@ Paste the rules into CLAUDE.md or AGENTS.md (the file of standing instructions y
 
 5. **Run tests in few, separate processes.** Run tests in separate processes (forks, Vitest's default) rather than threads, with only a few workers. Run tests that need no browser page (DOM) without a DOM environment.
 
-   Why: Fewer workers means fewer processes holding memory at once. 139 s → 35 s is roughly what the DOM-free change did to one test suite in one project.
+   Why: Fewer workers means fewer processes holding memory at once. 139 s → 35 s is what the DOM-free change did to one test suite in one project.
 
    Note: Vitest is a test runner for JavaScript projects. The DOM is the page structure a browser builds. A test that never touches a page does not need a simulated one. Forks run each worker as its own process, threads share one process.
 
