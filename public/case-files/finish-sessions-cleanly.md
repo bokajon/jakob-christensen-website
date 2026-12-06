@@ -84,7 +84,7 @@ I tested this prompt in a practice repository. The result is under Claims checke
 
 6. **Write down what you put off.** Write every step you put off into a to-do file in the repository, in the same turn (one reply of the agent).
 
-   Why: A step that exists only in a chat disappears when the chat is closed. A file in the repository is still there when the next session starts.
+   Why: A step that exists only in a chat is out of sight once the chat is closed, and nobody reads an old chat to find it. A file in the repository is still there when the next session starts.
 
 ## Habits for you (an agent cannot do these)
 

@@ -25,7 +25,7 @@
     "file-watcher": "The file watcher is the part of a [[dev-server|dev server]] that notices when you save a file. Then it reloads the page, so you see the change at once.",
     "branch": "A branch is a separate line of changes in a project, like a draft copy. Work in progress stays apart from the main version until it is merged back in.",
     "context": "The context is everything the [[model]] reads for one request: the whole conversation so far, plus the rules and tool descriptions. Think of it as the pile of paper on the desk.",
-    "session": "A session is one conversation with the [[agent]], from your first message until you close it or start a new one. The agent only remembers what happened inside the same session, which is why a fresh session starts with a blank slate.",
+    "session": "A session is one conversation with the [[agent]], from your first message to your last. Several sessions can run side by side. The agent only remembers what happened inside the same session, which is why a fresh session knows nothing about the others.",
     "build": "A build turns the project's source files, which people write, into the finished files that actually get shipped, like baking dough into bread. If the build fails, something in the source is broken.",
     "agent": "An agent is an AI [[model]] that does more than answer questions. It works step by step on its own: it reads files, runs commands and changes code until the task is done. Claude Code is such an agent.",
     "model": "The model is the AI itself, the program that reads your text and writes the answer, for example Claude Sonnet or Opus. Bigger models usually think better, but they use up more of your [[usage-limit|usage limit]].",
