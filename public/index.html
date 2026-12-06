@@ -398,14 +398,16 @@
   /* ===== Wide layout (Jakob, 2026-12-06: "seitenleiste rechts, kopf links"; built from mockup p01-v3-nav-rechts) ===== */
   :root { --frame: 76rem; }
   .frame { max-width: var(--frame); padding-top: clamp(2.5rem, 7vw, 4rem); padding-bottom: 5rem; }
-  header { margin-bottom: clamp(1.75rem, 5vw, 2.75rem); text-align: left; }
+  header { margin-bottom: clamp(1.75rem, 5vw, 2.75rem); text-align: center; }
   .group-divider { margin-top: 1.1rem; }
   .card-main { margin-bottom: 0; }
   footer { margin-top: 2rem; }
   /* Layout: content card on the left, navigation column on the right. */
-  .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) 14rem; gap: 2.5rem; align-items: start; }
+  /* Jakob, 2026-12-07: the card sits in the middle of the page, the navigation hangs on its right edge. Both side tracks are as wide as the navigation plus its gap, so the card stays centred. */
+  .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 33rem))) minmax(0, 1fr); align-items: start; }
   .layout-nav > * { min-width: 0; }
-  .layout-nav > .gnav { order: 2; }
+  .layout-nav > :not(.gnav) { grid-column: 2; }
+  .layout-nav > .gnav { grid-column: 3; grid-row: 1; width: 14rem; margin-left: 2.5rem; }
   /* Side navigation: lists open only by a click on their head, never by scrolling. */
   .gnav { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto; padding: 0.25rem 0 1rem 0.75rem; scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
   .gn-group { margin: 0 0 0.55rem; }
@@ -450,6 +452,7 @@
   .copy-btn[data-tip]:hover::after, .copy-btn[data-tip]:focus-visible::after, .copy-btn.is-copied::after, .theme-toggle[data-tip]:hover::after, .theme-toggle[data-tip]:focus-visible::after { opacity: 1; transform: none; }
   @media (max-width: 60rem) {
     .layout-nav { grid-template-columns: minmax(0, 1fr); }
+    .layout-nav > :not(.gnav) { grid-column: 1; }
     .gnav { display: none; }
     .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -475,7 +478,7 @@
       <nav class="gnav" aria-label="Skills and projects"><div class="gn-block"><div class="gn-group"><a class="gn-head" href="#g-handlers" data-jump data-spy>Handlers</a><ul><li><a href="#s-mission-brief" data-jump>/mission-brief</a></li><li><a href="#s-cheap-agents" data-jump>/cheap-agents</a></li><li><a href="#s-lanes" data-jump>/lanes</a></li><li><a href="#s-fresh" data-jump>/fresh</a></li><li><a href="#s-now-and-then" data-jump>/now-and-then</a></li><li><a href="#s-touch-grass" data-jump>/touch-grass</a></li><li><a href="#s-cold-case" data-jump>/cold-case</a></li></ul></div><div class="gn-group"><a class="gn-head" href="#g-fixers" data-jump data-spy>Fixers</a><ul><li><a href="#s-chop-shop" data-jump>/chop-shop</a></li><li><a href="#s-workaround" data-jump>/workaround</a></li><li><a href="#s-reroll" data-jump>/reroll</a></li><li><a href="#s-unrobot" data-jump>/unrobot</a></li></ul></div><div class="gn-group"><a class="gn-head" href="#g-cleaners" data-jump data-spy>Cleaners</a><ul><li><a href="#s-cleanup-crew" data-jump>/cleanup-crew</a></li><li><a href="#s-strays" data-jump>/strays</a></li><li><a href="#s-tidy-sessions" data-jump>/tidy-sessions</a></li><li><a href="#s-tidy-worktrees" data-jump>/tidy-worktrees</a></li><li><a href="#s-stamped" data-jump>/stamped</a></li><li><a href="#s-attic" data-jump>/attic</a></li><li><a href="#s-sweep" data-jump>/sweep</a></li></ul></div><div class="gn-group"><a class="gn-head" href="#g-detectives" data-jump data-spy>Detectives</a><ul><li><a href="#s-morning-paper" data-jump>/morning-paper</a></li><li><a href="#s-fingerprints" data-jump>/fingerprints</a></li><li><a href="#s-nothing-lost" data-jump>/nothing-lost</a></li><li><a href="#s-lie-detector" data-jump>/lie-detector</a></li><li><a href="#s-blindfold" data-jump>/blindfold</a></li><li><a href="#s-measure-ui" data-jump>/measure-ui</a></li><li><a href="#s-media-review" data-jump>/media-review</a></li><li><a href="#s-am-i-done" data-jump>/am-i-done</a></li></ul></div><div class="gn-sep" aria-hidden="true"><span>Bundles</span></div><div class="gn-group"><a class="gn-head" href="#bundles" data-jump data-spy>Toolkits</a><ul><li><a class="gn-text" href="#bundles" data-jump data-kit="opened">Case Opened</a></li><li><a class="gn-text" href="#bundles" data-jump data-kit="investigation">Investigation</a></li><li><a class="gn-text" href="#bundles" data-jump data-kit="evidence">Evidence</a></li><li><a class="gn-text" href="#bundles" data-jump data-kit="closed">Case Closed</a></li><li><a class="gn-text" href="#bundles" data-jump data-kit="storage">Clear Desk</a></li></ul></div><div class="gn-sep" aria-hidden="true"><span>Field Notes</span></div><div class="gn-group"><a class="gn-head" href="#cases" data-jump data-spy>Cases</a><ul><li><a class="gn-text" href="case-files/a-study-in-tokens/">Case #001: A Study in Tokens</a></li><li><a class="gn-text" href="case-files/rules-for-faster-sessions/">Case #002: A Scandal in Slow Motion</a></li><li><a class="gn-text" href="case-files/finish-sessions-cleanly/">Case #003: His Last Commit</a></li><li><a class="gn-text" href="case-files/keep-many-sessions-stable/">Case #004: The Sign of the Many</a></li></ul></div></div><div class="gn-block"><div class="gn-sep" aria-hidden="true"><span>Projects</span></div><div class="gn-group"><a class="gn-head" href="#projects" data-jump data-spy>Projects</a><ul><li><span class="gn-text gn-soon" aria-disabled="true">Little Lights: An Alpine Retreat</span></li><li><span class="gn-text gn-soon" aria-disabled="true">TinkerLodge</span></li><li><a class="gn-text" href="#p-niagara-workshop" data-jump>Niagara Workshop</a></li><li><a class="gn-text" href="#p-choir-critique-orchestrator" data-jump>Choir · Critique Orchestrator</a></li><li><a class="gn-text" href="#p-students-on-the-loose" data-jump>Students on the Loose</a></li><li><a class="gn-text" href="#p-student-handbook" data-jump>Student Handbook</a></li></ul></div></div></nav>
       <div class="content">
         <div class="card card-main">
-          <h2>Jakob's Agent Skills</h2>
+          <h2>Skills</h2>
           <p class="desc">Agent skills that grow out of my own workflow and get sharper with every project. Some run through almost everything I do with AI. Take what fits and adapt it to how you work.</p>
           <p class="install"><span class="install-text"><span class="install-label">Installation<span class="install-colon">:</span></span> download a skill, a crew or a kit, drag it into your AI's chat and write <span class="install-cmd">"Install this skill."</span></span><button type="button" class="copy-btn" data-copy="Install this skill." aria-label="Copy the install sentence" title="Copy the install sentence" data-tip="Copy the install sentence"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></p>
           <details class="group" id="g-handlers">
