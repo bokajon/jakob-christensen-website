@@ -22,6 +22,7 @@ function out(file, content) {
 }
 
 const ORIGIN = "https://jakobchristensen.com";
+const GITHUB = "https://github.com/bokajon/skills/tree/main";
 const root = process.cwd();
 const pub = path.join(root, "public");
 // Share images from tools/build_og_images.mjs (public/og/manifest.json); pages fall back to the site image until it ran.
@@ -66,7 +67,7 @@ const CASES = [
   { no: "001", title: "A Study in Tokens", slug: "a-study-in-tokens", sum: "7 Rules + 7 Habits to reduce Agent Usage", skills: ["cheap-agents", "fresh", "lanes", "measure-ui"] },
   { no: "002", title: "A Scandal in Slow Motion", slug: "rules-for-faster-sessions", sum: "6 Rules + 3 Habits to speed up Agent Sessions", skills: [] },
   { no: "003", title: "His Last Commit", slug: "finish-sessions-cleanly", sum: "6 Rules + 3 Habits to finish Agent Sessions cleanly", skills: ["strays", "am-i-done", "stamped", "tidy-worktrees", "lanes", "fresh", "tidy-sessions", "attic"] },
-  { no: "004", title: "The Sign of the Four Sessions", slug: "keep-many-sessions-stable", sum: "8 Rules to keep parallel Agent Sessions stable", skills: ["lanes", "tidy-worktrees", "am-i-done"] },
+  { no: "004", title: "The Sign of the Many", slug: "keep-many-sessions-stable", sum: "8 Rules to keep parallel Agent Sessions stable", skills: ["lanes", "tidy-worktrees", "am-i-done"] },
 ];
 const assigned = (name) =>
   CASES.filter((c) => c.skills.includes(name))
@@ -130,6 +131,7 @@ ${css}
     <p class="dl">
       <a class="btn" href="/${dlPath}" download>${dlIcon} Download ${s.dl.endsWith(".zip") ? "ZIP" : "SKILL.md"}</a>
       <a href="/agent-skills/${s.name}/SKILL.md">Read SKILL.md</a>
+      <a href="${GITHUB}/plugins/${s.name}/skills/${s.name}">GitHub Source</a>
     </p>
     <h2>When the agent uses it</h2>
     <p>${esc(full)}</p>

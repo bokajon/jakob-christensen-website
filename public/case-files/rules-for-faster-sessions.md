@@ -2,6 +2,8 @@
 
 Jakob Christensen · 2026-11-29
 
+A session is slow either because the agent is working or because it is waiting for you, and in my sessions both took about half. These 6 rules and 3 habits shorten both, so you get your answers sooner.
+
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/cold-case](https://jakobchristensen.com/skills/cold-case/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/)
 
 A session can feel slow for two reasons: the agent is busy working, or the agent is waiting for you to answer. I measured both across 2,659 of my own sessions, and they came out almost equal.
