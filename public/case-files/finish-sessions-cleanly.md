@@ -42,7 +42,7 @@ The numbers above are mine. To get yours, give your agent this prompt in a repos
 Look at this repository and tell me three numbers: how many local branches are not merged into the main branch, how many extra work folders (git worktrees) exist besides this one and how many of those have changes nobody has committed, and how many commits exist only on this computer and not on the remote. Only look, change nothing, and do not run git fetch. Answer in three short lines.
 ```
 
-I tested this prompt in a practice repository; the result is under Claims checked. Because the prompt fetches nothing, "only on this computer" is measured against what your computer last heard from the remote.
+I tested this prompt in a practice repository. The result is under Claims checked. Because the prompt fetches nothing, "only on this computer" is measured against what your computer last heard from the remote.
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
@@ -56,7 +56,7 @@ Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me thr
 [paste the six rules here]
 ```
 
-I tested this prompt in a practice repository; the result is under Claims checked. Read its answer before you act on it, because it can count a rule as already there on a looser match than you would make.
+I tested this prompt in a practice repository. The result is under Claims checked. Read its answer before you act on it, because it can count a rule as already there on a looser match than you would make.
 
 1. **Merge before you say done.** Commit your own finished work and merge it into the default branch before you report a session as done. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.
 

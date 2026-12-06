@@ -202,7 +202,7 @@
     <div class="box costbox"><p class="bt">What these rules cost</p>
       <p>The seven rules below come to about 350 tokens (1,387 characters). Like every line of an always-loaded file, they go out with every request, which is the reason for Habit 5. So check them against your own rule file before you paste them. This prompt does that:</p>
       <pre class="prompt"><code>Read my CLAUDE.md (or AGENTS.md) and the rules in the file claude-code-usage-rules.md. Compare them and give me three lists: which of these rules I already have, which contradict something I wrote, and which are missing. Change nothing.</code></pre>
-      <p>Save the downloaded rules as claude-code-usage-rules.md in your project first. I tested this prompt in a scratch folder; the result is under Claims checked.</p>
+      <p>Save the downloaded rules as claude-code-usage-rules.md in your project first. I tested this prompt in a scratch folder. The result is under Claims checked.</p>
       <p>Claude Code also has <code>/doctor prompt-audit</code>, which flags instructions written for older models, files that no longer exist and instructions that contradict each other.</p></div>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
@@ -338,7 +338,7 @@
     <h3>2. Let your agent add it up</h3>
     <p>If /usage has no such line, or you want the sums yourself, give your agent this prompt:</p>
     <pre class="prompt"><code>Look at this session's transcript file (the newest .jsonl file for this project under .claude/projects in my home folder). The file can repeat the same request several times, so count each request once (by its message id). For those requests add up three token sums: tokens read from the cache, tokens written to the cache, and tokens sent uncached. Then calculate the share of input that came from the cache as cache reads divided by the sum of all three, and count how many requests were sent more than five minutes after the one before. Show the three sums, the share and the count in a small table. Read only the numbers, and do not show me any conversation text.</code></pre>
-    <p>Keep the sentence about repeated requests in the prompt, because without it the agent can count the same request twice. I ran this prompt on a short session; the result is under Claims checked.</p>
+    <p>Keep the sentence about repeated requests in the prompt, because without it the agent can count the same request twice. I ran this prompt on a short session. The result is under Claims checked.</p>
     <h3>3. Show the cache in the status line</h3>
     <p>The status line is the bar at the bottom of Claude Code. A script can fill it, and from v2.1.251 Claude Code hands that script a <code>prompt_cache</code> object. These fields are the useful ones: <code>warm</code> says whether the cache is still alive, <code>expires_at</code> when it goes cold (in epoch seconds, the seconds since 1 January 1970), <code>hit_ratio</code> the share of input from the cache (0 to 1), and, from v2.1.260, <code>last_miss_cause</code> the likely reason for the last miss, for example <code>tools_changed</code>, <code>system_prompt_changed</code>, <code>ttl_expired_5m</code> or <code>likely_server_side</code>. Claude Code runs the script again when a warm cache reaches its expiry time, so the line switches to cold by itself. This script (it needs Node.js) prints something like <code>cache warm until 14:32 · hit 91% · last miss: tools_changed</code>. Save it as <code>~/.claude/cache-line.js</code>:</p>
     <pre class="code"><code>let s = "";
@@ -357,7 +357,7 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
     "command": "node ~/.claude/cache-line.js"
   }
 }</code></pre>
-    <p>Check that the line shows up in your status line. If your status line already shows something, add the cache part to that script instead. It covers the main conversation only. I tested this script with sample data; the result is under Claims checked.</p>
+    <p>Check that the line shows up in your status line. If your status line already shows something, add the cache part to that script instead. It covers the main conversation only. I tested this script with sample data. The result is under Claims checked.</p>
     </div>
 
     <p class="more">The details</p>
