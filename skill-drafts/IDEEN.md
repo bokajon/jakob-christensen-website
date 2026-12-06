@@ -173,3 +173,7 @@ Für eine Mod-Karte bräuchte die Website wohl einen Abschnitt "Mods" neben "Jak
 1. **Favoriten-Zeichen auch in llms.txt und auf den Skill-Seiten** (2026-12-01, Session "Empfohlene Skills · part 3", offen gelassen, nicht entschieden; gebaut ist nur die Skills-Karte).
 2. **"the Claude Code desktop app" in vorhandenen Seitentexten ohne "the"** (2026-12-01, "Empfohlene Skills · part 2", angeboten, nicht beauftragt; Grep: 21 Zeilen in 9 Dateien unter public).
 3. **Doppelfrage-Schutz: Skill-Namen überspringen, wenn eine Box 3 oder mehr Skills aufzählt** (2026-12-01, /retro in "part 3", nicht gewählt).
+
+## M. Chats wiederfinden (2026-12-06)
+
+1. **Skill zum Wiederfinden von Chats nach Thema oder Frage** (Jakob, 2026-12-06, Session "/cold-case und unbeantwortete Fragen": "dafuer muss es einen skill geben. unbedingt aufschreiben als idee"). Anlass: er hat interessante Fragen gestellt, weiss aber nicht mehr, in welchen Chats. Heute gibt es keinen Skill dafuer: /cold-case sucht nur offene Fragen von Sessions an ihn (SKILL.md, Schritt 2), /morning-paper crash nur durch Absturz unterbrochene Sessions (Schritte C1-C5), die Seitenleisten-Suche der App sucht nur Titel. Mittel dafuer: das Session-Tool `search_session_transcripts` (nicht ausprobiert, Trefferqualitaet unbekannt). Offen, nicht entschieden: Eingabe (Stichwort, Zeitraum, Projekt), ob der Skill auch "interessante" Fragen erkennt oder nur Woerter sucht, ob er /cold-case erweitert oder ein eigener Skill wird, Kosten pro Lauf. Nicht gebaut.
