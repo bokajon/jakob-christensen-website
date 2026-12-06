@@ -4,7 +4,7 @@
     :root { --border-strong: #423e3b; --f-names: ui-monospace, "Cascadia Mono", Consolas, monospace; --f-body: system-ui, -apple-system, "Segoe UI", sans-serif; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .gnav .gn-group > ul { transition: none; } }
-.frame { max-width: 76rem; margin: 0 auto; padding: 3rem 1rem 2rem; }
+.frame { max-width: 83rem; margin: 0 auto; padding: 3rem 1rem 2rem; }
 .skill-card { border: 1px solid var(--border); border-radius: 1rem; background: var(--surface); padding: 1.75rem; }
 @media (max-width: 60rem) { .layout-nav { grid-template-columns: minmax(0, 1fr); } .layout-nav > :not(.gnav) { grid-column: 1; } .gnav { display: none; } }
 @media (max-width: 30rem) { .frame { padding-inline: 0.75rem; } .skill-card { padding: 1.25rem; } }
@@ -24,7 +24,7 @@ html { scroll-behavior: smooth; }
     .more a { color: var(--fg); text-decoration: none; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-weight: 700; }
     .more a:hover, .more a:focus-visible { color: var(--accent); }
     code { background: var(--surface); padding: .1rem .35rem; border-radius:.3rem; }
-    footer { max-width:76rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size:.9rem; }
+    footer { max-width:83rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size:.9rem; }
 /* Touch: every link and button has a 44 px tap area; inline links grow without changing the line height. */
 @media (pointer: coarse) {
   .btn { min-height: 44px; }

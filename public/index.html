@@ -396,18 +396,18 @@
   :root .kit-step[aria-expanded="true"] .kit-icon { border-color: var(--accent); background: var(--accent); color: var(--surface); }
 
   /* ===== Wide layout (Jakob, 2026-12-06: "seitenleiste rechts, kopf links"; built from mockup p01-v3-nav-rechts) ===== */
-  :root { --frame: 76rem; }
+  :root { --frame: 83rem; }
   .frame { max-width: var(--frame); padding-top: clamp(2.5rem, 7vw, 4rem); padding-bottom: 5rem; }
   header { margin-bottom: clamp(1.75rem, 5vw, 2.75rem); text-align: center; }
   .group-divider { margin-top: 1.1rem; }
   .card-main { margin-bottom: 0; }
   footer { margin-top: 2rem; }
   /* Layout: content card on the left, navigation column on the right. */
-  /* Jakob, 2026-12-07: the card sits in the middle of the page, the navigation hangs on its right edge. Both side tracks are as wide as the navigation plus its gap, so the card stays centred. */
-  .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 33rem))) minmax(0, 1fr); align-items: start; }
+  /* Jakob, 2026-12-07: the card sits in the middle of the page, the navigation hangs on its right edge. Both side tracks are as wide as the navigation plus its gap (13 rem), so the card stays centred and is 832 px wide at 1280 (Jakob, 2026-12-07: as wide as a full-page skill page). */
+  .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 26rem))) minmax(0, 1fr); align-items: start; }
   .layout-nav > * { min-width: 0; }
   .layout-nav > :not(.gnav) { grid-column: 2; }
-  .layout-nav > .gnav { grid-column: 3; grid-row: 1; width: 14rem; margin-left: 2.5rem; }
+  .layout-nav > .gnav { grid-column: 3; grid-row: 1; width: 12rem; margin-left: 1rem; }
   /* Side navigation: lists open only by a click on their head, never by scrolling. */
   .gnav { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto; padding: 0.25rem 0 1rem 0.75rem; scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
   .gn-group { margin: 0 0 0.55rem; }
