@@ -26,8 +26,6 @@ You can ask your agent each of them in plain words. I don't ask any more: I type
 
 **4. Nothing waiting?** No open question, no command still running in the background, no folder left behind. Ask: "Are you still waiting for me or for a running job?" In a list of chats, one that waits for your answer looks just like one that is finished. Or use the [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) skill: it checks whether the whole task is finished before you close the chat. For tidying up afterwards there are [/fresh](https://jakobchristensen.com/skills/fresh/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/) and [/attic](https://jakobchristensen.com/skills/attic/).
 
-**Key numbers**
-
 **Example**
 
 When I counted my 14 repositories on 1 December, this was still open:
