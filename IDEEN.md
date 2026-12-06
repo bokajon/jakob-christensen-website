@@ -37,3 +37,9 @@ Nichts gewählt, nichts gebaut. Usage: sehr wenig = Skript oder Haiku, wenig = k
 - 2026-12-05 (Hebel-Runde 2, W28): "Passt zusammen mit" auf jeder Skill-Seite als Ablauf. Sehr wenig, mittel.
 - 2026-12-05 (Hebel-Runde 2, W29): 404-Seite mit Suche und Favoriten. Sehr wenig, niedrig.
 - 2026-12-05 (Hebel-Runde 2, W30): Case #005 über Hooks (Jakobs eigene Hooks), Name später im Sherlock-Stil. Mittel, sehr hoch.
+- 2026-12-06 (Case-Ideen 20 Vorschläge, Nr. 18): Unterzeile mit dem Hauptbefund unter der Überschrift der vier Cases. Jakob wählte "Ohne Unterzeilen". Wenig, mittel.
+- 2026-12-06 (Case-Ideen, Nr. 6): Warten abschaffen mit eingebauten Mitteln in #002 (Benachrichtigungs-Hook, Strg+Enter, Monitor, symlinkDirectories). Jakob: vielleicht, nach den Pflichtteilen. Voraussetzung: erst Symlink gegen Kopie messen (Regel 5 ändert sich sonst ohne Messung). Mittel, hoch.
+- 2026-12-06 (Case-Ideen, Nr. 8): "Erwartet, gefunden" bei den überraschenden Regeln. Jakob: vielleicht. Voraussetzung: die "Erwartet"-Sätze schreibt Jakob selbst. Wenig, mittel.
+- 2026-12-06 (Case-Ideen, Nr. 10): Gewicht je Regel als Balken auf gemeinsamer Skala (#001, #002). Jakob: vielleicht. Voraussetzung: erst die Pilot-Zahlen aus Case-Umbau Teil 6. Wenig, mittel.
+- 2026-12-06 (Case-Ideen, Nr. 16): Grafik-Titel sagen den Befund. Jakob: vielleicht. #004-Titel ("Warnings fell from about 24 to 2 a day after the cleanup") geht sofort mit dem Inhalt; die Zeit-Grafik für #002 erst, wenn die Teil-5-Zahlen veröffentlicht sind. Wenig, mittel.
+- 2026-12-06 (Case-Ideen, Nr. 11, 12, 17): durchlaufendes Beispiel (#001), Merkkarte je Case, leiser Unsicherheits-Balken. Jakob: erst nach Inhalt und Nr. 6/8/10/16 schauen, ob sie noch Sinn machen. Teil 1 empfahl 11, 12 und 17 nicht.

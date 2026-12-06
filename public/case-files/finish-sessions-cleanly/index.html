@@ -21,13 +21,13 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"6 Rules + 3 Habits to finish Agent Sessions cleanly","description":"When an agent session is really done, and rules to finish sessions cleanly.","datePublished":"2026-11-29","url":"https://jakobchristensen.com/case-files/finish-sessions-cleanly/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"6 Rules + 3 Habits to finish Agent Sessions cleanly","description":"When an agent session is really done, and rules to finish sessions cleanly.","datePublished":"2026-11-29","dateModified":"2026-12-06","url":"https://jakobchristensen.com/case-files/finish-sessions-cleanly/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --soft:#d3cfca; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-    body { margin:0; background:var(--bg); color:var(--fg); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.6; }
+    body { margin:0; background:var(--bg); color:var(--fg); font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.6; }
     main { max-width: 52rem; margin:0 auto; padding: 3rem 1rem 2rem; }
     a { color: var(--accent); text-decoration: none; }
     .crumb { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: .9rem; margin:0 0 1.5rem; }
@@ -101,15 +101,6 @@
     .rules .t { font-size: 1.15rem; line-height: 1.5rem; margin: 0 0 .45rem; text-wrap: pretty; }
     .rules .r { margin: 0; color: var(--soft); }
     .rules .tip, .rules .skill { margin: .6rem 0 0; font-size: .85rem; color: var(--muted); }
-    .rules .why { grid-column: 2; margin: 1rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--border); font-size: .9rem; color: var(--muted); }
-    .rules .why p { margin: 0; }
-    .rules .why .lab { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .2rem; }
-    .rules .why .num { margin-top: .55rem; }
-    .rules .why .num b { display: block; font-size: 1.7rem; line-height: 1.15; letter-spacing: -.02em; color: var(--fg); font-variant-numeric: tabular-nums; }
-    @media (min-width: 52rem) {
-      .rules > li { grid-template-columns: 2.2rem minmax(0, 1fr) 17rem; column-gap: 1.1rem; }
-      .rules .why { grid-column: 3; grid-row: 1; margin: 0; align-self: start; }
-    }
 
     /* Tables and collapsed chapters */
     .tw { overflow-x: auto; margin: .6rem 0 1rem; }
@@ -138,6 +129,36 @@
       .crumb a, .casenav a, .others a, footer a { display: inline-block; padding-block: .75rem; margin-block: -.75rem; }
       .casenav a, .crumb a.cases { padding-inline: .5rem; margin-inline: -.5rem .05rem; }
     }
+
+    /* Reader form pass 2026-12-06: fonts of the start page, shorter lines, rules list, number-first rule cards */
+    @font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "Figtree"; font-style: normal; font-weight: 300 900; font-display: swap; src: url("/fonts/figtree-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    h1, h2 { font-family: "Plus Jakarta Sans", "Figtree", system-ui, sans-serif; }
+    main > p:not(.crumb):not(.formula):not(.more):not(.dl), .rules .what, .rules .why, details > p, details > ul, details > ol { max-width: 70ch; }
+    .glance { margin: 1.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+    .glance .gl { margin: 0 0 .5rem; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .glance .gl + ol { margin-top: 0; } .glance ol + .gl { margin-top: 1rem; }
+    .glance ol { list-style: none; margin: 0; padding: 0; counter-reset: g; column-gap: 2rem; }
+    @media (min-width: 40rem) { .glance ol { columns: 2; } }
+    .glance li { counter-increment: g; break-inside: avoid; padding: .2rem 0; line-height: 1.4; }
+    .glance li::before { content: counter(g, decimal-leading-zero); font-family: var(--mono); font-weight: 700; font-size: .85rem; color: var(--accent); margin-right: .6rem; }
+    .glance a { color: var(--fg); } .glance a:hover, .glance a:focus-visible { color: var(--accent); }
+    .rules > li { scroll-margin-top: 1rem; }
+    .rules .stat { grid-column: 2; margin: .9rem 0 0; }
+    .rules .stat .num { margin: 0; font-size: .9rem; color: var(--muted); }
+    .rules .stat .num b { display: block; font-size: 1.9rem; line-height: 1.1; letter-spacing: -.02em; color: var(--accent); font-variant-numeric: tabular-nums; margin-bottom: .25rem; }
+    .rules .why { grid-column: 2; margin: .9rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--border); font-size: .9rem; color: var(--muted); }
+    .rules .why p { margin: 0; }
+    .rules .why .lab { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .2rem; }
+    .changelog { margin: 3rem 0 0; font-size: .85rem; color: var(--muted); max-width: none; }
+    .changelog span + span::before { content: "·"; margin: 0 .6rem; }
+    @media (min-width: 52rem) {
+      .rules > li { grid-template-columns: 2.2rem minmax(0, 1fr) 13rem; column-gap: 1.1rem; }
+      .rules .what { grid-row: 1; }
+      .rules .stat { grid-column: 3; grid-row: 1; margin: 0; align-self: start; }
+      .rules .why { grid-column: 2 / -1; grid-row: 2; }
+      .rules > li:not(:has(.stat)) .what { grid-column: 2 / -1; }
+    }
   </style>
 </head>
 <body>
@@ -150,6 +171,8 @@
     <p class="lede">Archiving a chat does not mean its work has landed. I learned this from an agent that told me its work was merged and then deleted its work folder. The check was still running, and the commit it had reported did not exist. The branch was still there, so nothing was lost. After that I counted what else was lying around in my repositories.</p>
     <p>By landed I mean merged into main, the branch of the project that everything else builds on. Until then the work sits on a side branch, and closing the chat is the easiest way to forget it. The rules below make an agent finish all of it before it says "done". The habits after them are the part only you can do.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Done means committed, merged, pushed and nothing waiting.<small>All four count. An agent that says "done" after the first one leaves the rest for you to find later.</small></p>
+
+    <nav class="glance" aria-label="The rules at a glance"><p class="gl">The rules at a glance</p><ol><li><a href="#rule-1">Merge before you say done</a></li><li><a href="#rule-2">Never say done while something is open</a></li><li><a href="#rule-3">Check the branch before you remove its worktree</a></li><li><a href="#rule-4">Close with a report that can be checked</a></li><li><a href="#rule-5">Name every open branch in the handoff note</a></li><li><a href="#rule-6">Write down what you put off</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Ask before you close</a></li><li><a href="#habit-2">Push regularly</a></li><li><a href="#habit-3">Let a hook catch a false "done"</a></li></ol></nav>
 
     <figure class="figbox">
       <p class="figt">Four questions to ask before you close a chat</p>
@@ -200,14 +223,14 @@
       <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
     </p>
     <ol class="rules" id="orders">
-      <li>
+      <li id="rule-1">
         <div class="what">
           <h3 class="t">Merge before you say done</h3>
           <p class="r">Commit your own finished work and merge it into the default branch before you report a session as done. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>Once the chat is closed, nobody remembers the branch. An unmerged branch then looks the same whether it is still in progress or simply forgotten.</p></div>
       </li>
-      <li>
+      <li id="rule-2">
         <div class="what">
           <h3 class="t">Never say done while something is open</h3>
           <p class="r">Never report "done" while a check is red, a question is open, work is uncommitted, or a background job still runs. A job counts as finished only when its own output shows it ended. If something is still open, end with what it waits for.</p>
@@ -215,7 +238,7 @@
         </div>
         <div class="why"><p class="lab">Why</p><p>"Done" reads like permission to close the chat. If something is still running at that moment, nobody is watching it anymore.</p></div>
       </li>
-      <li>
+      <li id="rule-3">
         <div class="what">
           <h3 class="t">Check the branch before you remove its worktree</h3>
           <p class="tip">In short: before the agent deletes a work folder, it proves that the folder's branch is already in main. The commands are for the agent. The second one is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged.</p>
@@ -223,14 +246,14 @@
         </div>
         <div class="why"><p class="lab">Why</p><p>The work folder is the easiest place to finish a branch from, because everything the agent was working on is still there. Once the folder is gone, an unmerged branch is only a name in a list.</p></div>
       </li>
-      <li>
+      <li id="rule-4">
         <div class="what">
           <h3 class="t">Close with a report that can be checked</h3>
           <p class="r">End with a short report: what is not pushed, what is not deployed (not live yet), and for each finished step the command you ran and its result, one line each.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>With a report like that you see what is left without scrolling through the whole chat, and you can rerun any command to check what the agent claims.</p></div>
       </li>
-      <li>
+      <li id="rule-5">
         <div class="what">
           <h3 class="t">Name every open branch in the handoff note</h3>
           <p class="r">A handoff note names every open branch and what it is missing from main.</p>
@@ -238,7 +261,7 @@
         </div>
         <div class="why"><p class="lab">Why</p><p>The next session has not seen this conversation. Whatever the note leaves out, it has to dig up again on its own.</p></div>
       </li>
-      <li>
+      <li id="rule-6">
         <div class="what">
           <h3 class="t">Write down what you put off</h3>
           <p class="r">Write every step you put off into a to-do file in the repository, in the same turn (one reply of the agent).</p>
@@ -249,7 +272,7 @@
 
     <h2>Habits for you (an agent cannot do these)</h2>
     <ol class="rules" id="habits">
-      <li>
+      <li id="habit-1">
         <div class="what">
           <h3 class="t">Ask before you close</h3>
           <p class="r">Before you close a chat, run /am-i-done.</p>
@@ -257,7 +280,7 @@
         </div>
         <div class="why"><p class="lab">Why</p><p>Closing a chat takes its open points out of sight, and asking before you close is cheaper than finding them later.</p></div>
       </li>
-      <li>
+      <li id="habit-2">
         <div class="what">
           <h3 class="t">Push regularly</h3>
           <p class="r">Push your local commits regularly, for example with /strays.</p>
@@ -265,7 +288,7 @@
         </div>
         <div class="why"><p class="lab">Why</p><p>A commit that was never pushed exists on one machine only. If that machine breaks, the work is gone with it.</p></div>
       </li>
-      <li>
+      <li id="habit-3">
         <div class="what">
           <h3 class="t">Let a hook catch a false "done"</h3>
           <p class="r">Ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs.</p>
@@ -341,6 +364,7 @@
       <li><a href="https://git-scm.com/docs/git-merge-tree">git-merge-tree</a>, <a href="https://git-scm.com/docs/git-branch">git-branch</a>, <a href="https://code.claude.com/docs/en/hooks">Claude Code: Hooks</a>, <a href="https://code.claude.com/docs/en/best-practices">Best practices</a>, <a href="https://code.claude.com/docs/en/sessions">Sessions</a>, <a href="https://simonwillison.net/2025/Dec/18/code-proven-to-work">Simon Willison: code proven to work</a></li>
     </ul>
     </details>
+    <p class="changelog"><span>Measured: October and November 2026</span><span>Updated: 2026-12-06</span><span>What changed: added the rules list at the top and one address per rule, moved each number above its reason, set the text in the start page's fonts. Text and numbers are unchanged.</span></p>
     <nav class="others" aria-label="Other cases">
       <h2>Other cases</h2>
       <ul>
@@ -353,8 +377,13 @@
   <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
   <script>
     (function () {
+      function rText(el) {
+        var c = el.cloneNode(true);
+        Array.prototype.forEach.call(c.querySelectorAll("code"), function (x) { x.textContent = "`" + x.textContent + "`"; });
+        return c.textContent.replace(/\u00a0/g, " ").trim();
+      }
       function list(id) {
-        return Array.prototype.map.call(document.querySelectorAll("#" + id + " li"), function (li, i) { return (i + 1) + ". " + (li.querySelector(".r") || li).textContent.replace(/\u00a0/g, " ").trim(); }).join("\n");
+        return Array.prototype.map.call(document.querySelectorAll("#" + id + " li"), function (li, i) { return (i + 1) + ". " + rText(li.querySelector(".r") || li); }).join("\n");
       }
       /* Firefox ignores text-wrap: pretty: keep the last two words of each text block together so no line holds a single word */
       function noOrphans() {

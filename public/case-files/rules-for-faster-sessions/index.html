@@ -21,13 +21,13 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"6 Rules + 3 Habits to speed up Agent Sessions","description":"Where the time in my Claude Code sessions went, and rules for faster sessions.","datePublished":"2026-11-29","url":"https://jakobchristensen.com/case-files/rules-for-faster-sessions/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"6 Rules + 3 Habits to speed up Agent Sessions","description":"Where the time in my Claude Code sessions went, and rules for faster sessions.","datePublished":"2026-11-29","dateModified":"2026-12-06","url":"https://jakobchristensen.com/case-files/rules-for-faster-sessions/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --soft:#d3cfca; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-    body { margin:0; background:var(--bg); color:var(--fg); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.6; }
+    body { margin:0; background:var(--bg); color:var(--fg); font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.6; }
     main { max-width: 52rem; margin:0 auto; padding: 3rem 1rem 2rem; }
     a { color: var(--accent); text-decoration: none; }
     .crumb { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: .9rem; margin:0 0 1.5rem; }
@@ -101,15 +101,6 @@
     .rules .t { font-size: 1.15rem; line-height: 1.5rem; margin: 0 0 .45rem; text-wrap: pretty; }
     .rules .r { margin: 0; color: var(--soft); }
     .rules .tip, .rules .skill { margin: .6rem 0 0; font-size: .85rem; color: var(--muted); }
-    .rules .why { grid-column: 2; margin: 1rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--border); font-size: .9rem; color: var(--muted); }
-    .rules .why p { margin: 0; }
-    .rules .why .lab { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .2rem; }
-    .rules .why .num { margin-top: .55rem; }
-    .rules .why .num b { display: block; font-size: 1.7rem; line-height: 1.15; letter-spacing: -.02em; color: var(--fg); font-variant-numeric: tabular-nums; }
-    @media (min-width: 52rem) {
-      .rules > li { grid-template-columns: 2.2rem minmax(0, 1fr) 17rem; column-gap: 1.1rem; }
-      .rules .why { grid-column: 3; grid-row: 1; margin: 0; align-self: start; }
-    }
 
     /* Tables and collapsed chapters */
     .tw { overflow-x: auto; margin: .6rem 0 1rem; }
@@ -138,6 +129,36 @@
       .crumb a, .casenav a, .others a, footer a { display: inline-block; padding-block: .75rem; margin-block: -.75rem; }
       .casenav a, .crumb a.cases { padding-inline: .5rem; margin-inline: -.5rem .05rem; }
     }
+
+    /* Reader form pass 2026-12-06: fonts of the start page, shorter lines, rules list, number-first rule cards */
+    @font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "Figtree"; font-style: normal; font-weight: 300 900; font-display: swap; src: url("/fonts/figtree-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    h1, h2 { font-family: "Plus Jakarta Sans", "Figtree", system-ui, sans-serif; }
+    main > p:not(.crumb):not(.formula):not(.more):not(.dl), .rules .what, .rules .why, details > p, details > ul, details > ol { max-width: 70ch; }
+    .glance { margin: 1.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+    .glance .gl { margin: 0 0 .5rem; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .glance .gl + ol { margin-top: 0; } .glance ol + .gl { margin-top: 1rem; }
+    .glance ol { list-style: none; margin: 0; padding: 0; counter-reset: g; column-gap: 2rem; }
+    @media (min-width: 40rem) { .glance ol { columns: 2; } }
+    .glance li { counter-increment: g; break-inside: avoid; padding: .2rem 0; line-height: 1.4; }
+    .glance li::before { content: counter(g, decimal-leading-zero); font-family: var(--mono); font-weight: 700; font-size: .85rem; color: var(--accent); margin-right: .6rem; }
+    .glance a { color: var(--fg); } .glance a:hover, .glance a:focus-visible { color: var(--accent); }
+    .rules > li { scroll-margin-top: 1rem; }
+    .rules .stat { grid-column: 2; margin: .9rem 0 0; }
+    .rules .stat .num { margin: 0; font-size: .9rem; color: var(--muted); }
+    .rules .stat .num b { display: block; font-size: 1.9rem; line-height: 1.1; letter-spacing: -.02em; color: var(--accent); font-variant-numeric: tabular-nums; margin-bottom: .25rem; }
+    .rules .why { grid-column: 2; margin: .9rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--border); font-size: .9rem; color: var(--muted); }
+    .rules .why p { margin: 0; }
+    .rules .why .lab { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .2rem; }
+    .changelog { margin: 3rem 0 0; font-size: .85rem; color: var(--muted); max-width: none; }
+    .changelog span + span::before { content: "·"; margin: 0 .6rem; }
+    @media (min-width: 52rem) {
+      .rules > li { grid-template-columns: 2.2rem minmax(0, 1fr) 13rem; column-gap: 1.1rem; }
+      .rules .what { grid-row: 1; }
+      .rules .stat { grid-column: 3; grid-row: 1; margin: 0; align-self: start; }
+      .rules .why { grid-column: 2 / -1; grid-row: 2; }
+      .rules > li:not(:has(.stat)) .what { grid-column: 2 / -1; }
+    }
   </style>
 </head>
 <body>
@@ -150,6 +171,8 @@
     <p class="lede">A session can feel slow for two reasons: the agent is busy working, or the agent is waiting for you to answer. I measured both across 2,659 of my own sessions, and they came out almost equal. That is why the rules below go after both. Some make the agent's work shorter, and some make it wait for you less often.</p>
     <p>A session is one conversation with the agent, from your first message until you close it. It is made of back-and-forths: you send a message, the agent works, and it replies. Here is how the time adds up.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Session time ≈ back-and-forths × (agent time + your reply time)<small>One back-and-forth: you send a message, the agent works, it replies. Commands run inside the agent time.</small></p>
+
+    <nav class="glance" aria-label="The rules at a glance"><p class="gl">The rules at a glance</p><ol><li><a href="#rule-1">Test only what changed</a></li><li><a href="#rule-2">Long commands go to the background</a></li><li><a href="#rule-3">No go-ahead questions for routine steps</a></li><li><a href="#rule-4">Give new scripts a time limit</a></li><li><a href="#rule-5">Copy node_modules into a new worktree</a></li><li><a href="#rule-6">Split parallel work by file</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Bundle decisions into one question</a></li><li><a href="#habit-2">Write a brief that needs no follow-up</a></li><li><a href="#habit-3">Batch small requests</a></li></ol></nav>
 
     <figure class="figbox">
       <p class="figt">Where the session time went</p>
@@ -166,45 +189,49 @@
       <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
     </p>
     <ol class="rules" id="orders">
-      <li>
+      <li id="rule-1">
         <div class="what">
           <h3 class="t">Test only what changed</h3>
-          <p class="r">Before a commit, run only the tests that cover the changed files (for example `vitest related --run &lt;files&gt;`), and the full check once, before merging.</p>
+          <p class="r">Before a commit, run only the tests that cover the changed files (for example <code>vitest related --run &lt;files&gt;</code>), and the full check once, before merging.</p>
           <p class="tip">A commit is a saved snapshot of your changes. The full check is the project's whole test, lint and build run, and the related tests are only the ones that cover the changed files. Vitest is a common JavaScript test runner.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The commit has to wait until the tests are through, so a shorter test run means a shorter wait.</p><p class="num"><b>24 s vs 62 s</b>is what the related tests and the full check typically took in my sessions.</p></div>
+        <div class="stat"><p class="num"><b>24 s vs 62 s</b>is what the related tests and the full check typically took in my sessions.</p></div>
+        <div class="why"><p class="lab">Why</p><p>The commit has to wait until the tests are through, so a shorter test run means a shorter wait.</p></div>
       </li>
-      <li>
+      <li id="rule-2">
         <div class="what">
           <h3 class="t">Long commands go to the background</h3>
           <p class="r">Run any command that may take more than about two minutes in the background, end your reply, and let the notification wake the session when it finishes. Never wait in a loop.</p>
           <p class="tip">A background command runs on its own while the session carries on. When it finishes, a notification tells the session.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>While a command runs, the session stands still, and a long command can hold it up for minutes.</p><p class="num"><b>About half</b>of the time spent in shell calls (the commands the agent runs) went to calls of 2 to 15 minutes. Those calls were about 2 % of all calls, with longer calls left out.</p></div>
+        <div class="stat"><p class="num"><b>About half</b>of the time spent in shell calls (the commands the agent runs) went to calls of 2 to 15 minutes. Those calls were about 2 % of all calls, with longer calls left out.</p></div>
+        <div class="why"><p class="lab">Why</p><p>While a command runs, the session stands still, and a long command can hold it up for minutes.</p></div>
       </li>
-      <li>
+      <li id="rule-3">
         <div class="what">
           <h3 class="t">No go-ahead questions for routine steps</h3>
           <p class="r">Do not ask for a go-ahead on routine steps (a commit of your own work, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Every question stops the session until I answer, even when the answer is a plain "yes".</p><p class="num"><b>About 4 %</b>of my replies were nothing more than a go-ahead such as "yes".</p></div>
+        <div class="stat"><p class="num"><b>About 4 %</b>of my replies were nothing more than a go-ahead such as "yes".</p></div>
+        <div class="why"><p class="lab">Why</p><p>Every question stops the session until I answer, even when the answer is a plain "yes".</p></div>
       </li>
-      <li>
+      <li id="rule-4">
         <div class="what">
           <h3 class="t">Give new scripts a time limit</h3>
           <p class="r">Give a new script that runs over a large folder tree a time limit, or run it in the background with progress lines.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>I cannot know in advance how long a new script takes on a large folder tree. Without a time limit or progress lines, a script that hangs looks just like one that is working slowly.</p></div>
       </li>
-      <li>
+      <li id="rule-5">
         <div class="what">
           <h3 class="t">Copy node_modules into a new worktree</h3>
-          <p class="r">In an npm (JavaScript) project, create a worktree by copying `node_modules` from the main checkout when the lockfile and the Node version match, and run `npm ci` otherwise.</p>
+          <p class="r">In an npm (JavaScript) project, create a worktree by copying <code>node_modules</code> from the main checkout when the lockfile and the Node version match, and run <code>npm ci</code> otherwise.</p>
           <p class="tip">A worktree is a second folder for the same project, on its own branch (a separate line of changes), so parallel sessions do not collide. <code>node_modules</code> is the folder where npm keeps the installed packages. <code>npm ci</code> installs all of them from scratch. The lockfile lists the exact package versions.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The two checks, lockfile and Node version, guard against copying packages that do not fit the project. The copy is also quicker.</p><p class="num"><b>6 s vs 11 s</b>is what the copy and <code>npm ci</code> took in a test of mine.</p></div>
+        <div class="stat"><p class="num"><b>6 s vs 11 s</b>is what the copy and <code>npm ci</code> took in a test of mine.</p></div>
+        <div class="why"><p class="lab">Why</p><p>The two checks, lockfile and Node version, guard against copying packages that do not fit the project. The copy is also quicker.</p></div>
       </li>
-      <li>
+      <li id="rule-6">
         <div class="what">
           <h3 class="t">Split parallel work by file</h3>
           <p class="r">When several sessions work in one repository, split the work by file so two branches never touch the same file.</p>
@@ -215,7 +242,7 @@
 
     <h2>Habits for you (an agent cannot do these)</h2>
     <ol class="rules" id="habits">
-      <li>
+      <li id="habit-1">
         <div class="what">
           <h3 class="t">Bundle decisions into one question</h3>
           <p class="r">Have the agent put several decisions into one question.</p>
@@ -223,19 +250,21 @@
         </div>
         <div class="why"><p class="lab">Why</p><p>A question that waits for you stops the session. My reply time was about half of all session time, so every question that can be avoided or bundled saves a wait.</p></div>
       </li>
-      <li>
+      <li id="habit-2">
         <div class="what">
           <h3 class="t">Write a brief that needs no follow-up</h3>
           <p class="r">Give the agent a brief (your description of the task) it can finish without follow-up questions.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Each follow-up question is another wait for the agent.</p><p class="num"><b>60 s</b>is what a reply typically took me in my sessions.</p></div>
+        <div class="stat"><p class="num"><b>60 s</b>is what a reply typically took me in my sessions.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Each follow-up question is another wait for the agent.</p></div>
       </li>
-      <li>
+      <li id="habit-3">
         <div class="what">
           <h3 class="t">Batch small requests</h3>
           <p class="r">Collect small requests and send them as one batch, and run the full check once per batch, not after every change.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The full check runs everything, however small the change, so running it after every tiny change adds that wait every time.</p><p class="num"><b>62 s</b>is what it typically took in my sessions, each time.</p></div>
+        <div class="stat"><p class="num"><b>62 s</b>is what it typically took in my sessions, each time.</p></div>
+        <div class="why"><p class="lab">Why</p><p>The full check runs everything, however small the change, so running it after every tiny change adds that wait every time.</p></div>
       </li>
     </ol>
 
@@ -300,6 +329,7 @@
       <li><a href="https://code.claude.com/docs/en/tools-reference">Tools reference</a>, <code>run_in_background</code> and the time limit for background commands</li>
     </ul>
     </details>
+    <p class="changelog"><span>Measured: October and November 2026</span><span>Updated: 2026-12-06</span><span>What changed: added the rules list at the top and one address per rule, moved each number above its reason, set the text in the start page's fonts. Text and numbers are unchanged.</span></p>
     <nav class="others" aria-label="Other cases">
       <h2>Other cases</h2>
       <ul>
@@ -312,8 +342,13 @@
   <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
   <script>
     (function () {
+      function rText(el) {
+        var c = el.cloneNode(true);
+        Array.prototype.forEach.call(c.querySelectorAll("code"), function (x) { x.textContent = "`" + x.textContent + "`"; });
+        return c.textContent.replace(/\u00a0/g, " ").trim();
+      }
       function list(id) {
-        return Array.prototype.map.call(document.querySelectorAll("#" + id + " li"), function (li, i) { return (i + 1) + ". " + (li.querySelector(".r") || li).textContent.replace(/\u00a0/g, " ").trim(); }).join("\n");
+        return Array.prototype.map.call(document.querySelectorAll("#" + id + " li"), function (li, i) { return (i + 1) + ". " + rText(li.querySelector(".r") || li); }).join("\n");
       }
       /* Firefox ignores text-wrap: pretty: keep the last two words of each text block together so no line holds a single word */
       function noOrphans() {
