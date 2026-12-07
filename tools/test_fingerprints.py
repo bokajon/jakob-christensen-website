@@ -1,8 +1,8 @@
-"""Regression tests for skill-drafts/fingerprints/scripts/fingerprints.py. Run: python -I tools/test_fingerprints.py"""
+"""Regression tests for public/agent-skills/fingerprints/scripts/fingerprints.py. Run: python -I tools/test_fingerprints.py"""
 import subprocess, sys, tempfile, shutil
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parent.parent / "skill-drafts" / "fingerprints" / "scripts" / "fingerprints.py"
+SCRIPT = Path(__file__).resolve().parent.parent / "public" / "agent-skills" / "fingerprints" / "scripts" / "fingerprints.py"
 HEAD = "---\nname: demo\ndescription: Demo skill.\n---\n"
 
 
@@ -75,5 +75,7 @@ results = [
     case("plain folder: no header problems", "frontmatter" not in run_plain({"a.txt": b"x"})[1]),
     case("plain folder: tool-specific term is not flagged", run_plain({"a.md": ("Send" + "Message").encode()})[0] == 0),
     case("CRLF SKILL.md parses", (lambda r: r[0] == 0 and "no frontmatter" not in r[1] and "frontmatter:" not in r[1])(run(HEAD.replace("\n", "\r\n")))),
+    case("unquoted description with ': ' is flagged (strict YAML rejects it)", (lambda r: r[0] == 1 and "unquoted value containing ': '" in r[1])(run("---\nname: demo\ndescription: Demo skill: it does things.\n---\n"))),
+    case("quoted description with ': ' passes", run('---\nname: demo\ndescription: "Demo skill: it does things."\n---\n')[0] == 0),
 ]
 sys.exit(0 if all(results) else 1)
