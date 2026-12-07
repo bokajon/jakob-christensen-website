@@ -12,7 +12,6 @@
   const heads = [
     ...(kits ? [['toolkits head', kits.querySelector('.kits-head, #bundles-toggle')]] : []),
     ...groups.map(g => [g.id || g.className, g.querySelector('summary')]),
-    ...[...document.querySelectorAll('.gnav a[data-jump]')].map(a => ['nav ' + a.getAttribute('href'), a]),
   ];
   for (const [name, el] of heads) {
     if (!el) continue;

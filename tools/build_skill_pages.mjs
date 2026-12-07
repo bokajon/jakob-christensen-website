@@ -9,7 +9,7 @@
 // Without that file the page falls back to the card's paragraphs.
 import fs from "node:fs";
 import path from "node:path";
-import { navCss, navFor, navJs } from "./site_nav.mjs";
+import { navCss } from "./site_nav.mjs";
 
 const CHECK = process.argv.includes("--check");
 const stale = [];
@@ -126,7 +126,6 @@ ${navCss}
 </head>
 <body>
   <div class="shell"><div class="layout-nav">
-  ${navFor({ skill: s.name })}
   <main>
     <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
     <h1>/${esc(s.name)}</h1>
@@ -150,7 +149,6 @@ ${skills.filter((o) => o.name !== s.name).map((o) => `      <li><a href="/skills
   </main>
   <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
   </div></div>
-  ${navJs}
 </body>
 </html>
 `;

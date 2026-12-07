@@ -1,9 +1,9 @@
-// Puts the homepage navigation and card width (tools/site_nav.mjs) into the four Case Files, idempotent.
+// Puts the homepage card width (tools/site_nav.mjs) into the four Case Files and removes the old right-hand navigation, idempotent.
 // node tools/apply_site_nav.mjs          writes the pages
 // node tools/apply_site_nav.mjs --check  writes nothing, exit 1 when a page is out of date
 import fs from "node:fs";
 import path from "node:path";
-import { navCss, navFor, navJs } from "./site_nav.mjs";
+import { navCss } from "./site_nav.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..");
 const CHECK = process.argv.includes("--check");
@@ -30,9 +30,8 @@ for (const slug of slugs) {
   // an earlier run wrapped <main> and the footer: unwrap first so the result is the same on every run
   s = s.replace('<div class="shell"><div class="layout-nav">', "").replace(/\n[ \t]*<\/div><\/div>(?=\n[ \t]*<script>)/, "");
   s = s.replace("</head>", `<!--site-nav-css:start-->\n  <style>\n${navCss}\n  </style>\n<!--site-nav-css:end-->\n</head>`);
-  s = s.replace(/<body>\n\s*<main>/, `<body>\n  <!--site-nav:start--><div class="shell"><div class="layout-nav">\n  ${navFor({ caseSlug: slug })}<!--site-nav:end-->\n  <main>`);
+  s = s.replace(/<body>\n\s*<main>/, `<body>\n  <!--site-nav:start--><div class="shell"><div class="layout-nav">\n  <!--site-nav:end-->\n  <main>`);
   s = s.replace(/(<footer>[^\n]*<\/footer>)/, `$1\n  <!--site-nav-end:start--></div></div><!--site-nav-end:end-->`);
-  s = s.replace("</body>", `<!--site-nav-js:start-->${navJs}<!--site-nav-js:end-->\n</body>`);
   const out = crlf ? s.replace(/\n/g, "\r\n") : s;
   if (out !== raw) { stale++; if (!CHECK) fs.writeFileSync(file, out); }
 }
