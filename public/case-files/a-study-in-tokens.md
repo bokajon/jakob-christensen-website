@@ -22,8 +22,6 @@ Real conversations look the same, only longer. In my sessions requests carried f
 
 Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session, and Claude Code reads AGENTS.md only when there is no CLAUDE.md. Paste the rules into the file your agent reads, or download them.
 
-Cost: the seven rules come to about 360 tokens (1,452 characters). Like every line of an always-loaded file, they go out with every request, which is the reason for Habit 5. To check them against your own rule file, save the downloaded rules as claude-code-usage-rules.md in your project and give your agent this prompt: "Read my CLAUDE.md (or AGENTS.md) and the rules in the file claude-code-usage-rules.md. Compare them and give me three lists: which of these rules I already have, which contradict something I wrote, and which are missing. Change nothing." I tested this prompt in a scratch folder. The result is under Claims checked. Claude Code also has `/doctor prompt-audit` (v2.1.283 or later), which audits your instructions.
-
 1. **Move long conversations to a fresh session.** When I tell you the context is large (about 150k tokens), or when a long task reaches a natural break, write a handoff file and suggest continuing in a fresh session.
 
    Why: A handoff file is a short summary of the state, written so a fresh session can continue. You see the context size with /context in Claude Code, or in the status line, the bar at the bottom. Every request re-reads the whole conversation, so the longer it gets, the more each request costs.
@@ -59,6 +57,16 @@ Cost: the seven rules come to about 360 tokens (1,452 characters). Like every li
    Why: A worktree is a second folder for the same project (repository), on its own branch. Two sessions working in the same folder can overwrite each other's changes, and repairing that costs extra requests.
 
    The [/lanes](https://jakobchristensen.com/skills/lanes/) skill gives each parallel session its own worktree and branch.
+
+## What these rules cost
+
+The seven rules come to about 360 tokens (1,452 characters). Like every line of an always-loaded file, they go out with every request, which is the reason for Habit 5. To check them against your own rule file, save the downloaded rules as claude-code-usage-rules.md in your project and give your agent this prompt:
+
+```
+Read my CLAUDE.md (or AGENTS.md) and the rules in the file claude-code-usage-rules.md. Compare them and give me three lists: which of these rules I already have, which contradict something I wrote, and which are missing. Change nothing.
+```
+
+I tested this prompt in a scratch folder. The result is under Claims checked. Claude Code also has `/doctor prompt-audit` (v2.1.283 or later), which audits your instructions.
 
 ## Habits for you (an agent cannot do these)
 
@@ -110,7 +118,9 @@ Prompt cache (main):   14 requests · 91% of input tokens from cache · 2 misses
 
 If /usage has no such line, or you want the sums yourself, give your agent this prompt:
 
-> Look at this session's transcript file (the newest .jsonl file for this project under .claude/projects in my home folder, and if several sessions run, ask me which). The file can repeat the same request several times, so count each request once (by its message id). For those requests add up three token sums: tokens read from the cache, tokens written to the cache, and tokens sent uncached. Then calculate the share of input that came from the cache as cache reads divided by the sum of all three, and count how many requests were sent more than one hour after the one before. Show the three sums, the share and the count in a small table. Read only the numbers, and do not show me any conversation text.
+```
+Look at this session's transcript file (the newest .jsonl file for this project under .claude/projects in my home folder, and if several sessions run, ask me which). The file can repeat the same request several times, so count each request once (by its message id). For those requests add up three token sums: tokens read from the cache, tokens written to the cache, and tokens sent uncached. Then calculate the share of input that came from the cache as cache reads divided by the sum of all three, and count how many requests were sent more than one hour after the one before. Show the three sums, the share and the count in a small table. Read only the numbers, and do not show me any conversation text.
+```
 
 Keep the sentence about repeated requests in the prompt, because without it the agent can count the same request twice. I ran this prompt on a short session. The result is under Claims checked.
 

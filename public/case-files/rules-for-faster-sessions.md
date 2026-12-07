@@ -62,6 +62,28 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    Why: The full check runs everything, however small the change, so running it after every tiny change adds that wait every time.
 
+## Check your own setup
+
+My numbers are mine, so here is how to get yours. Give this to your agent in a project that has tests. It runs your full check once and the tests for your latest change once, so it takes about as long as one check.
+
+```
+Find out how long my project's full check takes, and how long the tests that belong to my latest change take. Look in package.json for the full check (the command that runs tests, lint and build together) and run it once. Then run only the tests that cover the files I changed since my last commit, or the last commit if nothing is changed. Report both times in seconds, as two numbers side by side. Do not edit files, do not commit, and say if you could not find a full check or related tests.
+```
+
+I tested this prompt on 2026-12-06 in a scratch project. The result is under Claims checked.
+
+## What these rules cost
+
+Every line in a rule file is read on every request, and Anthropic's best practices page says the file works best short. The six rules above are 1,140 characters, which is about 285 tokens. All 27 rules of the four cases together come to about 1,400 tokens by the same count.
+
+You may already have rules of your own, and some may overlap or disagree. Give your agent this before you paste anything, followed by the rules from the download button above:
+
+```
+Compare my CLAUDE.md with the rules below. For each rule, tell me whether I already have it (even in other words), whether it contradicts something in my file, or whether it is missing. Quote the line of my file you matched it with. Do not change any file.
+```
+
+I tested this prompt on 2026-12-06 in a scratch project. The result is under Claims checked.
+
 ## Claims checked
 
 Here are three statements about speed that sound plausible, and what the measurements say about each.

@@ -36,7 +36,7 @@ When I counted my 14 repositories on 1 December, this was still open:
 
 Not all of this was forgotten. Some of it was work in progress, some was on purpose. But a list of branches does not tell you which is which, and that is why the agent should finish its part before it says done.
 
-**Check your own setup**
+## Check your own setup
 
 The numbers above are mine. To get yours, give your agent this prompt in a repository you work in. It only looks and changes nothing.
 
@@ -49,16 +49,6 @@ I tested this prompt in a practice repository. The result is under Claims checke
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
 These rules are written for your agent, not for you, which is why they read like orders. Paste them into the file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. You can also download them.
-
-**What these rules cost, and how to add them without doubling up.** Your agent reads its rules file at the start of every session, so every line in it costs space each time. These six rules come to about 300 tokens (the units a model reads). That is small, but case #001 recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:
-
-```
-Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me three things: which of these rules I already have in other words, which of them contradict a rule of mine, and which are missing from my file. Change nothing.
-
-[paste the six rules here]
-```
-
-I tested this prompt in a practice repository. The result is under Claims checked. Read its answer before you act on it, because it can count a rule as already there on a looser match than you would make.
 
 1. **Merge before you say done.** Commit your own finished work and merge it into the default branch before you report a session as done. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.
 
@@ -83,6 +73,18 @@ I tested this prompt in a practice repository. The result is under Claims checke
 6. **Write down what you put off.** Write every step you put off into a to-do file in the repository, in the same turn (one reply of the agent).
 
    Why: A step that exists only in a chat is out of sight once the chat is closed, and nobody reads an old chat to find it. A file in the repository is still there when the next session starts.
+
+## What these rules cost
+
+Your agent reads its rules file at the start of every session, so every line in it costs space each time. These six rules come to about 300 tokens (the units a model reads). That is small, but case #001 recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:
+
+```
+Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me three things: which of these rules I already have in other words, which of them contradict a rule of mine, and which are missing from my file. Change nothing.
+
+[paste the six rules here]
+```
+
+I tested this prompt in a practice repository. The result is under Claims checked. Read its answer before you act on it, because it can count a rule as already there on a looser match than you would make.
 
 ## Habits for you (an agent cannot do these)
 
