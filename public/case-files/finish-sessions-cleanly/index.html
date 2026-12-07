@@ -159,8 +159,7 @@
     .costbox { margin: 1rem 0 1.5rem; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
     .costbox .figt { margin-bottom: .4rem; }
     .costbox p { margin: .4rem 0; font-size: .875rem; color: var(--soft); }
-    .rules .kind { margin: 0 0 .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-    .rules .kind span { color: var(--learn); }
+    .rules .kind { margin: 0 0 .3rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--learn); }
     .changelog { margin: 3rem 0 0; font-size: .875rem; color: var(--muted); max-width: none; }
     .changelog span + span::before { content: "·"; margin: 0 .6rem; }
     @media (min-width: 52rem) {
@@ -421,48 +420,48 @@ html { scroll-behavior: smooth; }
     <ol class="rules" id="orders">
       <li id="rule-1">
         <div class="what">
+          <p class="kind">One line</p>
           <h3 class="t">Merge before you say done</h3>
-          <p class="kind">Fits best: <span>one line</span></p>
           <p class="r">Commit your own finished work and merge it into the default branch before you report a session as done. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>Once the chat is closed, nobody remembers the branch. An unmerged branch then looks the same whether it is still in progress or simply forgotten.</p></div>
       </li>
       <li id="rule-2">
         <div class="what">
+          <p class="kind">Hook</p>
           <h3 class="t">Never say done while something is open</h3>
-          <p class="kind">Fits best: <span>hook</span></p>
           <p class="r">Never report "done" while a <span class="term" data-term="check">check</span> is red, a question is open, work is uncommitted, or a background job still runs. A job counts as finished only when its own output shows it ended. If something is still open, end with what it waits for.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>"Done" reads like permission to close the chat. If something is still running at that moment, nobody is watching it anymore.</p></div>
       </li>
       <li id="rule-3">
         <div class="what">
+          <p class="kind">Hook</p>
           <h3 class="t">Check the branch before removing its worktree</h3>
-          <p class="kind">Fits best: <span>hook</span></p>
           <p class="r">Remove a worktree only after its branch is in main: <code>git merge-base --is-ancestor &lt;branch&gt; main</code> succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, the branch is in main when <code>git merge-tree --write-tree main &lt;branch&gt;</code> prints the same id as <code>git rev-parse main^{tree}</code>. Delete the branch with <code>git branch -d</code>. Use <code>-D</code> only after that second check.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>In short: before the agent deletes a work folder, it proves that the folder's branch is already in main. The commands are for the agent. The second one is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged.</p><p>The work folder is the easiest place to finish a branch from, because everything the agent was working on is still there. Once the folder is gone, an unmerged branch is only a name in a list.</p></div>
       </li>
       <li id="rule-4">
         <div class="what">
+          <p class="kind">One line</p>
           <h3 class="t">Close with a report that can be checked</h3>
-          <p class="kind">Fits best: <span>one line</span></p>
           <p class="r">End with a short report: what is not pushed, what is not deployed (not live yet), and for each finished step the command you ran and its result, one line each.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>With a report like that you see what is left without scrolling through the whole chat, and you can rerun any command to check what the agent claims.</p></div>
       </li>
       <li id="rule-5">
         <div class="what">
+          <p class="kind">One line</p>
           <h3 class="t">Name every open branch in the handoff note</h3>
-          <p class="kind">Fits best: <span>one line</span></p>
           <p class="r">A <span class="term" data-term="handoff">handoff note</span> names every open branch and what it is missing from main.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>The next session has not seen this conversation. Whatever the note leaves out, it has to dig up again on its own.</p></div>
       </li>
       <li id="rule-6">
         <div class="what">
+          <p class="kind">One line</p>
           <h3 class="t">Write down what you put off</h3>
-          <p class="kind">Fits best: <span>one line</span></p>
           <p class="r">Write every step you put off into a to-do file in the repository, in the same turn (one reply of the agent).</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>A step that exists only in a chat is out of sight once the chat is closed, and nobody reads an old chat to find it. A file in the repository is still there when the next session starts.</p></div>

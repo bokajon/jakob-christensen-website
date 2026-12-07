@@ -159,8 +159,7 @@
     }
 
     /* Content pass 2026-12-06: rule labels, boxes, prompts */
-    .rules .kind { margin: 0 0 .5rem; font-size: .875rem; color: var(--muted); }
-    .rules .kind b { margin-right: .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--learn); }
+    .rules .kind { margin: 0 0 .3rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--learn); }
     .rules .skill > b:first-child { margin-right: .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
     .box { margin: 1.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
     .box .bt { margin: 0 0 .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
@@ -382,8 +381,8 @@ html { scroll-behavior: smooth; }
     <ol class="rules" id="orders">
       <li id="rule-1">
         <div class="what">
+          <p class="kind">One line</p>
           <h3 class="t">Move long conversations to a fresh session</h3>
-          <p class="kind"><b>One line</b></p>
           <p class="r">When I tell you the context is large (about 150k tokens), or when a long task reaches a natural break, write a <span class="term" data-term="handoff">handoff file</span> and suggest continuing in a fresh session.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/fresh/">/fresh</a> skill notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener">/handoff</a> skill.</p>
         </div>
@@ -391,16 +390,16 @@ html { scroll-behavior: smooth; }
       </li>
       <li id="rule-2">
         <div class="what">
+          <p class="kind">One line</p>
           <h3 class="t">Keep long output out of the conversation</h3>
-          <p class="kind"><b>One line</b></p>
           <p class="r">Run targeted tests when your test runner supports it, and the project's full test and lint run before merging. Write long output to a log file and read only the relevant lines, not the whole file.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>Whatever the agent reads is sent again with every later request. For example, <code>vitest related --run &lt;files&gt;</code> runs only the tests that cover the changed files.</p></div>
       </li>
       <li id="rule-3">
         <div class="what">
+          <p class="kind">One line</p>
           <h3 class="t">Measure layouts, don't screenshot them</h3>
-          <p class="kind"><b>One line</b></p>
           <p class="r">When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/measure-ui/">/measure-ui</a> skill checks a page's layout with measured element sizes and positions instead of screenshots.</p>
         </div>
@@ -408,33 +407,33 @@ html { scroll-behavior: smooth; }
       </li>
       <li id="rule-4">
         <div class="what">
+          <p class="kind">Setting</p>
           <h3 class="t">Give helpers the cheapest model that works</h3>
-          <p class="kind"><b>Setting</b><code>CLAUDE_CODE_SUBAGENT_MODEL</code> sets the model helpers get when nothing else names one.</p>
           <p class="r">When you start a <span class="term" data-term="helper-agent">helper agent</span>, set its model explicitly and use the cheapest model that can do the job, escalating only when it cannot. For example Haiku (small) for search and reading, Sonnet (mid-size) at medium <span class="term" data-term="effort">effort</span> for building from a clear brief, the largest model for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/cheap-agents/">/cheap-agents</a> skill decides whether a helper is worth starting and picks the cheapest model that does its job.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Haiku, Sonnet and Opus are Claude models, from small to large. Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 11.9 % of my usage.</p></div>
+        <div class="why"><p class="lab">Why</p><p>The setting <code>CLAUDE_CODE_SUBAGENT_MODEL</code> sets the model helpers get when nothing else names one.</p><p>Haiku, Sonnet and Opus are Claude models, from small to large. Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 11.9 % of my usage.</p></div>
       </li>
       <li id="rule-5">
         <div class="what">
+          <p class="kind">One line</p>
           <h3 class="t">Search first, then call helpers</h3>
-          <p class="kind"><b>One line</b></p>
           <p class="r">Search yourself first. Start helpers only for what your search did not find, and have them report paths and line numbers.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>Every helper adds requests of its own on top of the main conversation's.</p></div>
       </li>
       <li id="rule-6">
         <div class="what">
+          <p class="kind">One line</p>
           <h3 class="t">Never wait in a loop</h3>
-          <p class="kind"><b>One line</b></p>
           <p class="r">Never poll (check again and again). Run long commands in the background, end your reply, and let the notification wake the session when the command finishes.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>Each time the agent checks whether a command is done, it sends a new request that carries the whole conversation. In my sessions this share was small: 0.6 % of my usage.</p></div>
       </li>
       <li id="rule-7">
         <div class="what">
+          <p class="kind">One line</p>
           <h3 class="t">One worktree per parallel session</h3>
-          <p class="kind"><b>One line</b></p>
           <p class="r">If you run several sessions on one repository at the same time, give each its own <span class="term" data-term="worktree">worktree</span> and branch (<code>claude --worktree &lt;name&gt;</code> in Claude Code), and merge one branch at a time into the main branch.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/lanes/">/lanes</a> skill gives each parallel session its own worktree and branch.</p>
         </div>
@@ -447,11 +446,11 @@ html { scroll-behavior: smooth; }
     <ol class="rules" id="habits">
       <li id="habit-1">
         <div class="what">
+          <p class="kind">Setting</p>
           <h3 class="t">Pick the model before you start</h3>
-          <p class="kind"><b>Setting</b><code>model</code> sets the model Claude Code starts with, <code>effortLevel</code> a default effort level.</p>
           <p class="r">Pick model and effort at the start of a session. A model switch mid-session loses the <span class="term" data-term="cache">cache</span>. An effort change does not on current models (see Claims checked).</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A new model cannot use the old model's cache, so the whole context is written into the cache again, and a write costs more than a read. Such requests were rare in my sessions: 0.5 % of usage.</p></div>
+        <div class="why"><p class="lab">Why</p><p>The setting <code>model</code> sets the model Claude Code starts with, and <code>effortLevel</code> sets a default effort level.</p><p>A new model cannot use the old model's cache, so the whole context is written into the cache again, and a write costs more than a read. Such requests were rare in my sessions: 0.5 % of usage.</p></div>
       </li>
       <li id="habit-2">
         <div class="what">
@@ -491,11 +490,11 @@ html { scroll-behavior: smooth; }
       </li>
       <li id="habit-7">
         <div class="what">
+          <p class="kind">Setting</p>
           <h3 class="t">Watch the cache hit rate</h3>
-          <p class="kind"><b>Setting</b>A status line script can show the cache live (see Check your own setup).</p>
           <p class="r">Check the <span class="term" data-term="cache-hit-rate">cache hit rate</span> with /usage (Claude Code v2.1.251 or later, main conversation only).</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A low rate means you pay the higher write price too often.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A status line script can show the cache hit rate live (see Check your own setup).</p><p>A low rate means you pay the higher write price too often.</p></div>
       </li>
     </ol>
 

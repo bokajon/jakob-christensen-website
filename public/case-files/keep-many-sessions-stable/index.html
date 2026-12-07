@@ -155,8 +155,7 @@
     .box p, .box ul { max-width: none; } .box .fine { margin: .8rem 0 0; }
     .box pre.prompt { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .875rem; margin: .6rem 0; }
     .box .btn.copy { font-size: .875rem; padding: .35rem .7rem; color: var(--accent); }
-    .rules .kind { margin: 0 0 .45rem; font-size: .875rem; color: var(--muted); }
-    .rules .kind span { display: inline-block; margin-right: .4rem; padding: .05rem .5rem; border: 1px solid color-mix(in srgb, var(--learn) 45%, var(--border)); border-radius: 999px; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--learn); }
+    .rules .kind { margin: 0 0 .3rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--learn); }
     .changelog { margin: 3rem 0 0; font-size: .875rem; color: var(--muted); max-width: none; }
     .changelog span + span::before { content: "·"; margin: 0 .6rem; }
     @media (min-width: 52rem) {
@@ -371,67 +370,67 @@ html { scroll-behavior: smooth; }
     <ol class="rules" id="orders">
       <li id="rule-1">
         <div class="what">
+          <p class="kind">Hook</p>
           <h3 class="t">Stop your dev servers after the merge</h3>
-          <p class="kind"><span>hook</span> a script after every merge</p>
           <p class="r">After a branch is merged, stop the dev servers that its worktree started, and no others.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A dev server is a node.exe process, and it keeps its memory until someone stops it, even after the branch it served is merged.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A hook runs a script after every merge, and that script stops the dev servers.</p><p>A dev server is a node.exe process, and it keeps its memory until someone stops it, even after the branch it served is merged.</p></div>
       </li>
       <li id="rule-2">
         <div class="what">
+          <p class="kind">Hook</p>
           <h3 class="t">Clean up leftovers at the start</h3>
-          <p class="kind"><span>hook</span> a script when a session starts</p>
           <p class="r">At the start of a session, look for dev servers and headless browsers that run from a folder which no longer exists, and stop only those.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A server whose folder is gone has nothing left to serve but still holds its memory, so stopping it disturbs no other session.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A hook runs a script when a session starts, and that script does the cleanup.</p><p>A server whose folder is gone has nothing left to serve but still holds its memory, so stopping it disturbs no other session.</p></div>
       </li>
       <li id="rule-3">
         <div class="what">
+          <p class="kind">Setting</p>
           <h3 class="t">Give each dev server a fixed port</h3>
-          <p class="kind"><span>setting</span> strictPort in the dev server config</p>
           <p class="r">Give each dev server a fixed port and make it fail instead of moving to another one (in Vite: <code>strictPort</code>).</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>Without a fixed port, a new server quietly starts on the next free port while the old one keeps running, and you may be looking at the old page without noticing.</p></div>
       </li>
       <li id="rule-4">
         <div class="what">
+          <p class="kind">Setting</p>
           <h3 class="t">Keep other sessions' folders out of the watcher</h3>
-          <p class="kind"><span>setting</span> watch ignore list in the dev server config</p>
           <p class="r">Keep the worktree folders of other sessions, and the <code>.claude</code> folder Claude Code keeps in your project, out of the dev server's <span class="term" data-term="file-watcher">file watcher</span> (in Vite: <code>server.watch.ignored</code>).</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>Every other session's worktree is a full copy of the project, so the watcher has far more files to follow, and none of them belong to the page the server shows.</p></div>
       </li>
       <li id="rule-5">
         <div class="what">
+          <p class="kind">Setting</p>
           <h3 class="t">Run tests in few, separate processes</h3>
-          <p class="kind"><span>setting</span> pool, worker count and environment in the test config</p>
           <p class="r">Run tests in separate processes (forks, Vitest's default) rather than threads, with only a few workers. Run tests that need no browser page (DOM) without a DOM environment.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>A test that never touches a page does not need a simulated one.</p><p>Fewer workers means fewer processes holding memory at once.</p></div>
       </li>
       <li id="rule-6">
         <div class="what">
+          <p class="kind">One line</p>
           <h3 class="t">Small commit, small test run</h3>
-          <p class="kind"><span>one line</span> which tests a small commit needs is a judgement</p>
           <p class="r">Let a small commit test only the files it touches (<code>vitest related --run</code>). Run the <span class="term" data-term="full-check">full check</span> when you integrate.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Integrating means merging a finished branch into main after the full check.</p><p>A full test run on every commit starts test workers far more often than needed, and when several sessions commit at the same time those runs stack up.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Which tests a small commit needs is a judgement, so this is one line in the agent rules and not a script.</p><p>Integrating means merging a finished branch into main after the full check.</p><p>A full test run on every commit starts test workers far more often than needed, and when several sessions commit at the same time those runs stack up.</p></div>
       </li>
       <li id="rule-7">
         <div class="what">
+          <p class="kind">Hook</p>
           <h3 class="t">One integration at a time</h3>
-          <p class="kind"><span>hook</span> a lock in the integration script</p>
           <p class="r">Allow one integration at a time and enforce it with a lock.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A lock makes a second integration wait until the first has finished.</p><p>A full check starts many processes at once, and two checks running at the same time need the memory for both.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A hook puts the lock into the integration script.</p><p>A lock makes a second integration wait until the first has finished.</p><p>A full check starts many processes at once, and two checks running at the same time need the memory for both.</p></div>
       </li>
       <li id="rule-8">
         <div class="what">
+          <p class="kind">One line</p>
           <h3 class="t">Retry a red check once with one worker</h3>
-          <p class="kind"><span>one line</span> the report to the human needs the agent</p>
           <p class="r">If a check fails under load, repeat it once with a single worker. If it fails again, the failure counts. If the retry passes, put it into the report as a possible concurrency problem.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Under load a test can fail on timing alone, for example when it runs out of time because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code itself.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Only the agent can put the possible concurrency problem into the report to the human, so this is one line in the agent rules.</p><p>Under load a test can fail on timing alone, for example when it runs out of time because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code itself.</p></div>
       </li>
     </ol>
 
