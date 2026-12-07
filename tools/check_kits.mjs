@@ -9,11 +9,11 @@ import { inflateRawSync } from 'node:zlib';
 
 const root = join(import.meta.dirname, '..');
 const home = readFileSync(join(root, 'public', 'index.html'), 'utf8');
-const EXEMPT = { 'chop-shop': 'needs Blender, fits no work-day toolkit', 'sprite-shop': 'needs Blender, goes with chop-shop and media-review, a 3D Toolkit is not decided yet (Jakob, 2026-12-07)', 'cleanup-crew': 'is itself a bundle of the Cleaners', 'attic': 'inside /cleanup-crew, which Clear Desk lists (Jakob, 2026-12-07)', 'tidy-sessions': 'inside /cleanup-crew, which Clear Desk lists (Jakob, 2026-12-07)', 'tidy-worktrees': 'inside /cleanup-crew, which Clear Desk lists (Jakob, 2026-12-07)' };
+const EXEMPT = { 'cleanup-crew': 'is itself a bundle of the Cleaners', 'attic': 'inside /cleanup-crew, which Clear Desk lists (Jakob, 2026-12-07)', 'tidy-sessions': 'inside /cleanup-crew, which Clear Desk lists (Jakob, 2026-12-07)', 'tidy-worktrees': 'inside /cleanup-crew, which Clear Desk lists (Jakob, 2026-12-07)' };
 
 const cards = [...home.matchAll(/<details id="s-([a-z0-9-]+)">/g)].map((m) => m[1]);
 const kits = new Map();
-for (const m of home.matchAll(/<div class="kit-panel" id="kit-([a-z-]+)"[\s\S]*?<ul class="kit-members">([\s\S]*?)<\/ul>/g)) {
+for (const m of home.matchAll(/<div class="kit-panel" id="kit-([a-z0-9-]+)"[\s\S]*?<ul class="kit-members">([\s\S]*?)<\/ul>/g)) {
   kits.set(m[1], [...m[2].matchAll(/data-skill="([a-z0-9-]+)"/g)].map((x) => x[1]));
 }
 const inKit = new Set([...kits.values()].flat());
@@ -35,13 +35,13 @@ const names = (zip) => {
 };
 const zips = new Set(readdirSync(join(root, 'public', 'agent-skills')).filter((f) => f.startsWith('kit-') && f.endsWith('.zip')));
 for (const [id, members] of kits) {
-  const z = home.match(new RegExp('id="kit-' + id + '"[\\s\\S]*?href="agent-skills/(kit-[a-z-]+\\.zip)"'));
+  const z = home.match(new RegExp('id="kit-' + id + '"[\\s\\S]*?href="agent-skills/(kit-[a-z0-9-]+\\.zip)"'));
   if (!z || !zips.has(z[1])) { fails.push(`kit ${id}: ZIP not found`); continue; }
   const have = names(join(root, 'public', 'agent-skills', z[1]));
   for (const s of members) if (!have.has(s)) fails.push(`${z[1]} lacks /${s}`);
 }
 // The "Toolkit ZIP · N" button count must equal the number of skills (top folders) in that kit ZIP.
-for (const m of home.matchAll(/href="agent-skills\/(kit-[a-z-]+\.zip)"[^\n]*?Toolkit ZIP · (\d+)/g)) {
+for (const m of home.matchAll(/href="agent-skills\/(kit-[a-z0-9-]+\.zip)"[^\n]*?Toolkit ZIP · (\d+)/g)) {
   if (!zips.has(m[1])) continue;
   const n = names(join(root, 'public', 'agent-skills', m[1])).size;
   if (n !== Number(m[2])) fails.push(`${m[1]}: button says "Toolkit ZIP · ${m[2]}" but the ZIP holds ${n} skills`);

@@ -70,9 +70,9 @@ for (const n of names) {
   for (const f of listFiles(path.join(srcRoot, n))) exp.set(`plugins/${n}/skills/${n}/${f}`, fs.readFileSync(path.join(srcRoot, n, f)));
 }
 // Problem-first groups. Members come from the Toolkits of public/index.html (same data as tools/check_kits.mjs),
-// the headings and problem texts are written here per Toolkit id. chop-shop is in no Toolkit (see check_kits.mjs EXEMPT), so it has its own group.
+// the headings and problem texts are written here per Toolkit id. /media-review sits in Evidence and in the 3D Toolkit, the README lists it once, under the first group that holds it.
 const kitMembers = new Map();
-for (const m of home.matchAll(/<div class="kit-panel" id="kit-([a-z-]+)"[\s\S]*?<ul class="kit-members">([\s\S]*?)<\/ul>/g)) {
+for (const m of home.matchAll(/<div class="kit-panel" id="kit-([a-z0-9-]+)"[\s\S]*?<ul class="kit-members">([\s\S]*?)<\/ul>/g)) {
   if (!kitMembers.has(m[1])) kitMembers.set(m[1], [...m[2].matchAll(/data-skill="([a-z0-9-]+)"/g)].map((x) => x[1]));
 }
 const groupText = [
@@ -86,18 +86,17 @@ const groupText = [
     "Forgotten commits, unpushed branches and half-done follow-ups hide behind a chat that looks complete. These skills check the state and hand the rest over to a fresh session."],
   ["storage", "Old sessions, worktrees and files pile up and eat your disk",
     "Every finished chat and every merged copy of a project stays behind until someone cleans up. These skills archive, remove and free space without touching work that is still open."],
-  ["blender", "You have a 3D model from a generator and need it split into parts that move",
-    "An AI generated model is usually one single mesh. This skill cuts it into named parts with pivots and exports it for your engine."],
+  ["3d", "You have a 3D model from a generator and need it split into parts, turned into sprites or checked",
+    "An AI generated model is usually one single mesh. These skills cut it into named parts with pivots, bake it into pixel sprites for a 2D game and check the result before you spend more on it."],
 ];
 const kitFor = new Map(kitMembers);
 // attic, tidy-sessions and tidy-worktrees are no longer chips of the Clear Desk Toolkit (they sit inside /cleanup-crew, Jakob 2026-12-07), but the README still lists them with the other clean-up skills.
 const insideCrew = ["attic", "tidy-sessions", "tidy-worktrees"];
 kitFor.set("storage", kitMembers.get("storage").flatMap((n) => (n === "cleanup-crew" ? [n, ...insideCrew] : [n])));
-kitFor.set("blender", names.filter((n) => !kitFor.get("storage").includes(n) && ![...kitMembers.values()].some((l) => l.includes(n))));
 for (const id of kitMembers.keys()) if (!groupText.some((g) => g[0] === id)) throw new Error(`Toolkit "${id}" has no problem text in build_marketplace.mjs`);
 const placed = [];
 const groups = groupText.map(([id, title, text]) => {
-  const list = (kitFor.get(id) || []).filter((n) => names.includes(n));
+  const list = (kitFor.get(id) || []).filter((n) => names.includes(n) && !placed.includes(n));
   placed.push(...list);
   const lines = list.map((n) => `- [\`${n}\`](${ORIGIN}/skills/${n}/) - ${cards.get(n)}`).join("\n");
   return list.length ? `### ${title}\n\n${text}\n\n${lines}` : "";
