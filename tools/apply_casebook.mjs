@@ -10,7 +10,7 @@ import { decorateHome, decoratePage } from "./casebook.mjs";
 
 const root = process.cwd();
 const CHECK = process.argv.includes("--check");
-const slugs = ["a-study-in-tokens", "rules-for-faster-sessions", "finish-sessions-cleanly", "keep-many-sessions-stable", "the-adventure-of-the-empty-context", "run-claude-code-and-codex-side-by-side"];
+const slugs = ["a-study-in-tokens", "rules-for-faster-sessions", "finish-sessions-cleanly", "keep-many-sessions-stable", "the-adventure-of-the-empty-context", "run-claude-code-and-codex-side-by-side", "keep-an-agent-from-stopping-too-early"];
 const read = (f) => fs.readFileSync(f, "utf8");
 const homeFile = path.join(root, "public", "index.html");
 const homeRaw = read(homeFile);
