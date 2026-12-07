@@ -34,22 +34,23 @@
     "script": "A script is a short program that does one fixed job when it is started. It is like a note with the steps of a routine task, only that the computer follows the steps: rename these files, run these checks, copy that folder. It is usually a single plain text file, and an [[agent]] can write one or start one for you."
   }/*TERMS-END*/;
 
-  var OPEN_MS = 400, NEST_OPEN_MS = 250, CLOSE_MS = 200, NEST_CLOSE_MS = 400, GAP = 8, EDGE = 8, SLACK = 14;
+  var OPEN_MS = 400, NEST_OPEN_MS = 250, CLOSE_MS = 200, NEST_CLOSE_MS = 400, GAP = 8, EDGE = 8, SLACK = 14, FADE_MS = 180, RAISE_MS = 500, MAX_OPEN = 30; /* MAX_OPEN: most cards open at once (Jakob, 2026-12-07: first 15, then "oder auf 30"). RAISE_MS: resting on an older card this long closes the cards above it */
 
   var css = document.createElement("style");
   css.textContent =
     ".term { text-decoration: underline dotted var(--learn, #7fb9cc); text-decoration-thickness: 1px; text-underline-offset: .22em; cursor: help; border-radius: .15rem; }" +
     ".term:hover, .term.on { text-decoration-color: var(--fg); }" +
     ".term:focus-visible { outline: 1px solid var(--learn, #7fb9cc); outline-offset: 2px; }" +
-    ".term-tip { position: absolute; z-index: 50; left: 0; top: 0; width: max-content; max-width: min(22rem, calc(100vw - " + (2 * EDGE) + "px)); padding: .55rem .75rem; background: #262321; color: var(--soft); border: 1px solid #3d3936; border-top: 2px solid var(--learn, #7fb9cc); border-radius: .5rem; box-shadow: 0 .4rem 1.2rem rgba(0,0,0,.5); font-family: \"Figtree\", system-ui, -apple-system, \"Segoe UI\", sans-serif; font-size: .9rem; font-weight: 400; font-style: normal; line-height: 1.45; letter-spacing: 0; text-transform: none; text-align: left; text-wrap: wrap; visibility: hidden; }" +
-    ".term-tip.show { visibility: visible; }" +
+    ".term-tip { position: absolute; z-index: 50; left: 0; top: 0; width: max-content; max-width: min(22rem, calc(100vw - " + (2 * EDGE) + "px)); padding: .55rem .75rem; background: #262321; color: var(--soft); border: 1px solid #3d3936; border-top: 2px solid var(--learn, #7fb9cc); border-radius: .5rem; box-shadow: 0 .4rem 1.2rem rgba(0,0,0,.5); font-family: \"Figtree\", system-ui, -apple-system, \"Segoe UI\", sans-serif; font-size: .9rem; font-weight: 400; font-style: normal; line-height: 1.45; letter-spacing: 0; text-transform: none; text-align: left; text-wrap: wrap; visibility: hidden; opacity: 0; pointer-events: none; transition: opacity " + FADE_MS + "ms ease, visibility 0s linear " + FADE_MS + "ms; }" +
+    ".term-tip.show { visibility: visible; opacity: 1; pointer-events: auto; transition-delay: 0s; }" + /* cards glide in and out instead of popping (Jakob, 2026-12-07) */
+    "@media (prefers-reduced-motion: reduce) { .term-tip { transition: none; } }" +
     ".term-tip::before { content: \"\"; position: absolute; inset: -" + SLACK + "px var(--slr, " + SLACK + "px) -" + SLACK + "px var(--sll, " + SLACK + "px); z-index: -1; }" + /* invisible margin: the pointer may stray a little outside the card, but never past the window edge (place() sets --sll and --slr), or the page would scroll sideways */
     "@media print { .term { text-decoration: none; } .term-tip { display: none; } }";
   document.head.appendChild(css);
 
   /* The open tooltips form a stack: stack[0] hangs under a term of the page, stack[n] under a term inside stack[n-1].
      A term has a level: 0 on the page, n + 1 inside card n. Its card replaces whatever stack[level] and above held. */
-  var stack = [], openTimer = 0, closeTimer = 0, uid = 0;
+  var stack = [], openTimer = 0, closeTimer = 0, raiseTimer = 0, uid = 0;
 
   function keyOf(el) { return el.getAttribute("data-term"); }
 
@@ -97,15 +98,22 @@
       var c = stack.pop();
       c.anchor.classList.remove("on");
       c.anchor.removeAttribute("aria-describedby");
-      c.card.parentNode && c.card.parentNode.removeChild(c.card);
+      fadeOut(c.card);
     }
   }
 
-  function cancel() { clearTimeout(openTimer); clearTimeout(closeTimer); }
+  /* fades a card out, then removes it */
+  function fadeOut(card) {
+    card.classList.remove("show");
+    setTimeout(function () { card.parentNode && card.parentNode.removeChild(card); }, FADE_MS + 40);
+  }
+
+  function cancel() { clearTimeout(openTimer); clearTimeout(closeTimer); clearTimeout(raiseTimer); }
 
   function show(el, level, pin) {
     cancel();
     truncate(level);
+    if (level >= MAX_OPEN) return;
     var key = keyOf(el), card = document.createElement("div");
     card.className = "term-tip";
     card.id = "term-tip-" + (++uid);
@@ -113,8 +121,15 @@
     fill(card, key, level);
     document.body.appendChild(card);
     var entry = { key: key, anchor: el, card: card, pinned: !!pin, shownAt: Date.now() };
-    card.addEventListener("pointerenter", function () { cancel(); });
-    card.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") leave(e.relatedTarget); });
+    card.addEventListener("pointerenter", function (e) {
+      cancel();
+      if (e.pointerType !== "mouse") return;
+      /* resting on an older card brings it back to the top: the cards above it fade away */
+      var idx = -1;
+      for (var i = 0; i < stack.length; i++) if (stack[i].card === card) idx = i;
+      if (idx >= 0 && idx < stack.length - 1) raiseTimer = setTimeout(function () { truncate(idx + 1); }, RAISE_MS);
+    });
+    card.addEventListener("pointerleave", function (e) { clearTimeout(raiseTimer); if (e.pointerType === "mouse") leave(e.relatedTarget); });
     card.addEventListener("click", function (e) { e.stopPropagation(); });
     stack.push(entry);
     el.classList.add("on");
