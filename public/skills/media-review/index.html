@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>/media-review - skill for coding agents | Jakob Christensen</title>
-  <meta name="description" content="Checks generated images, audio and video against your brief. A free skill for coding agents by Jakob Christensen.">
+  <meta name="description" content="Checks generated images, audio, video and 3D models against your brief. A free skill for coding agents by Jakob Christensen.">
   <link rel="canonical" href="https://jakobchristensen.com/skills/media-review/">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121110">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://jakobchristensen.com/skills/media-review/">
   <meta property="og:title" content="/media-review - skill for coding agents | Jakob Christensen">
-  <meta property="og:description" content="Checks generated images, audio and video against your brief. A free skill for coding agents by Jakob Christensen.">
+  <meta property="og:description" content="Checks generated images, audio, video and 3D models against your brief. A free skill for coding agents by Jakob Christensen.">
   <meta property="og:image" content="https://jakobchristensen.com/og/skills-media-review-05de0f1e.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/media-review","description":"Checks generated images, audio and video against your brief","url":"https://jakobchristensen.com/skills/media-review/","codeRepository":"https://jakobchristensen.com/agent-skills/media-review/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/media-review","description":"Checks generated images, audio, video and 3D models against your brief","url":"https://jakobchristensen.com/skills/media-review/","codeRepository":"https://jakobchristensen.com/agent-skills/media-review/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; }
     * { box-sizing: border-box; }
@@ -224,18 +224,18 @@ html { scroll-behavior: smooth; }
   <main class="page-card">
     <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
     <h1>/media-review</h1>
-    <p class="sum">Checks generated images, audio and video against your brief</p>
+    <p class="sum">Checks generated images, audio, video and 3D models against your brief</p>
     <p>A good prompt does not guarantee a good result, and a generated image, voice or clip can look right at first glance and still miss what you asked for.</p>
-    <p><strong>This skill checks images, audio and video that another model made against your requirements, measures the actual files, and tells you up front which parts only your eyes or ears can judge.</strong></p>
+    <p><strong>This skill checks images, audio, video and 3D models that another model made against your requirements, measures the actual files, and tells you up front which parts only your eyes or ears can judge.</strong></p>
     <p>Before a run that costs money per image, second or call, it tells you the cost, waits for your yes and starts with one small sample. A run that costs nothing per result, even a slow one, generates that sample at once and waits for your yes before the rest. Every failed file is named with the requirement it missed.</p>
-    <p>The image check needs Python. Start it with <code>/media-review</code>, or ask whether a generated result is good enough. To install it, unzip it into the folder where your agent keeps its skills.</p>
+    <p>The image check needs Python, the 3D model check also needs Blender (without it every 3D check says NOT MEASURED). Start it with <code>/media-review</code>, or ask whether a generated result is good enough. To install it, unzip it into the folder where your agent keeps its skills.</p>
     <p class="dl">
       <a class="btn" href="/agent-skills/media-review.zip" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download ZIP</a>
       <a href="/agent-skills/media-review/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/media-review/skills/media-review">GitHub Source</a>
     </p>
     <h2>When the agent uses it</h2>
-    <p>Check media made by another model (images, music, voices, video) against the requirement before the user sees it or before more money is spent on it. Turns the requirement into measurable checks, runs them on the actual result and not on the prompt, and says up front which requirements cannot be measured. Use when generating or receiving generated media, running a batch of generations, or being asked whether a generated result is good enough. Not for taste-only critique.</p>
+    <p>Check media made by another model (images, music, voices, video, 3D models) against the requirement before the user sees it or before more money is spent on it. Turns the requirement into measurable checks, runs them on the actual result and not on the prompt, and says up front which requirements cannot be measured. Use when generating or receiving generated media, running a batch of generations, or being asked whether a generated result is good enough. Not for taste-only critique.</p>
     <h2>Install</h2>
     <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex, copy the unzipped skill folder into <code>~/.agents/skills</code> instead (the folder the Codex documentation names for personal skills) and restart Codex if the skill does not show up.</p>
     <nav class="more-skills" aria-label="More skills">
@@ -348,7 +348,7 @@ html { scroll-behavior: smooth; }
             </li>
             <li>
               <a class="skill-head case-link" href="/case-files/keep-an-agent-from-stopping-too-early/">
-                <h4><span class="case-no">Case #009</span> The Early Stop</h4>
+                <h4><span class="case-no">Case #009</span> The Adventure of Silver Blaze</h4>
                 <span class="skill-sum">4 Rules + 3 Habits to keep an agent from stopping too early</span>
               </a>
             </li>
