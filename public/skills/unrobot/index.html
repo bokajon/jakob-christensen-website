@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>/unrobot - skill for coding agents | Jakob Christensen</title>
-  <meta name="description" content="Makes a text read as if a person wrote it (WIP). A free skill for coding agents by Jakob Christensen.">
+  <meta name="description" content="Makes a text read as if a person wrote it. A free skill for coding agents by Jakob Christensen.">
   <link rel="canonical" href="https://jakobchristensen.com/skills/unrobot/">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121110">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://jakobchristensen.com/skills/unrobot/">
   <meta property="og:title" content="/unrobot - skill for coding agents | Jakob Christensen">
-  <meta property="og:description" content="Makes a text read as if a person wrote it (WIP). A free skill for coding agents by Jakob Christensen.">
+  <meta property="og:description" content="Makes a text read as if a person wrote it. A free skill for coding agents by Jakob Christensen.">
   <meta property="og:image" content="https://jakobchristensen.com/og/skills-unrobot-91b5a249.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/unrobot","description":"Makes a text read as if a person wrote it (WIP)","url":"https://jakobchristensen.com/skills/unrobot/","codeRepository":"https://jakobchristensen.com/agent-skills/unrobot/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/unrobot","description":"Makes a text read as if a person wrote it","url":"https://jakobchristensen.com/skills/unrobot/","codeRepository":"https://jakobchristensen.com/agent-skills/unrobot/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; }
     * { box-sizing: border-box; }
@@ -30,6 +30,7 @@
     a { color: var(--accent); }
     .crumb { color: var(--muted); font-size: .9rem; margin:0 0 1.5rem; }
     h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); margin:0 0 .25rem; letter-spacing:-.02em; }
+    h1 .wip { font-size: .5em; font-weight: 400; letter-spacing: 0; color: var(--muted); }
     h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
     .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
     .case { margin: -0.75rem 0 1.5rem; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
@@ -218,8 +219,8 @@ html { scroll-behavior: smooth; }
   <div class="shell"><div class="layout-nav">
   <main class="page-card">
     <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
-    <h1>/unrobot</h1>
-    <p class="sum">Makes a text read as if a person wrote it (WIP)</p>
+    <h1>/unrobot <span class="wip">(WIP)</span></h1>
+    <p class="sum">Makes a text read as if a person wrote it</p>
     <p>Machine-written text gives itself away: grand closing lines, inflated claims of importance, brochure tone and em dashes. Readers notice these marks quickly and stop trusting the text.</p>
     <p><strong>This skill finds those marks in a text, a file, a folder or a whole site and rewrites the passages so they read as if a person who knows the subject wrote them.</strong></p>
     <p>It builds on the Wikipedia article "Signs of AI writing" and leaves wording you fixed on purpose alone. Its scanner needs Python 3 and reads English only.</p>

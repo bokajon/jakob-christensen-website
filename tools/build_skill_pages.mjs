@@ -35,16 +35,16 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 const unesc = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 const strip = (s) => unesc(s.replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
 
-const cardRe = /<li>\s*<details(?: id="[^"]*")?>\s*<summary class="skill-head">\s*<h4>(?:<span class="fav [^>]*><\/span>)?\/([a-z0-9-]+)<\/h4>\s*<a class="download" href="([^"]+)"[\s\S]*?<span class="skill-sum">([\s\S]*?)<\/span>\s*<\/summary>([\s\S]*?)<\/details>\s*<\/li>/g;
+const cardRe = /<li>\s*<details(?: id="[^"]*")?>\s*<summary class="skill-head">\s*<h4>(?:<span class="fav [^>]*><\/span>)?\/([a-z0-9-]+)( <span class="wip">\(WIP\)<\/span>)?<\/h4>\s*<a class="download" href="([^"]+)"[\s\S]*?<span class="skill-sum">([\s\S]*?)<\/span>\s*<\/summary>([\s\S]*?)<\/details>\s*<\/li>/g;
 const skills = [];
 let m;
 while ((m = cardRe.exec(home))) {
-  const [, name, dl, sum, body] = m;
+  const [, name, wipTag, dl, sum, body] = m;
   const descs = [...body.matchAll(/<p class="skill-desc">(?!<a href="skills\/)([\s\S]*?)<\/p>(<ol class="crew-run">[\s\S]*?<\/ol>)?/g)].map((x) => {
     const run = x[2] ? [...x[2].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((l) => l[1]).join(" &rarr; ") : "";
     return (x[1].trim() + (run ? " " + run : "")).trim();
   });
-  skills.push({ name, dl, sum: strip(sum.replace(/<span class="crew-pill">[^<]*<\/span>/, "")), descs });
+  skills.push({ name, wip: !!wipTag, dl, sum: strip(sum.replace(/<span class="crew-pill">[^<]*<\/span>/, "")), descs });
 }
 if (!skills.length) throw new Error("no skill cards found");
 
@@ -136,7 +136,7 @@ ${navCss}
   <div class="shell"><div class="layout-nav">
   <main>
     <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
-    <h1>/${esc(s.name)}</h1>
+    <h1>/${esc(s.name)}${s.wip ? ' <span class="wip">(WIP)</span>' : ""}</h1>
     <p class="sum">${esc(s.sum)}</p>${assigned(s.name) ? "\n    " + assigned(s.name) : ""}
     ${pageText(s).join("\n    ")}
     <p class="dl">
@@ -151,7 +151,7 @@ ${navCss}
     <nav class="more-skills" aria-label="More skills">
     <h2>More skills</h2>
     <ul class="more">
-${skills.filter((o) => o.name !== s.name).map((o) => `      <li><a href="/skills/${o.name}/">/${o.name}</a> - ${esc(o.sum)}</li>`).join("\n")}
+${skills.filter((o) => o.name !== s.name).map((o) => `      <li><a href="/skills/${o.name}/">/${o.name}</a>${o.wip ? " (WIP)" : ""} - ${esc(o.sum)}</li>`).join("\n")}
     </ul>
     </nav>
   </main>
@@ -168,7 +168,7 @@ let added = 0;
 for (const s of skills) {
   if (home.includes(`href="skills/${s.name}/"`)) continue;
   const link = `<p class="skill-desc skill-more"><a href="skills/${s.name}/" aria-label="Open the page for /${s.name}">Full page →</a></p>`;
-  const re = new RegExp(`(<h4>(?:<span class="fav [^>]*></span>)?/${s.name}</h4>[\\s\\S]*?)(\\s*</details>)`);
+  const re = new RegExp(`(<h4>(?:<span class="fav [^>]*></span>)?/${s.name}(?: <span class="wip">\\(WIP\\)</span>)?</h4>[\\s\\S]*?)(\\s*</details>)`);
   home = home.replace(re, (_, a, b) => `${a}\n              ${link}${b}`);
   added++;
 }
@@ -187,7 +187,7 @@ out(
 out(
   path.join(pub, "llms.txt"),
   `# Jakob Christensen\n\n> Tools, toys and tinkering: free skills for coding agents, teaching tools for visual effects, and a game in the making.\n\n## Agent skills\n\n` +
-    skills.map((s) => `- [/${s.name}](${ORIGIN}/skills/${s.name}/): ${s.sum}`).join("\n") +
+    skills.map((s) => `- [/${s.name}](${ORIGIN}/skills/${s.name}/)${s.wip ? " (WIP)" : ""}: ${s.sum}`).join("\n") +
     `\n\n## Cases\n\n` +
     CASES.map((c) => `- [Case #${c.no}: ${c.title}](${ORIGIN}/case-files/${c.slug}/): ${c.sum}`).join("\n") +
     `\n\n## Optional\n\n- [Home](${ORIGIN}/): overview of all projects\n`

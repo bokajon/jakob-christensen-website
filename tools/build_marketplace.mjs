@@ -21,9 +21,9 @@ const strip = (s) => unesc(s.replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim(
 const json = (o) => Buffer.from(JSON.stringify(o, null, 2) + "\n");
 
 const home = fs.readFileSync(path.join(root, "public", "index.html"), "utf8");
-const cardRe = /<li>\s*<details(?: id="[^"]*")?>\s*<summary class="skill-head">\s*<h4>(?:<span class="fav [^>]*><\/span>)?\/([a-z0-9-]+)<\/h4>\s*<a class="download" href="([^"]+)"[\s\S]*?<span class="skill-sum">([\s\S]*?)<\/span>\s*<\/summary>/g;
+const cardRe = /<li>\s*<details(?: id="[^"]*")?>\s*<summary class="skill-head">\s*<h4>(?:<span class="fav [^>]*><\/span>)?\/([a-z0-9-]+)( <span class="wip">\(WIP\)<\/span>)?<\/h4>\s*<a class="download" href="([^"]+)"[\s\S]*?<span class="skill-sum">([\s\S]*?)<\/span>\s*<\/summary>/g;
 const cards = new Map();
-for (let m; (m = cardRe.exec(home)); ) cards.set(m[1], strip(m[3].replace(/<span class="crew-pill">[^<]*<\/span>/, "")));
+for (let m; (m = cardRe.exec(home)); ) cards.set(m[1], strip(m[4].replace(/<span class="crew-pill">[^<]*<\/span>/, "")) + (m[2] ? " (WIP)" : ""));
 
 const srcRoot = path.join(root, "public", "agent-skills");
 const names = [...cards.keys()].filter((n) => fs.existsSync(path.join(srcRoot, n, "SKILL.md"))).sort();
