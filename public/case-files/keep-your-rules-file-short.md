@@ -10,29 +10,29 @@ A rules file that only grows costs me on every request, because the agent reads 
 
 Rule of thumb: **A trim without a size limit only buys you a few days.** Keep each rule short, move its history into a second file, and decide in advance at what size you trim again.
 
-### Size of my global rules file in KB, 7 November to 7 December
+### Size of my global rules file in tokens, 7 November to 7 December
 
-- 7 Nov: 8.3
-- 13 Nov: 11.8
-- 29 Nov, before the first trim: 29
-- 29 Nov, after the trim: 21.5
-- 2 Dec: 26.5
-- 3 Dec, before the second trim: 29.7
-- 6 Dec, before the third trim: 27.6
-- 7 Dec: 28
+- 7 Nov: 2,673 tokens (8.3 KB)
+- 13 Nov: 3,826 tokens (11.8 KB)
+- 29 Nov, before the first trim: 9,437 tokens (29.0 KB)
+- 29 Nov, after the trim: 7,207 tokens (21.5 KB)
+- 2 Dec: 8,812 tokens (26.5 KB)
+- 3 Dec, before the second trim: 9,820 tokens (29.7 KB)
+- 6 Dec, before the third trim: 9,175 tokens (27.6 KB)
+- 7 Dec: 9,221 tokens (28.0 KB)
 
-Sizes in kilobytes, read from saved copies of the file and from the times an agent wrote the whole file. The sizes right after the second and third trim were not saved. How this was measured is at the end of the page.
+Tokens were counted with Claude Sonnet 5, and the size in kilobytes is in brackets. Other models count differently, and Codex does too. The text comes from saved copies of the file and from the times an agent wrote the whole file. The sizes right after the second and third trim were not saved. How this was measured is at the end of the page.
 
-### Size of the rules file of this website in KB, 23 November to 7 December
+### Size of the rules file of this website in tokens, 23 November to 7 December
 
-- 23 Nov: 0.5
-- 28 Nov: 2.3
-- 1 Dec: 3.8
-- 3 Dec: 6.8
-- 6 Dec: 13.1
-- 7 Dec: 14.1
+- 23 Nov: 207 tokens (0.5 KB)
+- 28 Nov: 831 tokens (2.3 KB)
+- 1 Dec: 1,336 tokens (3.8 KB)
+- 3 Dec: 2,355 tokens (6.8 KB)
+- 6 Dec: 4,694 tokens (13.1 KB)
+- 7 Dec: 5,062 tokens (14.1 KB)
 
-Read from the version history of the file, last state of each day. It had 43 changes in these two weeks and one of them made it smaller, by 0.4 KB.
+Tokens counted the same way, from the version history of the file, last state of each day. It had 43 changes in these two weeks and one of them made it smaller, by 0.4 KB.
 
 
 
@@ -56,7 +56,7 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    Why: After the first trim the file went from 21.5 KB to 29.7 KB in four days. Each of my three trims started when the file was already above 27 KB, so a size written down in advance would have caught the second and third one earlier.
 
-Every line in a rules file is read on every request. The four rules above are 826 characters, which is about 207 tokens. My own file is 28.0 KB, which is roughly 7,000 tokens at the start of each session.
+Every line in a rules file is read on every request. The four rules above are 826 characters. Claude Sonnet 5 counts them as 238 tokens. My own file is 28.0 KB, which is 9,221 tokens at the start of each session.
 
 ## Habits for you (an agent cannot do these)
 
@@ -107,7 +107,7 @@ I scanned 2,941 transcripts for every write and edit of the global file and foun
 
 - Only four moments have an exact date, and the other sizes come from copies saved before a trim. The sizes right after the second and third trim were not saved, so I cannot say how much each of them removed.
 - The 29.0 KB before the first trim is the saved long form, which has its headings one level deeper, so it is a few bytes off.
-- Sizes are in bytes, and the token figure divides by four, which is an estimate.
+- Tokens are the model's own count, made with Claude Code on Claude Sonnet 5, minus a fixed baseline for the empty request, and each file was counted twice. Kilobytes are the size in bytes divided by 1,000. Other models, Codex included, give other counts.
 - I did not measure whether the agents followed the rules better or worse after a trim.
 - One person, one machine.
 
