@@ -30,11 +30,11 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    Why: While the agent waits for a foreground command to finish, it cannot move on to its next step, and a long command can hold it up for minutes.
 
-3. **No go-ahead questions for routine steps.** Do not ask for a go-ahead on routine steps (a commit of your own work, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.
+3. **No go-ahead questions for routine steps.** Do not ask for a go-ahead on routine steps (a commit of your own work where committing is allowed, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.
 
    Why: Every question that blocks further work stops the session until I answer, even when the answer is a plain "yes".
 
-4. **Give new scripts a time limit.** Give a new script that runs over a large folder tree a time limit, or run it in the background with progress lines.
+4. **Give new scripts a time limit.** Give a new script that runs over a large folder tree a time limit built into the script or your tool's timeout setting, or run it in the background with progress lines and stop it if the lines stop coming.
 
    Why: I cannot know in advance how long a new script takes on a large folder tree. Without a time limit or progress lines, a script that hangs looks just like one that is working slowly.
 
@@ -48,7 +48,7 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 ## Habits for you (an agent cannot do these)
 
-1. **Bundle decisions into one question.** Have the agent put several decisions into one question.
+1. **Bundle decisions into one question.** Have the agent put independent decisions into one question, and keep decisions apart when the answer to one changes the next.
 
    Why: A question that waits for you stops the session. My reply time was about half of all session time, so every question that can be avoided or bundled saves a wait.
 
@@ -58,7 +58,7 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    Why: Each follow-up question stops the agent until you have answered, so a brief that settles the open points up front saves those waits.
 
-3. **Batch small requests.** Collect small requests and send them as one batch, and run the full check once per batch, not after every change.
+3. **Batch small requests.** Collect related small requests and send them as one batch. The agent runs the related tests as it goes and the full check once, when the batch is ready to merge, not after every change.
 
    Why: The full check runs everything, however small the change, so running it after every tiny change adds that wait every time.
 
@@ -74,7 +74,7 @@ I tested this prompt on 2026-12-06 in a scratch project. The result is under Cla
 
 ## What these rules cost
 
-Every line in a rule file is read on every request, and Anthropic's best practices page says the file works best short. The six rules above are 1,438 characters, which is about 360 tokens. All 27 rules of the four cases together come to about 1,580 tokens by the same count.
+Every line in a rule file is read on every request, and Anthropic's best practices page says the file works best short. The six rules above are 1,556 characters, which is about 390 tokens. All 27 rules of the four cases together come to about 1,650 tokens by the same count.
 
 You may already have rules of your own, and some may overlap or disagree. Give your agent this before you paste anything, followed by the rules from the download button above:
 
