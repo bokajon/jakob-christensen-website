@@ -152,15 +152,14 @@
     .rules .why { grid-column: 2; margin: .9rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--learn); font-size: .875rem; color: var(--muted); }
     .rules .why p { margin: 0; }
     .rules .why .lab { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--learn); margin-bottom: .2rem; }
-    .selftest { margin: 1.75rem 0 0; }
-    .selftest pre, .costbox pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: .6rem 0 .5rem; font-family: inherit; font-size: .875rem; max-width: none; }
-    .selftest .btn, .costbox .btn { font-size: .875rem; padding: .35rem .7rem; color: var(--accent); }
-    .selftest p, .costbox p { max-width: none; }
-    .costbox { margin: 1rem 0 1.5rem; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
-    .costbox .figt { margin-bottom: .4rem; }
-    .costbox p { margin: .4rem 0; font-size: .875rem; color: var(--soft); }
-    .rules .kind { margin: 0 0 .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-    .rules .kind span { color: var(--learn); }
+    .box { margin: 2.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+    .box h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
+    .box p, .box ul { max-width: none; margin: .5rem 0 0; }
+    .box ul { padding-left: 1.2rem; } .box li + li { margin-top: .4rem; }
+    .box pre { white-space: pre-wrap; margin: .75rem 0 .25rem; font-size: .875rem; background: var(--bg); }
+    .box .fine { margin: .5rem 0 0; }
+    .box .btn.copy { font-size: .875rem; padding: .35rem .7rem; color: var(--accent); margin: .5rem 0 0; }
+    .rules .kind { margin: 0 0 .3rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--learn); }
     .changelog { margin: 3rem 0 0; font-size: .875rem; color: var(--muted); max-width: none; }
     .changelog span + span::before { content: "·"; margin: 0 .6rem; }
     @media (min-width: 52rem) {
@@ -185,7 +184,7 @@ html { scroll-behavior: smooth; }
   </style>
 <!--site-nav-css:end-->
 <!--cb:head:start-->
-<script>try{window.__classic=localStorage.getItem("sh-view")==="classic"}catch(e){window.__classic=false}if(window.__classic)document.documentElement.setAttribute("data-view","classic");else{document.documentElement.removeAttribute("data-theme");document.write("<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link href=\"https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap\" rel=\"stylesheet\">")}</script><style id="sk">    @keyframes group-in { from { opacity: 0; transform: translateY(-4px); } }
+<script>try{window.__classic=localStorage.getItem("sh-view")!=="sherlock"}catch(e){window.__classic=true}if(window.__classic)document.documentElement.setAttribute("data-view","classic");else{document.documentElement.removeAttribute("data-theme");document.write("<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link href=\"https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap\" rel=\"stylesheet\">")}</script><style id="sk">    @keyframes group-in { from { opacity: 0; transform: translateY(-4px); } }
     .download { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.62rem 0.3rem 0.5rem; border: 1px solid transparent; border-radius: 999px; color: var(--muted); line-height: 1; text-decoration: none; transition: color 0.15s, border-color 0.15s, background-color 0.15s; }
     .download svg { flex: none; width: 0.95rem; height: 0.95rem; }
     .download .ext { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; }
@@ -340,7 +339,7 @@ html { scroll-behavior: smooth; }
   <!--site-nav:start--><div class="shell"><div class="layout-nav">
   <!--site-nav:end-->
   <main class="page-card">
-    <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><a href="/case-files/a-study-in-tokens/" title="Case #001: A Study in Tokens">#001</a><a href="/case-files/rules-for-faster-sessions/" title="Case #002: A Scandal in Slow Motion">#002</a><span aria-current="page">#003</span><span class="casename">His Last Commit</span><a href="/case-files/keep-many-sessions-stable/" title="Case #004: The Sign of the Many">#004</a></span></span></p>
+    <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><a href="/case-files/a-study-in-tokens/" title="Case #001: A Study in Tokens">#001</a><a href="/case-files/rules-for-faster-sessions/" title="Case #002: A Scandal in Slow Motion">#002</a><span aria-current="page">#003</span><span class="casename">His Last Commit</span><a href="/case-files/keep-many-sessions-stable/" title="Case #004: The Sign of the Many">#004</a><a href="/case-files/the-adventure-of-the-empty-context/" title="Case #005: The Adventure of the Empty Context">#005</a></span></span></p>
     <h1>6 Rules + 3 Habits to finish Agent Sessions cleanly</h1>
     <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-11-29">2026-11-29</time></p>
     <p class="tldr">An agent once told me its work was merged when it was not, and then I found more loose ends in my repositories. These 6 rules and 3 habits make your agent finish everything before it says it is done.</p>
@@ -389,19 +388,19 @@ html { scroll-behavior: smooth; }
     <p class="more" style="margin-top:2.25rem">Example</p>
     <p>When I counted my 14 repositories on 1 December, this was still open:</p>
     <ul class="tiles">
-      <li><b>61</b><span>branches had not been merged into main.</span></li>
+      <li><b>61</b><span>branches showed as not merged into main.</span></li>
       <li><b>132</b><span>extra worktrees were still there, 20 of them with changes nobody had committed.</span></li>
-      <li><b>112</b><span>commits existed only on my computer.</span></li>
+      <li><b>112</b><span>commits had no copy on a remote, as far as my machine knew.</span></li>
     </ul>
     <p class="cap">Not all of this was forgotten. Some of it was work in progress, some was on purpose. But a list of branches does not tell you which is which, and that is why the agent should finish its part before it says done.</p>
 
-    <figure class="figbox selftest">
-      <p class="figt">Check your own setup</p>
-      <p class="figs">The numbers above are mine. To get yours, give your agent this prompt in a repository you work in. It only looks and changes nothing.</p>
-      <pre id="selftest">Look at this repository and tell me three numbers: how many local branches are not merged into the main branch, how many extra work folders (git worktrees) exist besides this one and how many of those have changes nobody has committed, and how many commits exist only on this computer and not on the remote. Only look, change nothing, and do not run git fetch. Answer in three short lines.</pre>
-      <button class="btn" type="button" data-copy="selftest">Copy the prompt</button>
-      <p class="cap">I tested this prompt in a practice repository. The result is under Claims checked. Because the prompt fetches nothing, "only on this computer" is measured against what your computer last heard from the remote.</p>
-    </figure>
+    <section class="box" id="check-your-setup">
+      <h2>Check your own setup</h2>
+      <p>The numbers above are mine. To get yours, give your agent this prompt in a repository you work in. It only looks and changes nothing.</p>
+      <pre id="selftest"><code>Look at this repository and tell me three numbers: how many local branches are not merged into the main branch, how many extra work folders (git worktrees) exist besides this one and how many of those have changes nobody has committed, and how many commits exist only on this computer and not on the remote. Only look, change nothing, and do not run git fetch. Answer in three short lines.</code></pre>
+      <button class="btn copy" type="button" data-copy="selftest">Copy the prompt</button>
+      <p class="fine">I tested this prompt in a practice repository. The result is under Claims checked. Because the prompt fetches nothing, "only on this computer" is measured against what your computer last heard from the remote.</p>
+    </section>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
     <p class="h2sub">These rules are written for your agent, not for you, which is why they read like orders. Paste them into the file your agent reads at the start of every session: <span class="term" data-term="rules-file">CLAUDE.md</span> for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. You can also download them. Each rule is tagged with the way it is best enforced. "One line" means a line in the file is enough. "Hook" means the rule has no exceptions, and Anthropic's best-practices page says such a rule belongs in a hook, a script Claude Code runs itself, because a line in a rules file is only a request that the agent can miss.</p>
@@ -409,65 +408,66 @@ html { scroll-behavior: smooth; }
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
       <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
     </p>
-    <div class="costbox">
-      <p class="figt">What these rules cost, and how to add them without doubling up</p>
-      <p>Your agent reads its rules file at the start of every session, so every line in it costs space each time. These six rules come to about 300 <span class="term" data-term="token">tokens</span>. That is small, but case #001 recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:</p>
-      <pre id="checkprompt">Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me three things: which of these rules I already have in other words, which of them contradict a rule of mine, and which are missing from my file. Change nothing.
-
-[paste the six rules here]</pre>
-      <button class="btn" type="button" data-copy="checkprompt">Copy the prompt</button>
-      <p>I tested this prompt in a practice repository. The result is under Claims checked. Read its answer before you act on it, because it can count a rule as already there on a looser match than you would make.</p>
-    </div>
     <ol class="rules" id="orders">
       <li id="rule-1">
         <div class="what">
+          <p class="kind">One line</p>
           <h3 class="t">Merge before you say done</h3>
-          <p class="kind">Fits best: <span>one line</span></p>
           <p class="r">Commit your own finished work and merge it into the default branch before you report a session as done. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>Once the chat is closed, nobody remembers the branch. An unmerged branch then looks the same whether it is still in progress or simply forgotten.</p></div>
       </li>
       <li id="rule-2">
         <div class="what">
+          <p class="kind">Hook</p>
           <h3 class="t">Never say done while something is open</h3>
-          <p class="kind">Fits best: <span>hook</span></p>
           <p class="r">Never report "done" while a <span class="term" data-term="check">check</span> is red, a question is open, work is uncommitted, or a background job still runs. A job counts as finished only when its own output shows it ended. If something is still open, end with what it waits for.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>"Done" reads like permission to close the chat. If something is still running at that moment, nobody is watching it anymore.</p></div>
       </li>
       <li id="rule-3">
         <div class="what">
+          <p class="kind">Hook</p>
           <h3 class="t">Check the branch before removing its worktree</h3>
-          <p class="kind">Fits best: <span>hook</span></p>
           <p class="r">Remove a worktree only after its branch is in main: <code>git merge-base --is-ancestor &lt;branch&gt; main</code> succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, the branch is in main when <code>git merge-tree --write-tree main &lt;branch&gt;</code> prints the same id as <code>git rev-parse main^{tree}</code>. Delete the branch with <code>git branch -d</code>. Use <code>-D</code> only after that second check.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>In short: before the agent deletes a work folder, it proves that the folder's branch is already in main. The commands are for the agent. The second one is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged.</p><p>The work folder is the easiest place to finish a branch from, because everything the agent was working on is still there. Once the folder is gone, an unmerged branch is only a name in a list.</p></div>
       </li>
       <li id="rule-4">
         <div class="what">
+          <p class="kind">One line</p>
           <h3 class="t">Close with a report that can be checked</h3>
-          <p class="kind">Fits best: <span>one line</span></p>
           <p class="r">End with a short report: what is not pushed, what is not deployed (not live yet), and for each finished step the command you ran and its result, one line each.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>With a report like that you see what is left without scrolling through the whole chat, and you can rerun any command to check what the agent claims.</p></div>
       </li>
       <li id="rule-5">
         <div class="what">
+          <p class="kind">One line</p>
           <h3 class="t">Name every open branch in the handoff note</h3>
-          <p class="kind">Fits best: <span>one line</span></p>
           <p class="r">A <span class="term" data-term="handoff">handoff note</span> names every open branch and what it is missing from main.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>The next session has not seen this conversation. Whatever the note leaves out, it has to dig up again on its own.</p></div>
       </li>
       <li id="rule-6">
         <div class="what">
+          <p class="kind">One line</p>
           <h3 class="t">Write down what you put off</h3>
-          <p class="kind">Fits best: <span>one line</span></p>
           <p class="r">Write every step you put off into a to-do file in the repository, in the same turn (one reply of the agent).</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>A step that exists only in a chat is out of sight once the chat is closed, and nobody reads an old chat to find it. A file in the repository is still there when the next session starts.</p></div>
       </li>
     </ol>
+
+    <section class="box" id="rule-cost">
+      <h2>What these rules cost</h2>
+      <p>Your agent reads its rules file at the start of every session, so every line in it costs space each time. These six rules come to about 300 <span class="term" data-term="token">tokens</span>. That is small, but case #001 recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:</p>
+      <pre id="checkprompt"><code>Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me three things: which of these rules I already have in other words, which of them contradict a rule of mine, and which are missing from my file. Change nothing.
+
+[paste the six rules here]</code></pre>
+      <button class="btn copy" type="button" data-copy="checkprompt">Copy the prompt</button>
+      <p>I tested this prompt in a practice repository. The result is under Claims checked. Read its answer before you act on it, because it can count a rule as already there on a looser match than you would make.</p>
+    </section>
 
     <h2>Habits for you (an agent cannot do these)</h2>
     <ol class="rules" id="habits">
@@ -501,9 +501,9 @@ html { scroll-behavior: smooth; }
       <tbody>
         <tr><th scope="row">Git's log of recent moves (the reflog)</th><td>30 days by default for commits that no branch points to anymore</td><td>It lives on this computer only, so it does not help if the disk is lost.</td></tr>
         <tr><th scope="row">The chat itself (its transcript)</th><td>30 days by default (setting <code>cleanupPeriodDays</code>)</td><td>After that the old chat disappears from <code>/resume</code> and its record of what the agent did is deleted. Chats started in Claude Desktop are kept longer by default.</td></tr>
-        <tr><th scope="row">Undo in Claude Code (<code>/rewind</code>)</th><td>The 100 most recent checkpoints</td><td>A file that only a shell command changed is not tracked. The docs themselves point to git for that.</td></tr>
+        <tr><th scope="row">Undo in Claude Code (<code>/rewind</code>)</th><td>The 100 most recent checkpoints, swept after about 30 days like the transcript</td><td>A file that only a shell command changed is not tracked. The docs themselves point to git for that.</td></tr>
         <tr><th scope="row">A work folder Claude Code removes for you</th><td>Until the session ends</td><td>Files git ignores, such as <code>.env</code>, do not count as work, so they are deleted with the folder.</td></tr>
-        <tr><th scope="row">Git's safe delete (<code>git branch -d</code>)</th><td>At the moment you delete</td><td>If the branch has a copy on the server, it is compared with that copy, not with main. A branch can pass while main still lacks its work.</td></tr>
+        <tr><th scope="row">Git's safe delete (<code>git branch -d</code>)</th><td>At the moment you delete</td><td>If the branch has an upstream branch, <code>git branch -d</code> compares it with that upstream, not with main. Without an upstream it compares it with HEAD. Either way a branch can pass while main still lacks its work.</td></tr>
       </tbody>
     </table></div>
 
@@ -523,7 +523,7 @@ html { scroll-behavior: smooth; }
       <ul class="open">
         <li>The hook runs after every answer, not only at the end of a session. So let it check only when the last message ends with your closing word, for example "Done." as its own paragraph (the hook gets the message as <code>last_assistant_message</code>). Otherwise every question to you gets blocked too.</li>
         <li>Let it pass when <code>stop_hook_active</code> is true. Claude Code sets this field when the agent is already continuing because of an earlier block. Otherwise the hook can loop.</li>
-        <li>Each time the hook blocks the agent, it costs one more model call. A <code>SessionEnd</code> hook cannot block at all.</li>
+        <li>Each block sends the agent into another round of work, which costs one more model call. A <code>SessionEnd</code> hook cannot block at all.</li>
       </ul>
     </details>
 
@@ -561,7 +561,7 @@ html { scroll-behavior: smooth; }
 
       <h3>Method and limitations</h3>
       <ul class="open">
-        <li>No <code>git fetch</code> was run, so "on no remote" is relative to the remote state at my last fetch. Some of the 112 commits may already be pushed.</li>
+        <li>No <code>git fetch</code> was run, so "on no remote" is relative to the remote state at my last fetch. Some of the 112 commits may already be pushed. The 112 count only the nine repositories that have a remote. My five repositories without one held 1,135 more.</li>
         <li>79 of the 112 commits are in one repository I deliberately do not push.</li>
         <li>A branch counts as unmerged against the local default branch only. A branch landed by squash or cherry-pick can still show as unmerged.</li>
         <li>The 61 branches and 132 worktrees include work in progress that is not meant to be finished yet. They show how much is open at once, not how much was forgotten.</li>
@@ -592,6 +592,7 @@ html { scroll-behavior: smooth; }
         <li><a href="/case-files/a-study-in-tokens/">Case #001: A Study in Tokens</a><span class="cs">7 Rules + 7 Habits to reduce Agent Usage</span></li>
         <li><a href="/case-files/rules-for-faster-sessions/">Case #002: A Scandal in Slow Motion</a><span class="cs">6 Rules + 3 Habits to speed up Agent Sessions</span></li>
         <li><a href="/case-files/keep-many-sessions-stable/">Case #004: The Sign of the Many</a><span class="cs">8 Rules to keep parallel Agent Sessions stable</span></li>
+        <li><a href="/case-files/the-adventure-of-the-empty-context/">Case #005: The Adventure of the Empty Context</a><span class="cs">2 Rules to hand off to a fresh chat before the context gets long</span></li>
       </ul>
     </nav>
   </main><!--cb:aside:start-->
@@ -656,6 +657,12 @@ html { scroll-behavior: smooth; }
               <a class="skill-head case-link" href="/case-files/keep-many-sessions-stable/">
                 <h4><span class="case-no">Case #004</span> The Sign of the Many</h4>
                 <span class="skill-sum">8 Rules to keep parallel Agent Sessions stable</span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/the-adventure-of-the-empty-context/">
+                <h4><span class="case-no">Case #005</span> The Adventure of the Empty Context</h4>
+                <span class="skill-sum">2 Rules to hand off to a fresh chat before the context gets long</span>
               </a>
             </li>
           </ul></div>
@@ -745,11 +752,12 @@ html { scroll-behavior: smooth; }
         });
       }
       noOrphans();
-      Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (b) {
+      Array.prototype.forEach.call(document.querySelectorAll("button[data-copy]"), function (b) {
+        var old = b.textContent, timer;
         b.addEventListener("click", function () {
-          var t = document.getElementById(b.getAttribute("data-copy")).textContent, old = b.textContent;
-          function ok() { b.textContent = "Copied"; setTimeout(function () { b.textContent = old; }, 1500); }
-          if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {}); 
+          var t = document.getElementById(b.getAttribute("data-copy")).textContent;
+          function show(s) { b.textContent = s; clearTimeout(timer); timer = setTimeout(function () { b.textContent = old; }, 1500); }
+          (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { show("Copied"); }, function () { show("Select and copy the text above"); });
         });
       });
       function rulesText() { return "# Rules to finish Agent Sessions cleanly\n\n" + list("orders") + "\n"; }

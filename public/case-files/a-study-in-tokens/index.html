@@ -159,13 +159,15 @@
     }
 
     /* Content pass 2026-12-06: rule labels, boxes, prompts */
-    .rules .kind { margin: 0 0 .5rem; font-size: .875rem; color: var(--muted); }
-    .rules .kind b { margin-right: .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--learn); }
+    .rules .kind { margin: 0 0 .3rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--learn); }
     .rules .skill > b:first-child { margin-right: .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-    .box { margin: 1.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
-    .box .bt { margin: 0 0 .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-    .box p, .box li { max-width: none; } .box p:last-child { margin-bottom: 0; } .box ul { margin: .4rem 0 0; padding-left: 1.2rem; } .box li + li { margin-top: .4rem; }
-    pre.prompt { white-space: pre-wrap; overflow-wrap: anywhere; font-family: inherit; font-size: .875rem; line-height: 1.5; }
+    .box { margin: 2.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+    .box h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
+    .box p, .box ul { max-width: none; margin: .5rem 0 0; }
+    .box ul { padding-left: 1.2rem; } .box li + li { margin-top: .4rem; }
+    .box pre { white-space: pre-wrap; margin: .75rem 0 .25rem; font-size: .875rem; background: var(--bg); }
+    .box .fine { margin: .5rem 0 0; }
+    .box .btn.copy { font-size: .875rem; padding: .35rem .7rem; color: var(--accent); margin: .5rem 0 0; }
     pre.code { font-size: .8rem; }
     .steps { max-width: none; } .steps h3 { margin-top: 1.5rem; }
     td .res, td .keep, td .dep { font-weight: 700; white-space: nowrap; }
@@ -185,7 +187,7 @@ html { scroll-behavior: smooth; }
   </style>
 <!--site-nav-css:end-->
 <!--cb:head:start-->
-<script>try{window.__classic=localStorage.getItem("sh-view")==="classic"}catch(e){window.__classic=false}if(window.__classic)document.documentElement.setAttribute("data-view","classic");else{document.documentElement.removeAttribute("data-theme");document.write("<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link href=\"https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap\" rel=\"stylesheet\">")}</script><style id="sk">    @keyframes group-in { from { opacity: 0; transform: translateY(-4px); } }
+<script>try{window.__classic=localStorage.getItem("sh-view")!=="sherlock"}catch(e){window.__classic=true}if(window.__classic)document.documentElement.setAttribute("data-view","classic");else{document.documentElement.removeAttribute("data-theme");document.write("<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link href=\"https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap\" rel=\"stylesheet\">")}</script><style id="sk">    @keyframes group-in { from { opacity: 0; transform: translateY(-4px); } }
     .download { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.62rem 0.3rem 0.5rem; border: 1px solid transparent; border-radius: 999px; color: var(--muted); line-height: 1; text-decoration: none; transition: color 0.15s, border-color 0.15s, background-color 0.15s; }
     .download svg { flex: none; width: 0.95rem; height: 0.95rem; }
     .download .ext { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; }
@@ -340,7 +342,7 @@ html { scroll-behavior: smooth; }
   <!--site-nav:start--><div class="shell"><div class="layout-nav">
   <!--site-nav:end-->
   <main class="page-card">
-    <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><span aria-current="page">#001</span><span class="casename">A Study in Tokens</span><a href="/case-files/rules-for-faster-sessions/" title="Case #002: A Scandal in Slow Motion">#002</a><a href="/case-files/finish-sessions-cleanly/" title="Case #003: His Last Commit">#003</a><a href="/case-files/keep-many-sessions-stable/" title="Case #004: The Sign of the Many">#004</a></span></span></p>
+    <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><span aria-current="page">#001</span><span class="casename">A Study in Tokens</span><a href="/case-files/rules-for-faster-sessions/" title="Case #002: A Scandal in Slow Motion">#002</a><a href="/case-files/finish-sessions-cleanly/" title="Case #003: His Last Commit">#003</a><a href="/case-files/keep-many-sessions-stable/" title="Case #004: The Sign of the Many">#004</a><a href="/case-files/the-adventure-of-the-empty-context/" title="Case #005: The Adventure of the Empty Context">#005</a></span></span></p>
     <h1>7 Rules + 7 Habits to reduce Agent Usage</h1>
     <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-11-27">2026-11-27</time></p>
     <p class="tldr">My usage limit kept running out fast, and I had no idea where it went. It turns out every request re-reads the whole conversation. These 7 rules for your agent and 7 habits for you make it last longer.</p>
@@ -370,11 +372,6 @@ html { scroll-behavior: smooth; }
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
     <p class="h2sub">Paste the rules into the file your agent reads at the start of every session: <span class="term" data-term="rules-file">CLAUDE.md</span> for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. You can also download them.</p>
     <p class="h2sub">Each rule carries a label. <b>Setting</b> means Claude Code can do it for you through a setting. <b>Hook</b> means a script that Claude Code runs itself, so the agent cannot forget it. <b>One line</b> means a sentence in the file is enough. Anthropic's best-practices page says a rule that must hold every time belongs in a hook, because CLAUDE.md holds guidelines the agent may decide not to apply. I gave none of these rules the hook label, because each one leaves room for judgement. Rule 6 comes closest: a hook could block sleep commands.</p>
-    <div class="box costbox"><p class="bt">What these rules cost</p>
-      <p>The seven rules below come to about 360 tokens (1,452 characters). Like every line of an always-loaded file, they go out with every request, which is the reason for Habit 5. So check them against your own rule file before you paste them. This prompt does that:</p>
-      <pre class="prompt"><code>Read my CLAUDE.md (or AGENTS.md) and the rules in the file claude-code-usage-rules.md. Compare them and give me three lists: which of these rules I already have, which contradict something I wrote, and which are missing. Change nothing.</code></pre>
-      <p>Save the downloaded rules as claude-code-usage-rules.md in your project first. I tested this prompt in a scratch folder. The result is under Claims checked.</p>
-      <p>Claude Code also has <code>/doctor prompt-audit</code> (v2.1.283 or later), which audits your instructions.</p></div>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
       <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
@@ -382,8 +379,8 @@ html { scroll-behavior: smooth; }
     <ol class="rules" id="orders">
       <li id="rule-1">
         <div class="what">
+          <p class="kind">One line</p>
           <h3 class="t">Move long conversations to a fresh session</h3>
-          <p class="kind"><b>One line</b></p>
           <p class="r">When I tell you the context is large (about 150k tokens), or when a long task reaches a natural break, write a <span class="term" data-term="handoff">handoff file</span> and suggest continuing in a fresh session.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/fresh/">/fresh</a> skill notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener">/handoff</a> skill.</p>
         </div>
@@ -391,16 +388,16 @@ html { scroll-behavior: smooth; }
       </li>
       <li id="rule-2">
         <div class="what">
+          <p class="kind">One line</p>
           <h3 class="t">Keep long output out of the conversation</h3>
-          <p class="kind"><b>One line</b></p>
           <p class="r">Run targeted tests when your test runner supports it, and the project's full test and lint run before merging. Write long output to a log file and read only the relevant lines, not the whole file.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>Whatever the agent reads is sent again with every later request. For example, <code>vitest related --run &lt;files&gt;</code> runs only the tests that cover the changed files.</p></div>
       </li>
       <li id="rule-3">
         <div class="what">
+          <p class="kind">One line</p>
           <h3 class="t">Measure layouts, don't screenshot them</h3>
-          <p class="kind"><b>One line</b></p>
           <p class="r">When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/measure-ui/">/measure-ui</a> skill checks a page's layout with measured element sizes and positions instead of screenshots.</p>
         </div>
@@ -408,33 +405,33 @@ html { scroll-behavior: smooth; }
       </li>
       <li id="rule-4">
         <div class="what">
+          <p class="kind">Setting</p>
           <h3 class="t">Give helpers the cheapest model that works</h3>
-          <p class="kind"><b>Setting</b><code>CLAUDE_CODE_SUBAGENT_MODEL</code> sets the model helpers get when nothing else names one.</p>
           <p class="r">When you start a <span class="term" data-term="helper-agent">helper agent</span>, set its model explicitly and use the cheapest model that can do the job, escalating only when it cannot. For example Haiku (small) for search and reading, Sonnet (mid-size) at medium <span class="term" data-term="effort">effort</span> for building from a clear brief, the largest model for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/cheap-agents/">/cheap-agents</a> skill decides whether a helper is worth starting and picks the cheapest model that does its job.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Haiku, Sonnet and Opus are Claude models, from small to large. Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 11.9 % of my usage.</p></div>
+        <div class="why"><p class="lab">Why</p><p>The setting <code>CLAUDE_CODE_SUBAGENT_MODEL</code> sets the model helpers get when nothing else names one.</p><p>Haiku, Sonnet and Opus are Claude models, from small to large. Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 11.9 % of my usage.</p></div>
       </li>
       <li id="rule-5">
         <div class="what">
+          <p class="kind">One line</p>
           <h3 class="t">Search first, then call helpers</h3>
-          <p class="kind"><b>One line</b></p>
           <p class="r">Search yourself first. Start helpers only for what your search did not find, and have them report paths and line numbers.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>Every helper adds requests of its own on top of the main conversation's.</p></div>
       </li>
       <li id="rule-6">
         <div class="what">
+          <p class="kind">One line</p>
           <h3 class="t">Never wait in a loop</h3>
-          <p class="kind"><b>One line</b></p>
           <p class="r">Never poll (check again and again). Run long commands in the background, end your reply, and let the notification wake the session when the command finishes.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>Each time the agent checks whether a command is done, it sends a new request that carries the whole conversation. In my sessions this share was small: 0.6 % of my usage.</p></div>
       </li>
       <li id="rule-7">
         <div class="what">
+          <p class="kind">One line</p>
           <h3 class="t">One worktree per parallel session</h3>
-          <p class="kind"><b>One line</b></p>
           <p class="r">If you run several sessions on one repository at the same time, give each its own <span class="term" data-term="worktree">worktree</span> and branch (<code>claude --worktree &lt;name&gt;</code> in Claude Code), and merge one branch at a time into the main branch.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/lanes/">/lanes</a> skill gives each parallel session its own worktree and branch.</p>
         </div>
@@ -442,16 +439,25 @@ html { scroll-behavior: smooth; }
       </li>
     </ol>
 
+    <section class="box" id="rule-cost">
+      <h2>What these rules cost</h2>
+      <p>The seven rules above come to about 360 tokens (1,452 characters). Like every line of an always-loaded file, they go out with every request, which is the reason for Habit 5. So check them against your own rule file before you paste them. This prompt does that:</p>
+      <pre id="p-costcheck"><code>Read my CLAUDE.md (or AGENTS.md) and the rules in the file claude-code-usage-rules.md. Compare them and give me three lists: which of these rules I already have, which contradict something I wrote, and which are missing. Change nothing.</code></pre>
+      <button class="btn copy" type="button" data-copy="p-costcheck">Copy the prompt</button>
+      <p>Save the downloaded rules as claude-code-usage-rules.md in your project first. I tested this prompt in a scratch folder. The result is under Claims checked.</p>
+      <p>Claude Code also has <code>/doctor prompt-audit</code> (v2.1.283 or later), which audits your instructions.</p>
+    </section>
+
     <h2>Habits for you (an agent cannot do these)</h2>
     <p class="h2sub">Only the two habits you can switch on with a setting carry a label.</p>
     <ol class="rules" id="habits">
       <li id="habit-1">
         <div class="what">
+          <p class="kind">Setting</p>
           <h3 class="t">Pick the model before you start</h3>
-          <p class="kind"><b>Setting</b><code>model</code> sets the model Claude Code starts with, <code>effortLevel</code> a default effort level.</p>
           <p class="r">Pick model and effort at the start of a session. A model switch mid-session loses the <span class="term" data-term="cache">cache</span>. An effort change does not on current models (see Claims checked).</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A new model cannot use the old model's cache, so the whole context is written into the cache again, and a write costs more than a read. Such requests were rare in my sessions: 0.5 % of usage.</p></div>
+        <div class="why"><p class="lab">Why</p><p>The setting <code>model</code> sets the model Claude Code starts with, and <code>effortLevel</code> sets a default effort level.</p><p>A new model cannot use the old model's cache, so the whole context is written into the cache again, and a write costs more than a read. Such requests were rare in my sessions: 0.5 % of usage.</p></div>
       </li>
       <li id="habit-2">
         <div class="what">
@@ -464,7 +470,7 @@ html { scroll-behavior: smooth; }
         <div class="what">
           <h3 class="t">After a long break, start fresh</h3>
           <p class="r">After a break of over an hour in a long conversation, start fresh from a handoff file. What counts as long is your call. I use about 100k tokens.</p>
-          <p class="skill">The <a href="/skills/fresh/">/fresh</a> skill also resumes work from a handoff file after a long pause.</p>
+          <p class="skill"><b>Skill</b>The <a href="/skills/fresh/">/fresh</a> skill also resumes work from a handoff file after a long pause.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>On a subscription the cache of the main conversation expires after one hour (while you use your plan's included usage), so after a longer pause the whole context is written again. Such requests made up 4.5 % of usage.</p></div>
       </li>
@@ -491,24 +497,25 @@ html { scroll-behavior: smooth; }
       </li>
       <li id="habit-7">
         <div class="what">
+          <p class="kind">Setting</p>
           <h3 class="t">Watch the cache hit rate</h3>
-          <p class="kind"><b>Setting</b>A status line script can show the cache live (see Check your own setup).</p>
           <p class="r">Check the <span class="term" data-term="cache-hit-rate">cache hit rate</span> with /usage (Claude Code v2.1.251 or later, main conversation only).</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A low rate means you pay the higher write price too often.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A status line script can show the cache hit rate live (see Check your own setup).</p><p>A low rate means you pay the higher write price too often.</p></div>
       </li>
     </ol>
 
-    <h2 id="check-your-setup">Check your own setup</h2>
-    <p class="h2sub">The numbers above are mine. You can check your own session's cache usage in three ways, and they only read your own computer.</p>
-    <div class="steps">
+    <section class="box steps" id="check-your-setup">
+    <h2>Check your own setup</h2>
+    <p>The numbers above are mine. You can check your own session's cache usage in three ways, and they only read your own computer.</p>
     <h3>1. Read the cache line</h3>
     <p>Type <code>/usage</code> in Claude Code and look under Session for the line that starts with Prompt cache (main). It appears with Claude Code v2.1.251 and counts the main conversation only, not helpers. The documentation shows this example:</p>
     <pre class="code"><code>Prompt cache (main):   14 requests · 91% of input tokens from cache · 2 misses (last 6m 10s ago, 310.2k tokens re-cached) · 1 expected rebuild (compaction or tool-result clearing) · warm (1h TTL, last activity 40s ago)</code></pre>
     <p>It reads like this. 14 requests were sent, and 91 % of their input tokens came from the cache. A miss is a request that read again what the cache already held. Here there were 2, the last one 6 minutes 10 seconds ago, and together they wrote 310.2k tokens back into the cache. An expected rebuild is a miss that follows a compaction or the clearing of old tool results, so it is not a surprise. At the end the line says whether the cache is still warm and how long it lives (1h TTL means one hour). For comparison, about 98 % of the input in my main conversations came from the cache. Reads cost far less per token than writes, so even then 33.4 % of my usage went to cache writes. A low share with many misses is the sign to read the table What resets the cache, and what uses usage in the background below.</p>
     <h3>2. Let your agent add it up</h3>
     <p>If /usage has no such line, or you want the sums yourself, give your agent this prompt:</p>
-    <pre class="prompt"><code>Look at this session's transcript file (the newest .jsonl file for this project under .claude/projects in my home folder, and if several sessions run, ask me which). The file can repeat the same request several times, so count each request once (by its message id). For those requests add up three token sums: tokens read from the cache, tokens written to the cache, and tokens sent uncached. Then calculate the share of input that came from the cache as cache reads divided by the sum of all three, and count how many requests were sent more than one hour after the one before. Show the three sums, the share and the count in a small table. Read only the numbers, and do not show me any conversation text.</code></pre>
+    <pre id="p-transcript"><code>Look at this session's transcript file (the newest .jsonl file for this project under .claude/projects in my home folder, and if several sessions run, ask me which). The file can repeat the same request several times, so count each request once (by its message id). For those requests add up three token sums: tokens read from the cache, tokens written to the cache, and tokens sent uncached. Then calculate the share of input that came from the cache as cache reads divided by the sum of all three, and count how many requests were sent more than one hour after the one before. Show the three sums, the share and the count in a small table. Read only the numbers, and do not show me any conversation text.</code></pre>
+    <button class="btn copy" type="button" data-copy="p-transcript">Copy the prompt</button>
     <p>Keep the sentence about repeated requests in the prompt, because without it the agent can count the same request twice. I ran this prompt on a short session. The result is under Claims checked.</p>
     <h3>3. Show the cache in the status line</h3>
     <p>A script can fill the status line, and from v2.1.251 Claude Code hands that script a <code>prompt_cache</code> object. These fields are the useful ones: <code>warm</code> says whether the cache is still alive, <code>expires_at</code> when it goes cold (in epoch seconds, the seconds since 1 January 1970), <code>hit_ratio</code> the share of input from the cache (0 to 1), and, from v2.1.260, <code>last_miss_cause</code> the likely reason for the last miss, for example <code>tools_changed</code>, <code>system_prompt_changed</code>, <code>ttl_expired_5m</code> or <code>likely_server_side</code>. <code>caching_observed</code> is <code>false</code> when prompt caching is off or your provider does not report it. Claude Code runs the script again when a warm cache reaches its expiry time, so the line switches to cold by itself. This script (it needs Node.js) prints something like <code>cache warm until 14:32 · hit 91% · last miss: tools_changed</code>. Save it as <code>~/.claude/cache-line.js</code>:</p>
@@ -530,7 +537,7 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
   }
 }</code></pre>
     <p>Check that the line shows up in your status line. If your status line already shows something, add the cache part to that script instead. It covers the main conversation only. I tested this script with sample data. The result is under Claims checked.</p>
-    </div>
+    </section>
 
     <p class="more">The details</p>
 
@@ -684,6 +691,7 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
         <li><a href="/case-files/rules-for-faster-sessions/">Case #002: A Scandal in Slow Motion</a><span class="cs">6 Rules + 3 Habits to speed up Agent Sessions</span></li>
         <li><a href="/case-files/finish-sessions-cleanly/">Case #003: His Last Commit</a><span class="cs">6 Rules + 3 Habits to finish Agent Sessions cleanly</span></li>
         <li><a href="/case-files/keep-many-sessions-stable/">Case #004: The Sign of the Many</a><span class="cs">8 Rules to keep parallel Agent Sessions stable</span></li>
+        <li><a href="/case-files/the-adventure-of-the-empty-context/">Case #005: The Adventure of the Empty Context</a><span class="cs">2 Rules to hand off to a fresh chat before the context gets long</span></li>
       </ul>
     </nav>
   </main><!--cb:aside:start-->
@@ -748,6 +756,12 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
               <a class="skill-head case-link" href="/case-files/keep-many-sessions-stable/">
                 <h4><span class="case-no">Case #004</span> The Sign of the Many</h4>
                 <span class="skill-sum">8 Rules to keep parallel Agent Sessions stable</span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/the-adventure-of-the-empty-context/">
+                <h4><span class="case-no">Case #005</span> The Adventure of the Empty Context</h4>
+                <span class="skill-sum">2 Rules to hand off to a fresh chat before the context gets long</span>
               </a>
             </li>
           </ul></div>
@@ -837,6 +851,14 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
         });
       }
       noOrphans();
+      Array.prototype.forEach.call(document.querySelectorAll("button[data-copy]"), function (b) {
+        var old = b.textContent, timer;
+        b.addEventListener("click", function () {
+          var t = document.getElementById(b.getAttribute("data-copy")).textContent;
+          function show(s) { b.textContent = s; clearTimeout(timer); timer = setTimeout(function () { b.textContent = old; }, 1500); }
+          (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { show("Copied"); }, function () { show("Select and copy the text above"); });
+        });
+      });
       function rulesText() { return "# Rules to reduce agent usage\n\n" + list("orders") + "\n"; }
       var d = document.getElementById("dlrules");
       document.getElementById("readrules").addEventListener("click", function (e) {

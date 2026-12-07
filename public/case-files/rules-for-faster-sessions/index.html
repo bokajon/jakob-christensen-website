@@ -104,6 +104,7 @@
     .rules .r { margin: 0; color: var(--soft); }
     .rules .kind { margin: 0 0 .3rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--learn); }
     .rules .tip { margin: .6rem 0 0; font-size: .875rem; color: var(--muted); } .rules .skill { margin: .6rem 0 0; color: var(--soft); }
+    .rules .skill > b:first-child { margin-right: .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 
     /* Tables and collapsed chapters */
     .tw { overflow-x: auto; margin: .6rem 0 1rem; }
@@ -156,6 +157,7 @@
     .box ul { padding-left: 1.2rem; } .box li + li { margin-top: .4rem; }
     .box pre { white-space: pre-wrap; margin: .75rem 0 .25rem; font-size: .875rem; background: var(--bg); }
     .box .fine { margin: .5rem 0 0; }
+    .box .btn.copy { font-size: .875rem; padding: .35rem .7rem; color: var(--accent); margin: .5rem 0 0; }
     .changelog { margin: 3rem 0 0; font-size: .875rem; color: var(--muted); max-width: none; }
     .changelog span + span::before { content: "·"; margin: 0 .6rem; }
     @media (min-width: 52rem) {
@@ -179,7 +181,7 @@ html { scroll-behavior: smooth; }
   </style>
 <!--site-nav-css:end-->
 <!--cb:head:start-->
-<script>try{window.__classic=localStorage.getItem("sh-view")==="classic"}catch(e){window.__classic=false}if(window.__classic)document.documentElement.setAttribute("data-view","classic");else{document.documentElement.removeAttribute("data-theme");document.write("<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link href=\"https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap\" rel=\"stylesheet\">")}</script><style id="sk">    @keyframes group-in { from { opacity: 0; transform: translateY(-4px); } }
+<script>try{window.__classic=localStorage.getItem("sh-view")!=="sherlock"}catch(e){window.__classic=true}if(window.__classic)document.documentElement.setAttribute("data-view","classic");else{document.documentElement.removeAttribute("data-theme");document.write("<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link href=\"https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap\" rel=\"stylesheet\">")}</script><style id="sk">    @keyframes group-in { from { opacity: 0; transform: translateY(-4px); } }
     .download { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.62rem 0.3rem 0.5rem; border: 1px solid transparent; border-radius: 999px; color: var(--muted); line-height: 1; text-decoration: none; transition: color 0.15s, border-color 0.15s, background-color 0.15s; }
     .download svg { flex: none; width: 0.95rem; height: 0.95rem; }
     .download .ext { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; }
@@ -334,7 +336,7 @@ html { scroll-behavior: smooth; }
   <!--site-nav:start--><div class="shell"><div class="layout-nav">
   <!--site-nav:end-->
   <main class="page-card">
-    <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><a href="/case-files/a-study-in-tokens/" title="Case #001: A Study in Tokens">#001</a><span aria-current="page">#002</span><span class="casename">A Scandal in Slow Motion</span><a href="/case-files/finish-sessions-cleanly/" title="Case #003: His Last Commit">#003</a><a href="/case-files/keep-many-sessions-stable/" title="Case #004: The Sign of the Many">#004</a></span></span></p>
+    <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><a href="/case-files/a-study-in-tokens/" title="Case #001: A Study in Tokens">#001</a><span aria-current="page">#002</span><span class="casename">A Scandal in Slow Motion</span><a href="/case-files/finish-sessions-cleanly/" title="Case #003: His Last Commit">#003</a><a href="/case-files/keep-many-sessions-stable/" title="Case #004: The Sign of the Many">#004</a><a href="/case-files/the-adventure-of-the-empty-context/" title="Case #005: The Adventure of the Empty Context">#005</a></span></span></p>
     <h1>6 Rules + 3 Habits to speed up Agent Sessions</h1>
     <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-11-29">2026-11-29</time></p>
     <p class="tldr">My agent sessions felt slow, so I measured where the time went. Half of it the agent was working, and the other half it was waiting for me to answer. These 6 rules and 3 habits shorten both.</p>
@@ -419,7 +421,7 @@ html { scroll-behavior: smooth; }
         <div class="what">
           <h3 class="t">Bundle decisions into one question</h3>
           <p class="r">Have the agent put several decisions into one question.</p>
-          <p class="skill">Or use the <a href="/skills/cold-case/">/cold-case</a> <span class="term" data-term="skill">skill</span>: it collects the open questions of all your sessions into one pass.</p>
+          <p class="skill"><b>Skill</b>The <a href="/skills/cold-case/">/cold-case</a> <span class="term" data-term="skill">skill</span> collects the open questions of all your sessions into one pass.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>A question that waits for you stops the session. My reply time was about half of all session time, so every question that can be avoided or bundled saves a wait.</p></div>
       </li>
@@ -442,7 +444,8 @@ html { scroll-behavior: smooth; }
     <section class="box" id="check-your-setup">
       <h2>Check your own setup</h2>
       <p>My numbers are mine, so here is how to get yours. Give this to your agent in a project that has tests. It runs your full check once and the tests for your latest change once, so it takes about as long as one check.</p>
-<pre><code>Find out how long my project's full check takes, and how long the tests that belong to my latest change take. Look in package.json for the full check (the command that runs tests, lint and build together) and run it once. Then run only the tests that cover the files I changed since my last commit, or the last commit if nothing is changed. Report both times in seconds, as two numbers side by side. Do not edit files, do not commit, and say if you could not find a full check or related tests.</code></pre>
+<pre id="p-selftest"><code>Find out how long my project's full check takes, and how long the tests that belong to my latest change take. Look in package.json for the full check (the command that runs tests, lint and build together) and run it once. Then run only the tests that cover the files I changed since my last commit, or the last commit if nothing is changed. Report both times in seconds, as two numbers side by side. Do not edit files, do not commit, and say if you could not find a full check or related tests.</code></pre>
+      <button class="btn copy" type="button" data-copy="p-selftest">Copy the prompt</button>
       <p class="fine">I tested this prompt on 2026-12-06 in a scratch project. The result is under Claims checked.</p>
     </section>
 
@@ -450,7 +453,8 @@ html { scroll-behavior: smooth; }
       <h2>What these rules cost</h2>
       <p>Every line in a rule file is read on every request, and Anthropic's best practices page says the file works best short. The six rules above are 1,140 characters, which is about 285 <span class="term" data-term="token">tokens</span>. All 27 rules of the four cases together come to about 1,400 tokens by the same count.</p>
       <p>You may already have rules of your own, and some may overlap or disagree. Give your agent this before you paste anything, followed by the rules from the download button above:</p>
-<pre><code>Compare my CLAUDE.md with the rules below. For each rule, tell me whether I already have it (even in other words), whether it contradicts something in my file, or whether it is missing. Quote the line of my file you matched it with. Do not change any file.</code></pre>
+<pre id="p-costcheck"><code>Compare my CLAUDE.md with the rules below. For each rule, tell me whether I already have it (even in other words), whether it contradicts something in my file, or whether it is missing. Quote the line of my file you matched it with. Do not change any file.</code></pre>
+      <button class="btn copy" type="button" data-copy="p-costcheck">Copy the prompt</button>
       <p class="fine">I tested this prompt on 2026-12-06 in a scratch project. The result is under Claims checked.</p>
     </section>
 
@@ -545,6 +549,7 @@ html { scroll-behavior: smooth; }
         <li><a href="/case-files/a-study-in-tokens/">Case #001: A Study in Tokens</a><span class="cs">7 Rules + 7 Habits to reduce Agent Usage</span></li>
         <li><a href="/case-files/finish-sessions-cleanly/">Case #003: His Last Commit</a><span class="cs">6 Rules + 3 Habits to finish Agent Sessions cleanly</span></li>
         <li><a href="/case-files/keep-many-sessions-stable/">Case #004: The Sign of the Many</a><span class="cs">8 Rules to keep parallel Agent Sessions stable</span></li>
+        <li><a href="/case-files/the-adventure-of-the-empty-context/">Case #005: The Adventure of the Empty Context</a><span class="cs">2 Rules to hand off to a fresh chat before the context gets long</span></li>
       </ul>
     </nav>
   </main><!--cb:aside:start-->
@@ -609,6 +614,12 @@ html { scroll-behavior: smooth; }
               <a class="skill-head case-link" href="/case-files/keep-many-sessions-stable/">
                 <h4><span class="case-no">Case #004</span> The Sign of the Many</h4>
                 <span class="skill-sum">8 Rules to keep parallel Agent Sessions stable</span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/the-adventure-of-the-empty-context/">
+                <h4><span class="case-no">Case #005</span> The Adventure of the Empty Context</h4>
+                <span class="skill-sum">2 Rules to hand off to a fresh chat before the context gets long</span>
               </a>
             </li>
           </ul></div>
@@ -698,6 +709,14 @@ html { scroll-behavior: smooth; }
         });
       }
       noOrphans();
+      Array.prototype.forEach.call(document.querySelectorAll("button[data-copy]"), function (b) {
+        var old = b.textContent, timer;
+        b.addEventListener("click", function () {
+          var t = document.getElementById(b.getAttribute("data-copy")).textContent;
+          function show(s) { b.textContent = s; clearTimeout(timer); timer = setTimeout(function () { b.textContent = old; }, 1500); }
+          (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { show("Copied"); }, function () { show("Select and copy the text above"); });
+        });
+      });
       function rulesText() { return "# Rules to speed up Agent Sessions\n\n" + list("orders") + "\n"; }
       var d = document.getElementById("dlrules");
       document.getElementById("readrules").addEventListener("click", function (e) {
