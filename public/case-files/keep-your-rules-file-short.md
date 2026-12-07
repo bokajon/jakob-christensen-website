@@ -43,7 +43,7 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 1. **When you add a rule, first change the line that already covers the topic.** Search the file for the topic, extend or sharpen the line you find, and add a new line only when none fits.
 
-   Why: The number of rule lines in my file barely moved, from 52 on 2 December to 55 on 7 December, before the fourth trim, but the file got 1.4 KB bigger in the same days, because the existing lines got longer. The longest line is now 2,195 characters, and the average is 329.
+   Why: The number of rule lines in my file barely moved, from 52 on 2 December to 55 on 7 December, before the fourth trim, but the file got 1.4 KB bigger in the same days, because the existing lines got longer. The longest line is now 2,195 characters, and the average rule line grew from 289 characters on 7 November to 485 on 7 December.
 
 2. **Keep a rule in the file as a short instruction and move its history to a second file.** Put the date, the incident and the reasoning into a detail file that you read only when you act on that rule, and leave one line with the instruction in the rules file.
 
@@ -67,7 +67,7 @@ Every line in a rules file is read on every request. The four rules above are 82
 
 2. **Put the rules file under version control.** Keep the file in a folder that git tracks, or copy it into one when you change it, so each change has a date and a size.
 
-   Why: The file for this website is tracked, and its 43 changes gave me an exact curve in minutes. For the global file the same question took a scan of 2,941 transcripts.
+   Why: The file for this website is tracked, and its 43 changes gave me an exact curve in minutes. For the global file the same question took a scan of about 3,000 transcripts.
 
 3. **When a second tool reads a copy of the file, compare the two after each change.** Run a diff of the file and its copy and write down on purpose which lines differ and why.
 
@@ -82,6 +82,34 @@ Here are three statements about trimming a rules file, and what I found for each
 | "A trim makes the file short for good." | Not in my data. After the first trim the file was back to 26.5 KB within three days and to 29.7 KB within four. |
 | "Trimming deletes rules." | Not in my case. Each trim kept the long wording into a second file, which grew by 27 KB in four days, so the text is still there when I need it. |
 | "Only the rules I add make the file grow." | Not in my data. The number of rule lines rose from 52 to 55 while the file grew by 1.4 KB, because the lines I already had got longer. |
+
+## What else I measured
+
+After the first version of this page I tested six more questions about why the file grows and whether it matters. Some of them found little, and I list those too.
+
+### Which parts of the file grew
+
+I split each saved copy of my global file at its section headings and counted the bytes of each. Between 7 November and 7 December, before the fourth trim, the file grew from 8.3 KB to 28.0 KB, and every one of the nine parts grew. The largest gains were in the section on how I work (2.2 KB to 6.8 KB), the one on how to talk to me (1.1 KB to 4.9 KB), the one on honesty (0.6 KB to 3.9 KB, and 4.4 KB on 6 December) and the one on subagents and sessions (0.9 KB to 4.1 KB). Of the 4.5 KB that the fourth trim removed, 2.4 KB came out of the subagents and sessions section, 1.0 KB out of the one on code and 0.7 KB out of the one on how I work, while the talking section grew by 0.2 KB.
+
+### The rule lines got longer, and the trim did not shorten the longest ones
+
+I counted every list item of the file as one rule line and measured its length in characters. On 7 November there were 23 rule lines with an average of 289 characters, a median of 224 and a longest line of 810. On 7 December before the fourth trim there were 55 lines with an average of 485, a median of 350 and a longest of 2,195, and the five longest lines made up 31 percent of the rule text. After the fourth trim there were 46 lines with an average of 483, a median of 341 and the same longest line of 2,195, and the five longest now made up 36 percent. So the fourth trim removed nine lines and left the long ones as they were.
+
+### Text that scripts add to the session is part of the cost
+
+A hook is a small script that adds text to the agent's context, for example when a session starts or after a command. The transcripts keep that text, so I counted its characters per session, over all sessions that began in a period, including those without any hook text. An average session had 1,180 characters of hook text between 7 and 28 November, 9,094 between 29 November and 2 December, 3,639 between 3 and 5 December, 2,492 on 6 December and 1,569 on 7 December. In tokens, at the 0.4 tokens per character that I counted on a sample of the hook texts, that is about 470, 3,640, 1,460, 1,000 and 630. In the days after the first trim, which took 2,230 tokens out of the file, the hook text per session grew by about 3,170 tokens, most of it text added when a session starts. I did not test why it grew, and I did not check whether the transcripts hold every kind of hook output.
+
+### Why the file was edited, from the edits themselves
+
+My earlier scan of the transcripts reported that only four of the 85 edits to the global file carry a date. That was wrong: all 85 carry a timestamp, between 7 November and 7 December. I let Claude Sonnet 5 label each edit from the last messages I had typed before it, as a correction after a mistake of the agent, a request to add or change a rule, or unclear. It found 29 corrections, 20 requests and 36 unclear. I checked 10 of the labels against the texts and agreed with 9. The doubtful one called an edit a correction because the new rule text mentions an old failure, not because I had written a complaint. Eighteen of the edits were made while a retrospective skill was running, and 14 of those are unclear because the rule came from the agent's own proposal and not from a message of mine right before. Of the 85 edits, 79 made the file longer, by 17.6 KB together, one made it shorter by 56 bytes, and four were whole-file writes without a size change I could read. These sums are not the same measurement as the size of the file at each date, because the trims are not in them.
+
+### Other people's rules files
+
+I looked at how big other public rules files are. From the GitHub search I took the 300 repositories with the most stars and fetched the CLAUDE.md and AGENTS.md at the top of each. 144 of the 300 have at least one of the two files. Of the 206 files, 35 are under 100 bytes, which are pointers to the other file, and I left them out. The other 171 have a median of 7,189 bytes, a quarter are under 2,229 bytes and a quarter over 14,134, and the largest is 127,745. 16 are over 23.5 KB, the size of my file now. A second sample, the 100 repositories with the most stars among those tagged claude-code, gave 67 with a file and a median of 7,768 bytes over 84 real files, 13 of them over 23.5 KB. My global file is a personal one for all projects and most of these are project files, so the comparison shows only that the size is not unusual at the top end, and that most files are much smaller. The sample is by stars, not representative.
+
+### Does the position of a rule inside the long file matter?
+
+I added one rule that a script can check, to end every answer with the exact text [R-7], once near the top, once in the middle and once at the bottom of my 23.5 KB file. I gave the file to Claude Sonnet 5 as a project rules file with no tools, asked five short questions 20 times for each position and counted the answers that ended with the marker. Top 19 of 20, middle 20 of 20, bottom 18 of 18 (two runs returned nothing and are not counted), the rule alone 20 of 20, and the file without the rule 0 of 20. The one miss at the top was an answer that printed a tool name and nothing else. With this rule I saw no effect of the position. The limits are that it was one simple rule, one model and short questions that have nothing to do with the other rules, so it says nothing about a busy task.
 
 ## How the numbers were measured
 
@@ -98,18 +126,19 @@ Here are three statements about trimming a rules file, and what I found for each
 | Rule lines in the global file | 52 on 2 December, 55 on 7 December, before the fourth trim | counted in the saved copies |
 | Detail file | 98 KB on 3 December, 125 KB before and 127 KB after the fourth trim on 7 December | saved copy and the file itself |
 | Website rules file | 0.5 KB on 23 November, 14.1 KB on 7 December, 43 changes | version history |
-| Edits to the global file found in transcripts | 85 edits in 51 transcripts, 4 with a date | scan of the transcripts |
+| Edits to the global file found in transcripts | 85 edits in 51 transcripts, all 85 with a date | scan of the transcripts |
 
-### Counting trap: I could not date most edits
+### Counting trap: the edits are dated, but they are not a curve
 
-I scanned 2,941 transcripts for every write and edit of the global file and found 85, but only four carry a date. Adding up the edits would have given a total, not a curve, so the figure uses the saved copies and the whole-file writes instead.
+I scanned the transcripts for every write and edit of the global file and found 85, and all of them carry a date. Adding up the edits still gives only a total of what each edit added, because the trims are whole-file writes without a size I could read, so the figure uses the saved copies and the whole-file writes. The first scan read 2,941 transcripts and the later scan of hook texts 3,437, and I did not trace the difference.
 
 ### Method and limitations
 
-- Only four moments have an exact date, and the other sizes come from copies saved before a trim. The sizes right after the second and third trim were not saved, so I cannot say how much each of them removed. The size after the fourth trim was saved.
+- Only some moments of the file size are known exactly, and the other sizes come from copies saved before a trim. The sizes right after the second and third trim were not saved, so I cannot say how much each of them removed. The size after the fourth trim was saved.
 - The size before the first trim comes from the saved long form in the detail file. With its own heading and introduction that section is 29.0 KB, and the rule text alone, with its headings set back one level, is 28.8 KB (28,766 bytes). The 9,437 tokens were counted on that rule text.
 - Tokens are the model's own count, made with Claude Code on Claude Sonnet 5, minus a fixed baseline for the empty request, and each file was counted twice. The 7,817 tokens after the fourth trim were counted on 7 December against a baseline of 621 tokens measured again that day, because the baseline had dropped from 639 since the first counts. With that baseline the file before the fourth trim counts 9,220 tokens, one less than the 9,221 in the chart. Kilobytes are the size in bytes divided by 1,000. Other models, Codex included, give other counts.
 - I did not measure whether the agents followed the rules better or worse after a trim.
+- The hook text, the line lengths and the share per section come from my transcripts and saved copies, the labels of the edits are Claude Sonnet 5's judgement checked on 10 of 85, and the public sizes are bytes of the first CLAUDE.md or AGENTS.md at the top of each repository on 7 December 2026, found through the GitHub search. The position test used 100 runs of one rule, and a rule type that is harder to follow could behave differently.
 - One person, one machine.
 
 ## Sources
