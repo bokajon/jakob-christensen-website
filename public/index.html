@@ -1689,29 +1689,6 @@
   });
 })();
 </script>
-<!--cb:js:start--><script>
-(function () {
-  // Side section: one thing open at a time across the page. A skill group opening shuts an open toolkit, a toolkit opening shuts open groups.
-  var last = null;
-  function openStep() { return document.querySelector('.side .kit-step[aria-expanded="true"]'); }
-  document.querySelectorAll('details.group').forEach(function (g) {
-    g.addEventListener('toggle', function () { if (g.open) { var s = openStep(); if (s) { if (window.__kitNav) last = s; s.click(); } } });
-  });
-  document.querySelectorAll('.side .kit-step').forEach(function (b) {
-    b.addEventListener('click', function () {
-      setTimeout(function () {
-        if (b.getAttribute('aria-expanded') !== 'true') return;
-        document.querySelectorAll('details.group[open]:not(.is-closing)').forEach(function (g) { g.querySelector('summary').click(); });
-      }, 0);
-    });
-  });
-  document.addEventListener('click', function (e) {
-    if (!last || !e.target.closest('.kit-trail button')) return;
-    var s = last; last = null;
-    if (s.getAttribute('aria-expanded') !== 'true') s.click();
-  }, true);
-})();
-</script><!--cb:js:end-->
 <script>
 (function () {
   // Hover or focus on a Toolkit skill chip or stage: highlight the role words (Handlers, Fixers ...) it belongs to, the word only.
@@ -1754,5 +1731,28 @@
   document.addEventListener("focusout", clear);
 })();
 </script>
+<!--cb:js:start--><script>
+(function () {
+  // Side section: one thing open at a time across the page. A skill group opening shuts an open toolkit, a toolkit opening shuts open groups.
+  var last = null;
+  function openStep() { return document.querySelector('.side .kit-step[aria-expanded="true"]'); }
+  document.querySelectorAll('details.group').forEach(function (g) {
+    g.addEventListener('toggle', function () { if (g.open) { var s = openStep(); if (s) { if (window.__kitNav) last = s; s.click(); } } });
+  });
+  document.querySelectorAll('.side .kit-step').forEach(function (b) {
+    b.addEventListener('click', function () {
+      setTimeout(function () {
+        if (b.getAttribute('aria-expanded') !== 'true') return;
+        document.querySelectorAll('details.group[open]:not(.is-closing)').forEach(function (g) { g.querySelector('summary').click(); });
+      }, 0);
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!last || !e.target.closest('.kit-trail button')) return;
+    var s = last; last = null;
+    if (s.getAttribute('aria-expanded') !== 'true') s.click();
+  }, true);
+})();
+</script><!--cb:js:end-->
 </body>
 </html>
