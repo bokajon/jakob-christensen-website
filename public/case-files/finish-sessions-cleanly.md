@@ -41,7 +41,7 @@ Much of it has been open for more than a week: 55 of the 68 branches, 11 of the 
 The numbers above are mine. To get yours, give your agent this prompt in a repository you work in. It does not change your project files, branches or commits, and it does not fetch from the remote.
 
 ```
-Look at this repository and tell me three numbers: how many local branches are not merged into the main branch, how many extra work folders (git worktrees) exist besides this one and how many of those have changes nobody has committed, and how many commits exist only on this computer and not on the remote. Only look, change nothing, and do not run git fetch. Answer in three short lines.
+Look at this repository and tell me three numbers: how many local branches are not merged into this repository's default branch (say which branch you used), how many extra work folders (git worktrees) exist besides this one and how many of those have changes nobody has committed, and how many commits exist only on this computer, meaning they are reachable from a local branch but not from any remote-tracking branch (if there is no remote, say so). Only look, change nothing, and do not run git fetch. Answer in three short lines.
 ```
 
 I tested this prompt in a practice repository. The result is under Claims checked. Because the prompt fetches nothing, "only on this computer" is measured against what your computer last heard from the remote.
@@ -54,7 +54,7 @@ These rules are written for your agent, not for you, which is why they read like
 
    Why: Once the chat is closed, it is easy to forget which branch it was working on. An unmerged branch then looks the same whether it is still in progress or simply forgotten.
 
-2. **Never say done while something is open.** Never report "done" while a check is red, a question is open, work is uncommitted, or a background job still runs. A job counts as finished only when its own output shows it ended. If something is still open, end with what it waits for.
+2. **Never say done while something is open.** Never report "done" while something is open. Before you report completion, check your task's required checks, open questions, uncommitted changes and unfinished background jobs, and do not change unrelated work to satisfy this. A job counts as finished only when its exit status or task state confirms that it ended, and you check separately that it succeeded. If something is still open, end with what it waits for.
 
    Why: A check here means the project's tests, lint and build. "Done" reads like permission to close the chat. If something is still running at that moment, nobody is watching it anymore.
 
@@ -62,7 +62,7 @@ These rules are written for your agent, not for you, which is why they read like
 
    Why: In short: before the agent deletes a work folder, it checks that the folder's branch is already in the default branch. The commands are for the agent. The second one is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged. The work folder is the easiest place to finish a branch from, because everything the agent was working on is still there. Once the folder is gone, you have to look the branch up again to see what is unfinished.
 
-4. **Close with a report that can be checked.** End with a short report: what is not pushed, what is not deployed (not live yet), and for each finished step the command you ran and its result, one line each.
+4. **Close with a report that can be checked.** End with a short report that can be checked: what is not pushed, what is not deployed (not live yet), and for each finished step the check or command you ran and what it showed, one line each. Leave out secrets.
 
    Why: With a report like that you see what is left without scrolling through the whole chat, and you can rerun any command to check what the agent claims.
 
@@ -70,13 +70,13 @@ These rules are written for your agent, not for you, which is why they read like
 
    Why: A handoff note is what a session leaves for the next one, so the next one can continue without reading the old chat. The next session has not seen this conversation. Whatever the note leaves out, it has to dig up again on its own.
 
-6. **Write down what you put off.** Write every step you put off into a to-do file in the repository, in the same turn (one reply of the agent).
+6. **Write down what you put off.** Write every step you put off into the project's existing to-do or handoff file in the repository, in the same turn (one reply of the agent), without duplicates. If the project has none, ask where to put it. Do not edit files during read-only tasks.
 
    Why: A step that exists only in a chat is out of sight once the chat is closed, and nobody reads an old chat to find it. A file in the repository is still there when the next session starts.
 
 ## What these rules cost
 
-Your agent reads its rules file at the start of every session, so every line in it costs space each time. These six rules come to about 450 tokens (the units a model reads). That is small, but case #001 recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:
+Your agent reads its rules file at the start of every session, so every line in it costs space each time. These six rules come to about 550 tokens (the units a model reads). That is small, but case #001 recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:
 
 ```
 Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me three things: which of these rules I already have in other words, which of them contradict a rule of mine, and which are missing from my file. Change nothing.
@@ -96,7 +96,7 @@ I tested this prompt in a practice repository. The result is under Claims checke
 
    Why: A commit that was never pushed or backed up can be lost if your machine fails.
 
-3. **Let a hook catch a false "done".** Ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs.
+3. **Let a hook catch a false "done".** In Claude Code, ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs. In other agents, ask whether they offer a similar hook.
 
    Why: A Stop hook is a small script Claude Code runs when the agent finishes responding normally. "Why a hook" further down lists what to watch out for when you set one up. A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time.
 
