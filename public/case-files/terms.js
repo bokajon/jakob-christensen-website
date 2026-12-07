@@ -34,7 +34,7 @@
     "script": "A script is a short program that does one fixed job when it is started. It is like a note with the steps of a routine task, only that the computer follows the steps: rename these files, run these checks, copy that folder. It is usually a single plain text file, and an [[agent]] can write one or start one for you."
   }/*TERMS-END*/;
 
-  var OPEN_MS = 400, NEST_OPEN_MS = 250, CLOSE_MS = 200, NEST_CLOSE_MS = 400, GAP = 8, EDGE = 8, SLACK = 14, FADE_MS = 180, RAISE_MS = 500, MAX_OPEN = 30; /* MAX_OPEN: most cards open at once (Jakob, 2026-12-07: first 15, then "oder auf 30"). RAISE_MS: resting on an older card this long closes the cards above it */
+  var OPEN_MS = 400, NEST_OPEN_MS = 250, CLOSE_MS = 200, NEST_CLOSE_MS = 400, GAP = 8, EDGE = 8, SLACK = 14, FADE_MS = 320, RAISE_MS = 500, MAX_OPEN = 30; /* MAX_OPEN: most cards open at once (Jakob, 2026-12-07: first 15, then "oder auf 30"). RAISE_MS: resting on an older card this long closes the cards above it */
 
   var css = document.createElement("style");
   css.textContent =
