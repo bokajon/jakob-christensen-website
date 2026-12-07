@@ -149,12 +149,13 @@
     .rules .why { grid-column: 2; margin: .9rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--learn); font-size: .875rem; color: var(--muted); }
     .rules .why p { margin: 0; }
     .rules .why .lab { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--learn); margin-bottom: .2rem; }
-    .box { margin: 1.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); max-width: none; }
-    .box .gl { margin: 0 0 .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-    .box ul { margin: 0; padding-left: 1.2rem; } .box li + li { margin-top: .35rem; }
-    .box p, .box ul { max-width: none; } .box .fine { margin: .8rem 0 0; }
-    .box pre.prompt { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .875rem; margin: .6rem 0; }
-    .box .btn.copy { font-size: .875rem; padding: .35rem .7rem; color: var(--accent); }
+    .box { margin: 2.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+    .box h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
+    .box p, .box ul { max-width: none; margin: .5rem 0 0; }
+    .box ul { padding-left: 1.2rem; } .box li + li { margin-top: .4rem; }
+    .box pre { white-space: pre-wrap; margin: .75rem 0 .25rem; font-size: .875rem; background: var(--bg); }
+    .box .fine { margin: .5rem 0 0; }
+    .box .btn.copy { font-size: .875rem; padding: .35rem .7rem; color: var(--accent); margin: .5rem 0 0; }
     .rules .kind { margin: 0 0 .3rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--learn); }
     .changelog { margin: 3rem 0 0; font-size: .875rem; color: var(--muted); max-width: none; }
     .changelog span + span::before { content: "·"; margin: 0 .6rem; }
@@ -434,21 +435,23 @@ html { scroll-behavior: smooth; }
       </li>
     </ol>
 
-    <aside class="box" id="selftest" aria-label="Check your own setup"><p class="gl">Check your own setup</p>
+    <section class="box" id="check-your-setup">
+      <h2>Check your own setup</h2>
       <p>Give your agent this prompt to see what your own sessions have left running. It only reports and stops nothing.</p>
-      <pre class="prompt" id="p-selftest">Check what my agent sessions may have left running on this computer. List every Node process with its start time and the project folder named in its command line, and every program that is listening on a network port, with the port number. Say which ones look like a dev server, a test worker or a browser without a window. If a folder in a command line no longer exists, say so. If you cannot tell something, say that instead of guessing. Stop nothing, only report, and finish with the number of Node processes and the number of listening ports.</pre>
-      <p><button class="btn copy" type="button" data-copy="p-selftest">Copy the prompt</button></p>
+      <pre id="p-selftest"><code>Check what my agent sessions may have left running on this computer. List every Node process with its start time and the project folder named in its command line, and every program that is listening on a network port, with the port number. Say which ones look like a dev server, a test worker or a browser without a window. If a folder in a command line no longer exists, say so. If you cannot tell something, say that instead of guessing. Stop nothing, only report, and finish with the number of Node processes and the number of listening ports.</code></pre>
+      <button class="btn copy" type="button" data-copy="p-selftest">Copy the prompt</button>
       <p>Many Node processes are normal, because editors start some too, for example their language servers. What matters is a dev server or test worker whose folder is gone (rule 2), and a count that grows from one day to the next.</p>
       <p class="fine">I tested this prompt on 2026-12-06 in a scratch project. The result is under Claims checked.</p>
-    </aside>
+    </section>
 
-    <aside class="box" id="costcheck" aria-label="What the rules cost and how to check them against your own file"><p class="gl">What the rules cost, and how to fit them to your file</p>
+    <section class="box" id="rule-cost">
+      <h2>What these rules cost</h2>
       <p>The eight agent rules above are 1,070 characters, which is about 270 tokens. Your agent reads them at the start of every session, and Anthropic advises keeping that file short, so the rules should replace lines you already have, not add to them. This prompt does that comparison:</p>
-      <pre class="prompt" id="p-costcheck">Compare my rules file (CLAUDE.md in this folder) with the rules in claude-code-stability-rules.md. For each rule in the second file, tell me whether my file already has it, contradicts it, or lacks it, and give the matching line of my file where there is one. Change nothing.</pre>
-      <p><button class="btn copy" type="button" data-copy="p-costcheck">Copy the prompt</button></p>
+      <pre id="p-costcheck"><code>Compare my rules file (CLAUDE.md in this folder) with the rules in claude-code-stability-rules.md. For each rule in the second file, tell me whether my file already has it, contradicts it, or lacks it, and give the matching line of my file where there is one. Change nothing.</code></pre>
+      <button class="btn copy" type="button" data-copy="p-costcheck">Copy the prompt</button>
       <p>Download the rules with the button above and save them as <code>claude-code-stability-rules.md</code> next to your rules file.</p>
       <p class="fine">I tested this prompt in a scratch project. The result is under Claims checked. Use a larger model for this one.</p>
-    </aside>
+    </section>
 
     <p class="more">The details</p>
 
@@ -719,9 +722,11 @@ html { scroll-behavior: smooth; }
       }
       noOrphans();
       Array.prototype.forEach.call(document.querySelectorAll("button[data-copy]"), function (b) {
+        var old = b.textContent, timer;
         b.addEventListener("click", function () {
           var t = document.getElementById(b.getAttribute("data-copy")).textContent;
-          (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = "Copied"; }, function () { b.textContent = "Select and copy the text above"; });
+          function show(s) { b.textContent = s; clearTimeout(timer); timer = setTimeout(function () { b.textContent = old; }, 1500); }
+          (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { show("Copied"); }, function () { show("Select and copy the text above"); });
         });
       });
       function rulesText() { return "# 8 Rules to keep parallel Agent Sessions stable\n\n" + list("orders") + "\n"; }

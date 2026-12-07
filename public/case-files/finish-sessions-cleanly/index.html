@@ -152,13 +152,13 @@
     .rules .why { grid-column: 2; margin: .9rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--learn); font-size: .875rem; color: var(--muted); }
     .rules .why p { margin: 0; }
     .rules .why .lab { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--learn); margin-bottom: .2rem; }
-    .selftest { margin: 1.75rem 0 0; }
-    .selftest pre, .costbox pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: .6rem 0 .5rem; font-family: inherit; font-size: .875rem; max-width: none; }
-    .selftest .btn, .costbox .btn { font-size: .875rem; padding: .35rem .7rem; color: var(--accent); }
-    .selftest p, .costbox p { max-width: none; }
-    .costbox { margin: 1rem 0 1.5rem; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
-    .costbox .figt { margin-bottom: .4rem; }
-    .costbox p { margin: .4rem 0; font-size: .875rem; color: var(--soft); }
+    .box { margin: 2.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+    .box h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
+    .box p, .box ul { max-width: none; margin: .5rem 0 0; }
+    .box ul { padding-left: 1.2rem; } .box li + li { margin-top: .4rem; }
+    .box pre { white-space: pre-wrap; margin: .75rem 0 .25rem; font-size: .875rem; background: var(--bg); }
+    .box .fine { margin: .5rem 0 0; }
+    .box .btn.copy { font-size: .875rem; padding: .35rem .7rem; color: var(--accent); margin: .5rem 0 0; }
     .rules .kind { margin: 0 0 .3rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--learn); }
     .changelog { margin: 3rem 0 0; font-size: .875rem; color: var(--muted); max-width: none; }
     .changelog span + span::before { content: "·"; margin: 0 .6rem; }
@@ -394,13 +394,13 @@ html { scroll-behavior: smooth; }
     </ul>
     <p class="cap">Not all of this was forgotten. Some of it was work in progress, some was on purpose. But a list of branches does not tell you which is which, and that is why the agent should finish its part before it says done.</p>
 
-    <figure class="figbox selftest">
-      <p class="figt">Check your own setup</p>
-      <p class="figs">The numbers above are mine. To get yours, give your agent this prompt in a repository you work in. It only looks and changes nothing.</p>
-      <pre id="selftest">Look at this repository and tell me three numbers: how many local branches are not merged into the main branch, how many extra work folders (git worktrees) exist besides this one and how many of those have changes nobody has committed, and how many commits exist only on this computer and not on the remote. Only look, change nothing, and do not run git fetch. Answer in three short lines.</pre>
-      <button class="btn" type="button" data-copy="selftest">Copy the prompt</button>
-      <p class="cap">I tested this prompt in a practice repository. The result is under Claims checked. Because the prompt fetches nothing, "only on this computer" is measured against what your computer last heard from the remote.</p>
-    </figure>
+    <section class="box" id="check-your-setup">
+      <h2>Check your own setup</h2>
+      <p>The numbers above are mine. To get yours, give your agent this prompt in a repository you work in. It only looks and changes nothing.</p>
+      <pre id="selftest"><code>Look at this repository and tell me three numbers: how many local branches are not merged into the main branch, how many extra work folders (git worktrees) exist besides this one and how many of those have changes nobody has committed, and how many commits exist only on this computer and not on the remote. Only look, change nothing, and do not run git fetch. Answer in three short lines.</code></pre>
+      <button class="btn copy" type="button" data-copy="selftest">Copy the prompt</button>
+      <p class="fine">I tested this prompt in a practice repository. The result is under Claims checked. Because the prompt fetches nothing, "only on this computer" is measured against what your computer last heard from the remote.</p>
+    </section>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
     <p class="h2sub">These rules are written for your agent, not for you, which is why they read like orders. Paste them into the file your agent reads at the start of every session: <span class="term" data-term="rules-file">CLAUDE.md</span> for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. You can also download them. Each rule is tagged with the way it is best enforced. "One line" means a line in the file is enough. "Hook" means the rule has no exceptions, and Anthropic's best-practices page says such a rule belongs in a hook, a script Claude Code runs itself, because a line in a rules file is only a request that the agent can miss.</p>
@@ -408,15 +408,6 @@ html { scroll-behavior: smooth; }
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
       <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
     </p>
-    <div class="costbox">
-      <p class="figt">What these rules cost, and how to add them without doubling up</p>
-      <p>Your agent reads its rules file at the start of every session, so every line in it costs space each time. These six rules come to about 300 <span class="term" data-term="token">tokens</span>. That is small, but case #001 recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:</p>
-      <pre id="checkprompt">Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me three things: which of these rules I already have in other words, which of them contradict a rule of mine, and which are missing from my file. Change nothing.
-
-[paste the six rules here]</pre>
-      <button class="btn" type="button" data-copy="checkprompt">Copy the prompt</button>
-      <p>I tested this prompt in a practice repository. The result is under Claims checked. Read its answer before you act on it, because it can count a rule as already there on a looser match than you would make.</p>
-    </div>
     <ol class="rules" id="orders">
       <li id="rule-1">
         <div class="what">
@@ -467,6 +458,16 @@ html { scroll-behavior: smooth; }
         <div class="why"><p class="lab">Why</p><p>A step that exists only in a chat is out of sight once the chat is closed, and nobody reads an old chat to find it. A file in the repository is still there when the next session starts.</p></div>
       </li>
     </ol>
+
+    <section class="box" id="rule-cost">
+      <h2>What these rules cost</h2>
+      <p>Your agent reads its rules file at the start of every session, so every line in it costs space each time. These six rules come to about 300 <span class="term" data-term="token">tokens</span>. That is small, but case #001 recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:</p>
+      <pre id="checkprompt"><code>Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me three things: which of these rules I already have in other words, which of them contradict a rule of mine, and which are missing from my file. Change nothing.
+
+[paste the six rules here]</code></pre>
+      <button class="btn copy" type="button" data-copy="checkprompt">Copy the prompt</button>
+      <p>I tested this prompt in a practice repository. The result is under Claims checked. Read its answer before you act on it, because it can count a rule as already there on a looser match than you would make.</p>
+    </section>
 
     <h2>Habits for you (an agent cannot do these)</h2>
     <ol class="rules" id="habits">
@@ -751,11 +752,12 @@ html { scroll-behavior: smooth; }
         });
       }
       noOrphans();
-      Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (b) {
+      Array.prototype.forEach.call(document.querySelectorAll("button[data-copy]"), function (b) {
+        var old = b.textContent, timer;
         b.addEventListener("click", function () {
-          var t = document.getElementById(b.getAttribute("data-copy")).textContent, old = b.textContent;
-          function ok() { b.textContent = "Copied"; setTimeout(function () { b.textContent = old; }, 1500); }
-          if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {}); 
+          var t = document.getElementById(b.getAttribute("data-copy")).textContent;
+          function show(s) { b.textContent = s; clearTimeout(timer); timer = setTimeout(function () { b.textContent = old; }, 1500); }
+          (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { show("Copied"); }, function () { show("Select and copy the text above"); });
         });
       });
       function rulesText() { return "# Rules to finish Agent Sessions cleanly\n\n" + list("orders") + "\n"; }

@@ -63,6 +63,30 @@ Paste the rules into the file your agent reads at every start: CLAUDE.md for Cla
 
    Why: Under load a test can fail on timing alone, for example when it runs out of time because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code itself.
 
+## Check your own setup
+
+Give your agent this prompt to see what your own sessions have left running. It only reports and stops nothing.
+
+```
+Check what my agent sessions may have left running on this computer. List every Node process with its start time and the project folder named in its command line, and every program that is listening on a network port, with the port number. Say which ones look like a dev server, a test worker or a browser without a window. If a folder in a command line no longer exists, say so. If you cannot tell something, say that instead of guessing. Stop nothing, only report, and finish with the number of Node processes and the number of listening ports.
+```
+
+Many Node processes are normal, because editors start some too, for example their language servers. What matters is a dev server or test worker whose folder is gone (rule 2), and a count that grows from one day to the next.
+
+I tested this prompt on 2026-12-06 in a scratch project. The result is under Claims checked.
+
+## What these rules cost
+
+The eight agent rules above are 1,070 characters, which is about 270 tokens. Your agent reads them at the start of every session, and Anthropic advises keeping that file short, so the rules should replace lines you already have, not add to them. This prompt does that comparison:
+
+```
+Compare my rules file (CLAUDE.md in this folder) with the rules in claude-code-stability-rules.md. For each rule in the second file, tell me whether my file already has it, contradicts it, or lacks it, and give the matching line of my file where there is one. Change nothing.
+```
+
+Download the rules with the button above and save them as `claude-code-stability-rules.md` next to your rules file.
+
+I tested this prompt in a scratch project. The result is under Claims checked. Use a larger model for this one.
+
 ## Claims checked
 
 Each row is something I claim on this page, next to what the logs showed.
