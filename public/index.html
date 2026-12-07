@@ -298,12 +298,15 @@
     .video iframe { position: absolute; width: 135%; height: 135%; left: -17.5%; top: -17.5%; border: 0; display: block; }
     .video .cover { position: absolute; width: 135%; height: 135%; left: -17.5%; top: -17.5%; object-fit: cover; cursor: pointer; display: block; }
     .video .cover[hidden] { display: none; }
+    /* Transparent layer over the player: the player is a foreign iframe that swallows clicks, so this catches a click (play/pause) and a double click (full screen). */
+    .video .hit { position: absolute; inset: 0; cursor: pointer; }
+    .video:fullscreen { max-width: none; width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0; margin: 0; background: #000; }
     /* Clip with a red channel banner baked into the top left: zoom in a bit further so it stays cropped out. */
     .video.zoom iframe, .video.zoom .cover { width: 145%; height: 145%; left: -22.5%; top: -27.5%; }
     /* Clip with black bars baked in: zoom in further, centred, so the bars stay cropped out. */
     .video.zoom-bars iframe, .video.zoom-bars .cover { width: 150%; height: 150%; left: -25%; top: -25%; }
-    /* Previous / next clip: invisible until the pointer is over the row below the video (or a button has keyboard focus). */
-    .clip-nav { display: flex; justify-content: space-between; max-width: 640px; margin: 0.25rem auto 0; }
+    /* Previous / next clip: two arrows side by side, centred at the bottom edge of the window, invisible until the pointer is over them (or a button has keyboard focus). */
+    .clip-nav { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 5; display: flex; gap: 0.25rem; padding: 0.5rem 1.5rem 0.75rem; }
     .clip-nav button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; opacity: 0; transition: opacity 0.2s ease, color 0.15s ease; }
     .clip-nav:hover button, .clip-nav button:focus-visible { opacity: 1; }
     .clip-nav button:hover { color: var(--accent); }
@@ -998,6 +1001,7 @@
 
     <div class="video">
       <iframe id="clip" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <div id="hit" class="hit"></div>
       <img id="cover" class="cover" alt="" src="https://i.ytimg.com/vi/Ix6WHKxFWNw/maxresdefault.jpg">
     </div>
     <div class="clip-nav">
@@ -1029,6 +1033,7 @@
       var light = window.matchMedia("(pointer: coarse)").matches || conn.saveData === true || conn.type === "cellular" || /(^|slow-)(2g|3g)$/.test(conn.effectiveType || "");
       var loaded = false;
       var ready = false;
+      var playing = false;
       function playerSrc() {
         return "https://www.youtube-nocookie.com/embed/" + id + "?enablejsapi=1&cc_load_policy=0&controls=0&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1&fs=0&playsinline=1";
       }
@@ -1051,6 +1056,7 @@
         if (e.source !== clip.contentWindow) return;
         var data;
         try { data = JSON.parse(e.data); } catch (x) { return; }
+        if (data.info && typeof data.info.playerState === "number") playing = data.info.playerState === 1;
         if (data.event === "onApiChange" || (data.info && data.info.playerState === 1)) {
           send({ event: "command", func: "unloadModule", args: ["captions"] });
           send({ event: "command", func: "unloadModule", args: ["cc"] });
@@ -1098,6 +1104,21 @@
         }
         listen();
         document.getElementById("clip").contentWindow.postMessage(JSON.stringify({ event: "command", func: "playVideo", args: [] }), "*");
+      });
+      // A click on the player toggles play and pause, a double click toggles full screen (a double click also runs two clicks, so the single click waits a moment).
+      var hit = document.getElementById("hit");
+      var box = document.querySelector(".video");
+      var clickTimer = 0;
+      hit.addEventListener("click", function () {
+        clearTimeout(clickTimer);
+        clickTimer = setTimeout(function () {
+          send({ event: "command", func: playing ? "pauseVideo" : "playVideo", args: [] });
+        }, 250);
+      });
+      hit.addEventListener("dblclick", function () {
+        clearTimeout(clickTimer);
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (box.requestFullscreen) box.requestFullscreen();
       });
       function pause() {
         document.getElementById("clip").contentWindow.postMessage(JSON.stringify({ event: "command", func: "pauseVideo", args: [] }), "*");
