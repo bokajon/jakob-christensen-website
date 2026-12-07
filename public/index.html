@@ -277,6 +277,8 @@
     /* Cases icon and stamp colour (Jakob, 2026-12-07: terracotta #d9774a, between gold 42 deg and ice blue 195 deg; the word CASES stays white; replaces the ice blue stamp above). */
     .group-cases { --cases-hue: #d9774a; }
     .group-cases .group-icon { color: var(--cases-hue); overflow: visible; transition: transform 300ms ease; }
+    /* Cases head hover (Jakob, 2026-12-07: "hovern ueber cases sollte ebenfalls das orange haben statt gelb"): the word CASES turns terracotta instead of gold. */
+    .group-cases > .group-head:hover .skill-group, .group-cases > .group-head:focus-visible .skill-group { color: var(--cases-hue); }
     .group-cases > .group-head:hover .f-sheet, .group-cases > .group-head:focus-visible .f-sheet { transform: translateY(-4.4px); }
     .group-cases > .group-head:hover .f-front, .group-cases > .group-head:focus-visible .f-front { transform: skewX(-8deg) scaleY(.78); }
     .group-cases > .group-head:hover .group-icon, .group-cases > .group-head:focus-visible .group-icon { transform: rotate(-6deg) scale(1.08); }
