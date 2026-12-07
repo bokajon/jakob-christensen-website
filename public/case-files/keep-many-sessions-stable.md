@@ -8,7 +8,7 @@ My Claude app kept crashing whenever I ran many agent sessions side by side. The
 
 With many agent sessions (conversations with the agent) open at once, the Claude app on my Windows computer kept crashing. I often had several running side by side, each in its own copy of the project (a worktree).
 
-The obvious suspect is the number of sessions. The cause was what they left running: on the evening of 13 November a session that cleaned up my computer found 42 Node processes (the programs that run JavaScript tools such as dev servers) before it started and 4 after it had stopped the leftovers.
+The obvious suspect was the number of sessions. What I found instead was what they left running: on the evening of 13 November a session that cleaned up my computer found 42 Node processes (the programs that run JavaScript tools such as dev servers) before it started and 4 after it had stopped the leftovers.
 
 Rule of thumb: **Crashes came from what sessions left running, not from the sessions.** Dev servers, test workers and browsers that nobody stopped filled up the computer's memory.
 
@@ -16,13 +16,13 @@ Three kinds of program piled up. Dev servers serve your project on your own comp
 
 **Example**
 
-When Windows runs short of memory, it writes a warning to its event log (event 2004, "low virtual memory condition", where virtual memory is the RAM plus the page file on disk). The warning names the three programs holding the most memory. The daily counts of those warnings are listed in the table under "How the numbers were measured". On the evening of 13 November a cleanup stopped the leftover programs, and the new rules went in.
+When Windows runs short of memory, it writes a warning to its event log (event 2004, "low virtual memory condition", which Windows writes when the memory it can still promise to programs is nearly used up). The warning names the three programs holding the most memory. The daily counts of those warnings are listed in the table under "How the numbers were measured". On the evening of 13 November a cleanup stopped the leftover programs, and the new rules went in.
 
 **Key numbers**
 
 Warnings fell from about 24 to 2 a day after the cleanup.
 
-- 24 → 2 warnings a day, before and after the cleanup. More sessions were active per day afterwards, not fewer.
+- 24 → 2 warnings a day, before and after the cleanup. More sessions were active per day afterwards.
 - 19 of 20 crashes or hangs of the Claude app came within 30 minutes of a warning.
 
 The skills linked at the top are ready-made instruction files (a skill is a file the agent follows when a task fits it).
@@ -70,23 +70,23 @@ Each row is something I claim on this page, next to what the logs showed.
 | Claim | Measured |
 | --- | --- |
 | "Windows warnings about low memory dropped on 13 November." | 208 warnings from 5 Nov to 13 Nov 19:37 (8.8 days, about 24 a day), and 34 from then to 29 Nov (15.7 days, about 2 a day). |
-| "I work less, so there is less to crash." | No. Active sessions per day: 39-98 from 5 to 13 Nov, 85-295 from 22 to 29 Nov. |
-| "The crashes follow the warnings." | 19 of 20 crash or hang events of the Claude app (Windows events 1000 and 1002) lie within 30 minutes of a warning. Only 16.8 % of all minutes from 30 Oct to 29 Nov are that close to one. That is a match in time, not proof of cause. |
-| "Leftover dev servers and test workers were the main memory users." | Until 13 Nov 19:37, `node.exe` stood in the top three of 304 warnings 420 times (one warning can name several `node.exe` processes). Afterwards 26 times in 34 warnings. The warning names programs, not whether they were leftovers. |
+| "I work less, so there is less to crash." | No. Active sessions per day: 39-98 from 5 to 13 Nov, 7-87 from 14 to 21 Nov, 85-295 from 22 to 29 Nov. |
+| "The crashes happen close to the warnings." | 19 of 20 crash or hang events of the Claude app (Windows events 1000 and 1002) lie within 30 minutes of a warning. Only 16.8 % of all minutes from 30 Oct to 29 Nov are that close to one. That is a match in time, not proof of cause. |
+| "Leftover dev servers and test workers were the main memory users." | Until 13 Nov 19:37, `node.exe` stood in the top three of 304 warnings 420 times (one warning can name several `node.exe` processes). Afterwards it did so 26 times in 34 warnings. The warning names programs, not whether they were leftovers. |
 | "The cleanup freed the memory." | The session that ran it reported "10.9 GB commit free instead of 2.1 GB, 4 node processes instead of 42" (13 Nov, 19:37). Commit is the memory Windows has promised to programs, so "commit free" is how much it can still promise. The measurement was not repeated. |
 
 ## Why crashes can happen while memory looks free
 
 What limits Windows is the memory it has promised to programs (its commit charge), which cannot exceed the commit limit. The limit is the RAM plus the page file, the space on disk that Windows uses as overflow. When a program asks for more memory than the limit allows, the request fails, even if Task Manager shows RAM that nobody is using. That fits what I saw, but I did not record the commit figures at the moment of a crash, so it is the likely mechanism, not a proven one. The warning (event 2004) is Windows telling you the commit charge has reached a critical level, and each warning names the three programs with the largest share.
 
-Programs that a tool starts do not stop when the tool stops. Windows does not end a process's child processes when it ends the process, which is why a dev server can outlive the session that started it. Claude Code adds only partial cover. On macOS and Linux it stops background shell commands when the operating system reports critical memory pressure and the session has been idle for 30 minutes. Windows has no such signal, so on my computer that setting does nothing.
+Programs that a tool starts can keep running after the tool stops. Windows does not end a process's child processes when it ends the process, which is why a dev server can outlive the session that started it. Claude Code adds only partial cover. On macOS and Linux it stops background shell commands when the operating system reports critical memory pressure and the session has been idle for 30 minutes. Claude Code does not use that signal on Windows, so on my computer that setting does nothing.
 
 | What | Where it comes from | Year |
 |---|---|---|
 | The commit limit is the sum of physical memory and the page files (not quite all of the RAM counts), and allocations fail when the commit charge reaches it. | Mark Russinovich, "Pushing the Limits of Windows: Virtual Memory", Microsoft blog. It describes Windows Vista and Server 2008, so check your own Windows version. | 2008 |
 | The warning names the top three consumers of committed memory when the commit charge reaches a critical level. The same page calls it a normal condition. | Microsoft Learn, "Event ID 2004 - Resource Exhaustion Detector", for Windows Server 2008 R2. I did not check that Windows 10 and 11 word it the same way. | 2010 |
 | Ending a process does not end the child processes it created. A job object with the kill-on-close flag ends all of its processes when its last handle closes. | Microsoft Learn, "Terminating a Process" and "Job Objects" | 2025 |
-| macOS and Linux: Claude Code stops background shells under critical memory pressure after 30 idle minutes (`CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1` turns it off, v2.1.193 and later). Windows: no memory-pressure signal, so no effect. | Claude Code docs, environment variables page, read on 6 December 2026 | 2026 |
+| macOS and Linux: Claude Code stops background shells under critical memory pressure after 30 idle minutes (`CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1` turns it off, v2.1.193 and later). Windows: Claude Code does not use it there, so no effect. | Claude Code docs, environment variables page, read on 6 December 2026 | 2026 |
 
 The years are the dates the pages carry, so the two oldest describe the Windows of their time. Whether Claude Code also stops detached programs on Windows when it exits is not stated on the pages I read, so I treat it as not guaranteed. I did not look up what macOS and Linux do on their own beyond that setting.
 
@@ -94,7 +94,7 @@ The years are the dates the pages carry, so the two oldest describe the Windows 
 
 ### Summary
 
-- Windows low-memory warnings fell from about 24 a day to about 2 a day on the evening of 13 November 2026, while more sessions were active per day, not fewer.
+- Windows low-memory warnings fell from about 24 a day to about 2 a day on the evening of 13 November 2026, while more sessions were active per day.
 
 ### Warnings per day (20 Oct to 29 Nov 2026)
 
@@ -147,7 +147,7 @@ The years are the dates the pages carry, so the two oldest describe the Windows 
 | Item | Value |
 | --- | --- |
 | Windows warnings (event 2004) | 338 from 20 Oct to 29 Nov, 208 from 5 Nov to 13 Nov 19:37, 34 after 13 Nov 19:37 |
-| Active sessions per day | 39-98 from 5 to 13 Nov, 85-295 from 22 to 29 Nov |
+| Active sessions per day | 39-98 from 5 to 13 Nov, 7-87 from 14 to 21 Nov, 85-295 from 22 to 29 Nov |
 | Claude app crash or hang events | 20 (events 1000 and 1002), 19 within 30 minutes of a warning |
 | `node.exe` in the top three of a warning | 420 times in 304 warnings up to 13 Nov 19:37, 26 times in 34 warnings after (one warning can name several `node.exe` processes) |
 | Machine | 31.9 GB RAM, 2 GB page file on C:, 32 GB on D: |
@@ -172,7 +172,7 @@ The years are the dates the pages carry, so the two oldest describe the Windows 
 | Crash and hang events | `Get-WinEvent -FilterHashtable @{LogName="Application"; Id=1000,1002}`, filtered to the Claude app |
 | What changed | `git log` of the project, by date |
 
-The counts are a snapshot of 2026-11-29. Session numbers come from local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects).
+The counts are a snapshot of 2026-11-29. Session numbers come from local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects). A session counts as active on a day when its transcript holds at least one assistant message with that date. The time of day of the snapshot was not recorded. The 16.8 % compares 19 events against all minutes from 30 October to 29 November: a minute counts as close when a warning lies within 30 minutes before or after it, and overlapping windows count once.
 
 ### Method and limitations
 
@@ -181,8 +181,8 @@ The counts are a snapshot of 2026-11-29. Session numbers come from local transcr
 - Later peaks came from other work: Unreal (17-18 Nov, up to 10.9 GB), Python scripts (26-27 Nov, up to 32 GB), Firefox and `claude.exe` itself (up to 4.9 GB).
 - The warning names the programs holding the most memory, not whether they were leftovers.
 - Only one setup was measured: one person, one Windows machine, one project at that time.
-- How much any single rule helps was not measured. The rules are what was changed. The table above gives the dates. Running tests in forks instead of threads was not measured on its own either.
-- The 24 is the average of 5 November to 13 November 19:37, the 2 the average of the days after that up to 29 November.
+- How much any single rule helps was not measured. I introduced the rules on different days. The table above gives the dates. Running tests in forks instead of threads was not measured on its own either.
+- The first average (24 a day) covers 5 November to 13 November 19:37. The second (2 a day) covers the days after that up to 29 November.
 
 ## Sources
 
@@ -191,5 +191,6 @@ The counts are a snapshot of 2026-11-29. Session numbers come from local transcr
 - [Vitest: pool](https://vitest.dev/config/pool)
 - [Vitest: common errors](https://vitest.dev/guide/common-errors)
 - [Vite: troubleshooting](https://vite.dev/guide/troubleshooting)
+- [Vite: server options](https://vite.dev/config/server-options)
 - [Claude Code: changelog](https://code.claude.com/docs/en/changelog)
 - User reports on GitHub, not confirmed by Anthropic: [#48398](https://github.com/anthropics/claude-code/issues/48398) (orphaned dev servers after a desktop app crash on Windows), [#41742](https://github.com/anthropics/claude-code/issues/41742) (node and bash processes not released on Windows), [#67163](https://github.com/anthropics/claude-code/issues/67163) (1,220 orphaned node.exe processes after Playwright runs), [#96299](https://github.com/anthropics/claude-code/issues/96299) (claude.exe processes piling up over a day), [#66151](https://github.com/anthropics/claude-code/issues/66151) (child processes of Stop hooks survive on Windows)

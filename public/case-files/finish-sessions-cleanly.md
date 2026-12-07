@@ -30,9 +30,9 @@ You can ask your agent each of them in plain words. I don't ask any more: I type
 
 When I counted my 14 repositories on 1 December, this was still open:
 
-- 61 branches had not been merged into main.
+- 61 branches showed as not merged into main.
 - 132 extra work folders (worktrees) were still there, 20 of them with changes nobody had committed.
-- 112 commits existed only on my computer.
+- 112 commits had no copy on a remote, as far as my machine knew.
 
 Not all of this was forgotten. Some of it was work in progress, some was on purpose. But a list of branches does not tell you which is which, and that is why the agent should finish its part before it says done.
 
@@ -106,9 +106,9 @@ If a branch is deleted or a chat closed too early, a few things can still bring 
 | --- | --- | --- |
 | Git's log of recent moves (the reflog) | 30 days by default for commits that no branch points to anymore | It lives on this computer only, so it does not help if the disk is lost. |
 | The chat itself (its transcript) | 30 days by default (setting `cleanupPeriodDays`) | After that the old chat disappears from `/resume` and its record of what the agent did is deleted. Chats started in Claude Desktop are kept longer by default. |
-| Undo in Claude Code (`/rewind`) | The 100 most recent checkpoints | A file that only a shell command changed is not tracked. The docs themselves point to git for that. |
+| Undo in Claude Code (`/rewind`) | The 100 most recent checkpoints, swept after about 30 days like the transcript | A file that only a shell command changed is not tracked. The docs themselves point to git for that. |
 | A work folder Claude Code removes for you | Until the session ends | Files git ignores, such as `.env`, do not count as work, so they are deleted with the folder. |
-| Git's safe delete (`git branch -d`) | At the moment you delete | If the branch has a copy on the server, it is compared with that copy, not with main. A branch can pass while main still lacks its work. |
+| Git's safe delete (`git branch -d`) | At the moment you delete | If the branch has an upstream branch, `git branch -d` compares it with that upstream, not with main. Without an upstream it compares it with HEAD. Either way a branch can pass while main still lacks its work. |
 
 ## Claims checked
 
@@ -128,7 +128,7 @@ Three things to get right when your agent sets it up:
 
 - The hook runs after every answer, not only at the end of a session. So let it check only when the last message ends with your closing word, for example "Done." as its own paragraph (the hook gets the message as `last_assistant_message`). Otherwise every question to you gets blocked too.
 - Let it pass when `stop_hook_active` is true. Claude Code sets this field when the agent is already continuing because of an earlier block. Otherwise the hook can loop.
-- Each time the hook blocks the agent, it costs one more model call. A `SessionEnd` hook cannot block at all.
+- Each block sends the agent into another round of work, which costs one more model call. A `SessionEnd` hook cannot block at all.
 
 ## How the numbers were measured
 
@@ -161,7 +161,7 @@ The counts are a snapshot of 2026-12-01, taken read-only. The session numbers co
 
 ### Method and limitations
 
-- No `git fetch` was run, so "on no remote" is relative to the remote state at my last fetch. Some of the 112 commits may already be pushed.
+- No `git fetch` was run, so "on no remote" is relative to the remote state at my last fetch. Some of the 112 commits may already be pushed. The 112 count only the nine repositories that have a remote. My five repositories without one held 1,135 more.
 - 79 of the 112 commits are in one repository I deliberately do not push.
 - A branch counts as unmerged against the local default branch only. A branch landed by squash or cherry-pick can still show as unmerged.
 - The 61 branches and 132 worktrees include work in progress that is not meant to be finished yet. They show how much is open at once, not how much was forgotten.
