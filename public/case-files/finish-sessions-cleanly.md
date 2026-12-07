@@ -28,13 +28,13 @@ You can ask your agent each of them in plain words. I don't ask any more: I type
 
 **Example**
 
-When I counted my 14 repositories on 1 December, this was still open:
+When I counted my 14 repositories on 7 December, this was still open:
 
-- 61 branches showed as not merged into main.
-- 132 extra work folders (worktrees) were still there, 20 of them with changes nobody had committed.
-- 112 commits had no copy on a remote, as far as my machine knew.
+- 68 branches showed as not merged into main.
+- 146 extra work folders (worktrees) were still there, 21 of them with changes nobody had committed.
+- 45 commits had no copy on a remote, as far as my machine knew.
 
-Not all of this was forgotten. Some of it was work in progress, some was on purpose. But a list of branches does not tell you which is which, and that is why the agent should finish its part before it says done.
+Much of it has been open for more than a week: 55 of the 68 branches, 11 of the 21 work folders with uncommitted changes and 26 of the 45 commits without a copy on a remote. Not all of this was forgotten. Some of it was work in progress, some was on purpose. But a list of branches does not tell you which is which, and that is why the agent should finish its part before it says done.
 
 ## Check your own setup
 
@@ -136,18 +136,35 @@ Three things to get right when your agent sets it up:
 
 ### Summary
 
-- On 2026-12-01 my 14 repositories held 132 extra worktrees, 61 local branches not in the default branch, and 112 commits on no remote (in 3 of the 9 repositories with a remote). 1,051 of 2,659 main sessions in October and November ended with my closing word, "Fertig." (German for "Done.") or "Done.". For the branches those sessions created, I cannot say how many were never merged.
+- On 2026-12-07 my 14 repositories held 146 extra worktrees, 68 local branches not in the default branch, and 45 commits on no remote (in 3 of the 9 repositories with a remote). On 2026-12-01 the same counts were 132, 61 and 112. 1,050 of 2,659 main sessions in October and November ended with my closing word, "Fertig." (German for "Done.") or "Done.". 349 of them created a branch. For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I still cannot tell.
+- Most open items are older than a week: 55 of the 68 branches, 11 of the 21 worktrees with uncommitted changes and 26 of the 45 commits on no remote. No branch is older than 30 days, but 22 of the commits on no remote are.
 
 ### Measurements
 
 | Item | Value |
 | --- | --- |
 | Repositories | 14 of my local repositories, five of them without a remote |
-| Worktrees | 132 besides each main checkout, 20 with uncommitted changes (in 3 repositories) |
-| Branches not in the default branch | 61 (34 with a worktree) |
-| Commits on no remote | 112 in 3 of the 9 repositories with a remote, oldest 26 days, and 1,135 in the 5 repositories without a remote, oldest 51 days |
-| Main sessions, October and November 2026 | 2,659, of which 1,051 (40 %) whose last agent message has "Fertig." or "Done." as its own paragraph |
-| Of those 1,051, sessions that created a branch | 350 (33 %): 21 had every branch merged into the default branch, 1 had a branch that git still shows as unmerged although its change is in the default branch, 328 had a branch that no longer exists, so I cannot tell |
+| Worktrees | 146 besides each main checkout, 21 with uncommitted changes (in 3 repositories). On 2026-12-01: 132 and 20 |
+| Branches not in the default branch | 68 (38 with a worktree). On 2026-12-01: 61 (34 with a worktree) |
+| Commits on no remote | 45 in 3 of the 9 repositories with a remote, oldest 31 days, and 1,136 in the 5 repositories without a remote, oldest 57 days. On 2026-12-01: 112 (oldest 26 days) and 1,135 (oldest 51 days) |
+| Main sessions, October and November 2026 | 2,659, of which 1,050 (39 %) whose last agent message has "Fertig." or "Done." as its own paragraph (my first count on 2026-12-01 found 1,051) |
+| Of those 1,050, sessions that created a branch | 349 (33 %), found again with the same commands (350 on 2026-12-01) |
+| Of those 349, every branch merged | 295: in 21 the branches still existed and were merged, and for 274 more I found a trace of the merge. 178 of the 295 rest on a merge commit, a line in my merge log, a commit that is in the default branch or a branch that still exists. In 117 at least one branch rests on `git branch -d` alone |
+| Of those 349, at least one branch not merged | 11: in 10 a branch was deleted with `git branch -D` and I found no trace of a merge, in 1 a branch still exists that git shows as unmerged |
+| Of those 349, cannot tell | 43: for at least one branch I found no trace either way |
+| The 604 branches of those sessions | 529 merged: 203 by a merge commit, 1 by a commit that is in the default branch, 269 by `git branch -d`, 39 by a line in my merge log, 17 still existing and merged. 17 not merged: 16 deleted with `git branch -D`, 1 still existing and not merged. 58 cannot be told. Each branch is counted once, under the first trace found in the order of this list |
+
+### Age of what is open
+
+| Item, on 2026-12-07 | Under 1 day | 1-7 days | 8-30 days | Over 30 days |
+| --- | --- | --- | --- | --- |
+| Branches not in the default branch (68), by last commit | 3 | 10 | 55 | 0 |
+| Worktrees (146), by last commit on their HEAD | 22 | 69 | 53 | 2 |
+| Worktrees with uncommitted changes (21), by newest changed file | 2 | 7 | 11 | 0 |
+| Commits on no remote, repositories with a remote (45) | 15 | 4 | 4 | 22 |
+| Commits on no remote, repositories without a remote (1,136) | 0 | 1 | 97 | 1,038 |
+
+Age is counted in full days up to 2026-12-07. One of the 21 worktrees with uncommitted changes has only deleted files and so has no file to date. On 2026-12-01 I counted only the oldest commit, so there are no older buckets to compare.
 
 ### Commands
 
@@ -158,24 +175,38 @@ Three things to get right when your agent sets it up:
 | Commits on no remote | `git log --branches --not --remotes --oneline` |
 | Uncommitted changes | `git -C <worktree> status --porcelain` |
 | Branch merged? | `git merge-base --is-ancestor <branch> <default>` |
+| Branch still exists? | `git for-each-ref refs/heads` |
+| Merge commit names the branch | `git log <default> --merges --format=%H%x09%ct%x09%s`, then I read the branch name from each message |
+| Commit from the transcript exists | `git cat-file -e <hash>^{commit}`, then `git merge-base --is-ancestor <hash> <default>` |
+| Merge log line | my own merge script writes a log with a line that starts with "OK:" and names the branch, which I read from the log files in the repository's git folder |
+| Age of a branch or worktree | `git log -1 --format=%ct <branch or HEAD hash>` |
+| Age of an unpushed commit | `git log --branches --not --remotes --format=%ct` |
+| Age of uncommitted changes | `git -C <worktree> status --porcelain -uall`, then the modified time of each listed file on disk |
 
-The counts are a snapshot of 2026-12-01, taken read-only. The session numbers come from my local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects).
+The counts are a snapshot of 2026-12-07, taken read-only. The 2026-12-01 counts were taken the same way. The session numbers come from my local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects).
 
 ### Method and limitations
 
-- No `git fetch` was run, so "on no remote" is relative to the remote state at my last fetch. Some of the 112 commits may already be pushed. The 112 count only the nine repositories that have a remote. My five repositories without one held 1,135 more.
-- 79 of the 112 commits are in one repository I deliberately do not push.
+- No `git fetch` was run, so "on no remote" is relative to the remote state at my last fetch. Some of the 45 commits may already be pushed. The 45 count only the nine repositories that have a remote. My five repositories without one held 1,136 more.
+- On 2026-12-01, 79 of the 112 commits were in one repository I deliberately do not push. I did not check again which of today's 45 are in that repository, and I did not check why the count fell from 112 to 45.
 - A branch counts as unmerged against the local default branch only. A branch landed by squash or cherry-pick can still show as unmerged.
-- The 61 branches and 132 worktrees include work in progress that is not meant to be finished yet. They show how much is open at once, not how much was forgotten.
+- The 68 branches and 146 worktrees include work in progress that is not meant to be finished yet. They show how much is open at once, not how much was forgotten.
+- The 2026-12-07 snapshot was taken while other sessions of mine were running, so the counts move by a few from hour to hour. The worktree I made for this measurement is not counted.
+- The age of a worktree with uncommitted changes is the newest modified time of a changed file. A file's time changes when it is saved, copied or checked out, so it can look newer than the work it holds. A worktree whose only changes are deleted files has no such time and is left out of that row.
 - A session counts as "done" when "Fertig." or "Done." stands as its own paragraph in its last message. That is my own closing word, not something Claude Code records.
-- A session's branches are found from the `git worktree add -b`, `git switch -c` and `git checkout -b` commands in its transcript. This is a loose match. I delete a branch after it is merged, so most branches were gone and I could not check them. The result says nothing about how many sessions ended unfinished.
+- A session's branches are found from the `git worktree add -b`, `git switch -c` and `git checkout -b` commands in its transcript. This is a loose match, and a branch whose name a command builds from a variable is not found (4 such names stay unknown). I delete a branch after it is merged, so most branches were gone. The result says nothing about how many sessions ended unfinished.
+- I counted the sessions and branches again on 2026-12-07 with the same rules and got 1,050 closing sessions and 349 with a branch, one fewer each than on 2026-12-01. The re-run did not find the one session that showed a branch as unmerged although its change was in the default branch. All session numbers above are from the re-run.
+- To tell merged from not merged for branches that are gone, I looked for traces in 20 repositories, six of them not among the 14 above, because many of these sessions worked in one of those six. The traces, in this order: a merge commit on the default branch made after the session began that names the branch (as the merged branch or as the branch the default branch was merged into), a commit hash that the transcript shows for the branch and that is in the default branch, a `git branch -d` that the transcript shows succeeding, and an OK line of my merge script that names the branch. Only 1 branch was decided by a commit hash.
+- The merge commit and the OK line are matched by branch name and date only. If I reused a name for a later branch, the trace can belong to that one.
+- `git branch -d` refuses a branch that is not merged, but it compares the branch with its upstream branch, or with the branch that is checked out when there is no upstream. A success therefore shows the branch was merged into that, not necessarily into the default branch. 117 sessions rest on it alone for at least one branch.
+- A `git branch -D` forces the deletion. I counted it as "not merged" only when I found no trace of a merge, and a squash merge can leave no such trace. So the 11 sessions with a branch not merged may include branches that were merged by squash. 12 branches had traces of both kinds and I counted them as merged.
 - Only my work was measured: one person, one machine, my own repositories.
 - I did not measure how much any rule helps. The rules come from experience.
 - The token count of the rules (about 300) is estimated as the number of characters divided by four, not a measurement.
 
 ### Changes to this page
 
-What changed: added a self-check prompt, a tag on each rule, a note on what the rules cost with a prompt to compare them with your own file, and a table of how long the safety nets hold. Rule texts and numbers are unchanged.
+What changed on 2026-12-07: I counted the open branches, worktrees and unpushed commits again and show the 2026-12-01 counts next to them. Each open item now has an age. For the sessions that created a branch I looked up the branches that no longer exist in merge commits, commit hashes, delete commands and merge logs, so only 43 of 349 sessions are left as "cannot tell". Rule texts are unchanged. Before that: added a self-check prompt, a tag on each rule, a note on what the rules cost with a prompt to compare them with your own file, and a table of how long the safety nets hold.
 
 ## Sources
 
