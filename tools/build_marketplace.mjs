@@ -90,7 +90,10 @@ const groupText = [
     "An AI generated model is usually one single mesh. This skill cuts it into named parts with pivots and exports it for your engine."],
 ];
 const kitFor = new Map(kitMembers);
-kitFor.set("blender", names.filter((n) => ![...kitMembers.values()].some((l) => l.includes(n))));
+// attic, tidy-sessions and tidy-worktrees are no longer chips of the Clear Desk Toolkit (they sit inside /cleanup-crew, Jakob 2026-12-07), but the README still lists them with the other clean-up skills.
+const insideCrew = ["attic", "tidy-sessions", "tidy-worktrees"];
+kitFor.set("storage", kitMembers.get("storage").flatMap((n) => (n === "cleanup-crew" ? [n, ...insideCrew] : [n])));
+kitFor.set("blender", names.filter((n) => !kitFor.get("storage").includes(n) && ![...kitMembers.values()].some((l) => l.includes(n))));
 for (const id of kitMembers.keys()) if (!groupText.some((g) => g[0] === id)) throw new Error(`Toolkit "${id}" has no problem text in build_marketplace.mjs`);
 const placed = [];
 const groups = groupText.map(([id, title, text]) => {

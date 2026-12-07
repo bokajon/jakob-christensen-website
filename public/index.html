@@ -420,8 +420,10 @@
   :root .skill-group, :root .list-label h2, :root .group-cases .skill-more { font-size: 1rem; }
   :root .skills h4, :root .skill-sum, :root .km-name, :root .crew-zip, :root footer { font-size: 0.875rem; }
   :root .group-count, :root .fav-legend, :root .download .ext, :root .kit-crews, :root .link, :root .coming { font-size: 0.75rem; }
-  /* Hover a Toolkit skill or stage: the role words it belongs to turn gold (only the word, not the row). */
+  .kit-member .crew-pill { margin: 0 0 0 0.5rem; }
+  /* Hover a Toolkit skill or stage: the role words in "On this job" turn gold, the group heading gets a thin gold frame (only the word, not the row). */
   :root .role-hl { color: var(--accent); transition: color 0.15s; }
+  :root .role-box { align-self: flex-start; outline: 1px solid var(--accent); outline-offset: 3px; border-radius: 0.4rem; }
   @media (prefers-reduced-motion: reduce) { :root .role-hl { transition: none; } }
   /* Installation: a second paragraph like the intro above it, no box, italic (Jakob, 2026-12-07: "ist mir zu laut sonst"). */
   :root .install { display: block; margin: 0.6rem 0 0.5rem; padding: 0; border: 0; border-radius: 0; background: none; color: var(--muted); font-style: italic; font-size: 1rem; text-wrap: wrap; }
@@ -637,9 +639,9 @@
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="am-i-done"><span class="km-name">/am-i-done</span></button></li><li><button type="button" class="kit-member" data-skill="strays"><span class="km-name">/strays</span></button></li><li><button type="button" class="kit-member" data-skill="stamped"><span class="km-name">/stamped</span></button></li><li><button type="button" class="kit-member" data-skill="fresh"><span class="km-name">/fresh</span></button></li></ul>
           </div><div class="kit-panel" id="kit-storage" hidden>
             <div class="kit-top"><p class="kit-when">When things pile up: archive finished chats, remove merged copies of your project, and free disk space.</p>
-            <a class="download pack-dl" href="agent-skills/kit-clear-desk.zip" download="kit-clear-desk.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 5</span></a></div>
-            <p class="kit-crews">On this job: 5 Cleaners</p>
-            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cleanup-crew"><span class="km-name">/cleanup-crew</span></button></li><li><button type="button" class="kit-member" data-skill="attic"><span class="km-name">/attic</span></button></li><li><button type="button" class="kit-member" data-skill="tidy-sessions"><span class="km-name">/tidy-sessions</span></button></li><li><button type="button" class="kit-member" data-skill="tidy-worktrees"><span class="km-name">/tidy-worktrees</span></button></li><li><button type="button" class="kit-member" data-skill="sweep"><span class="km-name">/sweep</span></button></li></ul>
+            <a class="download pack-dl" href="agent-skills/kit-clear-desk.zip" download="kit-clear-desk.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 8</span></a></div>
+            <p class="kit-crews">On this job: 2 Cleaners</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cleanup-crew"><span class="km-name">/cleanup-crew</span><span class="crew-pill">6 skills in 1</span></button></li><li><button type="button" class="kit-member" data-skill="sweep"><span class="km-name">/sweep</span></button></li></ul>
           </div>
           </div>
           </div>
@@ -1166,9 +1168,9 @@
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="am-i-done"><span class="km-name">/am-i-done</span></button></li><li><button type="button" class="kit-member" data-skill="strays"><span class="km-name">/strays</span></button></li><li><button type="button" class="kit-member" data-skill="stamped"><span class="km-name">/stamped</span></button></li><li><button type="button" class="kit-member" data-skill="fresh"><span class="km-name">/fresh</span></button></li></ul>
           </div><div class="kit-panel" id="kit-storage" hidden>
             <div class="kit-top"><p class="kit-when">When things pile up: archive finished chats, remove merged copies of your project, and free disk space.</p>
-            <a class="download pack-dl" href="agent-skills/kit-clear-desk.zip" download="kit-clear-desk.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 5</span></a></div>
-            <p class="kit-crews">On this job: 5 Cleaners</p>
-            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cleanup-crew"><span class="km-name">/cleanup-crew</span></button></li><li><button type="button" class="kit-member" data-skill="attic"><span class="km-name">/attic</span></button></li><li><button type="button" class="kit-member" data-skill="tidy-sessions"><span class="km-name">/tidy-sessions</span></button></li><li><button type="button" class="kit-member" data-skill="tidy-worktrees"><span class="km-name">/tidy-worktrees</span></button></li><li><button type="button" class="kit-member" data-skill="sweep"><span class="km-name">/sweep</span></button></li></ul>
+            <a class="download pack-dl" href="agent-skills/kit-clear-desk.zip" download="kit-clear-desk.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 8</span></a></div>
+            <p class="kit-crews">On this job: 2 Cleaners</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cleanup-crew"><span class="km-name">/cleanup-crew</span><span class="crew-pill">6 skills in 1</span></button></li><li><button type="button" class="kit-member" data-skill="sweep"><span class="km-name">/sweep</span></button></li></ul>
           </div>
           </div>
           </div>
@@ -1709,12 +1711,12 @@
     p.innerHTML = p.innerHTML.replace(RX, function (m) { return '<span class="role-word" data-role="' + role(m) + '">' + m + "</span>"; });
     p.dataset.roles = "1";
   }
-  function add(el) { if (el) { el.classList.add("role-hl"); lit.push(el); } }
-  function clear() { lit.forEach(function (e) { e.classList.remove("role-hl"); }); lit = []; }
+  function add(el, cls) { if (el) { el.classList.add(cls); lit.push([el, cls]); } }
+  function clear() { lit.forEach(function (x) { x[0].classList.remove(x[1]); }); lit = []; }
   function mark(roles, panel) {
     roles.forEach(function (r) {
-      add(document.querySelector("#g-" + r + " > summary .group-text span"));
-      if (panel) panel.querySelectorAll('.role-word[data-role="' + r + '"]').forEach(add);
+      add(document.querySelector("#g-" + r + " > summary .group-text span"), "role-box");
+      if (panel) panel.querySelectorAll('.role-word[data-role="' + r + '"]').forEach(function (w) { add(w, "role-hl"); });
     });
   }
   function onIn(e) {
