@@ -421,9 +421,8 @@
   :root .skills h4, :root .skill-sum, :root .km-name, :root .crew-zip, :root footer { font-size: 0.875rem; }
   :root .group-count, :root .fav-legend, :root .download .ext, :root .kit-crews, :root .link, :root .coming { font-size: 0.75rem; }
   .kit-member .crew-pill { margin: 0 0 0 0.5rem; }
-  /* Hover a Toolkit skill or stage: the role words in "On this job" turn gold, the group heading gets a thin gold frame (only the word, not the row). */
+  /* Hover a Toolkit skill or stage: the role words in "On this job" turn gold, the group heading word does too (only the word, not the row). */
   :root .role-hl { color: var(--accent); transition: color 0.15s; }
-  :root .role-box { align-self: flex-start; outline: 1px solid var(--accent); outline-offset: 3px; border-radius: 0.4rem; }
   @media (prefers-reduced-motion: reduce) { :root .role-hl { transition: none; } }
   /* Installation: a second paragraph like the intro above it, no box, italic (Jakob, 2026-12-07: "ist mir zu laut sonst"). */
   :root .install { display: block; margin: 0.6rem 0 0.5rem; padding: 0; border: 0; border-radius: 0; background: none; color: var(--muted); font-style: italic; font-size: 1rem; text-wrap: wrap; }
@@ -1715,7 +1714,7 @@
   function clear() { lit.forEach(function (x) { x[0].classList.remove(x[1]); }); lit = []; }
   function mark(roles, panel) {
     roles.forEach(function (r) {
-      add(document.querySelector("#g-" + r + " > summary .group-text span"), "role-box");
+      add(document.querySelector("#g-" + r + " > summary .group-text span"), "role-hl");
       if (panel) panel.querySelectorAll('.role-word[data-role="' + r + '"]').forEach(function (w) { add(w, "role-hl"); });
     });
   }
