@@ -14,9 +14,9 @@ export const CB_CSS = fs.readFileSync(path.join(here, "casebook.css"), "utf8").r
 const FONT_LINKS =
   '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">';
 
-// Read before the first paint. Sherlock view is the default. It is dark only (the light switch is hidden there), so a stored light choice is ignored in it, not deleted.
+// Read before the first paint. Classic view is the default (Jakob, 2026-12-07: "bitte wieder normaler stil überall"). Sherlock view is dark only (the light switch is hidden there), so a stored light choice is ignored in it, not deleted.
 const HEAD_JS =
-  '<script>try{window.__classic=localStorage.getItem("sh-view")==="classic"}catch(e){window.__classic=false}if(window.__classic)document.documentElement.setAttribute("data-view","classic");else{document.documentElement.removeAttribute("data-theme");document.write(' +
+  '<script>try{window.__classic=localStorage.getItem("sh-view")!=="sherlock"}catch(e){window.__classic=true}if(window.__classic)document.documentElement.setAttribute("data-view","classic");else{document.documentElement.removeAttribute("data-theme");document.write(' +
   JSON.stringify(FONT_LINKS).replace(/<\//g, "<\\/") +
   ")}</script>";
 
