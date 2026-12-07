@@ -339,7 +339,7 @@ html { scroll-behavior: smooth; }
   <!--site-nav:start--><div class="shell"><div class="layout-nav">
   <!--site-nav:end-->
   <main class="page-card">
-    <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><a href="/case-files/a-study-in-tokens/" title="Case #001: A Study in Tokens">#001</a><a href="/case-files/rules-for-faster-sessions/" title="Case #002: A Scandal in Slow Motion">#002</a><span aria-current="page">#003</span><span class="casename">His Last Commit</span><a href="/case-files/keep-many-sessions-stable/" title="Case #004: The Sign of the Many">#004</a><a href="/case-files/the-adventure-of-the-empty-context/" title="Case #008: The Adventure of the Empty Context">#008</a></span></span></p>
+    <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><a href="/case-files/a-study-in-tokens/" title="Case #001: A Study in Tokens">#001</a><a href="/case-files/rules-for-faster-sessions/" title="Case #002: A Scandal in Slow Motion">#002</a><span aria-current="page">#003</span><span class="casename">His Last Commit</span><a href="/case-files/keep-many-sessions-stable/" title="Case #004: The Sign of the Many">#004</a><a href="/case-files/the-adventure-of-the-empty-context/" title="Case #005: The Adventure of the Empty Context">#005</a></span></span></p>
     <h1>6 Rules + 3 Habits to finish Agent Sessions cleanly</h1>
     <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-11-29">2026-11-29</time></p>
     <p class="tldr">An agent once told me its work was merged when it was not, and then I found more loose ends in my repositories. These 6 rules and 3 habits make your agent finish everything before it says it is done.</p>
@@ -388,9 +388,9 @@ html { scroll-behavior: smooth; }
     <p class="more" style="margin-top:2.25rem">Example</p>
     <p>When I counted my 14 repositories on 1 December, this was still open:</p>
     <ul class="tiles">
-      <li><b>61</b><span>branches had not been merged into main.</span></li>
+      <li><b>61</b><span>branches showed as not merged into main.</span></li>
       <li><b>132</b><span>extra worktrees were still there, 20 of them with changes nobody had committed.</span></li>
-      <li><b>112</b><span>commits existed only on my computer.</span></li>
+      <li><b>112</b><span>commits had no copy on a remote, as far as my machine knew.</span></li>
     </ul>
     <p class="cap">Not all of this was forgotten. Some of it was work in progress, some was on purpose. But a list of branches does not tell you which is which, and that is why the agent should finish its part before it says done.</p>
 
@@ -501,9 +501,9 @@ html { scroll-behavior: smooth; }
       <tbody>
         <tr><th scope="row">Git's log of recent moves (the reflog)</th><td>30 days by default for commits that no branch points to anymore</td><td>It lives on this computer only, so it does not help if the disk is lost.</td></tr>
         <tr><th scope="row">The chat itself (its transcript)</th><td>30 days by default (setting <code>cleanupPeriodDays</code>)</td><td>After that the old chat disappears from <code>/resume</code> and its record of what the agent did is deleted. Chats started in Claude Desktop are kept longer by default.</td></tr>
-        <tr><th scope="row">Undo in Claude Code (<code>/rewind</code>)</th><td>The 100 most recent checkpoints</td><td>A file that only a shell command changed is not tracked. The docs themselves point to git for that.</td></tr>
+        <tr><th scope="row">Undo in Claude Code (<code>/rewind</code>)</th><td>The 100 most recent checkpoints, swept after about 30 days like the transcript</td><td>A file that only a shell command changed is not tracked. The docs themselves point to git for that.</td></tr>
         <tr><th scope="row">A work folder Claude Code removes for you</th><td>Until the session ends</td><td>Files git ignores, such as <code>.env</code>, do not count as work, so they are deleted with the folder.</td></tr>
-        <tr><th scope="row">Git's safe delete (<code>git branch -d</code>)</th><td>At the moment you delete</td><td>If the branch has a copy on the server, it is compared with that copy, not with main. A branch can pass while main still lacks its work.</td></tr>
+        <tr><th scope="row">Git's safe delete (<code>git branch -d</code>)</th><td>At the moment you delete</td><td>If the branch has an upstream branch, <code>git branch -d</code> compares it with that upstream, not with main. Without an upstream it compares it with HEAD. Either way a branch can pass while main still lacks its work.</td></tr>
       </tbody>
     </table></div>
 
@@ -523,7 +523,7 @@ html { scroll-behavior: smooth; }
       <ul class="open">
         <li>The hook runs after every answer, not only at the end of a session. So let it check only when the last message ends with your closing word, for example "Done." as its own paragraph (the hook gets the message as <code>last_assistant_message</code>). Otherwise every question to you gets blocked too.</li>
         <li>Let it pass when <code>stop_hook_active</code> is true. Claude Code sets this field when the agent is already continuing because of an earlier block. Otherwise the hook can loop.</li>
-        <li>Each time the hook blocks the agent, it costs one more model call. A <code>SessionEnd</code> hook cannot block at all.</li>
+        <li>Each block sends the agent into another round of work, which costs one more model call. A <code>SessionEnd</code> hook cannot block at all.</li>
       </ul>
     </details>
 
@@ -561,7 +561,7 @@ html { scroll-behavior: smooth; }
 
       <h3>Method and limitations</h3>
       <ul class="open">
-        <li>No <code>git fetch</code> was run, so "on no remote" is relative to the remote state at my last fetch. Some of the 112 commits may already be pushed.</li>
+        <li>No <code>git fetch</code> was run, so "on no remote" is relative to the remote state at my last fetch. Some of the 112 commits may already be pushed. The 112 count only the nine repositories that have a remote. My five repositories without one held 1,135 more.</li>
         <li>79 of the 112 commits are in one repository I deliberately do not push.</li>
         <li>A branch counts as unmerged against the local default branch only. A branch landed by squash or cherry-pick can still show as unmerged.</li>
         <li>The 61 branches and 132 worktrees include work in progress that is not meant to be finished yet. They show how much is open at once, not how much was forgotten.</li>
@@ -592,7 +592,7 @@ html { scroll-behavior: smooth; }
         <li><a href="/case-files/a-study-in-tokens/">Case #001: A Study in Tokens</a><span class="cs">7 Rules + 7 Habits to reduce Agent Usage</span></li>
         <li><a href="/case-files/rules-for-faster-sessions/">Case #002: A Scandal in Slow Motion</a><span class="cs">6 Rules + 3 Habits to speed up Agent Sessions</span></li>
         <li><a href="/case-files/keep-many-sessions-stable/">Case #004: The Sign of the Many</a><span class="cs">8 Rules to keep parallel Agent Sessions stable</span></li>
-        <li><a href="/case-files/the-adventure-of-the-empty-context/">Case #008: The Adventure of the Empty Context</a><span class="cs">2 Rules to hand off to a fresh chat before the context gets long</span></li>
+        <li><a href="/case-files/the-adventure-of-the-empty-context/">Case #005: The Adventure of the Empty Context</a><span class="cs">2 Rules to hand off to a fresh chat before the context gets long</span></li>
       </ul>
     </nav>
   </main><!--cb:aside:start-->
@@ -661,7 +661,7 @@ html { scroll-behavior: smooth; }
             </li>
             <li>
               <a class="skill-head case-link" href="/case-files/the-adventure-of-the-empty-context/">
-                <h4><span class="case-no">Case #008</span> The Adventure of the Empty Context</h4>
+                <h4><span class="case-no">Case #005</span> The Adventure of the Empty Context</h4>
                 <span class="skill-sum">2 Rules to hand off to a fresh chat before the context gets long</span>
               </a>
             </li>

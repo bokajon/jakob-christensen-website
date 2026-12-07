@@ -335,21 +335,21 @@ html { scroll-behavior: smooth; }
   <!--site-nav:start--><div class="shell"><div class="layout-nav">
   <!--site-nav:end-->
   <main class="page-card">
-    <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><a href="/case-files/a-study-in-tokens/" title="Case #001: A Study in Tokens">#001</a><a href="/case-files/rules-for-faster-sessions/" title="Case #002: A Scandal in Slow Motion">#002</a><a href="/case-files/finish-sessions-cleanly/" title="Case #003: His Last Commit">#003</a><span aria-current="page">#004</span><span class="casename">The Sign of the Many</span><a href="/case-files/the-adventure-of-the-empty-context/" title="Case #008: The Adventure of the Empty Context">#008</a></span></span></p>
+    <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><a href="/case-files/a-study-in-tokens/" title="Case #001: A Study in Tokens">#001</a><a href="/case-files/rules-for-faster-sessions/" title="Case #002: A Scandal in Slow Motion">#002</a><a href="/case-files/finish-sessions-cleanly/" title="Case #003: His Last Commit">#003</a><span aria-current="page">#004</span><span class="casename">The Sign of the Many</span><a href="/case-files/the-adventure-of-the-empty-context/" title="Case #005: The Adventure of the Empty Context">#005</a></span></span></p>
     <h1>8 Rules to keep parallel Agent Sessions stable</h1>
     <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-11-29">2026-11-29</time></p>
     <p class="tldr">My Claude app kept crashing whenever I ran many agent sessions side by side. The problem was not the sessions but the programs they left running. These 8 rules clean up those leftovers.</p>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/am-i-done/">/am-i-done</a></p>
 
     <p class="lede">With many <span class="term" data-term="agent">agent</span> <span class="term" data-term="session">sessions</span> open at once, the Claude app on my Windows computer kept crashing. I often had several running side by side, each in its own <span class="term" data-term="worktree">worktree</span>.</p>
-    <p class="lede">The obvious suspect is the number of sessions. The cause was what they left running: on the evening of 13 November a session that cleaned up my computer found 42 <span class="term" data-term="node-exe">Node processes</span> before it started and 4 after it had stopped the leftovers.</p>
+    <p class="lede">The obvious suspect was the number of sessions. What I found instead was what they left running: on the evening of 13 November a session that cleaned up my computer found 42 <span class="term" data-term="node-exe">Node processes</span> before it started and 4 after it had stopped the leftovers.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Crashes came from what sessions left running, not from the sessions.<small>Dev servers, test workers and browsers that nobody stopped filled up the computer's memory.</small></p>
 
     <nav class="glance" aria-label="The agent rules at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Stop your dev servers after the merge</a></li><li><a href="#rule-2">Clean up leftovers at the start</a></li><li><a href="#rule-3">Give each dev server a fixed port</a></li><li><a href="#rule-4">Keep other sessions' folders out of the watcher</a></li><li><a href="#rule-5">Run tests in few, separate processes</a></li><li><a href="#rule-6">Small commit, small test run</a></li><li><a href="#rule-7">One integration at a time</a></li><li><a href="#rule-8">Retry a red check once with one worker</a></li></ol></nav>
     <p>Three kinds of program piled up: <span class="term" data-term="dev-server">dev servers</span>, <span class="term" data-term="test-worker">test workers</span> and <span class="term" data-term="headless-browser">headless browsers</span>. Each of them holds memory until someone stops it, and in my sessions often nobody did.</p>
 
     <p class="more" style="margin-top:2.25rem">Example</p>
-    <p>When Windows runs short of memory, it writes a warning to its event log (event 2004, "low virtual memory condition", where virtual memory is the RAM plus the page file on disk). The warning names the three programs holding the most memory. This is how many of those warnings my computer logged each day:</p>
+    <p>When Windows runs short of memory, it writes a warning to its event log (event 2004, "low virtual memory condition", which Windows writes when the memory it can still promise to programs is nearly used up). The warning names the three programs holding the most memory. This is how many of those warnings my computer logged each day:</p>
 
     <figure class="figbox" style="margin-top:1rem">
       <p class="figt">Warnings fell from about 24 to 2 a day after the cleanup</p><p class="figs">Windows low-memory warnings per day, 20 Oct to 29 Nov 2026</p>
@@ -357,7 +357,7 @@ html { scroll-behavior: smooth; }
       <figcaption class="cap">One bar is one day. On the evening of 13 November (highlighted) a cleanup stopped the leftover programs, and the new rules went in.</figcaption>
     </figure>
     <ul class="tiles">
-      <li><b>24 → 2</b><span>warnings a day, before and after the cleanup. More sessions were active per day afterwards, not fewer.</span></li>
+      <li><b>24 → 2</b><span>warnings a day, before and after the cleanup. More sessions were active per day afterwards.</span></li>
       <li><b>19 of 20</b><span>crashes or hangs of the Claude app came within 30 minutes of a warning.</span></li>
     </ul>
     <p class="fine">The <span class="term" data-term="skill">skills</span> linked at the top are ready-made instruction files.</p>
@@ -381,7 +381,7 @@ html { scroll-behavior: smooth; }
         <div class="what">
           <p class="kind">Hook</p>
           <h3 class="t">Clean up leftovers at the start</h3>
-          <p class="r">At the start of a session, look for dev servers and headless browsers that run from a folder which no longer exists, and stop only those.</p>
+          <p class="r">At the start of a session, check running dev servers and headless browsers for paths that point to a worktree folder that no longer exists, and stop only those.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>A hook runs a script when a session starts, and that script does the cleanup.</p><p>A server whose folder is gone has nothing left to serve but still holds its memory, so stopping it disturbs no other session.</p></div>
       </li>
@@ -389,7 +389,7 @@ html { scroll-behavior: smooth; }
         <div class="what">
           <p class="kind">Setting</p>
           <h3 class="t">Give each dev server a fixed port</h3>
-          <p class="r">Give each dev server a fixed port and make it fail instead of moving to another one (in Vite: <code>strictPort</code>).</p>
+          <p class="r">Give each dev server its own fixed port per worktree and make it fail instead of moving to another one (in Vite: <code>strictPort</code>).</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>Without a fixed port, a new server quietly starts on the next free port while the old one keeps running, and you may be looking at the old page without noticing.</p></div>
       </li>
@@ -421,7 +421,7 @@ html { scroll-behavior: smooth; }
         <div class="what">
           <p class="kind">Hook</p>
           <h3 class="t">One integration at a time</h3>
-          <p class="r">Allow one integration at a time and enforce it with a lock.</p>
+          <p class="r">Allow one integration at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when that process no longer exists.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>A hook puts the lock into the integration script.</p><p>A lock makes a second integration wait until the first has finished.</p><p>A full check starts many processes at once, and two checks running at the same time need the memory for both.</p></div>
       </li>
@@ -429,7 +429,7 @@ html { scroll-behavior: smooth; }
         <div class="what">
           <p class="kind">One line</p>
           <h3 class="t">Retry a red check once with one worker</h3>
-          <p class="r">If a check fails under load, repeat it once with a single worker. If it fails again, the failure counts. If the retry passes, put it into the report as a possible concurrency problem.</p>
+          <p class="r">If a check fails under load, repeat it once with a single worker. If it fails again, the failure counts. If the retry passes, name the test in your merge report as a possible flaky test or concurrency bug.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>Only the agent can put the possible concurrency problem into the report to the human, so this is one line in the agent rules.</p><p>Under load a test can fail on timing alone, for example when it runs out of time because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code itself.</p></div>
       </li>
@@ -462,9 +462,9 @@ html { scroll-behavior: smooth; }
       <thead><tr><th>Claim</th><th>Measured</th></tr></thead>
       <tbody>
         <tr><td>"Windows warnings about low memory dropped on 13 November."</td><td>208 warnings from 5 Nov to 13 Nov 19:37 (8.8 days, about 24 a day), and 34 from then to 29 Nov (15.7 days, about 2 a day).</td></tr>
-        <tr><td>"I work less, so there is less to crash."</td><td>No. Active sessions per day: 39-98 from 5 to 13 Nov, 85-295 from 22 to 29 Nov.</td></tr>
-        <tr><td>"The crashes follow the warnings."</td><td>19 of 20 crash or hang events of the Claude app (Windows events 1000 and 1002) lie within 30 minutes of a warning. Only 16.8 % of all minutes from 30 Oct to 29 Nov are that close to one. That is a match in time, not proof of cause.</td></tr>
-        <tr><td>"Leftover dev servers and test workers were the main memory users."</td><td>Until 13 Nov 19:37, <code>node.exe</code> stood in the top three of 304 warnings 420 times (one warning can name several <code>node.exe</code> processes). Afterwards 26 times in 34 warnings. The warning names programs, not whether they were leftovers.</td></tr>
+        <tr><td>"I work less, so there is less to crash."</td><td>No. Active sessions per day: 39-98 from 5 to 13 Nov, 7-87 from 14 to 21 Nov, 85-295 from 22 to 29 Nov.</td></tr>
+        <tr><td>"The crashes happen close to the warnings."</td><td>19 of 20 crash or hang events of the Claude app (Windows events 1000 and 1002) lie within 30 minutes of a warning. Only 16.8 % of all minutes from 30 Oct to 29 Nov are that close to one. That is a match in time, not proof of cause.</td></tr>
+        <tr><td>"Leftover dev servers and test workers were the main memory users."</td><td>Until 13 Nov 19:37, <code>node.exe</code> stood in the top three of 304 warnings 420 times (one warning can name several <code>node.exe</code> processes). Afterwards it did so 26 times in 34 warnings. The warning names programs, not whether they were leftovers.</td></tr>
         <tr><td>"The cleanup freed the memory."</td><td>The session that ran it reported "10.9 GB commit free instead of 2.1 GB, 4 node processes instead of 42" (13 Nov, 19:37). Commit is the memory Windows has promised to programs, so "commit free" is how much it can still promise. The measurement was not repeated.</td></tr>
       </tbody>
     </table></div>
@@ -477,14 +477,14 @@ html { scroll-behavior: smooth; }
     <details>
       <summary>Why crashes can happen while memory looks free</summary>
       <p>What limits Windows is the memory it has promised to programs (its commit charge), which cannot exceed the commit limit. The limit is the RAM plus the page file, the space on disk that Windows uses as overflow. When a program asks for more memory than the limit allows, the request fails, even if Task Manager shows RAM that nobody is using. That fits what I saw, but I did not record the commit figures at the moment of a crash, so it is the likely mechanism, not a proven one. The warning (event 2004) is Windows telling you the commit charge has reached a critical level, and each warning names the three programs with the largest share.</p>
-      <p>Programs that a tool starts do not stop when the tool stops. Windows does not end a process's child processes when it ends the process, which is why a dev server can outlive the session that started it. Claude Code adds only partial cover. On macOS and Linux it stops background shell commands when the operating system reports critical memory pressure and the session has been idle for 30 minutes. Windows has no such signal, so on my computer that setting does nothing.</p>
+      <p>Programs that a tool starts can keep running after the tool stops. Windows does not end a process's child processes when it ends the process, which is why a dev server can outlive the session that started it. Claude Code adds only partial cover. On macOS and Linux it stops background shell commands when the operating system reports critical memory pressure and the session has been idle for 30 minutes. Claude Code does not use that signal on Windows, so on my computer that setting does nothing.</p>
       <div class="tw"><table class="wide">
         <thead><tr><th>What</th><th>Where it comes from</th><th>Year</th></tr></thead>
         <tbody>
           <tr><td>The commit limit is the sum of physical memory and the page files (not quite all of the RAM counts), and allocations fail when the commit charge reaches it.</td><td>Mark Russinovich, "Pushing the Limits of Windows: Virtual Memory", Microsoft blog. It describes Windows Vista and Server 2008, so check your own Windows version.</td><td>2008</td></tr>
           <tr><td>The warning names the top three consumers of committed memory when the commit charge reaches a critical level. The same page calls it a normal condition.</td><td>Microsoft Learn, "Event ID 2004 - Resource Exhaustion Detector", for Windows Server 2008 R2. I did not check that Windows 10 and 11 word it the same way.</td><td>2010</td></tr>
           <tr><td>Ending a process does not end the child processes it created. A job object with the kill-on-close flag ends all of its processes when its last handle closes.</td><td>Microsoft Learn, "Terminating a Process" and "Job Objects"</td><td>2025</td></tr>
-          <tr><td>macOS and Linux: Claude Code stops background shells under critical memory pressure after 30 idle minutes (<code>CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1</code> turns it off, v2.1.193 and later). Windows: no memory-pressure signal, so no effect.</td><td>Claude Code docs, environment variables page, read on 6 December 2026</td><td>2026</td></tr>
+          <tr><td>macOS and Linux: Claude Code stops background shells under critical memory pressure after 30 idle minutes (<code>CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1</code> turns it off, v2.1.193 and later). Windows: Claude Code does not use it there, so no effect.</td><td>Claude Code docs, environment variables page, read on 6 December 2026</td><td>2026</td></tr>
         </tbody>
       </table></div>
       <p>The years are the dates the pages carry, so the two oldest describe the Windows of their time. Whether Claude Code also stops detached programs on Windows when it exits is not stated on the pages I read, so I treat it as not guaranteed. I did not look up what macOS and Linux do on their own beyond that setting.</p>
@@ -495,13 +495,13 @@ html { scroll-behavior: smooth; }
 
       <h3>Summary</h3>
       <ul>
-        <li>Windows low-memory warnings fell from about 24 a day to about 2 a day on the evening of 13 November 2026, while more sessions were active per day, not fewer. The chart at the top of the page shows every day.</li>
+        <li>Windows low-memory warnings fell from about 24 a day to about 2 a day on the evening of 13 November 2026, while more sessions were active per day. The chart at the top of the page shows every day.</li>
       </ul>
 
             <h3>Measurements</h3>
       <div class="tw"><table><tbody>
           <tr><th scope="row">Windows warnings (event 2004)</th><td>338 from 20 Oct to 29 Nov, 208 from 5 Nov to 13 Nov 19:37, 34 after 13 Nov 19:37</td></tr>
-          <tr><th scope="row">Active sessions per day</th><td>39-98 from 5 to 13 Nov, 85-295 from 22 to 29 Nov</td></tr>
+          <tr><th scope="row">Active sessions per day</th><td>39-98 from 5 to 13 Nov, 7-87 from 14 to 21 Nov, 85-295 from 22 to 29 Nov</td></tr>
           <tr><th scope="row">Claude app crash or hang events</th><td>20 (events 1000 and 1002), 19 within 30 minutes of a warning</td></tr>
           <tr><th scope="row"><code>node.exe</code> in the top three of a warning</th><td>420 times in 304 warnings up to 13 Nov 19:37, 26 times in 34 warnings after (one warning can name several <code>node.exe</code> processes)</td></tr>
           <tr><th scope="row">Machine</th><td>31.9 GB RAM, 2 GB page file on C:, 32 GB on D:</td></tr>
@@ -522,7 +522,7 @@ html { scroll-behavior: smooth; }
           <tr><td>Crash and hang events</td><td><code>Get-WinEvent -FilterHashtable @{LogName="Application"; Id=1000,1002}</code>, filtered to the Claude app</td></tr>
           <tr><td>What changed</td><td><code>git log</code> of the project, by date</td></tr>
         </tbody></table></div>
-      <p>The counts are a snapshot of 2026-11-29. Session numbers come from local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects).</p>
+      <p>The counts are a snapshot of 2026-11-29. Session numbers come from local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects). A session counts as active on a day when its transcript holds at least one assistant message with that date. The time of day of the snapshot was not recorded. The 16.8 % compares 19 events against all minutes from 30 October to 29 November: a minute counts as close when a warning lies within 30 minutes before or after it, and overlapping windows count once.</p>
 
       <h3>Method and limitations</h3>
       <ul class="open">
@@ -531,8 +531,8 @@ html { scroll-behavior: smooth; }
         <li>Later peaks came from other work: Unreal (17-18 Nov, up to 10.9 GB), Python scripts (26-27 Nov, up to 32 GB), Firefox and <code>claude.exe</code> itself (up to 4.9 GB).</li>
         <li>The warning names the programs holding the most memory, not whether they were leftovers.</li>
         <li>Only one setup was measured: one person, one Windows machine, one project at that time.</li>
-        <li>How much any single rule helps was not measured. The rules are what was changed. The table above gives the dates. Running tests in forks instead of threads was not measured on its own either.</li>
-        <li>The 24 is the average of 5 November to 13 November 19:37, the 2 the average of the days after that up to 29 November.</li>
+        <li>How much any single rule helps was not measured. I introduced the rules on different days. The table above gives the dates. Running tests in forks instead of threads was not measured on its own either.</li>
+        <li>The first average (24 a day) covers 5 November to 13 November 19:37. The second (2 a day) covers the days after that up to 29 November.</li>
         <li>The labels are my reading of that page, not something I measured.</li>
         <li>The size of the eight agent rules is about 1,070 characters, which I estimate at 270 tokens (characters divided by 4). The token figure is a character count divided by 4, not a measurement.</li>
       </ul>
@@ -549,6 +549,7 @@ html { scroll-behavior: smooth; }
       <li><a href="https://vitest.dev/config/pool">Vitest: pool</a></li>
       <li><a href="https://vitest.dev/guide/common-errors">Vitest: common errors</a></li>
       <li><a href="https://vite.dev/guide/troubleshooting">Vite: troubleshooting</a></li>
+      <li><a href="https://vite.dev/config/server-options">Vite: server options</a></li>
       <li><a href="https://code.claude.com/docs/en/changelog">Claude Code: changelog</a></li>
       <li>User reports on GitHub, not confirmed by Anthropic: <a href="https://github.com/anthropics/claude-code/issues/48398">#48398</a> (orphaned dev servers after a desktop app crash on Windows), <a href="https://github.com/anthropics/claude-code/issues/41742">#41742</a> (node and bash processes not released on Windows), <a href="https://github.com/anthropics/claude-code/issues/67163">#67163</a> (1,220 orphaned node.exe processes after Playwright runs), <a href="https://github.com/anthropics/claude-code/issues/96299">#96299</a> (claude.exe processes piling up over a day), <a href="https://github.com/anthropics/claude-code/issues/66151">#66151</a> (child processes of Stop hooks survive on Windows)</li>
     </ul>
@@ -560,7 +561,7 @@ html { scroll-behavior: smooth; }
         <li><a href="/case-files/a-study-in-tokens/">Case #001: A Study in Tokens</a><span class="cs">7 Rules + 7 Habits to reduce Agent Usage</span></li>
         <li><a href="/case-files/rules-for-faster-sessions/">Case #002: A Scandal in Slow Motion</a><span class="cs">6 Rules + 3 Habits to speed up Agent Sessions</span></li>
         <li><a href="/case-files/finish-sessions-cleanly/">Case #003: His Last Commit</a><span class="cs">6 Rules + 3 Habits to finish Agent Sessions cleanly</span></li>
-        <li><a href="/case-files/the-adventure-of-the-empty-context/">Case #008: The Adventure of the Empty Context</a><span class="cs">2 Rules to hand off to a fresh chat before the context gets long</span></li>
+        <li><a href="/case-files/the-adventure-of-the-empty-context/">Case #005: The Adventure of the Empty Context</a><span class="cs">2 Rules to hand off to a fresh chat before the context gets long</span></li>
       </ul>
     </nav>
   </main><!--cb:aside:start-->
@@ -629,7 +630,7 @@ html { scroll-behavior: smooth; }
             </li>
             <li>
               <a class="skill-head case-link" href="/case-files/the-adventure-of-the-empty-context/">
-                <h4><span class="case-no">Case #008</span> The Adventure of the Empty Context</h4>
+                <h4><span class="case-no">Case #005</span> The Adventure of the Empty Context</h4>
                 <span class="skill-sum">2 Rules to hand off to a fresh chat before the context gets long</span>
               </a>
             </li>
