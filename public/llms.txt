@@ -29,7 +29,7 @@
 - [/lie-detector](https://jakobchristensen.com/skills/lie-detector/): Makes your agent measure claims like faster, smaller or unused
 - [/blindfold](https://jakobchristensen.com/skills/blindfold/): Blind-tests whether a changed prompt really is better
 - [/measure-ui](https://jakobchristensen.com/skills/measure-ui/): Checks a web page with measured numbers instead of by eye
-- [/media-review](https://jakobchristensen.com/skills/media-review/): Checks generated images, audio and video against your brief
+- [/media-review](https://jakobchristensen.com/skills/media-review/): Checks generated images, audio, video and 3D models against your brief
 - [/am-i-done](https://jakobchristensen.com/skills/am-i-done/): Checks whether the whole task is finished before you close the chat
 
 ## Cases
