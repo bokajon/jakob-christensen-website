@@ -104,7 +104,7 @@ const missing = names.filter((n) => !placed.includes(n));
 if (dup.length || missing.length) throw new Error(`README groups must list every skill exactly once. Twice: ${dup.join(", ") || "none"}. Missing: ${missing.join(", ") || "none"}`);
 exp.set("README.md", Buffer.from(`# Agent skills by Jakob Christensen
 
-${names.length} free skills for people who run several coding agent sessions at once and want them to stay fast, apart and honest. Every skill comes from a real problem in daily work and was tested on real sessions. More at ${ORIGIN}.
+${names.length} free skills for people who run several coding agent sessions at once and want them to stay fast, apart and honest. Every skill comes from a problem I ran into in my own daily work with coding agents. More at ${ORIGIN}.
 
 ## Install
 
@@ -135,7 +135,7 @@ ${groups}
 
 ## Evidence
 
-These skills are not guesses. The Case Files on ${ORIGIN}/#cases show measured numbers from real sessions, for example what long sessions cost in tokens and how many parallel sessions stay stable.
+The Case Files on ${ORIGIN}/#cases describe problems from my own sessions, with measured numbers and the rules that fixed them, for example how to reduce agent usage, how to keep parallel sessions stable and when to start a fresh chat.
 
 ## License
 
