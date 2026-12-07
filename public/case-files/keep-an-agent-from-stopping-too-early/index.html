@@ -346,7 +346,7 @@ html { scroll-behavior: smooth; }
     <p class="tldr">My agents kept ending a job with work still left, and I kept typing a one-word message to get them going again. I counted how often that happened and what the agent had said just before, and these 4 rules for your agents and 3 habits for you are what I would set up first.</p>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/am-i-done/">/am-i-done</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/strays/">/strays</a></p>
 
-    <p class="lede">An agent that stops too early costs me more than a slow one, because I find out only when I look at the screen again. In about five weeks I had to wake an <span class="term" data-term="agent">agent</span> 135 times after it had really ended its turn: 84 times with a bare one-word "continue", 36 times with a short order like "done, continue", and 15 times with a longer message asking why it had stopped. I read what the agent had written before each of those 135 messages and sorted them by reason.</p>
+    <p class="lede">An agent that stops too early costs me more than a slow one, because I find out only when I look at the screen again. In about five weeks I had to wake an <span class="term" data-term="agent">agent</span> 135 times after it had really ended its turn: 84 times with a bare one-word "continue", 36 times with a short order like "done, continue", and 15 times with a longer message asking why it had stopped. Between the end of its turn and my message the agent sat finished and waiting for 86 hours in total, 48 of them outside three overnight gaps. I read what the agent had written before each of those 135 messages and sorted them by reason.</p>
     <p class="formula"><span class="label">Rule of thumb</span>An agent stops only when the job is done or only I can decide.<small>Everything else is a reason to keep working, and a stop that waits for a result is the most common one.</small></p>
 
     <nav class="glance" aria-label="The agent rules at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Never end your turn while something you started is still running</a></li><li><a href="#rule-2">At the start of a job with several parts, write the parts into a checklist file and tick them off</a></li><li><a href="#rule-3">Do the routine next step instead of offering it</a></li><li><a href="#rule-4">End with the result and name what is still open and why</a></li></ol></nav>
@@ -447,12 +447,12 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Use a stop hook as a safety net, not as the cure</h3>
           <p class="r">A hook that blocks the end of a turn while a checklist has open items catches the careless stops. Keep a cap on how often it may block, so that it cannot loop.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Even with my hook, 301 stops with open items got through in one week, and in 43 of them the hook had already used up its blocks. It catches the careless stops, but it cannot decide whether the job is really done.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Even with my hook, 301 stops with open items got through in one week, and in 43 of them the hook had already used up its blocks. In the same week it blocked a stop 331 times, and afterwards the agent kept working 175 times and stopped again at once 156 times. It was closed for good only 43 times, which is 13 % of the blocks. It catches the careless stops, but it cannot decide whether the job is really done.</p></div>
       </li>
       <li id="habit-3">
         <div class="what">
           <h3 class="t">Count your own wake-up messages once a week</h3>
-          <p class="r">Count only the ones you typed after the agent had really stopped, so you can see whether a new rule helps.</p>
+          <p class="r">Count only the ones you typed after the agent had really stopped, so you can see whether a new rule helps. The script <a href="count-wakeups.mjs" style="white-space:nowrap">count-wakeups.mjs</a> does this for Claude Code session files: run <code style="white-space:nowrap">node count-wakeups.mjs</code> and it prints the count per week.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>Per 100 of my messages the count was 0.70 until 12 November, 2.79 from 13 to 15 November, 0.80 until the end of November and 2.08 in the first week of December. It followed how much parallel integration work I had, so I cannot say that the new rules lowered it.</p></div>
       </li>
@@ -490,12 +490,12 @@ html { scroll-behavior: smooth; }
           <tr><td>One-word "continue" after the agent had ended its turn</td><td>122</td><td>the session files</td></tr>
           <tr><td>Of those, sent within 2 seconds of the end, so probably typed while it worked</td><td>17</td><td>the time stamps in the session files</td></tr>
           <tr><td>Of those, sent after an app restart or into a session that had been silent for a week, and not after a stop</td><td>21</td><td>the session files</td></tr>
-          <tr><td>One-word wake-ups that count</td><td>84</td><td>the same session files</td></tr>
+          <tr><td>One-word wake-ups that count</td><td>84</td><td>the same session files, and the script <a href="count-wakeups.mjs">count-wakeups.mjs</a> prints the same number</td></tr>
           <tr><td>Short "continue" orders with a few more words</td><td>36</td><td>the session files, read by hand</td></tr>
           <tr><td>Longer messages about the stop</td><td>15 of 66 that a word filter found</td><td>the session files, read by hand</td></tr>
           <tr><td>One-word messages delivered while the agent was still working</td><td>7</td><td>the session files</td></tr>
-          <tr><td>Sorted by reason</td><td>43 waiting, 27 report with remainder, 21 question or offer, 20 planned, 11 waiting for me, 8 other, 5 file links</td><td>read by hand, one reader after a first pass by a helper agent</td></tr>
-          <tr><td>Idle time until I typed</td><td>median 5 minutes, 55 within 2 minutes, 28 over 30 minutes</td><td>the time stamps in the session files</td></tr>
+          <tr><td>Sorted by reason</td><td>43 waiting, 27 report with remainder, 21 question or offer, 20 planned, 11 waiting for me, 8 other, 5 file links</td><td>read by hand by me. Two helper agents that had not seen my labels sorted the same 135 texts: they agreed with each other at kappa 0.79 and with my labels at 0.64 and 0.63</td></tr>
+          <tr><td>Idle time until I typed</td><td>86.3 hours in total, median 4.7 minutes, 55 within 2 minutes, 28 over 30 minutes. Without the 3 gaps over 8 hours (11.1, 16.7 and 10.8 hours, overnight): 132 cases, 47.7 hours, median 4.5 minutes</td><td>the time stamps in the session files</td></tr>
         </tbody>
       </table></div>
 
@@ -505,8 +505,9 @@ html { scroll-behavior: smooth; }
       <h3>Method and limitations</h3>
       <ul>
         <li>The hook log counts the stops with open items that the hook let through, not every early stop. It starts on 1 December, so there is no before and after for it.</li>
+        <li>The 331 blocks are a different set from the 301 logged stops: a block is the hook refusing to let the agent stop, found in the session files, while the log lists only stops the hook let through. A block counts as closed when the agent made at least one tool call afterwards, the next block did not list overlapping open items, and the log has no later line for that session. A block counts as stopped at once when the agent made no tool call afterwards. These are my definitions, and a closed block does not prove the job was finished, only that the hook did not meet the same open items again.</li>
         <li>Longer messages were found with a word filter, so a wake-up worded differently is not counted. A stop that I never noticed is not counted either.</li>
-        <li>I sorted the 135 stops by hand, as one reader, after a helper agent had made a first pass, so another reader could draw the lines between question, offer and report differently.</li>
+        <li>I sorted the 135 stops by hand and then let two helper agents sort the same texts without seeing my labels. Cohen's kappa, which is agreement beyond what chance would give (1 is perfect, 0 is chance), was 0.79 between the two helpers and 0.64 and 0.63 between each helper and my labels. All three agreed on 87 of the 135 texts. The lines between question, offer and my own action are the blurry ones: the most common split was my "question" against the helpers' "my action" (8 times). I re-read 10 of the 26 texts where both helpers agreed with each other against my label: in 3 my label was right, in 7 the helpers were, so some of my groups are probably a little off. I did not recount the groups.</li>
         <li>The rates per 100 messages follow how much parallel integration work I had in each period. They show that the count moves, not why it moved.</li>
         <li>One person, one machine.</li>
       </ul>

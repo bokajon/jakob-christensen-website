@@ -6,7 +6,7 @@ My agents kept ending a job with work still left, and I kept typing a one-word m
 
 **Relevant skills:** [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/strays](https://jakobchristensen.com/skills/strays/)
 
-An agent that stops too early costs me more than a slow one, because I find out only when I look at the screen again. In about five weeks I had to wake an agent 135 times after it had really ended its turn: 84 times with a bare one-word "continue", 36 times with a short order like "done, continue", and 15 times with a longer message asking why it had stopped. I read what the agent had written before each of those 135 messages and sorted them by reason.
+An agent that stops too early costs me more than a slow one, because I find out only when I look at the screen again. In about five weeks I had to wake an agent 135 times after it had really ended its turn: 84 times with a bare one-word "continue", 36 times with a short order like "done, continue", and 15 times with a longer message asking why it had stopped. Between the end of its turn and my message the agent sat finished and waiting for 86 hours in total, 48 of them outside three overnight gaps. I read what the agent had written before each of those 135 messages and sorted them by reason.
 
 Rule of thumb: **An agent stops only when the job is done or only I can decide.** Everything else is a reason to keep working, and a stop that waits for a result is the most common one.
 
@@ -64,9 +64,9 @@ Every line in a rules file is read on every request. The four rules above are 63
 
 2. **Use a stop hook as a safety net, not as the cure.** A hook that blocks the end of a turn while a checklist has open items catches the careless stops. Keep a cap on how often it may block, so that it cannot loop.
 
-   Why: Even with my hook, 301 stops with open items got through in one week, and in 43 of them the hook had already used up its blocks. It catches the careless stops, but it cannot decide whether the job is really done.
+   Why: Even with my hook, 301 stops with open items got through in one week, and in 43 of them the hook had already used up its blocks. In the same week it blocked a stop 331 times, and afterwards the agent kept working 175 times and stopped again at once 156 times. It was closed for good only 43 times, which is 13 % of the blocks. It catches the careless stops, but it cannot decide whether the job is really done.
 
-3. **Count your own wake-up messages once a week.** Count only the ones you typed after the agent had really stopped, so you can see whether a new rule helps.
+3. **Count your own wake-up messages once a week.** Count only the ones you typed after the agent had really stopped, so you can see whether a new rule helps. The script [count-wakeups.mjs](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/count-wakeups.mjs) does this for Claude Code session files: run `node count-wakeups.mjs` and it prints the count per week.
 
    Why: Per 100 of my messages the count was 0.70 until 12 November, 2.79 from 13 to 15 November, 0.80 until the end of November and 2.08 in the first week of December. It followed how much parallel integration work I had, so I cannot say that the new rules lowered it.
 
@@ -95,12 +95,12 @@ Here are three statements about early stops, and what I found for each.
 | One-word "continue" after the agent had ended its turn | 122 | the session files |
 | Of those, sent within 2 seconds of the end, so probably typed while it worked | 17 | the time stamps in the session files |
 | Of those, sent after an app restart or into a session that had been silent for a week, and not after a stop | 21 | the session files |
-| One-word wake-ups that count | 84 | the same session files |
+| One-word wake-ups that count | 84 | the same session files, and the script [count-wakeups.mjs](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/count-wakeups.mjs) prints the same number |
 | Short "continue" orders with a few more words | 36 | the session files, read by hand |
 | Longer messages about the stop | 15 of 66 that a word filter found | the session files, read by hand |
 | One-word messages delivered while the agent was still working | 7 | the session files |
-| Sorted by reason | 43 waiting, 27 report with remainder, 21 question or offer, 20 planned, 11 waiting for me, 8 other, 5 file links | read by hand, one reader after a first pass by a helper agent |
-| Idle time until I typed | median 5 minutes, 55 within 2 minutes, 28 over 30 minutes | the time stamps in the session files |
+| Sorted by reason | 43 waiting, 27 report with remainder, 21 question or offer, 20 planned, 11 waiting for me, 8 other, 5 file links | read by hand by me. Two helper agents that had not seen my labels sorted the same 135 texts: they agreed with each other at kappa 0.79 and with my labels at 0.64 and 0.63 |
+| Idle time until I typed | 86.3 hours in total, median 4.7 minutes, 55 within 2 minutes, 28 over 30 minutes. Without the 3 gaps over 8 hours (11.1, 16.7 and 10.8 hours, overnight): 132 cases, 47.7 hours, median 4.5 minutes | the time stamps in the session files |
 
 ### Counting trap: one-word messages alone give the wrong number
 
@@ -109,8 +109,9 @@ A message typed while the agent works is not a wake-up, it waits in line and is 
 ### Method and limitations
 
 - The hook log counts the stops with open items that the hook let through, not every early stop. It starts on 1 December, so there is no before and after for it.
+- The 331 blocks are a different set from the 301 logged stops: a block is the hook refusing to let the agent stop, found in the session files, while the log lists only stops the hook let through. A block counts as closed when the agent made at least one tool call afterwards, the next block did not list overlapping open items, and the log has no later line for that session. A block counts as stopped at once when the agent made no tool call afterwards. These are my definitions, and a closed block does not prove the job was finished, only that the hook did not meet the same open items again.
 - Longer messages were found with a word filter, so a wake-up worded differently is not counted. A stop that I never noticed is not counted either.
-- I sorted the 135 stops by hand, as one reader, after a helper agent had made a first pass, so another reader could draw the lines between question, offer and report differently.
+- I sorted the 135 stops by hand and then let two helper agents sort the same texts without seeing my labels. Cohen's kappa, which is agreement beyond what chance would give (1 is perfect, 0 is chance), was 0.79 between the two helpers and 0.64 and 0.63 between each helper and my labels. All three agreed on 87 of the 135 texts. The lines between question, offer and my own action are the blurry ones: the most common split was my "question" against the helpers' "my action" (8 times). I re-read 10 of the 26 texts where both helpers agreed with each other against my label: in 3 my label was right, in 7 the helpers were, so some of my groups are probably a little off. I did not recount the groups.
 - The rates per 100 messages follow how much parallel integration work I had in each period. They show that the count moves, not why it moved.
 - One person, one machine.
 
