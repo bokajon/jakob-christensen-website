@@ -300,6 +300,14 @@
     .video .cover[hidden] { display: none; }
     /* Clip with a red channel banner baked into the top left: zoom in a bit further so it stays cropped out. */
     .video.zoom iframe, .video.zoom .cover { width: 145%; height: 145%; left: -22.5%; top: -27.5%; }
+    /* Clip with black bars baked in: zoom in further, centred, so the bars stay cropped out. */
+    .video.zoom-bars iframe, .video.zoom-bars .cover { width: 150%; height: 150%; left: -25%; top: -25%; }
+    /* Previous / next clip: invisible until the pointer is over the row below the video (or a button has keyboard focus). */
+    .clip-nav { display: flex; justify-content: space-between; max-width: 640px; margin: 0.25rem auto 0; }
+    .clip-nav button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; opacity: 0; transition: opacity 0.2s ease, color 0.15s ease; }
+    .clip-nav:hover button, .clip-nav button:focus-visible { opacity: 1; }
+    .clip-nav button:hover { color: var(--accent); }
+    .clip-nav svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     footer { margin-top: 3rem; font-size: 0.85rem; color: var(--muted); text-align: center; }
     footer .mail-copy { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 0.2em; cursor: copy; transition: color 0.15s ease; }
     footer .mail-copy:hover, footer .mail-copy:focus-visible { color: var(--accent); text-decoration-color: currentColor; }
@@ -992,26 +1000,42 @@
       <iframe id="clip" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe>
       <img id="cover" class="cover" alt="" src="https://i.ytimg.com/vi/Ix6WHKxFWNw/maxresdefault.jpg">
     </div>
+    <div class="clip-nav">
+      <button type="button" id="clip-prev" aria-label="Previous clip" title="Previous clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" id="clip-next" aria-label="Next clip" title="Next clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
   </main>
 <script>
     (function () {
-      var clips = ["Ix6WHKxFWNw", "16GmbZe_PYQ", "3OmeWkcd5z4", "WzY2pWrXB_0", "Wu-d2TZHCY8", "lvIcvW1jkv0", "_fxdDJYvVyE"];
+      var clips = ["Ix6WHKxFWNw", "16GmbZe_PYQ", "3OmeWkcd5z4", "WzY2pWrXB_0", "Wu-d2TZHCY8", "lvIcvW1jkv0", "VSdIOMTawjs", "_fxdDJYvVyE"];
       var id = clips[0];
+      var index = 0;
+      var barsClip = "VSdIOMTawjs";
       try {
         var n = (parseInt(localStorage.getItem("visits"), 10) || 0) + 1;
         localStorage.setItem("visits", n);
-        id = clips[(n - 1) % clips.length];
-        document.querySelector(".video").classList.toggle("zoom", id === "3OmeWkcd5z4");
+        index = (n - 1) % clips.length;
+        id = clips[index];
       } catch (e) {}
+      function setZoom() {
+        var box = document.querySelector(".video");
+        box.classList.toggle("zoom", id === "3OmeWkcd5z4");
+        box.classList.toggle("zoom-bars", id === barsClip);
+      }
+      setZoom();
       // The YouTube player is about 4 MB of scripts. On a phone, on mobile data or with data saver on it is
       // loaded only after a tap on the thumbnail; elsewhere it loads at once, as before.
       var conn = navigator.connection || {};
       var light = window.matchMedia("(pointer: coarse)").matches || conn.saveData === true || conn.type === "cellular" || /(^|slow-)(2g|3g)$/.test(conn.effectiveType || "");
       var loaded = false;
+      var ready = false;
+      function playerSrc() {
+        return "https://www.youtube-nocookie.com/embed/" + id + "?enablejsapi=1&cc_load_policy=0&controls=0&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1&fs=0&playsinline=1";
+      }
       function loadPlayer() {
         if (loaded) return;
         loaded = true;
-        document.getElementById("clip").src = "https://www.youtube-nocookie.com/embed/" + id + "?enablejsapi=1&cc_load_policy=0&controls=0&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1&fs=0&playsinline=1";
+        document.getElementById("clip").src = playerSrc();
       }
       if (!light) loadPlayer();
       // cc_load_policy=0 does not keep captions off (a viewer preference or the video can still load them),
@@ -1022,7 +1046,7 @@
         send({ event: "listening" });
         send({ event: "command", func: "addEventListener", args: ["onApiChange"] });
       }
-      clip.addEventListener("load", listen);
+      clip.addEventListener("load", function () { if (loaded) ready = true; listen(); });
       window.addEventListener("message", function (e) {
         if (e.source !== clip.contentWindow) return;
         var data;
@@ -1034,14 +1058,35 @@
       });
       var cover = document.getElementById("cover");
       var vid = id;
+      function showCover() {
+        vid = id;
+        cover.hidden = false;
+        cover.onerror = fallback;
+        cover.onload = onCoverLoad;
+        cover.src = "https://i.ytimg.com/vi/" + vid + "/maxresdefault.jpg";
+      }
+      function step(d) {
+        index = (index + d + clips.length) % clips.length;
+        id = clips[index];
+        setZoom();
+        // A new clip: thumbnail on top again, player reloaded with the new id (at once, or on tap on a phone).
+        ready = false;
+        loaded = false;
+        clip.removeAttribute("src");
+        showCover();
+        if (!light) loadPlayer();
+      }
+      document.getElementById("clip-prev").addEventListener("click", function () { step(-1); });
+      document.getElementById("clip-next").addEventListener("click", function () { step(1); });
       cover.src = "https://i.ytimg.com/vi/" + vid + "/maxresdefault.jpg";
       function fallback() { cover.onerror = cover.onload = null; cover.src = "https://i.ytimg.com/vi/" + vid + "/hqdefault.jpg"; }
       cover.onerror = fallback;
       // Without a maxres thumbnail YouTube answers 404 but still sends a grey 120x90 placeholder image, so onerror never fires.
-      cover.onload = function () { if (cover.naturalWidth <= 120) fallback(); };
+      function onCoverLoad() { if (cover.naturalWidth <= 120) fallback(); }
+      cover.onload = onCoverLoad;
       cover.addEventListener("click", function () {
         cover.hidden = true;
-        if (!loaded) {
+        if (!ready) {
           // The player is not loaded yet: load it, then start it once it reports ready.
           loadPlayer();
           clip.addEventListener("load", function start() {
