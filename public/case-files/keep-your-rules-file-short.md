@@ -2,11 +2,11 @@
 
 Jakob Christensen · 2026-12-07
 
-My rules file kept growing, and I trimmed it three times in eight days, yet it ended about the size it had before the first trim. These 4 rules for your agents and 3 habits for you are what I would set up so that a rules file stays short without losing a rule.
+My rules file kept growing, and I trimmed it four times in nine days. The first three trims left it about where it started, and only the fourth brought it clearly lower. These 4 rules for your agents and 3 habits for you are what I would set up so that a rules file stays short without losing a rule.
 
 **Relevant skills:** [/nothing-lost](https://jakobchristensen.com/skills/nothing-lost/), [/now-and-then](https://jakobchristensen.com/skills/now-and-then/)
 
-A rules file that only grows costs me on every request, because the agent reads all of it at the start of every session. My global file went from 8.3 KB on 7 November to 29.0 KB on 29 November, and I trimmed it that day to 21.5 KB. Four days later it was 26.5 KB again. I trimmed it twice more, on 3 and 6 December, and on 7 December it stands at 28.0 KB, about 1 KB under the size it had before the first trim. The file for this website grew from 0.5 KB to 14.1 KB in two weeks and was never trimmed at all.
+A rules file that only grows costs me on every request, because the agent reads all of it at the start of every session. My global file went from 8.3 KB on 7 November to 29.0 KB on 29 November, and I trimmed it that day to 21.5 KB. Four days later it was 26.5 KB again. I trimmed it twice more, on 3 and 6 December, and on 7 December it stood at 28.0 KB, about 1 KB under the size it had before the first trim. A fourth trim later that day brought it to 23.5 KB, about 5 KB under the size before the first trim. The file for this website grew from 0.5 KB to 14.1 KB in two weeks and was never trimmed at all.
 
 Rule of thumb: **A trim without a size limit only buys you a few days.** Keep each rule short, move its history into a second file, and decide in advance at what size you trim again.
 
@@ -19,7 +19,8 @@ Rule of thumb: **A trim without a size limit only buys you a few days.** Keep ea
 - 2 Dec: 8,812 tokens (26.5 KB)
 - 3 Dec, before the second trim: 9,820 tokens (29.7 KB)
 - 6 Dec, before the third trim: 9,175 tokens (27.6 KB)
-- 7 Dec: 9,221 tokens (28.0 KB)
+- 7 Dec, before the fourth trim: 9,221 tokens (28.0 KB)
+- 7 Dec, after the fourth trim: 7,817 tokens (23.5 KB)
 
 Tokens were counted with Claude Sonnet 5, and the size in kilobytes is in brackets. Other models count differently, and Codex does too. The text comes from saved copies of the file and from the times an agent wrote the whole file. The sizes right after the second and third trim were not saved. How this was measured is at the end of the page.
 
@@ -42,21 +43,21 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 1. **When you add a rule, first change the line that already covers the topic.** Search the file for the topic, extend or sharpen the line you find, and add a new line only when none fits.
 
-   Why: The number of rule lines in my file barely moved, from 52 on 2 December to 55 on 7 December, but the file got 1.4 KB bigger in the same days, because the existing lines got longer. The longest line is now 2,195 characters, and the average is 329.
+   Why: The number of rule lines in my file barely moved, from 52 on 2 December to 55 on 7 December, before the fourth trim, but the file got 1.4 KB bigger in the same days, because the existing lines got longer. The longest line is now 2,195 characters, and the average is 329.
 
 2. **Keep a rule in the file as a short instruction and move its history to a second file.** Put the date, the incident and the reasoning into a detail file that you read only when you act on that rule, and leave one line with the instruction in the rules file.
 
-   Why: Every trim I made kept the old wording in a second file: it grew from 98 KB on 3 December to 125 KB on 7 December, while the rules file stayed between 26 and 30 KB. The agent reads the first one every time and the second only when it needs it.
+   Why: Every trim I made kept the old wording in a second file: it grew from 98 KB on 3 December to 125 KB on 7 December and to 127 KB after the fourth trim, while the rules file stayed between 26 and 30 KB until that fourth trim brought it to 23.5 KB. The agent reads the first one every time and the second only when it needs it.
 
 3. **Before you trim, save the old text and check that every old line is still somewhere.** Copy the whole file to a dated backup, move text word for word, and compare line by line before you finish.
 
-   Why: I made three trims in eight days, and each left a copy of the old wording in the detail file, 29.0 KB for the first one. That is why I could look up what a rule said before it was shortened, and why a rule I regretted cutting could come back unchanged.
+   Why: I made four trims in nine days, and each left a copy of the old wording in the detail file, 29.0 KB for the first one. That is why I could look up what a rule said before it was shortened, and why a rule I regretted cutting could come back unchanged.
 
 4. **Write down the size at which you trim, and trim when the file crosses it.** Pick a size in bytes for the rules file, check it at the end of a session that changed it, and trim at once when it is above.
 
-   Why: After the first trim the file went from 21.5 KB to 29.7 KB in four days. Each of my three trims started when the file was already above 27 KB, so a size written down in advance would have caught the second and third one earlier.
+   Why: After the first trim the file went from 21.5 KB to 29.7 KB in four days. Each of my last three trims started when the file was already above 27 KB, so a size written down in advance would have caught them earlier.
 
-Every line in a rules file is read on every request. The four rules above are 826 characters. Claude Sonnet 5 counts them as 238 tokens. My own file is 28.0 KB, which is 9,221 tokens at the start of each session.
+Every line in a rules file is read on every request. The four rules above are 826 characters. Claude Sonnet 5 counts them as 238 tokens. My own file is 23.5 KB after the fourth trim, which is 7,817 tokens at the start of each session. Before that trim it was 28.0 KB and 9,221 tokens.
 
 ## Habits for you (an agent cannot do these)
 
@@ -70,7 +71,7 @@ Every line in a rules file is read on every request. The four rules above are 82
 
 3. **When a second tool reads a copy of the file, compare the two after each change.** Run a diff of the file and its copy and write down on purpose which lines differ and why.
 
-   Why: My Codex copy is 30.2 KB against 28.0 KB for the Claude file, and the diff shows nine changed lines, because the copy keeps the lines that the first file moved into hooks. I found the difference only because I measured it.
+   Why: My Codex copy is 25.7 KB against 23.5 KB for the Claude file, and the diff shows nine changed lines, because the copy keeps the lines that the first file moved into hooks. I found the difference only because I measured it.
 
 ## Claims checked
 
@@ -92,10 +93,10 @@ Here are three statements about trimming a rules file, and what I found for each
 
 | What | Value | Where it comes from |
 | --- | --- | --- |
-| Global rules file | 8.3 KB on 7 November, 29.0 KB on 29 November, 28.0 KB on 7 December | saved copies and whole-file writes |
-| Trims of the global file | 3, on 29 November, 3 December and 6 December | from the detail file and my notes |
-| Rule lines in the global file | 52 on 2 December, 55 on 7 December | counted in the saved copies |
-| Detail file | 98 KB on 3 December, 125 KB on 7 December | saved copy and the file itself |
+| Global rules file | 8.3 KB on 7 November, 29.0 KB on 29 November, 28.0 KB before and 23.5 KB after the fourth trim on 7 December | saved copies and whole-file writes |
+| Trims of the global file | 4, on 29 November, 3, 6 and 7 December | from the detail file and my notes |
+| Rule lines in the global file | 52 on 2 December, 55 on 7 December, before the fourth trim | counted in the saved copies |
+| Detail file | 98 KB on 3 December, 125 KB before and 127 KB after the fourth trim on 7 December | saved copy and the file itself |
 | Website rules file | 0.5 KB on 23 November, 14.1 KB on 7 December, 43 changes | version history |
 | Edits to the global file found in transcripts | 85 edits in 51 transcripts, 4 with a date | scan of the transcripts |
 
@@ -105,9 +106,9 @@ I scanned 2,941 transcripts for every write and edit of the global file and foun
 
 ### Method and limitations
 
-- Only four moments have an exact date, and the other sizes come from copies saved before a trim. The sizes right after the second and third trim were not saved, so I cannot say how much each of them removed.
+- Only four moments have an exact date, and the other sizes come from copies saved before a trim. The sizes right after the second and third trim were not saved, so I cannot say how much each of them removed. The size after the fourth trim was saved.
 - The size before the first trim comes from the saved long form in the detail file. With its own heading and introduction that section is 29.0 KB, and the rule text alone, with its headings set back one level, is 28.8 KB (28,766 bytes). The 9,437 tokens were counted on that rule text.
-- Tokens are the model's own count, made with Claude Code on Claude Sonnet 5, minus a fixed baseline for the empty request, and each file was counted twice. Kilobytes are the size in bytes divided by 1,000. Other models, Codex included, give other counts.
+- Tokens are the model's own count, made with Claude Code on Claude Sonnet 5, minus a fixed baseline for the empty request, and each file was counted twice. The 7,817 tokens after the fourth trim were counted on 7 December against a baseline of 621 tokens measured again that day, because the baseline had dropped from 639 since the first counts. With that baseline the file before the fourth trim counts 9,220 tokens, one less than the 9,221 in the chart. Kilobytes are the size in bytes divided by 1,000. Other models, Codex included, give other counts.
 - I did not measure whether the agents followed the rules better or worse after a trim.
 - One person, one machine.
 
