@@ -380,7 +380,7 @@ html { scroll-behavior: smooth; }
         <div class="what">
           <p class="kind">Hook</p>
           <h3 class="t">Clean up leftovers at the start</h3>
-          <p class="r">At the start of a session, look for dev servers and headless browsers that run from a folder which no longer exists, and stop only those.</p>
+          <p class="r">At the start of a session, check running dev servers and headless browsers for paths that point to a worktree folder that no longer exists, and stop only those.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>A hook runs a script when a session starts, and that script does the cleanup.</p><p>A server whose folder is gone has nothing left to serve but still holds its memory, so stopping it disturbs no other session.</p></div>
       </li>
@@ -388,7 +388,7 @@ html { scroll-behavior: smooth; }
         <div class="what">
           <p class="kind">Setting</p>
           <h3 class="t">Give each dev server a fixed port</h3>
-          <p class="r">Give each dev server a fixed port and make it fail instead of moving to another one (in Vite: <code>strictPort</code>).</p>
+          <p class="r">Give each dev server its own fixed port per worktree and make it fail instead of moving to another one (in Vite: <code>strictPort</code>).</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>Without a fixed port, a new server quietly starts on the next free port while the old one keeps running, and you may be looking at the old page without noticing.</p></div>
       </li>
@@ -420,7 +420,7 @@ html { scroll-behavior: smooth; }
         <div class="what">
           <p class="kind">Hook</p>
           <h3 class="t">One integration at a time</h3>
-          <p class="r">Allow one integration at a time and enforce it with a lock.</p>
+          <p class="r">Allow one integration at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when that process no longer exists.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>A hook puts the lock into the integration script.</p><p>A lock makes a second integration wait until the first has finished.</p><p>A full check starts many processes at once, and two checks running at the same time need the memory for both.</p></div>
       </li>
@@ -428,7 +428,7 @@ html { scroll-behavior: smooth; }
         <div class="what">
           <p class="kind">One line</p>
           <h3 class="t">Retry a red check once with one worker</h3>
-          <p class="r">If a check fails under load, repeat it once with a single worker. If it fails again, the failure counts. If the retry passes, put it into the report as a possible concurrency problem.</p>
+          <p class="r">If a check fails under load, repeat it once with a single worker. If it fails again, the failure counts. If the retry passes, name the test in your merge report as a possible flaky test or concurrency bug.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>Only the agent can put the possible concurrency problem into the report to the human, so this is one line in the agent rules.</p><p>Under load a test can fail on timing alone, for example when it runs out of time because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code itself.</p></div>
       </li>

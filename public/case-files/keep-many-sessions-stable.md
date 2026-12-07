@@ -35,11 +35,11 @@ Paste the rules into the file your agent reads at every start: CLAUDE.md for Cla
 
    Why: A worktree is a second folder for the same project, on its own branch. Parallel sessions usually get one each. A dev server is a node.exe process (node.exe is the Windows program that runs JavaScript outside a browser), and it keeps its memory until someone stops it, even after the branch it served is merged.
 
-2. **Clean up leftovers at the start.** At the start of a session, look for dev servers and headless browsers that run from a folder which no longer exists, and stop only those.
+2. **Clean up leftovers at the start.** At the start of a session, check running dev servers and headless browsers for paths that point to a worktree folder that no longer exists, and stop only those.
 
    Why: A server whose folder is gone has nothing left to serve but still holds its memory, so stopping it disturbs no other session.
 
-3. **Give each dev server a fixed port.** Give each dev server a fixed port and make it fail instead of moving to another one (in Vite: `strictPort`).
+3. **Give each dev server a fixed port.** Give each dev server its own fixed port per worktree and make it fail instead of moving to another one (in Vite: `strictPort`).
 
    Why: Without a fixed port, a new server quietly starts on the next free port while the old one keeps running, and you may be looking at the old page without noticing.
 
@@ -55,11 +55,11 @@ Paste the rules into the file your agent reads at every start: CLAUDE.md for Cla
 
    Why: The full check is the project's whole run of tests, lint and build. Integrating means merging a finished branch into main after that check. A full test run on every commit starts test workers far more often than needed, and when several sessions commit at the same time those runs stack up.
 
-7. **One integration at a time.** Allow one integration at a time and enforce it with a lock.
+7. **One integration at a time.** Allow one integration at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when that process no longer exists.
 
    Why: A lock makes a second integration wait until the first has finished. A full check starts many processes at once, and two checks running at the same time need the memory for both.
 
-8. **Retry a red check once with one worker.** If a check fails under load, repeat it once with a single worker. If it fails again, the failure counts. If the retry passes, put it into the report as a possible concurrency problem.
+8. **Retry a red check once with one worker.** If a check fails under load, repeat it once with a single worker. If it fails again, the failure counts. If the retry passes, name the test in your merge report as a possible flaky test or concurrency bug.
 
    Why: Under load a test can fail on timing alone, for example when it runs out of time because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code itself.
 
