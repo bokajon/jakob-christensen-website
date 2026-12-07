@@ -40,7 +40,7 @@
 - [Case #004: The Sign of the Many](https://jakobchristensen.com/case-files/keep-many-sessions-stable/): 8 Rules to keep parallel Agent Sessions stable
 - [Case #005: The Adventure of the Empty Context](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/): 2 Rules to hand off to a fresh chat before the context gets long
 - [Case #008: A Case of Identity](https://jakobchristensen.com/case-files/run-claude-code-and-codex-side-by-side/): 2 Rules + 4 Habits to run Claude Code and Codex side by side
-- [Case #009: The Early Stop](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/): 4 Rules + 3 Habits to keep an agent from stopping too early
+- [Case #009: The Adventure of Silver Blaze](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/): 4 Rules + 3 Habits to keep an agent from stopping too early
 - [Case #010: The Second Time](https://jakobchristensen.com/case-files/stop-correcting-your-agent-twice/): 4 Rules + 3 Habits to stop correcting your agent twice
 - [Case #011: The Long File](https://jakobchristensen.com/case-files/keep-your-rules-file-short/): 4 Rules + 3 Habits to keep your rules file short
 
