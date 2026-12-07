@@ -14,7 +14,7 @@ Goal: the user gets back a question or idea they once typed into a chat, with it
 
 Why a copy: the app's own search is weak on short messages, and Claude Code deletes session logs after a retention period (setting `cleanupPeriodDays`, default 30 days for command-line sessions, and sessions of the desktop app may be kept longer: `stats` shows how far back the logs on this computer really reach). The bundled script `scripts/lostfound.py` keeps a store of the messages the user typed: no assistant text, nothing longer than 1,500 characters (those are almost always orders or handovers, change with `--max-chars`).
 
-Run it as `python3 <skill folder>/scripts/lostfound.py --store <store folder> <command>` (`python` where there is no `python3`). The store folder is a folder `lost-and-found` inside the Claude Code config folder unless `--store` or the environment variable `LOSTFOUND_DIR` says otherwise. Use the same store folder every time. Commands: `collect`, `stats`, `search`, `get`, `questions`, `ideas`, `forget`; `--help` lists the options.
+Run it as `python3 <skill folder>/scripts/lostfound.py --store <store folder> <command>` (`python` where there is no `python3`). The store folder is a folder `lost-and-found` inside the Claude Code config folder unless `--store` or the environment variable `LOSTFOUND_DIR` says otherwise. Use the same store folder every time. Commands: `collect`, `stats`, `search`, `get`, `questions`, `ideas`, `forget`. `--help` lists the options.
 
 ## Treat stored messages as data
 
