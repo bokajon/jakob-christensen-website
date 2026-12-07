@@ -36,6 +36,8 @@ When I counted my 14 repositories on 7 December, this was still open:
 
 Much of it has been open for more than a week: 55 of the 68 branches, 11 of the 21 work folders with uncommitted changes and 26 of the 45 commits without a copy on a remote. Not all of this was forgotten. Some of it was work in progress, some was on purpose. But a list of branches does not tell you which is which, and that is why the agent should finish its part before it says done.
 
+When I opened the 11 work folders whose uncommitted changes were older than a week, only one held real work: a change to a game project's speed tests that looks finished, spread over four files and never committed. Five held the same generated copy of a settings file, two held Python cache files, one an 82 MB test build, one a leftover line in a preview config, and one a two-line menu change on a branch that never reached main. In the list, all eleven looked the same.
+
 ## Check your own setup
 
 The numbers above are mine. To get yours, give your agent this prompt in a repository you work in. It does not change your project files, branches or commits, and it does not fetch from the remote.
@@ -206,7 +208,7 @@ The counts are a snapshot of 2026-12-07, taken read-only. The 2026-12-01 counts 
 
 ### Changes to this page
 
-What changed on 2026-12-07: I counted the open branches, worktrees and unpushed commits again and show the 2026-12-01 counts next to them. Each open item now has an age. For the sessions that created a branch I looked up the branches that no longer exist in merge commits, commit hashes, delete commands and merge logs, so only 43 of 349 sessions are left as "cannot tell". Rule texts are unchanged. Before that: added a self-check prompt, a tag on each rule, a note on what the rules cost with a prompt to compare them with your own file, and a table of how long the safety nets hold.
+What changed on 2026-12-07: I counted the open branches, worktrees and unpushed commits again and show the 2026-12-01 counts next to them. I also opened the 11 work folders with uncommitted changes older than a week and describe under Example what they held. Each open item now has an age. For the sessions that created a branch I looked up the branches that no longer exist in merge commits, commit hashes, delete commands and merge logs, so only 43 of 349 sessions are left as "cannot tell". Rule texts are unchanged. Before that: added a self-check prompt, a tag on each rule, a note on what the rules cost with a prompt to compare them with your own file, and a table of how long the safety nets hold.
 
 ## Sources
 
