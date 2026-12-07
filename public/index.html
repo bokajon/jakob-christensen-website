@@ -234,11 +234,12 @@
     .fav { display: inline-block; width: 0.4125rem; height: 0.4125rem; margin-left: 0.45rem; vertical-align: middle; position: relative; top: -0.055em; background: var(--accent); }
     .fav-dot { border-radius: 50%; }
     .fav-diamond { width: 0.75rem; height: 0.75rem; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
-    .fav-legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.15rem 1.1rem; margin: 0 0 1.85rem; transition: opacity 0.2s ease; font-size: 0.77rem; line-height: 1.4; color: color-mix(in srgb, var(--muted) 75%, transparent); }
+    .fav-legend { display: flex; flex-direction: column; align-items: flex-start; width: fit-content; gap: 0.3rem; margin: 0 0 1.85rem auto; transition: opacity 0.2s ease; font-size: 0.77rem; line-height: 1.4; color: color-mix(in srgb, var(--muted) 75%, transparent); }
     .fav-off { background: color-mix(in srgb, var(--muted) 60%, transparent); }
     .skills h4 .fav { margin: 0 0.45rem 0 0; }
     .skills h4 .fav-dot { margin: 0 calc(0.45rem + 0.16875rem) 0 0.16875rem; }
-    .fav-legend .fav { margin: 0 0.35rem 0 0; }
+    .fav-legend > span { display: flex; align-items: center; }
+    .fav-legend .fav { margin: 0 0.35rem 0 0; flex: none; top: 0; }
     .fav-legend .fav-dot { margin: 0 0.35rem 0 0.16875rem; }
     .fav-legend .fav-dot + .fav-diamond { margin-left: 0; }
     /* Own tooltip for the marks: the native title is thin to hit (clip-path star) and not shown everywhere (Jakob, 2026-12-06). */
