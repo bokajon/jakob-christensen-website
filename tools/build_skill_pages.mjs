@@ -140,7 +140,7 @@ ${navCss}
     <h2>When the agent uses it</h2>
     <p>${esc(full)}</p>
     <h2>Install</h2>
-    <p>Download the skill, drag it into your AI's chat and write "Install this skill."</p>
+    <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex, copy the unzipped skill folder into <code>~/.agents/skills</code> instead (the folder the Codex documentation names for personal skills) and restart Codex if the skill does not show up.</p>
     <nav class="more-skills" aria-label="More skills">
     <h2>More skills</h2>
     <ul class="more">
