@@ -1,0 +1,44 @@
+#!/usr/bin/env node
+// Fails when a skill card on the homepage is in no Toolkit (kit-member list) and is not on the exempt list,
+// or when a kit ZIP lacks a skill that its Toolkit lists. Jakob, 2026-12-07: every new skill is sorted into the
+// Toolkit it fits when it is published, without asking. Skills that fit no Toolkit go on EXEMPT, with the reason.
+// Usage: node tools/check_kits.mjs
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { inflateRawSync } from 'node:zlib';
+
+const root = join(import.meta.dirname, '..');
+const home = readFileSync(join(root, 'public', 'index.html'), 'utf8');
+const EXEMPT = { 'chop-shop': 'needs Blender, fits no work-day toolkit', 'cleanup-crew': 'is itself a bundle of the Cleaners' };
+
+const cards = [...home.matchAll(/<details id="s-([a-z0-9-]+)">/g)].map((m) => m[1]);
+const kits = new Map();
+for (const m of home.matchAll(/<div class="kit-panel" id="kit-([a-z-]+)"[\s\S]*?<ul class="kit-members">([\s\S]*?)<\/ul>/g)) {
+  kits.set(m[1], [...m[2].matchAll(/data-skill="([a-z0-9-]+)"/g)].map((x) => x[1]));
+}
+const inKit = new Set([...kits.values()].flat());
+const fails = [];
+for (const c of new Set(cards)) if (!inKit.has(c) && !EXEMPT[c]) fails.push(`/${c} is in no Toolkit: add it to the one it fits (or to EXEMPT with a reason)`);
+const names = (zip) => {
+  const buf = readFileSync(zip);
+  let e = buf.length - 22;
+  while (e >= 0 && buf.readUInt32LE(e) !== 0x06054b50) e--;
+  const n = buf.readUInt16LE(e + 10);
+  let p = buf.readUInt32LE(e + 16);
+  const out = new Set();
+  for (let i = 0; i < n; i++) {
+    const len = buf.readUInt16LE(p + 28);
+    out.add(buf.toString('utf8', p + 46, p + 46 + len).split('/')[0]);
+    p += 46 + len + buf.readUInt16LE(p + 30) + buf.readUInt16LE(p + 32);
+  }
+  return out;
+};
+const zips = new Set(readdirSync(join(root, 'public', 'agent-skills')).filter((f) => f.startsWith('kit-') && f.endsWith('.zip')));
+for (const [id, members] of kits) {
+  const z = home.match(new RegExp('id="kit-' + id + '"[\\s\\S]*?href="agent-skills/(kit-[a-z-]+\\.zip)"'));
+  if (!z || !zips.has(z[1])) { fails.push(`kit ${id}: ZIP not found`); continue; }
+  const have = names(join(root, 'public', 'agent-skills', z[1]));
+  for (const s of members) if (!have.has(s)) fails.push(`${z[1]} lacks /${s}`);
+}
+if (fails.length) { console.log(fails.join('\n')); console.log(`FAILED: ${fails.length} Toolkit problem(s)`); process.exit(1); }
+console.log(`OK: ${new Set(cards).size} skills, ${kits.size} Toolkits, all sorted and zipped`);
