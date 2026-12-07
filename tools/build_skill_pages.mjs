@@ -77,6 +77,7 @@ const CASES = [
   { no: "003", title: "His Last Commit", slug: "finish-sessions-cleanly", sum: "6 Rules + 3 Habits to finish Agent Sessions cleanly", skills: ["strays", "am-i-done", "stamped", "tidy-worktrees", "lanes", "fresh", "tidy-sessions", "attic"] },
   { no: "004", title: "The Sign of the Many", slug: "keep-many-sessions-stable", sum: "8 Rules to keep parallel Agent Sessions stable", skills: ["lanes", "tidy-worktrees", "am-i-done"] },
   { no: "005", title: "The Adventure of the Empty Context", slug: "the-adventure-of-the-empty-context", sum: "2 Rules to hand off to a fresh chat before the context gets long", skills: ["fresh"] },
+{ no: "008", title: "A Case of Identity", slug: "run-claude-code-and-codex-side-by-side", sum: "2 Rules + 4 Habits to run Claude Code and Codex side by side", skills: ["lanes", "cheap-agents"] },
 ];
 const assigned = (name) =>
   CASES.filter((c) => c.skills.includes(name))

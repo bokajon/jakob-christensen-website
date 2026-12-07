@@ -10,6 +10,7 @@
  "skills-fresh": "skills-fresh-43685752.png",
  "skills-lanes": "skills-lanes-503bc01f.png",
  "skills-lie-detector": "skills-lie-detector-e95d3a39.png",
+ "skills-lost-and-found": "skills-lost-and-found-b823aa2d.png",
  "skills-measure-ui": "skills-measure-ui-b6fd870d.png",
  "skills-media-review": "skills-media-review-05de0f1e.png",
  "skills-mission-brief": "skills-mission-brief-74146e63.png",
@@ -23,11 +24,12 @@
  "skills-tidy-sessions": "skills-tidy-sessions-e78ff6fd.png",
  "skills-tidy-worktrees": "skills-tidy-worktrees-03dd8b2d.png",
  "skills-touch-grass": "skills-touch-grass-472af56c.png",
- "skills-unrobot": "skills-unrobot-91b5a249.png",
+ "skills-unrobot": "skills-unrobot-3664a76e.png",
  "skills-workaround": "skills-workaround-476c0153.png",
  "case-a-study-in-tokens": "case-a-study-in-tokens-cbb0e084.png",
  "case-finish-sessions-cleanly": "case-finish-sessions-cleanly-c4eb37f9.png",
  "case-keep-many-sessions-stable": "case-keep-many-sessions-stable-35130ab1.png",
  "case-rules-for-faster-sessions": "case-rules-for-faster-sessions-b3d036ee.png",
+ "case-run-claude-code-and-codex-side-by-side": "case-run-claude-code-and-codex-side-by-side-ce01da1d.png",
  "case-the-adventure-of-the-empty-context": "case-the-adventure-of-the-empty-context-e249a716.png"
 }
