@@ -22,11 +22,11 @@ Speed rules mostly come down to cutting the checks. A check runs the project's t
 
 Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session, and Claude Code reads AGENTS.md only when there is no CLAUDE.md. Paste the rules into the file your agent reads, or download them.
 
-1. **Test only what changed.** Before a commit, run only the tests that cover the changed files (for example `vitest related --run <files>`), and the full check once, before merging.
+1. **Test only what changed.** Before a commit, run the smallest relevant check for the changed files (for example `vitest related --run <files>`). Run the full check before you merge or open a pull request, and again when related tests cannot be identified.
 
    Why: The full check is the project's whole test, lint and build run, and the related tests are only the ones that cover the changed files. The commit has to wait until the tests are through, so a shorter test run means a shorter wait.
 
-2. **Long commands go to the background.** Run any command that may take more than about two minutes in the background, end your reply, and let the notification wake the session when it finishes. Never wait in a loop.
+2. **Long commands go to the background.** Run any command that may take more than about two minutes in the background. While it runs, keep doing independent work, and end your reply only when nothing else is left to do. When the notification arrives, check the result before you report the work as done. Never wait in a loop.
 
    Why: While the agent waits for a foreground command to finish, it cannot move on to its next step, and a long command can hold it up for minutes.
 
@@ -38,11 +38,11 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    Why: I cannot know in advance how long a new script takes on a large folder tree. Without a time limit or progress lines, a script that hangs looks just like one that is working slowly.
 
-5. **Link node_modules into a new worktree.** In an npm (JavaScript) project, create a worktree by linking `node_modules` from the main checkout when the lockfile and the Node version match (on Windows a junction, in Claude Code the setting `worktree.symlinkDirectories`), and run `npm ci` otherwise.
+5. **Link node_modules into a new worktree.** In an npm (JavaScript) project without workspaces, create a worktree by linking `node_modules` from the main checkout when the lockfile and the Node version match (on Windows a junction, in Claude Code the setting `worktree.symlinkDirectories`). If they do not match, or the worktree needs different dependencies, run `npm ci` inside the new worktree.
 
    Why: A worktree is a separate folder for the same project, usually on its own branch, so parallel sessions do not collide. The two checks, the lockfile (the file that pins the exact package versions) and the Node version, guard against copying packages that do not fit the project. A link is also quicker: in my test it took 0.02 s, against 4.4 s for a copy and 8.6 s for `npm ci`. Because a link shares one folder, an `npm install` in the worktree replaces the link with the worktree's own folder and leaves the main checkout alone.
 
-6. **Split parallel work by file.** When several sessions work in one repository, split the work by file so two branches never touch the same file.
+6. **Split parallel work by file.** When several sessions work in one repository, stay inside the files your task names, so two branches never touch the same file.
 
    Why: Two branches that change the same file can end in a merge conflict, which means git cannot combine the two edits by itself and someone has to resolve it before the work lands.
 
@@ -74,7 +74,7 @@ I tested this prompt on 2026-12-06 in a scratch project. The result is under Cla
 
 ## What these rules cost
 
-Every line in a rule file is read on every request, and Anthropic's best practices page says the file works best short. The six rules above are 1,140 characters, which is about 285 tokens. All 27 rules of the four cases together come to about 1,400 tokens by the same count.
+Every line in a rule file is read on every request, and Anthropic's best practices page says the file works best short. The six rules above are 1,438 characters, which is about 360 tokens. All 27 rules of the four cases together come to about 1,480 tokens by the same count.
 
 You may already have rules of your own, and some may overlap or disagree. Give your agent this before you paste anything, followed by the rules from the download button above:
 

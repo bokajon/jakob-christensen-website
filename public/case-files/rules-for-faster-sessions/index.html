@@ -370,7 +370,7 @@ html { scroll-behavior: smooth; }
         <div class="what">
           <p class="kind">One line</p>
           <h3 class="t">Test only what changed</h3>
-          <p class="r">Before a commit, run only the tests that cover the changed files (for example <code>vitest related --run &lt;files&gt;</code>), and the full check once, before merging.</p>
+          <p class="r">Before a commit, run the smallest relevant check for the changed files (for example <code>vitest related --run &lt;files&gt;</code>). Run the full check before you merge or open a pull request, and again when related tests cannot be identified.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>The full check is the project's whole test, lint and build run, and the related tests are only the ones that cover the changed files.</p><p>The commit has to wait until the tests are through, so a shorter test run means a shorter wait.</p></div>
       </li>
@@ -378,7 +378,7 @@ html { scroll-behavior: smooth; }
         <div class="what">
           <p class="kind">One line</p>
           <h3 class="t">Long commands go to the background</h3>
-          <p class="r">Run any command that may take more than about two minutes in the background, end your reply, and let the notification wake the session when it finishes. Never wait in a loop.</p>
+          <p class="r">Run any command that may take more than about two minutes in the background. While it runs, keep doing independent work, and end your reply only when nothing else is left to do. When the notification arrives, check the result before you report the work as done. Never wait in a loop.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>While the agent waits for a foreground command to finish, it cannot move on to its next step, and a long command can hold it up for minutes.</p></div>
       </li>
@@ -402,7 +402,7 @@ html { scroll-behavior: smooth; }
         <div class="what">
           <p class="kind">One line, or a setting</p>
           <h3 class="t">Link node_modules into a new worktree</h3>
-          <p class="r">In an npm (JavaScript) project, create a <span class="term" data-term="worktree">worktree</span> by linking <code>node_modules</code> from the main checkout when the lockfile and the Node version match (on Windows a junction, in Claude Code the setting <code>worktree.symlinkDirectories</code>), and run <code>npm ci</code> otherwise.</p>
+          <p class="r">In an npm (JavaScript) project without workspaces, create a <span class="term" data-term="worktree">worktree</span> by linking <code>node_modules</code> from the main checkout when the lockfile and the Node version match (on Windows a junction, in Claude Code the setting <code>worktree.symlinkDirectories</code>). If they do not match, or the worktree needs different dependencies, run <code>npm ci</code> inside the new worktree.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>The two checks, the lockfile (the file that pins the exact package versions) and the Node version, guard against copying packages that do not fit the project. A link is also quicker: in my test it took 0.02 s, against 4.4 s for a copy and 8.6 s for <code>npm ci</code>. Because a link shares one folder, an <code>npm install</code> in the worktree replaces the link with the worktree's own folder and leaves the main checkout alone.</p></div>
       </li>
@@ -410,7 +410,7 @@ html { scroll-behavior: smooth; }
         <div class="what">
           <p class="kind">One line</p>
           <h3 class="t">Split parallel work by file</h3>
-          <p class="r">When several sessions work in one repository, split the work by file so two branches never touch the same file.</p>
+          <p class="r">When several sessions work in one repository, stay inside the files your task names, so two branches never touch the same file.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>Two branches that change the same file can end in a merge conflict, which means git cannot combine the two edits by itself and someone has to resolve it before the work lands.</p></div>
       </li>
@@ -452,7 +452,7 @@ html { scroll-behavior: smooth; }
 
     <section class="box" id="rule-cost">
       <h2>What these rules cost</h2>
-      <p>Every line in a rule file is read on every request, and Anthropic's best practices page says the file works best short. The six rules above are 1,140 characters, which is about 285 <span class="term" data-term="token">tokens</span>. All 27 rules of the four cases together come to about 1,400 tokens by the same count.</p>
+      <p>Every line in a rule file is read on every request, and Anthropic's best practices page says the file works best short. The six rules above are 1,438 characters, which is about 360 <span class="term" data-term="token">tokens</span>. All 27 rules of the four cases together come to about 1,480 tokens by the same count.</p>
       <p>You may already have rules of your own, and some may overlap or disagree. Give your agent this before you paste anything, followed by the rules from the download button above:</p>
 <pre id="p-costcheck"><code>Compare my CLAUDE.md with the rules below. For each rule, tell me whether I already have it (even in other words), whether it contradicts something in my file, or whether it is missing. Quote the line of my file you matched it with. Do not change any file.</code></pre>
       <button class="btn copy" type="button" data-copy="p-costcheck">Copy the prompt</button>
