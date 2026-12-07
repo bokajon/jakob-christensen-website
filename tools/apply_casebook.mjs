@@ -2,7 +2,7 @@
 // The skill pages get it from tools/build_skill_pages.mjs.
 // node tools/apply_casebook.mjs          writes the pages
 // node tools/apply_casebook.mjs --check  writes nothing, exit 1 when a page is out of date
-// To change the Toolkits, Cases or Projects of the homepage: edit the markup inside <template id="cb-piece"> / <template id="cb-proj">
+// To change the Toolkits, Cases or Projects of the homepage: edit the markup inside <template id="cb-piece"> (Toolkits), <template id="cb-piece2"> (Reading and Cases) / <template id="cb-proj">
 // in public/index.html (it is the classic view's original), then run this script, which rebuilds the side section from it.
 import fs from "node:fs";
 import path from "node:path";

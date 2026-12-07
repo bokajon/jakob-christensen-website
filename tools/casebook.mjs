@@ -106,6 +106,7 @@ export function undecorate(s) {
   s = s.replace(/\r\n/g, "\n");
   for (const n of ["head", "view", "js", "aside"]) s = stripBlock(s, n);
   s = unwrapSlot(s, "piece");
+  s = unwrapSlot(s, "piece2");
   s = unwrapSlot(s, "proj");
   s = s.replace(/<main class="page-card">/, "<main>");
   return s;
@@ -118,11 +119,20 @@ export function readPieces(homeSrc) {
   let i0 = s.indexOf(bundles);
   if (i0 < 0) throw new Error("homepage: Bundles divider not found");
   i0 = s.lastIndexOf("\n", i0) + 1;
+  // Source order: Bundles (piece), Skills (plain), Reading + Cases (piece2). Jakob, 2026-12-07: Toolkits come before Skills.
+  let i1 = s.indexOf('<div class="group-divider" role="presentation"><span>Skills</span></div>');
+  if (i1 < 0) throw new Error("homepage: Skills divider not found");
+  i1 = s.lastIndexOf("\n", i1) + 1;
+  let j0 = s.indexOf('<div class="group-divider" role="presentation"><span>Reading</span></div>');
+  if (j0 < 0) throw new Error("homepage: Reading divider not found");
+  j0 = s.lastIndexOf("\n", j0) + 1;
   const ic = s.indexOf('id="cases"');
-  const i1 = s.indexOf("</details>", ic) + "</details>".length;
+  const j1 = s.indexOf("</details>", ic) + "</details>".length;
+  if (!(i0 < i1 && i1 < j0 && j0 < j1)) throw new Error("homepage: order must be Bundles, Skills, Reading/Cases");
   const piece = s.slice(i0, i1);
-  const kits = piece.slice(piece.indexOf('<div class="kits'), piece.indexOf('<div class="group-divider" role="presentation"><span>Reading</span></div>')).trimEnd();
-  let cases = piece.slice(piece.indexOf('<ul class="skills">'), piece.lastIndexOf("</ul>") + 5);
+  const piece2 = s.slice(j0, j1);
+  const kits = piece.slice(piece.indexOf('<div class="kits')).trimEnd();
+  let cases = piece2.slice(piece2.indexOf('<ul class="skills">'), piece2.lastIndexOf("</ul>") + 5);
   cases = cases.replace(/<h4>(Case #\d+):\s*/g, '<h4><span class="case-no">$1</span> ');
   let p0 = s.indexOf('<div class="group-divider pd"');
   p0 = s.lastIndexOf("\n", p0) + 1;
@@ -137,7 +147,7 @@ export function readPieces(homeSrc) {
   });
   // address line: break only after a slash
   projects = projects.replace(/(<span class="link">)([^<]*)(<\/span>)/g, (_, a, b, c) => a + b.replace(/\//g, "/<wbr>") + c);
-  return { s, i0, i1, p0, p1, piece, projRaw: s.slice(p0, p1), kits, cases, projects };
+  return { s, i0, i1, j0, j1, p0, p1, piece, piece2, projRaw: s.slice(p0, p1), kits, cases, projects };
 }
 
 export function asideHtml(pieces, page) {
@@ -205,6 +215,8 @@ export function decorateHome(html) {
   const pieces = readPieces(html);
   let s = pieces.s;
   const rawPiece = s.slice(pieces.i0, pieces.i1);
+  const rawPiece2 = s.slice(pieces.j0, pieces.j1);
+  s = s.slice(0, pieces.j0) + "@@PIECE2@@" + s.slice(pieces.j1);
   s = s.slice(0, pieces.i0) + "@@PIECE@@" + s.slice(pieces.i1);
   let p0 = s.indexOf('<div class="group-divider pd"');
   p0 = s.lastIndexOf("\n", p0) + 1;
@@ -219,7 +231,7 @@ export function decorateHome(html) {
   s = s.slice(0, end) + "@@ASIDE@@" + s.slice(end);
   const asideB = block("aside", asideHtml(pieces, {}) + `<script>if(window.__classic)document.currentScript.previousElementSibling.remove()</script>`);
   s = s.replace("@@ASIDE@@", () => asideB);
-  s = s.replace("@@PIECE@@", () => classicSlot("piece", rawPiece)).replace("@@PROJ@@", () => classicSlot("proj", rawProj));
+  s = s.replace("@@PIECE@@", () => classicSlot("piece", rawPiece)).replace("@@PIECE2@@", () => classicSlot("piece2", rawPiece2)).replace("@@PROJ@@", () => classicSlot("proj", rawProj));
   const hb = headBlock("\n");
   s = s.replace("</head>", () => `${hb}\n</head>`);
   s = s.replace("<body>", () => `<body>${block("view", VIEW_BTN)}`);

@@ -40,5 +40,11 @@ for (const [id, members] of kits) {
   const have = names(join(root, 'public', 'agent-skills', z[1]));
   for (const s of members) if (!have.has(s)) fails.push(`${z[1]} lacks /${s}`);
 }
+// The "Toolkit ZIP · N" button count must equal the number of skills (top folders) in that kit ZIP.
+for (const m of home.matchAll(/href="agent-skills\/(kit-[a-z-]+\.zip)"[^\n]*?Toolkit ZIP · (\d+)/g)) {
+  if (!zips.has(m[1])) continue;
+  const n = names(join(root, 'public', 'agent-skills', m[1])).size;
+  if (n !== Number(m[2])) fails.push(`${m[1]}: button says "Toolkit ZIP · ${m[2]}" but the ZIP holds ${n} skills`);
+}
 if (fails.length) { console.log(fails.join('\n')); console.log(`FAILED: ${fails.length} Toolkit problem(s)`); process.exit(1); }
 console.log(`OK: ${new Set(cards).size} skills, ${kits.size} Toolkits, all sorted and zipped`);
