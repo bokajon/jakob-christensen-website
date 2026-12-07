@@ -513,7 +513,7 @@
   /* Equal optical distance (Jakob, 2026-12-07): the text of Detectives, Toolkits and Cases sits 60 px from the line next to it. */
   .group-divider:has(+ .kits) { margin-top: 0.225rem; margin-bottom: 0.825rem; }
   .group-divider:has(+ .group-cases) { margin-bottom: -0.05rem; }
-  .card-main { margin-bottom: 0; }
+  .card-main { margin-bottom: 0; padding-bottom: calc(28px + 20px); /* Jakob, 2026-12-07: as much free space below Cases as above it (text 60 px from the line) */ }
   footer { margin-top: 2rem; }
   /* Layout: the content card sits in the middle of the page. */
   /* Card width: min(57rem, 100% - 26rem), 817 px at 1280 (Jakob, 2026-12-07: keep the width of the card, the right-hand navigation is gone). */
