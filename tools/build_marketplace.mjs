@@ -38,11 +38,17 @@ function listFiles(dir, base = "") {
   }
   return res;
 }
+// A double-quoted YAML value keeps \" and \\ escapes, an unquoted or single-quoted one is taken as is.
+function unquoteYaml(v) {
+  v = v.trim();
+  if (v.length > 1 && v.startsWith('"') && v.endsWith('"')) return v.slice(1, -1).replace(/\\(["\\])/g, "$1");
+  return v.replace(/^'|'$/g, "");
+}
 function frontDesc(name) {
   const t = fs.readFileSync(path.join(srcRoot, name, "SKILL.md"), "utf8").replace(/\r\n/g, "\n");
   const d = t.match(/^description:\s*(.+)$/m);
   if (!d) throw new Error(`no description in ${name}/SKILL.md`);
-  return d[1].trim().replace(/^["']|["']$/g, "");
+  return unquoteYaml(d[1]);
 }
 
 // Expected output: relative path (forward slashes) -> Buffer

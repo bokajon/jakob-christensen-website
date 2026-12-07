@@ -53,10 +53,16 @@ function pageText(s) {
   if (!fs.existsSync(f)) return s.descs.map((d) => `<p>${d}</p>`);
   return fs.readFileSync(f, "utf8").replace(/\r\n/g, "\n").split("\n").map((l) => l.trim()).filter(Boolean);
 }
+// A double-quoted YAML value keeps \" and \\ escapes, an unquoted or single-quoted one is taken as is.
+function unquoteYaml(v) {
+  v = v.trim();
+  if (v.length > 1 && v.startsWith('"') && v.endsWith('"')) return v.slice(1, -1).replace(/\\(["\\])/g, "$1");
+  return v.replace(/^'|'$/g, "");
+}
 function frontDesc(name) {
   const t = fs.readFileSync(path.join(pub, "agent-skills", name, "SKILL.md"), "utf8");
   const d = t.match(/^description:\s*(.+)$/m);
-  return d ? d[1].trim().replace(/^["']|["']$/g, "") : "";
+  return d ? unquoteYaml(d[1]) : "";
 }
 function metaDesc(sum) {
   const s = `${sum}. A free skill for coding agents by Jakob Christensen.`;
