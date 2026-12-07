@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { navCss } from "./site_nav.mjs";
+import { undecorate, decoratePage } from "./casebook.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..");
 const CHECK = process.argv.includes("--check");
@@ -20,18 +21,20 @@ function strip(s, a, b) {
   }
   return s;
 }
+const homeRaw = fs.readFileSync(path.join(root, "public", "index.html"), "utf8");
 let stale = 0;
 for (const slug of slugs) {
   const file = path.join(root, "public", "case-files", slug, "index.html");
   const raw = fs.readFileSync(file, "utf8");
   const crlf = raw.includes("\r\n");
-  let s = raw.replace(/\r\n/g, "\n");
+  let s = undecorate(raw); // the Casebook view (tools/casebook.mjs) is put back at the end
   for (const [a, b] of [["site-nav-css:start", "site-nav-css:end"], ["site-nav:start", "site-nav:end"], ["site-nav-end:start", "site-nav-end:end"], ["site-nav-js:start", "site-nav-js:end"]]) s = strip(s, a, b);
   // an earlier run wrapped <main> and the footer: unwrap first so the result is the same on every run
   s = s.replace('<div class="shell"><div class="layout-nav">', "").replace(/\n[ \t]*<\/div><\/div>(?=\n[ \t]*<script>)/, "");
   s = s.replace("</head>", `<!--site-nav-css:start-->\n  <style>\n${navCss}\n  </style>\n<!--site-nav-css:end-->\n</head>`);
   s = s.replace(/<body>\n\s*<main>/, `<body>\n  <!--site-nav:start--><div class="shell"><div class="layout-nav">\n  <!--site-nav:end-->\n  <main>`);
   s = s.replace(/(<footer>[^\n]*<\/footer>)/, `$1\n  <!--site-nav-end:start--></div></div><!--site-nav-end:end-->`);
+  s = decoratePage(s, homeRaw, { caseSlug: slug });
   const out = crlf ? s.replace(/\n/g, "\r\n") : s;
   if (out !== raw) { stale++; if (!CHECK) fs.writeFileSync(file, out); }
 }

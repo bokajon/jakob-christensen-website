@@ -10,6 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { navCss } from "./site_nav.mjs";
+import { decoratePage } from "./casebook.mjs";
 
 const CHECK = process.argv.includes("--check");
 const stale = [];
@@ -152,7 +153,7 @@ ${skills.filter((o) => o.name !== s.name).map((o) => `      <li><a href="/skills
 </body>
 </html>
 `;
-  out(path.join(pub, "skills", s.name, "index.html"), page);
+  out(path.join(pub, "skills", s.name, "index.html"), decoratePage(page, home, { skill: s.name }));
 }
 
 // Homepage: add an "Open page" link to every card (once).

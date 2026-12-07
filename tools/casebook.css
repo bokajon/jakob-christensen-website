@@ -1,0 +1,89 @@
+/* Casebook view (Jakob, 2026-12-07: variant A). Source: tools/casebook.mjs reads this file. Applied only in the Sherlock view; the Classic view switches this style sheet off. */
+  /* ===== Mockup part 3: content 3/4, side section 1/4, no right navigation ===== */
+  :root { --frame: 83rem; }
+  .shell { max-width: 83rem; }
+  .layout-nav { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); column-gap: 1.5rem; align-items: start; }
+  .layout-nav > * { min-width: 0; }
+  .layout-nav > :not(.side) { grid-column: 1; }
+  .layout-nav > .side { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+  .layout-nav > main.page-card, .layout-nav > footer { max-width: none; margin-left: 0; margin-right: 0; }
+  @media (max-width: 60rem) {
+    .layout-nav { grid-template-columns: minmax(0, 1fr); }
+    .layout-nav > .side { grid-column: 1; grid-row: auto; margin-top: 1.5rem; }
+  }
+  .theme-toggle { display: none; }
+  .side { min-width: 0; }
+  .side .kits-head { display: none; }
+  .side .kits.is-collapsed .kits-body { display: block; }
+  .side .kit-track { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0.05rem; }
+  .side .kit-step { margin-left: 0 !important; width: 100%; justify-content: flex-start; text-align: left; font-size: inherit; color: inherit; font-family: inherit; }
+  .side .kit-step::before { display: none !important; }
+  .side .kit-panel { margin: 0.6rem 0 0.2rem; padding: 0.75rem 0.8rem 0.85rem; border-radius: 0.35rem; }
+  .side .kit-top { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; justify-content: flex-start; gap: 0.55rem; }
+  .side .kit-top > * { flex: none; min-height: 0; min-width: 0; max-width: 100%; }
+  .side .kit-when, .side .kit-crews { font-size: 0.85rem; line-height: 1.45; margin: 0; }
+  .side .kit-members { display: flex; flex-wrap: wrap; gap: 0.3rem; padding: 0; margin: 0.5rem 0 0; list-style: none; }
+  .side ul.skills { list-style: none; margin: 0; padding: 0; }
+  .side .case-link { display: block; padding: 0.45rem 0; text-decoration: none; color: inherit; }
+  .side .case-link h4 { margin: 0; font-size: 1rem; line-height: 1.25; font-weight: 400; font-family: inherit; letter-spacing: 0; color: inherit; overflow-wrap: anywhere; white-space: normal; }
+  .side .kits-body { border: 0; padding: 0; margin: 0; }
+  .side .case-no { display: block; font-size: 0.75rem; letter-spacing: 0.06em; margin-bottom: 0.1rem; }
+  .side .case-link .skill-sum { display: block; margin-top: 0.2rem; font-size: 0.82rem; line-height: 1.35; }
+  .side .pgrid { display: block; list-style: none; margin: 0; padding: 0; }
+  .side .pgrid li + li { margin-top: 0.1rem; }
+  .side .pgrid .card { display: block; background: none; border: 0; box-shadow: none; padding: 0.4rem 0; border-radius: 0; color: inherit; transform: none; }
+  .side .pgrid .card::before, .side .pgrid .card::after { display: none; }
+  .side .pgrid .desc { display: none; }
+  .side .pgrid .card-head { gap: 0.1rem; align-items: flex-start; }
+  .side .pgrid .card h2 { margin: 0; font-size: 1rem; line-height: 1.25; font-weight: 400; letter-spacing: 0; font-family: inherit; color: inherit; text-align: left; }
+  /* project address: left aligned, breaks only after a slash (the <wbr> in the markup), never inside a word */
+  .side .pgrid .card-head .link, .side .pgrid .card-head .coming { display: block; padding: 0; border: 0; background: none; font-size: 0.78rem; border-radius: 0; text-align: left; overflow-wrap: normal; word-break: normal; }
+  .side .pgrid .card-head .link::after { display: none; }
+  /* current entry */
+  .side .is-here, .side .kit-step[data-here] .kit-name { color: var(--accent); }
+  .side .kit-step[data-here] .kit-name::after { content: " \25CF"; font-size: 0.6em; vertical-align: 0.15em; }
+  .side .case-link.is-here h4::after { content: " \25CF"; font-size: 0.6em; vertical-align: 0.15em; }
+  .side .kit-member.is-here { border-color: var(--accent); color: var(--accent); }
+  /* whole site: the page card */
+  main.page-card { padding: 2.2rem 2.2rem 2.4rem; }
+  @media (max-width: 40rem) { main.page-card, .card-main { padding: 1.4rem 1.1rem; } }
+  main.page-card h1, main.page-card h2, main.page-card h3 { font-family: var(--f-display); }
+  main.page-card .crumb { font-family: var(--f-body); }
+  main.page-card code, main.page-card pre, .install-cmd { font-family: var(--f-mono); }
+  body { font-family: var(--f-body); }
+  :root:not([data-theme="light"]) {
+    --bg: #150f09; --surface: #261b11; --surface-2: #2b1f14; --fg: #eadfc8; --soft: #d9cdb4; --muted: #b3a183; --border: #3d2c1a; --border-strong: #5a4129;
+    --accent: #dcb569; --accent-soft: rgba(220, 181, 105, 0.5); --accent-tint: rgba(220, 181, 105, 0.1); --hover: rgba(255, 235, 200, 0.045);
+    --f-display: "IM Fell English SC", Georgia, serif; --f-body: "IM Fell English", Georgia, serif; --f-names: "IM Fell English", Georgia, serif; --f-mono: ui-monospace, "Cascadia Mono", Consolas, monospace; --mono: var(--f-mono);
+    --w-display: 400; --w-title: 400; --w-names: 400; --ls-display: 0.03em; --ls-title: 0.02em; --sub-style: italic; --sub-weight: 400;
+  }
+  :root:not([data-theme="light"]) body { background: radial-gradient(120% 60% at 50% -10%, rgba(255, 190, 100, 0.10), transparent 60%), radial-gradient(90% 60% at 100% 100%, rgba(0, 0, 0, 0.5), transparent 70%), #150f09; font-size: 1.06rem; }
+  header h1 { color: #e8c883; font-size: clamp(2.3rem, 7.5vw, 3.6rem); }
+  header .subtitle { color: #b9a47f; }
+  .card-main, main.page-card { background: radial-gradient(140% 40% at 50% -6%, rgba(255, 196, 110, 0.09), transparent 62%), linear-gradient(180deg, #251a10, #1d140b); border: 1px solid #4d331c; border-radius: 0.45rem;
+    box-shadow: inset 0 0 0 5px #1d140b, inset 0 0 0 6px rgba(218, 174, 70, 0.38), inset 0 0 0 9px #1d140b, inset 0 0 0 10px rgba(218, 174, 70, 0.16), 0 12px 28px -8px rgba(0, 0, 0, 0.7); }
+  .card-main { --pad: 2.2rem; }
+  main.page-card { padding: 2.6rem 2.6rem 2.6rem; }
+  .skill-group, .card.card-main h2 { color: #e0be78; }
+  main.page-card h1, main.page-card h2 { color: #e8c883; font-weight: 400; }
+  main.page-card h2 { border-bottom: 1px solid rgba(218, 174, 70, 0.25); padding-bottom: 0.2rem; }
+  .group-head, main.page-card .more-skills { border-top-color: rgba(218, 174, 70, 0.25); }
+  .install { font-family: var(--f-body); }
+  .btn, .copy-btn { border-color: #5a4129; }
+  /* side */
+  .side-a { padding: 1.5rem 1.2rem 1.4rem; border-radius: 0.45rem; color: #eadfc8; font-size: 1.02rem;
+    background: radial-gradient(140% 45% at 50% -8%, rgba(255, 196, 110, 0.13), transparent 62%), radial-gradient(90% 70% at 100% 100%, rgba(0, 0, 0, 0.35), transparent 70%), linear-gradient(180deg, #33231a, #261a10);
+    border: 1px solid #5a3a1e;
+    box-shadow: inset 0 0 0 5px #261a10, inset 0 0 0 6px rgba(218, 174, 70, 0.38), inset 0 0 0 9px #261a10, inset 0 0 0 10px rgba(218, 174, 70, 0.16), 0 12px 28px -8px rgba(0, 0, 0, 0.7); }
+  .side-a .side-sec + .side-sec { margin-top: 1rem; }
+  .side-a .side-sec + .side-sec::before { content: "\2766"; display: block; text-align: center; color: #b98f45; font-size: 1.1rem; margin-bottom: 0.7rem; }
+  .side-a .side-h { font-family: "IM Fell English SC", Georgia, serif; font-weight: 400; text-align: center; color: #dcb569; font-size: 1.3rem; letter-spacing: 0.05em; margin: 0 0 0.55rem; }
+  .side-a .kit-icon { border-color: #6b4d2c; color: #c9a466; font-family: "IM Fell English", Georgia, serif; font-size: 0.85rem; }
+  .side-a .kit-step:hover, .side-a .case-link:hover, .side-a a.card:hover h2 { color: #f0c873; }
+  .side-a .kit-step[aria-expanded="true"] { color: #f0c873; }
+  .side-a .kit-step[aria-expanded="true"] .kit-icon { background: #dcb569; border-color: #dcb569; color: #261a10; }
+  .side-a .kit-panel { background: rgba(0, 0, 0, 0.22); border-color: #4d331c; }
+  .side-a .kit-when, .side-a .kit-crews { color: #c3b296; font-style: italic; }
+  .side-a .case-no { color: #c39a55; font-family: "IM Fell English SC", Georgia, serif; font-size: 0.85rem; }
+  .side-a .skill-sum, .side-a .pgrid .link, .side-a .pgrid .coming { color: #ad9a7e; font-style: italic; font-size: 0.88rem; }
+  .side-a .kit-member { font-family: var(--f-body); }
