@@ -2,7 +2,7 @@
 // Why: everything under public/ goes live, also another session's uncommitted file.
 // Usage: node tools/deploy.mjs [--dry]   (--dry runs only the clean check and the version lookup)
 import { execFileSync, spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -55,6 +55,22 @@ if (dry) {
   process.exit(0);
 }
 
+// Largest read count of the last ten deploy logs: a deploy that reads far fewer files dropped a folder.
+function recentReadCount() {
+  try {
+    const logs = readdirSync('D:\\Temp').filter((f) => /^deploy-\d{4}-.*\.log$/.test(f)).sort().slice(-10);
+    let best = 0;
+    for (const f of logs) {
+      const hit = readFileSync(join('D:\\Temp', f), 'utf8').match(/Read (\d+) files/);
+      if (hit) best = Math.max(best, Number(hit[1]));
+    }
+    return best;
+  } catch {
+    return 0;
+  }
+}
+const expected = recentReadCount();
+
 const r = spawnSync('npx', ['wrangler', 'deploy'], { cwd: root, encoding: 'utf8', shell });
 const output = (r.stdout || '') + (r.stderr || '');
 const stamp = new Date().toISOString().replace(/[:.]/g, '-');
@@ -70,4 +86,9 @@ console.log('Files read: ' + (read ? read[1] : 'not found in output'));
 if (r.status !== 0) {
   console.error('wrangler deploy failed with exit code ' + r.status + ', see the log.');
   process.exit(r.status || 1);
+}
+if (read && expected && Number(read[1]) < expected * 0.9) {
+  console.error(`Files read (${read[1]}) is far below the recent deploys (${expected}): a folder is probably missing live.`);
+  console.error('Check which folder of public/ is missing here, then deploy again' + (before ? ', or undo: npx wrangler rollback ' + before : '') + '.');
+  process.exit(1);
 }
