@@ -420,6 +420,9 @@
   :root .skill-group, :root .list-label h2, :root .group-cases .skill-more { font-size: 1rem; }
   :root .skills h4, :root .skill-sum, :root .km-name, :root .crew-zip, :root footer { font-size: 0.875rem; }
   :root .group-count, :root .fav-legend, :root .download .ext, :root .kit-crews, :root .link, :root .coming { font-size: 0.75rem; }
+  /* Hover a Toolkit skill or stage: the role words it belongs to turn gold (only the word, not the row). */
+  :root .role-hl { color: var(--accent); transition: color 0.15s; }
+  @media (prefers-reduced-motion: reduce) { :root .role-hl { transition: none; } }
   /* Installation: a second paragraph like the intro above it, no box, italic (Jakob, 2026-12-07: "ist mir zu laut sonst"). */
   :root .install { display: block; margin: 0.6rem 0 0.5rem; padding: 0; border: 0; border-radius: 0; background: none; color: var(--muted); font-style: italic; font-size: 1rem; text-wrap: wrap; }
   :root .install-label { font-weight: 400; color: var(--muted); }
@@ -1696,5 +1699,47 @@
   }, true);
 })();
 </script><!--cb:js:end-->
+<script>
+(function () {
+  // Hover or focus on a Toolkit skill chip or stage: highlight the role words (Handlers, Fixers ...) it belongs to, the word only.
+  var RX = /\b(Detective|Handler|Fixer|Cleaner)s?\b/g, lit = [];
+  function role(w) { w = w.toLowerCase(); return w.slice(-1) === "s" ? w : w + "s"; }
+  function wrap(p) {
+    if (p.dataset.roles) return;
+    p.innerHTML = p.innerHTML.replace(RX, function (m) { return '<span class="role-word" data-role="' + role(m) + '">' + m + "</span>"; });
+    p.dataset.roles = "1";
+  }
+  function add(el) { if (el) { el.classList.add("role-hl"); lit.push(el); } }
+  function clear() { lit.forEach(function (e) { e.classList.remove("role-hl"); }); lit = []; }
+  function mark(roles, panel) {
+    roles.forEach(function (r) {
+      add(document.querySelector("#g-" + r + " > summary .group-text span"));
+      if (panel) panel.querySelectorAll('.role-word[data-role="' + r + '"]').forEach(add);
+    });
+  }
+  function onIn(e) {
+    var t = e.target.closest ? e.target.closest(".kit-member, .kit-step") : null;
+    clear();
+    if (!t) return;
+    var panel, roles = [];
+    if (t.classList.contains("kit-member")) {
+      panel = t.closest(".kit-panel");
+      var name = "/" + t.dataset.skill;
+      var h = [].find.call(document.querySelectorAll("ul.skills h4"), function (x) { return x.textContent.replace("(WIP)", "").trim() === name; });
+      var g = h && h.closest("details") && h.closest("details").parentElement.closest("details.group");
+      if (g && g.id) roles = [g.id.replace(/^g-/, "")];
+    } else {
+      panel = document.getElementById("kit-" + t.dataset.kit);
+      if (panel) { var c = panel.querySelector(".kit-crews"); if (c) { wrap(c); c.querySelectorAll(".role-word").forEach(function (w) { roles.push(w.dataset.role); }); } }
+    }
+    if (panel) { var cr = panel.querySelector(".kit-crews"); if (cr) wrap(cr); }
+    mark(roles, panel);
+  }
+  document.addEventListener("mouseover", onIn);
+  document.addEventListener("focusin", onIn);
+  document.addEventListener("mouseout", function (e) { if (e.target.closest && e.target.closest(".kit-member, .kit-step")) clear(); });
+  document.addEventListener("focusout", clear);
+})();
+</script>
 </body>
 </html>
