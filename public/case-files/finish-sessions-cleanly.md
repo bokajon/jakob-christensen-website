@@ -12,13 +12,13 @@ I learned this from an agent that told me its work was merged and then deleted i
 
 By landed I mean merged into main, the branch of the project that everything else builds on. Until then the work sits on a side branch, and closing the chat is the easiest way to forget it. The rules below make an agent finish all of it before it says "done". The habits after them are the part only you can do.
 
-Rule of thumb: **Done means committed, merged, pushed and nothing waiting.** All four count. An agent that says "done" after the first one leaves the rest for you to find later.
+Rule of thumb: **Done means committed, merged, pushed and nothing waiting.** An agent that says "done" after the first one leaves the rest for you to find later.
 
 **Four questions to ask before you close a chat**
 
 You can ask your agent each of them in plain words. I don't ask any more: I type a skill instead, a ready-made instruction file my agent follows when I type its name. Each card names the one I use. They are free: download one from its page, drag it into your agent's chat and write "Install this skill."
 
-**1. Committed?** A commit is a saved snapshot of your changes in git, the tool that keeps the project's history. Until then, the changes are only files on disk. Ask: "Is anything still not committed?" Ask in the chat that did the work, because a chat in another folder cannot see its changes. Or use the [/stamped](https://jakobchristensen.com/skills/stamped/) skill: it checks that nothing is left uncommitted, then puts a ✓ on the finished chat.
+**1. Committed?** A commit is a saved snapshot of your changes in git, the tool that keeps the project's history. Until then, the changes are only files on disk. Ask: "Is anything still not committed?" Ask in the chat that did the work, because another chat may be working in a different folder and may not know where to look. Or use the [/stamped](https://jakobchristensen.com/skills/stamped/) skill: it checks that nothing is left uncommitted, then puts a ✓ on the finished chat.
 
 **2. Merged into main?** Agents usually work on a branch, a separate line of changes, so they do not get in each other's way. Merging brings that branch back into main, the project's main line (also called the default branch). Ask: "Is all of this work in main?" If not, have the agent merge it before it deletes its extra work folder (a worktree). Or use the [/lanes](https://jakobchristensen.com/skills/lanes/) skill: it gives each parallel session its own worktree and branch, so they do not overwrite each other's work.
 
@@ -32,13 +32,13 @@ When I counted my 14 repositories on 7 December, this was still open:
 
 - 68 branches showed as not merged into main.
 - 146 extra work folders (worktrees) were still there, 21 of them with changes nobody had committed.
-- 45 commits had no copy on a remote, as far as my machine knew.
+- 45 commits in the repositories with a remote had no copy there, as far as my machine knew.
 
 Much of it has been open for more than a week: 55 of the 68 branches, 11 of the 21 work folders with uncommitted changes and 26 of the 45 commits without a copy on a remote. Not all of this was forgotten. Some of it was work in progress, some was on purpose. But a list of branches does not tell you which is which, and that is why the agent should finish its part before it says done.
 
 ## Check your own setup
 
-The numbers above are mine. To get yours, give your agent this prompt in a repository you work in. It only looks and changes nothing.
+The numbers above are mine. To get yours, give your agent this prompt in a repository you work in. It does not change your project files, branches or commits, and it does not fetch from the remote.
 
 ```
 Look at this repository and tell me three numbers: how many local branches are not merged into the main branch, how many extra work folders (git worktrees) exist besides this one and how many of those have changes nobody has committed, and how many commits exist only on this computer and not on the remote. Only look, change nothing, and do not run git fetch. Answer in three short lines.
@@ -50,23 +50,23 @@ I tested this prompt in a practice repository. The result is under Claims checke
 
 These rules are written for your agent, not for you, which is why they read like orders. Paste them into the file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. You can also download them.
 
-1. **Merge before you say done.** Commit your own finished work and merge it into the default branch before you report a session as done. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.
+1. **Merge before you say done.** Commit your own finished work and, where the project's workflow and the user allow it, merge it into the default branch before you report a session as done. Then push it if a remote exists, otherwise say that it stays local. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.
 
-   Why: Once the chat is closed, nobody remembers the branch. An unmerged branch then looks the same whether it is still in progress or simply forgotten.
+   Why: Once the chat is closed, it is easy to forget which branch it was working on. An unmerged branch then looks the same whether it is still in progress or simply forgotten.
 
 2. **Never say done while something is open.** Never report "done" while a check is red, a question is open, work is uncommitted, or a background job still runs. A job counts as finished only when its own output shows it ended. If something is still open, end with what it waits for.
 
    Why: A check here means the project's tests, lint and build. "Done" reads like permission to close the chat. If something is still running at that moment, nobody is watching it anymore.
 
-3. **Check the branch before removing its worktree.** Remove a worktree only after its branch is in main: `git merge-base --is-ancestor <branch> main` succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, the branch is in main when `git merge-tree --write-tree main <branch>` prints the same id as `git rev-parse main^{tree}`. Delete the branch with `git branch -d`. Use `-D` only after that second check.
+3. **Check the branch before removing its worktree.** Remove a worktree from outside its folder, and only after its branch is in the default branch and the folder holds no uncommitted work: `git merge-base --is-ancestor <branch> <default>` succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, `git merge-tree --write-tree <default> <branch>` exits with 0 and prints the same id as `git rev-parse <default>^{tree}`, which means merging the branch now would add nothing. If anything is unclear, keep the branch and the folder. Delete the branch with `git branch -d`, and use `-D` only after that second check.
 
-   Why: In short: before the agent deletes a work folder, it proves that the folder's branch is already in main. The commands are for the agent. The second one is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged. The work folder is the easiest place to finish a branch from, because everything the agent was working on is still there. Once the folder is gone, an unmerged branch is only a name in a list.
+   Why: In short: before the agent deletes a work folder, it checks that the folder's branch is already in the default branch. The commands are for the agent. The second one is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged. The work folder is the easiest place to finish a branch from, because everything the agent was working on is still there. Once the folder is gone, you have to look the branch up again to see what is unfinished.
 
 4. **Close with a report that can be checked.** End with a short report: what is not pushed, what is not deployed (not live yet), and for each finished step the command you ran and its result, one line each.
 
    Why: With a report like that you see what is left without scrolling through the whole chat, and you can rerun any command to check what the agent claims.
 
-5. **Name every open branch in the handoff note.** A handoff note names every open branch and what it is missing from main.
+5. **Name your open branches in the handoff note.** A handoff note names the open branches of this task and what each is missing from the default branch.
 
    Why: A handoff note is what a session leaves for the next one, so the next one can continue without reading the old chat. The next session has not seen this conversation. Whatever the note leaves out, it has to dig up again on its own.
 
@@ -76,7 +76,7 @@ These rules are written for your agent, not for you, which is why they read like
 
 ## What these rules cost
 
-Your agent reads its rules file at the start of every session, so every line in it costs space each time. These six rules come to about 300 tokens (the units a model reads). That is small, but case #001 recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:
+Your agent reads its rules file at the start of every session, so every line in it costs space each time. These six rules come to about 450 tokens (the units a model reads). That is small, but case #001 recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:
 
 ```
 Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me three things: which of these rules I already have in other words, which of them contradict a rule of mine, and which are missing from my file. Change nothing.
@@ -88,21 +88,21 @@ I tested this prompt in a practice repository. The result is under Claims checke
 
 ## Habits for you (an agent cannot do these)
 
-1. **Ask before you close.** Before you close a chat, run [/am-i-done](https://jakobchristensen.com/skills/am-i-done/). It checks whether the whole task is finished and lists what is still open.
+1. **Ask before you close.** Before you close a chat, ask your agent whether anything is still open. I use [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) for this.
 
    Why: Closing a chat takes its open points out of sight, and asking before you close is cheaper than finding them later.
 
 2. **Push regularly.** Push your local commits regularly, for example with [/strays](https://jakobchristensen.com/skills/strays/). It finds work that is only on your computer and pushes it safely.
 
-   Why: A commit that was never pushed exists on one machine only. If that machine breaks, the work is gone with it.
+   Why: A commit that was never pushed or backed up can be lost if your machine fails.
 
 3. **Let a hook catch a false "done".** Ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs.
 
-   Why: A Stop hook is a small script Claude Code runs every time the agent finishes a reply. "Why a hook" further down lists what to watch out for when you set one up. A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time.
+   Why: A Stop hook is a small script Claude Code runs when the agent finishes responding normally. "Why a hook" further down lists what to watch out for when you set one up. A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time.
 
 ## How long the safety nets hold
 
-If a branch is deleted or a chat closed too early, a few things can still bring the work back. Each of them runs out, and each has a gap. I checked these against the Claude Code and git documentation on 2026-12-06. The times are defaults, yours may differ.
+If a branch is deleted or a chat closed too early, a few things can still bring the work back. Here is what each safeguard can recover and where it stops helping. I checked these against the Claude Code and git documentation on 2026-12-06. The times are defaults, yours may differ.
 
 | Safety net | Holds for | What it does not catch |
 | --- | --- | --- |
@@ -130,7 +130,7 @@ Three things to get right when your agent sets it up:
 
 - The hook runs after every answer, not only at the end of a session. So let it check only when the last message ends with your closing word, for example "Done." as its own paragraph (the hook gets the message as `last_assistant_message`). Otherwise every question to you gets blocked too.
 - Let it pass when `stop_hook_active` is true. Claude Code sets this field when the agent is already continuing because of an earlier block. Otherwise the hook can loop.
-- Each block sends the agent into another round of work, which costs one more model call. A `SessionEnd` hook cannot block at all.
+- Each block sends the agent into another round of work, which costs at least one more model call. A `SessionEnd` hook cannot block at all.
 
 ## How the numbers were measured
 

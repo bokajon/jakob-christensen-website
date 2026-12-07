@@ -348,9 +348,9 @@ html { scroll-behavior: smooth; }
     <p class="lede">Archiving a chat does not mean its work has landed.</p>
     <p class="lede">I learned this from an <span class="term" data-term="agent">agent</span> that told me its work was merged and then deleted its <span class="term" data-term="worktree">worktree</span>. The check was still running, and the commit it had reported did not exist. The branch was still there, so nothing was lost. After that I counted what else was lying around in my repositories.</p>
     <p class="lede">By landed I mean merged into main, the branch of the project that everything else builds on. Until then the work sits on a side branch, and closing the chat is the easiest way to forget it. The rules below make an agent finish all of it before it says "done". The habits after them are the part only you can do.</p>
-    <p class="formula"><span class="label">Rule of thumb</span>Done means committed, merged, pushed and nothing waiting.<small>All four count. An agent that says "done" after the first one leaves the rest for you to find later.</small></p>
+    <p class="formula"><span class="label">Rule of thumb</span>Done means committed, merged, pushed and nothing waiting.<small>An agent that says "done" after the first one leaves the rest for you to find later.</small></p>
 
-    <nav class="glance" aria-label="The agent rules at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Merge before you say done</a></li><li><a href="#rule-2">Never say done while something is open</a></li><li><a href="#rule-3">Check the branch before removing its worktree</a></li><li><a href="#rule-4">Close with a report that can be checked</a></li><li><a href="#rule-5">Name every open branch in the handoff note</a></li><li><a href="#rule-6">Write down what you put off</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Ask before you close</a></li><li><a href="#habit-2">Push regularly</a></li><li><a href="#habit-3">Let a hook catch a false "done"</a></li></ol></nav>
+    <nav class="glance" aria-label="The agent rules at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Merge before you say done</a></li><li><a href="#rule-2">Never say done while something is open</a></li><li><a href="#rule-3">Check the branch before removing its worktree</a></li><li><a href="#rule-4">Close with a report that can be checked</a></li><li><a href="#rule-5">Name your open branches in the handoff note</a></li><li><a href="#rule-6">Write down what you put off</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Ask before you close</a></li><li><a href="#habit-2">Push regularly</a></li><li><a href="#habit-3">Let a hook catch a false "done"</a></li></ol></nav>
 
     <figure class="figbox">
       <p class="figt">Four questions to ask before you close a chat</p>
@@ -360,7 +360,7 @@ html { scroll-behavior: smooth; }
           <h3><span class="n">1</span>Committed?</h3>
           <p>Until the changes are committed, they are only files on disk.</p>
           <p class="ask">Ask: "Is anything still not committed?"</p>
-          <p>Ask in the chat that did the work, because a chat in another folder cannot see its changes.</p>
+          <p>Ask in the chat that did the work, because another chat may be working in a different folder and may not know where to look.</p>
           <p class="skill">Or use the <a href="/skills/stamped/">/stamped</a> skill: it checks that nothing is left uncommitted, then puts a ✓ on the finished chat.</p>
         </section>
         <section class="fix">
@@ -390,13 +390,13 @@ html { scroll-behavior: smooth; }
     <ul class="tiles">
       <li><b>68</b><span>branches showed as not merged into main.</span></li>
       <li><b>146</b><span>extra worktrees were still there, 21 of them with changes nobody had committed.</span></li>
-      <li><b>45</b><span>commits had no copy on a remote, as far as my machine knew.</span></li>
+      <li><b>45</b><span>commits in the repositories with a remote had no copy there, as far as my machine knew.</span></li>
     </ul>
     <p class="cap">Much of it has been open for more than a week: 55 of the 68 branches, 11 of the 21 worktrees with uncommitted changes and 26 of the 45 commits without a copy on a remote. Not all of this was forgotten. Some of it was work in progress, some was on purpose. But a list of branches does not tell you which is which, and that is why the agent should finish its part before it says done.</p>
 
     <section class="box" id="check-your-setup">
       <h2>Check your own setup</h2>
-      <p>The numbers above are mine. To get yours, give your agent this prompt in a repository you work in. It only looks and changes nothing.</p>
+      <p>The numbers above are mine. To get yours, give your agent this prompt in a repository you work in. It does not change your project files, branches or commits, and it does not fetch from the remote.</p>
       <pre id="selftest"><code>Look at this repository and tell me three numbers: how many local branches are not merged into the main branch, how many extra work folders (git worktrees) exist besides this one and how many of those have changes nobody has committed, and how many commits exist only on this computer and not on the remote. Only look, change nothing, and do not run git fetch. Answer in three short lines.</code></pre>
       <button class="btn copy" type="button" data-copy="selftest">Copy the prompt</button>
       <p class="fine">I tested this prompt in a practice repository. The result is under Claims checked. Because the prompt fetches nothing, "only on this computer" is measured against what your computer last heard from the remote.</p>
@@ -413,9 +413,9 @@ html { scroll-behavior: smooth; }
         <div class="what">
           <p class="kind">One line</p>
           <h3 class="t">Merge before you say done</h3>
-          <p class="r">Commit your own finished work and merge it into the default branch before you report a session as done. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.</p>
+          <p class="r">Commit your own finished work and, where the project's workflow and the user allow it, merge it into the default branch before you report a session as done. Then push it if a remote exists, otherwise say that it stays local. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Once the chat is closed, nobody remembers the branch. An unmerged branch then looks the same whether it is still in progress or simply forgotten.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Once the chat is closed, it is easy to forget which branch it was working on. An unmerged branch then looks the same whether it is still in progress or simply forgotten.</p></div>
       </li>
       <li id="rule-2">
         <div class="what">
@@ -429,9 +429,9 @@ html { scroll-behavior: smooth; }
         <div class="what">
           <p class="kind">Hook</p>
           <h3 class="t">Check the branch before removing its worktree</h3>
-          <p class="r">Remove a worktree only after its branch is in main: <code>git merge-base --is-ancestor &lt;branch&gt; main</code> succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, the branch is in main when <code>git merge-tree --write-tree main &lt;branch&gt;</code> prints the same id as <code>git rev-parse main^{tree}</code>. Delete the branch with <code>git branch -d</code>. Use <code>-D</code> only after that second check.</p>
+          <p class="r">Remove a worktree from outside its folder, and only after its branch is in the default branch and the folder holds no uncommitted work: <code>git merge-base --is-ancestor &lt;branch&gt; &lt;default&gt;</code> succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, <code>git merge-tree --write-tree &lt;default&gt; &lt;branch&gt;</code> exits with 0 and prints the same id as <code>git rev-parse &lt;default&gt;^{tree}</code>, which means merging the branch now would add nothing. If anything is unclear, keep the branch and the folder. Delete the branch with <code>git branch -d</code>, and use <code>-D</code> only after that second check.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>In short: before the agent deletes a work folder, it proves that the folder's branch is already in main. The commands are for the agent. The second one is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged.</p><p>The work folder is the easiest place to finish a branch from, because everything the agent was working on is still there. Once the folder is gone, an unmerged branch is only a name in a list.</p></div>
+        <div class="why"><p class="lab">Why</p><p>In short: before the agent deletes a work folder, it checks that the folder's branch is already in the default branch. The commands are for the agent. The second one is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged.</p><p>The work folder is the easiest place to finish a branch from, because everything the agent was working on is still there. Once the folder is gone, you have to look the branch up again to see what is unfinished.</p></div>
       </li>
       <li id="rule-4">
         <div class="what">
@@ -444,8 +444,8 @@ html { scroll-behavior: smooth; }
       <li id="rule-5">
         <div class="what">
           <p class="kind">One line</p>
-          <h3 class="t">Name every open branch in the handoff note</h3>
-          <p class="r">A <span class="term" data-term="handoff">handoff note</span> names every open branch and what it is missing from main.</p>
+          <h3 class="t">Name your open branches in the handoff note</h3>
+          <p class="r">A <span class="term" data-term="handoff">handoff note</span> names the open branches of this task and what each is missing from the default branch.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>The next session has not seen this conversation. Whatever the note leaves out, it has to dig up again on its own.</p></div>
       </li>
@@ -461,7 +461,7 @@ html { scroll-behavior: smooth; }
 
     <section class="box" id="rule-cost">
       <h2>What these rules cost</h2>
-      <p>Your agent reads its rules file at the start of every session, so every line in it costs space each time. These six rules come to about 300 <span class="term" data-term="token">tokens</span>. That is small, but case #001 recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:</p>
+      <p>Your agent reads its rules file at the start of every session, so every line in it costs space each time. These six rules come to about 450 <span class="term" data-term="token">tokens</span>. That is small, but case #001 recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:</p>
       <pre id="checkprompt"><code>Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me three things: which of these rules I already have in other words, which of them contradict a rule of mine, and which are missing from my file. Change nothing.
 
 [paste the six rules here]</code></pre>
@@ -474,7 +474,7 @@ html { scroll-behavior: smooth; }
       <li id="habit-1">
         <div class="what">
           <h3 class="t">Ask before you close</h3>
-          <p class="r">Before you close a chat, run <a href="/skills/am-i-done/">/am-i-done</a>. It checks whether the whole task is finished and lists what is still open.</p>
+          <p class="r">Before you close a chat, ask your agent whether anything is still open. I use <a href="/skills/am-i-done/">/am-i-done</a> for this.</p>
         </div>
         <div class="why"><p class="lab">Why</p><p>Closing a chat takes its open points out of sight, and asking before you close is cheaper than finding them later.</p></div>
       </li>
@@ -483,7 +483,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Push regularly</h3>
           <p class="r">Push your local commits regularly, for example with <a href="/skills/strays/">/strays</a>. It finds work that is only on your computer and pushes it safely.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A commit that was never pushed exists on one machine only. If that machine breaks, the work is gone with it.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A commit that was never pushed or backed up can be lost if your machine fails.</p></div>
       </li>
       <li id="habit-3">
         <div class="what">
@@ -495,7 +495,7 @@ html { scroll-behavior: smooth; }
     </ol>
 
     <h2>How long the safety nets hold</h2>
-    <p class="h2sub">If a branch is deleted or a chat closed too early, a few things can still bring the work back. Each of them runs out, and each has a gap. I checked these against the Claude Code and git documentation on 2026-12-06. The times are defaults, yours may differ.</p>
+    <p class="h2sub">If a branch is deleted or a chat closed too early, a few things can still bring the work back. Here is what each safeguard can recover and where it stops helping. I checked these against the Claude Code and git documentation on 2026-12-06. The times are defaults, yours may differ.</p>
     <div class="tw"><table class="wide">
       <thead><tr><th>Safety net</th><th>Holds for</th><th>What it does not catch</th></tr></thead>
       <tbody>
@@ -523,7 +523,7 @@ html { scroll-behavior: smooth; }
       <ul class="open">
         <li>The hook runs after every answer, not only at the end of a session. So let it check only when the last message ends with your closing word, for example "Done." as its own paragraph (the hook gets the message as <code>last_assistant_message</code>). Otherwise every question to you gets blocked too.</li>
         <li>Let it pass when <code>stop_hook_active</code> is true. Claude Code sets this field when the agent is already continuing because of an earlier block. Otherwise the hook can loop.</li>
-        <li>Each block sends the agent into another round of work, which costs one more model call. A <code>SessionEnd</code> hook cannot block at all.</li>
+        <li>Each block sends the agent into another round of work, which costs at least one more model call. A <code>SessionEnd</code> hook cannot block at all.</li>
       </ul>
     </details>
 
