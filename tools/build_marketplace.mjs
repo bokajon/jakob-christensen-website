@@ -69,40 +69,77 @@ for (const n of names) {
   }));
   for (const f of listFiles(path.join(srcRoot, n))) exp.set(`plugins/${n}/skills/${n}/${f}`, fs.readFileSync(path.join(srcRoot, n, f)));
 }
-const rows = names.map((n) => `| \`${n}\` | ${cards.get(n).replace(/\|/g, "\\|")} |`).join("\n");
+// Problem-first groups. Members come from the Toolkits of public/index.html (same data as tools/check_kits.mjs),
+// the headings and problem texts are written here per Toolkit id. chop-shop is in no Toolkit (see check_kits.mjs EXEMPT), so it has its own group.
+const kitMembers = new Map();
+for (const m of home.matchAll(/<div class="kit-panel" id="kit-([a-z-]+)"[\s\S]*?<ul class="kit-members">([\s\S]*?)<\/ul>/g)) {
+  if (!kitMembers.has(m[1])) kitMembers.set(m[1], [...m[2].matchAll(/data-skill="([a-z0-9-]+)"/g)].map((x) => x[1]));
+}
+const groupText = [
+  ["opened", "You start a work day and no longer know where everything stands",
+    "After a few days of parallel sessions it is hard to say which project is waiting on you, what was decided, or where that one question went. These skills give you the overview again and let you queue small tasks."],
+  ["investigation", "Several agents work at once and get in each other's way",
+    "Parallel sessions can overwrite each other's work, a blocker can stall a run, and the wrong model can burn your budget on a simple job. These skills keep sessions apart and help when an agent is stuck or you are away."],
+  ["evidence", "You want to share something and need to know the claims hold up",
+    "Agents say that numbers are measured, that layouts fit and that nothing got lost, and they are often wrong. These skills check claims, media, prompts and private content before anything leaves your machine."],
+  ["closed", "You close a chat and are not sure the work is really finished",
+    "Forgotten commits, unpushed branches and half-done follow-ups hide behind a chat that looks complete. These skills check the state and hand the rest over to a fresh session."],
+  ["storage", "Old sessions, worktrees and files pile up and eat your disk",
+    "Every finished chat and every merged copy of a project stays behind until someone cleans up. These skills archive, remove and free space without touching work that is still open."],
+  ["blender", "You have a 3D model from a generator and need it split into parts that move",
+    "An AI generated model is usually one single mesh. This skill cuts it into named parts with pivots and exports it for your engine."],
+];
+const kitFor = new Map(kitMembers);
+kitFor.set("blender", names.filter((n) => ![...kitMembers.values()].some((l) => l.includes(n))));
+for (const id of kitMembers.keys()) if (!groupText.some((g) => g[0] === id)) throw new Error(`Toolkit "${id}" has no problem text in build_marketplace.mjs`);
+const placed = [];
+const groups = groupText.map(([id, title, text]) => {
+  const list = (kitFor.get(id) || []).filter((n) => names.includes(n));
+  placed.push(...list);
+  const lines = list.map((n) => `- [\`${n}\`](${ORIGIN}/skills/${n}/) - ${cards.get(n)}`).join("\n");
+  return list.length ? `### ${title}\n\n${text}\n\n${lines}` : "";
+}).filter(Boolean).join("\n\n");
+const dup = placed.filter((n, i) => placed.indexOf(n) !== i);
+const missing = names.filter((n) => !placed.includes(n));
+if (dup.length || missing.length) throw new Error(`README groups must list every skill exactly once. Twice: ${dup.join(", ") || "none"}. Missing: ${missing.join(", ") || "none"}`);
 exp.set("README.md", Buffer.from(`# Agent skills by Jakob Christensen
 
-This repo is a Claude Code plugin marketplace with ${names.length} free skills for coding agents. Each skill is its own plugin, so you install only the ones you want. The repo is generated from the skill files published on ${ORIGIN}, so please do not edit it by hand.
+${names.length} free skills for people who run several coding agent sessions at once and want them to stay fast, apart and honest. Every skill comes from a real problem in daily work and was tested on real sessions. More at ${ORIGIN}.
 
 ## Install
 
-Add the marketplace once:
+Each skill is its own plugin, so you install only the ones you want.
+
+### Claude Code
 
 \`\`\`
 /plugin marketplace add bokajon/skills
-\`\`\`
-
-Then install a skill by name:
-
-\`\`\`
 /plugin install <skill>@${MARKET}
 \`\`\`
 
-## Install in Codex
+### Codex
 
 Codex does not read this marketplace. Every skill folder under \`plugins/<skill>/skills/<skill>/\` is a plain skill folder with a \`SKILL.md\`, so copy the folder into \`~/.agents/skills/\` (the Codex documentation names \`$HOME/.agents/skills\` for personal skills) and restart Codex if the skill does not show up. Skills marked "for Claude Code Desktop" on ${ORIGIN} need that app's session tools and are not checked in Codex.
 
-## Skills
+### Any other agent
 
-| Skill | What it does |
-| --- | --- |
-${rows}
+\`\`\`
+npx skills@latest add bokajon/skills
+\`\`\`
 
-More about each skill, with examples, is on ${ORIGIN}.
+The command lists the skills and lets you pick the ones to install for your agent.
+
+## Skills by the problem they solve
+
+${groups}
+
+## Evidence
+
+These skills are not guesses. The Case Files on ${ORIGIN}/#cases show measured numbers from real sessions, for example what long sessions cost in tokens and how many parallel sessions stay stable.
 
 ## License
 
-All skills are MIT licensed.
+All skills are MIT licensed. This repo is generated from the skill files published on ${ORIGIN}, so please do not edit it by hand.
 `));
 // Keeps LF in every checkout (skill files are byte copies, so git must not convert them on Windows).
 exp.set(".gitattributes", Buffer.from("* -text\n"));
