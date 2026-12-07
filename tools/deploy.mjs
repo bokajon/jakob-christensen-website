@@ -2,7 +2,7 @@
 // Why: everything under public/ goes live, also another session's uncommitted file.
 // Usage: node tools/deploy.mjs [--dry]   (--dry runs only the clean check and the version lookup)
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -16,6 +16,21 @@ if (status) {
   console.error(status);
   console.error('Commit them (if they are yours), or deploy from a worktree that does not hold them.');
   process.exit(1);
+}
+
+// Folders git ignores (public/art, public/little-lights, public/tinkerlodge) exist only in the main
+// checkout. A deploy without them takes them off the live site (2026-11-25, and 2026-12-07 with 519
+// files read instead of 14278), so a worktree deploy copies them in from the main checkout first.
+const main = execFileSync('git', ['worktree', 'list', '--porcelain'], { cwd: root, encoding: 'utf8' })
+  .split(/\r?\n/).find((l) => l.startsWith('worktree '))?.slice(9);
+if (main && resolve(main) !== root) {
+  const ignored = execFileSync('git', ['ls-files', '--others', '--ignored', '--exclude-standard', '--directory', 'public'],
+    { cwd: main, encoding: 'utf8' }).split(/\r?\n/).filter((l) => l.endsWith('/'));
+  for (const dir of ignored) {
+    if (existsSync(join(root, dir))) continue;
+    console.log('Copying ignored folder from the main checkout: ' + dir);
+    if (!dry) cpSync(join(main, dir), join(root, dir), { recursive: true });
+  }
 }
 
 function currentVersion() {
@@ -49,6 +64,9 @@ writeFileSync(log, output);
 const m = output.match(/Current Version ID:\s*([0-9a-f-]{36})/i);
 console.log('Log: ' + log);
 console.log('New version: ' + (m ? m[1] : 'not found in output'));
+// The read count is the only sign that a folder is missing live (the gated folders answer 401 either way).
+const read = output.match(/Read (\d+) files/);
+console.log('Files read: ' + (read ? read[1] : 'not found in output'));
 if (r.status !== 0) {
   console.error('wrangler deploy failed with exit code ' + r.status + ', see the log.');
   process.exit(r.status || 1);
