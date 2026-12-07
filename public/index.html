@@ -438,9 +438,10 @@
   :root .kit-step:hover .kit-icon { border-color: var(--accent); color: var(--accent); }
   :root .kit-step[aria-expanded="true"] { background: none; }
   :root .kit-step[aria-expanded="true"] .kit-icon { border-color: var(--accent); background: var(--accent); color: var(--surface); }
-  /* The 3D Toolkit is a chip next to the phase row (on its own line where the card is too narrow for both), not a sixth phase: no number. */
-  .kit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 1.6rem; }
-  .kit-row .kit-track-extra { flex: 0 0 100%; }
+  /* The 3D Toolkit is a chip next to the phase row (a vertical divider before it, it drops to its own line only where the card is too narrow for both), not a sixth phase: no number. */
+  .kit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0; }
+  .kit-row .kit-track-extra { margin-left: 0.8rem; padding-left: 0.8rem; border-left: 1px solid var(--border-strong); }
+  .kit-row .kit-track-extra.is-wrapped { margin-left: 0; padding-left: 0; border-left: 0; }
   :root .kit-track-extra .kit-icon::before { content: "3D"; font-size: 0.55rem; letter-spacing: 0; }
 
   /* ===== Wide layout (Jakob, 2026-12-06: "seitenleiste rechts, kopf links"; built from mockup p01-v3-nav-rechts) ===== */
@@ -1636,6 +1637,16 @@
     var a = el._glide = el.animate({ height: [from + "px", to + "px"] }, { duration: 250, easing: "ease" });
     a.onfinish = a.oncancel = function () { if (el._glide !== a) return; el._glide = null; el.style.overflow = ""; };
   }
+  // The 3D chip shares the line with the phase row and a divider; where it does not fit it drops below and loses the divider.
+  var kitRow = document.querySelector(".kit-row"), kitExtra = kitRow && kitRow.querySelector(".kit-track-extra");
+  function fitKitRow() {
+    if (!kitExtra || !kitRow.offsetParent) return;
+    kitExtra.classList.remove("is-wrapped");
+    if (kitExtra.offsetTop > kitRow.firstElementChild.offsetTop + 8) kitExtra.classList.add("is-wrapped");
+  }
+  window.addEventListener("resize", fitKitRow);
+  document.addEventListener("bundles-changed", function () { setTimeout(fitKitRow, 0); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitKitRow);
   var steps = document.querySelectorAll(".kit-step");
   var kitsBody = document.getElementById("kits-body");
   steps.forEach(function (b) {
