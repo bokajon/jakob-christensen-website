@@ -10,9 +10,9 @@ A session can feel slow for two reasons: the agent is busy working, or the agent
 
 That is why the rules below go after both. Some make the agent's work shorter, and some make it wait for you less often.
 
-A session is one conversation with the agent. It is made of back-and-forths: you send a message, the agent works, and it replies. Here is how the time adds up.
+A session is one conversation with the agent. It is made of back-and-forths: you send a message, the agent works, and it replies.
 
-Rule of thumb: **Session time ≈ back-and-forths × (agent time + your reply time).** One back-and-forth: you send a message, the agent works, it replies. Commands run inside the agent time.
+Rule of thumb: **Session time ≈ back-and-forths × (agent time + your reply time).** Commands run inside the agent time.
 
 Where the session time went: the agent was working in 52 % of it (367 h of 703 h), and it was waiting for my reply in 48 %.
 
@@ -28,11 +28,11 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 2. **Long commands go to the background.** Run any command that may take more than about two minutes in the background, end your reply, and let the notification wake the session when it finishes. Never wait in a loop.
 
-   Why: While a command runs, the session stands still, and a long command can hold it up for minutes.
+   Why: While the agent waits for a foreground command to finish, it cannot move on to its next step, and a long command can hold it up for minutes.
 
 3. **No go-ahead questions for routine steps.** Do not ask for a go-ahead on routine steps (a commit of your own work, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.
 
-   Why: Every question stops the session until I answer, even when the answer is a plain "yes".
+   Why: Every question that blocks further work stops the session until I answer, even when the answer is a plain "yes".
 
 4. **Give new scripts a time limit.** Give a new script that runs over a large folder tree a time limit, or run it in the background with progress lines.
 
@@ -40,7 +40,7 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 5. **Link node_modules into a new worktree.** In an npm (JavaScript) project, create a worktree by linking `node_modules` from the main checkout when the lockfile and the Node version match (on Windows a junction, in Claude Code the setting `worktree.symlinkDirectories`), and run `npm ci` otherwise.
 
-   Why: A worktree is a second folder for the same project, on its own branch, so parallel sessions do not collide. The two checks, lockfile and Node version, guard against copying packages that do not fit the project. A link is also quicker: in my test it took 0.02 s, against 4.4 s for a copy and 8.6 s for `npm ci`. Because a link shares one folder, an `npm install` in the worktree replaces the link with the worktree's own folder and leaves the main checkout alone.
+   Why: A worktree is a separate folder for the same project, usually on its own branch, so parallel sessions do not collide. The two checks, the lockfile (the file that pins the exact package versions) and the Node version, guard against copying packages that do not fit the project. A link is also quicker: in my test it took 0.02 s, against 4.4 s for a copy and 8.6 s for `npm ci`. Because a link shares one folder, an `npm install` in the worktree replaces the link with the worktree's own folder and leaves the main checkout alone.
 
 6. **Split parallel work by file.** When several sessions work in one repository, split the work by file so two branches never touch the same file.
 
@@ -52,7 +52,7 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    Why: A question that waits for you stops the session. My reply time was about half of all session time, so every question that can be avoided or bundled saves a wait.
 
-   Or use the [/cold-case](https://jakobchristensen.com/skills/cold-case/) skill: it collects the open questions of all your sessions into one pass. A skill is a free instruction file: you download it once from its page, and from then on your agent follows it when you type its name.
+   Or use the [/cold-case](https://jakobchristensen.com/skills/cold-case/) skill: it collects the open questions of all your sessions into one pass. A skill is a reusable instruction file for your agent. Mine are free: you download one from its page, and from then on your agent follows it when you type its name.
 
 2. **Write a brief that needs no follow-up.** Give the agent a brief (your description of the task) it can finish without follow-up questions.
 
@@ -92,7 +92,7 @@ Here are three statements about speed that sound plausible, and what the measure
 | --- | --- |
 | "A worktree with copied or linked `node_modules` is faster than `npm ci`." | Yes, and a link is faster still. Test of 2026-12-06, median of five runs: link 0.02 s, copy 4.4 s, `npm ci` 8.6 s. The transcript values (8 s for a new worktree, 11 s for `npm ci`) come from different calls. |
 | "Running only the related tests is faster than the full check." | Typical times 24 s against 62 s. These are different changes, not the same change run both ways, so the gap is not a saving per change. |
-| "One project is much faster than the other." An agent once guessed this was due to old worktrees and large files, without measuring speed. | Agent time per back-and-forth: typically 45 s against 61 s, but on average 182 s against 180 s. Only the typical time differs. |
+| "One of my two main projects is much faster than the other." An agent once guessed this was due to old worktrees and large files, without measuring speed. | Agent time per back-and-forth: the median was 45 s against 61 s, but the average was 182 s against 180 s. The medians differ, the averages do not. |
 
 ## How the numbers were measured
 
@@ -113,10 +113,10 @@ Here are three statements about speed that sound plausible, and what the measure
 
 | Command | Calls | Median | 90th percentile |
 | --- | --- | --- | --- |
-| `npm run check` (lint, all tests, build) | 1,207 | 62 s | 151 s |
-| `npm run lint` | 971 | 16 s | 66 s |
+| `npm run check` (a custom script of mine: lint, all tests, build) | 1,207 | 62 s | 151 s |
+| `npm run lint` (a custom script of mine) | 971 | 16 s | 66 s |
 | `vitest related` | 406 | 24 s | 48 s |
-| `npm run worktree` (new worktree) | 571 | 8 s | 14 s |
+| `npm run worktree` (a custom script of mine that creates a worktree) | 571 | 8 s | 14 s |
 | `npm ci` | 465 | 11 s | 19 s |
 
 All numbers come from my local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects) for October and November 2026. Pauses over 30 minutes are left out of both time rows, otherwise nights would count as waiting. Median means the middle value (half of the values are lower), 90th percentile means nine in ten are lower.
@@ -131,6 +131,8 @@ The worktree test, run on 2026-12-06 in one npm project (540 MB of packages, 20,
 
 ### Method and limitations
 
+- The 52 % is calculated from the sums (367 h of 703 h), because the medians cannot be added up: the agent has the smaller median but the longer outliers. The 703 h are added-up session time, and sessions can run in parallel, so it is more than the time on the clock.
+- The two rows have different counts (7,543 and 7,437) because each row leaves out its own values over 30 minutes, and an agent time over 30 minutes does not always come with a reply time over 30 minutes.
 - Times come from the timestamps of the transcript entries. A command's time includes any wait for a permission prompt, so it can be longer than the command itself.
 - Agent time per back-and-forth includes my approvals of permission prompts and any time the agent waited for a background job. Reply time includes everything I did between back-and-forths, not only reading.
 - I did not measure how much any rule saves. That would need the same work done twice, with and without the rule. The rules above come from experience. Only the worktree rule was tested on its own, with the same work done both ways.
@@ -143,4 +145,4 @@ The worktree test, run on 2026-12-06 in one npm project (540 MB of packages, 20,
 - [Settings reference: `worktree.symlinkDirectories`](https://code.claude.com/docs/en/settings-reference#worktree-symlinkdirectories), an array of directory paths relative to the repository root, default unset, so no directory is linked
 - [Worktrees](https://code.claude.com/docs/en/worktrees), removing a worktree deletes only the link when a folder inside it is an NTFS junction or a directory symlink
 - [Interactive mode: Background Bash commands](https://code.claude.com/docs/en/interactive-mode#background-bash-commands)
-- [Tools reference](https://code.claude.com/docs/en/tools-reference), `run_in_background` and the time limit for background commands
+- [Tools reference](https://code.claude.com/docs/en/tools-reference), `run_in_background` and the default Bash timeout of two minutes

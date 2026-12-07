@@ -345,8 +345,8 @@ html { scroll-behavior: smooth; }
 
     <p class="lede">A <span class="term" data-term="session">session</span> can feel slow for two reasons: the <span class="term" data-term="agent">agent</span> is busy working, or the agent is waiting for you to answer. I measured both across 2,659 of my own sessions, and they came out almost equal.</p>
     <p class="lede">That is why the rules below go after both. Some make the agent's work shorter, and some make it wait for you less often.</p>
-    <p class="lede">Every session is made of back-and-forths: you send a message, the agent works, and it replies. Here is how the time adds up.</p>
-    <p class="formula"><span class="label">Rule of thumb</span>Session time ≈ back-and-forths × (agent time + your reply time)<small>One back-and-forth: you send a message, the agent works, it replies. Commands run inside the agent time.</small></p>
+    <p class="lede">Every session is made of back-and-forths: you send a message, the agent works, and it replies.</p>
+    <p class="formula"><span class="label">Rule of thumb</span>Session time ≈ back-and-forths × (agent time + your reply time)<small>Commands run inside the agent time.</small></p>
 
     <nav class="glance" aria-label="The agent rules at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Test only what changed</a></li><li><a href="#rule-2">Long commands go to the background</a></li><li><a href="#rule-3">No go-ahead questions for routine steps</a></li><li><a href="#rule-4">Give new scripts a time limit</a></li><li><a href="#rule-5">Link node_modules into a new worktree</a></li><li><a href="#rule-6">Split parallel work by file</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Bundle decisions into one question</a></li><li><a href="#habit-2">Write a brief that needs no follow-up</a></li><li><a href="#habit-3">Batch small requests</a></li></ol></nav>
 
@@ -380,7 +380,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Long commands go to the background</h3>
           <p class="r">Run any command that may take more than about two minutes in the background, end your reply, and let the notification wake the session when it finishes. Never wait in a loop.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>While a command runs, the session stands still, and a long command can hold it up for minutes.</p></div>
+        <div class="why"><p class="lab">Why</p><p>While the agent waits for a foreground command to finish, it cannot move on to its next step, and a long command can hold it up for minutes.</p></div>
       </li>
       <li id="rule-3">
         <div class="what">
@@ -388,7 +388,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">No go-ahead questions for routine steps</h3>
           <p class="r">Do not ask for a go-ahead on routine steps (a commit of your own work, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Every question stops the session until I answer, even when the answer is a plain "yes".</p></div>
+        <div class="why"><p class="lab">Why</p><p>Every question that blocks further work stops the session until I answer, even when the answer is a plain "yes".</p></div>
       </li>
       <li id="rule-4">
         <div class="what">
@@ -404,7 +404,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Link node_modules into a new worktree</h3>
           <p class="r">In an npm (JavaScript) project, create a <span class="term" data-term="worktree">worktree</span> by linking <code>node_modules</code> from the main checkout when the lockfile and the Node version match (on Windows a junction, in Claude Code the setting <code>worktree.symlinkDirectories</code>), and run <code>npm ci</code> otherwise.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The two checks, lockfile and Node version, guard against copying packages that do not fit the project. A link is also quicker: in my test it took 0.02 s, against 4.4 s for a copy and 8.6 s for <code>npm ci</code>. Because a link shares one folder, an <code>npm install</code> in the worktree replaces the link with the worktree's own folder and leaves the main checkout alone.</p></div>
+        <div class="why"><p class="lab">Why</p><p>The two checks, the lockfile (the file that pins the exact package versions) and the Node version, guard against copying packages that do not fit the project. A link is also quicker: in my test it took 0.02 s, against 4.4 s for a copy and 8.6 s for <code>npm ci</code>. Because a link shares one folder, an <code>npm install</code> in the worktree replaces the link with the worktree's own folder and leaves the main checkout alone.</p></div>
       </li>
       <li id="rule-6">
         <div class="what">
@@ -469,7 +469,7 @@ html { scroll-behavior: smooth; }
       <tbody>
         <tr><td>"A worktree with copied or linked <code>node_modules</code> is faster than <code>npm ci</code>."</td><td>Yes, and a link is faster still. Test of 2026-12-06, median of five runs: link 0.02 s, copy 4.4 s, <code>npm ci</code> 8.6 s. The transcript values (8 s for a new worktree, 11 s for <code>npm ci</code>) come from different calls.</td></tr>
         <tr><td>"Running only the related tests is faster than the full check."</td><td>Typical times 24 s against 62 s. These are different changes, not the same change run both ways, so the gap is not a saving per change.</td></tr>
-        <tr><td>"One project is much faster than the other." An agent once guessed this was due to old worktrees and large files, without measuring speed.</td><td>Agent time per back-and-forth: typically 45 s against 61 s, but on average 182 s against 180 s. Only the typical time differs.</td></tr>
+        <tr><td>"One of my two main projects is much faster than the other." An agent once guessed this was due to old worktrees and large files, without measuring speed.</td><td>Agent time per back-and-forth: the median was 45 s against 61 s, but the average was 182 s against 180 s. The medians differ, the averages do not.</td></tr>
       </tbody>
     </table></div>
     <h3>Check your own setup (the timing prompt)</h3>
@@ -499,10 +499,10 @@ html { scroll-behavior: smooth; }
       <div class="tw"><table class="wide">
         <thead><tr><th>Command</th><th>Calls</th><th>Median</th><th>90th percentile</th></tr></thead>
         <tbody>
-          <tr><td><code>npm run check</code> (lint, all tests, build)</td><td>1,207</td><td>62 s</td><td>151 s</td></tr>
-          <tr><td><code>npm run lint</code></td><td>971</td><td>16 s</td><td>66 s</td></tr>
+          <tr><td><code>npm run check</code> (a custom script of mine: lint, all tests, build)</td><td>1,207</td><td>62 s</td><td>151 s</td></tr>
+          <tr><td><code>npm run lint</code> (a custom script of mine)</td><td>971</td><td>16 s</td><td>66 s</td></tr>
           <tr><td><code>vitest related</code></td><td>406</td><td>24 s</td><td>48 s</td></tr>
-          <tr><td><code>npm run worktree</code> (new worktree)</td><td>571</td><td>8 s</td><td>14 s</td></tr>
+          <tr><td><code>npm run worktree</code> (a custom script of mine that creates a worktree)</td><td>571</td><td>8 s</td><td>14 s</td></tr>
           <tr><td><code>npm ci</code></td><td>465</td><td>11 s</td><td>19 s</td></tr>
         </tbody>
       </table></div>
@@ -519,6 +519,8 @@ html { scroll-behavior: smooth; }
       </table></div>
       <h3>Method and limitations</h3>
       <ul class="open">
+        <li>The 52 % is calculated from the sums (367 h of 703 h), because the medians cannot be added up: the agent has the smaller median but the longer outliers. The 703 h are added-up session time, and sessions can run in parallel, so it is more than the time on the clock.</li>
+        <li>The two rows have different counts (7,543 and 7,437) because each row leaves out its own values over 30 minutes, and an agent time over 30 minutes does not always come with a reply time over 30 minutes.</li>
         <li>Times come from the timestamps of the transcript entries. A command's time includes any wait for a permission prompt, so it can be longer than the command itself.</li>
         <li>Agent time per back-and-forth includes my approvals of permission prompts and any time the agent waited for a background job. Reply time includes everything I did between back-and-forths, not only reading.</li>
         <li>I did not measure how much any rule saves. That would need the same work done twice, with and without the rule. The rules above come from experience. Only the worktree rule was tested on its own, with the same work done both ways.</li>
@@ -539,7 +541,7 @@ html { scroll-behavior: smooth; }
       <li><a href="https://code.claude.com/docs/en/settings-reference#worktree-symlinkdirectories">Settings reference: <code>worktree.symlinkDirectories</code></a>, an array of directory paths relative to the repository root, default unset, so no directory is linked</li>
       <li><a href="https://code.claude.com/docs/en/worktrees">Worktrees</a>, removing a worktree deletes only the link when a folder inside it is an NTFS junction or a directory symlink</li>
       <li><a href="https://code.claude.com/docs/en/interactive-mode#background-bash-commands">Interactive mode: Background Bash commands</a></li>
-      <li><a href="https://code.claude.com/docs/en/tools-reference">Tools reference</a>, <code>run_in_background</code> and the time limit for background commands</li>
+      <li><a href="https://code.claude.com/docs/en/tools-reference">Tools reference</a>, <code>run_in_background</code> and the default Bash timeout of two minutes</li>
       <li><a href="https://code.claude.com/docs/en/best-practices">Best practices</a>, the sections on hooks against instructions, keeping CLAUDE.md short and worktrees</li>
     </ul>
     </details>
