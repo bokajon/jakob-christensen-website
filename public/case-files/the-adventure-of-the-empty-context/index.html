@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Start a fresh chat before the context gets long | Jakob Christensen</title>
-  <meta name="description" content="How often I had to correct my agent at different context sizes, measured on 300 of my own messages, and two rules for when to hand off to a fresh chat.">
+  <meta name="description" content="How often I had to correct my agent at different context sizes, measured on 6,284 of my own messages, and two rules for when to hand off to a fresh chat.">
   <link rel="canonical" href="https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121110">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/">
   <meta property="og:title" content="Start a fresh chat before the context gets long">
-  <meta property="og:description" content="How often I had to correct my agent at different context sizes, measured on 300 of my own messages, and two rules for when to hand off to a fresh chat.">
+  <meta property="og:description" content="How often I had to correct my agent at different context sizes, measured on 6,284 of my own messages, and two rules for when to hand off to a fresh chat.">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Start a fresh chat before the context gets long","description":"How often I had to correct my agent at different context sizes, measured on 300 of my own messages, and two rules for when to hand off to a fresh chat.","datePublished":"2026-12-07","dateModified":"2026-12-07","url":"https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Start a fresh chat before the context gets long","description":"How often I had to correct my agent at different context sizes, measured on 6,284 of my own messages, and two rules for when to hand off to a fresh chat.","datePublished":"2026-12-07","dateModified":"2026-12-07","url":"https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --soft:#d3cfca; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --learn:#7fb9cc; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     * { box-sizing: border-box; }
@@ -332,26 +332,30 @@ html { scroll-behavior: smooth; }
     <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><a href="/case-files/a-study-in-tokens/" title="Case #001: A Study in Tokens">#001</a><a href="/case-files/rules-for-faster-sessions/" title="Case #002: A Scandal in Slow Motion">#002</a><a href="/case-files/finish-sessions-cleanly/" title="Case #003: His Last Commit">#003</a><a href="/case-files/keep-many-sessions-stable/" title="Case #004: The Sign of the Many">#004</a><span aria-current="page">#008</span><span class="casename">The Adventure of the Empty Context</span></span></span></p>
     <h1>Start a fresh chat before the context gets long</h1>
     <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-12-07">2026-12-07</time></p>
-    <p class="tldr">My agent seemed to get more things wrong late in long sessions, so I counted how often I had to correct it at different context sizes. Above about 150k tokens I corrected it more often, but the gap is small enough that it could be chance.</p>
+    <p class="tldr">My agent seemed to get more things wrong late in long sessions, so I counted how often I had to correct it at different context sizes. Above about 150k tokens I corrected it more often (18 % of my messages against 14 % below 110k), and the same pattern shows up inside single sessions, but the rise is small and later messages may also be harder.</p>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/fresh/">/fresh</a></p>
 
     <p class="lede">Every message you send makes the agent read the whole <span class="term" data-term="session">session</span> again, so a long conversation is slower to run. Some blogs also say it gets worse in quality, and I wanted to know whether that shows up in my own sessions.</p>
-    <p>I looked at 300 of my own messages and labelled each one as a correction or not, because a correction is the plainest sign that the agent's last step was wrong. The <span class="term" data-term="context">context</span> is everything the agent holds in mind at that moment, counted in <span class="term" data-term="token">tokens</span>.</p>
-    <p class="formula"><span class="label">Rule of thumb</span>Hand off to a fresh chat at a natural break past about 150k tokens.<small>This is where my corrections rose, and the rise is a tendency, not a proven break.</small></p>
+    <p>I labelled 6,284 of my own messages as a correction or not, because a correction is the plainest sign that the agent's last step was wrong. The <span class="term" data-term="context">context</span> is everything the agent holds in mind at that moment, counted in <span class="term" data-term="token">tokens</span>.</p>
+    <p class="formula"><span class="label">Rule of thumb</span>Hand off to a fresh chat at a natural break past about 150k tokens.<small>This is where my corrections rose, by about four points, as a gradual rise and not a cliff.</small></p>
 
     <nav class="glance" aria-label="The agent rules at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Hand off at a natural break once the context is large</a></li><li><a href="#rule-2">Finish the current request first</a></li></ol></nav>
 
     <figure class="figbox">
       <p class="figt">How often I corrected the agent, by context size</p>
-      <p style="margin:.7rem 0 0">Under 110k: 11 of 75 messages, 14.7 % (95 % interval 8.4-24.4 %)</p>
-      <div class="bar" role="img" aria-label="Under 110k: 14.7 % of my messages corrected the agent"><span class="s3" style="width:49.0%"></span></div>
-      <p style="margin:.7rem 0 0">110-130k: 8 of 75 messages, 10.7 % (95 % interval 5.5-19.7 %)</p>
-      <div class="bar" role="img" aria-label="110-130k: 10.7 % of my messages corrected the agent"><span class="s3" style="width:35.7%"></span></div>
-      <p style="margin:.7rem 0 0">130-150k: 12 of 75 messages, 16.0 % (95 % interval 9.4-25.9 %)</p>
-      <div class="bar" role="img" aria-label="130-150k: 16.0 % of my messages corrected the agent"><span class="s3" style="width:53.3%"></span></div>
-      <p style="margin:.7rem 0 0">Above 150k: 16 of 75 messages, 21.3 % (95 % interval 13.6-31.9 %)</p>
-      <div class="bar" role="img" aria-label="Above 150k: 21.3 % of my messages corrected the agent"><span class="s1" style="width:71.0%"></span></div>
-      <figcaption class="cap">300 of my own messages, 75 per context size. A message counts as a correction only when both helpers who labelled it agreed. The intervals overlap, so the four rates are not clearly different. How this was measured is at the end of the page.</figcaption>
+      <p style="margin:.7rem 0 0">Under 90k: 56 of 362 messages, 15.5 % (95 % interval 12.1-19.6 %)</p>
+      <div class="bar" role="img" aria-label="Under 90k: 15.5 % of my messages corrected the agent"><span class="s3" style="width:51.7%"></span></div>
+      <p style="margin:.7rem 0 0">90-110k: 139 of 1,027 messages, 13.5 % (95 % interval 11.6-15.8 %)</p>
+      <div class="bar" role="img" aria-label="90-110k: 13.5 % of my messages corrected the agent"><span class="s3" style="width:45.0%"></span></div>
+      <p style="margin:.7rem 0 0">110-130k: 201 of 1,378 messages, 14.6 % (95 % interval 12.8-16.5 %)</p>
+      <div class="bar" role="img" aria-label="110-130k: 14.6 % of my messages corrected the agent"><span class="s3" style="width:48.7%"></span></div>
+      <p style="margin:.7rem 0 0">130-150k: 218 of 1,337 messages, 16.3 % (95 % interval 14.4-18.4 %)</p>
+      <div class="bar" role="img" aria-label="130-150k: 16.3 % of my messages corrected the agent"><span class="s3" style="width:54.3%"></span></div>
+      <p style="margin:.7rem 0 0">150-200k: 235 of 1,240 messages, 19.0 % (95 % interval 16.9-21.2 %)</p>
+      <div class="bar" role="img" aria-label="150-200k: 19.0 % of my messages corrected the agent"><span class="s1" style="width:63.3%"></span></div>
+      <p style="margin:.7rem 0 0">Above 200k: 165 of 940 messages, 17.6 % (95 % interval 15.3-20.1 %)</p>
+      <div class="bar" role="img" aria-label="Above 200k: 17.6 % of my messages corrected the agent"><span class="s1" style="width:58.7%"></span></div>
+      <figcaption class="cap">6,284 of my own messages. A message counts as a correction only when both helpers who labelled it agreed. Pooled, the rate is 14.0 % under 110k and 18.3 % above 150k, and the intervals of those two groups (12.3-16.0 % and 16.8-20.0 %) do not overlap. How this was measured is at the end of the page.</figcaption>
     </figure>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
@@ -367,7 +371,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Hand off at a natural break once the context is large</h3>
           <p class="r">When the context reaches about 150k tokens and the current request is done, write a handoff file with the goal, what is done, what is open and the exact paths, then start the next part in a new session.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>In my sample the share of my messages that corrected the agent was 21 % above 150k tokens, against 15 % below 110k and 11 % between 110k and 130k.</p><p>The gap is small, so treat it as a tendency and not as a proven break.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Across 6,284 of my messages the share that corrected the agent was 18 % above 150k tokens, against 14 % below 110k. In the 207 sessions that reached both sizes, the later messages needed a correction more often in 75 sessions and less often in 45.</p><p>The rise is about four percentage points and later messages may belong to harder tasks, so treat it as a gradual tendency and not as a proven break.</p></div>
       </li>
       <li id="rule-2">
         <div class="what">
@@ -392,7 +396,7 @@ html { scroll-behavior: smooth; }
     <div class="tw"><table class="wide">
       <thead><tr><th>Claim</th><th>Measured</th></tr></thead>
       <tbody>
-        <tr><td>"Quality drops sharply at about 150k tokens." One blog's observation with an older model.</td><td>In my sample the correction rate rose from 11-16 % to 21 % above 150k, but the intervals overlap (13.6-31.9 % against 5.5-24.4 %), so this is a tendency and not a proven break.</td></tr>
+        <tr><td>"Quality drops sharply at about 150k tokens." One blog's observation with an older model.</td><td>Not what I found. The correction rate rises gradually (14.0 % below 110k, 16.3 % at 130-150k, 18.3 % above 150k) and does not jump at 150k. Within the same session it was 11.6 % early and 17.3 % late. The rise is there in my data but small, and I cannot tell whether the long context or the harder late tasks cause it.</td></tr>
         <tr><td>"A fresh chat needs fewer corrections than a long one."</td><td>Not tested the way the claim reads. I compared messages at different context sizes, not the same task fresh against long.</td></tr>
       </tbody>
     </table></div>
@@ -403,27 +407,32 @@ html { scroll-behavior: smooth; }
 
       <h3>Summary</h3>
       <ul>
-        <li>I drew 75 of my own messages for each of four context sizes (under 110k, 110-130k, 130-150k and above 150k tokens) from 588 Claude Code sessions in two projects, 300 in total.</li>
+        <li>I labelled all 6,284 of my own messages that followed an agent step, from 593 Claude Code sessions in two projects (the game with 4,971 messages and this website with 1,313), and sorted them into six context sizes. A first round of 300 messages gave similar numbers, and this larger one replaces it.</li>
       </ul>
 
       <h3>Measurements</h3>
       <div class="tw"><table class="wide">
         <thead><tr><th>Context size at the agent's previous step</th><th>Corrections</th><th>Rate</th><th>95 % interval</th></tr></thead>
         <tbody>
-          <tr><td>Under 110k</td><td>11 of 75</td><td>14.7 %</td><td>8.4-24.4 %</td></tr>
-          <tr><td>110-130k</td><td>8 of 75</td><td>10.7 %</td><td>5.5-19.7 %</td></tr>
-          <tr><td>130-150k</td><td>12 of 75</td><td>16.0 %</td><td>9.4-25.9 %</td></tr>
-          <tr><td>Above 150k</td><td>16 of 75</td><td>21.3 %</td><td>13.6-31.9 %</td></tr>
+          <tr><td>Under 90k</td><td>56 of 362</td><td>15.5 %</td><td>12.1-19.6 %</td></tr>
+          <tr><td>90-110k</td><td>139 of 1,027</td><td>13.5 %</td><td>11.6-15.8 %</td></tr>
+          <tr><td>110-130k</td><td>201 of 1,378</td><td>14.6 %</td><td>12.8-16.5 %</td></tr>
+          <tr><td>130-150k</td><td>218 of 1,337</td><td>16.3 %</td><td>14.4-18.4 %</td></tr>
+          <tr><td>150-200k</td><td>235 of 1,240</td><td>19.0 %</td><td>16.9-21.2 %</td></tr>
+          <tr><td>Above 200k</td><td>165 of 940</td><td>17.6 %</td><td>15.3-20.1 %</td></tr>
         </tbody>
       </table></div>
-      <p>A message counts as a correction here only when both helpers labelled it one. If one helper is enough, the rates are 17.3 %, 10.7 %, 18.7 % and 28.0 %.</p>
+      <p>A message counts as a correction here only when both helpers labelled it one. If one helper is enough, the rates are 20.2 %, 17.1 %, 18.4 %, 20.1 %, 22.8 % and 20.7 %. Pooled, the correction rate is 14.0 % below 110k (12.3-16.0 %) and 18.3 % above 150k (16.8-20.0 %), and these two intervals do not overlap. Above 200k it is no higher than at 150-200k, so the data show no further rise there.</p>
+
+      <h3>Same session, early against late</h3>
+      <p>I also compared each session with itself, because sessions differ in how hard the work is. In the 207 sessions that had messages both under 110k and above 150k, early messages needed a correction in 80 of 691 cases (11.6 %, 95 % interval 9.4-14.2 %) and late ones in 212 of 1,222 (17.3 %, 15.3-19.6 %). The late rate was higher in 75 sessions, lower in 45 and equal in 87. If early and late were alike, a split like 75 against 45 would come up by chance in less than one case in a hundred (sign test, p = 0.008). The odds of a correction were about 1.5 times as high late as early (Mantel-Haenszel odds ratio 1.54). Per project, the rate went from 12.9 % to 17.4 % in the game and from 16.5 % to 25.9 % on this website.</p>
 
       <h3>Method and limitations</h3>
       <ul>
-        <li>Two small models (Haiku) labelled the 300 messages blind: they saw the agent's last 400 characters and my message, not the context size. They agreed on 97 % of messages. I read 8 of the corrections myself: 6 were clear and 2 borderline. The other labels are not checked by a person.</li>
+        <li>Two small models (Haiku) labelled every message blind: they saw the agent's last 400 characters and my message, not the context size, and chose "no correction" when unsure. They agreed on 96.3 % of the 6,284 messages. When the first 300 were labelled again, 280 got the same result as in the first round. In that first round I read 8 of the corrections myself: 6 were clear and 2 borderline. The other labels are not checked by a person.</li>
         <li>A correction means I corrected, complained about, or repeated a demand about the agent's previous step. Messages over 1,500 characters and automatic hook messages are left out.</li>
-        <li>I compared messages at different context sizes, not the same work fresh against long. Later messages often belong to harder tasks, which alone could raise the rate.</li>
-        <li>The first sessions start at about 90k tokens, so there is no group under 90k.</li>
+        <li>I compared messages at different context sizes, not the same work fresh against long. Later messages often belong to harder tasks, which alone could raise the rate. The comparison inside one session removes the differences between sessions but not that one.</li>
+        <li>The intervals treat every message as independent, but messages from one session resemble each other, so the true intervals are wider. The comparison across sessions does not need that assumption. Most sessions start at about 90k tokens, so only 362 messages (6 %) fall under 90k.</li>
         <li>One person, one machine, two projects.</li>
       </ul>
     </details>

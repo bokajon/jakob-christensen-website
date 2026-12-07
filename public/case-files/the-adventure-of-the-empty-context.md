@@ -2,15 +2,15 @@
 
 Jakob Christensen · 2026-12-07
 
-My agent seemed to get more things wrong late in long sessions, so I counted how often I had to correct it at different context sizes. Above about 150k tokens I corrected it more often, but the gap is small enough that it could be chance.
+My agent seemed to get more things wrong late in long sessions, so I counted how often I had to correct it at different context sizes. Above about 150k tokens I corrected it more often (18 % of my messages against 14 % below 110k), and the same pattern shows up inside single sessions, but the rise is small and later messages may also be harder.
 
 **Relevant skills:** [/fresh](https://jakobchristensen.com/skills/fresh/)
 
 Every message you send makes the agent read the whole session again, so a long conversation is slower to run. Some blogs also say it gets worse in quality, and I wanted to know whether that shows up in my own sessions.
 
-I looked at 300 of my own messages and labelled each one as a correction or not, because a correction is the plainest sign that the agent's last step was wrong. The context is everything the agent holds in mind at that moment, counted in tokens.
+I labelled 6,284 of my own messages as a correction or not, because a correction is the plainest sign that the agent's last step was wrong. The context is everything the agent holds in mind at that moment, counted in tokens.
 
-Rule of thumb: **Hand off to a fresh chat at a natural break once the context passes about 150k tokens.** This is where my corrections rose, and the rise is a tendency, not a proven break.
+Rule of thumb: **Hand off to a fresh chat at a natural break once the context passes about 150k tokens.** This is where my corrections rose, by about four points, as a gradual rise and not a cliff.
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
@@ -18,7 +18,7 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 1. **Hand off at a natural break once the context is large.** When the context reaches about 150k tokens and the current request is done, write a handoff file with the goal, what is done, what is open and the exact paths, then start the next part in a new session.
 
-   Why: In my sample the share of my messages that corrected the agent was 21 % above 150k tokens, against 15 % below 110k and 11 % between 110k and 130k. The gap is small, so treat it as a tendency and not as a proven break.
+   Why: Across 6,284 of my messages the share that corrected the agent was 18 % above 150k tokens, against 14 % below 110k. In the 207 sessions that reached both sizes, the later messages needed a correction more often in 75 sessions and less often in 45. The rise is about four percentage points and later messages may belong to harder tasks, so treat it as a gradual tendency and not as a proven break.
 
 2. **Finish the current request first.** Do not hand off in the middle of a task. Finish the request, commit, and only then write the handoff.
 
@@ -32,32 +32,38 @@ Every line in a rule file is read on every request. The two rules above are 388 
 
 | Claim | Measured |
 | --- | --- |
-| "Quality drops sharply at about 150k tokens." One blog's observation with an older model. | In my sample the correction rate rose from 11-16 % to 21 % above 150k, but the intervals overlap (13.6-31.9 % against 5.5-24.4 %), so this is a tendency and not a proven break. |
+| "Quality drops sharply at about 150k tokens." One blog's observation with an older model. | Not what I found. The correction rate rises gradually (14.0 % below 110k, 16.3 % at 130-150k, 18.3 % above 150k) and does not jump at 150k. Within the same session it was 11.6 % early and 17.3 % late. The rise is there in my data but small, and I cannot tell whether the long context or the harder late tasks cause it. |
 | "A fresh chat needs fewer corrections than a long one." | Not tested the way the claim reads. I compared messages at different context sizes, not the same task fresh against long. |
 
 ## How the numbers were measured
 
 ### Summary
 
-- I drew 75 of my own messages for each of four context sizes (under 110k, 110-130k, 130-150k and above 150k tokens) from 588 Claude Code sessions in two projects, 300 in total.
+- I labelled all 6,284 of my own messages that followed an agent step, from 593 Claude Code sessions in two projects (the game with 4,971 messages and this website with 1,313), and sorted them into six context sizes. A first round of 300 messages gave similar numbers, and this larger one replaces it.
 
 ### Measurements
 
 | Context size at the agent's previous step | Corrections | Rate | 95 % interval |
 | --- | --- | --- | --- |
-| Under 110k | 11 of 75 | 14.7 % | 8.4-24.4 % |
-| 110-130k | 8 of 75 | 10.7 % | 5.5-19.7 % |
-| 130-150k | 12 of 75 | 16.0 % | 9.4-25.9 % |
-| Above 150k | 16 of 75 | 21.3 % | 13.6-31.9 % |
+| Under 90k | 56 of 362 | 15.5 % | 12.1-19.6 % |
+| 90-110k | 139 of 1,027 | 13.5 % | 11.6-15.8 % |
+| 110-130k | 201 of 1,378 | 14.6 % | 12.8-16.5 % |
+| 130-150k | 218 of 1,337 | 16.3 % | 14.4-18.4 % |
+| 150-200k | 235 of 1,240 | 19.0 % | 16.9-21.2 % |
+| Above 200k | 165 of 940 | 17.6 % | 15.3-20.1 % |
 
-A message counts as a correction here only when both helpers labelled it one. If one helper is enough, the rates are 17.3 %, 10.7 %, 18.7 % and 28.0 %.
+A message counts as a correction here only when both helpers labelled it one. If one helper is enough, the rates are 20.2 %, 17.1 %, 18.4 %, 20.1 %, 22.8 % and 20.7 %. Pooled, the correction rate is 14.0 % below 110k (12.3-16.0 %) and 18.3 % above 150k (16.8-20.0 %), and these two intervals do not overlap. Above 200k it is no higher than at 150-200k, so the data show no further rise there.
+
+### Same session, early against late
+
+I also compared each session with itself, because sessions differ in how hard the work is. In the 207 sessions that had messages both under 110k and above 150k, early messages needed a correction in 80 of 691 cases (11.6 %, 95 % interval 9.4-14.2 %) and late ones in 212 of 1,222 (17.3 %, 15.3-19.6 %). The late rate was higher in 75 sessions, lower in 45 and equal in 87. If early and late were alike, a split like 75 against 45 would come up by chance in less than one case in a hundred (sign test, p = 0.008). The odds of a correction were about 1.5 times as high late as early (Mantel-Haenszel odds ratio 1.54). Per project, the rate went from 12.9 % to 17.4 % in the game and from 16.5 % to 25.9 % on this website.
 
 ### Method and limitations
 
-- Two small models (Haiku) labelled the 300 messages blind: they saw the agent's last 400 characters and my message, not the context size. They agreed on 97 % of messages. I read 8 of the corrections myself: 6 were clear and 2 borderline. The other labels are not checked by a person.
+- Two small models (Haiku) labelled every message blind: they saw the agent's last 400 characters and my message, not the context size, and chose "no correction" when unsure. They agreed on 96.3 % of the 6,284 messages. When the first 300 were labelled again, 280 got the same result as in the first round. In that first round I read 8 of the corrections myself: 6 were clear and 2 borderline. The other labels are not checked by a person.
 - A correction means I corrected, complained about, or repeated a demand about the agent's previous step. Messages over 1,500 characters and automatic hook messages are left out.
-- I compared messages at different context sizes, not the same work fresh against long. Later messages often belong to harder tasks, which alone could raise the rate.
-- The first sessions start at about 90k tokens, so there is no group under 90k.
+- I compared messages at different context sizes, not the same work fresh against long. Later messages often belong to harder tasks, which alone could raise the rate. The comparison inside one session removes the differences between sessions but not that one.
+- The intervals treat every message as independent, but messages from one session resemble each other, so the true intervals are wider. The comparison across sessions does not need that assumption. Most sessions start at about 90k tokens, so only 362 messages (6 %) fall under 90k.
 - One person, one machine, two projects.
 
 ## Sources
