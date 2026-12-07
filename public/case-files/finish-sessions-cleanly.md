@@ -106,8 +106,8 @@ If a branch is deleted or a chat closed too early, a few things can still bring 
 
 | Safety net | Holds for | What it does not catch |
 | --- | --- | --- |
-| Git's log of recent moves (the reflog) | 30 days by default for commits that no branch points to anymore | It lives on this computer only, so it does not help if the disk is lost. |
-| The chat itself (its transcript) | 30 days by default (setting `cleanupPeriodDays`) | After that the old chat disappears from `/resume` and its record of what the agent did is deleted. Chats started in Claude Desktop are kept longer by default. |
+| Git's log of recent moves (the reflog) | 30 days by default for commits that no branch points to anymore, counted from the move that left them behind. Git removes the entry when it tidies up (`git gc`) after that. | It lives on this computer only, so it does not help if the disk is lost. |
+| The chat itself (its transcript) | 30 days by default (setting `cleanupPeriodDays`) | After that the old chat disappears from `/resume` and its record of what the agent did is deleted. Chats started in Claude Desktop are kept at any age by default. |
 | Undo in Claude Code (`/rewind`) | The 100 most recent checkpoints, swept after about 30 days like the transcript | A file that only a shell command changed is not tracked. The docs themselves point to git for that. |
 | A work folder Claude Code removes for you | Until the session ends | Files git ignores, such as `.env`, do not count as work, so they are deleted with the folder. |
 | Git's safe delete (`git branch -d`) | At the moment you delete | If the branch has an upstream branch, `git branch -d` compares it with that upstream, not with main. Without an upstream it compares it with HEAD. Either way a branch can pass while main still lacks its work. |
