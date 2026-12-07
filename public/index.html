@@ -420,10 +420,10 @@
   :root .skill-group, :root .list-label h2, :root .group-cases .skill-more { font-size: 1rem; }
   :root .skills h4, :root .skill-sum, :root .km-name, :root .crew-zip, :root footer { font-size: 0.875rem; }
   :root .group-count, :root .fav-legend, :root .download .ext, :root .kit-crews, :root .link, :root .coming { font-size: 0.75rem; }
-  /* Installation: upright, in a quiet strip, the sentence to type in the skill-name font. */
-  :root .install { margin: 0.35rem 0 0.5rem; padding: 0.7rem 0.9rem; border: 1px solid var(--border); border-radius: 0.6rem; background: none; color: var(--muted); font-style: normal; font-size: 0.875rem; text-wrap: wrap; }
-  :root .install-label { font-weight: 500; color: var(--muted); }
-  :root .install-cmd { font-family: var(--f-names); font-size: 0.8125rem; font-weight: 400; color: var(--muted); white-space: nowrap; }
+  /* Installation: a second paragraph like the intro above it, no box, italic (Jakob, 2026-12-07: "ist mir zu laut sonst"). */
+  :root .install { display: block; margin: 0.6rem 0 0.5rem; padding: 0; border: 0; border-radius: 0; background: none; color: var(--muted); font-style: italic; font-size: 1rem; text-wrap: wrap; }
+  :root .install-label { font-weight: 400; color: var(--muted); }
+  :root .install-cmd { font-family: var(--f-names); font-size: 0.9em; font-weight: 400; font-style: italic; color: var(--muted); }
   /* Kit bar: numbers say the order, the gold icons go, the header looks like a group header. */
   :root .kit-track { counter-reset: kit; }
   :root .kit-step { counter-increment: kit; gap: 0.5rem; padding: 0.25rem 0; border: 0; border-radius: 0.4rem; background: none; font-size: 0.875rem; }
