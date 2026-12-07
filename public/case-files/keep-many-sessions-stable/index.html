@@ -229,10 +229,9 @@ html { scroll-behavior: smooth; }
   :root .kit-step:hover .kit-icon { border-color: var(--accent); color: var(--accent); }
   :root .kit-step[aria-expanded="true"] { background: none; }
   :root .kit-step[aria-expanded="true"] .kit-icon { border-color: var(--accent); background: var(--accent); color: var(--surface); }
-  .kit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0; }
-  .kit-row .kit-track-extra { margin-left: 1.6rem; padding-left: 1.6rem; border-left: 1px solid var(--border-strong); }
+  .kit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 1.6rem; }
+  .kit-row .kit-track-extra { flex: 0 0 100%; }
   :root .kit-track-extra .kit-icon::before { content: "3D"; font-size: 0.55rem; letter-spacing: 0; }
-  @media (max-width: 40rem) { .kit-row { gap: 0.45rem; } .kit-row .kit-track-extra { margin-left: 0; padding-left: 0; border-left: 0; } }
   .shell { padding-top: 3.4rem; }
   .view-toggle { right: 1rem; }
 /* Casebook view (Jakob, 2026-12-07: variant A). Source: tools/casebook.mjs reads this file. Applied only in the Sherlock view; the Classic view switches this style sheet off. */

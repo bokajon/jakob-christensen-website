@@ -438,11 +438,10 @@
   :root .kit-step:hover .kit-icon { border-color: var(--accent); color: var(--accent); }
   :root .kit-step[aria-expanded="true"] { background: none; }
   :root .kit-step[aria-expanded="true"] .kit-icon { border-color: var(--accent); background: var(--accent); color: var(--surface); }
-  /* The 3D Toolkit is a chip beside the phase row, not a sixth phase: no number, a divider before it. */
-  .kit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0; }
-  .kit-row .kit-track-extra { margin-left: 1.6rem; padding-left: 1.6rem; border-left: 1px solid var(--border-strong); }
+  /* The 3D Toolkit is a chip next to the phase row (on its own line where the card is too narrow for both), not a sixth phase: no number. */
+  .kit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 1.6rem; }
+  .kit-row .kit-track-extra { flex: 0 0 100%; }
   :root .kit-track-extra .kit-icon::before { content: "3D"; font-size: 0.55rem; letter-spacing: 0; }
-  @media (max-width: 40rem) { .kit-row { gap: 0.45rem; } .kit-row .kit-track-extra { margin-left: 0; padding-left: 0; border-left: 0; } }
 
   /* ===== Wide layout (Jakob, 2026-12-06: "seitenleiste rechts, kopf links"; built from mockup p01-v3-nav-rechts) ===== */
   :root { --frame: 83rem; }
