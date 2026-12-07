@@ -8,7 +8,7 @@ import { undecorate, decoratePage } from "./casebook.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..");
 const CHECK = process.argv.includes("--check");
-const slugs = ["a-study-in-tokens", "rules-for-faster-sessions", "finish-sessions-cleanly", "keep-many-sessions-stable"];
+const slugs = ["a-study-in-tokens", "rules-for-faster-sessions", "finish-sessions-cleanly", "keep-many-sessions-stable", "the-adventure-of-the-empty-context"];
 function strip(s, a, b) {
   const A = "<!--" + a + "-->", B = "<!--" + b + "-->";
   for (let i = s.indexOf(A); i >= 0; i = s.indexOf(A)) {
