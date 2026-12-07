@@ -1,3 +1,4 @@
 # Offen
 
 - niagara-tutor-ui (public/niagara-tutor-ui, Stand 2026-11-07): Strichpunkte in Sätzen erst beim nächsten Veröffentlichen aus D:\NiagaraUI mit bereinigen (Jakob, 2026-12-01, Box).
+- Case #011 (public/case-files/keep-your-rules-file-short): nach dem Kürzen der Regeldateien durch "Kontext-Diät part 5" (Session local_dcb31c0c, gestartet von "Token-Usage-Reduktion pro Session") den Artikel aktualisieren: neuer Balken mit gezählten Tokens (Methode in temp/case011-tokens/count.mjs des Worktrees jakob-christensen-website-tokens), Lede, Kostenkasten und Messabschnitt nachziehen. Part 5 meldet sich mit Größen und Commit bei Session local_5e22f16d (Jakob, 2026-12-07).

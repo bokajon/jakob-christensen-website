@@ -10,15 +10,15 @@ Every message you send makes the agent read the whole session again, so a long c
 
 I labelled 6,284 of my own messages as a correction or not, because a correction is the plainest sign that the agent's last step was wrong. The context is everything the agent holds in mind at that moment, counted in tokens.
 
-Rule of thumb: **Hand off to a fresh chat at a natural break once the context passes about 150k tokens.** This is where my corrections rose, by about four points, as a gradual rise and not a cliff.
+Rule of thumb: **Hand off to a fresh chat at a natural break once the context passes about 120k tokens.** My corrections rose a little later, by about four points above 150k, as a gradual rise and not a cliff.
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
 Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session, and Claude Code reads AGENTS.md only when there is no CLAUDE.md. Paste the rules into the file your agent reads.
 
-1. **Hand off at a natural break once the context is large.** When the context reaches about 150k tokens and the current request is done, write a handoff file with the goal, what is done, what is open and the exact paths, then start the next part in a new session.
+1. **Hand off at a natural break once the context is large.** When the context reaches about 120k tokens and the current request is done, write a handoff file with the goal, what is done, what is open and the exact paths, then start the next part in a new session.
 
-   Why: Across 6,284 of my messages the share that corrected the agent was 18 % above 150k tokens, against 14 % below 110k. In the 207 sessions that reached both sizes, the later messages needed a correction more often in 75 sessions and less often in 45. The rise is about four percentage points and later messages may belong to harder tasks, so treat it as a gradual tendency and not as a proven break.
+   Why: Across 6,284 of my messages the share that corrected the agent was 18 % above 150k tokens, against 14 % below 110k. In the 207 sessions that reached both sizes, the later messages needed a correction more often in 75 sessions and less often in 45. The rise is about four percentage points and later messages may belong to harder tasks, so treat it as a gradual tendency and not as a proven break. I hand off at about 120k, a little before the rise in my corrections (16.3 % at 130-150k, 18.3 % above 150k), because every message also makes the agent read the whole session again. That choice is mine and was not measured as better than waiting until 150k.
 
 2. **Finish the current request first.** Do not hand off in the middle of a task. Finish the request, commit, and only then write the handoff.
 

@@ -47,7 +47,7 @@
     .dl .btn.quiet { background:transparent; color:var(--muted); font-size: .875rem; padding:.35rem .7rem; }
     .dl .btn.quiet:hover, .dl .btn.quiet:focus-visible { color:var(--fg); border-color:var(--muted); }
     .open li + li { margin-top: .35rem; }
-    footer { max-width:52rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size: .875rem; text-align:right; }
+    footer { max-width:52rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size: .875rem; text-align:center; }
     .tldr { font-size: 1rem; line-height: 1.5; margin: 0 0 1rem; }
     .skills { font-size: .875rem; margin: 0 0 1.75rem; }
     .byline { color:var(--muted); font-size: .875rem; margin:0 0 1.25rem; } .byline .sep { margin:0 .5rem; }
@@ -344,7 +344,7 @@ html { scroll-behavior: smooth; }
 
     <p class="lede">Every message you send makes the agent read the whole <span class="term" data-term="session">session</span> again, so a long conversation is slower to run. Some blogs also say it gets worse in quality, and I wanted to know whether that shows up in my own sessions.</p>
     <p>I labelled 6,284 of my own messages as a correction or not, because a correction is the plainest sign that the agent's last step was wrong. The <span class="term" data-term="context">context</span> is everything the agent holds in mind at that moment, counted in <span class="term" data-term="token">tokens</span>.</p>
-    <p class="formula"><span class="label">Rule of thumb</span>Hand off to a fresh chat at a natural break past about 150k tokens.<small>This is where my corrections rose, by about four points, as a gradual rise and not a cliff.</small></p>
+    <p class="formula"><span class="label">Rule of thumb</span>Hand off to a fresh chat at a natural break past about 120k tokens.<small>My corrections rose a little later, by about four points above 150k, as a gradual rise and not a cliff.</small></p>
 
     <nav class="glance" aria-label="The agent rules at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Hand off at a natural break once the context is large</a></li><li><a href="#rule-2">Finish the current request first</a></li></ol></nav>
 
@@ -376,9 +376,9 @@ html { scroll-behavior: smooth; }
         <div class="what">
           <p class="kind">One line</p>
           <h3 class="t">Hand off at a natural break once the context is large</h3>
-          <p class="r">When the context reaches about 150k tokens and the current request is done, write a handoff file with the goal, what is done, what is open and the exact paths, then start the next part in a new session.</p>
+          <p class="r">When the context reaches about 120k tokens and the current request is done, write a handoff file with the goal, what is done, what is open and the exact paths, then start the next part in a new session.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Across 6,284 of my messages the share that corrected the agent was 18 % above 150k tokens, against 14 % below 110k. In the 207 sessions that reached both sizes, the later messages needed a correction more often in 75 sessions and less often in 45.</p><p>The rise is about four percentage points and later messages may belong to harder tasks, so treat it as a gradual tendency and not as a proven break.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Across 6,284 of my messages the share that corrected the agent was 18 % above 150k tokens, against 14 % below 110k. In the 207 sessions that reached both sizes, the later messages needed a correction more often in 75 sessions and less often in 45.</p><p>The rise is about four percentage points and later messages may belong to harder tasks, so treat it as a gradual tendency and not as a proven break.</p><p>I hand off at about 120k, a little before the rise in my corrections (16.3 % at 130-150k, 18.3 % above 150k), because every message also makes the agent read the whole session again. That choice is mine and was not measured as better than waiting until 150k.</p></div>
       </li>
       <li id="rule-2">
         <div class="what">

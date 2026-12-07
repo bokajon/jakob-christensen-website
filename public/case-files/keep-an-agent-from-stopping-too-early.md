@@ -6,17 +6,19 @@ My agents kept ending a job with work still left, and I kept typing a one-word m
 
 **Relevant skills:** [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/strays](https://jakobchristensen.com/skills/strays/)
 
-An agent that stops too early costs me more than a slow one, because I find out only when I look at the screen again. In about five weeks I typed a bare one-word "continue" message 95 times. In 51 of those cases the agent was still working and the message just waited in line. In the other 44 the agent had really ended its turn and I had to wake it, so I read what it had written before each of those 44 and sorted them by reason.
+An agent that stops too early costs me more than a slow one, because I find out only when I look at the screen again. In about five weeks I had to wake an agent 90 times after it had really ended its turn: 51 times with a bare one-word "continue", 30 times with a short order like "done, continue", and 9 times with a longer message asking why it had stopped. I read what the agent had written before each of those 90 messages and sorted them by reason.
 
 Rule of thumb: **An agent stops only when the job is done or only I can decide.** Everything else is a reason to keep working, and a stop that waits for a result is the most common one.
 
-### Why the agent stopped, the 44 times I had to wake it (31 October to 7 December)
+### Why the agent stopped, the 90 times I had to wake it (31 October to 7 December)
 
-- It ended its turn while waiting for an integration, a helper or a long run: 15
-- It ended on a question or an offer: 10
-- It ended on a report that listed parts it had not built: 9
-- It had asked me to say continue, a planned stop: 7
-- It ended on a list of file links and I continued the next day: 3
+- It ended its turn while waiting for an integration, a helper or a long run: 24
+- It ended on a report that listed parts it had not built: 22
+- It had asked me to say continue, a planned stop: 14
+- It ended on a question or an offer: 13
+- It waited for something only I could do, like freeing memory: 9
+- It ended on a list of file links: 5
+- Something else: 3
 
 Counted by hand from what the agent had written just before my message. How this was sorted is at the end of the page.
 
@@ -38,7 +40,7 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 1. **Never end your turn while something you started is still running.** Wait for the result with short checks or with a watcher that wakes you, and report only after you have read the result.
 
-   Why: Of the 37 times I had to wake an agent that had stopped on its own, 15 were stops while it waited for a result, mostly an integration into the main branch. In the log of my stop hook, 163 of 301 stops in one week (54 %) had a background run still going. The agent had nothing that woke it, so the job sat idle for a median of 8 minutes before I noticed, and in 8 cases for more than 30 minutes.
+   Why: Of the 67 times I had to wake an agent that had stopped without a plan and without waiting for me, 24 were stops while it waited for a result, mostly an integration into the main branch. In the log of my stop hook, 163 of 301 stops in one week (54 %) had a background run still going. The agent had nothing that woke it, so the job sat idle for a median of 9 minutes before I noticed, and in 3 of those 24 cases for more than 30 minutes.
 
 2. **At the start of a job with several parts, write the parts into a checklist file and tick them off.** Finish only when every part is ticked, and read the list once more before you say you are done.
 
@@ -46,11 +48,11 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 3. **Do the routine next step instead of offering it.** Ask only when the step is a matter of my taste, cannot be undone, or is not your work.
 
-   Why: 10 of the 37 stops ended on a question or an offer, for example whether the agent should run the next check. When the step is routine, the question only made me type a message to say yes.
+   Why: 13 of the 67 stops ended on a question or an offer, for example whether the agent should run the next check. When the step is routine, the question only made me type a message to say yes.
 
 4. **End with the result and name what is still open and why.** Do not stop on a report that lists parts you could still build.
 
-   Why: 9 of the 37 stops ended on a report with parts left unbuilt. A report that sounds finished makes me believe the job is done, so I find the open part late.
+   Why: 22 of the 67 stops ended on a report with parts left unbuilt. A report that sounds finished makes me believe the job is done, so I find the open part late.
 
 Every line in a rules file is read on every request. The four rules above are 634 characters, which is about 159 tokens.
 
@@ -58,7 +60,7 @@ Every line in a rules file is read on every request. The four rules above are 63
 
 1. **Mark the stops you want.** Where you want a human gate, write the rule so that the agent says in plain words that it is waiting for you, for example "say continue".
 
-   Why: 7 of my 44 wake-ups were planned stops. Without a marker I could not tell a planned gate from a stop that cost me time, and my own count came out too high until I read each one.
+   Why: 14 of my 90 wake-ups were planned stops. Without a marker I could not tell a planned gate from a stop that cost me time, so I had to read each one to sort them.
 
 2. **Use a stop hook as a safety net, not as the cure.** A hook that blocks the end of a turn while a checklist has open items catches the careless stops. Keep a cap on how often it may block, so that it cannot loop.
 
@@ -66,7 +68,7 @@ Every line in a rules file is read on every request. The four rules above are 63
 
 3. **Count your own wake-up messages once a week.** Count only the ones you typed after the agent had really stopped, so you can see whether a new rule helps.
 
-   Why: Per 100 of my messages the count was 0.16 until 12 November, 1.72 from 13 to 15 November, 0.28 until the end of November and 1.14 in the first week of December. It followed how much parallel integration work I had, so I cannot say that the new rules lowered it.
+   Why: Per 100 of my messages the count was 0.70 until 12 November, 2.32 from 13 to 15 November, 0.79 until the end of November and 1.35 in the first week of December. It followed how much parallel integration work I had, so I cannot say that the new rules lowered it.
 
 ## Claims checked
 
@@ -74,37 +76,41 @@ Here are three statements about early stops, and what I found for each.
 
 | Claim | What I found |
 | --- | --- |
-| "A hook that blocks stopping fixes early stopping." | Not on its own. The log of my hook starts on 1 December, and the wake-ups per 100 messages in the first week of December (1.14) were higher than in the second half of November (0.28). |
+| "A hook that blocks stopping fixes early stopping." | Not on its own. The log of my hook starts on 1 December, and the wake-ups per 100 messages in the first week of December (1.35) were higher than in the second half of November (0.79). |
 | "Agents stop because they are lazy." | In my data most stops have a cause I can name: waiting for a result, a question, a report with a remainder. The agent ended a turn, it did not refuse to work. |
-| "Typing continue while the agent works wakes it." | It does not need to be woken then. 51 of my 95 one-word messages were typed while the agent was still working, and they were delivered at its next step. |
+| "Typing continue while the agent works wakes it." | It does not need to be woken then. 10 of my one-word messages arrived while the agent was still working, and they were delivered at its next step. |
 
 ## How the numbers were measured
 
 ### Summary
 
-- I read the log of my stop hook and my own messages from 31 October to 7 December, and for each one-word wake-up message I checked in the session file whether the agent had really ended its turn. The 44 messages that came after a real stop I sorted by hand into five groups.
+- I read the log of my stop hook and the session files from 31 October to 7 December. In the session files I took every message I typed right after the agent had ended its turn, which the file marks on the agent's last reply, and kept three kinds: a bare one-word "continue", a short order with "continue" and a few more words, and a longer message asking why the agent had stopped. I read the 90 messages and what the agent wrote before each one and sorted them by hand into seven groups.
 
 ### Measurements
 
 | What | Value | Where it comes from |
 | --- | --- | --- |
 | Stops in the hook log | 301 in 169 sessions, 1 to 7 December | the hook's log file |
-| Messages I typed | 9,843, 31 October to 7 December | a local copy of the messages I typed |
-| Messages that were only a one-word "continue" | 95 | the same copy |
-| Agent had ended its turn when I typed | 44 | the moment the message was queued, in the session file |
-| Agent was still working | 51 | the same session files |
-| Sorted by reason | 15 waiting, 10 question or offer, 9 report with remainder, 7 planned, 3 file links | read by hand, one reader |
-| Idle time until I typed | median 8 minutes, 13 within 2 minutes, 8 over 30 minutes | the time stamps in the session file |
+| Messages I typed | 8,800, 31 October to 7 December | the session files |
+| One-word "continue" after the agent had ended its turn | 81 | the session files |
+| Of those, sent within 2 seconds of the end, so probably typed while it worked | 14 | the time stamps in the session files |
+| Of those, sent after an app restart and not after a stop | 16 | the session files |
+| One-word wake-ups that count | 51 | the same session files |
+| Short "continue" orders with a few more words | 30 | the session files, read by hand |
+| Longer messages about the stop | 9 of 49 that a word filter found | the session files, read by hand |
+| One-word messages delivered while the agent was still working | 10 | the session files |
+| Sorted by reason | 24 waiting, 22 report with remainder, 14 planned, 13 question or offer, 9 waiting for me, 5 file links, 3 other | read by hand, one reader after a first pass by a helper agent |
+| Idle time until I typed | median 3 minutes, 40 within 2 minutes, 12 over 30 minutes | the time stamps in the session files |
 
-### Counting trap: most one-word messages did not wake anything
+### Counting trap: one-word messages alone give the wrong number
 
-A message typed while the agent works is not a wake-up, it waits in line and is delivered at the next step. A count of all one-word messages gives 95, the real wake-ups are 44. My first count of the hook log was also wrong, because the file has Windows line endings, and I redid it.
+A message typed while the agent works is not a wake-up, it waits in line and is delivered at the next step. An earlier version of this page came to 44. It counted only bare one-word messages, and how it told a waiting message from a wake-up is no longer known, so I counted again from the session files and came to 90. My first count of the hook log was also wrong, because the file has Windows line endings, and I redid it.
 
 ### Method and limitations
 
 - The hook log counts the stops with open items that the hook let through, not every early stop. It starts on 1 December, so there is no before and after for it.
-- Only messages that consisted of one word were counted, so a "continue" with extra words is not in the numbers. A stop that I never noticed is not counted either.
-- I sorted the 44 stops by hand, as one reader, so another reader could draw the lines between question, offer and report differently.
+- Longer messages were found with a word filter, so a wake-up worded differently is not counted. A stop that I never noticed is not counted either.
+- I sorted the 90 stops by hand, as one reader, after a helper agent had made a first pass, so another reader could draw the lines between question, offer and report differently.
 - The rates per 100 messages follow how much parallel integration work I had in each period. They show that the count moves, not why it moved.
 - One person, one machine.
 

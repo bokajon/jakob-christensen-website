@@ -22,7 +22,7 @@ Real conversations look the same, only longer. In my sessions requests carried f
 
 Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session, and Claude Code reads AGENTS.md only when there is no CLAUDE.md. Paste the rules into the file your agent reads, or download them.
 
-1. **Move long conversations to a fresh session.** When I tell you the context is large (about 150k tokens), or when a long task reaches a natural break, write a handoff file and suggest continuing in a fresh session.
+1. **Move long conversations to a fresh session.** When I tell you the context is large (about 120k tokens), or when a long task reaches a natural break, write a handoff file and suggest continuing in a fresh session.
 
    Why: A handoff file is a short summary of the state, written so a fresh session can continue. You see the context size with /context in Claude Code, or in the status line, the bar at the bottom. Every request re-reads the whole conversation, so the longer it gets, the more each request costs.
 

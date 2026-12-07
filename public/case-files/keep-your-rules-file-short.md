@@ -106,7 +106,7 @@ I scanned 2,941 transcripts for every write and edit of the global file and foun
 ### Method and limitations
 
 - Only four moments have an exact date, and the other sizes come from copies saved before a trim. The sizes right after the second and third trim were not saved, so I cannot say how much each of them removed.
-- The 29.0 KB before the first trim is the saved long form, which has its headings one level deeper, so it is a few bytes off.
+- The size before the first trim comes from the saved long form in the detail file. With its own heading and introduction that section is 29.0 KB, and the rule text alone, with its headings set back one level, is 28.8 KB (28,766 bytes). The 9,437 tokens were counted on that rule text.
 - Tokens are the model's own count, made with Claude Code on Claude Sonnet 5, minus a fixed baseline for the empty request, and each file was counted twice. Kilobytes are the size in bytes divided by 1,000. Other models, Codex included, give other counts.
 - I did not measure whether the agents followed the rules better or worse after a trim.
 - One person, one machine.
