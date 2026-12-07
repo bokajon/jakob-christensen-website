@@ -85,6 +85,7 @@ html { scroll-behavior: smooth; }
   @media (max-width: 40rem) { .kit-track { gap: 0.45rem; } .kit-step + .kit-step { margin-left: 0; } .kit-step + .kit-step::before { display: none; } }
   .kit-panel { margin-top: 0.8rem; padding: 0.9rem 1rem 1rem; border: 1px solid var(--border); border-radius: 0.8rem; background: var(--hover); animation: group-in 0.25s ease; }
   .kit-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+  .kit-intro { margin: 0 0 0.9rem; font-size: 0.95rem; color: var(--muted, #c3b296); text-wrap: wrap; }
   .kit-when { margin: 0; flex: 1 1 18rem; font-size: 1rem; color: var(--fg); text-wrap: wrap; }
   .kit-crews { margin: 0.35rem 0 0.7rem; font-size: 0.8rem; color: var(--muted); }
   .kit-members { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
@@ -270,6 +271,7 @@ html { scroll-behavior: smooth; }
           <div class="kits is-collapsed" id="bundles">
             <div class="kits-head" id="bundles-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="kits-body"><h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/><path d="M8 5.25l8 4.5v3.5"/></svg><span class="group-text"><span>Toolkits</span></span></h3><span class="group-meta"><span class="group-sign" aria-hidden="true"></span></span></div>
             <div class="kits-body" id="kits-body">
+            <p class="kit-intro">Five bundles of skills, one for each stage of a job with coding agents: open the case, investigate, collect evidence, close it and clear the desk. Pick a stage to see its skills and download them together as one ZIP.</p>
             <div class="kit-track"><button class="kit-step" type="button" data-kit="opened" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Case Opened</span></button><button class="kit-step" type="button" data-kit="investigation" data-here="1" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Investigation</span></button><button class="kit-step" type="button" data-kit="evidence" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Evidence</span></button><button class="kit-step" type="button" data-kit="closed" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Case Closed</span></button><button class="kit-step" type="button" data-kit="storage" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Clear Desk</span></button></div>
             <div class="kit-panel" id="kit-opened" hidden>
             <div class="kit-top"><p class="kit-when">Starting a work day: see where your projects stand, what your sessions are waiting on, what was decided, and queue small tasks.</p>
