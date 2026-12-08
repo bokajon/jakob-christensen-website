@@ -19,6 +19,8 @@ Use this guide when creating explanatory images for an individual skill page. Th
 
 The /lanes image is a visual reference, not a template for another skill's behaviour. When the diagram is too dense to read, use more than one explanatory image or leave detail to the surrounding text without implying an incorrect process.
 
+Codex paints every final image, never Claude: the final image is never an SVG, an HTML render or a hand-drawn path. The one exception is a plain layout template (`.claude/skills/skill-image/scripts/layout.py`): a script draws it from the plan's grid cells only as an input image for Codex, so every arrow sits where the plan says. The template never goes on a page and never counts as a variant.
+
 ## Visual grammar
 
 Taken from the approved /lanes image. Every explanatory image uses the same shapes with the same meaning, so a reader learns them once.
@@ -29,6 +31,6 @@ Taken from the approved /lanes image. Every explanatory image uses the same shap
 - A word on an arrow is the outcome of a decision (PASS, FAIL, CHANGED and the like). Every outcome of a check has its own arrow.
 - All labels are uppercase. Aim for 3 words per box, at most 5. Frame titles are at most 5 words.
 - The canvas is 3:1 at 2172 x 724 pixels like the reference, with the same margins.
-- A process too big for one image becomes two images, each readable at the width of the skill page.
+- One image holds at most 15 nodes (boxes and circles) and at most 4 decisions (circles). A bigger process becomes two images, A and B, each with its own plan and canvas and each readable at the width of the skill page, or it is simplified, and the caption names every detail left out. Measured 2026-12-08: plans of 10-16 nodes finished in 1-2 rounds, plans of 21-29 nodes needed 4-8.
 
 Approved images are kept in `docs/agents/skill-image-refs/` and listed in `approved.txt`, one file name per line. Only the listed files are the style references for new images, at most the last 3 lines. An image enters the list only after Jakob approved it. The old `lanes-workflow.png` stays in the folder unused.
