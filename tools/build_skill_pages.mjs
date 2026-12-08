@@ -72,10 +72,10 @@ function metaDesc(sum) {
 // Guides: hand-written pages under public/case-files/. Each names the skills assigned to it,
 // and those skill pages get a "Featured in" line.
 const CASES = [
-  { no: "001", title: "A Study in Tokens", slug: "a-study-in-tokens", sum: "7 Rules + 7 Habits to reduce Agent Usage", skills: ["cheap-agents", "fresh", "lanes", "measure-ui"] },
+  { no: "001", title: "A Study in Tokens", slug: "a-study-in-tokens", sum: "5 Rules + 6 Habits to reduce Agent Usage", skills: ["cheap-agents", "fresh", "lanes", "measure-ui"] },
   { no: "002", title: "A Scandal in Slow Motion", slug: "rules-for-faster-sessions", sum: "6 Rules + 3 Habits to speed up Agent Sessions", skills: [] },
   { no: "003", title: "His Last Commit", slug: "finish-sessions-cleanly", sum: "6 Rules + 3 Habits to finish Agent Sessions cleanly", skills: ["strays", "am-i-done", "stamped", "tidy-worktrees", "lanes", "fresh", "tidy-sessions", "attic"] },
-  { no: "004", title: "The Sign of the Many", slug: "keep-many-sessions-stable", sum: "8 Rules to keep parallel Agent Sessions stable", skills: ["lanes", "tidy-worktrees", "am-i-done"] },
+  { no: "004", title: "The Sign of the Many", slug: "keep-many-sessions-stable", sum: "7 Rules to keep parallel Agent Sessions stable", skills: ["lanes", "tidy-worktrees", "am-i-done"] },
   { no: "005", title: "The Adventure of the Empty Context", slug: "the-adventure-of-the-empty-context", sum: "2 Rules to hand off to a fresh chat before the context gets long", skills: ["fresh"] },
 { no: "006", title: "The Adventure of the Two Consultants", slug: "choose-the-smaller-model-first", sum: "2 Rules + 2 Habits to choose between the bigger and the smaller model", skills: ["cheap-agents"] },
 { no: "007", title: "The Adventure of the Blue Carbuncle", slug: "price-every-line-of-your-rules", sum: "4 Rules + 2 Habits to price every line of your rules and hooks", skills: [] },
@@ -215,7 +215,7 @@ for (const s of skills) {
 if (added) out(path.join(pub, "index.html"), home);
 
 // Sitemap
-const urls = [{ loc: ORIGIN + "/", pri: "1.0" }, ...skills.map((s) => ({ loc: `${ORIGIN}/skills/${s.name}/`, pri: "0.7" })), ...CASES.map((c) => ({ loc: `${ORIGIN}/case-files/${c.slug}/`, pri: "0.7" }))];
+const urls = [{ loc: ORIGIN + "/", pri: "1.0" }, ...skills.map((s) => ({ loc: `${ORIGIN}/skills/${s.name}/`, pri: "0.7" })), { loc: `${ORIGIN}/case-files/`, pri: "0.8" }, ...CASES.map((c) => ({ loc: `${ORIGIN}/case-files/${c.slug}/`, pri: "0.7" }))];
 out(
   path.join(pub, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
@@ -228,7 +228,7 @@ out(
   path.join(pub, "llms.txt"),
   `# Jakob Christensen\n\n> Tools, toys and tinkering: free skills for coding agents, teaching tools for visual effects, and a game in the making.\n\n## Agent skills\n\n` +
     skills.map((s) => `- [/${s.name}](${ORIGIN}/skills/${s.name}/)${s.wip ? " (WIP)" : ""}: ${s.sum}`).join("\n") +
-    `\n\n## Cases\n\n` +
+    `\n\n## Cases\n\n- [Case Files overview](${ORIGIN}/case-files/): all cases, the rules that come back across them and the findings that contradicted my assumptions\n` +
     CASES.map((c) => `- [Case #${c.no}: ${c.title}](${ORIGIN}/case-files/${c.slug}/): ${c.sum}`).join("\n") +
     `\n\n## Optional\n\n- [Home](${ORIGIN}/): overview of all projects\n`
 );

@@ -82,7 +82,7 @@ These rules are written for your agent, not for you, which is why they read like
 
 ## What these rules cost
 
-Your agent reads its rules file at the start of every session, so every line in it costs space each time. These six rules come to about 550 tokens (the units a model reads). That is small, but case #001 recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:
+Your agent reads its rules file at the start of every session, so every line in it costs space each time. These six rules come to about 550 tokens (the units a model reads). That is small, but [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:
 
 ```
 Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me three things: which of these rules I already have in other words, which of them contradict a rule of mine, and which are missing from my file. Change nothing.
