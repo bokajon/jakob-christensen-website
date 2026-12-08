@@ -77,6 +77,25 @@
     .bar { display: flex; height: 1.6rem; border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; margin: .4rem 0 .5rem; }
     .bar span { display: block; height: 100%; }
     .s1 { background: var(--learn); } .s2 { background: var(--fg); } .s3 { background: var(--muted); }
+    .figs { margin: -.3rem 0 .7rem; font-size: .875rem; color: var(--muted); }
+    .pj-g { margin: 1rem 0 .3rem; font-size: .8125rem; font-weight: 700; letter-spacing: .04em; color: var(--soft); }
+    .pj-row { display: grid; grid-template-columns: 17rem minmax(0,1fr); gap: .2rem .8rem; align-items: center; margin: .25rem 0; }
+    .pj-l { margin: 0; font-size: .875rem; }
+    .pj-t { position: relative; height: 1.3rem; border-left: 1px solid var(--border); background: linear-gradient(to right, transparent calc(33.333% - 1px), var(--muted) calc(33.333% - 1px) 33.333%, transparent 33.333%); }
+    .pj-t span { position: absolute; left: 0; top: .2rem; bottom: .2rem; background: var(--learn); border-radius: 0 .2rem .2rem 0; }
+    .pj-v { position: absolute; top: 50%; transform: translateY(-50%); right: .2rem; font-size: .8125rem; color: var(--learn); font-variant-numeric: tabular-nums; }
+    @media (max-width: 640px) { .pj-row { grid-template-columns: minmax(0,1fr); } .pj-t { height: 1.2rem; } }
+    .be-lab { display: block; margin: 0 0 .5rem; }
+    .be-n { color: var(--learn); font-variant-numeric: tabular-nums; }
+    .be-sl { position: relative; padding-bottom: 2.1rem; }
+    .be-sl input { width: 100%; margin: 0; accent-color: var(--learn); height: 1.4rem; cursor: pointer; }
+    .be-tick { position: absolute; top: 1.5rem; left: calc((100% - 16px) * var(--x) + 8px); width: 0; font-size: .75rem; color: var(--muted); white-space: nowrap; }
+    .be-tick i { position: absolute; left: -1px; top: -.35rem; height: .5rem; border-left: 2px solid var(--learn); }
+    .be-tick em { position: absolute; left: 0; top: .2rem; transform: translateX(-50%); font-style: normal; }
+    .be-bl { margin: .6rem 0 0; }
+    .be-bar span { transition: width .25s ease; }
+    .be-out { margin: .3rem 0 0; font-weight: 600; }
+    @media (prefers-reduced-motion: reduce) { .be-bar span { transition: none; } }
     .legend { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .875rem; color: var(--soft); }
     .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: .15rem; margin-right: .4rem; vertical-align: -.05rem; border: 1px solid var(--border); }
     .sw.s0 { background: var(--bg); }
@@ -349,21 +368,26 @@ html { scroll-behavior: smooth; }
 
     <p class="lede">I run Opus on hard jobs and Sonnet on building, and I had never checked whether that habit pays. A <span class="term" data-term="model">model</span> that costs twice as much per <span class="term" data-term="token">token</span> has to finish more of my jobs or finish them with less work to be worth it, and I wanted to see which of the two happens.</p>
     <p>So I took ten real jobs from the history of my game project: changes I had already made once, each with a test that says whether the result is right. I gave every job to each model twice, 40 runs in all, with the test hidden from the agent, and counted how many runs passed, what each cost and how long it took. Five jobs are small, one function or one rule. The other five are bigger: three build a whole new module from a long description, and two change rules or physics across several files.</p>
-    <p class="formula"><span class="label">Rule of thumb</span>Start with the smaller model and move up only when a test fails.<small>In 40 runs Opus solved 20 of 20 and Sonnet 19 of 20, and a finished job cost Opus 2.1 times as much.</small></p>
+    <p class="formula"><span class="label">Rule of thumb</span>Start with the smaller model and move up only when a test fails.<small>Only one of the ten jobs had a run that failed its test, so the rerun on the larger model is rarely needed and starting small saves money on the rest.</small></p>
 
     <nav class="glance" aria-label="The agent rules at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Give a helper agent the smaller model when a test decides whether it worked</a></li><li><a href="#rule-2">Rerun a job on the larger model after the smaller one failed its test</a></li></ol></nav>
 
-    <figure class="figbox">
-      <p class="figt">What one run cost on average, by model and size of the jobs</p>
-      <p style="margin:.7rem 0 0">Sonnet, five small jobs: 1.70 dollars per run</p>
-      <div class="bar" role="img" aria-label="Sonnet, five small jobs: 1.70 dollars per run"><span class="s3" style="width:48.6%"></span></div>
-      <p style="margin:.7rem 0 0">Opus, five small jobs: 3.12 dollars per run</p>
-      <div class="bar" role="img" aria-label="Opus, five small jobs: 3.12 dollars per run"><span class="s1" style="width:89.1%"></span></div>
-      <p style="margin:.7rem 0 0">Sonnet, five bigger jobs: 0.60 dollars per run</p>
-      <div class="bar" role="img" aria-label="Sonnet, five bigger jobs: 0.60 dollars per run"><span class="s3" style="width:17.1%"></span></div>
-      <p style="margin:.7rem 0 0">Opus, five bigger jobs: 2.02 dollars per run</p>
-      <div class="bar" role="img" aria-label="Opus, five bigger jobs: 2.02 dollars per run"><span class="s1" style="width:57.7%"></span></div>
-      <figcaption class="cap">40 runs, two per model and job. The cost is the figure Claude Code reports for each run at API list prices. On the bigger jobs Opus cost 3.4 times as much, on the small ones 1.8 times. How this was measured is at the end of the page.</figcaption>
+    <figure class="figbox" id="per-job">
+      <p class="figt">Opus cost between 1.1 and 5.2 times as much as Sonnet per run, and on no job was it cheaper</p>
+      <p class="figs">Opus cost per run divided by Sonnet cost per run, one bar per job. The dashed line is 2, the ratio of the list prices per token.</p>
+      <p class="pj-g">Jobs 1 to 5, the small jobs (Claude Sonnet 5 and Opus 5)</p>
+      <div class="pj-row"><p class="pj-l">Job 1: new small function</p><div class="pj-t" role="img" aria-label="Job 1, new small function: Opus cost 1.3 times as much as Sonnet per run"><span style="width:21.3%"></span><b class="pj-v">1.3 times</b></div></div>
+      <div class="pj-row"><p class="pj-l">Job 2: fix a support check</p><div class="pj-t" role="img" aria-label="Job 2, fix a support check: Opus cost 1.8 times as much as Sonnet per run"><span style="width:29.2%"></span><b class="pj-v">1.8 times</b></div></div>
+      <div class="pj-row"><p class="pj-l">Job 3: move a helper into the game code</p><div class="pj-t" role="img" aria-label="Job 3, move a helper into the game code: Opus cost 1.1 times as much as Sonnet per run"><span style="width:18.3%"></span><b class="pj-v">1.1 times</b></div></div>
+      <div class="pj-row"><p class="pj-l">Job 4: rule change for the worm</p><div class="pj-t" role="img" aria-label="Job 4, rule change for the worm: Opus cost 2.7 times as much as Sonnet per run"><span style="width:44.3%"></span><b class="pj-v">2.7 times</b></div></div>
+      <div class="pj-row"><p class="pj-l">Job 5: extend a rule for the sling</p><div class="pj-t" role="img" aria-label="Job 5, extend a rule for the sling: Opus cost 2.1 times as much as Sonnet per run"><span style="width:35.3%"></span><b class="pj-v">2.1 times</b></div></div>
+      <p class="pj-g">Jobs 6 to 10, the bigger jobs (Claude Sonnet 5.5 and Opus 5.5)</p>
+      <div class="pj-row"><p class="pj-l">Job 6: new module: a run as a state machine</p><div class="pj-t" role="img" aria-label="Job 6, new module: a run as a state machine: Opus cost 5.2 times as much as Sonnet per run"><span style="width:87.3%"></span><b class="pj-v">5.2 times</b></div></div>
+      <div class="pj-row"><p class="pj-l">Job 7: new module: a run log</p><div class="pj-t" role="img" aria-label="Job 7, new module: a run log: Opus cost 2.9 times as much as Sonnet per run"><span style="width:48.2%"></span><b class="pj-v">2.9 times</b></div></div>
+      <div class="pj-row"><p class="pj-l">Job 8: new module: a player script</p><div class="pj-t" role="img" aria-label="Job 8, new module: a player script: Opus cost 2.8 times as much as Sonnet per run"><span style="width:45.9%"></span><b class="pj-v">2.8 times</b></div></div>
+      <div class="pj-row"><p class="pj-l">Job 9: rules: residents with hit points</p><div class="pj-t" role="img" aria-label="Job 9, rules: residents with hit points: Opus cost 3.5 times as much as Sonnet per run"><span style="width:57.7%"></span><b class="pj-v">3.5 times</b></div></div>
+      <div class="pj-row"><p class="pj-l">Job 10: physics: a barn frame that falls</p><div class="pj-t" role="img" aria-label="Job 10, physics: a barn frame that falls: Opus cost 3.5 times as much as Sonnet per run"><span style="width:58.3%"></span><b class="pj-v">3.5 times</b></div></div>
+      <figcaption class="cap">Each bar is the average cost of the two Opus runs of a job divided by the average cost of its two Sonnet runs, taken from the Measurements table at the end. The two groups ran on different model generations, so they differ in the model version as well as in the size of the jobs. Averaged over the group, Opus cost 1.8 times as much on the small jobs and 3.4 times on the bigger ones. How this was measured is at the end of the page.</figcaption>
     </figure>
 
     <h2>What the 40 runs showed</h2>
@@ -381,6 +405,20 @@ html { scroll-behavior: smooth; }
       </tbody>
     </table></div>
     <p>The two groups of jobs also ran on different model generations, so the table shows two groups next to each other and not one trend (see How the numbers were measured).</p>
+
+    <h2>When starting small stops paying</h2>
+    <p>Starting on Sonnet and rerunning on Opus only after a failed test stays cheaper than using Opus for everything until Sonnet fails more than about 59 % of runs. In my runs it failed 5 %. Move the slider to see where the two costs cross.</p>
+    <figure class="figbox be" id="breakeven">
+      <p class="figt">Cost of a finished job at the share of runs where Sonnet fails</p>
+      <label class="be-lab" for="be-range">Share of runs where Sonnet fails its test: <b class="be-n" id="be-p">5 %</b></label>
+      <div class="be-sl"><input type="range" id="be-range" min="0" max="100" step="1" value="5" aria-describedby="be-out"><span class="be-tick" style="--x:.05"><i></i><em>my runs, 5 %</em></span><span class="be-tick be-x" style="--x:.59"><i></i><em>break-even, 59 %</em></span></div>
+      <p class="be-bl" id="be-l1">Sonnet first, Opus after a failed test: <b class="be-n" id="be-c1">1.27 dollars</b> per finished job</p>
+      <div class="bar be-bar" aria-hidden="true"><span class="s1" id="be-b1" style="width:35.3%"></span></div>
+      <p class="be-bl">Opus only: <b class="be-n">2.57 dollars</b> per finished job</p>
+      <div class="bar be-bar" aria-hidden="true"><span class="s3" style="width:71.3%"></span></div>
+      <p class="be-out" id="be-out" aria-live="polite">At 5 % starting on Sonnet is cheaper by 1.30 dollars per finished job.</p>
+      <figcaption class="cap">Cost of Sonnet first = 1.15 dollars (the average Sonnet run) + the failure share times 2.40 dollars (what an Opus run cost on the one job Sonnet failed). Opus only = 2.57 dollars (the average Opus run). The two are equal at (2.57 - 1.15) / 2.40 = 59 %. The calculation counts dollars only, not waiting time: a rerun adds the time of a second run. More at the end of the page under How the numbers were measured.</figcaption>
+    </figure>
 
     <h2>How I use the two models today</h2>
     <p>Between 7 October and 1 December Opus carried 61 % of the usage of my main conversations and Sonnet 23 %, counted at API list prices. Of the requests of my <span class="term" data-term="helper-agent">helper agents</span> 27 % ran on Opus (interval 16 to 38 %), and one Opus helper request cost 2.5 times as much as a Sonnet helper request (interval 2.2 to 3.2 times), which fits twice the price per token plus more tokens per request. My real sessions mix too many kinds of work to tell from them which model was worth it, and that is why I ran the controlled jobs.</p>
@@ -406,7 +444,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Rerun a job on the larger model after the smaller one failed its test</h3>
           <p class="r">If the test still fails after the smaller model's attempt, start a new run of the same job on the larger model and tell it what the test showed. Do not switch models in the middle of a run.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>One of the 20 Sonnet runs failed: a physics job where 17 of 18 hidden tests passed, and the other Sonnet run on the same job passed all 18. Opus solved both of its runs on that job, at 2.40 dollars each on average.</p><p>If every job had started on Sonnet and only the failed one had been rerun on Opus, a finished job would have cost about 1.27 dollars instead of 2.57 (1.15 dollars for the average Sonnet run plus one in twenty times 2.40 dollars).</p><p>I say to start a new run and not to switch in the middle because in my real sessions the first request after a model switch wrote 71 % of the context to the cache anew, against 1.5 % for other requests (see <a href="/case-files/a-study-in-tokens/">Case #001</a>).</p><p class="eff">The saving is a calculation from these runs, I did not run the rule itself.</p></div>
+        <div class="why"><p class="lab">Why</p><p>One of the 20 Sonnet runs failed: a physics job where 17 of 18 hidden tests passed, and the other Sonnet run on the same job passed all 18. Opus solved both of its runs on that job, at 2.40 dollars each on average.</p><p>If every job had started on Sonnet and only the failed one had been rerun on Opus, a finished job would have cost about 1.27 dollars instead of 2.57 (1.15 dollars for the average Sonnet run plus one in twenty times 2.40 dollars). Starting on Sonnet stays cheaper than Opus for everything until Sonnet fails more than about 59 % of runs (see the slider above).</p><p>I say to start a new run and not to switch in the middle because in my real sessions the first request after a model switch wrote 71 % of the context to the cache anew, against 1.5 % for other requests (see <a href="/case-files/a-study-in-tokens/">Case #001</a>).</p><p class="eff">The saving is a calculation from these runs, I did not run the rule itself.</p></div>
       </li>
     </ol>
 
@@ -488,6 +526,7 @@ html { scroll-behavior: smooth; }
         <li>I wrote the briefs from my original changes. Three of the bigger jobs build a whole new module from a brief of 490 to 530 words that nearly sketches the code, so they test how well a model follows a long description more than how it solves an open problem. I left out harder candidates because no fair brief was possible without giving away the test. The ten jobs are also changes that my own sessions had already solved, with Sonnet 5.5 as co-author in the commit lines, which could favour Sonnet.</li>
         <li>There are two runs per model and job. One failed run moves the solved share by 5 points. The intervals come from drawing whole jobs again with replacement (1,000 draws, seed 7), because the two runs of one job resemble each other. With ten jobs they are wide.</li>
         <li>I did not set the <span class="term" data-term="effort">effort</span> level, so every run used the default of its model. Effort is a second dial next to the model, and I did not measure it.</li>
+        <li>The break-even of 59 % is a calculation from these runs, not a measurement. It uses the average Sonnet run (1.15 dollars) and the Opus cost of the one job Sonnet failed (2.40 dollars) as the price of a rerun. If a failed job cost as much as the average Opus run (2.57 dollars), the break-even would be 55 %. It counts dollars only: a rerun also adds the time of a second run, so waiting time is not in the calculation. The failure share of 5 % is one failed run in 20, so it is a rough figure.</li>
         <li>One person, one machine, one project, one programming language.</li>
       </ul>
     </details>
@@ -762,6 +801,22 @@ html { scroll-behavior: smooth; }
     setTimeout(done, MS + 120, a);
     a.oncancel = function () { if (d._anim === a) done(); };
   });
+})();
+</script>
+<script>
+(function(){
+  var r=document.getElementById("be-range"); if(!r) return;
+  var S=1.15,O=2.40,OPUS=2.57,MAX=3.6;
+  var p=document.getElementById("be-p"),c=document.getElementById("be-c1"),b=document.getElementById("be-b1"),o=document.getElementById("be-out");
+  function d(x){return x.toFixed(2);}
+  function upd(){
+    var v=+r.value,cost=S+v/100*O,diff=Math.round((OPUS-cost)*100)/100;
+    p.textContent=v+" %"; c.textContent=d(cost)+" dollars";
+    b.style.width=(cost/MAX*100).toFixed(1)+"%";
+    var t=diff>0?"At "+v+" % starting on Sonnet is cheaper by "+d(diff)+" dollars per finished job.":diff<0?"At "+v+" % using Opus for everything is cheaper by "+d(-diff)+" dollars per finished job.":"At "+v+" % both cost the same per finished job.";
+    o.textContent=t; r.setAttribute("aria-valuetext",v+" percent, Sonnet first "+d(cost)+" dollars, Opus only "+d(OPUS)+" dollars");
+  }
+  r.addEventListener("input",upd); upd();
 })();
 </script>
 <script src="/case-files/terms.js" defer></script>

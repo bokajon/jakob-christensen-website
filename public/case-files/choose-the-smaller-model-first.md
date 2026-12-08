@@ -10,7 +10,26 @@ I run Opus on hard jobs and Sonnet on building, and I had never checked whether 
 
 So I took ten real jobs from the history of my game project: changes I had already made once, each with a test that says whether the result is right. I gave every job to each model twice, 40 runs in all, with the test hidden from the agent, and counted how many runs passed, what each cost and how long it took. Five jobs are small, one function or one rule. The other five are bigger: three build a whole new module from a long description, and two change rules or physics across several files.
 
-Rule of thumb: **Start with the smaller model and move up only when a test fails.** In 40 runs Opus solved 20 of 20 and Sonnet 19 of 20, and a finished job cost Opus 2.1 times as much.
+Rule of thumb: **Start with the smaller model and move up only when a test fails.** Only one of the ten jobs had a run that failed its test, so the rerun on the larger model is rarely needed and starting small saves money on the rest.
+
+## How much more Opus cost per run, job by job
+
+Opus cost between 1.1 and 5.2 times as much as Sonnet per run, and on no job was it cheaper. Each figure is the average cost of the two Opus runs of a job divided by the average cost of its two Sonnet runs. Jobs 1 to 5 ran on Claude Sonnet 5 and Opus 5, jobs 6 to 10 on Sonnet 5.5 and Opus 5.5, so the two groups differ in the model version as well as in the size of the jobs.
+
+| Job | What it asks | Opus cost as a multiple of Sonnet |
+| --- | --- | --- |
+| 1 | new small function | 1.3 times |
+| 2 | fix a support check | 1.8 times |
+| 3 | move a helper into the game code | 1.1 times |
+| 4 | rule change for the worm | 2.7 times |
+| 5 | extend a rule for the sling | 2.1 times |
+| 6 | new module: a run as a state machine | 5.2 times |
+| 7 | new module: a run log | 2.9 times |
+| 8 | new module: a player script | 2.8 times |
+| 9 | rules: residents with hit points | 3.5 times |
+| 10 | physics: a barn frame that falls | 3.5 times |
+
+Averaged over the group, Opus cost 1.8 times as much on the small jobs (1 to 5) and 3.4 times on the bigger ones (6 to 10).
 
 ## What the 40 runs showed
 
@@ -29,6 +48,12 @@ On the five bigger jobs Sonnet solved 9 of 10 runs and Opus 10 of 10. The one fa
 
 The two groups of jobs also ran on different model generations, so the table shows two groups next to each other and not one trend (see How the numbers were measured).
 
+## When starting small stops paying
+
+Starting on Sonnet and rerunning on Opus only after a failed test stays cheaper than using Opus for everything until Sonnet fails more than about 59 % of runs. In my runs it failed 5 %.
+
+The formula: cost per finished job with Sonnet first = 1.15 dollars + p x 2.40 dollars, where p is the share of runs where Sonnet fails its test, 1.15 dollars is the average Sonnet run and 2.40 dollars is what an Opus run cost on the one job Sonnet failed. Opus only costs 2.57 dollars (the average Opus run). The two are equal at p = (2.57 - 1.15) / 2.40 = 59 %. At my 5 % Sonnet first costs about 1.27 dollars. The calculation counts dollars only, not waiting time. (The page has a slider for p.)
+
 ## How I use the two models today
 
 Between 7 October and 1 December Opus carried 61 % of the usage of my main conversations and Sonnet 23 %, counted at API list prices. Of the requests of my helper agents 27 % ran on Opus (interval 16 to 38 %), and one Opus helper request cost 2.5 times as much as a Sonnet helper request (interval 2.2 to 3.2 times), which fits twice the price per token plus more tokens per request. My real sessions mix too many kinds of work to tell from them which model was worth it, and that is why I ran the controlled jobs.
@@ -45,7 +70,7 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 2. **Rerun a job on the larger model after the smaller one failed its test.** If the test still fails after the smaller model's attempt, start a new run of the same job on the larger model and tell it what the test showed. Do not switch models in the middle of a run.
 
-   Why: One of the 20 Sonnet runs failed: a physics job where 17 of 18 hidden tests passed, and the other Sonnet run on the same job passed all 18. Opus solved both of its runs on that job, at 2.40 dollars each on average. If every job had started on Sonnet and only the failed one had been rerun on Opus, a finished job would have cost about 1.27 dollars instead of 2.57 (1.15 dollars for the average Sonnet run plus one in twenty times 2.40 dollars). I say to start a new run and not to switch in the middle because in my real sessions the first request after a model switch wrote 71 % of the context to the cache anew, against 1.5 % for other requests (see [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/)).
+   Why: One of the 20 Sonnet runs failed: a physics job where 17 of 18 hidden tests passed, and the other Sonnet run on the same job passed all 18. Opus solved both of its runs on that job, at 2.40 dollars each on average. If every job had started on Sonnet and only the failed one had been rerun on Opus, a finished job would have cost about 1.27 dollars instead of 2.57 (1.15 dollars for the average Sonnet run plus one in twenty times 2.40 dollars) Starting on Sonnet stays cheaper than Opus for everything until Sonnet fails more than about 59 % of runs. I say to start a new run and not to switch in the middle because in my real sessions the first request after a model switch wrote 71 % of the context to the cache anew, against 1.5 % for other requests (see [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/)).
 
    The saving is a calculation from these runs, I did not run the rule itself.
 
@@ -112,6 +137,7 @@ Over all ten jobs the average difference in cost per run between Opus and Sonnet
 - I wrote the briefs from my original changes. Three of the bigger jobs build a whole new module from a brief of 490 to 530 words that nearly sketches the code, so they test how well a model follows a long description more than how it solves an open problem. I left out harder candidates because no fair brief was possible without giving away the test. The ten jobs are also changes that my own sessions had already solved, with Sonnet 5.5 as co-author in the commit lines, which could favour Sonnet.
 - There are two runs per model and job. One failed run moves the solved share by 5 points. The intervals come from drawing whole jobs again with replacement (1,000 draws, seed 7), because the two runs of one job resemble each other. With ten jobs they are wide.
 - I did not set the effort level, so every run used the default of its model. Effort is a second dial next to the model, and I did not measure it.
+- The break-even of 59 % is a calculation from these runs, not a measurement. It uses the average Sonnet run (1.15 dollars) and the Opus cost of the one job Sonnet failed (2.40 dollars) as the price of a rerun. If a failed job cost as much as the average Opus run (2.57 dollars), the break-even would be 55 %. It counts dollars only: a rerun also adds the time of a second run, so waiting time is not in the calculation. The failure share of 5 % is one failed run in 20, so it is a rough figure.
 - One person, one machine, one project, one programming language.
 
 ## Sources
