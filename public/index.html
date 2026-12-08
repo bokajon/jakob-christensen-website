@@ -201,13 +201,13 @@
     .group-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.445rem 0 1.505rem; border-top: 1px solid var(--border); cursor: pointer; list-style: none; -webkit-user-select: none; user-select: none; }
     .group-head::-webkit-details-marker { display: none; }
     .group-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-    .skill-group { margin: 0; font-size: 0.975rem; font-weight: 650; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg); transition: color 0.15s; }
+    .skill-group { margin: calc(-0.4rem - 1px) calc(-0.75rem - 1px); padding: 0.4rem 0.75rem; border: 1px solid transparent; border-radius: 0.5rem; font-size: 0.975rem; font-weight: 650; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg); transition: color 0.15s, border-color 0.15s; }
     .group-icon { width: 28.75px; height: 28.75px; flex: none; color: var(--accent); stroke-width: 1.13; }
     /* Jakob, 2026-12-07: icon animations removed for now (maybe back later); only the Cases folder animates. Extras of the icons stay hidden. */
 .group-icon .ex { pointer-events: none; opacity: 0; }
 #bundles-toggle .k-lid path:first-child { fill: var(--surface); }
     .skill-group { display: inline-flex; align-items: center; gap: 0.95rem; }
-    .group-head:hover .skill-group { color: var(--accent); }
+    .group-head:hover .skill-group { border-color: var(--accent); }
     .group-meta { display: inline-flex; align-items: center; gap: 0.75rem; }
     .group-count { font-size: 0.78rem; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; color: var(--muted); }
     /* Plus that turns into a minus: the upright bar lies down onto the flat one. */
@@ -284,7 +284,7 @@
     .group-cases { --cases-hue: #d9774a; }
     .group-cases .group-icon { color: var(--cases-hue); overflow: visible; transition: transform 300ms ease; }
     /* Cases head hover (Jakob, 2026-12-07: "hovern ueber cases sollte ebenfalls das orange haben statt gelb"): the word CASES turns terracotta instead of gold. */
-    .group-cases > .group-head:hover .skill-group, .group-cases > .group-head:focus-visible .skill-group { color: var(--cases-hue); }
+    .group-cases > .group-head:hover .skill-group, .group-cases > .group-head:focus-visible .skill-group { border-color: var(--cases-hue); }
     .group-cases > .group-head:hover .f-sheet, .group-cases > .group-head:focus-visible .f-sheet, .group-cases[open]:not(.is-closing) > .group-head .f-sheet { transform: translateY(-4.4px); }
     .group-cases > .group-head:hover .f-front, .group-cases > .group-head:focus-visible .f-front, .group-cases[open]:not(.is-closing) > .group-head .f-front { transform: skewX(-8deg) scaleY(.78); }
     .group-cases > .group-head:hover .group-icon, .group-cases > .group-head:focus-visible .group-icon, .group-cases[open]:not(.is-closing) > .group-head .group-icon { transform: rotate(-6deg) scale(1.08); }
@@ -366,7 +366,7 @@
   .kits-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0 1.1rem; }
   .kits-head { cursor: pointer; -webkit-user-select: none; user-select: none; }
   .kits-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
-  .kits-head:hover .skill-group { color: var(--accent); }
+  .kits-head:hover .skill-group { border-color: var(--accent); }
   .kits:not(.is-collapsed) .group-sign::before, .kits:not(.is-collapsed) .group-sign::after { transform: rotate(180deg); }
   .kits.is-collapsed .kits-head { margin-bottom: 0; }
   .kits.is-collapsed .kits-body { display: none; }
@@ -409,7 +409,7 @@
   @media (prefers-reduced-motion: reduce) { .kit-trail, .skills details { transition: none; } .kit-chip-flash { animation: none; } }
   /* Quiet polish (Jakob, 2026-12-06: direction 1 chosen). The connector between kit steps stays short, as before. */
   :root .group-text { display: inline-flex; flex-direction: column; min-width: 0; }
-  :root .skill-group { display: flex; flex: 1 1 auto; min-width: 0; }
+  :root .skill-group { display: flex; flex: 0 1 auto; align-self: center; min-width: 0; }
   :root .group-text { flex: 1 1 auto; }
   :root .group-meta { flex: none; white-space: nowrap; }
   :root .crew-pill { font-size: 0.75rem; }
