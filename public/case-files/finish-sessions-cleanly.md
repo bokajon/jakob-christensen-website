@@ -56,37 +56,25 @@ These rules are written for your agent, not for you, which is why they read like
 
    Why: Once the chat is closed, it is easy to forget which branch it was working on. An unmerged branch then looks the same whether it is still in progress or simply forgotten.
 
-   Only the problem measured.
-
 2. **Never say done while something is open.** Never report "done" while something is open. Before you report completion, check your task's required checks, open questions, uncommitted changes and unfinished background jobs, and do not change unrelated work to satisfy this. A job counts as finished only when its exit status or task state confirms that it ended, and you check separately that it succeeded. If something is still open, end with what it waits for.
 
    Why: A check here means the project's tests, lint and build. "Done" reads like permission to close the chat. If something is still running at that moment, nobody is watching it anymore.
-
-   Only the problem measured.
 
 3. **Check the branch before removing its worktree.** Remove a worktree from outside its folder, and only after its branch is in the default branch and the folder holds no uncommitted work: `git merge-base --is-ancestor <branch> <default>` succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, `git merge-tree --write-tree <default> <branch>` exits with 0 and prints the same id as `git rev-parse <default>^{tree}`, which means merging the branch now would add nothing. If anything is unclear, keep the branch and the folder. Delete the branch with `git branch -d`, and use `-D` only after that second check.
 
    Why: In short: before the agent deletes a work folder, it checks that the folder's branch is already in the default branch. The commands are for the agent. The second one is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged. The work folder is the easiest place to finish a branch from, because everything the agent was working on is still there. Once the folder is gone, you have to look the branch up again to see what is unfinished.
 
-   Only the problem measured.
-
 4. **Close with a report that can be checked.** End with a short report that can be checked: what is not pushed, what is not deployed (not live yet), and for each finished step the check or command you ran and what it showed, one line each. Leave out secrets.
 
    Why: With a report like that you see what is left without scrolling through the whole chat, and you can rerun any command to check what the agent claims.
-
-   Only the problem measured.
 
 5. **Name your open branches in the handoff note.** A handoff note names the open branches of this task and what each is missing from the default branch.
 
    Why: A handoff note is what a session leaves for the next one, so the next one can continue without reading the old chat. The next session has not seen this conversation. Whatever the note leaves out, it has to dig up again on its own.
 
-   Only the problem measured.
-
 6. **Write down what you put off.** Write every step you put off into the project's existing to-do or handoff file in the repository, in the same turn (one reply of the agent), without duplicates. If the project has none, ask where to put it. Do not edit files during read-only tasks.
 
    Why: A step that exists only in a chat is out of sight once the chat is closed, and nobody reads an old chat to find it. A file in the repository is still there when the next session starts.
-
-   Only the problem measured.
 
 ## What these rules cost
 
@@ -106,19 +94,13 @@ I tested this prompt in a practice repository. The result is under Claims checke
 
    Why: Closing a chat takes its open points out of sight, and asking before you close is cheaper than finding them later.
 
-   Only the problem measured.
-
 2. **Push regularly.** Push your local commits regularly, for example with [/strays](https://jakobchristensen.com/skills/strays/). It finds work that is only on your computer and pushes it safely.
 
    Why: A commit that was never pushed or backed up can be lost if your machine fails.
 
-   Only the problem measured.
-
 3. **Let a hook catch a false "done".** In Claude Code, ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs. In other agents, ask whether they offer a similar hook.
 
    Why: A Stop hook is a small script Claude Code runs when the agent finishes responding normally. "Why a hook" further down lists what to watch out for when you set one up. A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time.
-
-   Only the problem measured.
 
 ## How long the safety nets hold
 
@@ -158,6 +140,7 @@ Three things to get right when your agent sets it up:
 
 - On 2026-12-07 my 14 repositories held 146 extra worktrees, 68 local branches not in the default branch, and 45 commits on no remote (in 3 of the 9 repositories with a remote). On 2026-12-01 the same counts were 132, 61 and 112. 1,050 of 2,659 main sessions in October and November ended with my closing word, "Fertig." (German for "Done.") or "Done.". 349 of them created a branch. For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I still cannot tell.
 - Most open items are older than a week: 55 of the 68 branches, 11 of the 21 worktrees with uncommitted changes and 26 of the 45 commits on no remote. No branch is older than 30 days, but 22 of the commits on no remote are.
+- The numbers under each rule show the problem, not whether the rule fixed it.
 
 ### Measurements
 

@@ -395,7 +395,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Work in your own worktree on a branch with your own prefix</h3>
           <p class="r">Never work in the main checkout. Create a worktree for your task and a branch whose name starts with your own prefix, for example claude/<topic> or codex/<topic>, and never touch a branch with the other agent's prefix.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-1" hidden><p>Git lets a branch be checked out in only one place, so two agents working in one folder get in each other's way. Both tools can create worktrees, and in my game repository 34 branches start with codex/ and 218 with claude/.</p><p>Codex mostly works in its own worktrees, and I have no measured case of a conflict between the two prefixes. I did not search for one.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>Git lets a branch be checked out in only one place, so two agents working in one folder get in each other's way. Both tools can create worktrees, and in my game repository 34 branches start with codex/ and 218 with claude/.</p><p>Codex mostly works in its own worktrees, and I have no measured case of a conflict between the two prefixes. I did not search for one.</p></div></div>
       </li>
       <li id="rule-2">
         <div class="what">
@@ -403,7 +403,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Name yourself in every commit</h3>
           <p class="r">End every commit message with a line that names the agent that made the change, for example "Agent: codex" or "Agent: claude".</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-2" hidden><p>Codex adds no co-author line: none of the 171 git commit commands in its session files contains one. In my game repository 479 of the 1,505 commits since 26 November carry no Claude line, and the author is me in 1,485 of them, so git cannot tell me how many of the 479 are Codex's.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>Codex adds no co-author line: none of the 171 git commit commands in its session files contains one. In my game repository 479 of the 1,505 commits since 26 November carry no Claude line, and the author is me in 1,485 of them, so git cannot tell me how many of the 479 are Codex's.</p></div></div>
       </li>
     </ol>
 
@@ -419,28 +419,28 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Give each agent its own job</h3>
           <p class="r">Decide which jobs go to which agent and write it down, instead of letting both do everything. For me Codex makes images and checks which Claude branches are not pushed yet, and Claude Code does the rest.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-3" hidden><p>In the week from 26 November to 3 December I started 897 Claude Code sessions and 30 Codex sessions. Codex called its image tool 261 times in 57 sessions, and 466 image files sit in its folder, while Claude Code's documentation lists no image generation. In Codex a turn with an image uses up the allowance about 3-5 times faster, so it pays to keep that work in one place.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>In the week from 26 November to 3 December I started 897 Claude Code sessions and 30 Codex sessions. Codex called its image tool 261 times in 57 sessions, and 466 image files sit in its folder, while Claude Code's documentation lists no image generation. In Codex a turn with an image uses up the allowance about 3-5 times faster, so it pays to keep that work in one place.</p></div></div>
       </li>
       <li id="habit-2">
         <div class="what">
           <h3 class="t">Keep one rules file and let the other import it</h3>
           <p class="r">Keep your rules in one file, for example AGENTS.md, and let CLAUDE.md pull it in with an import line. Check the size now and then, because Codex stops reading rules files after 32 KiB in total.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-4" hidden><p>My two files are 86 and 85 lines and differ in only 4 places, and I keep them in step by hand. AGENTS.md has 30,076 of the 32,768 bytes that Codex reads (91.8 %) and grew by 3.5 KB in five days.</p><p>Claude Code reads AGENTS.md on its own only when there is no CLAUDE.md, which is why the import line is needed. I have not set up the import myself yet.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>My two files are 86 and 85 lines and differ in only 4 places, and I keep them in step by hand. AGENTS.md has 30,076 of the 32,768 bytes that Codex reads (91.8 %) and grew by 3.5 KB in five days.</p><p>Claude Code reads AGENTS.md on its own only when there is no CLAUDE.md, which is why the import line is needed. I have not set up the import myself yet.</p></div></div>
       </li>
       <li id="habit-3">
         <div class="what">
           <h3 class="t">Write down which rules only a hook enforces</h3>
           <p class="r">List the rules that depend on a hook, so you know that the other agent sees only text for them.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-5">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-5" hidden><p>A hook is a small script that runs at a fixed moment, for example before every shell command, and it enforces a rule even when the agent forgets it. Claude Code runs 34 hook entries for me, Codex runs 1, so the rest of my 86 Codex rules is text that the agent may forget.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-5">Why</button><div class="why-body" id="why-5" hidden><p>A hook is a small script that runs at a fixed moment, for example before every shell command, and it enforces a rule even when the agent forgets it. Claude Code runs 34 hook entries for me, Codex runs 1, so the rest of my 86 Codex rules is text that the agent may forget.</p></div></div>
       </li>
       <li id="habit-4">
         <div class="what">
           <h3 class="t">Compare the cost per finished task, not per subscription</h3>
           <p class="r">Run the same task in both agents and note what it used up, with image turns counted separately.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-6" hidden><p>The two limits are counted in different units: Claude Code in percent of a time window, Codex in a range of messages per 5 hours for each model plus credits. In 101 of my Claude Code sessions I mention Codex, for example when I reached its limit.</p><p>I have no measured cost per task for either agent, so I cannot say which is cheaper.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>The two limits are counted in different units: Claude Code in percent of a time window, Codex in a range of messages per 5 hours for each model plus credits. In 101 of my Claude Code sessions I mention Codex, for example when I reached its limit.</p><p>I have no measured cost per task for either agent, so I cannot say which is cheaper.</p></div></div>
       </li>
     </ol>
 
@@ -466,6 +466,7 @@ html { scroll-behavior: smooth; }
       <h3>Summary</h3>
       <ul>
         <li>I read the files that Claude Code and Codex keep on my machine, read-only, with small scripts, and counted sessions, commands, images, hooks and commits. The Claude Code files cover 2026-10-07 to 2026-12-07 and the Codex files 2026-11-06 to 2026-12-03, so day-by-day comparisons stop at 12-03.</li>
+        <li>The numbers under each rule show the problem, not whether the rule fixed it.</li>
       </ul>
 
       <h3>Measurements</h3>

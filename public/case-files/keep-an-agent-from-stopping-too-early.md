@@ -42,25 +42,17 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    Why: Of the 104 times I had to wake an agent that had stopped without a plan and without waiting for me, 43 were stops while it waited for a result, mostly an integration into the main branch. In the log of my stop hook, 163 of 301 stops in one week (54 %) had a background run still going. The agent had nothing that woke it, so the job sat idle for a median of 10 minutes before I noticed, and in 8 of those 43 cases for more than 30 minutes.
 
-   Only the problem measured.
-
 2. **At the start of a job with several parts, write the parts into a checklist file and tick them off.** Finish only when every part is ticked, and read the list once more before you say you are done.
 
    Why: In 203 of the 301 logged stops a checklist still had unticked items, and in 53 the agent's own plan had unfinished steps. I read 20 of those checklist stops picked at random: 16 named work that was really still open, and 4 carried a list that belonged to another session. A list in a file survives a long conversation, a plain intention does not, but it only helps while it belongs to the job at hand.
-
-   Only the problem measured.
 
 3. **Do the routine next step instead of offering it.** Ask only when the step is a matter of my taste, cannot be undone, or is not your work.
 
    Why: 21 of the 104 stops ended on a question or an offer, for example whether the agent should run the next check. When the step is routine, the question only made me type a message to say yes.
 
-   Only the problem measured.
-
 4. **End with the result and name what is still open and why.** Do not stop on a report that lists parts you could still build.
 
    Why: 27 of the 104 stops ended on a report with parts left unbuilt. A report that sounds finished makes me believe the job is done, so I find the open part late.
-
-   Only the problem measured.
 
 Every line in a rules file is read on every request. The four rules above are 634 characters, which is about 159 tokens.
 
@@ -69,8 +61,6 @@ Every line in a rules file is read on every request. The four rules above are 63
 1. **Mark the stops you want.** Where you want a human gate, write the rule so that the agent says in plain words that it is waiting for you, for example "say continue".
 
    Why: 20 of my 135 wake-ups were planned stops. Without a marker I could not tell a planned gate from a stop that cost me time, so I had to read each one to sort them.
-
-   Only the problem measured.
 
 2. **Use a stop hook as a safety net, not as the cure.** A hook that blocks the end of a turn while a checklist has open items catches the careless stops. Keep a cap on how often it may block, so that it cannot loop.
 
@@ -82,7 +72,7 @@ Every line in a rules file is read on every request. The four rules above are 63
 
    Why: Per 100 of my messages the count was 0.70 until 12 November, 2.79 from 13 to 15 November, 0.80 until the end of November and 2.08 in the first week of December. It followed how much parallel integration work I had, so I cannot say that the new rules lowered it.
 
-   Only the problem measured. The wake-ups per 100 messages moved with my parallel work, so a change cannot be put down to a rule.
+   The wake-ups per 100 messages moved with my parallel work, so a change cannot be put down to a rule.
 
 ## Claims checked
 
@@ -99,6 +89,7 @@ Here are three statements about early stops, and what I found for each.
 ### Summary
 
 - I read the log of my stop hook and the session files from 31 October to 7 December. In the session files I took every message I typed right after the agent had ended its turn, which the file marks on the agent's last reply, and kept three kinds: a bare one-word "continue", a short order with "continue" and a few more words, and a longer message asking why the agent had stopped. I read the 135 messages and what the agent wrote before each one and sorted them by hand into seven groups.
+- Unless a rule says Effect measured, its numbers show the problem, not whether the rule fixed it.
 
 ### Measurements
 
