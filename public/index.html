@@ -247,6 +247,8 @@
     .fav-legend .fav { margin: 0 0.35rem 0 0; flex: none; top: 0; }
     .fav-legend .fav-dot, .fav-legend .fav-square { margin: 0 0.35rem 0 0.16875rem; }
     .fav-legend .fav-dot + .fav, .fav-legend .fav-square + .fav { margin-left: 0; }
+    /* The star's arms are thin, so its box edge looks far from the square: put it exactly one dot-to-square step (0.7625rem) from the square centre, text keeps its place (Jakob, 2026-12-08). */
+    .fav-legend .fav-square + .fav-diamond { margin-left: -0.16875rem; margin-right: 0.51875rem; }
     /* Own tooltip for the marks: the native title is thin to hit (clip-path star) and not shown everywhere (Jakob, 2026-12-06). */
     .fav-tip { position: fixed; z-index: 50; pointer-events: none; padding: 0.3rem 0.55rem; border-radius: 0.4rem; border: 1px solid var(--border-strong); background: var(--surface); color: var(--fg); font-size: 0.77rem; line-height: 1.3; white-space: nowrap; opacity: 0; transition: opacity 0.12s; }
     .fav-tip.is-on { opacity: 1; }
