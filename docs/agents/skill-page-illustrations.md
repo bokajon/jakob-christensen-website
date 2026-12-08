@@ -18,3 +18,17 @@ Use this guide when creating explanatory images for an individual skill page. Th
 5. Keep all generated versions. Place the chosen image on the skill page using its existing figure, caption and enlarged-view pattern. Make it available in TinkerLodge as requested, and follow the project's integration, checks and deploy rules.
 
 The /lanes image is a visual reference, not a template for another skill's behaviour. When the diagram is too dense to read, use more than one explanatory image or leave detail to the surrounding text without implying an incorrect process.
+
+## Visual grammar
+
+Taken from the approved /lanes image. Every explanatory image uses the same shapes with the same meaning, so a reader learns them once.
+
+- A box is a step.
+- A circle is a check.
+- A large rounded frame is a place or a group. Its title sits above or inside its top edge.
+- A word on an arrow is the outcome of a decision (PASS, FAIL, CHANGED and the like). Every outcome of a check has its own arrow.
+- All labels are uppercase, at most 3 words per box. Frame titles stay short too.
+- The canvas is 3:1 at 2172 x 724 pixels like the reference, with the same margins.
+- A process too big for one image becomes two images, each readable at the width of the skill page.
+
+Approved images are kept in `docs/agents/skill-image-refs/`. They are the style references for new images: a new image is painted against the newest ones there, and an image enters the folder only after Jakob approved it.
