@@ -54,6 +54,15 @@
 .shot{margin:1.4rem 0}
 .shot img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid rgba(255,255,255,.12)}
 .shot figcaption{margin-top:.5rem;font-size:.9em;opacity:.75}
+/* Lightbox: click or Enter on a figure image shows it large over a dark backdrop, Esc or a click closes it. */
+.shot img{cursor:zoom-in}
+.shot img:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.lb{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(8,7,6,.92);cursor:zoom-out;animation:lb-in .2s ease}
+.lb img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:6px;box-shadow:0 8px 40px rgba(0,0,0,.6)}
+.lb button{position:absolute;top:.75rem;right:.75rem;min-width:44px;min-height:44px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(0,0,0,.5);color:#fff;font-size:1.4rem;line-height:1;cursor:pointer}
+.lb button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@keyframes lb-in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.lb{animation:none}}
 
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
 .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 26rem))) minmax(0, 1fr); align-items: start; }
@@ -434,6 +443,41 @@ html { scroll-behavior: smooth; }
       </aside><script>if(window.__classic)document.currentScript.previousElementSibling.remove()</script><!--cb:aside:end-->
   <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
   </div></div>
+  <script>
+  (function () {
+    var imgs = document.querySelectorAll("main img");
+    if (!imgs.length) return;
+    var box = null, last = null;
+    function close() {
+      if (!box) return;
+      document.removeEventListener("keydown", key, true);
+      box.remove(); box = null;
+      if (last) last.focus();
+    }
+    function key(e) {
+      if (e.key === "Escape") { e.preventDefault(); close(); }
+      else if (e.key === "Tab") { e.preventDefault(); box.querySelector("button").focus(); }
+    }
+    function open(img) {
+      last = img;
+      box = document.createElement("div");
+      box.className = "lb"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", img.alt || "Image");
+      var big = document.createElement("img"); big.src = img.currentSrc || img.src; big.alt = img.alt;
+      var x = document.createElement("button"); x.type = "button"; x.setAttribute("aria-label", "Close image"); x.title = "Close (Esc)"; x.textContent = "×";
+      box.appendChild(big); box.appendChild(x);
+      box.addEventListener("click", close);
+      document.body.appendChild(box);
+      document.addEventListener("keydown", key, true);
+      x.focus();
+    }
+    imgs.forEach(function (img) {
+      img.tabIndex = 0; img.setAttribute("role", "button");
+      img.setAttribute("aria-label", "Enlarge image: " + (img.alt || ""));
+      img.addEventListener("click", function () { open(img); });
+      img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(img); } });
+    });
+  })();
+  </script>
 <!--cb:js:start--><script>
 (function () {
   // Side section on the skill page and the Case File: the toolkit steps open one panel at a time (250 ms ease), nothing is open at load.
