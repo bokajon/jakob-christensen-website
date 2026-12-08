@@ -13,8 +13,8 @@ Use this guide when creating explanatory images for an individual skill page. Th
 
 1. Read the entire current skill and its page before designing. Derive the steps, conditions, inputs and outputs from those sources, not from another skill's diagram.
 2. Select the most useful explanation for that skill. A flowchart, number of steps or recovery paths need not match /lanes. Include the important failure and retry paths when omitting them would mislead.
-3. Draw arrows in execution order and label decisions and both outcomes. Do not imply that a check can be skipped or that a step happens for all cases when it is conditional.
-4. Open the finished image and trace every label, connection, arrowhead and return path against the skill. Report every error or ambiguity. Do not publish a misleading image as correct. Check text legibility at the size used on the page and in the enlarged view.
+3. Draw arrows in execution order and label decisions and both outcomes. Do not imply that a check can be skipped or that a step happens for all cases when it is conditional. A question to the user is a decision too: it needs an arrow for every answer the skill names, including No.
+4. Open the finished image and trace every label, connection, arrowhead and return path against the skill. Report every error or ambiguity. A missing outcome, a missing condition or a missing failure path is an error, not a harmless omission: the image counts as faultless only when none is open or the caption names each one as left out on purpose. Do not publish a misleading image as correct. Check text legibility at the size used on the page and in the enlarged view.
 5. Keep all generated versions. Place the chosen image on the skill page using its existing figure, caption and enlarged-view pattern. Make it available in TinkerLodge as requested, and follow the project's integration, checks and deploy rules.
 
 The /lanes image is a visual reference, not a template for another skill's behaviour. When the diagram is too dense to read, use more than one explanatory image or leave detail to the surrounding text without implying an incorrect process.
