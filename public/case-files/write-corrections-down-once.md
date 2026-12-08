@@ -12,7 +12,7 @@ Writing each of them into my rules file was the obvious answer, and it has a cos
 
 So the two halves belong together as one loop. When the same correction comes a second time, the agent writes it as one short line into the rules file. The date, the incident and the reasoning go into a second file that is read only when needed, and a script checks the rule where it can. When the file crosses a size I decided on in advance, I trim it with a backup and a line-by-line check that nothing got lost, and the next correction starts the loop again.
 
-Rule of thumb: **Write a correction down the second time it comes, as one short line, and keep its story in a second file.** Where a script can check the rule, add the check, and trim the rules file when it crosses the size you decided on in advance.
+Rule of thumb: **Write a correction down the second time, as one short line.** Keep its story in a second file, add a check where a script can, and trim at a size set in advance.
 
 ### How often I gave each correction, 31 October to 7 December
 
