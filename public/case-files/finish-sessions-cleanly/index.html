@@ -168,7 +168,6 @@
     .box pre { white-space: pre-wrap; margin: .75rem 0 .25rem; font-size: .875rem; background: var(--bg); }
     .box .fine { margin: .5rem 0 0; }
     .box .btn.copy { font-size: .875rem; padding: .35rem .7rem; color: var(--accent); margin: .5rem 0 0; }
-    .rules .kind { margin: 0 0 .3rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--learn); }
     .changelog { margin: 3rem 0 0; font-size: .875rem; color: var(--muted); max-width: none; }
     .changelog span + span::before { content: "·"; margin: 0 .6rem; }
     @media (min-width: 52rem) {
@@ -428,7 +427,7 @@ html { scroll-behavior: smooth; }
     </section>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
-    <p class="h2sub">These rules are written for your agent, not for you, which is why they read like orders. Paste them into the file your agent reads at the start of every session: <span class="term" data-term="rules-file">CLAUDE.md</span> for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. You can also download them. A rule is tagged only when a line in the file is not enough. "Hook" means the rule has no exceptions, and Anthropic's best-practices page says such a rule belongs in a hook, a script Claude Code runs itself, because a line in a rules file is only a request that the agent can miss.</p>
+    <p class="h2sub">These rules are written for your agent, not for you, which is why they read like orders. Paste them into the file your agent reads at the start of every session: <span class="term" data-term="rules-file">CLAUDE.md</span> for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. You can also download them. Anthropic's best-practices page says a rule with no exceptions belongs in a hook, a script Claude Code runs itself, because a line in a rules file is only a request that the agent can miss.</p>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
       <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
@@ -443,17 +442,15 @@ html { scroll-behavior: smooth; }
       </li>
       <li id="rule-2">
         <div class="what">
-          <p class="kind">Hook</p>
           <h3 class="t">Never say done while something is open</h3>
-          <p class="r">Never report "done" while something is open. Before you report completion, check your task's required <span class="term" data-term="check">checks</span>, open questions, uncommitted changes and unfinished background jobs, and do not change unrelated work to satisfy this. A job counts as finished only when its exit status or task state confirms that it ended, and you check separately that it succeeded. If something is still open, end with what it waits for.</p>
+          <p class="r">Never report "done" while something is open. Before you report completion, check your task's required <span class="term" data-term="check">checks</span>, open questions, uncommitted changes and unfinished background jobs, and do not change unrelated work to satisfy this. A job counts as finished only when its exit status or task state confirms that it ended, and you check separately that it succeeded. If something is still open, end with what it waits for. In Claude Code, a hook can enforce this: a <code>Stop</code> hook that exits with code 2 sends the agent back to work with the script's message.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>"Done" reads like permission to close the chat. If something is still running at that moment, nobody is watching it anymore.</p></div></div>
       </li>
       <li id="rule-3">
         <div class="what">
-          <p class="kind">Hook</p>
           <h3 class="t">Check the branch before removing its worktree</h3>
-          <p class="r">Remove a worktree from outside its folder, and only after its branch is in the default branch and the folder holds no uncommitted work: <code>git merge-base --is-ancestor &lt;branch&gt; &lt;default&gt;</code> succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, <code>git merge-tree --write-tree &lt;default&gt; &lt;branch&gt;</code> exits with 0 and prints the same id as <code>git rev-parse &lt;default&gt;^{tree}</code>, which means merging the branch now would add nothing. If anything is unclear, keep the branch and the folder. Delete the branch with <code>git branch -d</code>, and use <code>-D</code> only after that second check.</p>
+          <p class="r">Remove a worktree from outside its folder, and only after its branch is in the default branch and the folder holds no uncommitted work: <code>git merge-base --is-ancestor &lt;branch&gt; &lt;default&gt;</code> succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, <code>git merge-tree --write-tree &lt;default&gt; &lt;branch&gt;</code> exits with 0 and prints the same id as <code>git rev-parse &lt;default&gt;^{tree}</code>, which means merging the branch now would add nothing. If anything is unclear, keep the branch and the folder. Delete the branch with <code>git branch -d</code>, and use <code>-D</code> only after that second check. In Claude Code, a hook can enforce this: a script can run these checks before the agent removes the work folder.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>In short: before the agent deletes a work folder, it checks that the folder's branch is already in the default branch. The commands are for the agent. The second one is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged.</p><p>The work folder is the easiest place to finish a branch from, because everything the agent was working on is still there. Once the folder is gone, you have to look the branch up again to see what is unfinished.</p></div></div>
       </li>

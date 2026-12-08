@@ -36,7 +36,7 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    The [/measure-ui](https://jakobchristensen.com/skills/measure-ui/) skill checks a page's layout with measured element sizes and positions instead of screenshots.
 
-3. **Give helpers the cheapest model that works.** When you start a helper agent, set its model explicitly and use the cheapest model that can do the job, escalating only when it cannot. For example Haiku (small) for search and reading, Sonnet (mid-size) at medium effort for building from a clear brief, the largest model for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context.
+3. **Give helpers the cheapest model that works.** When you start a helper agent, set its model explicitly and use the cheapest model that can do the job, escalating only when it cannot. For example Haiku (small) for search and reading, Sonnet (mid-size) at medium effort for building from a clear brief, the largest model for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context. In Claude Code, the setting `CLAUDE_CODE_SUBAGENT_MODEL` sets the model a helper gets when nothing else names one.
 
    Why: A helper agent is a second agent the main one starts for a side job. Haiku, Sonnet and Opus are Claude models, from small to large. Effort is a setting for how long the model thinks before it answers. Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 11.8 % of my usage.
 
@@ -70,7 +70,7 @@ I tested this prompt in a scratch folder. The result is under Claims checked. Cl
 
 ## Habits for you (an agent cannot do these)
 
-1. **Pick the model before you start.** Pick model and effort at the start of a session. A model switch mid-session loses the cache. An effort change does not on current models (see Claims checked).
+1. **Pick the model before you start.** Pick model and effort at the start of a session. A model switch mid-session loses the cache. An effort change does not on current models (see Claims checked). In Claude Code, the setting `model` sets the model it starts with and `effortLevel` sets a default effort level.
 
    Why: The cache is the temporary copy of the context that makes re-reading cheap, until it expires (see the example at the top). A new model cannot use the old model's cache, so the whole context is written into the cache again, and a write costs more than a read. Such requests were rare in my sessions: 0.5 % of usage.
 
@@ -92,7 +92,7 @@ I tested this prompt in a scratch folder. The result is under Claims checked. Cl
 
    Why: An MCP server is a connection that gives the agent access to an external tool. On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise the description of every tool (what it does and how to call it) goes out with each request.
 
-6. **Watch the cache hit rate.** Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only).
+6. **Watch the cache hit rate.** Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only). In Claude Code, the setting `statusLine` can run a script that shows the cache hit rate live (see Check your own setup).
 
    Why: The cache hit rate is the share of the context that was read from the cache instead of written again. A low rate means you pay the higher write price too often.
 
@@ -301,7 +301,7 @@ By token type: cache reads 47.1 %, cache writes 33.7 %, output 19.2 %, input 0.0
 - The shares show where usage went, not what a rule would save. I did not measure savings: that would need the same work done twice, with and without a rule. The before and after comparison under Did the rules work? is the closest I came, and it cannot separate a rule from the other changes of those weeks.
 - The worktree rule was not measured. Whether helpers cost less than the same work without them was not measured either.
 - The shares for tool results (14 %) and images (2 %) are less exact than the other shares, because their sizes are guessed from characters and pixels.
-- The count of requests that only slept covers only sleep commands, not other ways of waiting. A hook that blocks them, which would come closest to the hook label, was not tested.
+- The count of requests that only slept covers only sleep commands, not other ways of waiting. A hook that blocks them was not tested.
 - The table of what resets the cache follows the Claude Code documentation of 6 December 2026. It was not measured, and Claude Code changes often.
 
 ### Changes to this page

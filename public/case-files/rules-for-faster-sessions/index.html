@@ -102,7 +102,6 @@
     .rules .what { grid-column: 2; min-width: 0; }
     .rules .t { font-size: 1.15rem; line-height: 1.5rem; margin: 0 0 .45rem; text-wrap: wrap; }
     .rules .r { margin: 0; color: var(--soft); }
-    .rules .kind { margin: 0 0 .3rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--learn); }
     .rules .tip { margin: .6rem 0 0; font-size: .875rem; color: var(--muted); } .rules .skill { margin: .6rem 0 0; color: var(--soft); }
     .rules .skill > b:first-child { margin-right: .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 
@@ -375,7 +374,7 @@ html { scroll-behavior: smooth; }
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
     <p class="h2sub">Paste the rules into the file your agent reads at the start of every session: <span class="term" data-term="rules-file">CLAUDE.md</span> for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. You can also download them.</p>
-    <p class="h2sub">A rule carries a small label only where a plain line is not the cheapest way to make it stick. Anthropic's best practices page says a line in this file is a request the agent usually follows, and that a rule without exceptions belongs in a hook instead: a script Claude Code itself runs at a fixed moment, so the agent cannot forget it. The same page says to delete hooks for things that are only preferences. All six rules below depend on judgment (which tests cover a change, which command counts as long, which step is routine), so I read them as one-line rules. Rule 5 is the one with a setting nearby: <code>worktree.symlinkDirectories</code> links large folders such as <code>node_modules</code> into a new worktree instead of copying them.</p>
+    <p class="h2sub">Anthropic's best practices page says a line in this file is a request the agent usually follows, and that a rule without exceptions belongs in a hook instead: a script Claude Code itself runs at a fixed moment, so the agent cannot forget it. The same page says to delete hooks for things that are only preferences. All six rules below depend on judgment (which tests cover a change, which command counts as long, which step is routine), so I wrote them as plain lines. Rule 5 is the one with a setting nearby: <code>worktree.symlinkDirectories</code> links large folders such as <code>node_modules</code> into a new worktree instead of copying them.</p>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
       <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
@@ -411,7 +410,6 @@ html { scroll-behavior: smooth; }
       </li>
       <li id="rule-5">
         <div class="what">
-          <p class="kind">Or a setting</p>
           <h3 class="t">Link node_modules into a new worktree</h3>
           <p class="r">In an npm (JavaScript) project without workspaces, create a <span class="term" data-term="worktree">worktree</span> by linking <code>node_modules</code> from the main checkout when the lockfile and the Node version match (on Windows a junction, in Claude Code the setting <code>worktree.symlinkDirectories</code>). If they do not match, or the worktree needs different dependencies, run <code>npm ci</code> inside the new worktree.</p>
         </div>

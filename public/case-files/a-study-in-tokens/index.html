@@ -168,7 +168,6 @@
     }
 
     /* Content pass 2026-12-06: rule labels, boxes, prompts */
-    .rules .kind { margin: 0 0 .3rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--learn); }
     .rules .skill > b:first-child { margin-right: .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
     .box { margin: 2.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
     .box h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
@@ -387,7 +386,7 @@ html { scroll-behavior: smooth; }
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
     <p class="h2sub">Paste the rules into the file your agent reads at the start of every session: <span class="term" data-term="rules-file">CLAUDE.md</span> for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. You can also download them.</p>
-    <p class="h2sub">A rule carries a label only when it is not a plain line. <b>Setting</b> means Claude Code can do it for you through a setting. <b>Hook</b> means a script that Claude Code runs itself, so the agent cannot forget it. A rule with no label is a sentence in the file, and that is enough. Anthropic's best-practices page says a rule that must hold every time belongs in a hook, because CLAUDE.md holds guidelines the agent may decide not to apply. I gave none of these rules the hook label, because each one leaves room for judgement.</p>
+    <p class="h2sub">Each rule is a sentence in the file, and where Claude Code can do the same through a setting, the rule says which one. Anthropic's best-practices page says a rule that must hold every time belongs in a hook, a script that Claude Code runs itself, because CLAUDE.md holds guidelines the agent may decide not to apply. I did not turn any of these rules into a hook, because each one leaves room for judgement.</p>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
       <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
@@ -410,12 +409,11 @@ html { scroll-behavior: smooth; }
       </li>
       <li id="rule-3">
         <div class="what">
-          <p class="kind">Setting</p>
           <h3 class="t">Give helpers the cheapest model that works</h3>
-          <p class="r">When you start a <span class="term" data-term="helper-agent">helper agent</span>, set its model explicitly and use the cheapest model that can do the job, escalating only when it cannot. For example Haiku (small) for search and reading, Sonnet (mid-size) at medium <span class="term" data-term="effort">effort</span> for building from a clear brief, the largest model for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context.</p>
+          <p class="r">When you start a <span class="term" data-term="helper-agent">helper agent</span>, set its model explicitly and use the cheapest model that can do the job, escalating only when it cannot. For example Haiku (small) for search and reading, Sonnet (mid-size) at medium <span class="term" data-term="effort">effort</span> for building from a clear brief, the largest model for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context. In Claude Code, the setting <code>CLAUDE_CODE_SUBAGENT_MODEL</code> sets the model a helper gets when nothing else names one.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/cheap-agents/">/cheap-agents</a> skill decides whether a helper is worth starting and picks the cheapest model that does its job.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>The setting <code>CLAUDE_CODE_SUBAGENT_MODEL</code> sets the model helpers get when nothing else names one.</p><p>Haiku, Sonnet and Opus are Claude models, from small to large. Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 11.8 % of my usage.</p><p class="eff">The Opus share of helper requests fell from 20 % to 6 %, but the interval includes zero, so no difference could be shown (see Did the rules work?).</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>Haiku, Sonnet and Opus are Claude models, from small to large. Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 11.8 % of my usage.</p><p class="eff">The Opus share of helper requests fell from 20 % to 6 %, but the interval includes zero, so no difference could be shown (see Did the rules work?).</p></div></div>
       </li>
       <li id="rule-4">
         <div class="what">
@@ -446,15 +444,13 @@ html { scroll-behavior: smooth; }
     </section>
 
     <h2>Habits for you (an agent cannot do these)</h2>
-    <p class="h2sub">Only the two habits you can switch on with a setting carry a label.</p>
     <ol class="rules" id="habits">
       <li id="habit-1">
         <div class="what">
-          <p class="kind">Setting</p>
           <h3 class="t">Pick the model before you start</h3>
-          <p class="r">Pick model and effort at the start of a session. A model switch mid-session loses the <span class="term" data-term="cache">cache</span>. An effort change does not on current models (see Claims checked).</p>
+          <p class="r">Pick model and effort at the start of a session. A model switch mid-session loses the <span class="term" data-term="cache">cache</span>. An effort change does not on current models (see Claims checked). In Claude Code, the setting <code>model</code> sets the model it starts with and <code>effortLevel</code> sets a default effort level.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>The setting <code>model</code> sets the model Claude Code starts with, and <code>effortLevel</code> sets a default effort level.</p><p>A new model cannot use the old model's cache, so the whole context is written into the cache again, and a write costs more than a read. Such requests were rare in my sessions: 0.5 % of usage.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>A new model cannot use the old model's cache, so the whole context is written into the cache again, and a write costs more than a read. Such requests were rare in my sessions: 0.5 % of usage.</p></div></div>
       </li>
       <li id="habit-2">
         <div class="what">
@@ -487,11 +483,10 @@ html { scroll-behavior: smooth; }
       </li>
       <li id="habit-6">
         <div class="what">
-          <p class="kind">Setting</p>
           <h3 class="t">Watch the cache hit rate</h3>
-          <p class="r">Check the <span class="term" data-term="cache-hit-rate">cache hit rate</span> with /usage (Claude Code v2.1.251 or later, main conversation only).</p>
+          <p class="r">Check the <span class="term" data-term="cache-hit-rate">cache hit rate</span> with /usage (Claude Code v2.1.251 or later, main conversation only). In Claude Code, the setting <code>statusLine</code> can run a script that shows the cache hit rate live (see Check your own setup).</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-11">Why</button><div class="why-body" id="why-11" hidden><p>A status line script can show the cache hit rate live (see Check your own setup).</p><p>A low rate means you pay the higher write price too often.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-11">Why</button><div class="why-body" id="why-11" hidden><p>A low rate means you pay the higher write price too often.</p></div></div>
       </li>
     </ol>
     <p>Keeping always-loaded rule files short, and how to do it without losing a rule, is the subject of <a href="/case-files/write-corrections-down-once/">Case #010</a>. One detail comes from this page: a small index file points to topic files that are read only when needed, and it mentions them by path and does not <code>@import</code> them, because an imported file loads together with the file that imports it. I also trimmed my own rule file on 29 November, and the median context of a session's first request rose from 89k to 95k in the week after the trim and fell from 86k to 82k in a longer comparison, so the two windows disagree (see Did the rules work?).</p>
@@ -686,7 +681,7 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
         <li>The shares show where usage went, not what a rule would save. I did not measure savings: that would need the same work done twice, with and without a rule. The before and after comparison under Did the rules work? is the closest I came, and it cannot separate a rule from the other changes of those weeks.</li>
         <li>The worktree rule was not measured. Whether helpers cost less than the same work without them was not measured either.</li>
         <li>The shares for tool results (14 %) and images (2 %) are less exact than the other shares, because their sizes are guessed from characters and pixels.</li>
-        <li>The count of requests that only slept covers only sleep commands, not other ways of waiting. A hook that blocks them, which would come closest to the hook label, was not tested.</li>
+        <li>The count of requests that only slept covers only sleep commands, not other ways of waiting. A hook that blocks them was not tested.</li>
         <li>The table of what resets the cache follows the Claude Code documentation of 6 December 2026. It was not measured, and Claude Code changes often.</li>
       </ul>
 

@@ -35,13 +35,13 @@ The skills linked at the top are ready-made instruction files (a skill is a file
 
 Paste the rules into the file your agent reads at every start: CLAUDE.md for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. You can also download them.
 
-1. **Stop your dev servers after the merge.** After a branch is merged, stop the dev servers that its worktree started, and no others.
+1. **Stop your dev servers after the merge.** After a branch is merged, stop the dev servers that its worktree started, and no others. In Claude Code, a hook can enforce this: it runs a script after every merge that stops those dev servers.
 
    Why: A worktree is a second folder for the same project, on its own branch. Parallel sessions usually get one each. A dev server is a node.exe process (node.exe is the Windows program that runs JavaScript outside a browser), and it keeps its memory until someone stops it, even after the branch it served is merged.
 
    The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
 
-2. **Clean up leftovers at the start.** At the start of a session, check running dev servers and headless browsers for paths that point to a worktree folder that no longer exists, and stop only those.
+2. **Clean up leftovers at the start.** At the start of a session, check running dev servers and headless browsers for paths that point to a worktree folder that no longer exists, and stop only those. In Claude Code, a hook can enforce this: it runs a script when a session starts that does the cleanup.
 
    Why: A server whose folder is gone has nothing left to serve but still holds its memory, so stopping it disturbs no other session.
 
@@ -59,13 +59,13 @@ Paste the rules into the file your agent reads at every start: CLAUDE.md for Cla
 
    The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
 
-5. **Run tests in few, separate processes.** Run tests in separate processes (forks, Vitest's default) rather than threads, with only a few workers. Run tests that need no browser page (DOM) without a DOM environment.
+5. **Run tests in few, separate processes.** Run tests in separate processes (forks, Vitest's default) rather than threads, with only a few workers. Run tests that need no browser page (DOM) without a DOM environment. In Vitest, the setting `pool` chooses between forks and threads.
 
    Why: A test that never touches a page does not need a simulated one. Fewer workers means fewer processes holding memory at once.
 
    The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
 
-6. **One integration at a time.** Allow one integration at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when that process no longer exists.
+6. **One integration at a time.** Allow one integration at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when that process no longer exists. In Claude Code, a hook can enforce this: it puts the lock into the integration script, so a second integration waits until the first has finished.
 
    Why: A lock makes a second integration wait until the first has finished. A full check starts many processes at once, and two checks running at the same time need the memory for both.
 
