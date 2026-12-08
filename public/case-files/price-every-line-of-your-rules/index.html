@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4 Rules + 2 Habits to price every line of your rules and hooks | Jakob Christensen</title>
+  <meta name="description" content="What extra rules text costs per task, measured in a small experiment, and what my own hooks wrote into my sessions: a calculator, the numbers per hook event and four rules for deciding where each line should live.">
+  <link rel="canonical" href="https://jakobchristensen.com/case-files/price-every-line-of-your-rules/">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#121110">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jakobchristensen.com/case-files/price-every-line-of-your-rules/">
+  <meta property="og:title" content="4 Rules + 2 Habits to price every line of your rules and hooks">
+  <meta property="og:description" content="What extra rules text costs per task, measured in a small experiment, and what my own hooks wrote into my sessions: a calculator, the numbers per hook event and four rules for deciding where each line should live.">
+  <meta property="og:image" content="https://jakobchristensen.com/og/case-price-every-line-of-your-rules-dcabcbab.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="4 Rules + 2 Habits to price every line of your rules and hooks">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://jakobchristensen.com/og/case-price-every-line-of-your-rules-dcabcbab.png">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"4 Rules + 2 Habits to price every line of your rules and hooks","description":"What extra rules text costs per task, measured in a small experiment, and what my own hooks wrote into my sessions: a calculator, the numbers per hook event and four rules for deciding where each line should live.","datePublished":"2026-12-08","dateModified":"2026-12-08","url":"https://jakobchristensen.com/case-files/price-every-line-of-your-rules/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <style>
+    :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --soft:#d3cfca; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --learn:#a7b95a; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin:0; background:var(--bg); color:var(--fg); font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.6; }
+    main { max-width: 52rem; margin:0 auto; padding: 3rem 1rem 2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    .crumb { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: .875rem; margin:0 0 1.5rem; }
+    h1 { font-size: clamp(1.6rem, 6vw, 2rem); margin:0 0 .25rem; letter-spacing:0; word-spacing:.12em; } /* Plus Jakarta Sans has a narrow space, so the words of a bold title touched (Jakob, 2026-12-06) */
+    h2 { font-size: 1.4rem; margin: 3.25rem 0 .4rem; letter-spacing:-.01em; line-height: 1.3; }
+    h3 { font-size: 1rem; margin: 1.5rem 0 .25rem; }
+    p, li, td, th, figcaption { text-wrap: wrap; } h2, h3 { text-wrap: balance; } .formula, .formula small { text-wrap: wrap; } /* body text wraps greedily (Jakob, 2026-12-06): pretty and balance both end lines early, noOrphans() keeps the last two words together instead */ .nw { white-space: nowrap; }
+    code { font-family: var(--mono); font-size: .8rem; background: var(--surface); padding: .1rem .35rem; border-radius:.3rem; overflow-wrap: anywhere; }
+    pre { margin: 1rem 0; padding: .9rem 1rem; overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: .6rem; font-family: var(--mono); font-size: .8rem; line-height: 1.55; }
+    pre code { background: none; padding: 0; font-size: inherit; }
+    .lede { font-size: 1.2rem; line-height: 1.55; margin: 0 0 1.25rem; }
+    .h2sub { color: var(--muted); margin: 0 0 1rem; }
+    .dl { display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; margin: 1rem 0 1.5rem; }
+    .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); color: var(--fg); font: inherit; text-decoration:none; cursor: pointer; }
+    .btn:hover, .btn:focus-visible { border-color: var(--accent); }
+    .dl .btn { color: var(--accent); }
+    .dl .btn.quiet { background:transparent; color:var(--muted); font-size: .875rem; padding:.35rem .7rem; }
+    .dl .btn.quiet:hover, .dl .btn.quiet:focus-visible { color:var(--fg); border-color:var(--muted); }
+    .open li + li { margin-top: .35rem; }
+    footer { max-width:52rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size: .875rem; text-align:center; }
+    .tldr { font-size: 1rem; line-height: 1.5; margin: 0 0 1rem; }
+    .skills { font-size: .875rem; margin: 0 0 1.75rem; }
+    .byline { color:var(--muted); font-size: .875rem; margin:0 0 .25rem; } .stamp { color:var(--muted); font-size: .875rem; margin:0 0 1.25rem; } .byline .sep { margin:0 .5rem; }
+    .crumb a, .crumb a.cases { color:var(--muted); } .crumb a:hover, .crumb a:focus-visible { color:var(--accent); }
+    .casenav { margin-left:.9rem; font-family:var(--mono); font-size: .875rem; white-space:nowrap; } .casenav a, .casenav span { margin-right:.55rem; } .casenav a { color:var(--muted); } .casenav a:hover, .casenav a:focus-visible { color:var(--accent); } .casenav span { color:var(--fg); } .casenav .casename { font-family:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .875rem; font-style:italic; color:var(--soft); margin-left:-.1rem; }
+    @media (max-width: 40rem) { .casenav { display:inline-flex; flex-wrap:wrap; } .casenav .casename { order:9; flex-basis:100%; margin:.15rem 0 0; } }
+
+    /* Rule of thumb box */
+    .formula { margin: 1.25rem 0 1.5rem; padding: 1rem 1.1rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: .6rem; background: var(--surface); font-size: clamp(1.15rem, 4.5vw, 1.45rem); line-height: 1.35; color: var(--fg); font-weight: 600; }
+    .formula small { display: block; margin-top: .4rem; font-size: .875rem; font-weight: 400; color: var(--muted); }
+    .formula .label { display: block; margin-bottom: .35rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    @media (min-width: 52rem) { .formula { white-space: nowrap; } } /* desktop: main sentence on one line (Jakob, 2026-12-01); on this page the side sentence may take two lines (Jakob, 2026-12-08) */
+
+    /* Lead picture and number tiles */
+    .figbox { margin: 1.5rem 0 0; padding: 1.1rem 1.2rem 1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+    .figt { font-weight: 700; margin: 0 0 .7rem; }
+    .figt + .figs { margin-top: -.5rem; }
+    .figs { color: var(--muted); font-size: .875rem; margin: 0 0 .8rem; }
+    .cap, .fine { color: var(--muted); font-size: .875rem; margin: .7rem 0 0; }
+    .row { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: .7rem; font-size: .875rem; color: var(--muted); margin: .35rem 0; }
+    .track { display: flex; align-items: center; gap: .5rem; height: 1.1rem; min-width: 0; }
+    .track i { display: block; height: 100%; flex: none; }
+    .track .old { background: var(--muted); opacity: .5; border-radius: .2rem 0 0 .2rem; }
+    .track .new { background: var(--learn); border-radius: .2rem; }
+    .track .old + .new { border-radius: 0 .2rem .2rem 0; }
+    .track b { color: var(--fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .bar { display: flex; height: 1.6rem; border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; margin: .4rem 0 .5rem; }
+    .bar span { display: block; height: 100%; }
+    .s1 { background: var(--learn); } .s2 { background: var(--fg); } .s3 { background: var(--muted); }
+    .figs { margin: -.3rem 0 .7rem; font-size: .875rem; color: var(--muted); }
+    .pj-g { margin: 1rem 0 .3rem; font-size: .8125rem; font-weight: 700; letter-spacing: .04em; color: var(--soft); }
+    .pj-row { display: grid; grid-template-columns: 17rem minmax(0,1fr); gap: .2rem .8rem; align-items: center; margin: .25rem 0; }
+    .pj-l { margin: 0; font-size: .875rem; }
+    .pj-t { position: relative; height: 1.3rem; border-left: 1px solid var(--border); }
+    .pj-t span { position: absolute; left: 0; top: .2rem; bottom: .2rem; background: var(--learn); border-radius: 0 .2rem .2rem 0; }
+    .pj-v { position: absolute; top: 50%; transform: translateY(-50%); right: .2rem; font-size: .8125rem; color: var(--learn); font-variant-numeric: tabular-nums; }
+    @media (max-width: 640px) { .pj-row { grid-template-columns: minmax(0,1fr); } .pj-t { height: 1.2rem; } }
+    .be-lab { display: block; margin: 0 0 .5rem; }
+    .be-n { color: var(--learn); font-variant-numeric: tabular-nums; }
+    .be-sl { position: relative; padding-bottom: 2.1rem; }
+    .be-sl input { width: 100%; margin: 0; accent-color: var(--learn); height: 1.4rem; cursor: pointer; }
+    .be-tick { position: absolute; top: 1.5rem; left: calc((100% - 16px) * var(--x) + 8px); width: 0; font-size: .75rem; color: var(--muted); white-space: nowrap; }
+    .be-tick i { position: absolute; left: -1px; top: -.35rem; height: .5rem; border-left: 2px solid var(--learn); }
+    .be-tick em { position: absolute; left: 0; top: .2rem; transform: translateX(-50%); font-style: normal; }
+    .be-bl { margin: .6rem 0 0; }
+    .be-bar span { transition: width .25s ease; }
+    .be-out { margin: .3rem 0 0; font-weight: 600; }
+    @media (prefers-reduced-motion: reduce) { .be-bar span { transition: none; } }
+    .legend { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .875rem; color: var(--soft); }
+    .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: .15rem; margin-right: .4rem; vertical-align: -.05rem; border: 1px solid var(--border); }
+    .sw.s0 { background: var(--bg); }
+    .tiles { list-style: none; display: grid; grid-template-columns: 1fr; gap: .75rem; margin: .75rem 0 0; padding: 0; }
+    @media (min-width: 40rem) { .tiles { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); } }
+    .tiles li { border: 1px solid var(--border); border-radius: .6rem; padding: .9rem 1rem 1rem; }
+    .tiles b { display: block; font-size: 2.2rem; line-height: 1.1; letter-spacing: -.02em; color: var(--learn); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .tiles span { display: block; margin-top: .4rem; font-size: .875rem; color: var(--soft); }
+    .fixes { display: grid; grid-template-columns: 1fr; gap: .75rem; margin: 0; }
+    @media (min-width: 40rem) { .fixes { grid-template-columns: 1fr 1fr; } }
+    .fix { border: 1px solid var(--border); border-radius: .6rem; padding: .8rem 1rem .9rem; background: var(--bg); }
+    .fix h3 { margin: 0 0 .3rem; font-size: 1.15rem; text-wrap: wrap; }
+    .fix h3 .n { color: var(--accent); font-family: var(--mono); margin-right: .5rem; }
+    .fix p { margin: 0 0 .4rem; font-size: .875rem; color: var(--soft); }
+    .fix .ask { color: var(--fg); font-weight: 600; font-size: 1rem; }
+    .fix .skill { color: var(--muted); font-size: .875rem; margin: .5rem 0 0; }
+    .chart{position:relative;margin:.8rem 0 .3rem;padding:1.4rem 0 0 0;border-bottom:1px solid var(--border)}.chart .bars{display:flex;align-items:flex-end;gap:2px;height:9rem;border-left:1px solid var(--border)}.chart .bars i{flex:1;background:var(--muted);opacity:.75;border-radius:2px 2px 0 0;min-width:2px}.chart .bars i.mark{background:var(--learn);opacity:1}.chart .ymax{position:absolute;top:.2rem;left:.3rem;font-size: .75rem;color:var(--muted)}.chart .vline{position:absolute;top:1.4rem;bottom:0;border-left:1px dashed var(--learn);opacity:.6}.chart .vlab{position:absolute;top:0;transform:translateX(.4rem);font-size: .75rem;color:var(--learn);white-space:nowrap}.xax{display:flex;justify-content:space-between;font-size: .75rem;color:var(--muted);margin:.3rem 0 0}@media(max-width:34rem){.chart .vlab{transform:translateX(-100%);margin-left:-.4rem}}
+
+    /* Rule cards: number, the rule, and its reason beside it (below it on narrow screens) */
+    .rules { list-style: none; margin: 0; padding: 0; counter-reset: r; }
+    .rules > li { counter-increment: r; display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: .8rem; padding: 1.5rem 0; border-top: 1px solid var(--border); }
+    .rules > li::before { content: counter(r, decimal-leading-zero); font-family: var(--mono); font-weight: 700; color: var(--accent); line-height: 1.5rem; padding-top: .05rem; }
+    .rules .what { grid-column: 2; min-width: 0; }
+    .rules .t { font-size: 1.15rem; line-height: 1.5rem; margin: 0 0 .45rem; text-wrap: wrap; }
+    .rules .r { margin: 0; color: var(--soft); }
+    .rules .kind { margin: 0 0 .3rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--learn); }
+    .rules .tip { margin: .6rem 0 0; font-size: .875rem; color: var(--muted); } .rules .skill { margin: .6rem 0 0; color: var(--soft); }
+
+    /* Tables and collapsed chapters */
+    .tw { overflow-x: auto; margin: .6rem 0 1rem; }
+    table { border-collapse: collapse; width: 100%; font-size: .875rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: .4rem .6rem .4rem 0; text-align: left; vertical-align: top; }
+    thead th { color: var(--muted); font-weight: 600; }
+    tbody th { font-weight: 600; width: 11rem; padding-right: 1.2rem; }
+    .wide { min-width: 30rem; }
+    .notes li + li { margin-top: .5rem; }
+    .notes { font-size: .875rem; padding-left: 1.2rem; }
+    .fig { margin: 1rem 0 1.5rem; padding: 0; }
+    .fig h3 { margin-top: 1rem; }
+    .fig h4 { font-size: .875rem; margin: 1rem 0 .25rem; }
+    .more { margin: 3.25rem 0 0; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    /* Collapsed chapters form one list: a line above and below, one shared line between neighbours, no gaps. */
+    details:not(.terms) { margin: 1.5rem 0 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .more + details:not(.terms) { margin-top: .6rem; }
+    details:not(.terms) + details:not(.terms) { margin-top: 0; border-top: 0; }
+    details:not(.terms):has(+ .others) { border-bottom: 0; }
+    summary { cursor: pointer; font-weight: 600; font-size: 1.15rem; padding: .8rem 0; }
+    .terms { font-size:.875rem; border:1px solid var(--border); border-radius:.6rem; margin:.75rem 0 0; padding:0 1rem; } .terms summary { font-size: 1rem; padding:.6rem 0; } .tgrid { display:grid; grid-template-columns:1fr 1fr; gap:.6rem 1.5rem; margin:0 0 .9rem; } .tgrid dt { font-weight:600; } .tgrid dd { margin:0; opacity:.85; } @media(max-width:40rem){ .tgrid { grid-template-columns:1fr; } }
+    .others { margin:3rem 0 0; padding-top:0; } .others h2 { margin:0 0 .6rem; font-size: .75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); } .others ul { list-style:none; margin:0; padding:0; } .others li { display:flex; flex-wrap:wrap; gap:.1rem 1.5rem; align-items:baseline; padding:.45rem 0; } .others a { font-family:var(--mono); font-weight:700; color:var(--fg); } .others a:hover, .others a:focus-visible { color:var(--accent); } .others .cs { color:var(--muted); font-size: .875rem; }
+    /* Touch: every link and button has a 44 px tap area; inline links grow without changing the line height. */
+    @media (pointer: coarse) {
+      .btn { min-height: 44px; }
+      .crumb a, .casenav a, .others a, footer a { display: inline-block; padding-block: .75rem; margin-block: -.75rem; }
+      .casenav a, .crumb a.cases { padding-inline: .5rem; margin-inline: -.5rem .05rem; }
+    }
+
+    /* Reader form pass 2026-12-06: fonts of the start page, shorter lines, rules list, number-first rule cards */
+    @font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "Figtree"; font-style: normal; font-weight: 300 900; font-display: swap; src: url("/fonts/figtree-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    h1, h2 { font-family: "Plus Jakarta Sans", "Figtree", system-ui, sans-serif; }
+    main > p:not(.crumb):not(.formula):not(.more):not(.dl), .rules .what, .rules .why, details > p, details > ul, details > ol { max-width: none; }
+    .glance { margin: 1.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+    .glance .gl { margin: 0 0 .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .glance .gl + ol { margin-top: 0; } .glance ol + .gl { margin-top: 1rem; }
+    .glance ol { list-style: none; margin: 0; padding: 0; counter-reset: g; column-gap: 2rem; }
+    @media (min-width: 40rem) { .glance ol { columns: 2; } }
+    .glance li { counter-increment: g; break-inside: avoid; padding: .2rem 0; line-height: 1.4; }
+    .glance li::before { content: counter(g, decimal-leading-zero); font-family: var(--mono); font-weight: 700; font-size: .875rem; color: var(--accent); margin-right: .6rem; }
+    .glance a { color: var(--fg); } .glance a:hover, .glance a:focus-visible { color: var(--accent); }
+    .rules > li { scroll-margin-top: 1rem; }
+    .rules .why { grid-column: 2; margin: .9rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--learn); font-size: .875rem; color: var(--muted); }
+    .rules .why p { margin: 0; }
+    .rules .why .lab { display: flex; align-items: baseline; gap: .5rem; width: 100%; margin: 0; padding: 0; border: 0; background: none; font: inherit; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-align: left; color: var(--learn); cursor: var(--cursor-pointer, pointer); }
+    .rules .why .lab::after { content: ""; flex: none; width: .4rem; height: .4rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.15rem) rotate(45deg); transition: transform 250ms ease; }
+    .rules .why .lab[aria-expanded="true"]::after { transform: translateY(.05rem) rotate(-135deg); }
+    .rules .why .lab[aria-expanded="true"] { margin-bottom: .2rem; }
+    .rules .why .lab:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+    .rules .why .why-body:not([hidden]) { animation: why-in 250ms ease; }
+    .rules .why.is-closing .why-body { animation: none; }
+    @keyframes why-in { from { opacity: 0; transform: translateY(-4px); } }
+    @media (prefers-reduced-motion: reduce) { .rules .why .why-body, .rules .why .lab::after { animation: none; transition: none; } }
+    .rules .why .eff { margin-top: .5rem; font-size: .8125rem; color: var(--learn); }
+    .box { margin: 2.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+    .box h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
+    .box p, .box ul { max-width: none; margin: .5rem 0 0; }
+    .box ul { padding-left: 1.2rem; } .box li + li { margin-top: .4rem; }
+    .box pre { white-space: pre-wrap; margin: .75rem 0 .25rem; font-size: .875rem; background: var(--bg); }
+    .box .fine { margin: .5rem 0 0; }
+    .changelog { margin: 3rem 0 0; font-size: .875rem; color: var(--muted); max-width: none; }
+    .changelog span + span::before { content: "·"; margin: 0 .6rem; }
+    @media (min-width: 52rem) {
+      .rules > li { grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: 1.1rem; }
+      .rules .what { grid-row: 1; }
+      .rules .why { grid-column: 2 / -1; grid-row: 2; }
+      .rules .what { grid-column: 2 / -1; }
+    }
+  </style>
+<!--site-nav-css:start-->
+  <style>
+ .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
+.layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 26rem))) minmax(0, 1fr); align-items: start; }
+.layout-nav > * { min-width: 0; grid-column: 2; }
+.layout-nav > main, .layout-nav > footer { max-width: none; margin-left: 0; margin-right: 0; }
+:root { --border-strong: #423e3b; --f-names: ui-monospace, "Cascadia Mono", Consolas, monospace; --f-body: system-ui, -apple-system, "Segoe UI", sans-serif; }
+@media (max-width: 60rem) { .layout-nav { grid-template-columns: minmax(0, 1fr); } .layout-nav > * { grid-column: 1; } .layout-nav > main, .layout-nav > footer { padding-left: 0; padding-right: 0; } }
+@media (max-width: 30rem) { .shell { padding-inline: 0.75rem; } }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+<!--site-nav-css:end-->
+<!--cb:head:start-->
+<script>try{window.__classic=localStorage.getItem("sh-view")!=="sherlock"}catch(e){window.__classic=true}if(window.__classic)document.documentElement.setAttribute("data-view","classic");else{document.documentElement.removeAttribute("data-theme");document.write("<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link href=\"https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap\" rel=\"stylesheet\">")}</script><style id="sk">    @keyframes group-in { from { opacity: 0; transform: translateY(-4px); } }
+    .download { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.62rem 0.3rem 0.5rem; border: 1px solid transparent; border-radius: 999px; color: var(--muted); line-height: 1; text-decoration: none; transition: color 0.15s, border-color 0.15s, background-color 0.15s; }
+    .download svg { flex: none; width: 0.95rem; height: 0.95rem; }
+    .download .ext { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; }
+    .download:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .kits { margin: -0.6rem 0 0; padding: 1.445rem 0 0.605rem; border-top: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+  .kits-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0 1.1rem; }
+  .kits-head { cursor: pointer; -webkit-user-select: none; user-select: none; }
+  .kits-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+  .kits-head:hover .skill-group { color: var(--accent); }
+  .kits:not(.is-collapsed) .group-sign::before, .kits:not(.is-collapsed) .group-sign::after { transform: rotate(180deg); }
+  .kits.is-collapsed .kits-head { margin-bottom: 0; }
+  .kits.is-collapsed .kits-body { display: none; }
+  .kit-track { display: flex; flex-wrap: wrap; gap: 0.45rem 0; align-items: center; }
+  .kit-step { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.75rem 0.4rem 0.55rem; border: 1px solid var(--border-strong); border-radius: 999px; background: transparent; color: var(--fg); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: border-color 0.15s, color 0.15s, background-color 0.15s; }
+  .kit-step + .kit-step { margin-left: 1.35rem; position: relative; }
+  .kit-step + .kit-step::before { content: ""; position: absolute; left: -1.2rem; top: 50%; width: 1.05rem; height: 1px; background: var(--border-strong); }
+  .kit-icon svg { width: 1.15rem; height: 1.15rem; display: block; color: var(--accent); }
+  .kit-step:hover { border-color: var(--accent); color: var(--accent); }
+  .kit-step[aria-expanded="true"] { border-color: var(--accent); background: var(--accent-tint); color: var(--accent); }
+  @media (max-width: 40rem) { .kit-track { gap: 0.45rem; } .kit-step + .kit-step { margin-left: 0; } .kit-step + .kit-step::before { display: none; } }
+  .kit-panel { margin-top: 0.8rem; padding: 0.9rem 1rem 1rem; border: 1px solid var(--border); border-radius: 0.8rem; background: var(--hover); animation: group-in 0.25s ease; }
+  .kit-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+  .kit-intro { margin: 0 0 0.9rem; font-size: 0.95rem; color: var(--muted, #c3b296); text-wrap: wrap; }
+  .kit-when { margin: 0; flex: 1 1 18rem; font-size: 1rem; color: var(--fg); text-wrap: wrap; }
+  .kit-crews { margin: 0.35rem 0 0.7rem; font-size: 0.8rem; color: var(--muted); }
+  .kit-members { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+  .kit-member { display: inline-flex; align-items: baseline; gap: 0.5rem; padding: 0.3rem 0.65rem; border: 1px solid var(--border-strong); border-radius: 0.5rem; background: transparent; color: var(--fg); font: inherit; cursor: pointer; }
+  .kit-member:hover { border-color: var(--accent); }
+  .km-name { font-family: var(--f-names); font-size: 0.9rem; }
+  .download.pack-dl { border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: color-mix(in srgb, var(--accent) 3%, transparent); color: var(--accent); }
+  .download.pack-dl:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+  .kit-chip-flash { animation: chip-flash 1.4s ease; }
+  .kit-trail { position: fixed; left: 50%; bottom: 1.25rem; z-index: 30; display: flex; align-items: center; gap: .85rem; max-width: calc(100vw - 1.5rem); padding: .5rem .5rem .5rem 1rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface); color: var(--fg); box-shadow: var(--rest); font-size: .9rem; opacity: 0; transform: translate(-50%, .75rem); pointer-events: none; transition: opacity .35s ease, transform .35s ease; }
+  .kit-trail.is-on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .kit-trail .where { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kit-trail .where b { color: var(--fg); font-weight: 600; }
+  .kit-trail button { flex: none; display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .85rem; border: 1px solid var(--accent-soft); border-radius: 999px; background: var(--accent-tint); color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; transition: background .2s ease; }
+  .kit-trail button:hover, .kit-trail button:focus-visible { background: var(--accent-soft); color: var(--fg); outline: none; }
+  @media (prefers-reduced-motion: reduce) { .kit-trail, .skills details { transition: none; } .kit-chip-flash { animation: none; } }
+  .kit-member .crew-pill { margin: 0 0 0 0.5rem; }
+  :root .kit-track { counter-reset: kit; }
+  :root .kit-step { counter-increment: kit; gap: 0.5rem; padding: 0.25rem 0; border: 0; border-radius: 0.4rem; background: none; font-size: 0.875rem; }
+  :root .kit-icon svg { display: none; }
+  :root .kit-icon { display: inline-grid; place-items: center; flex: none; width: 1.45rem; height: 1.45rem; border: 1px solid var(--border-strong); border-radius: 50%; font-family: var(--f-names); font-size: 0.75rem; font-weight: 500; color: var(--muted); transition: color 0.15s, border-color 0.15s, background-color 0.15s; }
+  :root .kit-icon::before { content: counter(kit); }
+  :root .kit-step:hover .kit-icon { border-color: var(--accent); color: var(--accent); }
+  :root .kit-step[aria-expanded="true"] { background: none; }
+  :root .kit-step[aria-expanded="true"] .kit-icon { border-color: var(--accent); background: var(--accent); color: var(--surface); }
+  .kit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0; }
+  .kit-row .kit-track-extra { margin-left: 0.8rem; padding-left: 0.8rem; border-left: 1px solid var(--border-strong); }
+  .kit-row .kit-track-extra.is-wrapped { margin-left: 0; padding-left: 0; border-left: 0; }
+  :root .kit-track-extra .kit-icon::before { content: "3D"; font-size: 0.55rem; letter-spacing: 0; }
+  .shell { padding-top: 3.4rem; }
+  .view-toggle { right: 1rem; }
+/* Casebook view (Jakob, 2026-12-07: variant A). Source: tools/casebook.mjs reads this file. Applied only in the Sherlock view; the Classic view switches this style sheet off. */
+  /* ===== Mockup part 3: content 3/4, side section 1/4, no right navigation ===== */
+  :root { --frame: 83rem; }
+  .shell { max-width: 83rem; }
+  .layout-nav { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); column-gap: 1.5rem; align-items: start; }
+  .layout-nav > * { min-width: 0; }
+  .layout-nav > :not(.side) { grid-column: 1; }
+  .layout-nav > .side { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+  .layout-nav > main.page-card, .layout-nav > footer { max-width: none; margin-left: 0; margin-right: 0; }
+  @media (max-width: 60rem) {
+    .layout-nav { grid-template-columns: minmax(0, 1fr); }
+    .layout-nav > .side { grid-column: 1; grid-row: auto; margin-top: 1.5rem; }
+  }
+  .theme-toggle { display: none; }
+  .side { min-width: 0; }
+  .side .kits-head { display: none; }
+  .side .kits.is-collapsed .kits-body { display: block; }
+  .side .kit-track { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0.05rem; }
+  .side .kit-step { margin-left: 0 !important; width: 100%; justify-content: flex-start; text-align: left; font-size: inherit; color: inherit; font-family: inherit; }
+  .side .kit-step::before { display: none !important; }
+  .side .kit-panel { margin: 0.6rem 0 0.2rem; padding: 0.75rem 0.8rem 0.85rem; border-radius: 0.35rem; }
+  .side .kit-top { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; justify-content: flex-start; gap: 0.55rem; }
+  .side .kit-top > * { flex: none; min-height: 0; min-width: 0; max-width: 100%; }
+  .side .kit-when, .side .kit-crews { font-size: 0.85rem; line-height: 1.45; margin: 0; }
+  .side .kit-members { display: flex; flex-wrap: wrap; gap: 0.3rem; padding: 0; margin: 0.5rem 0 0; list-style: none; }
+  .side ul.skills { list-style: none; margin: 0; padding: 0; }
+  .side .case-link { display: block; padding: 0.45rem 0; text-decoration: none; color: inherit; }
+  .side .case-link h4 { margin: 0; font-size: 1rem; line-height: 1.25; font-weight: 400; font-family: inherit; letter-spacing: 0; color: inherit; overflow-wrap: anywhere; white-space: normal; }
+  .side .kits-body { border: 0; padding: 0; margin: 0; }
+  .side .case-no { display: block; font-size: 0.75rem; letter-spacing: 0.06em; margin-bottom: 0.1rem; }
+  .side .case-link .skill-sum { display: block; margin-top: 0.2rem; font-size: 0.82rem; line-height: 1.35; }
+  .side .pgrid { display: block; list-style: none; margin: 0; padding: 0; }
+  .side .pgrid li + li { margin-top: 0.1rem; }
+  .side .pgrid .card { display: block; background: none; border: 0; box-shadow: none; padding: 0.4rem 0; border-radius: 0; color: inherit; transform: none; }
+  .side .pgrid .card::before, .side .pgrid .card::after { display: none; }
+  .side .pgrid .desc { display: none; }
+  .side .pgrid .card-head { gap: 0.1rem; align-items: flex-start; }
+  .side .pgrid .card h2 { margin: 0; font-size: 1rem; line-height: 1.25; font-weight: 400; letter-spacing: 0; font-family: inherit; color: inherit; text-align: left; }
+  /* project address: left aligned, breaks only after a slash (the <wbr> in the markup), never inside a word */
+  .side .pgrid .card-head .link, .side .pgrid .card-head .coming { display: block; padding: 0; border: 0; background: none; font-size: 0.78rem; border-radius: 0; text-align: left; overflow-wrap: normal; word-break: normal; }
+  .side .pgrid .card-head .link::after { display: none; }
+  /* current entry */
+  .side .is-here, .side .kit-step[data-here] .kit-name { color: var(--accent); }
+  .side .kit-step[data-here] .kit-name::after { content: " \25CF"; font-size: 0.6em; vertical-align: 0.15em; }
+  .side .case-link.is-here h4::after { content: " \25CF"; font-size: 0.6em; vertical-align: 0.15em; }
+  .side .kit-member.is-here { border-color: var(--accent); color: var(--accent); }
+  /* whole site: the page card */
+  main.page-card { padding: 2.2rem 2.2rem 2.4rem; }
+  @media (max-width: 40rem) { main.page-card, .card-main { padding: 1.4rem 1.1rem; } }
+  main.page-card h1, main.page-card h2, main.page-card h3 { font-family: var(--f-display); }
+  main.page-card .crumb { font-family: var(--f-body); }
+  main.page-card code, main.page-card pre, .install-cmd { font-family: var(--f-mono); }
+  body { font-family: var(--f-body); }
+  :root:not([data-theme="light"]) {
+    --bg: #150f09; --surface: #261b11; --surface-2: #2b1f14; --fg: #eadfc8; --soft: #d9cdb4; --muted: #b3a183; --border: #3d2c1a; --border-strong: #5a4129;
+    --accent: #dcb569; --accent-soft: rgba(220, 181, 105, 0.5); --accent-tint: rgba(220, 181, 105, 0.1); --hover: rgba(255, 235, 200, 0.045);
+    --f-display: "IM Fell English SC", Georgia, serif; --f-body: "IM Fell English", Georgia, serif; --f-names: "IM Fell English", Georgia, serif; --f-mono: ui-monospace, "Cascadia Mono", Consolas, monospace; --mono: var(--f-mono);
+    --w-display: 400; --w-title: 400; --w-names: 400; --ls-display: 0.03em; --ls-title: 0.02em; --sub-style: italic; --sub-weight: 400;
+  }
+  :root:not([data-theme="light"]) body { background: radial-gradient(120% 60% at 50% -10%, rgba(255, 190, 100, 0.10), transparent 60%), radial-gradient(90% 60% at 100% 100%, rgba(0, 0, 0, 0.5), transparent 70%), #150f09; font-size: 1.06rem; }
+  header h1 { color: #e8c883; font-size: clamp(2.3rem, 7.5vw, 3.6rem); }
+  header .subtitle { color: #b9a47f; }
+  .card-main, main.page-card { background: radial-gradient(140% 40% at 50% -6%, rgba(255, 196, 110, 0.09), transparent 62%), linear-gradient(180deg, #251a10, #1d140b); border: 1px solid #4d331c; border-radius: 0.45rem;
+    box-shadow: inset 0 0 0 5px #1d140b, inset 0 0 0 6px rgba(218, 174, 70, 0.38), inset 0 0 0 9px #1d140b, inset 0 0 0 10px rgba(218, 174, 70, 0.16), 0 12px 28px -8px rgba(0, 0, 0, 0.7); }
+  .card-main { --pad: 2.2rem; }
+  main.page-card { padding: 2.6rem 2.6rem 2.6rem; }
+  .skill-group, .card.card-main h2 { color: #e0be78; }
+  main.page-card h1, main.page-card h2 { color: #e8c883; font-weight: 400; }
+  main.page-card h2 { border-bottom: 1px solid rgba(218, 174, 70, 0.25); padding-bottom: 0.2rem; }
+  .group-head, main.page-card .more-skills { border-top-color: rgba(218, 174, 70, 0.25); }
+  .install { font-family: var(--f-body); }
+  .btn, .copy-btn { border-color: #5a4129; }
+  /* side */
+  .side-a { padding: 1.5rem 1.2rem 1.4rem; border-radius: 0.45rem; color: #eadfc8; font-size: 1.02rem;
+    background: radial-gradient(140% 45% at 50% -8%, rgba(255, 196, 110, 0.13), transparent 62%), radial-gradient(90% 70% at 100% 100%, rgba(0, 0, 0, 0.35), transparent 70%), linear-gradient(180deg, #33231a, #261a10);
+    border: 1px solid #5a3a1e;
+    box-shadow: inset 0 0 0 5px #261a10, inset 0 0 0 6px rgba(218, 174, 70, 0.38), inset 0 0 0 9px #261a10, inset 0 0 0 10px rgba(218, 174, 70, 0.16), 0 12px 28px -8px rgba(0, 0, 0, 0.7); }
+  .side-a .side-sec + .side-sec { margin-top: 1rem; }
+  .side-a .side-sec + .side-sec::before { content: "\2766"; display: block; text-align: center; color: #b98f45; font-size: 1.1rem; margin-bottom: 0.7rem; }
+  .side-a .side-h { font-family: "IM Fell English SC", Georgia, serif; font-weight: 400; text-align: center; color: #dcb569; font-size: 1.3rem; letter-spacing: 0.05em; margin: 0 0 0.55rem; }
+  .side-a .kit-icon { border-color: #6b4d2c; color: #c9a466; font-family: "IM Fell English", Georgia, serif; font-size: 0.85rem; }
+  .side-a .kit-step:hover, .side-a .case-link:hover, .side-a a.card:hover h2 { color: #f0c873; }
+  .side-a .kit-step[aria-expanded="true"] { color: #f0c873; }
+  .side-a .kit-step[aria-expanded="true"] .kit-icon { background: #dcb569; border-color: #dcb569; color: #261a10; }
+  .side-a .kit-panel { background: rgba(0, 0, 0, 0.22); border-color: #4d331c; }
+  .side-a .kit-when, .side-a .kit-crews { color: #c3b296; font-style: italic; }
+  .side-a .case-no { color: #c39a55; font-family: "IM Fell English SC", Georgia, serif; font-size: 0.85rem; }
+  .side-a .skill-sum, .side-a .pgrid .link, .side-a .pgrid .coming { color: #ad9a7e; font-style: italic; font-size: 0.88rem; }
+  .side-a .kit-member { font-family: var(--f-body); }
+</style><script>if(window.__classic)document.getElementById("sk").media="not all"</script><style>
+  body { position: relative; }
+  .view-toggle { position: absolute; top: 0.9rem; right: 4rem; z-index: 20; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 1px solid transparent; border-radius: 999px; background: transparent; color: #a29d98; cursor: pointer; }
+  .view-toggle:hover, .view-toggle:focus-visible { color: #daae46; border-color: #423e3b; background: rgba(255, 255, 255, 0.045); }
+  .view-toggle:focus-visible { outline: 2px solid #daae46; outline-offset: 2px; }
+  .view-toggle svg { width: 1.15rem; height: 1.15rem; }
+  .view-toggle::after { content: attr(data-tip); position: absolute; top: calc(100% + 6px); right: 0; padding: 0.3rem 0.6rem; border: 1px solid #423e3b; border-radius: 0.5rem; background: #1c1a19; color: #f0eeec; font: 500 0.75rem/1.2 system-ui, sans-serif; letter-spacing: 0; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.15s; }
+  .view-toggle:hover::after, .view-toggle:focus-visible::after { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .view-toggle::after { transition: none; } }
+</style>
+<!--cb:head:end-->
+</head>
+<body><!--cb:view:start--><button class="view-toggle" type="button" aria-label="Classic view" title="Classic view" data-tip="Classic view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M14.5 4.5v15M7 9h4M7 12.5h4"/></svg></button>
+<script>(function () { var b = document.querySelector(".view-toggle"), c = !!window.__classic, t = c ? "Sherlock view" : "Classic view"; b.setAttribute("aria-label", t); b.title = t; b.dataset.tip = t; b.addEventListener("click", function () { try { localStorage.setItem("sh-view", c ? "sherlock" : "classic"); } catch (e) {} location.reload(); }); })();</script><!--cb:view:end-->
+  <!--site-nav:start--><div class="shell"><div class="layout-nav">
+  <!--site-nav:end-->
+  <main class="page-card">
+    <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><a href="/case-files/a-study-in-tokens/" title="Case #001: A Study in Tokens">#001</a><a href="/case-files/rules-for-faster-sessions/" title="Case #002: A Scandal in Slow Motion">#002</a><a href="/case-files/finish-sessions-cleanly/" title="Case #003: His Last Commit">#003</a><a href="/case-files/keep-many-sessions-stable/" title="Case #004: The Sign of the Many">#004</a><a href="/case-files/the-adventure-of-the-empty-context/" title="Case #005: The Adventure of the Empty Context">#005</a><a href="/case-files/choose-the-smaller-model-first/" title="Case #006: The Adventure of the Two Consultants">#006</a><span aria-current="page">#007</span><span class="casename">The Adventure of the Blue Carbuncle</span><a href="/case-files/run-claude-code-and-codex-side-by-side/" title="Case #008: A Case of Identity">#008</a><a href="/case-files/keep-an-agent-from-stopping-too-early/" title="Case #009: The Adventure of Silver Blaze">#009</a><a href="/case-files/write-corrections-down-once/" title="Case #010: The Adventure of the Second Stain">#010</a></span></span></p>
+    <h1>4 Rules + 2 Habits to price every line of your rules and hooks</h1>
+    <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-12-08">2026-12-08</time><span class="sep" aria-hidden="true">·</span><span class="term" data-term="my-setup">One person, Windows 10, about 40 to 100 sessions a day</span></p>
+    <p class="stamp">Measured 7 and 8 December 2026 with Claude Sonnet 5.5 in Claude Code, plus the logs of my own sessions up to 7 December</p>
+    <p class="tldr">I never asked what my rules and hooks cost, so I ran the same five bug fixes with about 20,000 extra tokens of start text: both groups solved 10 of 10 and the longer start cost 0.41 dollars more per task, which I work out to about 2.1 cents per thousand tokens. My hooks wrote 6.86 million characters of text into my sessions.</p>
+
+    <p class="lede">I keep a global rules file of about 5,400 tokens and a set of hooks, and I had never asked what they cost. Every line you always load is sent again with every request, so a line costs something each time the agent works. A <span class="term" data-term="token">token</span> costs little alone, and the sum is what I wanted to see. A hook that prints text adds to that sum without showing up in any rules file.</p>
+    <p>A proper study of rules would need many runs, so this case uses what I already had: one small experiment on the price of a longer start, and a count of what my hooks wrote into my own sessions. It gives a price per thousand tokens that you can try in a calculator, the hook numbers split by event, and a way to decide where each line should live. It does not tell you whether your rules work. <a href="/case-files/write-corrections-down-once/">Case #010</a> and <a href="/case-files/a-study-in-tokens/">Case #001</a> cover that.</p>
+    <p class="formula"><span class="label">Rule of thumb</span>Every line you always load is paid for on every request.<small>In my experiment a thousand tokens of rules text cost about 2.1 cents per task, so a line has to prevent a real mistake to earn its place.</small></p>
+
+    <nav class="glance" aria-label="The agent rules and habits at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Name the cost and the real mistake before a line goes into the rules file</a></li><li><a href="#rule-2">Turn a rule that must always hold and that a script can check into a hook</a></li><li><a href="#rule-3">Keep hook output short: silent when it passes, one sentence when it blocks</a></li><li><a href="#rule-4">Put text that only matters for some folders in a path rule, and rare procedures in a skill</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Read /context before your first prompt</a></li><li><a href="#habit-2">Count what your own hooks put into your sessions</a></li></ol></nav>
+
+    <h2>What 20,000 extra tokens cost</h2>
+    <p>I ran five bug fixes from my game project, each with hidden tests taken from the original fix, on Sonnet 5.5 in Claude Code, twice per task and start. One start was lean at 86,006 tokens, about the size of my real sessions. The other was long at 105,951 tokens, which is 19,945 more, filled with project documentation that had nothing to do with the task. Nothing else differed.</p>
+    <p>Both groups solved 10 of 10 runs. A run cost 1.63 dollars on average with the lean start and 2.04 with the long one, which is 0.41 dollars more per task (interval 0.11 to 0.67 dollars). The time hardly moved, a median of 199 against 210 seconds.</p>
+    <div class="tw"><table class="wide">
+      <thead><tr><th>Start</th><th>Tokens at the start</th><th>Runs solved</th><th>Average cost of a run</th><th>Median cost</th><th>Median time</th></tr></thead>
+      <tbody>
+        <tr><td>Lean</td><td>86,006</td><td>10 of 10</td><td>1.63 dollars</td><td>1.60 dollars</td><td>199 s</td></tr>
+        <tr><td>Long</td><td>105,951</td><td>10 of 10</td><td>2.04 dollars</td><td>2.07 dollars</td><td>210 s</td></tr>
+        <tr><td>Long minus lean</td><td>19,945</td><td></td><td>plus 0.41 dollars (interval plus 0.11 to plus 0.67)</td><td>plus 0.47 dollars</td><td>plus 11 s</td></tr>
+      </tbody>
+    </table></div>
+    <p>Four of the five tasks cost more with the long start and one cost less, so the spread is wide and two runs per cell cannot narrow it.</p>
+    <div class="tw"><table class="wide">
+      <thead><tr><th>Task</th><th>Lean, average of 2 runs</th><th>Long, average of 2 runs</th><th>Long minus lean</th><th>Requests per run</th></tr></thead>
+      <tbody>
+        <tr><td>Task 1</td><td>0.96 dollars</td><td>1.49 dollars</td><td>plus 0.53 dollars</td><td>10.5</td></tr>
+        <tr><td>Task 2</td><td>2.54 dollars</td><td>2.99 dollars</td><td>plus 0.46 dollars</td><td>20.5</td></tr>
+        <tr><td>Task 3</td><td>1.40 dollars</td><td>1.17 dollars</td><td>minus 0.23 dollars</td><td>15.2</td></tr>
+        <tr><td>Task 4</td><td>1.64 dollars</td><td>2.42 dollars</td><td>plus 0.78 dollars</td><td>25.5</td></tr>
+        <tr><td>Task 5</td><td>1.60 dollars</td><td>2.11 dollars</td><td>plus 0.51 dollars</td><td>15.0</td></tr>
+      </tbody>
+    </table></div>
+    <p>From this I get a price, and it is my own calculation: 0.41 dollars divided by the 19,945 extra tokens is about 2.1 cents per thousand tokens of rules text per task, and about 0.6 to 3.4 cents at the ends of the interval. The price list predicts less. Sonnet 5.5 costs 2 dollars per million input tokens, writing text to the <span class="term" data-term="cache">cache</span> for an hour costs twice that, and reading it back costs 0.05 times. For 19,945 tokens over the 17 requests of an average run that comes to about 0.11 dollars, or 0.6 cents per thousand tokens, which is the low end of my interval. I do not know why the measured difference is larger.</p>
+    <figure class="figbox be" id="calc">
+      <p class="figt">What a rules file costs per task and per week</p>
+      <label class="be-lab" for="rt-range">Size of the rules text: <b class="be-n" id="rt-n">5,400 tokens</b></label>
+      <div class="be-sl"><input type="range" id="rt-range" min="0" max="30000" step="100" value="5400" aria-describedby="rt-out"><span class="be-tick" style="--x:0.18"><i></i><em>my global rules file, about 5,400</em></span><span class="be-tick" style="--x:0.665"><i></i><em>the experiment, 19,945</em></span></div>
+      <label class="be-lab" for="tk-range">Tasks per week: <b class="be-n" id="tk-n">100</b></label>
+      <div class="be-sl" style="padding-bottom:.5rem"><input type="range" id="tk-range" min="1" max="500" step="1" value="100" aria-describedby="rt-out"></div>
+      <p class="be-bl" id="rt-l1">With my measured price: <b class="be-n" id="rt-c1">11.1 cents</b> per task</p>
+      <div class="bar be-bar" aria-hidden="true"><span class="s1" id="rt-b1" style="width:11%"></span></div>
+      <p class="be-bl">With the price list alone: <b class="be-n" id="rt-c2">3.0 cents</b> per task</p>
+      <div class="bar be-bar" aria-hidden="true"><span class="s3" id="rt-b2" style="width:3%"></span></div>
+      <p class="be-out" id="rt-out" aria-live="polite">At about 5,400 tokens and 100 tasks a week the rules cost about 11.10 dollars a week (interval 2.98 to 18.14, price list alone 3.03).</p>
+      <figcaption class="cap">My calculation from one experiment: cost per task = tokens of rules text / 1,000 x 2.06 cents (interval 0.55 to 3.36 cents, price list alone 0.56 cents). It assumes a task with about 17 requests like the five I ran, and that the cost grows in a straight line from 0 to 30,000 tokens, which I did not test. The dollars are API list prices as Claude Code reports them. How much of a subscription limit this uses is not measured.</figcaption>
+    </figure>
+
+    <h2>What my hooks add</h2>
+    <p>A hook is a script that Claude Code runs at fixed moments, for example when a session starts or before the agent stops. If it prints nothing it adds nothing to the conversation. If it prints text, that text goes into the context the same way a line of rules does, and a message that blocks the agent goes to the agent too. I counted what mine wrote in the session files of my own work.</p>
+    <p>The window is the 3,683 main sessions that started up to 7 December (helper agents not counted), 1,908 of them with hook text. I split the text into the part that was added as context and the part in blocking messages, per event.</p>
+    <figure class="figbox" id="hooks">
+      <p class="figt">SessionStart hooks wrote 5.38 million characters, more than all other hook events together</p>
+      <p class="figs">Characters of hook text in the session files, per hook event. The bars share one scale.</p>
+      <p class="pj-g">Text that hooks added to the context</p>
+      <div class="pj-row"><p class="pj-l">SessionStart, 1,047 sessions</p><div class="pj-t" role="img" aria-label="SessionStart: 5,381,368 characters of added context in 2,236 attachments over 1,047 sessions"><span style="width:100.0%"></span><b class="pj-v">5,381,368 characters</b></div></div>
+      <div class="pj-row"><p class="pj-l">UserPromptSubmit, 887 sessions</p><div class="pj-t" role="img" aria-label="UserPromptSubmit: 921,013 characters of added context in 3,052 attachments over 887 sessions"><span style="width:17.1%"></span><b class="pj-v">921,013 characters</b></div></div>
+      <div class="pj-row"><p class="pj-l">PostToolUse, 803 sessions</p><div class="pj-t" role="img" aria-label="PostToolUse: 297,620 characters of added context in 1,504 attachments over 803 sessions"><span style="width:5.5%"></span><b class="pj-v">297,620 characters</b></div></div>
+      <div class="pj-row"><p class="pj-l">PreToolUse, 838 sessions</p><div class="pj-t" role="img" aria-label="PreToolUse: 259,457 characters of added context in 1,138 attachments over 838 sessions"><span style="width:4.8%"></span><b class="pj-v">259,457 characters</b></div></div>
+      <p class="pj-g">Text in messages that blocked the agent</p>
+      <div class="pj-row"><p class="pj-l">Stop, 815 sessions</p><div class="pj-t" role="img" aria-label="Stop: 1,000,644 characters of blocking messages in 1,808 messages over 815 sessions"><span style="width:18.6%"></span><b class="pj-v">1,000,644 characters</b></div></div>
+      <div class="pj-row"><p class="pj-l">PostToolUse, 29 sessions</p><div class="pj-t" role="img" aria-label="PostToolUse: 10,908 characters of blocking messages in 32 messages over 29 sessions"><span style="width:0.4%"></span><b class="pj-v">10,908 characters</b></div></div>
+      <figcaption class="cap">A character is about a quarter of a token, so 5.38 million characters are about 1.35 million tokens. The count is text, and says nothing about how much of it the agent used.</figcaption>
+    </figure>
+    <div class="tw"><table class="wide">
+      <thead><tr><th>Hook event</th><th>Characters added as context</th><th>Attachments</th><th>Characters in blocking messages</th><th>Blocking messages</th><th>Tokens (about)</th></tr></thead>
+      <tbody>
+        <tr><td>SessionStart</td><td>5,381,368</td><td>2,236</td><td>0</td><td>0</td><td>1,345,000</td></tr>
+        <tr><td>UserPromptSubmit</td><td>921,013</td><td>3,052</td><td>0</td><td>0</td><td>230,000</td></tr>
+        <tr><td>PostToolUse</td><td>297,620</td><td>1,504</td><td>10,908</td><td>32</td><td>77,000</td></tr>
+        <tr><td>PreToolUse</td><td>259,457</td><td>1,138</td><td>0</td><td>0</td><td>65,000</td></tr>
+        <tr><td>Stop</td><td>0</td><td>0</td><td>1,000,644</td><td>1,808</td><td>250,000</td></tr>
+        <tr><td>All events</td><td>6,859,458</td><td>7,930</td><td>1,011,552</td><td>1,840</td><td>1,968,000</td></tr>
+      </tbody>
+    </table></div>
+    <p>Per session that has a SessionStart hook, that hook adds about 5,140 characters, or about 1,285 tokens, before I type anything. Carried like rules text at my price, that is about 2.6 cents per task, which is my calculation and not a measurement. The blocking messages of my <span class="term" data-term="stop-hook">Stop hook</span> average 553 characters (about 138 tokens) in 1,808 messages over 815 sessions.</p>
+    <p>The Stop hook costs time as well as text: it ran 19,481 times with an average of 0.28 seconds, 1.5 hours in all. Hooks that check something and stay silent do not appear in these counts, and by the docs they add no tokens. I did not measure a silent hook on its own.</p>
+
+    <h2>Where each line should live</h2>
+    <p class="h2sub">Ask the questions from the top and stop at the first yes.</p>
+    <div class="tw"><table class="wide">
+      <thead><tr><th>If the line</th><th>then it lives in</th><th>and costs</th></tr></thead>
+      <tbody>
+        <tr><td>does not prevent a mistake that really happened</td><td>nowhere, delete it</td><td>nothing</td></tr>
+        <tr><td>must always hold and a script can check it</td><td>a hook, and the line leaves the rules file</td><td>time per run, no tokens while it stays silent (docs, not measured)</td></tr>
+        <tr><td>only matters for some folders or file types</td><td>a rules file with paths</td><td>tokens only when matching files are used (docs, not measured)</td></tr>
+        <tr><td>describes a procedure you need rarely</td><td>a <span class="term" data-term="skill">skill</span></td><td>its description at the start, its full text after it is called (docs, not measured)</td></tr>
+        <tr><td>applies to everything you do</td><td>the rules file, with its cost written next to it</td><td>about 2.1 cents per thousand tokens per task (my calculation)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
+    <p class="h2sub">Paste the rules into the file your agent reads at the start of every session: <span class="term" data-term="rules-file">CLAUDE.md</span> for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. You can also download them.</p>
+    <p class="dl">
+      <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
+      <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
+    </p>
+    <ol class="rules" id="orders">
+      <li id="rule-1">
+        <div class="what">
+          <p class="kind">One line</p>
+          <h3 class="t">Name the cost and the real mistake before a line goes into the rules file</h3>
+          <p class="r">Before you add a line to CLAUDE.md or AGENTS.md, write down how many tokens it adds (characters divided by four) and the one real mistake it prevents. If you cannot name a mistake that happened, do not add the line.</p>
+        </div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>In my experiment, 19,945 extra tokens of start text cost 0.41 dollars more per task (interval 0.11 to 0.67 dollars). That is about 2.1 cents per thousand tokens, and it is my own calculation from one small experiment, so treat it as an order of magnitude. One line of 200 characters is about 50 tokens and costs about 0.1 cent per task, which is nothing alone. My global rules file is about 5,400 tokens, which at this rate is about 11 cents per task, and every task pays it again.</p><p>Both groups solved 10 of 10 runs, so the extra text bought nothing I could measure. The extra text was unrelated project documentation and not rules, so this says nothing about whether real rules help. <a href="/case-files/write-corrections-down-once/">Case #010</a> counts what my rules did.</p><p class="eff">The cost is measured. What a line buys is not: this rule is untested, so it is a habit of asking and not a result.</p></div></div>
+      </li>
+      <li id="rule-2">
+        <div class="what">
+          <p class="kind">One line</p>
+          <h3 class="t">Turn a rule that must always hold and that a script can check into a hook</h3>
+          <p class="r">If a rule has to hold every time and a script can check it, for example running the tests before a commit, let a hook do it and delete the line from the rules file.</p>
+        </div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>The docs call CLAUDE.md context and not enforced configuration, and describe a hook as deterministic where the rules file is not. A hook that checks something and prints nothing adds no text to the conversation, so the line you delete costs you tokens on every task and the hook costs none, by the docs. I did not measure a silent hook on its own.</p><p>A hook has a price in time instead. My Stop hook ran 19,481 times with an average of 0.28 seconds, which is 1.5 hours in total over the period I counted.</p><p class="eff">Not measured: whether moving a line into a hook made my agent obey it more often. The time of the Stop hook is measured, the saving in tokens is a calculation from the docs.</p></div></div>
+      </li>
+      <li id="rule-3">
+        <div class="what">
+          <p class="kind">One line</p>
+          <h3 class="t">Keep hook output short: silent when it passes, one sentence when it blocks</h3>
+          <p class="r">Let a hook print nothing on success. When it blocks, give one sentence that says what is wrong and what to do, because the agent reads that message and it counts as text in the context.</p>
+        </div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>Per the hooks reference only exit code 2 blocks, and an exit code of 1 does not. Text that a hook returns as additional context becomes context, and a single string is capped at 10,000 characters.</p><p>In my logs the hooks that returned context wrote 6,859,458 characters over 1,908 sessions, about 1.71 million tokens. 5,381,368 of those came from SessionStart hooks, about 5,140 characters or about 1,285 tokens per session that has such a hook. The Stop hook blocked with 1,000,644 characters in 1,808 messages, about 553 characters each.</p><p>I do not know how much of that text the agent used. The counts show what I pay, not what I get.</p><p class="eff">The amounts are measured. The effect of shorter output is not: I have not shortened them and rerun.</p></div></div>
+      </li>
+      <li id="rule-4">
+        <div class="what">
+          <p class="kind">One line</p>
+          <h3 class="t">Put text that only matters for some folders in a path rule, and rare procedures in a skill</h3>
+          <p class="r">If a line only applies to one folder or file type, put it into a rules file that names those paths, and if it describes a procedure you need rarely, make it a skill, so it is not loaded on every task.</p>
+        </div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>By the docs, a rule with a path is loaded when files that match it are used, and a skill loads only its description at the start and its full text when it is called. A skill that was called stays in the context for the rest of the session, so a long skill has a price too. Rules with paths are not read again after a compaction until the matching files are used again.</p><p>I did not measure what this saves. I use path rules in my game project and skills for rare jobs, and I have no run with and without them.</p><p class="eff">Not measured here. The saving follows from the docs and from the price per token in the experiment above.</p></div></div>
+      </li>
+    </ol>
+
+    <section class="box" id="rule-cost">
+      <h2>What these rules cost</h2>
+      <p>Every line in a rules file is read on every request. The four rules above are 764 characters, which is about 190 tokens.</p>
+    </section>
+
+    <h2>Habits for you (an agent cannot do these)</h2>
+    <ol class="rules" id="habits">
+      <li id="habit-1">
+        <div class="what">
+          <h3 class="t">Read /context before your first prompt</h3>
+          <p class="r">Open a fresh session in your project and run /context before you type anything, to see what is already loaded.</p>
+        </div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-5">Why</button><div class="why-body" id="why-5" hidden><p>The docs say that before your first prompt the system prompt, the memory files, the names of tools, the descriptions of skills and your rules files are already in the context, and /context shows the real breakdown. The table in the docs with a small example is marked illustrative, so your numbers will differ.</p><p>In my 2,017 sessions, my global rules file had a median of 21,605 characters, about 5,400 tokens, before any project file was added.</p></div></div>
+      </li>
+      <li id="habit-2">
+        <div class="what">
+          <h3 class="t">Count what your own hooks put into your sessions</h3>
+          <p class="r">Once, look through your session logs for text that your hooks added, split by hook event, and keep the hooks whose text you can name a reason for.</p>
+        </div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>A hook that was written months ago keeps writing into every session whether or not anyone still reads it. My count came from the session files that Claude Code keeps on my disk: it found 6.86 million characters of hook context and 1.01 million characters of blocking messages.</p><p>The counting is described under How the numbers were measured. It reads the session files and does not change anything.</p></div></div>
+      </li>
+    </ol>
+
+    <p class="more">The details</p>
+
+    <details>
+      <summary>Claims checked</summary>
+    <p>Here are four statements about the cost of rules and hooks that I read or heard, and a fifth that I could not check, with what the docs and my numbers say about each.</p>
+    <div class="tw"><table class="wide">
+      <thead><tr><th>Claim</th><th>Measured</th></tr></thead>
+      <tbody>
+        <tr><td>"A long CLAUDE.md always hurts."</td><td>Partly. The docs aim for under 200 lines per file and say that longer files use more context and lower how well the agent follows them. I measured the cost of a longer start, 0.41 dollars more per task at 19,945 tokens, and did not measure how well the agent followed rules on this page.</td></tr>
+        <tr><td>"Hooks cost no tokens."</td><td>Partly. By the docs a hook that prints nothing adds nothing. Text a hook returns becomes context, and mine wrote 6,859,458 characters of context and 1,011,552 characters of blocking messages over 1,908 sessions.</td></tr>
+        <tr><td>"A hook that exits with code 1 blocks the agent."</td><td>False. By the hooks reference only exit code 2 blocks, and other non-zero codes do not.</td></tr>
+        <tr><td>"Rules the cache holds cost nothing."</td><td>No. By the price list a cache read costs 0.05 times the normal input price on Sonnet 5.5 and Opus 5.5, and writing it costs more than that. In my experiment the longer start still cost 0.41 dollars more per task.</td></tr>
+        <tr><td>"Files that an agent writes for itself make results worse and cost more." (a 2026 study, arXiv 2602.11988)</td><td>Not checked. I know the study only from a search result and a blog post that quotes it, I did not open the paper, and I took no numbers from it.</td></tr>
+      </tbody>
+    </table></div>
+    </details>
+
+    <details>
+      <summary>How the numbers were measured</summary>
+
+      <h3>Summary</h3>
+      <ul>
+        <li>The price comes from 20 runs: five bug fixes from my game project, each run twice with a lean and twice with a long start, on Sonnet 5.5 in Claude Code. A run counts as solved when the hidden tests of the original fix pass.</li>
+        <li>The hook numbers come from my own session files up to 7 December: 3,683 main sessions, 1,908 with hook text.</li>
+        <li>Unless a rule says Effect measured, its numbers show the problem, not whether the rule fixed it. None of the four rules has a measured effect.</li>
+        <li>One check I planned is open: a second round of this experiment with my real rules file and my hooks switched on, which would cost about 36 dollars. I have not run it.</li>
+      </ul>
+
+      <h3>Measurements</h3>
+      <p>Median tokens at the first request of a real run were 77,960 for the lean start and 102,434 for the long one, a difference of 24,474. I use the 19,945 that I measured before the runs in small test runs, because the price is per token of text that I added.</p>
+      <p>The average number of requests per run was 17.6 for the lean start and 17.1 for the long one, and the median number of turns was 18 and 15.5. The long start did not cost more output: the median output per run, summed over all requests, was 12,679 tokens lean and 12,232 long.</p>
+      <p>One number of mine was wrong before this page. My first summary said the long start wrote less output (7,910 against 12,679 tokens). That median came from the output counter of the final result line, and one long run showed 343 there against 16,620 summed over its requests. With the sum over requests there is no difference in output.</p>
+
+      <h3>Method and limitations</h3>
+      <ul>
+        <li>Each run started in a fresh folder with the code as it was just before the original fix. One headless run of Claude Code (<code>claude -p</code>) got the brief and could edit files, search and run the tests. My own settings, hooks and global rules file were switched off (<code>--setting-sources project,local</code>), so these runs have no hooks. The extra 19,945 tokens were project documentation, which is filler and not real rules.</li>
+        <li>Two runs per task and start, five tasks, one repository. One failed run would have moved the solved share by 10 points, and none failed. The interval of the cost difference is wide because the tasks differ: four cost more with the long start and one cost less.</li>
+        <li>Each task had about 10 to 25 requests (average per task 10.5, 20.5, 15.3, 25.5 and 15.0). The cost grows with the number of requests and I did not test how the price changes with it, so the price per thousand tokens fits tasks of this length.</li>
+        <li>The cost is the figure Claude Code reports for each run at API list prices, not what a subscription charges. I did not measure how much of a weekly limit the runs used.</li>
+        <li>The price list calculation uses 2 dollars per million input tokens for Sonnet 5.5, 2 times that for a one hour cache write and 0.05 times for a cache read. It assumes one cache write of the extra tokens and a read for each of the other 16 requests.</li>
+        <li>The hook counts come from a script that reads the session files and adds up the length of text that hooks attached to a session or that a blocking hook returned. It covers sessions that started up to 7 December, counts main sessions only, and split the text by hook event and by whether it was context or a blocking message. Characters divided by four give the tokens and are an estimate.</li>
+        <li>The Stop hook time comes from the same logs: 19,481 stops with an average of 0.28 seconds (interval 0.23 to 0.32), 1.5 hours in all.</li>
+        <li>The median size of my global rules file, 21,605 characters (about 5,400 tokens), is the size at the start of 2,017 sessions. It changes as I edit the file.</li>
+        <li>One person, one machine, five tasks from one project, Windows 10.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Sources</summary>
+    <ul class="open">
+      <li><a href="https://code.claude.com/docs/en/memory">Claude Code, memory</a>: the aim of under 200 lines per CLAUDE.md, rules with paths, what is read again after a compaction</li>
+      <li><a href="https://code.claude.com/docs/en/hooks">Claude Code, hooks reference</a>: exit code 2 blocks, added context, the cap of 10,000 characters per string</li>
+      <li><a href="https://code.claude.com/docs/en/context-window">Claude Code, context window</a>: what is loaded before the first prompt, and /context</li>
+      <li><a href="https://code.claude.com/docs/en/best-practices">Claude Code, best practices</a>: CLAUDE.md as guidance and hooks as a certain check</li>
+      <li><a href="https://code.claude.com/docs/en/skills">Claude Code, skills</a>: only the description is loaded at the start</li>
+      <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Anthropic, prompt caching</a>: the price of a write and of a read, 0.05 times for Sonnet 5.5 and Opus 5.5</li>
+      <li><a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic, pricing</a>: the price per million tokens of Sonnet 5.5</li>
+      <li><a href="https://www.trychroma.com/research/context-rot">Chroma, context rot</a>: results fall as the input gets longer, measured on models up to mid 2025</li>
+    </ul>
+    </details>
+    <p class="changelog"><span>Measured: 2026-12-07 to 2026-12-08</span><span>Updated: 2026-12-08</span></p>
+    <nav class="others" aria-label="Other cases">
+      <h2>Other cases</h2>
+      <ul>
+        <li><a href="/case-files/a-study-in-tokens/">Case #001: A Study in Tokens</a><span class="cs">7 Rules + 7 Habits to reduce Agent Usage</span></li>
+        <li><a href="/case-files/rules-for-faster-sessions/">Case #002: A Scandal in Slow Motion</a><span class="cs">6 Rules + 3 Habits to speed up Agent Sessions</span></li>
+        <li><a href="/case-files/finish-sessions-cleanly/">Case #003: His Last Commit</a><span class="cs">6 Rules + 3 Habits to finish Agent Sessions cleanly</span></li>
+        <li><a href="/case-files/keep-many-sessions-stable/">Case #004: The Sign of the Many</a><span class="cs">8 Rules to keep parallel Agent Sessions stable</span></li>
+        <li><a href="/case-files/the-adventure-of-the-empty-context/">Case #005: The Adventure of the Empty Context</a><span class="cs">2 Rules to hand off to a fresh chat before the context gets long</span></li>
+        <li><a href="/case-files/choose-the-smaller-model-first/">Case #006: The Adventure of the Two Consultants</a><span class="cs">2 Rules + 2 Habits to choose between the bigger and the smaller model</span></li>
+        <li><a href="/case-files/run-claude-code-and-codex-side-by-side/">Case #008: A Case of Identity</a><span class="cs">2 Rules + 4 Habits to run Claude Code and Codex side by side</span></li>
+        <li><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009: The Adventure of Silver Blaze</a><span class="cs">4 Rules + 3 Habits to keep an agent from stopping too early</span></li>
+        <li><a href="/case-files/write-corrections-down-once/">Case #010: The Adventure of the Second Stain</a><span class="cs">7 Rules + 5 Habits to write each correction down once and keep your rules file short</span></li>
+      </ul>
+    </nav>
+  </main><!--cb:aside:start-->
+      <aside class="side side-a" aria-label="Toolkits, cases and projects">
+        <section class="side-sec" aria-labelledby="sh-kits">
+          <h3 class="side-h" id="sh-kits">Toolkits</h3>
+          <div class="kits is-collapsed" id="bundles">
+            <div class="kits-head" id="bundles-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="kits-body"><h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="k-l" d="M4 7.5v9L12 21V12"/><path class="k-r" d="M20 7.5v9L12 21"/><path class="k-tape k-tape2" d="M16 9.75v3.5"/><path class="ex k-handle" d="M8.5 4.6C8.5 -.6 15.5 -.6 15.5 4.6"/><g class="ex k-lines"><path d="M-1 10h4M-2 13h5M0 16h3"/></g><path class="ex k-arrow" d="M12 -2v7M9.2 2.4L12 5.2l2.8-2.8"/><path class="ex k-label" d="M14.4 14.6l3.4-1.9v3.2l-3.4 1.9z"/><g class="ex k-rays"><path d="M12 -2.4v-2.2M6 -.6l-1.6-1.6M18 -.6l1.6-1.6"/></g><path class="ex k-rim" d="M4 7.5L12 3l8 4.5-8 4.5z"/><g class="k-lid"><path d="M4 7.5L12 3l8 4.5-8 4.5z"/><path class="k-tape k-tape1" d="M8 5.25l8 4.5"/></g><path class="ex k-item" d="M12 5.2l1.8 1.8-1.8 1.8L10.2 7z"/><g class="ex k-mini"><path d="M12 3.4l2.4 1.4v2.8L12 9 9.6 7.6V4.8z"/><path d="M9.6 4.8L12 6.2l2.4-1.4M12 6.2V9"/></g></svg><span class="group-text"><span>Toolkits</span></span></h3><span class="group-meta"><span class="group-sign" aria-hidden="true"></span></span></div>
+            <div class="kits-body" id="kits-body">
+            <p class="kit-intro">Six bundles of skills: five for the stages of a job with coding agents (open the case, investigate, collect evidence, close it and clear the desk) and one for work with 3D models. Pick one to see its skills and download them together as one ZIP.</p>
+            <div class="kit-row"><div class="kit-track"><button class="kit-step" type="button" data-kit="opened" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Case Opened</span></button><button class="kit-step" type="button" data-kit="investigation" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Investigation</span></button><button class="kit-step" type="button" data-kit="evidence" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Evidence</span></button><button class="kit-step" type="button" data-kit="closed" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Case Closed</span></button><button class="kit-step" type="button" data-kit="storage" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Clear Desk</span></button></div><div class="kit-track kit-track-extra"><button class="kit-step" type="button" data-kit="3d" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">3D</span></button></div></div>
+            <div class="kit-panel" id="kit-opened" hidden>
+            <div class="kit-top"><p class="kit-when">Starting a work day: see where your projects stand, what your sessions are waiting on, what was decided, find a question you once typed, and queue small tasks.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-case-opened.zip" download="kit-case-opened.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 5</span></a></div>
+            <p class="kit-crews">On this job: 3 Handlers, 2 Detectives</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="morning-paper"><span class="km-name">/morning-paper</span></button></li><li><button type="button" class="kit-member" data-skill="cold-case"><span class="km-name">/cold-case</span></button></li><li><button type="button" class="kit-member" data-skill="now-and-then"><span class="km-name">/now-and-then</span></button></li><li><button type="button" class="kit-member" data-skill="lost-and-found"><span class="km-name">/lost-and-found</span></button></li><li><button type="button" class="kit-member" data-skill="mission-brief"><span class="km-name">/mission-brief</span></button></li></ul>
+          </div><div class="kit-panel" id="kit-investigation" hidden>
+            <div class="kit-top"><p class="kit-when">While agents are working: pick helper agents, keep parallel sessions apart, get around a blocker, retry an answer, or let it run while you are away.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-investigation.zip" download="kit-investigation.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 5</span></a></div>
+            <p class="kit-crews">On this job: 3 Handlers, 2 Fixers</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cheap-agents"><span class="km-name">/cheap-agents</span></button></li><li><button type="button" class="kit-member" data-skill="lanes"><span class="km-name">/lanes</span></button></li><li><button type="button" class="kit-member" data-skill="workaround"><span class="km-name">/workaround</span></button></li><li><button type="button" class="kit-member" data-skill="reroll"><span class="km-name">/reroll</span></button></li><li><button type="button" class="kit-member" data-skill="touch-grass"><span class="km-name">/touch-grass</span></button></li></ul>
+          </div><div class="kit-panel" id="kit-evidence" hidden>
+            <div class="kit-top"><p class="kit-when">Before you share: measure claims and layouts, check media, test prompt changes blind, catch lost or private content.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-evidence.zip" download="kit-evidence.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 7</span></a></div>
+            <p class="kit-crews">On this job: 1 Fixer, 6 Detectives</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="lie-detector"><span class="km-name">/lie-detector</span></button></li><li><button type="button" class="kit-member" data-skill="measure-ui"><span class="km-name">/measure-ui</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li><li><button type="button" class="kit-member" data-skill="blindfold"><span class="km-name">/blindfold</span></button></li><li><button type="button" class="kit-member" data-skill="nothing-lost"><span class="km-name">/nothing-lost</span></button></li><li><button type="button" class="kit-member" data-skill="fingerprints"><span class="km-name">/fingerprints</span></button></li><li><button type="button" class="kit-member" data-skill="unrobot"><span class="km-name">/unrobot</span></button></li></ul>
+          </div><div class="kit-panel" id="kit-closed" hidden>
+            <div class="kit-top"><p class="kit-when">Ending a chat: check the task is really finished, push forgotten work, mark the chat as done, and hand over to a fresh session.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-case-closed.zip" download="kit-case-closed.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 4</span></a></div>
+            <p class="kit-crews">On this job: 1 Handler, 2 Cleaners, 1 Detective</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="am-i-done"><span class="km-name">/am-i-done</span></button></li><li><button type="button" class="kit-member" data-skill="strays"><span class="km-name">/strays</span></button></li><li><button type="button" class="kit-member" data-skill="stamped"><span class="km-name">/stamped</span></button></li><li><button type="button" class="kit-member" data-skill="fresh"><span class="km-name">/fresh</span></button></li></ul>
+          </div><div class="kit-panel" id="kit-storage" hidden>
+            <div class="kit-top"><p class="kit-when">When things pile up: archive finished chats, remove merged copies of your project, and free disk space.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-clear-desk.zip" download="kit-clear-desk.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 8</span></a></div>
+            <p class="kit-crews">On this job: 2 Cleaners</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cleanup-crew"><span class="km-name">/cleanup-crew</span><span class="crew-pill">6 skills in 1</span></button></li><li><button type="button" class="kit-member" data-skill="sweep"><span class="km-name">/sweep</span></button></li></ul>
+          </div><div class="kit-panel" id="kit-3d" hidden>
+            <div class="kit-top"><p class="kit-when">Making 3D models usable: build a batch of game props from one word, cut a generated model into parts that move, bake it into pixel sprites for a 2D game, and check the result before you spend more on it.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-3d.zip" download="kit-3d.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 4</span></a></div>
+            <p class="kit-crews">On this job: 3 Fixers, 1 Detective</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="chop-shop"><span class="km-name">/chop-shop</span></button></li><li><button type="button" class="kit-member" data-skill="sprite-shop"><span class="km-name">/sprite-shop</span></button></li><li><button type="button" class="kit-member" data-skill="kiln"><span class="km-name">/kiln</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
+          </div>
+          </div>
+          </div>
+        </section>
+        <section class="side-sec" aria-labelledby="sh-cases">
+          <h3 class="side-h" id="sh-cases">Cases</h3>
+          <div class="side-cases" id="cases"><ul class="skills">
+            <li>
+              <a class="skill-head case-link" href="/case-files/a-study-in-tokens/">
+                <h4><span class="case-no">Case #001</span> A Study in Tokens</h4>
+                <span class="skill-sum">5 Rules + 6 Habits to <b>reduce</b> Agent Usage</span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/rules-for-faster-sessions/">
+                <h4><span class="case-no">Case #002</span> A Scandal in Slow Motion</h4>
+                <span class="skill-sum">6 Rules + 3 Habits to <b>speed up</b> Agent Sessions</span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/finish-sessions-cleanly/">
+                <h4><span class="case-no">Case #003</span> His Last Commit</h4>
+                <span class="skill-sum">6 Rules + 3 Habits to <b>finish</b> Agent Sessions cleanly</span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/keep-many-sessions-stable/">
+                <h4><span class="case-no">Case #004</span> The Sign of the Many</h4>
+                <span class="skill-sum">7 Rules to keep parallel Agent Sessions <b>stable</b></span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/the-adventure-of-the-empty-context/">
+                <h4><span class="case-no">Case #005</span> The Adventure of the Empty Context</h4>
+                <span class="skill-sum">2 Rules to <b>hand off</b> to a fresh chat before the context gets long</span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/choose-the-smaller-model-first/">
+                <h4><span class="case-no">Case #006</span> The Adventure of the Two Consultants</h4>
+                <span class="skill-sum">2 Rules + 2 Habits to <b>choose between</b> the bigger and the smaller model</span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link is-here" aria-current="page" href="/case-files/price-every-line-of-your-rules/">
+                <h4><span class="case-no">Case #007</span> The Adventure of the Blue Carbuncle</h4>
+                <span class="skill-sum">4 Rules + 2 Habits to <b>price every line</b> of your rules and hooks</span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/run-claude-code-and-codex-side-by-side/">
+                <h4><span class="case-no">Case #008</span> A Case of Identity</h4>
+                <span class="skill-sum">2 Rules + 4 Habits to run Claude Code and Codex <b>side by side</b></span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/keep-an-agent-from-stopping-too-early/">
+                <h4><span class="case-no">Case #009</span> The Adventure of Silver Blaze</h4>
+                <span class="skill-sum">4 Rules + 3 Habits to keep an agent from <b>stopping too early</b></span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/write-corrections-down-once/">
+                <h4><span class="case-no">Case #010</span> The Adventure of the Second Stain</h4>
+                <span class="skill-sum">7 Rules + 5 Habits to <b>write each correction down once</b> and keep your rules file short</span>
+              </a>
+            </li>
+          </ul></div>
+        </section>
+        <section class="side-sec" aria-labelledby="sh-projects">
+          <h3 class="side-h" id="sh-projects">Projects</h3>
+          <div id="projects"><ul class="projects pgrid">
+      <li>
+        <div class="card is-soon" title="Lost lanterns against the mountain dark." id="p-little-lights-an-alpine-retreat" aria-disabled="true">
+          <div class="card-head">
+            <h2>Little Lights: An Alpine Retreat</h2>
+            <span class="coming">Coming soon</span>
+          </div>
+          <p class="desc">Lost lanterns against the mountain dark.</p>
+        </div>
+      </li>
+      <li>
+        <div class="card is-soon" title="Where the tinkering happens." id="p-tinkerlodge" aria-disabled="true">
+          <div class="card-head">
+            <h2>TinkerLodge</h2>
+            <span class="coming">Coming soon</span>
+          </div>
+          <p class="desc">Where the tinkering happens.</p>
+        </div>
+      </li>
+      <li>
+        <a class="card" title="Learn Unreal Engine's Niagara by playing with every module in your browser. Made for Realtime Art &amp; Visual Effects students at the Salzburg University of Applied Sciences (FH Salzburg)." id="p-niagara-workshop" href="/niagara-workshop/">
+          <div class="card-head">
+            <h2>Niagara Workshop</h2>
+            <span class="link">jakobchristensen.com/<wbr>niagara-workshop</span>
+          </div>
+          <p class="desc">Learn Unreal Engine's Niagara by playing with every module in your browser. Made for Realtime Art &amp; Visual Effects students at the Salzburg University of Applied Sciences (FH Salzburg).</p>
+        </a>
+      </li>
+      <li>
+        <a class="card" title="A tool for getting feedback on a concept from many sides, using an AI like Claude or ChatGPT. It writes the prompts, and a simulated persona plays each side, so the feedback is varied and detailed." id="p-choir-critique-orchestrator" href="https://choirtool.com">
+          <div class="card-head">
+            <h2>Choir&nbsp;&nbsp;·&nbsp;&nbsp;Critique Orchestrator</h2>
+            <span class="link">choirtool.com</span>
+          </div>
+          <p class="desc">A tool for getting feedback on a concept from many sides, using an AI like Claude or ChatGPT. It writes the prompts, and a simulated persona plays each side, so the feedback is varied and detailed.</p>
+        </a>
+      </li>
+      <li>
+        <a class="card" title="Small pixel students walk across the page and react to the objects you place there. You create the objects with two built-in programs: Inca for 3D and Pict for 2D drawing." id="p-students-on-the-loose" href="/students-on-the-loose/">
+          <div class="card-head">
+            <h2>Students on the Loose</h2>
+            <span class="link">jakobchristensen.com/<wbr>students-on-the-loose</span>
+          </div>
+          <p class="desc">Small pixel students walk across the page and react to the objects you place there. You create the objects with two built-in programs: Inca for 3D and Pict for 2D drawing.</p>
+        </a>
+      </li>
+      <li>
+        <a class="card" title="A guide for animation students at the Salzburg University of Applied Sciences (FH Salzburg) in Austria: equipment, software, student events, film festivals, jobs and discounts." id="p-student-handbook" href="https://studentbenefits.page">
+          <div class="card-head">
+            <h2>Student Handbook</h2>
+            <span class="link">studentbenefits.page</span>
+          </div>
+          <p class="desc">A guide for animation students at the Salzburg University of Applied Sciences (FH Salzburg) in Austria: equipment, software, student events, film festivals, jobs and discounts.</p>
+        </a>
+      </li>
+        </ul></div>
+        </section>
+      </aside><script>if(window.__classic)document.currentScript.previousElementSibling.remove()</script><!--cb:aside:end-->
+  <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
+  <!--site-nav-end:start--></div></div><!--site-nav-end:end-->
+  <script>
+    (function () {
+      function rText(el) {
+        var c = el.cloneNode(true);
+        Array.prototype.forEach.call(c.querySelectorAll("code"), function (x) { x.textContent = "`" + x.textContent + "`"; });
+        return c.textContent.replace(/\u00a0/g, " ").trim();
+      }
+      function list(id) {
+        return Array.prototype.map.call(document.querySelectorAll("#" + id + " li"), function (li, i) { return (i + 1) + ". " + rText(li.querySelector(".r") || li); }).join("\n");
+      }
+      /* Firefox ignores text-wrap: wrap: keep the last two words of each text block together so no line holds a single word */
+      function noOrphans() {
+        var done = [];
+        Array.prototype.forEach.call(document.querySelectorAll("main li, main p, main td, main summary, main .r"), function (el) {
+          var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null;
+          while ((n = w.nextNode())) { if (n.nodeValue.trim() && !(n.parentNode.closest && n.parentNode.closest("pre"))) last = n; }
+          if (!last || done.indexOf(last) > -1) return; /* a text node sits inside several of the elements above: glue it once, or three or four words end up bound together */
+          done.push(last);
+          var v = last.nodeValue, t = v.replace(/\s+$/, ""), i = t.lastIndexOf(" ");
+          if (i > 0 && t.slice(0, i).trim()) last.nodeValue = t.slice(0, i) + "\u00a0" + t.slice(i + 1) + v.slice(t.length);
+        });
+      }
+      noOrphans();
+      function rulesText() { return "# Rules for pricing your rules and hooks\n\n" + list("orders") + "\n"; }
+      var d = document.getElementById("dlrules");
+      document.getElementById("readrules").addEventListener("click", function (e) {
+        e.preventDefault();
+        window.open(URL.createObjectURL(new Blob([rulesText()], { type: "text/plain;charset=utf-8" })), "_blank");
+      });
+      d.addEventListener("click", function (e) {
+        e.preventDefault();
+        var text = rulesText();
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([text], { type: "text/markdown" }));
+        a.download = "claude-code-rule-cost-rules.md";
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      });
+    })();
+  </script>
+<script>/* Smooth open/close for every <details>: subtle height ease, skipped when the visitor prefers reduced motion. */
+(function () {
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var MS = 220;
+  document.addEventListener("click", function (e) {
+    var s = e.target.closest && e.target.closest("summary");
+    if (!s || !s.parentNode || s.parentNode.tagName !== "DETAILS") return;
+    var inner = e.target.closest("a,button");
+    if (inner && inner !== s && s.contains(inner)) return;
+    var d = s.parentNode;
+    if (!d.animate) return;
+    e.preventDefault();
+    var start = d.getBoundingClientRect().height;
+    var opening = d._closing ? true : !d.open;
+    if (d._anim) { d._anim.cancel(); d._anim = null; }
+    var end;
+    if (opening) {
+      d.open = true;
+      d._closing = false;
+      end = d.getBoundingClientRect().height;
+    } else {
+      d._closing = true;
+      d.open = false;
+      end = d.getBoundingClientRect().height;
+      d.open = true;
+    }
+    d.style.overflow = "hidden";
+    d.style.boxSizing = "border-box";
+    var a = d._anim = d.animate({ height: [start + "px", end + "px"] }, { duration: MS, easing: "cubic-bezier(.2,.7,.2,1)", fill: "forwards" });
+    function done() {
+      if (d._anim !== a) return;
+      d._anim = null;
+      if (d._closing) d.open = false;
+      d._closing = false;
+      d.style.overflow = "";
+      d.style.boxSizing = "";
+      a.cancel();
+    }
+    a.onfinish = done;
+    setTimeout(done, MS + 120, a);
+    a.oncancel = function () { if (d._anim === a) done(); };
+  });
+})();
+</script>
+<script>
+(function(){
+  var rt=document.getElementById("rt-range"),tk=document.getElementById("tk-range"); if(!rt||!tk) return;
+  var R=0.41/19.945,LO=0.11/19.945,HI=0.67/19.945,PL=0.1125/19.945,MAX=30*HI;
+  var el=function(i){return document.getElementById(i);};
+  function f(n){return n.toLocaleString("en-US");}
+  function m(x){return x<1?(x*100).toFixed(1)+" cents":x.toFixed(2)+" dollars";}
+  function upd(){
+    var t=+rt.value,k=+tk.value,per=t/1000*R,pl=t/1000*PL,wk=per*k;
+    el("rt-n").textContent=f(t)+" tokens"; el("tk-n").textContent=f(k);
+    el("rt-c1").textContent=m(per); el("rt-c2").textContent=m(pl);
+    el("rt-b1").style.width=(per/MAX*100).toFixed(1)+"%"; el("rt-b2").style.width=(pl/MAX*100).toFixed(1)+"%";
+    el("rt-out").textContent="At "+f(t)+" tokens and "+f(k)+" tasks a week the rules cost about "+wk.toFixed(2)+" dollars a week (interval "+(t/1000*LO*k).toFixed(2)+" to "+(t/1000*HI*k).toFixed(2)+", price list alone "+(pl*k).toFixed(2)+").";
+    rt.setAttribute("aria-valuetext",f(t)+" tokens, "+m(per)+" per task");
+  }
+  rt.addEventListener("input",upd); tk.addEventListener("input",upd); upd();
+})();
+</script>
+<script>/* Why blocks start collapsed: one opens at a time, height glides 250 ms ease, content fades in, reduced motion switches it off. */
+(function () {
+  var all = Array.prototype.slice.call(document.querySelectorAll(".rules .why"));
+  function toggle(w, open) {
+    var b = w.querySelector(".lab"), body = w.querySelector(".why-body");
+    if ((b.getAttribute("aria-expanded") === "true") === open) return;
+    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (w._glide) { var old = w._glide; w._glide = null; old.cancel(); }
+    var from = w.offsetHeight;
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+    w.classList.toggle("is-closing", !open);
+    body.hidden = !open;
+    var to = w.offsetHeight;
+    if (!open) body.hidden = false;
+    if (calm || !w.animate || from === to) { body.hidden = !open; w.classList.remove("is-closing"); return; }
+    w.style.overflow = "hidden";
+    var a = w._glide = w.animate({ height: [from + "px", to + "px"] }, { duration: 250, easing: "ease" });
+    function end() {
+      if (w._glide !== a) return;
+      w._glide = null; w.style.overflow = ""; w.classList.remove("is-closing"); body.hidden = !open;
+    }
+    a.onfinish = a.oncancel = end;
+    setTimeout(function () { if (w._glide === a) a.cancel(); }, 380); /* a background tab may not tick animations */
+  }
+  all.forEach(function (w) {
+    w.querySelector(".lab").addEventListener("click", function () {
+      var open = this.getAttribute("aria-expanded") !== "true";
+      if (open) all.forEach(function (o) { if (o !== w) toggle(o, false); });
+      toggle(w, open);
+    });
+  });
+})();
+</script>
+<script src="/case-files/terms.js" defer></script>
+<!--cb:js:start--><script>
+(function () {
+  // Side section on the skill page and the Case File: the toolkit steps open one panel at a time (250 ms ease), nothing is open at load.
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function glide(el, change) {
+    var from = el.offsetHeight;
+    if (el._glide) el._glide.cancel();
+    change();
+    var to = el.offsetHeight;
+    if (calm || from === to) return;
+    el.style.overflow = "hidden";
+    var a = el._glide = el.animate({ height: [from + "px", to + "px"] }, { duration: 250, easing: "ease" });
+    a.onfinish = a.oncancel = function () { if (el._glide !== a) return; el._glide = null; el.style.overflow = ""; };
+  }
+  var steps = document.querySelectorAll(".kit-step"), body = document.getElementById("kits-body");
+  steps.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var open = b.getAttribute("aria-expanded") === "true";
+      glide(body, function () {
+        steps.forEach(function (s) { s.setAttribute("aria-expanded", "false"); });
+        document.querySelectorAll(".kit-panel").forEach(function (p) { p.hidden = true; });
+        if (!open) { b.setAttribute("aria-expanded", "true"); document.getElementById("kit-" + b.dataset.kit).hidden = false; }
+      });
+    });
+  });
+  // a skill chip opens that skill's page
+  document.querySelectorAll(".kit-member").forEach(function (m) {
+    m.addEventListener("click", function () { location.href = "/skills/" + m.dataset.skill + "/"; });
+  });
+})();
+</script><!--cb:js:end-->
+</body>
+</html>

@@ -9,7 +9,7 @@ import { undecorate, decoratePage } from "./casebook.mjs";
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..");
 const CHECK = process.argv.includes("--check");
 // null stands for the overview page public/case-files/index.html (no case is current there)
-const slugs = [null, "a-study-in-tokens", "rules-for-faster-sessions", "finish-sessions-cleanly", "keep-many-sessions-stable", "the-adventure-of-the-empty-context", "choose-the-smaller-model-first", "run-claude-code-and-codex-side-by-side", "keep-an-agent-from-stopping-too-early", "write-corrections-down-once"];
+const slugs = [null, "a-study-in-tokens", "rules-for-faster-sessions", "finish-sessions-cleanly", "keep-many-sessions-stable", "the-adventure-of-the-empty-context", "choose-the-smaller-model-first", "price-every-line-of-your-rules", "run-claude-code-and-codex-side-by-side", "keep-an-agent-from-stopping-too-early", "write-corrections-down-once"];
 function strip(s, a, b) {
   const A = "<!--" + a + "-->", B = "<!--" + b + "-->";
   for (let i = s.indexOf(A); i >= 0; i = s.indexOf(A)) {
