@@ -42,17 +42,25 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    Why: Of the 104 times I had to wake an agent that had stopped without a plan and without waiting for me, 43 were stops while it waited for a result, mostly an integration into the main branch. In the log of my stop hook, 163 of 301 stops in one week (54 %) had a background run still going. The agent had nothing that woke it, so the job sat idle for a median of 10 minutes before I noticed, and in 8 of those 43 cases for more than 30 minutes.
 
+   Only the problem measured.
+
 2. **At the start of a job with several parts, write the parts into a checklist file and tick them off.** Finish only when every part is ticked, and read the list once more before you say you are done.
 
    Why: In 203 of the 301 logged stops a checklist still had unticked items, and in 53 the agent's own plan had unfinished steps. I read 20 of those checklist stops picked at random: 16 named work that was really still open, and 4 carried a list that belonged to another session. A list in a file survives a long conversation, a plain intention does not, but it only helps while it belongs to the job at hand.
+
+   Only the problem measured.
 
 3. **Do the routine next step instead of offering it.** Ask only when the step is a matter of my taste, cannot be undone, or is not your work.
 
    Why: 21 of the 104 stops ended on a question or an offer, for example whether the agent should run the next check. When the step is routine, the question only made me type a message to say yes.
 
+   Only the problem measured.
+
 4. **End with the result and name what is still open and why.** Do not stop on a report that lists parts you could still build.
 
    Why: 27 of the 104 stops ended on a report with parts left unbuilt. A report that sounds finished makes me believe the job is done, so I find the open part late.
+
+   Only the problem measured.
 
 Every line in a rules file is read on every request. The four rules above are 634 characters, which is about 159 tokens.
 
@@ -62,13 +70,19 @@ Every line in a rules file is read on every request. The four rules above are 63
 
    Why: 20 of my 135 wake-ups were planned stops. Without a marker I could not tell a planned gate from a stop that cost me time, so I had to read each one to sort them.
 
+   Only the problem measured.
+
 2. **Use a stop hook as a safety net, not as the cure.** A hook that blocks the end of a turn while a checklist has open items catches the careless stops. Keep a cap on how often it may block, so that it cannot loop.
 
    Why: Even with my hook, 301 stops with open items got through in one week, and in 43 of them the hook had already used up its blocks. In the same week it blocked a stop 331 times, and afterwards the agent kept working 175 times and stopped again at once 156 times. It was closed for good only 43 times, which is 13 % of the blocks. It catches the careless stops, but it cannot decide whether the job is really done.
 
+   Effect measured: in the week of 1 to 7 December the hook blocked a stop 331 times, and the agent kept working 175 times (53 %), stopped again at once 156 times and was closed for good 43 times (13 %). There is no before and after for it (see How the numbers were measured).
+
 3. **Count your own wake-up messages once a week.** Count only the ones you typed after the agent had really stopped, so you can see whether a new rule helps. The script [count-wakeups.mjs](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/count-wakeups.mjs) does this for Claude Code session files: run `node count-wakeups.mjs` and it prints the count per week.
 
    Why: Per 100 of my messages the count was 0.70 until 12 November, 2.79 from 13 to 15 November, 0.80 until the end of November and 2.08 in the first week of December. It followed how much parallel integration work I had, so I cannot say that the new rules lowered it.
+
+   Only the problem measured. The wake-ups per 100 messages moved with my parallel work, so a change cannot be put down to a rule.
 
 ## Claims checked
 

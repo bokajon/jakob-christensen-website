@@ -30,9 +30,13 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    Why: Git lets a branch be checked out in only one place, so two agents working in one folder get in each other's way. Both tools can create worktrees, and in my game repository 34 branches start with codex/ and 218 with claude/. Codex mostly works in its own worktrees, and I have no measured case of a conflict between the two prefixes. I did not search for one.
 
+   Only the problem measured.
+
 2. **Name yourself in every commit.** End every commit message with a line that names the agent that made the change, for example "Agent: codex" or "Agent: claude".
 
    Why: Codex adds no co-author line: none of the 171 git commit commands in its session files contains one. In my game repository 479 of the 1,505 commits since 26 November carry no Claude line, and the author is me in 1,485 of them, so git cannot tell me how many of the 479 are Codex's.
+
+   Only the problem measured.
 
 The two rules are 434 characters, which is about 109 tokens, and they go into both files.
 
@@ -42,17 +46,25 @@ The two rules are 434 characters, which is about 109 tokens, and they go into bo
 
    Why: In the week from 26 November to 3 December I started 897 Claude Code sessions and 30 Codex sessions. Codex called its image tool 261 times in 57 sessions, and 466 image files sit in its folder, while Claude Code's documentation lists no image generation. In Codex a turn with an image uses up the allowance about 3-5 times faster, so it pays to keep that work in one place.
 
+   Only the problem measured.
+
 2. **Keep one rules file and let the other import it.** Keep your rules in one file, for example AGENTS.md, and let CLAUDE.md pull it in with an import line. Check the size now and then, because Codex stops reading rules files after 32 KiB in total.
 
    Why: My two files are 86 and 85 lines and differ in only 4 places, and I keep them in step by hand. AGENTS.md has 30,076 of the 32,768 bytes that Codex reads (91.8 %) and grew by 3.5 KB in five days. Claude Code reads AGENTS.md on its own only when there is no CLAUDE.md, which is why the import line is needed. I have not set up the import myself yet.
+
+   Only the problem measured.
 
 3. **Write down which rules only a hook enforces.** List the rules that depend on a hook, so you know that the other agent sees only text for them.
 
    Why: A hook is a small script that runs at a fixed moment, for example before every shell command, and it enforces a rule even when the agent forgets it. Claude Code runs 34 hook entries for me, Codex runs 1, so the rest of my 86 Codex rules is text that the agent may forget.
 
+   Only the problem measured.
+
 4. **Compare the cost per finished task, not per subscription.** Run the same task in both agents and note what it used up, with image turns counted separately.
 
    Why: The two limits are counted in different units: Claude Code in percent of a time window, Codex in a range of messages per 5 hours for each model plus credits. In 101 of my Claude Code sessions I mention Codex, for example when I reached its limit. I have no measured cost per task for either agent, so I cannot say which is cheaper.
+
+   Only the problem measured.
 
 ## Claims checked
 

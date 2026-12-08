@@ -151,6 +151,7 @@
     .rules .why { grid-column: 2; margin: .9rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--learn); font-size: .875rem; color: var(--muted); }
     .rules .why p { margin: 0; }
     .rules .why .lab { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--learn); margin-bottom: .2rem; }
+    .rules .why .eff { margin-top: .5rem; font-size: .8125rem; color: var(--learn); }
     .box { margin: 2.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
     .box h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
     .box p, .box ul { max-width: none; margin: .5rem 0 0; }
@@ -377,7 +378,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Test only what changed</h3>
           <p class="r">Before a commit, run the smallest relevant check for the changed files (for example <code>vitest related --run &lt;files&gt;</code>). Run the full check before you merge or open a pull request, and again when related tests cannot be identified.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The full check is the project's whole test, lint and build run, and the related tests are only the ones that cover the changed files.</p><p>The commit has to wait until the tests are through, so a shorter test run means a shorter wait.</p></div>
+        <div class="why"><p class="lab">Why</p><p>The full check is the project's whole test, lint and build run, and the related tests are only the ones that cover the changed files.</p><p>The commit has to wait until the tests are through, so a shorter test run means a shorter wait.</p><p class="eff"><b>Only the problem measured.</b></p></div>
       </li>
       <li id="rule-2">
         <div class="what">
@@ -385,7 +386,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Long commands go to the background</h3>
           <p class="r">Run any command that may take more than about two minutes in the background. While it runs, keep doing independent work, and end your reply only when nothing else is left to do. When the notification arrives, check the result before you report the work as done. Never wait in a loop.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>While the agent waits for a foreground command to finish, it cannot move on to its next step, and a long command can hold it up for minutes.</p></div>
+        <div class="why"><p class="lab">Why</p><p>While the agent waits for a foreground command to finish, it cannot move on to its next step, and a long command can hold it up for minutes.</p><p class="eff"><b>Only the problem measured.</b></p></div>
       </li>
       <li id="rule-3">
         <div class="what">
@@ -393,7 +394,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">No go-ahead questions for routine steps</h3>
           <p class="r">Do not ask for a go-ahead on routine steps (a commit of your own work where committing is allowed, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Every question that blocks further work stops the session until I answer, even when the answer is a plain "yes".</p></div>
+        <div class="why"><p class="lab">Why</p><p>Every question that blocks further work stops the session until I answer, even when the answer is a plain "yes".</p><p class="eff"><b>Only the problem measured.</b></p></div>
       </li>
       <li id="rule-4">
         <div class="what">
@@ -401,7 +402,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Give new scripts a time limit</h3>
           <p class="r">Give a new script that runs over a large folder tree a time limit built into the script or your tool's timeout setting, or run it in the background with progress lines and stop it if the lines stop coming.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>I cannot know in advance how long a new script takes on a large folder tree. Without a time limit or progress lines, a script that hangs looks just like one that is working slowly.</p></div>
+        <div class="why"><p class="lab">Why</p><p>I cannot know in advance how long a new script takes on a large folder tree. Without a time limit or progress lines, a script that hangs looks just like one that is working slowly.</p><p class="eff"><b>Only the problem measured.</b></p></div>
       </li>
       <li id="rule-5">
         <div class="what">
@@ -409,7 +410,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Link node_modules into a new worktree</h3>
           <p class="r">In an npm (JavaScript) project without workspaces, create a <span class="term" data-term="worktree">worktree</span> by linking <code>node_modules</code> from the main checkout when the lockfile and the Node version match (on Windows a junction, in Claude Code the setting <code>worktree.symlinkDirectories</code>). If they do not match, or the worktree needs different dependencies, run <code>npm ci</code> inside the new worktree.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The two checks, the lockfile (the file that pins the exact package versions) and the Node version, guard against copying packages that do not fit the project. A link is also quicker: in my test it took 0.02 s, against 4.4 s for a copy and 8.6 s for <code>npm ci</code>. Because a link shares one folder, an <code>npm install</code> in the worktree replaces the link with the worktree's own folder and leaves the main checkout alone.</p></div>
+        <div class="why"><p class="lab">Why</p><p>The two checks, the lockfile (the file that pins the exact package versions) and the Node version, guard against copying packages that do not fit the project. A link is also quicker: in my test it took 0.02 s, against 4.4 s for a copy and 8.6 s for <code>npm ci</code>. Because a link shares one folder, an <code>npm install</code> in the worktree replaces the link with the worktree's own folder and leaves the main checkout alone.</p><p class="eff"><b>Effect measured:</b> linking took 0.02 s, a copy 4.4 s and <code>npm ci</code> 8.6 s for the same worktree (median of five runs, see How the numbers were measured).</p></div>
       </li>
       <li id="rule-6">
         <div class="what">
@@ -417,7 +418,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Split parallel work by file</h3>
           <p class="r">When several sessions work in one repository, stay inside the files your task names, so two branches never touch the same file.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Two branches that change the same file can end in a merge conflict, which means git cannot combine the two edits by itself and someone has to resolve it before the work lands.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Two branches that change the same file can end in a merge conflict, which means git cannot combine the two edits by itself and someone has to resolve it before the work lands.</p><p class="eff"><b>Only the problem measured.</b></p></div>
       </li>
     </ol>
 
@@ -429,21 +430,21 @@ html { scroll-behavior: smooth; }
           <p class="r">Have the agent put independent decisions into one question, and keep decisions apart when the answer to one changes the next.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/cold-case/">/cold-case</a> <span class="term" data-term="skill">skill</span> collects the open questions of all your sessions into one pass.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A question that waits for you stops the session. My reply time was about half of all session time, so every question that can be avoided or bundled saves a wait.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A question that waits for you stops the session. My reply time was about half of all session time, so every question that can be avoided or bundled saves a wait.</p><p class="eff"><b>Only the problem measured.</b></p></div>
       </li>
       <li id="habit-2">
         <div class="what">
           <h3 class="t">Write a brief that needs no follow-up</h3>
           <p class="r">Give the agent a brief (your description of the task) it can finish without follow-up questions.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Each follow-up question stops the agent until you have answered, so a brief that settles the open points up front saves those waits.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Each follow-up question stops the agent until you have answered, so a brief that settles the open points up front saves those waits.</p><p class="eff"><b>Only the problem measured.</b></p></div>
       </li>
       <li id="habit-3">
         <div class="what">
           <h3 class="t">Batch small requests</h3>
           <p class="r">Collect related small requests and send them as one batch. The agent runs the related tests as it goes and the full check once, when the batch is ready to merge, not after every change.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The full check runs everything, however small the change, so running it after every tiny change adds that wait every time.</p></div>
+        <div class="why"><p class="lab">Why</p><p>The full check runs everything, however small the change, so running it after every tiny change adds that wait every time.</p><p class="eff"><b>Only the problem measured.</b></p></div>
       </li>
     </ol>
 
