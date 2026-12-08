@@ -207,7 +207,7 @@
 .group-icon .ex { pointer-events: none; opacity: 0; }
 #bundles-toggle .k-lid path:first-child { fill: var(--surface); }
     .skill-group { display: inline-flex; align-items: center; gap: 0.95rem; }
-    .group-head:hover .skill-group { border-color: var(--accent); }
+    .group-head:hover .skill-group { color: var(--accent); }
     .group-meta { display: inline-flex; align-items: center; gap: 0.75rem; }
     .group-count { font-size: 0.78rem; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; color: var(--muted); }
     /* Plus that turns into a minus: the upright bar lies down onto the flat one. */
@@ -286,7 +286,7 @@
     .group-cases { --cases-hue: #d9774a; }
     .group-cases .group-icon { color: var(--cases-hue); overflow: visible; transition: transform 300ms ease; }
     /* Cases head hover (Jakob, 2026-12-07: "hovern ueber cases sollte ebenfalls das orange haben statt gelb"): the word CASES turns terracotta instead of gold. */
-    .group-cases > .group-head:hover .skill-group, .group-cases > .group-head:focus-visible .skill-group { border-color: var(--cases-hue); }
+    .group-cases > .group-head:hover .skill-group, .group-cases > .group-head:focus-visible .skill-group { color: var(--cases-hue); }
     .group-cases > .group-head:hover .f-sheet, .group-cases > .group-head:focus-visible .f-sheet, .group-cases[open]:not(.is-closing) > .group-head .f-sheet { transform: translateY(-4.4px); }
     .group-cases > .group-head:hover .f-front, .group-cases > .group-head:focus-visible .f-front, .group-cases[open]:not(.is-closing) > .group-head .f-front { transform: skewX(-8deg) scaleY(.78); }
     .group-cases > .group-head:hover .group-icon, .group-cases > .group-head:focus-visible .group-icon, .group-cases[open]:not(.is-closing) > .group-head .group-icon { transform: rotate(-6deg) scale(1.08); }
@@ -368,7 +368,7 @@
   .kits-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0 1.1rem; }
   .kits-head { cursor: pointer; -webkit-user-select: none; user-select: none; }
   .kits-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
-  .kits-head:hover .skill-group { border-color: var(--accent); }
+  .kits-head:hover .skill-group { color: var(--accent); }
   .kits:not(.is-collapsed) .group-sign::before, .kits:not(.is-collapsed) .group-sign::after { transform: rotate(180deg); }
   .kits.is-collapsed .kits-head { margin-bottom: 0; }
   .kits.is-collapsed .kits-body { display: none; }
@@ -424,9 +424,12 @@
   :root .skills h4, :root .skill-sum, :root .km-name, :root .crew-zip, :root footer { font-size: 0.875rem; }
   :root .group-count, :root .fav-legend, :root .download .ext, :root .kit-crews, :root .link, :root .coming { font-size: 0.75rem; }
   .kit-member .crew-pill { margin: 0 0 0 0.5rem; }
-  /* Hover a Toolkit skill or stage: the role words in "On this job" turn gold, the group heading word does too (only the word, not the row). */
+  /* Hover a Toolkit skill or stage: the role words in "On this job" turn gold; the matching group heads get a frame (see .role-frame). */
   :root .role-hl { color: var(--accent); transition: color 0.15s; }
   @media (prefers-reduced-motion: reduce) { :root .role-hl { transition: none; } }
+  /* The role group heads (Handlers, Fixers ...) get a thin accent frame around icon + label while a stage or skill is hovered. */
+  .skill-group.role-frame { border-color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { :root .skill-group { transition: none; } }
   /* Installation: a second paragraph like the intro above it, no box, italic (Jakob, 2026-12-07: "ist mir zu laut sonst"). */
   :root .install { display: block; margin: 0.6rem 0 0.5rem; padding: 0; border: 0; border-radius: 0; background: none; color: var(--muted); font-style: italic; font-size: 1rem; text-wrap: wrap; }
   :root .install-label { font-weight: 400; color: var(--muted); }
@@ -1789,7 +1792,7 @@
 </script>
 <script>
 (function () {
-  // Hover or focus on a Toolkit skill chip or stage: highlight the role words (Handlers, Fixers ...) it belongs to, the word only.
+  // Hover or focus on a Toolkit skill chip or stage: frame the role group heads (Handlers, Fixers ...) it belongs to and turn the role words in its panel gold.
   var RX = /\b(Detective|Handler|Fixer|Cleaner)s?\b/g, lit = [];
   function role(w) { w = w.toLowerCase(); return w.slice(-1) === "s" ? w : w + "s"; }
   function wrap(p) {
@@ -1801,7 +1804,7 @@
   function clear() { lit.forEach(function (x) { x[0].classList.remove(x[1]); }); lit = []; }
   function mark(roles, panel) {
     roles.forEach(function (r) {
-      add(document.querySelector("#g-" + r + " > summary .group-text span"), "role-hl");
+      add(document.querySelector("#g-" + r + " > summary .skill-group"), "role-frame");
       if (panel) panel.querySelectorAll('.role-word[data-role="' + r + '"]').forEach(function (w) { add(w, "role-hl"); });
     });
   }
