@@ -34,6 +34,9 @@
     h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
     .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
     .case { margin: -0.75rem 0 1.5rem; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .case p, .case ul { margin: 0; }
+    .case ul { list-style: none; padding: 0; margin-top: .35rem; }
+    .case li { margin: .3rem 0; }
     .dl { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin: 1.5rem 0; }
     .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); text-decoration:none; }
     .btn:hover { border-color: var(--accent); }
@@ -238,7 +241,10 @@ html { scroll-behavior: smooth; }
     <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
     <h1>/tidy-sessions</h1>
     <p class="sum">Archives finished sessions in Claude Code Desktop, keeps the rest</p>
-    <p class="case">Featured in <a href="/case-files/finish-sessions-cleanly/">Case #003: His Last Commit</a></p>
+    <div class="case"><p class="case-label">Featured in</p>
+    <ul>
+      <li><a href="/case-files/finish-sessions-cleanly/">Case #003: His Last Commit</a></li>
+    </ul></div>
     <p>Finished sessions pile up in the sidebar of the Claude desktop app until the list is too long to find anything.</p>
     <p><strong>This skill archives your finished sessions and keeps every session that still has unfinished work.</strong></p>
     <p>It reads how each session ended. For a session with its own git branch, it also checks that the branch is merged into the main branch and that nothing is left uncommitted. A session that has been quiet for three days or more and asks nothing also counts as finished, and a series of parts is judged by its last part, so the whole chain goes together. It lists every session it kept in a table that says why it is still there, and what needs your attention. It never deletes a session, but note that the desktop app removes an archived session's working folder (its worktree) after about 30 days.</p>

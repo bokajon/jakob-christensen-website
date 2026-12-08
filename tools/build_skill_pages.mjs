@@ -83,10 +83,14 @@ const CASES = [
 { no: "009", title: "The Adventure of Silver Blaze", slug: "keep-an-agent-from-stopping-too-early", sum: "4 Rules + 3 Habits to keep an agent from stopping too early", skills: ["am-i-done", "fresh", "strays"] },
 { no: "010", title: "The Adventure of the Second Stain", slug: "write-corrections-down-once", sum: "7 Rules + 5 Habits to write each correction down once and keep your rules file short", skills: ["now-and-then", "fresh", "nothing-lost"] },
 ];
-const assigned = (name) =>
-  CASES.filter((c) => c.skills.includes(name))
-    .map((c) => `<p class="case">Featured in <a href="/case-files/${c.slug}/">Case #${c.no}: ${esc(c.title)}</a></p>`)
-    .join("\n    ");
+const assigned = (name) => {
+  const hits = CASES.filter((c) => c.skills.includes(name));
+  if (!hits.length) return "";
+  const items = hits
+    .map((c) => `<li><a href="/case-files/${c.slug}/">Case #${c.no}: ${esc(c.title)}</a></li>`)
+    .join("\n      ");
+  return `<div class="case"><p class="case-label">Featured in</p>\n    <ul>\n      ${items}\n    </ul></div>`;
+};
 
 const css = fs.readFileSync(path.join(root, "tools", "skill-page.css"), "utf8");
 const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg>';

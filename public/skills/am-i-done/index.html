@@ -34,6 +34,9 @@
     h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
     .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
     .case { margin: -0.75rem 0 1.5rem; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .case p, .case ul { margin: 0; }
+    .case ul { list-style: none; padding: 0; margin-top: .35rem; }
+    .case li { margin: .3rem 0; }
     .dl { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin: 1.5rem 0; }
     .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); text-decoration:none; }
     .btn:hover { border-color: var(--accent); }
@@ -238,9 +241,12 @@ html { scroll-behavior: smooth; }
     <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
     <h1>/am-i-done</h1>
     <p class="sum">Checks whether the whole task is finished before you close the chat</p>
-    <p class="case">Featured in <a href="/case-files/finish-sessions-cleanly/">Case #003: His Last Commit</a></p>
-    <p class="case">Featured in <a href="/case-files/keep-many-sessions-stable/">Case #004: The Sign of the Many</a></p>
-    <p class="case">Featured in <a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009: The Adventure of Silver Blaze</a></p>
+    <div class="case"><p class="case-label">Featured in</p>
+    <ul>
+      <li><a href="/case-files/finish-sessions-cleanly/">Case #003: His Last Commit</a></li>
+      <li><a href="/case-files/keep-many-sessions-stable/">Case #004: The Sign of the Many</a></li>
+      <li><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009: The Adventure of Silver Blaze</a></li>
+    </ul></div>
     <p>When you close a chat, it is hard to know whether anything is left behind. Work can sit in another session, in an unsaved change or in a request that was quietly dropped, and nobody remembers it later.</p>
     <p><strong>This skill goes through everything the chat set in motion and lists what is still open:</strong> requests you made that were never done, sessions that still run or wait for you, and work that is not yet committed (saved in git), merged into the main branch or deployed (put online).</p>
     <p>It answers with a colour. Green means you can close the chat, orange means nothing open was found but not everything could be checked, and red comes with the list of open points. It only reports and never fixes anything or archives a session. On green it marks the session finished. It also offers once to add a rule to your instruction file (the file where your agent reads your standing rules), so that every finished chat ends with the word "Done." and you can see at a glance that it is closed.</p>
