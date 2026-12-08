@@ -150,7 +150,15 @@
     .rules .why { grid-column: 2; margin: .9rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--learn); font-size: .875rem; color: var(--muted); }
     .rules .why .eff { margin-top: .5rem; font-size: .8125rem; color: var(--learn); }
     .rules .why p { margin: 0; }
-    .rules .why .lab { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--learn); margin-bottom: .2rem; }
+    .rules .why .lab { display: flex; align-items: baseline; gap: .5rem; width: 100%; margin: 0; padding: 0; border: 0; background: none; font: inherit; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-align: left; color: var(--learn); cursor: var(--cursor-pointer, pointer); }
+    .rules .why .lab::after { content: ""; flex: none; width: .4rem; height: .4rem; margin-left: auto; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.15rem) rotate(45deg); transition: transform 250ms ease; }
+    .rules .why .lab[aria-expanded="true"]::after { transform: translateY(.05rem) rotate(-135deg); }
+    .rules .why .lab[aria-expanded="true"] { margin-bottom: .2rem; }
+    .rules .why .lab:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+    .rules .why .why-body:not([hidden]) { animation: why-in 250ms ease; }
+    .rules .why.is-closing .why-body { animation: none; }
+    @keyframes why-in { from { opacity: 0; transform: translateY(-4px); } }
+    @media (prefers-reduced-motion: reduce) { .rules .why .why-body, .rules .why .lab::after { animation: none; transition: none; } }
     .box { margin: 2.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
     .box h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
     .box p, .box ul { max-width: none; margin: .5rem 0 0; }
@@ -189,7 +197,7 @@ html { scroll-behavior: smooth; }
   .kits-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0 1.1rem; }
   .kits-head { cursor: pointer; -webkit-user-select: none; user-select: none; }
   .kits-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
-  .kits-head:hover .skill-group { color: var(--accent); }
+  .kits-head:hover .skill-group { border-color: var(--accent); }
   .kits:not(.is-collapsed) .group-sign::before, .kits:not(.is-collapsed) .group-sign::after { transform: rotate(180deg); }
   .kits.is-collapsed .kits-head { margin-bottom: 0; }
   .kits.is-collapsed .kits-body { display: none; }
@@ -210,8 +218,8 @@ html { scroll-behavior: smooth; }
   .kit-member { display: inline-flex; align-items: baseline; gap: 0.5rem; padding: 0.3rem 0.65rem; border: 1px solid var(--border-strong); border-radius: 0.5rem; background: transparent; color: var(--fg); font: inherit; cursor: pointer; }
   .kit-member:hover { border-color: var(--accent); }
   .km-name { font-family: var(--f-names); font-size: 0.9rem; }
-  .download.pack-dl { border-color: var(--border-strong); color: var(--accent); }
-  .download.pack-dl:hover { border-color: var(--accent); background: var(--accent-tint); }
+  .download.pack-dl { border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: var(--accent-tint); color: var(--accent); }
+  .download.pack-dl:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
   .kit-chip-flash { animation: chip-flash 1.4s ease; }
   .kit-trail { position: fixed; left: 50%; bottom: 1.25rem; z-index: 30; display: flex; align-items: center; gap: .85rem; max-width: calc(100vw - 1.5rem); padding: .5rem .5rem .5rem 1rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface); color: var(--fg); box-shadow: var(--rest); font-size: .9rem; opacity: 0; transform: translate(-50%, .75rem); pointer-events: none; transition: opacity .35s ease, transform .35s ease; }
   .kit-trail.is-on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
@@ -352,7 +360,7 @@ html { scroll-behavior: smooth; }
     <p class="lede">So the two halves belong together as one loop. When the same correction comes a second time, the agent writes it as one short line into the rules file. The date, the incident and the reasoning go into a second file that is read only when needed, and a script checks the rule where it can. When the file crosses a size I decided on in advance, I trim it with a backup and a line-by-line check that nothing got lost, and the next correction starts the loop again.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Write a correction down the second time, as one short line.<small>Keep its story in a second file, add a check where a script can, and trim at a size set in advance.</small></p>
 
-    <nav class="glance" aria-label="The agent rules at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">When your human gives you the same correction a second time, write it into the rules file in that turn</a></li><li><a href="#rule-2">Do not turn every correction into a rule</a></li><li><a href="#rule-3">Start every rule with the moment it applies</a></li><li><a href="#rule-4">Where a script can check the rule, add a check that runs when you finish</a></li><li><a href="#rule-5">Look up a permission that was already given before you ask for it again</a></li><li><a href="#rule-6">Keep a rule in the file as a short instruction and move its history to a second file</a></li><li><a href="#rule-7">Write down the size at which you trim, back up the old text, and trim when the file crosses that size</a></li></ol></nav>
+    <nav class="glance" aria-label="The agent rules and habits at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">When your human gives you the same correction a second time, write it into the rules file in that turn</a></li><li><a href="#rule-2">Do not turn every correction into a rule</a></li><li><a href="#rule-3">Start every rule with the moment it applies</a></li><li><a href="#rule-4">Where a script can check the rule, add a check that runs when you finish</a></li><li><a href="#rule-5">Look up a permission that was already given before you ask for it again</a></li><li><a href="#rule-6">Keep a rule in the file as a short instruction and move its history to a second file</a></li><li><a href="#rule-7">Write down the size at which you trim, back up the old text, and trim when the file crosses that size</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Say a correction so that it fits in a rule</a></li><li><a href="#habit-2">When the same correction comes a second time, ask why the agent missed it</a></li><li><a href="#habit-3">Once a week, count your repeats and weigh the file</a></li><li><a href="#habit-4">Put the rules file under version control</a></li><li><a href="#habit-5">When a second tool reads a copy of the file, compare the two after each change</a></li></ol></nav>
 
     <figure class="figbox">
       <p class="figt">How often I gave each correction, 31 October to 7 December</p>
@@ -438,7 +446,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">When your human gives you the same correction a second time, write it into the rules file in that turn</h3>
           <p class="r">Write it as one short line that says what you do and when. First search the file for a line that already covers the topic, and sharpen that line if its trigger fits the moment.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>I gave the correction about links eight times between 10 and 27 November, and the version of the rule that held was written only at the end of that stretch. The old rule sat inside the longest line of my file and never matched the moment, so it never fired. Three more corrections followed in the next ten days, each about a kind of link the check did not cover yet. The number of rule lines in my file barely moved, from 52 on 2 December to 55 on 7 December, before the fourth trim, but the file got 1.4 KB bigger in the same days, because the lines I already had got longer. That is why a line that covers the topic is sharpened and not added to.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>I gave the correction about links eight times between 10 and 27 November, and the version of the rule that held was written only at the end of that stretch. The old rule sat inside the longest line of my file and never matched the moment, so it never fired. Three more corrections followed in the next ten days, each about a kind of link the check did not cover yet. The number of rule lines in my file barely moved, from 52 on 2 December to 55 on 7 December, before the fourth trim, but the file got 1.4 KB bigger in the same days, because the lines I already had got longer. That is why a line that covers the topic is sharpened and not added to.</p></div></div>
       </li>
       <li id="rule-2">
         <div class="what">
@@ -446,7 +454,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Do not turn every correction into a rule</h3>
           <p class="r">A correction stays out of the rules file when it is about one task or one file, when it is a taste that may change next week, or when an existing line already covers it, so you sharpen that line. A permission that applies every time is the exception and becomes a standing line at once (rule 5).</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Writing everything down is how my global file went from 8.3 KB on 7 November to 29.0 KB on 29 November. Of the 85 edits to it in that month, 79 made it longer, by 17.6 KB together. Claude Sonnet 5 labelled 29 of them as following a correction after a mistake of the agent, 20 as a request from me and 36 as unclear. I did not count how many of my corrections would have stayed out under this rule, so it is the rule I would set and not one I tested.</p><p class="eff"><b>Only the problem measured.</b> I did not count how many corrections would have stayed out under this rule.</p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>Writing everything down is how my global file went from 8.3 KB on 7 November to 29.0 KB on 29 November. Of the 85 edits to it in that month, 79 made it longer, by 17.6 KB together. Claude Sonnet 5 labelled 29 of them as following a correction after a mistake of the agent, 20 as a request from me and 36 as unclear. I did not count how many of my corrections would have stayed out under this rule, so it is the rule I would set and not one I tested.</p><p class="eff">I did not count how many corrections would have stayed out under this rule.</p></div></div>
       </li>
       <li id="rule-3">
         <div class="what">
@@ -454,7 +462,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Start every rule with the moment it applies</h3>
           <p class="r">Name the moment by what you do, for example "whenever you name a file", not by what you were told to do.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The old rule about links sat inside the longest line of my file and applied only when the agent was told to point me at something. A result list with a folder path and bare file names never matched that, so the rule never fired. Its own line with the trigger "you name a file" fixed it.</p><p class="eff"><b>Effect measured:</b> together with rule 4, 25.6% of the replies with which agents ended a turn named a file without a link before the rule as its own line and the check, and 13.0% with both. The line and the check arrived together, so I cannot say how much of the drop is the trigger.</p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>The old rule about links sat inside the longest line of my file and applied only when the agent was told to point me at something. A result list with a folder path and bare file names never matched that, so the rule never fired. Its own line with the trigger "you name a file" fixed it.</p><p class="eff"><b>Effect measured:</b> together with rule 4, 25.6% of the replies with which agents ended a turn named a file without a link before the rule as its own line and the check, and 13.0% with both. The line and the check arrived together, so I cannot say how much of the drop is the trigger.</p></div></div>
       </li>
       <li id="rule-4">
         <div class="what">
@@ -462,7 +470,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Where a script can check the rule, add a check that runs when you finish</h3>
           <p class="r">A rule says what to do and a check notices when you did not, so give a rule a check whenever the break is visible in the text.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The link rule had nothing that enforced it, which is why I had to repeat it. Before the rule as its own line and the check, 25.6% of the replies with which agents ended a turn named a file without a link, and with both it was 13.0%, so the rule roughly halved the misses, but the agent still forgot it in about one reply in eight. In the same stretch the check stopped 669 replies that would have reached me without a link. What I cannot show is that the check alone caused the halving, because the rule and the check arrived together and the work was not the same in both stretches.</p><p class="eff"><b>Effect measured:</b> 25.6% of the replies with which agents ended a turn named a file without a link before the rule as its own line and the check, and 13.0% with both, and the check stopped 669 replies that would have reached me without a link. The rule and the check arrived together and the work was not the same in both stretches, so the check alone is not shown to have caused the drop.</p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>The link rule had nothing that enforced it, which is why I had to repeat it. Before the rule as its own line and the check, 25.6% of the replies with which agents ended a turn named a file without a link, and with both it was 13.0%, so the rule roughly halved the misses, but the agent still forgot it in about one reply in eight. In the same stretch the check stopped 669 replies that would have reached me without a link. What I cannot show is that the check alone caused the halving, because the rule and the check arrived together and the work was not the same in both stretches.</p><p class="eff"><b>Effect measured:</b> 25.6% of the replies with which agents ended a turn named a file without a link before the rule as its own line and the check, and 13.0% with both, and the check stopped 669 replies that would have reached me without a link. The rule and the check arrived together and the work was not the same in both stretches, so the check alone is not shown to have caused the drop.</p></div></div>
       </li>
       <li id="rule-5">
         <div class="what">
@@ -470,7 +478,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Look up a permission that was already given before you ask for it again</h3>
           <p class="r">Write a permission that applies every time as a standing one, name the exact action, and ask only for what it does not cover.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>36 times before 1 December my only message to an agent was a yes to push or deploy, in 33 sessions, 10 of them on one day, and the messages I recovered from the logs of my sessions add at least 7 more of the same kind, 6 before 1 December and 1 after. Each time I had already given the same answer in another session.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-5">Why</button><div class="why-body" id="why-5" hidden><p>36 times before 1 December my only message to an agent was a yes to push or deploy, in 33 sessions, 10 of them on one day, and the messages I recovered from the logs of my sessions add at least 7 more of the same kind, 6 before 1 December and 1 after. Each time I had already given the same answer in another session.</p></div></div>
       </li>
       <li id="rule-6">
         <div class="what">
@@ -478,7 +486,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Keep a rule in the file as a short instruction and move its history to a second file</h3>
           <p class="r">Put the date, the incident and the reasoning into a detail file that you read only when you act on that rule, and leave one line with the instruction in the rules file.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Every trim I made kept the old wording in a second file: it grew from 98 KB on 3 December to 125 KB on 7 December and to 127 KB after the fourth trim, while the rules file stayed between 26 and 30 KB until that fourth trim brought it to 23.5 KB. The agent reads the first one every time and the second only when it needs it.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>Every trim I made kept the old wording in a second file: it grew from 98 KB on 3 December to 125 KB on 7 December and to 127 KB after the fourth trim, while the rules file stayed between 26 and 30 KB until that fourth trim brought it to 23.5 KB. The agent reads the first one every time and the second only when it needs it.</p></div></div>
       </li>
       <li id="rule-7">
         <div class="what">
@@ -486,7 +494,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Write down the size at which you trim, back up the old text, and trim when the file crosses that size</h3>
           <p class="r">Pick a size in bytes for the rules file, check it at the end of a session that changed it, and trim at once when it is above. Before you trim, copy the whole file to a dated backup, move text word for word, and compare line by line before you finish.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>After the first trim the file went from 21.5 KB to 29.7 KB in four days. Each of my last three trims started when the file was already above 27 KB, so a size written down in advance would have caught them earlier.</p><p>I made four trims in nine days, and each left a copy of the old wording in the detail file, 29.0 KB for the first one. That is why I could look up what a rule said before it was shortened, and why a rule I regretted cutting could come back unchanged.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-7">Why</button><div class="why-body" id="why-7" hidden><p>After the first trim the file went from 21.5 KB to 29.7 KB in four days. Each of my last three trims started when the file was already above 27 KB, so a size written down in advance would have caught them earlier.</p><p>I made four trims in nine days, and each left a copy of the old wording in the detail file, 29.0 KB for the first one. That is why I could look up what a rule said before it was shortened, and why a rule I regretted cutting could come back unchanged.</p></div></div>
       </li>
     </ol>
 
@@ -502,35 +510,35 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Say a correction so that it fits in a rule</h3>
           <p class="r">Name the thing, the moment it applies and what should happen, for example "when you point me at a result, give me the link".</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A correction like "remember this" has no moment in it, so there is nothing for the agent or for me to put into a file. The ones that held were the ones where I could write the moment and the action as one sentence.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-8">Why</button><div class="why-body" id="why-8" hidden><p>A correction like "remember this" has no moment in it, so there is nothing for the agent or for me to put into a file. The ones that held were the ones where I could write the moment and the action as one sentence.</p></div></div>
       </li>
       <li id="habit-2">
         <div class="what">
           <h3 class="t">When the same correction comes a second time, ask why the agent missed it</h3>
           <p class="r">Ask the agent to find where the rule is, what triggers it and why that did not fire, before you ask it to try harder.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>After my eighth message about links I asked exactly that, and the answer was a rule hidden in a long line with a narrow trigger. Asking the agent to remember it better had not worked in the seven messages before.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-9">Why</button><div class="why-body" id="why-9" hidden><p>After my eighth message about links I asked exactly that, and the answer was a rule hidden in a long line with a narrow trigger. Asking the agent to remember it better had not worked in the seven messages before.</p></div></div>
       </li>
       <li id="habit-3">
         <div class="what">
           <h3 class="t">Once a week, count your repeats and weigh the file</h3>
           <p class="r">Search your own messages for the words you use when you repeat yourself and list the corrections that appear three or more times. Run one command that prints the size of the rules file in bytes and its number of lines, and keep both results in a note with the date.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Check the tool you count with, not only the numbers. My own note said I gave the line-break correction more than five separate times, and the copy of my messages showed three, so I trusted the copy. The note was right: the copy had left out every message that the app had put a notice in front of, and with those recovered the count is six.</p><p>My global file is not under version control. I could rebuild its history only from four moments when an agent wrote the whole file and from the backups I had made before trims, so I have no value for the days in between.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-10">Why</button><div class="why-body" id="why-10" hidden><p>Check the tool you count with, not only the numbers. My own note said I gave the line-break correction more than five separate times, and the copy of my messages showed three, so I trusted the copy. The note was right: the copy had left out every message that the app had put a notice in front of, and with those recovered the count is six.</p><p>My global file is not under version control. I could rebuild its history only from four moments when an agent wrote the whole file and from the backups I had made before trims, so I have no value for the days in between.</p></div></div>
       </li>
       <li id="habit-4">
         <div class="what">
           <h3 class="t">Put the rules file under version control</h3>
           <p class="r">Keep the file in a folder that git tracks, or copy it into one when you change it, so each change has a date and a size.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The file for this website is tracked, and its 43 changes gave me an exact curve in minutes. For the global file the same question took a scan of about 3,000 transcripts.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-11">Why</button><div class="why-body" id="why-11" hidden><p>The file for this website is tracked, and its 43 changes gave me an exact curve in minutes. For the global file the same question took a scan of about 3,000 transcripts.</p></div></div>
       </li>
       <li id="habit-5">
         <div class="what">
           <h3 class="t">When a second tool reads a copy of the file, compare the two after each change</h3>
           <p class="r">Run a diff of the file and its copy and write down on purpose which lines differ and why.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>My Codex copy is 25.7 KB against 23.5 KB for the Claude file, and the diff shows nine changed lines, because the copy keeps the lines that the first file moved into hooks. I found the difference only because I measured it.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-12">Why</button><div class="why-body" id="why-12" hidden><p>My Codex copy is 25.7 KB against 23.5 KB for the Claude file, and the diff shows nine changed lines, because the copy keeps the lines that the first file moved into hooks. I found the difference only because I measured it.</p></div></div>
       </li>
     </ol>
 
@@ -614,6 +622,7 @@ html { scroll-behavior: smooth; }
       <ul>
         <li>I searched my messages from 31 October to 7 December for three corrections I knew I had repeated, and read the link and line-break matches one by one. For the link correction I also ran the same check that now stops the agent, afterwards, over every reply with which an agent ended a turn, to see what the agent did and not only what I said.</li>
         <li>I read the size of my global rules file from the times an agent wrote the whole file, from the copies I saved before trims and from the file itself, and the size of the website's file from its version history. I counted rule lines and named checks in each saved copy.</li>
+        <li>Unless a rule says Effect measured, its numbers show the problem, not whether the rule fixed it.</li>
       </ul>
 
       <h3>Measurements</h3>
@@ -726,10 +735,10 @@ html { scroll-behavior: smooth; }
             <p class="kit-crews">On this job: 2 Cleaners</p>
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cleanup-crew"><span class="km-name">/cleanup-crew</span><span class="crew-pill">6 skills in 1</span></button></li><li><button type="button" class="kit-member" data-skill="sweep"><span class="km-name">/sweep</span></button></li></ul>
           </div><div class="kit-panel" id="kit-3d" hidden>
-            <div class="kit-top"><p class="kit-when">Making 3D models usable: cut a generated model into parts that move, bake it into pixel sprites for a 2D game, and check the result before you spend more on it.</p>
-            <a class="download pack-dl" href="/agent-skills/kit-3d.zip" download="kit-3d.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 3</span></a></div>
-            <p class="kit-crews">On this job: 2 Fixers, 1 Detective</p>
-            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="chop-shop"><span class="km-name">/chop-shop</span></button></li><li><button type="button" class="kit-member" data-skill="sprite-shop"><span class="km-name">/sprite-shop</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
+            <div class="kit-top"><p class="kit-when">Making 3D models usable: build a batch of game props from one word, cut a generated model into parts that move, bake it into pixel sprites for a 2D game, and check the result before you spend more on it.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-3d.zip" download="kit-3d.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 4</span></a></div>
+            <p class="kit-crews">On this job: 3 Fixers, 1 Detective</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="chop-shop"><span class="km-name">/chop-shop</span></button></li><li><button type="button" class="kit-member" data-skill="sprite-shop"><span class="km-name">/sprite-shop</span></button></li><li><button type="button" class="kit-member" data-skill="kiln"><span class="km-name">/kiln</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
           </div>
           </div>
           </div>
@@ -936,6 +945,39 @@ html { scroll-behavior: smooth; }
     a.onfinish = done;
     setTimeout(done, MS + 120, a);
     a.oncancel = function () { if (d._anim === a) done(); };
+  });
+})();
+</script>
+<script>/* Why blocks start collapsed: one opens at a time, height glides 250 ms ease, content fades in, reduced motion switches it off. */
+(function () {
+  var all = Array.prototype.slice.call(document.querySelectorAll(".rules .why"));
+  function toggle(w, open) {
+    var b = w.querySelector(".lab"), body = w.querySelector(".why-body");
+    if ((b.getAttribute("aria-expanded") === "true") === open) return;
+    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (w._glide) { var old = w._glide; w._glide = null; old.cancel(); }
+    var from = w.offsetHeight;
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+    w.classList.toggle("is-closing", !open);
+    body.hidden = !open;
+    var to = w.offsetHeight;
+    if (!open) body.hidden = false;
+    if (calm || !w.animate || from === to) { body.hidden = !open; w.classList.remove("is-closing"); return; }
+    w.style.overflow = "hidden";
+    var a = w._glide = w.animate({ height: [from + "px", to + "px"] }, { duration: 250, easing: "ease" });
+    function end() {
+      if (w._glide !== a) return;
+      w._glide = null; w.style.overflow = ""; w.classList.remove("is-closing"); body.hidden = !open;
+    }
+    a.onfinish = a.oncancel = end;
+    setTimeout(function () { if (w._glide === a) a.cancel(); }, 380); /* a background tab may not tick animations */
+  }
+  all.forEach(function (w) {
+    w.querySelector(".lab").addEventListener("click", function () {
+      var open = this.getAttribute("aria-expanded") !== "true";
+      if (open) all.forEach(function (o) { if (o !== w) toggle(o, false); });
+      toggle(w, open);
+    });
   });
 })();
 </script>

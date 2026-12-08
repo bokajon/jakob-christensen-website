@@ -26,25 +26,17 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    Why: The full check is the project's whole test, lint and build run, and the related tests are only the ones that cover the changed files. The commit has to wait until the tests are through, so a shorter test run means a shorter wait.
 
-   Only the problem measured.
-
 2. **Long commands go to the background.** Run any command that may take more than about two minutes in the background. While it runs, keep doing independent work, and end your reply only when nothing else is left to do. When the notification arrives, check the result before you report the work as done. Never wait in a loop.
 
    Why: While the agent waits for a foreground command to finish, it cannot move on to its next step, and a long command can hold it up for minutes.
-
-   Only the problem measured.
 
 3. **No go-ahead questions for routine steps.** Do not ask for a go-ahead on routine steps (a commit of your own work where committing is allowed, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.
 
    Why: Every question that blocks further work stops the session until I answer, even when the answer is a plain "yes".
 
-   Only the problem measured.
-
 4. **Give new scripts a time limit.** Give a new script that runs over a large folder tree a time limit built into the script or your tool's timeout setting, or run it in the background with progress lines and stop it if the lines stop coming.
 
    Why: I cannot know in advance how long a new script takes on a large folder tree. Without a time limit or progress lines, a script that hangs looks just like one that is working slowly.
-
-   Only the problem measured.
 
 5. **Link node_modules into a new worktree.** In an npm (JavaScript) project without workspaces, create a worktree by linking `node_modules` from the main checkout when the lockfile and the Node version match (on Windows a junction, in Claude Code the setting `worktree.symlinkDirectories`). If they do not match, or the worktree needs different dependencies, run `npm ci` inside the new worktree.
 
@@ -56,15 +48,11 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    Why: Two branches that change the same file can end in a merge conflict, which means git cannot combine the two edits by itself and someone has to resolve it before the work lands.
 
-   Only the problem measured.
-
 ## Habits for you (an agent cannot do these)
 
 1. **Bundle decisions into one question.** Have the agent put independent decisions into one question, and keep decisions apart when the answer to one changes the next.
 
    Why: A question that waits for you stops the session. My reply time was about half of all session time, so every question that can be avoided or bundled saves a wait.
-
-   Only the problem measured.
 
    Or use the [/cold-case](https://jakobchristensen.com/skills/cold-case/) skill: it collects the open questions of all your sessions into one pass. A skill is a reusable instruction file for your agent. Mine are free: you download one from its page, and from then on your agent follows it when you type its name.
 
@@ -72,13 +60,9 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    Why: Each follow-up question stops the agent until you have answered, so a brief that settles the open points up front saves those waits.
 
-   Only the problem measured.
-
 3. **Batch small requests.** Collect related small requests and send them as one batch. The agent runs the related tests as it goes and the full check once, when the batch is ready to merge, not after every change.
 
    Why: The full check runs everything, however small the change, so running it after every tiny change adds that wait every time.
-
-   Only the problem measured.
 
 ## Check your own setup
 
@@ -117,6 +101,7 @@ Here are three statements about speed that sound plausible, and what the measure
 ### Summary
 
 - Across 2,659 of my Claude Code sessions in October and November 2026, the agent worked in 52 % of the session time (367 h of 703 h) and I took the rest to reply.
+- Unless a rule says Effect measured, its numbers show the problem, not whether the rule fixed it.
 
 ### Measurements
 

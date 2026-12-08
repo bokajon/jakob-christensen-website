@@ -54,6 +54,15 @@
 .shot{margin:1.4rem 0}
 .shot img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid rgba(255,255,255,.12)}
 .shot figcaption{margin-top:.5rem;font-size:.9em;opacity:.75}
+/* Lightbox: click or Enter on a figure image shows it large over a dark backdrop, Esc or a click closes it. */
+.shot img{cursor:zoom-in}
+.shot img:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.lb{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(8,7,6,.92);cursor:zoom-out;animation:lb-in .2s ease}
+.lb img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:6px;box-shadow:0 8px 40px rgba(0,0,0,.6)}
+.lb button{position:absolute;top:.75rem;right:.75rem;min-width:44px;min-height:44px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(0,0,0,.5);color:#fff;font-size:1.4rem;line-height:1;cursor:pointer}
+.lb button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@keyframes lb-in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.lb{animation:none}}
 
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
 .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 26rem))) minmax(0, 1fr); align-items: start; }
@@ -75,7 +84,7 @@ html { scroll-behavior: smooth; }
   .kits-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0 1.1rem; }
   .kits-head { cursor: pointer; -webkit-user-select: none; user-select: none; }
   .kits-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
-  .kits-head:hover .skill-group { color: var(--accent); }
+  .kits-head:hover .skill-group { border-color: var(--accent); }
   .kits:not(.is-collapsed) .group-sign::before, .kits:not(.is-collapsed) .group-sign::after { transform: rotate(180deg); }
   .kits.is-collapsed .kits-head { margin-bottom: 0; }
   .kits.is-collapsed .kits-body { display: none; }
@@ -96,8 +105,8 @@ html { scroll-behavior: smooth; }
   .kit-member { display: inline-flex; align-items: baseline; gap: 0.5rem; padding: 0.3rem 0.65rem; border: 1px solid var(--border-strong); border-radius: 0.5rem; background: transparent; color: var(--fg); font: inherit; cursor: pointer; }
   .kit-member:hover { border-color: var(--accent); }
   .km-name { font-family: var(--f-names); font-size: 0.9rem; }
-  .download.pack-dl { border-color: var(--border-strong); color: var(--accent); }
-  .download.pack-dl:hover { border-color: var(--accent); background: var(--accent-tint); }
+  .download.pack-dl { border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: var(--accent-tint); color: var(--accent); }
+  .download.pack-dl:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
   .kit-chip-flash { animation: chip-flash 1.4s ease; }
   .kit-trail { position: fixed; left: 50%; bottom: 1.25rem; z-index: 30; display: flex; align-items: center; gap: .85rem; max-width: calc(100vw - 1.5rem); padding: .5rem .5rem .5rem 1rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface); color: var(--fg); box-shadow: var(--rest); font-size: .9rem; opacity: 0; transform: translate(-50%, .75rem); pointer-events: none; transition: opacity .35s ease, transform .35s ease; }
   .kit-trail.is-on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
@@ -231,8 +240,11 @@ html { scroll-behavior: smooth; }
     <p class="sum">Builds a batch of game props end to end</p>
     <p>A game needs many small props: barrels, carts, fences, crosses. Each one drawn and modelled by hand costs an afternoon, and ten of them in a matching style cost a week. Generators can make each step, but gluing them together by hand (paint a sheet, build a model, cut it apart, make it light enough for a game) is where the time goes.</p>
     <p><strong>This skill runs that whole chain for one batch of ten props. You type a word or a list, and it picks ten assets from your project's catalogue, paints them on one sheet with Codex, builds one 3D model from the sheet with Tripo, cuts the model into ten named parts and thins each part to a game version.</strong></p>
+    <figure class="shot"><img src="/skills/kiln/set2-sheet.webp" width="1536" height="1024" alt="Ten painted props on a dark background: an oil barrel, a milk can, a woodpile, a mine cart, a mine support, a wire obstacle, a sandbag wall, a signpost, a snow fence and a lantern post, all weathered wood and rusty iron with frost on top." loading="lazy"><figcaption>The sheet Codex paints for one set: ten props of the same world in one matching style, ready to become one 3D model.</figcaption></figure>
     <p>The skill itself is only a launcher. It reads one config file in your project, <code>.claude/kiln.json</code>, which holds everything that belongs to your game: the style reference images, the world and tone text, the asset catalogue, the output folders, the Blender path and the commands for your project's own commit and filing steps. On the first run it copies an example config and fills it from your project's documents, asking only for what the documents do not answer. Then it starts one fresh agent session that follows a short runbook and asks nothing more.</p>
     <p>The cut works on the one model Tripo returns. Its pieces are found by their shape, grouped by position into the grid of the sheet and named in the order of your prompt. A run stops with a list when two assets touch each other, so you can paint the sheet again. Every part is thinned on its own, by default to about 6000 triangles, and a check confirms that all ten parts exist and stay inside the triangle range. You see each result as it is made: the painted sheet, the cut with every part in its own colour and pulled apart, the game version, and a closing page with the credits and the time of each step.</p>
+    <figure class="shot"><img src="/skills/kiln/set2-cut.webp" width="2800" height="690" alt="The same ten props as a 3D model in ten flat colours, seen from the front, right, back and left, with a colour legend listing the ten parts by name." loading="lazy"><figcaption>The cut of the one model Tripo returns, from four sides. Every colour is one named part, and the legend lists the ten. The labels are in German because the skill was first run in a German project.</figcaption></figure>
+    <figure class="shot"><img src="/skills/kiln/set2-game.webp" width="1320" height="1070" alt="The ten thinned game parts pulled apart on a dark background, each in its own colour, next to the same colour legend." loading="lazy"><figcaption>The game version: the ten parts pulled apart, each thinned to a few thousand triangles and checked.</figcaption></figure>
     <p>It does not overwrite anything. Every new result gets a new version number next to the old one. The Codex and Tripo steps cost credits, about 50 Tripo credits per set according to the reference run, and the skill names them before it starts.</p>
     <p>What it does not do: only the kind props exists, rigged figures and buildings are not built. Running two sets in parallel (<code>/kiln props 2</code>) has never been run end to end. It needs Blender (a 3D program), Python 3 with Pillow and numpy, the Codex CLI and a Tripo account. Start it with <code>/kiln</code>, or <code>/kiln props barrel, bell, well</code> to name the assets.</p>
     <p class="dl">
@@ -312,10 +324,10 @@ html { scroll-behavior: smooth; }
             <p class="kit-crews">On this job: 2 Cleaners</p>
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cleanup-crew"><span class="km-name">/cleanup-crew</span><span class="crew-pill">6 skills in 1</span></button></li><li><button type="button" class="kit-member" data-skill="sweep"><span class="km-name">/sweep</span></button></li></ul>
           </div><div class="kit-panel" id="kit-3d" hidden>
-            <div class="kit-top"><p class="kit-when">Making 3D models usable: cut a generated model into parts that move, bake it into pixel sprites for a 2D game, and check the result before you spend more on it.</p>
-            <a class="download pack-dl" href="/agent-skills/kit-3d.zip" download="kit-3d.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 3</span></a></div>
-            <p class="kit-crews">On this job: 2 Fixers, 1 Detective</p>
-            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="chop-shop"><span class="km-name">/chop-shop</span></button></li><li><button type="button" class="kit-member" data-skill="sprite-shop"><span class="km-name">/sprite-shop</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
+            <div class="kit-top"><p class="kit-when">Making 3D models usable: build a batch of game props from one word, cut a generated model into parts that move, bake it into pixel sprites for a 2D game, and check the result before you spend more on it.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-3d.zip" download="kit-3d.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 4</span></a></div>
+            <p class="kit-crews">On this job: 3 Fixers, 1 Detective</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="chop-shop"><span class="km-name">/chop-shop</span></button></li><li><button type="button" class="kit-member" data-skill="sprite-shop"><span class="km-name">/sprite-shop</span></button></li><li><button type="button" class="kit-member is-here" data-skill="kiln"><span class="km-name">/kiln</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
           </div>
           </div>
           </div>
@@ -441,6 +453,41 @@ html { scroll-behavior: smooth; }
       </aside><script>if(window.__classic)document.currentScript.previousElementSibling.remove()</script><!--cb:aside:end-->
   <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
   </div></div>
+  <script>
+  (function () {
+    var imgs = document.querySelectorAll("main img");
+    if (!imgs.length) return;
+    var box = null, last = null;
+    function close() {
+      if (!box) return;
+      document.removeEventListener("keydown", key, true);
+      box.remove(); box = null;
+      if (last) last.focus();
+    }
+    function key(e) {
+      if (e.key === "Escape") { e.preventDefault(); close(); }
+      else if (e.key === "Tab") { e.preventDefault(); box.querySelector("button").focus(); }
+    }
+    function open(img) {
+      last = img;
+      box = document.createElement("div");
+      box.className = "lb"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", img.alt || "Image");
+      var big = document.createElement("img"); big.src = img.currentSrc || img.src; big.alt = img.alt;
+      var x = document.createElement("button"); x.type = "button"; x.setAttribute("aria-label", "Close image"); x.title = "Close (Esc)"; x.textContent = "×";
+      box.appendChild(big); box.appendChild(x);
+      box.addEventListener("click", close);
+      document.body.appendChild(box);
+      document.addEventListener("keydown", key, true);
+      x.focus();
+    }
+    imgs.forEach(function (img) {
+      img.tabIndex = 0; img.setAttribute("role", "button");
+      img.setAttribute("aria-label", "Enlarge image: " + (img.alt || ""));
+      img.addEventListener("click", function () { open(img); });
+      img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(img); } });
+    });
+  })();
+  </script>
 <!--cb:js:start--><script>
 (function () {
   // Side section on the skill page and the Case File: the toolkit steps open one panel at a time (250 ms ease), nothing is open at load.

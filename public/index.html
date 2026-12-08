@@ -201,13 +201,13 @@
     .group-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.445rem 0 1.505rem; border-top: 1px solid var(--border); cursor: pointer; list-style: none; -webkit-user-select: none; user-select: none; }
     .group-head::-webkit-details-marker { display: none; }
     .group-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-    .skill-group { margin: 0; font-size: 0.975rem; font-weight: 650; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg); transition: color 0.15s; }
+    .skill-group { margin: calc(-0.4rem - 1px) calc(-0.75rem - 1px); padding: 0.4rem 0.75rem; border: 1px solid transparent; border-radius: 0.5rem; font-size: 0.975rem; font-weight: 650; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg); transition: color 0.15s, border-color 0.15s; }
     .group-icon { width: 28.75px; height: 28.75px; flex: none; color: var(--accent); stroke-width: 1.13; }
     /* Jakob, 2026-12-07: icon animations removed for now (maybe back later); only the Cases folder animates. Extras of the icons stay hidden. */
 .group-icon .ex { pointer-events: none; opacity: 0; }
 #bundles-toggle .k-lid path:first-child { fill: var(--surface); }
     .skill-group { display: inline-flex; align-items: center; gap: 0.95rem; }
-    .group-head:hover .skill-group { color: var(--accent); }
+    .group-head:hover .skill-group { border-color: var(--accent); }
     .group-meta { display: inline-flex; align-items: center; gap: 0.75rem; }
     .group-count { font-size: 0.78rem; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; color: var(--muted); }
     /* Plus that turns into a minus: the upright bar lies down onto the flat one. */
@@ -247,6 +247,8 @@
     .fav-legend .fav { margin: 0 0.35rem 0 0; flex: none; top: 0; }
     .fav-legend .fav-dot, .fav-legend .fav-square { margin: 0 0.35rem 0 0.16875rem; }
     .fav-legend .fav-dot + .fav, .fav-legend .fav-square + .fav { margin-left: 0; }
+    /* The star's arms are thin, so its box edge looks far from the square: put it exactly one dot-to-square step (0.7625rem) from the square centre, text keeps its place (Jakob, 2026-12-08). */
+    .fav-legend .fav-square + .fav-diamond { margin-left: -0.16875rem; margin-right: 0.51875rem; }
     /* Own tooltip for the marks: the native title is thin to hit (clip-path star) and not shown everywhere (Jakob, 2026-12-06). */
     .fav-tip { position: fixed; z-index: 50; pointer-events: none; padding: 0.3rem 0.55rem; border-radius: 0.4rem; border: 1px solid var(--border-strong); background: var(--surface); color: var(--fg); font-size: 0.77rem; line-height: 1.3; white-space: nowrap; opacity: 0; transition: opacity 0.12s; }
     .fav-tip.is-on { opacity: 1; }
@@ -284,7 +286,7 @@
     .group-cases { --cases-hue: #d9774a; }
     .group-cases .group-icon { color: var(--cases-hue); overflow: visible; transition: transform 300ms ease; }
     /* Cases head hover (Jakob, 2026-12-07: "hovern ueber cases sollte ebenfalls das orange haben statt gelb"): the word CASES turns terracotta instead of gold. */
-    .group-cases > .group-head:hover .skill-group, .group-cases > .group-head:focus-visible .skill-group { color: var(--cases-hue); }
+    .group-cases > .group-head:hover .skill-group, .group-cases > .group-head:focus-visible .skill-group { border-color: var(--cases-hue); }
     .group-cases > .group-head:hover .f-sheet, .group-cases > .group-head:focus-visible .f-sheet, .group-cases[open]:not(.is-closing) > .group-head .f-sheet { transform: translateY(-4.4px); }
     .group-cases > .group-head:hover .f-front, .group-cases > .group-head:focus-visible .f-front, .group-cases[open]:not(.is-closing) > .group-head .f-front { transform: skewX(-8deg) scaleY(.78); }
     .group-cases > .group-head:hover .group-icon, .group-cases > .group-head:focus-visible .group-icon, .group-cases[open]:not(.is-closing) > .group-head .group-icon { transform: rotate(-6deg) scale(1.08); }
@@ -366,7 +368,7 @@
   .kits-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0 1.1rem; }
   .kits-head { cursor: pointer; -webkit-user-select: none; user-select: none; }
   .kits-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
-  .kits-head:hover .skill-group { color: var(--accent); }
+  .kits-head:hover .skill-group { border-color: var(--accent); }
   .kits:not(.is-collapsed) .group-sign::before, .kits:not(.is-collapsed) .group-sign::after { transform: rotate(180deg); }
   .kits.is-collapsed .kits-head { margin-bottom: 0; }
   .kits.is-collapsed .kits-body { display: none; }
@@ -388,8 +390,8 @@
   .kit-member { display: inline-flex; align-items: baseline; gap: 0.5rem; padding: 0.3rem 0.65rem; border: 1px solid var(--border-strong); border-radius: 0.5rem; background: transparent; color: var(--fg); font: inherit; cursor: pointer; }
   .kit-member:hover { border-color: var(--accent); }
   .km-name { font-family: var(--f-names); font-size: 0.9rem; }
-  .download.pack-dl { border-color: var(--border-strong); color: var(--accent); }
-  .download.pack-dl:hover { border-color: var(--accent); background: var(--accent-tint); }
+  .download.pack-dl { border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: var(--accent-tint); color: var(--accent); }
+  .download.pack-dl:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
   .crew-zip { display: none; align-items: center; gap: 0.75rem; margin-right: 0.25rem; font-size: 0.95rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--fg); }
   .group[open] .crew-zip { display: inline-flex; transition: opacity 0.2s ease, transform 0.2s ease; animation: crew-in 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) 0.04s backwards; }
   .group.is-closing .crew-zip { opacity: 0; transform: translateX(0.4rem); animation: none; }
@@ -409,7 +411,7 @@
   @media (prefers-reduced-motion: reduce) { .kit-trail, .skills details { transition: none; } .kit-chip-flash { animation: none; } }
   /* Quiet polish (Jakob, 2026-12-06: direction 1 chosen). The connector between kit steps stays short, as before. */
   :root .group-text { display: inline-flex; flex-direction: column; min-width: 0; }
-  :root .skill-group { display: flex; flex: 1 1 auto; min-width: 0; }
+  :root .skill-group { display: flex; flex: 0 1 auto; align-self: center; min-width: 0; }
   :root .group-text { flex: 1 1 auto; }
   :root .group-meta { flex: none; white-space: nowrap; }
   :root .crew-pill { font-size: 0.75rem; }
@@ -648,10 +650,10 @@
             <p class="kit-crews">On this job: 2 Cleaners</p>
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cleanup-crew"><span class="km-name">/cleanup-crew</span><span class="crew-pill">6 skills in 1</span></button></li><li><button type="button" class="kit-member" data-skill="sweep"><span class="km-name">/sweep</span></button></li></ul>
           </div><div class="kit-panel" id="kit-3d" hidden>
-            <div class="kit-top"><p class="kit-when">Making 3D models usable: cut a generated model into parts that move, bake it into pixel sprites for a 2D game, and check the result before you spend more on it.</p>
-            <a class="download pack-dl" href="agent-skills/kit-3d.zip" download="kit-3d.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 3</span></a></div>
-            <p class="kit-crews">On this job: 2 Fixers, 1 Detective</p>
-            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="chop-shop"><span class="km-name">/chop-shop</span></button></li><li><button type="button" class="kit-member" data-skill="sprite-shop"><span class="km-name">/sprite-shop</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
+            <div class="kit-top"><p class="kit-when">Making 3D models usable: build a batch of game props from one word, cut a generated model into parts that move, bake it into pixel sprites for a 2D game, and check the result before you spend more on it.</p>
+            <a class="download pack-dl" href="agent-skills/kit-3d.zip" download="kit-3d.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 4</span></a></div>
+            <p class="kit-crews">On this job: 3 Fixers, 1 Detective</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="chop-shop"><span class="km-name">/chop-shop</span></button></li><li><button type="button" class="kit-member" data-skill="sprite-shop"><span class="km-name">/sprite-shop</span></button></li><li><button type="button" class="kit-member" data-skill="kiln"><span class="km-name">/kiln</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
           </div>
           </div>
           </div>
@@ -791,12 +793,12 @@
             <li>
               <details id="s-kiln">
               <summary class="skill-head">
-                <h4><span class="fav fav-dot fav-off" role="img" aria-label="for any coding agent" title="for any coding agent"></span>/kiln</h4>
+                <h4><span class="fav fav-dot" role="img" aria-label="Jakob's favorites, for any coding agent" title="Jakob's favorites, for any coding agent"></span>/kiln</h4>
                 <a class="download" href="agent-skills/kiln.zip" download="kiln.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">Builds a batch of game props end to end</span>
               </summary>
               <p class="skill-desc"><strong>A game needs dozens of small things like barrels and carts, and modelling each by hand is slow. <code>/kiln</code> picks ten assets from your catalogue, has Codex paint them on one sheet, has Tripo build a 3D model from it, then cuts that into named parts and thins each to a game version.</strong></p>
-              <p class="skill-desc">A fresh agent session does the work and shows every step. Style images, catalogue and folders of your game live in one config file. Only props exists so far, and two sets at once is untested.</p>
+              <p class="skill-desc">A fresh agent session does the work and shows every step. Style images, catalogue and folders of your game live in one config file.</p>
               <p class="skill-desc">Needs Blender (a 3D program), Python 3 with Pillow and numpy, the Codex CLI and a Tripo account, which cost credits. Start it <span class="nw">with <code>/kiln</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/kiln/" aria-label="Open the page for /kiln">Full page →</a></p>
               </details>
@@ -1226,10 +1228,10 @@
             <p class="kit-crews">On this job: 2 Cleaners</p>
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cleanup-crew"><span class="km-name">/cleanup-crew</span><span class="crew-pill">6 skills in 1</span></button></li><li><button type="button" class="kit-member" data-skill="sweep"><span class="km-name">/sweep</span></button></li></ul>
           </div><div class="kit-panel" id="kit-3d" hidden>
-            <div class="kit-top"><p class="kit-when">Making 3D models usable: cut a generated model into parts that move, bake it into pixel sprites for a 2D game, and check the result before you spend more on it.</p>
-            <a class="download pack-dl" href="agent-skills/kit-3d.zip" download="kit-3d.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 3</span></a></div>
-            <p class="kit-crews">On this job: 2 Fixers, 1 Detective</p>
-            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="chop-shop"><span class="km-name">/chop-shop</span></button></li><li><button type="button" class="kit-member" data-skill="sprite-shop"><span class="km-name">/sprite-shop</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
+            <div class="kit-top"><p class="kit-when">Making 3D models usable: build a batch of game props from one word, cut a generated model into parts that move, bake it into pixel sprites for a 2D game, and check the result before you spend more on it.</p>
+            <a class="download pack-dl" href="agent-skills/kit-3d.zip" download="kit-3d.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 4</span></a></div>
+            <p class="kit-crews">On this job: 3 Fixers, 1 Detective</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="chop-shop"><span class="km-name">/chop-shop</span></button></li><li><button type="button" class="kit-member" data-skill="sprite-shop"><span class="km-name">/sprite-shop</span></button></li><li><button type="button" class="kit-member" data-skill="kiln"><span class="km-name">/kiln</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
           </div>
           </div>
           </div>
@@ -1605,6 +1607,26 @@
 </script>
 <script>
 (function () {
+  /* Each legend shows only the marks its own group uses (Jakob, 2026-12-08): grey rows for the kinds present, gold marks for the favourites present. */
+  var kinds = ['dot', 'square', 'diamond'];
+  Array.prototype.forEach.call(document.querySelectorAll('.fav-legend'), function (legend) {
+    var list = legend.previousElementSibling;
+    if (!list || !list.classList.contains('skills')) return;
+    var all = {}, gold = {};
+    Array.prototype.forEach.call(list.querySelectorAll('h4 .fav'), function (m) {
+      kinds.forEach(function (k) {
+        if (!m.classList.contains('fav-' + k)) return;
+        all[k] = true;
+        if (!m.classList.contains('fav-off')) gold[k] = true;
+      });
+    });
+    Array.prototype.slice.call(legend.children).forEach(function (row, i) {
+      if (i < kinds.length) { if (!all[kinds[i]]) row.remove(); return; }
+      Array.prototype.forEach.call(row.querySelectorAll('.fav'), function (m, j) { if (!gold[kinds[j]]) m.remove(); });
+      if (!row.querySelector('.fav')) row.remove();
+    });
+    if (!legend.children.length) legend.remove();
+  });
   var favs = Array.prototype.slice.call(document.querySelectorAll('.skills h4 .fav[title], .fav-legend .fav'));
   if (!favs.length) return;
   favs.forEach(function (f) {

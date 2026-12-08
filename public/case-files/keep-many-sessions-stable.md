@@ -35,49 +35,49 @@ Paste the rules into the file your agent reads at every start: CLAUDE.md for Cla
 
    Why: A worktree is a second folder for the same project, on its own branch. Parallel sessions usually get one each. A dev server is a node.exe process (node.exe is the Windows program that runs JavaScript outside a browser), and it keeps its memory until someone stops it, even after the branch it served is merged.
 
-   Only the problem measured per rule. The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
+   The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
 
 2. **Clean up leftovers at the start.** At the start of a session, check running dev servers and headless browsers for paths that point to a worktree folder that no longer exists, and stop only those.
 
    Why: A server whose folder is gone has nothing left to serve but still holds its memory, so stopping it disturbs no other session.
 
-   Only the problem measured per rule. The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
+   The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
 
 3. **Give each dev server a fixed port.** Give each dev server its own fixed port per worktree and make it fail instead of moving to another one (in Vite: `strictPort`).
 
    Why: Without a fixed port, a new server quietly starts on the next free port while the old one keeps running, and you may be looking at the old page without noticing.
 
-   Only the problem measured per rule. The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
+   The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
 
 4. **Keep other sessions' folders out of the watcher.** Keep the worktree folders of other sessions, and the `.claude` folder Claude Code keeps in your project, out of the dev server's file watcher (in Vite: `server.watch.ignored`).
 
    Why: The file watcher is the part of a dev server that notices changed files and reloads. Every other session's worktree is a full copy of the project, so the watcher has far more files to follow, and none of them belong to the page the server shows.
 
-   Only the problem measured per rule. The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
+   The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
 
 5. **Run tests in few, separate processes.** Run tests in separate processes (forks, Vitest's default) rather than threads, with only a few workers. Run tests that need no browser page (DOM) without a DOM environment.
 
    Why: A test that never touches a page does not need a simulated one. Fewer workers means fewer processes holding memory at once.
 
-   Only the problem measured per rule. The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
+   The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
 
 6. **Small commit, small test run.** Let a small commit test only the files it touches (`vitest related --run`). Run the full check when you integrate.
 
    Why: The full check is the project's whole run of tests, lint and build. Integrating means merging a finished branch into main after that check. A full test run on every commit starts test workers far more often than needed, and when several sessions commit at the same time those runs stack up.
 
-   Only the problem measured per rule. The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
+   The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
 
 7. **One integration at a time.** Allow one integration at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when that process no longer exists.
 
    Why: A lock makes a second integration wait until the first has finished. A full check starts many processes at once, and two checks running at the same time need the memory for both.
 
-   Only the problem measured per rule. The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
+   The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
 
 8. **Retry a red check once with one worker.** If a check fails under load, repeat it once with a single worker. If it fails again, the failure counts. If the retry passes, name the test in your merge report as a possible flaky test or concurrency bug.
 
    Why: Under load a test can fail on timing alone, for example when it runs out of time because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code itself.
 
-   Only the problem measured per rule. The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
+   The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
 
 ## Check your own setup
 
@@ -135,6 +135,7 @@ The years are the dates the pages carry, so the two oldest describe the Windows 
 ### Summary
 
 - Windows low-memory warnings fell from about 24 a day to about 2 a day on the evening of 13 November 2026, while more sessions were active per day.
+- The numbers under each rule show the problem, not whether the rule fixed it.
 
 ### Warnings per day (20 Oct to 29 Nov 2026)
 

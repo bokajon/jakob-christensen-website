@@ -148,7 +148,15 @@
     .rules > li { scroll-margin-top: 1rem; }
     .rules .why { grid-column: 2; margin: .9rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--learn); font-size: .875rem; color: var(--muted); }
     .rules .why p { margin: 0; }
-    .rules .why .lab { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--learn); margin-bottom: .2rem; }
+    .rules .why .lab { display: flex; align-items: baseline; gap: .5rem; width: 100%; margin: 0; padding: 0; border: 0; background: none; font: inherit; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-align: left; color: var(--learn); cursor: var(--cursor-pointer, pointer); }
+    .rules .why .lab::after { content: ""; flex: none; width: .4rem; height: .4rem; margin-left: auto; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.15rem) rotate(45deg); transition: transform 250ms ease; }
+    .rules .why .lab[aria-expanded="true"]::after { transform: translateY(.05rem) rotate(-135deg); }
+    .rules .why .lab[aria-expanded="true"] { margin-bottom: .2rem; }
+    .rules .why .lab:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+    .rules .why .why-body:not([hidden]) { animation: why-in 250ms ease; }
+    .rules .why.is-closing .why-body { animation: none; }
+    @keyframes why-in { from { opacity: 0; transform: translateY(-4px); } }
+    @media (prefers-reduced-motion: reduce) { .rules .why .why-body, .rules .why .lab::after { animation: none; transition: none; } }
     .rules .why .eff { margin-top: .5rem; font-size: .8125rem; color: var(--learn); }
     .changelog { margin: 3rem 0 0; font-size: .875rem; color: var(--muted); max-width: none; }
     .changelog span + span::before { content: "·"; margin: 0 .6rem; }
@@ -197,7 +205,7 @@ html { scroll-behavior: smooth; }
   .kits-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0 1.1rem; }
   .kits-head { cursor: pointer; -webkit-user-select: none; user-select: none; }
   .kits-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
-  .kits-head:hover .skill-group { color: var(--accent); }
+  .kits-head:hover .skill-group { border-color: var(--accent); }
   .kits:not(.is-collapsed) .group-sign::before, .kits:not(.is-collapsed) .group-sign::after { transform: rotate(180deg); }
   .kits.is-collapsed .kits-head { margin-bottom: 0; }
   .kits.is-collapsed .kits-body { display: none; }
@@ -218,8 +226,8 @@ html { scroll-behavior: smooth; }
   .kit-member { display: inline-flex; align-items: baseline; gap: 0.5rem; padding: 0.3rem 0.65rem; border: 1px solid var(--border-strong); border-radius: 0.5rem; background: transparent; color: var(--fg); font: inherit; cursor: pointer; }
   .kit-member:hover { border-color: var(--accent); }
   .km-name { font-family: var(--f-names); font-size: 0.9rem; }
-  .download.pack-dl { border-color: var(--border-strong); color: var(--accent); }
-  .download.pack-dl:hover { border-color: var(--accent); background: var(--accent-tint); }
+  .download.pack-dl { border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: var(--accent-tint); color: var(--accent); }
+  .download.pack-dl:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
   .kit-chip-flash { animation: chip-flash 1.4s ease; }
   .kit-trail { position: fixed; left: 50%; bottom: 1.25rem; z-index: 30; display: flex; align-items: center; gap: .85rem; max-width: calc(100vw - 1.5rem); padding: .5rem .5rem .5rem 1rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface); color: var(--fg); box-shadow: var(--rest); font-size: .9rem; opacity: 0; transform: translate(-50%, .75rem); pointer-events: none; transition: opacity .35s ease, transform .35s ease; }
   .kit-trail.is-on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
@@ -359,7 +367,7 @@ html { scroll-behavior: smooth; }
     <p class="lede">These 7 rules and 7 habits are what I took from the results. By usage I mean how much of the limit a conversation eats up. Under several rules you will find a <span class="term" data-term="skill">skill</span>, for example /fresh.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Usage ≈ number of requests × average conversation length<small>because every request re-reads the whole conversation.</small></p>
 
-    <nav class="glance" aria-label="The agent rules at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Move long conversations to a fresh session</a></li><li><a href="#rule-2">Keep long output out of the conversation</a></li><li><a href="#rule-3">Measure layouts, don't screenshot them</a></li><li><a href="#rule-4">Give helpers the cheapest model that works</a></li><li><a href="#rule-5">Search first, then call helpers</a></li><li><a href="#rule-6">Never wait in a loop</a></li><li><a href="#rule-7">One worktree per parallel session</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Pick the model before you start</a></li><li><a href="#habit-2">One part, one session</a></li><li><a href="#habit-3">After a long break, start fresh</a></li><li><a href="#habit-4">Compact while the cache is still valid</a></li><li><a href="#habit-5">Keep always-loaded rule files short</a></li><li><a href="#habit-6">Switch off unused MCP servers</a></li><li><a href="#habit-7">Watch the cache hit rate</a></li></ol></nav>
+    <nav class="glance" aria-label="The agent rules and habits at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Move long conversations to a fresh session</a></li><li><a href="#rule-2">Keep long output out of the conversation</a></li><li><a href="#rule-3">Measure layouts, don't screenshot them</a></li><li><a href="#rule-4">Give helpers the cheapest model that works</a></li><li><a href="#rule-5">Search first, then call helpers</a></li><li><a href="#rule-6">Never wait in a loop</a></li><li><a href="#rule-7">One worktree per parallel session</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Pick the model before you start</a></li><li><a href="#habit-2">One part, one session</a></li><li><a href="#habit-3">After a long break, start fresh</a></li><li><a href="#habit-4">Compact while the cache is still valid</a></li><li><a href="#habit-5">Keep always-loaded rule files short</a></li><li><a href="#habit-6">Switch off unused MCP servers</a></li><li><a href="#habit-7">Watch the cache hit rate</a></li></ol></nav>
 
     <p class="more" style="margin-top:2.25rem">Example</p>
     <p>A request is each time the agent sends the conversation to the <span class="term" data-term="model">model</span>. That happens for every reply and every tool step, and each time the whole <span class="term" data-term="context">conversation so far</span> goes along. The model service keeps a temporary copy of it (the cache) that makes re-reading cheaper, but only until the copy expires. Reading from the cache is cheap, writing the context into it again costs more. Here is how five requests in a row add up:</p>
@@ -391,7 +399,7 @@ html { scroll-behavior: smooth; }
           <p class="r">When I tell you the context is large (about 120k tokens), or when a long task reaches a natural break, write a <span class="term" data-term="handoff">handoff file</span> and suggest continuing in a fresh session.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/fresh/">/fresh</a> skill notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener">/handoff</a> skill.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>You see the context size with /context in Claude Code, or in the <span class="term" data-term="status-line">status&nbsp;line</span>.</p><p>Every request re-reads the whole conversation, so the longer it gets, the more each request costs.</p><p class="eff"><b>Only the problem measured.</b> After the rule came in on 26 November the share of requests with a context above 150k did not fall (17 % in the week before, 30 % in the week after), see Did the rules work?</p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>You see the context size with /context in Claude Code, or in the <span class="term" data-term="status-line">status&nbsp;line</span>.</p><p>Every request re-reads the whole conversation, so the longer it gets, the more each request costs.</p><p class="eff">After the rule came in on 26 November the share of requests with a context above 150k did not fall (17 % in the week before, 30 % in the week after), see Did the rules work?</p></div></div>
       </li>
       <li id="rule-2">
         <div class="what">
@@ -399,7 +407,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Keep long output out of the conversation</h3>
           <p class="r">Run targeted tests when your test runner supports it, and the project's full test and lint run before merging. Write long output to a log file and read only the relevant lines, not the whole file.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Whatever the agent reads is sent again with every later request. For example, <code>vitest related --run &lt;files&gt;</code> runs only the tests that cover the changed files.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>Whatever the agent reads is sent again with every later request. For example, <code>vitest related --run &lt;files&gt;</code> runs only the tests that cover the changed files.</p></div></div>
       </li>
       <li id="rule-3">
         <div class="what">
@@ -408,7 +416,7 @@ html { scroll-behavior: smooth; }
           <p class="r">When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/measure-ui/">/measure-ui</a> skill checks a page's layout with measured element sizes and positions instead of screenshots.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A screenshot is large and stays in the conversation. Once too many pile up, Claude Code drops the oldest ones, and the next request processes the conversation anew from that point instead of reading it from the cache.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>A screenshot is large and stays in the conversation. Once too many pile up, Claude Code drops the oldest ones, and the next request processes the conversation anew from that point instead of reading it from the cache.</p></div></div>
       </li>
       <li id="rule-4">
         <div class="what">
@@ -417,7 +425,7 @@ html { scroll-behavior: smooth; }
           <p class="r">When you start a <span class="term" data-term="helper-agent">helper agent</span>, set its model explicitly and use the cheapest model that can do the job, escalating only when it cannot. For example Haiku (small) for search and reading, Sonnet (mid-size) at medium <span class="term" data-term="effort">effort</span> for building from a clear brief, the largest model for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/cheap-agents/">/cheap-agents</a> skill decides whether a helper is worth starting and picks the cheapest model that does its job.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The setting <code>CLAUDE_CODE_SUBAGENT_MODEL</code> sets the model helpers get when nothing else names one.</p><p>Haiku, Sonnet and Opus are Claude models, from small to large. Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 11.9 % of my usage.</p><p class="eff"><b>Only the problem measured.</b> The Opus share of helper requests fell from 20 % to 6 %, but the interval includes zero, so no difference could be shown (see Did the rules work?).</p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>The setting <code>CLAUDE_CODE_SUBAGENT_MODEL</code> sets the model helpers get when nothing else names one.</p><p>Haiku, Sonnet and Opus are Claude models, from small to large. Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 11.9 % of my usage.</p><p class="eff">The Opus share of helper requests fell from 20 % to 6 %, but the interval includes zero, so no difference could be shown (see Did the rules work?).</p></div></div>
       </li>
       <li id="rule-5">
         <div class="what">
@@ -425,7 +433,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Search first, then call helpers</h3>
           <p class="r">Search yourself first. Start helpers only for what your search did not find, and have them report paths and line numbers.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Every helper adds requests of its own on top of the main conversation's.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-5">Why</button><div class="why-body" id="why-5" hidden><p>Every helper adds requests of its own on top of the main conversation's.</p></div></div>
       </li>
       <li id="rule-6">
         <div class="what">
@@ -433,7 +441,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Never wait in a loop</h3>
           <p class="r">Never poll (check again and again). Run long commands in the background, end your reply, and let the notification wake the session when the command finishes.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Each time the agent checks whether a command is done, it sends a new request that carries the whole conversation. In my sessions this share was small: 0.6 % of my usage.</p><p class="eff"><b>Only the problem measured.</b> Requests that only slept in the foreground were 0.58 % before and 0.36 % after 26 November, which is no measurable difference (see Did the rules work?).</p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>Each time the agent checks whether a command is done, it sends a new request that carries the whole conversation. In my sessions this share was small: 0.6 % of my usage.</p><p class="eff">Requests that only slept in the foreground were 0.58 % before and 0.36 % after 26 November, which is no measurable difference (see Did the rules work?).</p></div></div>
       </li>
       <li id="rule-7">
         <div class="what">
@@ -442,7 +450,7 @@ html { scroll-behavior: smooth; }
           <p class="r">If you run several sessions on one repository at the same time, give each its own <span class="term" data-term="worktree">worktree</span> and branch (<code>claude --worktree &lt;name&gt;</code> in Claude Code), and merge one branch at a time into the main branch.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/lanes/">/lanes</a> skill gives each parallel session its own worktree and branch.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Two sessions working in the same folder can overwrite each other's changes, and repairing that costs extra requests.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-7">Why</button><div class="why-body" id="why-7" hidden><p>Two sessions working in the same folder can overwrite each other's changes, and repairing that costs extra requests.</p></div></div>
       </li>
     </ol>
 
@@ -464,14 +472,14 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Pick the model before you start</h3>
           <p class="r">Pick model and effort at the start of a session. A model switch mid-session loses the <span class="term" data-term="cache">cache</span>. An effort change does not on current models (see Claims checked).</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The setting <code>model</code> sets the model Claude Code starts with, and <code>effortLevel</code> sets a default effort level.</p><p>A new model cannot use the old model's cache, so the whole context is written into the cache again, and a write costs more than a read. Such requests were rare in my sessions: 0.5 % of usage.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-8">Why</button><div class="why-body" id="why-8" hidden><p>The setting <code>model</code> sets the model Claude Code starts with, and <code>effortLevel</code> sets a default effort level.</p><p>A new model cannot use the old model's cache, so the whole context is written into the cache again, and a write costs more than a read. Such requests were rare in my sessions: 0.5 % of usage.</p></div></div>
       </li>
       <li id="habit-2">
         <div class="what">
           <h3 class="t">One part, one session</h3>
           <p class="r">When a task has several separate parts, give each part its own fresh session.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A new part of a task rarely needs the old conversation, but if you stay in the same session, every request carries it along.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-9">Why</button><div class="why-body" id="why-9" hidden><p>A new part of a task rarely needs the old conversation, but if you stay in the same session, every request carries it along.</p></div></div>
       </li>
       <li id="habit-3">
         <div class="what">
@@ -479,28 +487,28 @@ html { scroll-behavior: smooth; }
           <p class="r">After a break of over an hour in a long conversation, start fresh from a handoff file. What counts as long is your call. I use about 100k tokens.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/fresh/">/fresh</a> skill also resumes work from a handoff file after a long pause.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>On a subscription the cache of the main conversation expires after one hour (while you use your plan's included usage), so after a longer pause the whole context is written again. Such requests made up 4.5 % of usage.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-10">Why</button><div class="why-body" id="why-10" hidden><p>On a subscription the cache of the main conversation expires after one hour (while you use your plan's included usage), so after a longer pause the whole context is written again. Such requests made up 4.5 % of usage.</p></div></div>
       </li>
       <li id="habit-4">
         <div class="what">
           <h3 class="t">Compact while the cache is still valid</h3>
           <p class="r">Compact (summarise the conversation) at natural breaks while the cache is still valid, never right after a long pause. Use /rewind to drop a dead end, /clear for an empty conversation.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Compacting means the agent reads the whole conversation to summarise it. That is cheap while the cache is still valid and expensive once it has expired.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-11">Why</button><div class="why-body" id="why-11" hidden><p>Compacting means the agent reads the whole conversation to summarise it. That is cheap while the cache is still valid and expensive once it has expired.</p></div></div>
       </li>
       <li id="habit-5">
         <div class="what">
           <h3 class="t">Keep always-loaded rule files short</h3>
           <p class="r">Keep the rule files the agent loads at the start of every session short: a small index file that points to topic files, which are read only when needed.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Every line of a file that loads at the start of each session goes out with every request. Mention topic files by path in the index and do not <code>@import</code> them, because an imported file loads together with the file that imports it.</p><p class="eff"><b>Only the problem measured.</b> The median context of a session's first request rose from 89k to 95k in the week after the trim and fell from 86k to 82k in a longer comparison, so the two windows disagree (see Did the rules work?).</p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-12">Why</button><div class="why-body" id="why-12" hidden><p>Every line of a file that loads at the start of each session goes out with every request. Mention topic files by path in the index and do not <code>@import</code> them, because an imported file loads together with the file that imports it.</p><p class="eff">The median context of a session's first request rose from 89k to 95k in the week after the trim and fell from 86k to 82k in a longer comparison, so the two windows disagree (see Did the rules work?).</p></div></div>
       </li>
       <li id="habit-6">
         <div class="what">
           <h3 class="t">Switch off unused MCP servers</h3>
           <p class="r">Turn off <span class="term" data-term="mcp-server">MCP servers</span> you do not use.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise the description of every tool (what it does and how to call it) goes out with each request.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-13">Why</button><div class="why-body" id="why-13" hidden><p>On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise the description of every tool (what it does and how to call it) goes out with each request.</p></div></div>
       </li>
       <li id="habit-7">
         <div class="what">
@@ -508,7 +516,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Watch the cache hit rate</h3>
           <p class="r">Check the <span class="term" data-term="cache-hit-rate">cache hit rate</span> with /usage (Claude Code v2.1.251 or later, main conversation only).</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A status line script can show the cache hit rate live (see Check your own setup).</p><p>A low rate means you pay the higher write price too often.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-14">Why</button><div class="why-body" id="why-14" hidden><p>A status line script can show the cache hit rate live (see Check your own setup).</p><p>A low rate means you pay the higher write price too often.</p></div></div>
       </li>
     </ol>
 
@@ -636,6 +644,7 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
         <li>All my local Claude Code transcripts from 2026-10-07 to 2026-12-01 were read by script: 2,649 sessions with 167,649 requests. Each token is counted at what it would cost through the paid API (the API list price per model), so every share is an estimate.</li>
         <li>A before and after comparison around 26 November found no measurable effect of any rule (see Did the rules work?).</li>
         <li>A single session can differ a lot from the whole. One long session made up an estimated 32 % of my usage in the 7 days before it ended, and helpers made 83 % of it, against 11.9 % across all sessions.</li>
+        <li>The numbers under each rule show the problem, not whether the rule fixed it.</li>
       </ul>
 
       <h3>Measurements</h3>
@@ -764,10 +773,10 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
             <p class="kit-crews">On this job: 2 Cleaners</p>
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cleanup-crew"><span class="km-name">/cleanup-crew</span><span class="crew-pill">6 skills in 1</span></button></li><li><button type="button" class="kit-member" data-skill="sweep"><span class="km-name">/sweep</span></button></li></ul>
           </div><div class="kit-panel" id="kit-3d" hidden>
-            <div class="kit-top"><p class="kit-when">Making 3D models usable: cut a generated model into parts that move, bake it into pixel sprites for a 2D game, and check the result before you spend more on it.</p>
-            <a class="download pack-dl" href="/agent-skills/kit-3d.zip" download="kit-3d.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 3</span></a></div>
-            <p class="kit-crews">On this job: 2 Fixers, 1 Detective</p>
-            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="chop-shop"><span class="km-name">/chop-shop</span></button></li><li><button type="button" class="kit-member" data-skill="sprite-shop"><span class="km-name">/sprite-shop</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
+            <div class="kit-top"><p class="kit-when">Making 3D models usable: build a batch of game props from one word, cut a generated model into parts that move, bake it into pixel sprites for a 2D game, and check the result before you spend more on it.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-3d.zip" download="kit-3d.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 4</span></a></div>
+            <p class="kit-crews">On this job: 3 Fixers, 1 Detective</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="chop-shop"><span class="km-name">/chop-shop</span></button></li><li><button type="button" class="kit-member" data-skill="sprite-shop"><span class="km-name">/sprite-shop</span></button></li><li><button type="button" class="kit-member" data-skill="kiln"><span class="km-name">/kiln</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
           </div>
           </div>
           </div>
@@ -982,6 +991,39 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
     a.onfinish = done;
     setTimeout(done, MS + 120, a);
     a.oncancel = function () { if (d._anim === a) done(); };
+  });
+})();
+</script>
+<script>/* Why blocks start collapsed: one opens at a time, height glides 250 ms ease, content fades in, reduced motion switches it off. */
+(function () {
+  var all = Array.prototype.slice.call(document.querySelectorAll(".rules .why"));
+  function toggle(w, open) {
+    var b = w.querySelector(".lab"), body = w.querySelector(".why-body");
+    if ((b.getAttribute("aria-expanded") === "true") === open) return;
+    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (w._glide) { var old = w._glide; w._glide = null; old.cancel(); }
+    var from = w.offsetHeight;
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+    w.classList.toggle("is-closing", !open);
+    body.hidden = !open;
+    var to = w.offsetHeight;
+    if (!open) body.hidden = false;
+    if (calm || !w.animate || from === to) { body.hidden = !open; w.classList.remove("is-closing"); return; }
+    w.style.overflow = "hidden";
+    var a = w._glide = w.animate({ height: [from + "px", to + "px"] }, { duration: 250, easing: "ease" });
+    function end() {
+      if (w._glide !== a) return;
+      w._glide = null; w.style.overflow = ""; w.classList.remove("is-closing"); body.hidden = !open;
+    }
+    a.onfinish = a.oncancel = end;
+    setTimeout(function () { if (w._glide === a) a.cancel(); }, 380); /* a background tab may not tick animations */
+  }
+  all.forEach(function (w) {
+    w.querySelector(".lab").addEventListener("click", function () {
+      var open = this.getAttribute("aria-expanded") !== "true";
+      if (open) all.forEach(function (o) { if (o !== w) toggle(o, false); });
+      toggle(w, open);
+    });
   });
 })();
 </script>

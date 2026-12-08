@@ -26,7 +26,7 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    Why: A handoff file is a short summary of the state, written so a fresh session can continue. You see the context size with /context in Claude Code, or in the status line, the bar at the bottom. Every request re-reads the whole conversation, so the longer it gets, the more each request costs.
 
-   Only the problem measured. After the rule came in on 26 November the share of requests with a context above 150k did not fall (17 % in the week before, 30 % in the week after), see Did the rules work?
+   After the rule came in on 26 November the share of requests with a context above 150k did not fall (17 % in the week before, 30 % in the week after), see Did the rules work?
 
    The [/fresh](https://jakobchristensen.com/skills/fresh/) skill notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's [/handoff](https://www.aihero.dev/skills-handoff) skill.
 
@@ -34,13 +34,9 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    Why: Whatever the agent reads is sent again with every later request. For example, `vitest related --run <files>` runs only the tests that cover the changed files.
 
-   Only the problem measured.
-
 3. **Measure layouts, don't screenshot them.** When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.
 
    Why: A screenshot is large and stays in the conversation. Once too many pile up, Claude Code drops the oldest ones, and the next request processes the conversation anew from that point instead of reading it from the cache.
-
-   Only the problem measured.
 
    The [/measure-ui](https://jakobchristensen.com/skills/measure-ui/) skill checks a page's layout with measured element sizes and positions instead of screenshots.
 
@@ -48,7 +44,7 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    Why: A helper agent is a second agent the main one starts for a side job. Haiku, Sonnet and Opus are Claude models, from small to large. Effort is a setting for how long the model thinks before it answers. Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 11.9 % of my usage.
 
-   Only the problem measured. The Opus share of helper requests fell from 20 % to 6 %, but the interval includes zero, so no difference could be shown (see Did the rules work?).
+   The Opus share of helper requests fell from 20 % to 6 %, but the interval includes zero, so no difference could be shown (see Did the rules work?).
 
    The [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/) skill decides whether a helper is worth starting and picks the cheapest model that does its job.
 
@@ -56,19 +52,15 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    Why: Every helper adds requests of its own on top of the main conversation's.
 
-   Only the problem measured.
-
 6. **Never wait in a loop.** Never poll (check again and again). Run long commands in the background, end your reply, and let the notification wake the session when the command finishes.
 
    Why: Each time the agent checks whether a command is done, it sends a new request that carries the whole conversation. In my sessions this share was small: 0.6 % of my usage.
 
-   Only the problem measured. Requests that only slept in the foreground were 0.58 % before and 0.36 % after 26 November, which is no measurable difference (see Did the rules work?).
+   Requests that only slept in the foreground were 0.58 % before and 0.36 % after 26 November, which is no measurable difference (see Did the rules work?).
 
 7. **One worktree per parallel session.** If you run several sessions on one repository at the same time, give each its own worktree and branch (`claude --worktree <name>` in Claude Code), and merge one branch at a time into the main branch.
 
    Why: A worktree is a second folder for the same project (repository), on its own branch. Two sessions working in the same folder can overwrite each other's changes, and repairing that costs extra requests.
-
-   Only the problem measured.
 
    The [/lanes](https://jakobchristensen.com/skills/lanes/) skill gives each parallel session its own worktree and branch.
 
@@ -88,19 +80,13 @@ I tested this prompt in a scratch folder. The result is under Claims checked. Cl
 
    Why: The cache is the temporary copy of the context that makes re-reading cheap, until it expires (see the example at the top). A new model cannot use the old model's cache, so the whole context is written into the cache again, and a write costs more than a read. Such requests were rare in my sessions: 0.5 % of usage.
 
-   Only the problem measured.
-
 2. **One part, one session.** When a task has several separate parts, give each part its own fresh session.
 
    Why: A new part of a task rarely needs the old conversation, but if you stay in the same session, every request carries it along.
 
-   Only the problem measured.
-
 3. **After a long break, start fresh.** After a break of over an hour in a long conversation, start fresh from a handoff file. What counts as long is your call. I use about 100k tokens.
 
    Why: On a subscription the cache of the main conversation expires after one hour (while you use your plan's included usage), so after a longer pause the whole context is written again. Such requests made up 4.5 % of usage.
-
-   Only the problem measured.
 
    The [/fresh](https://jakobchristensen.com/skills/fresh/) skill also resumes work from a handoff file after a long pause.
 
@@ -108,25 +94,19 @@ I tested this prompt in a scratch folder. The result is under Claims checked. Cl
 
    Why: Compacting means the agent reads the whole conversation to summarise it. That is cheap while the cache is still valid and expensive once it has expired.
 
-   Only the problem measured.
-
 5. **Keep always-loaded rule files short.** Keep the rule files the agent loads at the start of every session short: a small index file that points to topic files, which are read only when needed.
 
    Why: Every line of a file that loads at the start of each session goes out with every request. Mention topic files by path in the index and do not `@import` them, because an imported file loads together with the file that imports it.
 
-   Only the problem measured. The median context of a session's first request rose from 89k to 95k in the week after the trim and fell from 86k to 82k in a longer comparison, so the two windows disagree (see Did the rules work?).
+   The median context of a session's first request rose from 89k to 95k in the week after the trim and fell from 86k to 82k in a longer comparison, so the two windows disagree (see Did the rules work?).
 
 6. **Switch off unused MCP servers.** Turn off MCP servers you do not use.
 
    Why: An MCP server is a connection that gives the agent access to an external tool. On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise the description of every tool (what it does and how to call it) goes out with each request.
 
-   Only the problem measured.
-
 7. **Watch the cache hit rate.** Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only).
 
    Why: The cache hit rate is the share of the context that was read from the cache instead of written again. A low rate means you pay the higher write price too often.
-
-   Only the problem measured.
 
 ## Did the rules work?
 
@@ -266,6 +246,7 @@ Claude Code can also send requests while you are away. The documentation lists t
 - All my local Claude Code transcripts from 2026-10-07 to 2026-12-01 were read by script: 2,649 sessions with 167,649 requests. Each token is counted at what it would cost through the paid API (the API list price per model), so every share is an estimate.
 - A before and after comparison around 26 November found no measurable effect of any rule (see Did the rules work?).
 - A single session can differ a lot from the whole. One long session made up an estimated 32 % of my usage in the 7 days before it ended, and helpers made 83 % of it, against 11.9 % across all sessions.
+- The numbers under each rule show the problem, not whether the rule fixed it.
 
 ### Measurements
 
