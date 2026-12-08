@@ -10,7 +10,7 @@ I run Opus on hard jobs and Sonnet on building, and I had never checked whether 
 
 So I took ten real jobs from the history of my game project: changes I had already made once, each with a test that says whether the result is right. I gave every job to each model twice, 40 runs in all, with the test hidden from the agent, and counted how many runs passed, what each cost and how long it took. Five jobs are small, one function or one rule. The other five are bigger: three build a whole new module from a long description, and two change rules or physics across several files.
 
-Rule of thumb: **Start with the smaller model and move up only when a test fails.** In 40 runs Opus finished one job more and cost 2.1 times as much per finished job.
+Rule of thumb: **Start with the smaller model and move up only when a test fails.** In 40 runs Opus solved 20 of 20 and Sonnet 19 of 20, and a finished job cost Opus 2.1 times as much.
 
 ## What the 40 runs showed
 
