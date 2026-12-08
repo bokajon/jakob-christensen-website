@@ -375,7 +375,7 @@ html { scroll-behavior: smooth; }
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
     <p class="h2sub">Paste the rules into the file your agent reads at the start of every session: <span class="term" data-term="rules-file">CLAUDE.md</span> for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. You can also download them.</p>
-    <p class="h2sub">Each rule carries a small label for the cheapest way to make it stick. Anthropic's best practices page says a line in this file is a request the agent usually follows, and that a rule without exceptions belongs in a hook instead: a script Claude Code itself runs at a fixed moment, so the agent cannot forget it. The same page says to delete hooks for things that are only preferences. All six rules below depend on judgment (which tests cover a change, which command counts as long, which step is routine), so I read them as one-line rules. Rule 5 is the one with a setting nearby: <code>worktree.symlinkDirectories</code> links large folders such as <code>node_modules</code> into a new worktree instead of copying them.</p>
+    <p class="h2sub">A rule carries a small label only where a plain line is not the cheapest way to make it stick. Anthropic's best practices page says a line in this file is a request the agent usually follows, and that a rule without exceptions belongs in a hook instead: a script Claude Code itself runs at a fixed moment, so the agent cannot forget it. The same page says to delete hooks for things that are only preferences. All six rules below depend on judgment (which tests cover a change, which command counts as long, which step is routine), so I read them as one-line rules. Rule 5 is the one with a setting nearby: <code>worktree.symlinkDirectories</code> links large folders such as <code>node_modules</code> into a new worktree instead of copying them.</p>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
       <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
@@ -383,7 +383,6 @@ html { scroll-behavior: smooth; }
     <ol class="rules" id="orders">
       <li id="rule-1">
         <div class="what">
-          <p class="kind">One line</p>
           <h3 class="t">Test only what changed</h3>
           <p class="r">Before a commit, run the smallest relevant check for the changed files (for example <code>vitest related --run &lt;files&gt;</code>). Run the full check before you merge or open a pull request, and again when related tests cannot be identified.</p>
         </div>
@@ -391,7 +390,6 @@ html { scroll-behavior: smooth; }
       </li>
       <li id="rule-2">
         <div class="what">
-          <p class="kind">One line</p>
           <h3 class="t">Long commands go to the background</h3>
           <p class="r">Run any command that may take more than about two minutes in the background. While it runs, keep doing independent work, and end your reply only when nothing else is left to do. When the notification arrives, check the result before you report the work as done. Never wait in a loop.</p>
         </div>
@@ -399,7 +397,6 @@ html { scroll-behavior: smooth; }
       </li>
       <li id="rule-3">
         <div class="what">
-          <p class="kind">One line</p>
           <h3 class="t">No go-ahead questions for routine steps</h3>
           <p class="r">Do not ask for a go-ahead on routine steps (a commit of your own work where committing is allowed, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.</p>
         </div>
@@ -407,7 +404,6 @@ html { scroll-behavior: smooth; }
       </li>
       <li id="rule-4">
         <div class="what">
-          <p class="kind">One line</p>
           <h3 class="t">Give new scripts a time limit</h3>
           <p class="r">Give a new script that runs over a large folder tree a time limit built into the script or your tool's timeout setting, or run it in the background with progress lines and stop it if the lines stop coming.</p>
         </div>
@@ -415,7 +411,7 @@ html { scroll-behavior: smooth; }
       </li>
       <li id="rule-5">
         <div class="what">
-          <p class="kind">One line, or a setting</p>
+          <p class="kind">Or a setting</p>
           <h3 class="t">Link node_modules into a new worktree</h3>
           <p class="r">In an npm (JavaScript) project without workspaces, create a <span class="term" data-term="worktree">worktree</span> by linking <code>node_modules</code> from the main checkout when the lockfile and the Node version match (on Windows a junction, in Claude Code the setting <code>worktree.symlinkDirectories</code>). If they do not match, or the worktree needs different dependencies, run <code>npm ci</code> inside the new worktree.</p>
         </div>
@@ -423,7 +419,6 @@ html { scroll-behavior: smooth; }
       </li>
       <li id="rule-6">
         <div class="what">
-          <p class="kind">One line</p>
           <h3 class="t">Split parallel work by file</h3>
           <p class="r">When several sessions work in one repository, stay inside the files your task names, so two branches never touch the same file.</p>
         </div>

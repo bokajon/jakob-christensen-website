@@ -388,7 +388,6 @@ html { scroll-behavior: smooth; }
     <ol class="rules" id="orders">
       <li id="rule-1">
         <div class="what">
-          <p class="kind">One line</p>
           <h3 class="t">Hand off at a natural break once the context is large</h3>
           <p class="r">When the context reaches about 120k tokens and the current request is done, write a handoff file with the goal, what is done, what is open and the exact paths, then start the next part in a new session.</p>
         </div>
@@ -396,7 +395,6 @@ html { scroll-behavior: smooth; }
       </li>
       <li id="rule-2">
         <div class="what">
-          <p class="kind">One line</p>
           <h3 class="t">Finish the current request first</h3>
           <p class="r">Do not hand off in the middle of a task. Finish the request, commit, and only then write the handoff.</p>
         </div>

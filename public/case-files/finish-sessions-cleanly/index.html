@@ -428,7 +428,7 @@ html { scroll-behavior: smooth; }
     </section>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
-    <p class="h2sub">These rules are written for your agent, not for you, which is why they read like orders. Paste them into the file your agent reads at the start of every session: <span class="term" data-term="rules-file">CLAUDE.md</span> for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. You can also download them. Each rule is tagged with the way it is best enforced. "One line" means a line in the file is enough. "Hook" means the rule has no exceptions, and Anthropic's best-practices page says such a rule belongs in a hook, a script Claude Code runs itself, because a line in a rules file is only a request that the agent can miss.</p>
+    <p class="h2sub">These rules are written for your agent, not for you, which is why they read like orders. Paste them into the file your agent reads at the start of every session: <span class="term" data-term="rules-file">CLAUDE.md</span> for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. You can also download them. A rule is tagged only when a line in the file is not enough. "Hook" means the rule has no exceptions, and Anthropic's best-practices page says such a rule belongs in a hook, a script Claude Code runs itself, because a line in a rules file is only a request that the agent can miss.</p>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
       <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
@@ -436,7 +436,6 @@ html { scroll-behavior: smooth; }
     <ol class="rules" id="orders">
       <li id="rule-1">
         <div class="what">
-          <p class="kind">One line</p>
           <h3 class="t">Merge before you say done</h3>
           <p class="r">Commit your own finished work and, where the project's workflow and the user allow it, merge it into the default branch before you report a session as done. Then push it if a remote exists, otherwise say that it stays local. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.</p>
         </div>
@@ -460,7 +459,6 @@ html { scroll-behavior: smooth; }
       </li>
       <li id="rule-4">
         <div class="what">
-          <p class="kind">One line</p>
           <h3 class="t">Close with a report that can be checked</h3>
           <p class="r">End with a short report that can be checked: what is not pushed, what is not deployed (not live yet), and for each finished step the check or command you ran and what it showed, one line each. Leave out secrets.</p>
         </div>
@@ -468,7 +466,6 @@ html { scroll-behavior: smooth; }
       </li>
       <li id="rule-5">
         <div class="what">
-          <p class="kind">One line</p>
           <h3 class="t">Name your open branches in the handoff note</h3>
           <p class="r">A <span class="term" data-term="handoff">handoff note</span> names the open branches of this task and what each is missing from the default branch.</p>
         </div>
@@ -476,7 +473,6 @@ html { scroll-behavior: smooth; }
       </li>
       <li id="rule-6">
         <div class="what">
-          <p class="kind">One line</p>
           <h3 class="t">Write down what you put off</h3>
           <p class="r">Write every step you put off into the project's existing to-do or handoff file in the repository, in the same turn (one reply of the agent), without duplicates. If the project has none, ask where to put it. Do not edit files during read-only tasks.</p>
         </div>
