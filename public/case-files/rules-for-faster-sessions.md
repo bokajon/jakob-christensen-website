@@ -80,7 +80,7 @@ I tested this prompt on 2026-12-06 in a scratch project. The result is under Cla
 
 ## What these rules cost
 
-Every line in a rule file is read on every request, and Anthropic's best practices page says the file works best short. The six rules above are 1,556 characters, which is about 390 tokens. All 27 rules of the four cases together come to about 1,650 tokens by the same count.
+Every line in a rule file is read on every request, and Anthropic's best practices page says the file works best short. The six rules above are 1,556 characters, which is about 390 tokens. All 24 rules of the first four cases together come to about 1,420 tokens by the same count.
 
 You may already have rules of your own, and some may overlap or disagree. Give your agent this before you paste anything, followed by the rules from the download button above:
 

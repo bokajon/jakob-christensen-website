@@ -1,4 +1,4 @@
-# 8 Rules to keep parallel Agent Sessions stable
+# 7 Rules to keep parallel Agent Sessions stable
 
 Jakob Christensen · 2026-11-29
 
@@ -6,7 +6,7 @@ My setup: one person on Windows 10, about 40 to 100 Claude Code sessions a day, 
 
 Measured 20 October to 29 November 2026 in Claude Code 2.1.309 and 2.1.330.
 
-My Claude app kept crashing whenever I ran many agent sessions side by side. The problem was not the sessions but the programs they left running. These 8 rules clean up those leftovers.
+My Claude app kept crashing whenever I ran many agent sessions side by side. The problem was not the sessions but the programs they left running. These 7 rules clean up those leftovers.
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/)
 
@@ -65,23 +65,19 @@ Paste the rules into the file your agent reads at every start: CLAUDE.md for Cla
 
    The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
 
-6. **Small commit, small test run.** Let a small commit test only the files it touches (`vitest related --run`). Run the full check when you integrate.
-
-   Why: The full check is the project's whole run of tests, lint and build. Integrating means merging a finished branch into main after that check. A full test run on every commit starts test workers far more often than needed, and when several sessions commit at the same time those runs stack up.
-
-   The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
-
-7. **One integration at a time.** Allow one integration at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when that process no longer exists.
+6. **One integration at a time.** Allow one integration at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when that process no longer exists.
 
    Why: A lock makes a second integration wait until the first has finished. A full check starts many processes at once, and two checks running at the same time need the memory for both.
 
    The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
 
-8. **Retry a red check once with one worker.** If a check fails under load, repeat it once with a single worker. If it fails again, the failure counts. If the retry passes, name the test in your merge report as a possible flaky test or concurrency bug.
+7. **Retry a red check once with one worker.** If a check fails under load, repeat it once with a single worker. If it fails again, the failure counts. If the retry passes, name the test in your merge report as a possible flaky test or concurrency bug.
 
    Why: Under load a test can fail on timing alone, for example when it runs out of time because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code itself.
 
    The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
+
+Letting a small commit test only the files it touches, and running the full check only when you integrate, is measured in [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/). The full check is the project's whole run of tests, lint and build. It matters here for a second reason: a full test run on every commit starts test workers far more often than needed, and when several sessions commit at the same time those runs stack up. Integrating means merging a finished branch into main after the full check.
 
 ## Check your own setup
 
@@ -97,7 +93,7 @@ I tested this prompt on 2026-12-06 in a scratch project. The result is under Cla
 
 ## What these rules cost
 
-The eight agent rules above are 1,070 characters, which is about 270 tokens. Your agent reads them at the start of every session, and Anthropic advises keeping that file short, so the rules should replace lines you already have, not add to them. This prompt does that comparison:
+The seven agent rules above are 1,195 characters, which is about 300 tokens. Your agent reads them at the start of every session, and Anthropic advises keeping that file short, so the rules should replace lines you already have, not add to them. This prompt does that comparison:
 
 ```
 Compare my rules file (CLAUDE.md in this folder) with the rules in claude-code-stability-rules.md. For each rule in the second file, tell me whether my file already has it, contradicts it, or lacks it, and give the matching line of my file where there is one. Change nothing.

@@ -3,25 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>8 Rules to keep parallel Agent Sessions stable | Jakob Christensen</title>
+  <title>7 Rules to keep parallel Agent Sessions stable | Jakob Christensen</title>
   <meta name="description" content="Why Claude Code on Windows hardly crashes any more with many parallel sessions: leftover dev servers, test workers and browsers filled the commit limit. Rules for your agent, with the numbers.">
   <link rel="canonical" href="https://jakobchristensen.com/case-files/keep-many-sessions-stable/">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121110">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://jakobchristensen.com/case-files/keep-many-sessions-stable/">
-  <meta property="og:title" content="8 Rules to keep parallel Agent Sessions stable">
+  <meta property="og:title" content="7 Rules to keep parallel Agent Sessions stable">
   <meta property="og:description" content="Crashes came from what sessions left running, not from the sessions. Rules for your agent.">
   <meta property="og:image" content="https://jakobchristensen.com/og/case-keep-many-sessions-stable-35130ab1.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="8 Rules to keep parallel Agent Sessions stable">
+  <meta property="og:image:alt" content="7 Rules to keep parallel Agent Sessions stable">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://jakobchristensen.com/og/case-keep-many-sessions-stable-35130ab1.png">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"8 Rules to keep parallel Agent Sessions stable","description":"Crashes came from what sessions left running, not from the sessions. Rules for your agent.","datePublished":"2026-11-29","dateModified":"2026-12-06","url":"https://jakobchristensen.com/case-files/keep-many-sessions-stable/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"7 Rules to keep parallel Agent Sessions stable","description":"Crashes came from what sessions left running, not from the sessions. Rules for your agent.","datePublished":"2026-11-29","dateModified":"2026-12-06","url":"https://jakobchristensen.com/case-files/keep-many-sessions-stable/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --soft:#d3cfca; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --learn:#a7b95a; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     * { box-sizing: border-box; }
@@ -351,17 +351,17 @@ html { scroll-behavior: smooth; }
   <!--site-nav:end-->
   <main class="page-card">
     <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><a href="/case-files/a-study-in-tokens/" title="Case #001: A Study in Tokens">#001</a><a href="/case-files/rules-for-faster-sessions/" title="Case #002: A Scandal in Slow Motion">#002</a><a href="/case-files/finish-sessions-cleanly/" title="Case #003: His Last Commit">#003</a><span aria-current="page">#004</span><span class="casename">The Sign of the Many</span><a href="/case-files/the-adventure-of-the-empty-context/" title="Case #005: The Adventure of the Empty Context">#005</a><a href="/case-files/choose-the-smaller-model-first/" title="Case #006: The Adventure of the Two Consultants">#006</a><a href="/case-files/run-claude-code-and-codex-side-by-side/" title="Case #008: A Case of Identity">#008</a><a href="/case-files/keep-an-agent-from-stopping-too-early/" title="Case #009: The Adventure of Silver Blaze">#009</a><a href="/case-files/write-corrections-down-once/" title="Case #010: The Adventure of the Second Stain">#010</a></span></span></p>
-    <h1>8 Rules to keep parallel Agent Sessions stable</h1>
+    <h1>7 Rules to keep parallel Agent Sessions stable</h1>
     <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-11-29">2026-11-29</time><span class="sep" aria-hidden="true">·</span><span class="term" data-term="my-setup">One person, Windows 10, about 40 to 100 sessions a day</span></p>
     <p class="stamp">Measured 20 October to 29 November 2026 in Claude Code 2.1.309 and 2.1.330</p>
-    <p class="tldr">My Claude app kept crashing whenever I ran many agent sessions side by side. The problem was not the sessions but the programs they left running. These 8 rules clean up those leftovers.</p>
+    <p class="tldr">My Claude app kept crashing whenever I ran many agent sessions side by side. The problem was not the sessions but the programs they left running. These 7 rules clean up those leftovers.</p>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/am-i-done/">/am-i-done</a></p>
 
     <p class="lede">With many <span class="term" data-term="agent">agent</span> <span class="term" data-term="session">sessions</span> open at once, the Claude app on my Windows computer kept crashing. I often had several running side by side, each in its own <span class="term" data-term="worktree">worktree</span>.</p>
     <p class="lede">The obvious suspect was the number of sessions. What I found instead was what they left running: on the evening of 13 November a session that cleaned up my computer found 42 <span class="term" data-term="node-exe">Node processes</span> before it started and 4 after it had stopped the leftovers.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Crashes came from what sessions left running, not from the sessions.<small>Dev servers, test workers and browsers that nobody stopped filled up the computer's memory.</small></p>
 
-    <nav class="glance" aria-label="The agent rules at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Stop your dev servers after the merge</a></li><li><a href="#rule-2">Clean up leftovers at the start</a></li><li><a href="#rule-3">Give each dev server a fixed port</a></li><li><a href="#rule-4">Keep other sessions' folders out of the watcher</a></li><li><a href="#rule-5">Run tests in few, separate processes</a></li><li><a href="#rule-6">Small commit, small test run</a></li><li><a href="#rule-7">One integration at a time</a></li><li><a href="#rule-8">Retry a red check once with one worker</a></li></ol></nav>
+    <nav class="glance" aria-label="The agent rules at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Stop your dev servers after the merge</a></li><li><a href="#rule-2">Clean up leftovers at the start</a></li><li><a href="#rule-3">Give each dev server a fixed port</a></li><li><a href="#rule-4">Keep other sessions' folders out of the watcher</a></li><li><a href="#rule-5">Run tests in few, separate processes</a></li><li><a href="#rule-6">One integration at a time</a></li><li><a href="#rule-7">Retry a red check once with one worker</a></li></ol></nav>
     <p>Three kinds of program piled up: <span class="term" data-term="dev-server">dev servers</span>, <span class="term" data-term="test-worker">test workers</span> and <span class="term" data-term="headless-browser">headless browsers</span>. Each of them holds memory until someone stops it, and in my sessions often nobody did.</p>
 
     <p class="more" style="margin-top:2.25rem">Example</p>
@@ -427,29 +427,22 @@ html { scroll-behavior: smooth; }
       </li>
       <li id="rule-6">
         <div class="what">
-          <p class="kind">One line</p>
-          <h3 class="t">Small commit, small test run</h3>
-          <p class="r">Let a small commit test only the files it touches (<code>vitest related --run</code>). Run the <span class="term" data-term="full-check">full check</span> when you integrate.</p>
-        </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>Which tests a small commit needs is a judgement, so this is one line in the agent rules and not a script.</p><p>Integrating means merging a finished branch into main after the full check.</p><p>A full test run on every commit starts test workers far more often than needed, and when several sessions commit at the same time those runs stack up.</p><p class="eff">The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).</p></div></div>
-      </li>
-      <li id="rule-7">
-        <div class="what">
           <p class="kind">Hook</p>
           <h3 class="t">One integration at a time</h3>
           <p class="r">Allow one integration at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when that process no longer exists.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-7">Why</button><div class="why-body" id="why-7" hidden><p>A hook puts the lock into the integration script.</p><p>A lock makes a second integration wait until the first has finished.</p><p>A full check starts many processes at once, and two checks running at the same time need the memory for both.</p><p class="eff">The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>A hook puts the lock into the integration script.</p><p>A lock makes a second integration wait until the first has finished.</p><p>A full check starts many processes at once, and two checks running at the same time need the memory for both.</p><p class="eff">The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).</p></div></div>
       </li>
-      <li id="rule-8">
+      <li id="rule-7">
         <div class="what">
           <p class="kind">One line</p>
           <h3 class="t">Retry a red check once with one worker</h3>
           <p class="r">If a check fails under load, repeat it once with a single worker. If it fails again, the failure counts. If the retry passes, name the test in your merge report as a possible flaky test or concurrency bug.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-8">Why</button><div class="why-body" id="why-8" hidden><p>Only the agent can put the possible concurrency problem into the report to the human, so this is one line in the agent rules.</p><p>Under load a test can fail on timing alone, for example when it runs out of time because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code itself.</p><p class="eff">The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-7">Why</button><div class="why-body" id="why-7" hidden><p>Only the agent can put the possible concurrency problem into the report to the human, so this is one line in the agent rules.</p><p>Under load a test can fail on timing alone, for example when it runs out of time because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code itself.</p><p class="eff">The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).</p></div></div>
       </li>
     </ol>
+    <p>Letting a small commit test only the files it touches, and running the <span class="term" data-term="full-check">full check</span> only when you integrate, is measured in <a href="/case-files/rules-for-faster-sessions/">Case #002</a>. It matters here for a second reason: a full test run on every commit starts test workers far more often than needed, and when several sessions commit at the same time those runs stack up. Integrating means merging a finished branch into main after the full check.</p>
 
     <section class="box" id="check-your-setup">
       <h2>Check your own setup</h2>
@@ -462,7 +455,7 @@ html { scroll-behavior: smooth; }
 
     <section class="box" id="rule-cost">
       <h2>What these rules cost</h2>
-      <p>The eight agent rules above are 1,070 characters, which is about 270 tokens. Your agent reads them at the start of every session, and Anthropic advises keeping that file short, so the rules should replace lines you already have, not add to them. This prompt does that comparison:</p>
+      <p>The seven agent rules above are 1,195 characters, which is about 300 tokens. Your agent reads them at the start of every session, and Anthropic advises keeping that file short, so the rules should replace lines you already have, not add to them. This prompt does that comparison:</p>
       <pre id="p-costcheck"><code>Compare my rules file (CLAUDE.md in this folder) with the rules in claude-code-stability-rules.md. For each rule in the second file, tell me whether my file already has it, contradicts it, or lacks it, and give the matching line of my file where there is one. Change nothing.</code></pre>
       <button class="btn copy" type="button" data-copy="p-costcheck">Copy the prompt</button>
       <p>Download the rules with the button above and save them as <code>claude-code-stability-rules.md</code> next to your rules file.</p>
@@ -487,7 +480,7 @@ html { scroll-behavior: smooth; }
     <h3>Check your own setup (the leftovers prompt)</h3>
     <p>I ran this prompt once in a scratch project before putting it here (6 December 2026, Claude Code 2.1.268, Haiku). It reported 31 Node processes, and a count a few minutes later gave 32, so it was off by one, as processes come and go. It listed the four ports Node programs were using and found the dev server I had started on port 5199 as a test. It gave no start time for a few processes and said so. My first wording asked for each process's own folder and got "couldn't retrieve directory info", because Windows does not show it. That is why the prompt asks for the folder named in the command line.</p>
     <h3>What the rules cost (the comparison prompt)</h3>
-    <p>I ran it once in a scratch project with Claude Sonnet 5.5, a rules file of three lines and the eight rules from this page. It found the line "Run the full test suite before every commit" in conflict with rule 6, a partial match for rules 1 and 3, and rules 2, 4, 5, 7 and 8 missing. The same prompt with Haiku returned only a list of the two file names, so use a larger model for this one.</p>
+    <p>I ran it once in a scratch project with Claude Sonnet 5.5, a rules file of three lines and the eight rules of the first version of this page. It found the line "Run the full test suite before every commit" in conflict with the small-commit rule, which Case #002 owns now, a partial match for the rules on dev servers after the merge and on fixed ports, and the five rules on leftovers, the watcher, test processes, the integration lock and the retry missing. The same prompt with Haiku returned only a list of the two file names, so use a larger model for this one.</p>
     </details>
 
     <details>
@@ -575,7 +568,7 @@ html { scroll-behavior: smooth; }
     <nav class="others" aria-label="Other cases">
       <h2>Other cases</h2>
       <ul>
-        <li><a href="/case-files/a-study-in-tokens/">Case #001: A Study in Tokens</a><span class="cs">7 Rules + 7 Habits to reduce Agent Usage</span></li>
+        <li><a href="/case-files/a-study-in-tokens/">Case #001: A Study in Tokens</a><span class="cs">5 Rules + 6 Habits to reduce Agent Usage</span></li>
         <li><a href="/case-files/rules-for-faster-sessions/">Case #002: A Scandal in Slow Motion</a><span class="cs">6 Rules + 3 Habits to speed up Agent Sessions</span></li>
         <li><a href="/case-files/finish-sessions-cleanly/">Case #003: His Last Commit</a><span class="cs">6 Rules + 3 Habits to finish Agent Sessions cleanly</span></li>
         <li><a href="/case-files/the-adventure-of-the-empty-context/">Case #005: The Adventure of the Empty Context</a><span class="cs">2 Rules to hand off to a fresh chat before the context gets long</span></li>
@@ -634,7 +627,7 @@ html { scroll-behavior: smooth; }
             <li>
               <a class="skill-head case-link" href="/case-files/a-study-in-tokens/">
                 <h4><span class="case-no">Case #001</span> A Study in Tokens</h4>
-                <span class="skill-sum">7 Rules + 7 Habits to <b>reduce</b> Agent Usage</span>
+                <span class="skill-sum">5 Rules + 6 Habits to <b>reduce</b> Agent Usage</span>
               </a>
             </li>
             <li>
@@ -652,7 +645,7 @@ html { scroll-behavior: smooth; }
             <li>
               <a class="skill-head case-link is-here" aria-current="page" href="/case-files/keep-many-sessions-stable/">
                 <h4><span class="case-no">Case #004</span> The Sign of the Many</h4>
-                <span class="skill-sum">8 Rules to keep parallel Agent Sessions <b>stable</b></span>
+                <span class="skill-sum">7 Rules to keep parallel Agent Sessions <b>stable</b></span>
               </a>
             </li>
             <li>
@@ -780,7 +773,7 @@ html { scroll-behavior: smooth; }
           (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { show("Copied"); }, function () { show("Select and copy the text above"); });
         });
       });
-      function rulesText() { return "# 8 Rules to keep parallel Agent Sessions stable\n\n" + list("orders") + "\n"; }
+      function rulesText() { return "# 7 Rules to keep parallel Agent Sessions stable\n\n" + list("orders") + "\n"; }
       var d = document.getElementById("dlrules");
       document.getElementById("readrules").addEventListener("click", function (e) {
         e.preventDefault();
