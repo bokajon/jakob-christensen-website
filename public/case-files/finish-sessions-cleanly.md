@@ -2,6 +2,10 @@
 
 Jakob Christensen · 2026-11-29
 
+My setup: one person on Windows 10, about 40 to 100 Claude Code sessions a day, working alone, with changes going straight onto the main branch without a review.
+
+Measured on 7 December 2026, over the sessions of October and November, in Claude Code.
+
 An agent once told me its work was merged when it was not, and then I found more loose ends in my repositories. These 6 rules and 3 habits make your agent finish everything before it says it is done.
 
 **Relevant skills:** [/strays](https://jakobchristensen.com/skills/strays/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/stamped](https://jakobchristensen.com/skills/stamped/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/lanes](https://jakobchristensen.com/skills/lanes/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/), [/attic](https://jakobchristensen.com/skills/attic/)

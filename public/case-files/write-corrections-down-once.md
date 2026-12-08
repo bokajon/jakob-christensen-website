@@ -2,6 +2,10 @@
 
 Jakob Christensen · 2026-12-07
 
+My setup: one person on Windows 10, about 40 to 100 Claude Code sessions a day, working alone, with changes going straight onto the main branch without a review.
+
+Measured 31 October to 7 December 2026 with Claude Sonnet 5 in Claude Code.
+
 I gave my agents the same correction again and again, and when I wrote each one into my rules file, the file grew until I had trimmed it four times in nine days. These 7 rules for your agents and 5 habits for you are what I would set up so that a correction is written down once, stays one short line, and the rules file stays short without losing a rule.
 
 **Relevant skills:** [/now-and-then](https://jakobchristensen.com/skills/now-and-then/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/nothing-lost](https://jakobchristensen.com/skills/nothing-lost/)

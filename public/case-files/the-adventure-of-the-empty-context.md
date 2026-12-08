@@ -2,6 +2,10 @@
 
 Jakob Christensen · 2026-12-07
 
+My setup: one person on Windows 10, about 40 to 100 Claude Code sessions a day, working alone, with changes going straight onto the main branch without a review.
+
+Measured on 7 December 2026 in Claude Code, with two Haiku models labelling the messages.
+
 My agent seemed to get more things wrong late in long sessions, so I counted how often I had to correct it at different context sizes. Above about 150k tokens I corrected it more often (18 % of my messages against 14 % below 110k), and the same pattern shows up inside single sessions, but the rise is small and later messages may also be harder.
 
 **Relevant skills:** [/fresh](https://jakobchristensen.com/skills/fresh/)

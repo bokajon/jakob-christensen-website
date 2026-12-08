@@ -50,7 +50,7 @@
     footer { max-width:52rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size: .875rem; text-align:center; }
     .tldr { font-size: 1rem; line-height: 1.5; margin: 0 0 1rem; }
     .skills { font-size: .875rem; margin: 0 0 1.75rem; }
-    .byline { color:var(--muted); font-size: .875rem; margin:0 0 1.25rem; } .byline .sep { margin:0 .5rem; }
+    .byline { color:var(--muted); font-size: .875rem; margin:0 0 .25rem; } .stamp { color:var(--muted); font-size: .875rem; margin:0 0 1.25rem; } .byline .sep { margin:0 .5rem; }
     .crumb a, .crumb a.cases { color:var(--muted); } .crumb a:hover, .crumb a:focus-visible { color:var(--accent); }
     .casenav { margin-left:.9rem; font-family:var(--mono); font-size: .875rem; white-space:nowrap; } .casenav a, .casenav span { margin-right:.55rem; } .casenav a { color:var(--muted); } .casenav a:hover, .casenav a:focus-visible { color:var(--accent); } .casenav span { color:var(--fg); } .casenav .casename { font-family:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .875rem; font-style:italic; color:var(--soft); margin-left:-.1rem; }
     @media (max-width: 40rem) { .casenav { display:inline-flex; flex-wrap:wrap; } .casenav .casename { order:9; flex-basis:100%; margin:.15rem 0 0; } }
@@ -351,7 +351,8 @@ html { scroll-behavior: smooth; }
   <main class="page-card">
     <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><a href="/case-files/a-study-in-tokens/" title="Case #001: A Study in Tokens">#001</a><a href="/case-files/rules-for-faster-sessions/" title="Case #002: A Scandal in Slow Motion">#002</a><a href="/case-files/finish-sessions-cleanly/" title="Case #003: His Last Commit">#003</a><a href="/case-files/keep-many-sessions-stable/" title="Case #004: The Sign of the Many">#004</a><span aria-current="page">#005</span><span class="casename">The Adventure of the Empty Context</span><a href="/case-files/choose-the-smaller-model-first/" title="Case #006: The Adventure of the Two Consultants">#006</a><a href="/case-files/run-claude-code-and-codex-side-by-side/" title="Case #008: A Case of Identity">#008</a><a href="/case-files/keep-an-agent-from-stopping-too-early/" title="Case #009: The Adventure of Silver Blaze">#009</a><a href="/case-files/write-corrections-down-once/" title="Case #010: The Adventure of the Second Stain">#010</a></span></span></p>
     <h1>Start a fresh chat before the context gets long</h1>
-    <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-12-07">2026-12-07</time></p>
+    <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-12-07">2026-12-07</time><span class="sep" aria-hidden="true">·</span><span class="term" data-term="my-setup">One person, Windows 10, about 40 to 100 sessions a day</span></p>
+    <p class="stamp">Measured on 7 December 2026 in Claude Code, with two Haiku models labelling the messages</p>
     <p class="tldr">My agent seemed to get more things wrong late in long sessions, so I counted how often I had to correct it at different context sizes. Above about 150k tokens I corrected it more often (18 % of my messages against 14 % below 110k), and the same pattern shows up inside single sessions, but the rise is small and later messages may also be harder.</p>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/fresh/">/fresh</a></p>
 

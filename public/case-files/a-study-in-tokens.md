@@ -2,6 +2,10 @@
 
 Jakob Christensen · 2026-11-27 · Online: https://jakobchristensen.com/case-files/a-study-in-tokens/
 
+My setup: one person on Windows 10, about 40 to 100 Claude Code sessions a day, working alone, with changes going straight onto the main branch without a review.
+
+Measured 7 October to 1 December 2026 with Opus, Sonnet, Haiku and Fable in Claude Code.
+
 My usage limit kept running out fast, and I had no idea where it went. It turns out every request re-reads the whole conversation. These 7 rules for your agent and 7 habits for you make it last longer.
 
 **Relevant skills:** [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/lanes](https://jakobchristensen.com/skills/lanes/), [/measure-ui](https://jakobchristensen.com/skills/measure-ui/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/), [/blindfold](https://jakobchristensen.com/skills/blindfold/)

@@ -2,6 +2,10 @@
 
 Jakob Christensen · 2026-12-07
 
+My setup: one person on Windows 10, about 40 to 100 Claude Code sessions a day, working alone, with changes going straight onto the main branch without a review.
+
+Measured 7 October to 7 December 2026 in Claude Code and 6 November to 3 December 2026 in Codex.
+
 I use Claude Code for almost everything and Codex for a few jobs, in the same projects on one Windows machine. In one week that was 897 Claude Code sessions against 30 Codex sessions, and keeping the two in step took real work. These 2 rules for your agents and 4 habits for you are what I would set up first.
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/)

@@ -2,6 +2,10 @@
 
 Jakob Christensen · 2026-11-29
 
+My setup: one person on Windows 10, about 40 to 100 Claude Code sessions a day, working alone, with changes going straight onto the main branch without a review.
+
+Measured October and November 2026 in Claude Code.
+
 My agent sessions felt slow, so I measured where the time went. Half of it the agent was working, and the other half it was waiting for me to answer. These 6 rules and 3 habits shorten both.
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/cold-case](https://jakobchristensen.com/skills/cold-case/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/)

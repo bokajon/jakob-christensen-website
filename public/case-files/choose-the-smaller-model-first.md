@@ -2,6 +2,10 @@
 
 Jakob Christensen · 2026-12-08
 
+My setup: one person on Windows 10, about 40 to 100 Claude Code sessions a day, working alone, with changes going straight onto the main branch without a review.
+
+Measured 5 to 8 December 2026 with Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5 in Claude Code.
+
 I use Opus for hard jobs and Sonnet for building, and I never checked whether that pays. So I ran 18 real coding jobs on four setups, 240 runs in all: Opus solved 60 of 60 runs, Sonnet 56, Haiku 53, and a finished job cost Opus 2.3 times as much as Sonnet.
 
 **Relevant skills:** [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/)
