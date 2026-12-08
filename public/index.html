@@ -1595,6 +1595,26 @@
 </script>
 <script>
 (function () {
+  /* Each legend shows only the marks its own group uses (Jakob, 2026-12-08): grey rows for the kinds present, gold marks for the favourites present. */
+  var kinds = ['dot', 'square', 'diamond'];
+  Array.prototype.forEach.call(document.querySelectorAll('.fav-legend'), function (legend) {
+    var list = legend.previousElementSibling;
+    if (!list || !list.classList.contains('skills')) return;
+    var all = {}, gold = {};
+    Array.prototype.forEach.call(list.querySelectorAll('h4 .fav'), function (m) {
+      kinds.forEach(function (k) {
+        if (!m.classList.contains('fav-' + k)) return;
+        all[k] = true;
+        if (!m.classList.contains('fav-off')) gold[k] = true;
+      });
+    });
+    Array.prototype.slice.call(legend.children).forEach(function (row, i) {
+      if (i < kinds.length) { if (!all[kinds[i]]) row.remove(); return; }
+      Array.prototype.forEach.call(row.querySelectorAll('.fav'), function (m, j) { if (!gold[kinds[j]]) m.remove(); });
+      if (!row.querySelector('.fav')) row.remove();
+    });
+    if (!legend.children.length) legend.remove();
+  });
   var favs = Array.prototype.slice.call(document.querySelectorAll('.skills h4 .fav[title], .fav-legend .fav'));
   if (!favs.length) return;
   favs.forEach(function (f) {
