@@ -149,7 +149,15 @@
     .rules > li { scroll-margin-top: 1rem; }
     .rules .why { grid-column: 2; margin: .9rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--learn); font-size: .875rem; color: var(--muted); }
     .rules .why p { margin: 0; }
-    .rules .why .lab { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--learn); margin-bottom: .2rem; }
+    .rules .why .lab { display: flex; align-items: baseline; gap: .5rem; width: 100%; margin: 0; padding: 0; border: 0; background: none; font: inherit; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-align: left; color: var(--learn); cursor: var(--cursor-pointer, pointer); }
+    .rules .why .lab::after { content: ""; flex: none; width: .4rem; height: .4rem; margin-left: auto; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.15rem) rotate(45deg); transition: transform 250ms ease; }
+    .rules .why .lab[aria-expanded="true"]::after { transform: translateY(.05rem) rotate(-135deg); }
+    .rules .why .lab[aria-expanded="true"] { margin-bottom: .2rem; }
+    .rules .why .lab:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+    .rules .why .why-body:not([hidden]) { animation: why-in 250ms ease; }
+    .rules .why.is-closing .why-body { animation: none; }
+    @keyframes why-in { from { opacity: 0; transform: translateY(-4px); } }
+    @media (prefers-reduced-motion: reduce) { .rules .why .why-body, .rules .why .lab::after { animation: none; transition: none; } }
     .rules .why .eff { margin-top: .5rem; font-size: .8125rem; color: var(--learn); }
     .box { margin: 2.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
     .box h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
@@ -383,7 +391,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Hand off at a natural break once the context is large</h3>
           <p class="r">When the context reaches about 120k tokens and the current request is done, write a handoff file with the goal, what is done, what is open and the exact paths, then start the next part in a new session.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Across 6,284 of my messages the share that corrected the agent was 18 % above 150k tokens, against 14 % below 110k. In the 207 sessions that reached both sizes, the later messages needed a correction more often in 75 sessions and less often in 45.</p><p>The rise is about four percentage points and later messages may belong to harder tasks, so treat it as a gradual tendency and not as a proven break.</p><p>I hand off at about 120k, a little before the rise in my corrections (16.3 % at 130-150k, 18.3 % above 150k), because every message also makes the agent read the whole session again. That choice is mine and was not measured as better than waiting until 150k.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-1" hidden><p>Across 6,284 of my messages the share that corrected the agent was 18 % above 150k tokens, against 14 % below 110k. In the 207 sessions that reached both sizes, the later messages needed a correction more often in 75 sessions and less often in 45.</p><p>The rise is about four percentage points and later messages may belong to harder tasks, so treat it as a gradual tendency and not as a proven break.</p><p>I hand off at about 120k, a little before the rise in my corrections (16.3 % at 130-150k, 18.3 % above 150k), because every message also makes the agent read the whole session again. That choice is mine and was not measured as better than waiting until 150k.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
       </li>
       <li id="rule-2">
         <div class="what">
@@ -391,7 +399,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Finish the current request first</h3>
           <p class="r">Do not hand off in the middle of a task. Finish the request, commit, and only then write the handoff.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A handoff file is easiest to write when nothing is half done, and the next session then does not inherit a task that stopped in the middle.</p><p>I did not measure handoffs in the middle of a task, so this rule rests on that reasoning and not on a number.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-2" hidden><p>A handoff file is easiest to write when nothing is half done, and the next session then does not inherit a task that stopped in the middle.</p><p>I did not measure handoffs in the middle of a task, so this rule rests on that reasoning and not on a number.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
       </li>
     </ol>
 
@@ -505,10 +513,10 @@ html { scroll-behavior: smooth; }
             <p class="kit-crews">On this job: 2 Cleaners</p>
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cleanup-crew"><span class="km-name">/cleanup-crew</span><span class="crew-pill">6 skills in 1</span></button></li><li><button type="button" class="kit-member" data-skill="sweep"><span class="km-name">/sweep</span></button></li></ul>
           </div><div class="kit-panel" id="kit-3d" hidden>
-            <div class="kit-top"><p class="kit-when">Making 3D models usable: cut a generated model into parts that move, bake it into pixel sprites for a 2D game, and check the result before you spend more on it.</p>
-            <a class="download pack-dl" href="/agent-skills/kit-3d.zip" download="kit-3d.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 3</span></a></div>
-            <p class="kit-crews">On this job: 2 Fixers, 1 Detective</p>
-            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="chop-shop"><span class="km-name">/chop-shop</span></button></li><li><button type="button" class="kit-member" data-skill="sprite-shop"><span class="km-name">/sprite-shop</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
+            <div class="kit-top"><p class="kit-when">Making 3D models usable: build a batch of game props from one word, cut a generated model into parts that move, bake it into pixel sprites for a 2D game, and check the result before you spend more on it.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-3d.zip" download="kit-3d.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 4</span></a></div>
+            <p class="kit-crews">On this job: 3 Fixers, 1 Detective</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="chop-shop"><span class="km-name">/chop-shop</span></button></li><li><button type="button" class="kit-member" data-skill="sprite-shop"><span class="km-name">/sprite-shop</span></button></li><li><button type="button" class="kit-member" data-skill="kiln"><span class="km-name">/kiln</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
           </div>
           </div>
           </div>
@@ -709,6 +717,39 @@ html { scroll-behavior: smooth; }
     a.onfinish = done;
     setTimeout(done, MS + 120, a);
     a.oncancel = function () { if (d._anim === a) done(); };
+  });
+})();
+</script>
+<script>/* Why blocks start collapsed: one opens at a time, height glides 250 ms ease, content fades in, reduced motion switches it off. */
+(function () {
+  var all = Array.prototype.slice.call(document.querySelectorAll(".rules .why"));
+  function toggle(w, open) {
+    var b = w.querySelector(".lab"), body = w.querySelector(".why-body");
+    if ((b.getAttribute("aria-expanded") === "true") === open) return;
+    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (w._glide) { var old = w._glide; w._glide = null; old.cancel(); }
+    var from = w.offsetHeight;
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+    w.classList.toggle("is-closing", !open);
+    body.hidden = !open;
+    var to = w.offsetHeight;
+    if (!open) body.hidden = false;
+    if (calm || !w.animate || from === to) { body.hidden = !open; w.classList.remove("is-closing"); return; }
+    w.style.overflow = "hidden";
+    var a = w._glide = w.animate({ height: [from + "px", to + "px"] }, { duration: 250, easing: "ease" });
+    function end() {
+      if (w._glide !== a) return;
+      w._glide = null; w.style.overflow = ""; w.classList.remove("is-closing"); body.hidden = !open;
+    }
+    a.onfinish = a.oncancel = end;
+    setTimeout(function () { if (w._glide === a) a.cancel(); }, 380); /* a background tab may not tick animations */
+  }
+  all.forEach(function (w) {
+    w.querySelector(".lab").addEventListener("click", function () {
+      var open = this.getAttribute("aria-expanded") !== "true";
+      if (open) all.forEach(function (o) { if (o !== w) toggle(o, false); });
+      toggle(w, open);
+    });
   });
 })();
 </script>
