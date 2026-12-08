@@ -406,7 +406,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Rerun a job on the larger model after the smaller one failed its test</h3>
           <p class="r">If the test still fails after the smaller model's attempt, start a new run of the same job on the larger model and tell it what the test showed. Do not switch models in the middle of a run.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>One of the 20 Sonnet runs failed: a physics job where 17 of 18 hidden tests passed, and the other Sonnet run on the same job passed all 18. Opus solved both of its runs on that job, at 2.40 dollars each on average.</p><p>If every job had started on Sonnet and only the failed one had been rerun on Opus, a finished job would have cost about 1.27 dollars instead of 2.57 (1.15 dollars for the average Sonnet run plus one in twenty times 2.40 dollars).</p><p>I say to start a new run and not to switch in the middle because in my real sessions the first request after a model switch wrote 71 % of the context to the cache anew, against 1.5 % for other requests (see <a href="/case-files/a-study-in-tokens/">Case #001</a>).</p><p class="eff"><b>Only the problem measured.</b> The saving is a calculation from these runs, I did not run the rule itself.</p></div>
+        <div class="why"><p class="lab">Why</p><p>One of the 20 Sonnet runs failed: a physics job where 17 of 18 hidden tests passed, and the other Sonnet run on the same job passed all 18. Opus solved both of its runs on that job, at 2.40 dollars each on average.</p><p>If every job had started on Sonnet and only the failed one had been rerun on Opus, a finished job would have cost about 1.27 dollars instead of 2.57 (1.15 dollars for the average Sonnet run plus one in twenty times 2.40 dollars).</p><p>I say to start a new run and not to switch in the middle because in my real sessions the first request after a model switch wrote 71 % of the context to the cache anew, against 1.5 % for other requests (see <a href="/case-files/a-study-in-tokens/">Case #001</a>).</p><p class="eff">The saving is a calculation from these runs, I did not run the rule itself.</p></div>
       </li>
     </ol>
 
@@ -422,7 +422,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Compare models by what a finished job costs, not by the price per token</h3>
           <p class="r">Before you change a default model, count what a finished job cost with each model, including the runs that failed.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The price list says Opus 5.5 costs twice as much per token as Sonnet 5.5, so the price ratio alone would have told me 2. In my runs the cost of the same job with the larger model went from 1.1 times (one small job) to 5.2 times (a job that builds a new module), and over the five bigger jobs it was 3.4 times.</p><p>The larger model also sent more requests on those bigger jobs, about 15 per run against about 10, so the price per token was only part of the difference.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><p class="lab">Why</p><p>The price list says Opus 5.5 costs twice as much per token as Sonnet 5.5, so the price ratio alone would have told me 2. In my runs the cost of the same job with the larger model went from 1.1 times (one small job) to 5.2 times (a job that builds a new module), and over the five bigger jobs it was 3.4 times.</p><p>The larger model also sent more requests on those bigger jobs, about 15 per run against about 10, so the price per token was only part of the difference.</p></div>
       </li>
       <li id="habit-2">
         <div class="what">
@@ -455,6 +455,7 @@ html { scroll-behavior: smooth; }
       <h3>Summary</h3>
       <ul>
         <li>I ran ten jobs from my game project, each twice on Sonnet and twice on Opus, 40 runs in all, and checked every run against hidden tests taken from my original change. The runs cost 74.37 dollars at list price.</li>
+        <li>Unless a rule says Effect measured, its numbers show the problem, not whether the rule fixed it.</li>
       </ul>
 
       <h3>Measurements</h3>

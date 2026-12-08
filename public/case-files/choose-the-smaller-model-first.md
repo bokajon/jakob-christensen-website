@@ -47,7 +47,7 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    Why: One of the 20 Sonnet runs failed: a physics job where 17 of 18 hidden tests passed, and the other Sonnet run on the same job passed all 18. Opus solved both of its runs on that job, at 2.40 dollars each on average. If every job had started on Sonnet and only the failed one had been rerun on Opus, a finished job would have cost about 1.27 dollars instead of 2.57 (1.15 dollars for the average Sonnet run plus one in twenty times 2.40 dollars). I say to start a new run and not to switch in the middle because in my real sessions the first request after a model switch wrote 71 % of the context to the cache anew, against 1.5 % for other requests (see [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/)).
 
-   Only the problem measured. The saving is a calculation from these runs, I did not run the rule itself.
+   The saving is a calculation from these runs, I did not run the rule itself.
 
 ## What these rules cost
 
@@ -58,8 +58,6 @@ Every line in a rules file is read on every request. The two rules above are 344
 1. **Compare models by what a finished job costs, not by the price per token.** Before you change a default model, count what a finished job cost with each model, including the runs that failed.
 
    Why: The price list says Opus 5.5 costs twice as much per token as Sonnet 5.5, so the price ratio alone would have told me 2. In my runs the cost of the same job with the larger model went from 1.1 times (one small job) to 5.2 times (a job that builds a new module), and over the five bigger jobs it was 3.4 times. The larger model also sent more requests on those bigger jobs, about 15 per run against about 10, so the price per token was only part of the difference.
-
-   Only the problem measured.
 
 2. **Test a model on a few of your own old jobs before you trust a before and after.** To learn whether a model is worth its price for you, run a few finished jobs of your own on both models with the test hidden, instead of comparing your sessions from before and after a change.
 
@@ -83,6 +81,7 @@ Here are four statements about the bigger model that I read or heard, and what t
 ### Summary
 
 - I ran ten jobs from my game project, each twice on Sonnet and twice on Opus, 40 runs in all, and checked every run against hidden tests taken from my original change. The runs cost 74.37 dollars at list price.
+- Unless a rule says Effect measured, its numbers show the problem, not whether the rule fixed it.
 
 ### Measurements
 
