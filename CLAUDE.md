@@ -14,7 +14,7 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root, created only
 
 ## Skill page illustrations
 
-Before creating an explanatory image for a skill page, read `docs/agents/skill-page-illustrations.md` and open its visual reference.
+Before creating an explanatory image for a skill page, read `docs/agents/skill-page-illustrations.md` and open its visual reference. An image counts as faultless only when every decision and every question to the user shows all its outcomes and every conditional step shows its condition, or the caption names what is left out (Jakob, 2026-12-08, after the cheap-agents image lacked the No exit of its question).
 
 ## Voice of reader text (Case Files and skill cards)
 
