@@ -13,6 +13,7 @@
 - [/cold-case](https://jakobchristensen.com/skills/cold-case/): Collects every question your sessions are waiting on into clickable boxes
 - [/chop-shop](https://jakobchristensen.com/skills/chop-shop/): Cuts a one-piece 3D model into parts that move
 - [/sprite-shop](https://jakobchristensen.com/skills/sprite-shop/): Turns a 3D model's motion into pixel sprites
+- [/kiln](https://jakobchristensen.com/skills/kiln/): Builds a batch of game props end to end
 - [/workaround](https://jakobchristensen.com/skills/workaround/): Finds another route when the direct one is blocked
 - [/reroll](https://jakobchristensen.com/skills/reroll/): Asks again in a new chat that never saw the first answer
 - [/unrobot](https://jakobchristensen.com/skills/unrobot/) (WIP): Makes a text read as if a person wrote it
