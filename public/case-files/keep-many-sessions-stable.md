@@ -2,7 +2,7 @@
 
 Jakob Christensen · 2026-11-29
 
-My setup: one person on Windows 10, about 40 to 100 Claude Code sessions a day, working alone, with changes going straight onto the main branch without a review.
+My setup: one person on Windows 10, working alone, with changes going straight onto the main branch without a review.
 
 Measured 20 October to 29 November 2026 in Claude Code 2.1.309 and 2.1.330.
 
