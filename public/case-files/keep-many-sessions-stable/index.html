@@ -387,7 +387,7 @@ html { scroll-behavior: smooth; }
       <li id="rule-1">
         <div class="what">
           <h3 class="t">Stop your dev servers after the merge</h3>
-          <p class="r">After a branch is merged, stop the dev servers that its worktree started, and no others. In Claude Code, a hook can enforce this: it runs a script after every merge that stops those dev servers.</p>
+          <p class="r">After a branch is merged, stop the dev servers that its worktree started, and no others. In Claude Code, a hook that runs after the merge command can stop those dev servers.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>A dev server is a node.exe process, and it keeps its memory until someone stops it, even after the branch it served is merged.</p><p class="eff">The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).</p></div></div>
       </li>
@@ -422,7 +422,7 @@ html { scroll-behavior: smooth; }
       <li id="rule-6">
         <div class="what">
           <h3 class="t">One integration at a time</h3>
-          <p class="r">Allow one integration at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when that process no longer exists. In Claude Code, a hook can enforce this: it puts the lock into the integration script, so a second integration waits until the first has finished.</p>
+          <p class="r">Allow one integration at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when that process no longer exists. The lock file does the enforcing, so the agent does not have to remember the rule.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>A lock makes a second integration wait until the first has finished.</p><p>A full check starts many processes at once, and two checks running at the same time need the memory for both.</p><p class="eff">The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).</p></div></div>
       </li>
