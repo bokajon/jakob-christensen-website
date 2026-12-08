@@ -39,10 +39,10 @@
 
   var css = document.createElement("style");
   css.textContent =
-    ".term { text-decoration: underline dotted var(--learn, #a3b360); text-decoration-thickness: 1px; text-underline-offset: .22em; cursor: help; border-radius: .15rem; }" +
+    ".term { text-decoration: underline dotted var(--learn, #a7b95a); text-decoration-thickness: 1px; text-underline-offset: .22em; cursor: help; border-radius: .15rem; }" +
     ".term:hover, .term.on { text-decoration-color: var(--fg); }" +
-    ".term:focus-visible { outline: 1px solid var(--learn, #a3b360); outline-offset: 2px; }" +
-    ".term-tip { position: absolute; z-index: 50; left: 0; top: 0; width: max-content; max-width: min(22rem, calc(100vw - " + (2 * EDGE) + "px)); padding: .55rem .75rem; background: #262321; color: var(--soft); border: 1px solid #3d3936; border-top: 2px solid var(--learn, #a3b360); border-radius: .5rem; box-shadow: 0 .4rem 1.2rem rgba(0,0,0,.5); font-family: \"Figtree\", system-ui, -apple-system, \"Segoe UI\", sans-serif; font-size: .9rem; font-weight: 400; font-style: normal; line-height: 1.45; letter-spacing: 0; text-transform: none; text-align: left; text-wrap: wrap; visibility: hidden; opacity: 0; pointer-events: none; transition: opacity " + FADE_MS + "ms ease, visibility 0s linear " + FADE_MS + "ms; }" +
+    ".term:focus-visible { outline: 1px solid var(--learn, #a7b95a); outline-offset: 2px; }" +
+    ".term-tip { position: absolute; z-index: 50; left: 0; top: 0; width: max-content; max-width: min(22rem, calc(100vw - " + (2 * EDGE) + "px)); padding: .55rem .75rem; background: #262321; color: var(--soft); border: 1px solid #3d3936; border-top: 2px solid var(--learn, #a7b95a); border-radius: .5rem; box-shadow: 0 .4rem 1.2rem rgba(0,0,0,.5); font-family: \"Figtree\", system-ui, -apple-system, \"Segoe UI\", sans-serif; font-size: .9rem; font-weight: 400; font-style: normal; line-height: 1.45; letter-spacing: 0; text-transform: none; text-align: left; text-wrap: wrap; visibility: hidden; opacity: 0; pointer-events: none; transition: opacity " + FADE_MS + "ms ease, visibility 0s linear " + FADE_MS + "ms; }" +
     ".term-tip.show { visibility: visible; opacity: 1; pointer-events: auto; transition-delay: 0s; }" + /* cards glide in and out instead of popping (Jakob, 2026-12-07) */
     "@media (prefers-reduced-motion: reduce) { .term-tip { transition: none; } }" +
     ".term-tip::before { content: \"\"; position: absolute; inset: -" + SLACK + "px var(--slr, " + SLACK + "px) -" + SLACK + "px var(--sll, " + SLACK + "px); z-index: -1; }" + /* invisible margin: the pointer may stray a little outside the card, but never past the window edge (place() sets --sll and --slr), or the page would scroll sideways */
