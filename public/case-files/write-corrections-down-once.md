@@ -70,25 +70,37 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    Why: I gave the correction about links eight times between 10 and 27 November, and the version of the rule that held was written only at the end of that stretch. The old rule sat inside the longest line of my file and never matched the moment, so it never fired. Three more corrections followed in the next ten days, each about a kind of link the check did not cover yet. The number of rule lines in my file barely moved, from 52 on 2 December to 55 on 7 December, before the fourth trim, but the file got 1.4 KB bigger in the same days, because the lines I already had got longer. That is why a line that covers the topic is sharpened and not added to.
 
+   Only the problem measured.
+
 2. **Do not turn every correction into a rule.** A correction stays out of the rules file when it is about one task or one file, when it is a taste that may change next week, or when an existing line already covers it, so you sharpen that line. A permission that applies every time is the exception and becomes a standing line at once (rule 5).
 
    Why: Writing everything down is how my global file went from 8.3 KB on 7 November to 29.0 KB on 29 November. Of the 85 edits to it in that month, 79 made it longer, by 17.6 KB together. Claude Sonnet 5 labelled 29 of them as following a correction after a mistake of the agent, 20 as a request from me and 36 as unclear. I did not count how many of my corrections would have stayed out under this rule, so it is the rule I would set and not one I tested.
+
+   Only the problem measured. I did not count how many corrections would have stayed out under this rule.
 
 3. **Start every rule with the moment it applies.** Name the moment by what you do, for example "whenever you name a file", not by what you were told to do.
 
    Why: The old rule about links sat inside the longest line of my file and applied only when the agent was told to point me at something. A result list with a folder path and bare file names never matched that, so the rule never fired. Its own line with the trigger "you name a file" fixed it.
 
+   Effect measured: together with rule 4, 25.6% of the replies with which agents ended a turn named a file without a link before the rule as its own line and the check, and 13.0% with both. The line and the check arrived together, so I cannot say how much of the drop is the trigger.
+
 4. **Where a script can check the rule, add a check that runs when you finish.** A rule says what to do and a check notices when you did not, so give a rule a check whenever the break is visible in the text.
 
    Why: The link rule had nothing that enforced it, which is why I had to repeat it. Before the rule as its own line and the check, 25.6% of the replies with which agents ended a turn named a file without a link, and with both it was 13.0%, so the rule roughly halved the misses, but the agent still forgot it in about one reply in eight. In the same stretch the check stopped 669 replies that would have reached me without a link. What I cannot show is that the check alone caused the halving, because the rule and the check arrived together and the work was not the same in both stretches.
+
+   Effect measured: 25.6% of the replies with which agents ended a turn named a file without a link before the rule as its own line and the check, and 13.0% with both, and the check stopped 669 replies that would have reached me without a link. The rule and the check arrived together and the work was not the same in both stretches, so the check alone is not shown to have caused the drop.
 
 5. **Look up a permission that was already given before you ask for it again.** Write a permission that applies every time as a standing one, name the exact action, and ask only for what it does not cover.
 
    Why: 36 times before 1 December my only message to an agent was a yes to push or deploy, in 33 sessions, 10 of them on one day, and the messages I recovered from the logs of my sessions add at least 7 more of the same kind, 6 before 1 December and 1 after. Each time I had already given the same answer in another session.
 
+   Only the problem measured.
+
 6. **Keep a rule in the file as a short instruction and move its history to a second file.** Put the date, the incident and the reasoning into a detail file that you read only when you act on that rule, and leave one line with the instruction in the rules file.
 
    Why: Every trim I made kept the old wording in a second file: it grew from 98 KB on 3 December to 125 KB on 7 December and to 127 KB after the fourth trim, while the rules file stayed between 26 and 30 KB until that fourth trim brought it to 23.5 KB. The agent reads the first one every time and the second only when it needs it.
+
+   Only the problem measured.
 
 7. **Write down the size at which you trim, back up the old text, and trim when the file crosses that size.** Pick a size in bytes for the rules file, check it at the end of a session that changed it, and trim at once when it is above. Before you trim, copy the whole file to a dated backup, move text word for word, and compare line by line before you finish.
 
@@ -98,15 +110,21 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 Every line in a rules file is read on every request. The seven rules above are 1771 characters, which is about 443 tokens. My own file is 23.5 KB after the fourth trim, which is 7,817 tokens at the start of each session. Before that trim it was 28.0 KB and 9,221 tokens.
 
+   Only the problem measured.
+
 ## Habits for you (an agent cannot do these)
 
 1. **Say a correction so that it fits in a rule.** Name the thing, the moment it applies and what should happen, for example "when you point me at a result, give me the link".
 
    Why: A correction like "remember this" has no moment in it, so there is nothing for the agent or for me to put into a file. The ones that held were the ones where I could write the moment and the action as one sentence.
 
+   Only the problem measured.
+
 2. **When the same correction comes a second time, ask why the agent missed it.** Ask the agent to find where the rule is, what triggers it and why that did not fire, before you ask it to try harder.
 
    Why: After my eighth message about links I asked exactly that, and the answer was a rule hidden in a long line with a narrow trigger. Asking the agent to remember it better had not worked in the seven messages before.
+
+   Only the problem measured.
 
 3. **Once a week, count your repeats and weigh the file.** Search your own messages for the words you use when you repeat yourself and list the corrections that appear three or more times. Run one command that prints the size of the rules file in bytes and its number of lines, and keep both results in a note with the date.
 
@@ -114,13 +132,19 @@ Every line in a rules file is read on every request. The seven rules above are 1
 
    My global file is not under version control. I could rebuild its history only from four moments when an agent wrote the whole file and from the backups I had made before trims, so I have no value for the days in between.
 
+   Only the problem measured.
+
 4. **Put the rules file under version control.** Keep the file in a folder that git tracks, or copy it into one when you change it, so each change has a date and a size.
 
    Why: The file for this website is tracked, and its 43 changes gave me an exact curve in minutes. For the global file the same question took a scan of about 3,000 transcripts.
 
+   Only the problem measured.
+
 5. **When a second tool reads a copy of the file, compare the two after each change.** Run a diff of the file and its copy and write down on purpose which lines differ and why.
 
    Why: My Codex copy is 25.7 KB against 23.5 KB for the Claude file, and the diff shows nine changed lines, because the copy keeps the lines that the first file moved into hooks. I found the difference only because I measured it.
+
+   Only the problem measured.
 
 ## What else I measured
 

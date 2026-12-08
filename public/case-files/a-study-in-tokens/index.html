@@ -149,6 +149,7 @@
     .rules .why { grid-column: 2; margin: .9rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--learn); font-size: .875rem; color: var(--muted); }
     .rules .why p { margin: 0; }
     .rules .why .lab { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--learn); margin-bottom: .2rem; }
+    .rules .why .eff { margin-top: .5rem; font-size: .8125rem; color: var(--learn); }
     .changelog { margin: 3rem 0 0; font-size: .875rem; color: var(--muted); max-width: none; }
     .changelog span + span::before { content: "·"; margin: 0 .6rem; }
     @media (min-width: 52rem) {
@@ -390,7 +391,7 @@ html { scroll-behavior: smooth; }
           <p class="r">When I tell you the context is large (about 120k tokens), or when a long task reaches a natural break, write a <span class="term" data-term="handoff">handoff file</span> and suggest continuing in a fresh session.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/fresh/">/fresh</a> skill notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener">/handoff</a> skill.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>You see the context size with /context in Claude Code, or in the <span class="term" data-term="status-line">status&nbsp;line</span>.</p><p>Every request re-reads the whole conversation, so the longer it gets, the more each request costs.</p></div>
+        <div class="why"><p class="lab">Why</p><p>You see the context size with /context in Claude Code, or in the <span class="term" data-term="status-line">status&nbsp;line</span>.</p><p>Every request re-reads the whole conversation, so the longer it gets, the more each request costs.</p><p class="eff"><b>Only the problem measured.</b> After the rule came in on 26 November the share of requests with a context above 150k did not fall (17 % in the week before, 30 % in the week after), see Did the rules work?</p></div>
       </li>
       <li id="rule-2">
         <div class="what">
@@ -398,7 +399,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Keep long output out of the conversation</h3>
           <p class="r">Run targeted tests when your test runner supports it, and the project's full test and lint run before merging. Write long output to a log file and read only the relevant lines, not the whole file.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Whatever the agent reads is sent again with every later request. For example, <code>vitest related --run &lt;files&gt;</code> runs only the tests that cover the changed files.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Whatever the agent reads is sent again with every later request. For example, <code>vitest related --run &lt;files&gt;</code> runs only the tests that cover the changed files.</p><p class="eff"><b>Only the problem measured.</b></p></div>
       </li>
       <li id="rule-3">
         <div class="what">
@@ -407,7 +408,7 @@ html { scroll-behavior: smooth; }
           <p class="r">When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/measure-ui/">/measure-ui</a> skill checks a page's layout with measured element sizes and positions instead of screenshots.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A screenshot is large and stays in the conversation. Once too many pile up, Claude Code drops the oldest ones, and the next request processes the conversation anew from that point instead of reading it from the cache.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A screenshot is large and stays in the conversation. Once too many pile up, Claude Code drops the oldest ones, and the next request processes the conversation anew from that point instead of reading it from the cache.</p><p class="eff"><b>Only the problem measured.</b></p></div>
       </li>
       <li id="rule-4">
         <div class="what">
@@ -416,7 +417,7 @@ html { scroll-behavior: smooth; }
           <p class="r">When you start a <span class="term" data-term="helper-agent">helper agent</span>, set its model explicitly and use the cheapest model that can do the job, escalating only when it cannot. For example Haiku (small) for search and reading, Sonnet (mid-size) at medium <span class="term" data-term="effort">effort</span> for building from a clear brief, the largest model for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/cheap-agents/">/cheap-agents</a> skill decides whether a helper is worth starting and picks the cheapest model that does its job.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The setting <code>CLAUDE_CODE_SUBAGENT_MODEL</code> sets the model helpers get when nothing else names one.</p><p>Haiku, Sonnet and Opus are Claude models, from small to large. Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 11.9 % of my usage.</p></div>
+        <div class="why"><p class="lab">Why</p><p>The setting <code>CLAUDE_CODE_SUBAGENT_MODEL</code> sets the model helpers get when nothing else names one.</p><p>Haiku, Sonnet and Opus are Claude models, from small to large. Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 11.9 % of my usage.</p><p class="eff"><b>Only the problem measured.</b> The Opus share of helper requests fell from 20 % to 6 %, but the interval includes zero, so no difference could be shown (see Did the rules work?).</p></div>
       </li>
       <li id="rule-5">
         <div class="what">
@@ -424,7 +425,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Search first, then call helpers</h3>
           <p class="r">Search yourself first. Start helpers only for what your search did not find, and have them report paths and line numbers.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Every helper adds requests of its own on top of the main conversation's.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Every helper adds requests of its own on top of the main conversation's.</p><p class="eff"><b>Only the problem measured.</b></p></div>
       </li>
       <li id="rule-6">
         <div class="what">
@@ -432,7 +433,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Never wait in a loop</h3>
           <p class="r">Never poll (check again and again). Run long commands in the background, end your reply, and let the notification wake the session when the command finishes.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Each time the agent checks whether a command is done, it sends a new request that carries the whole conversation. In my sessions this share was small: 0.6 % of my usage.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Each time the agent checks whether a command is done, it sends a new request that carries the whole conversation. In my sessions this share was small: 0.6 % of my usage.</p><p class="eff"><b>Only the problem measured.</b> Requests that only slept in the foreground were 0.58 % before and 0.36 % after 26 November, which is no measurable difference (see Did the rules work?).</p></div>
       </li>
       <li id="rule-7">
         <div class="what">
@@ -441,7 +442,7 @@ html { scroll-behavior: smooth; }
           <p class="r">If you run several sessions on one repository at the same time, give each its own <span class="term" data-term="worktree">worktree</span> and branch (<code>claude --worktree &lt;name&gt;</code> in Claude Code), and merge one branch at a time into the main branch.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/lanes/">/lanes</a> skill gives each parallel session its own worktree and branch.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Two sessions working in the same folder can overwrite each other's changes, and repairing that costs extra requests.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Two sessions working in the same folder can overwrite each other's changes, and repairing that costs extra requests.</p><p class="eff"><b>Only the problem measured.</b></p></div>
       </li>
     </ol>
 
@@ -463,14 +464,14 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Pick the model before you start</h3>
           <p class="r">Pick model and effort at the start of a session. A model switch mid-session loses the <span class="term" data-term="cache">cache</span>. An effort change does not on current models (see Claims checked).</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The setting <code>model</code> sets the model Claude Code starts with, and <code>effortLevel</code> sets a default effort level.</p><p>A new model cannot use the old model's cache, so the whole context is written into the cache again, and a write costs more than a read. Such requests were rare in my sessions: 0.5 % of usage.</p></div>
+        <div class="why"><p class="lab">Why</p><p>The setting <code>model</code> sets the model Claude Code starts with, and <code>effortLevel</code> sets a default effort level.</p><p>A new model cannot use the old model's cache, so the whole context is written into the cache again, and a write costs more than a read. Such requests were rare in my sessions: 0.5 % of usage.</p><p class="eff"><b>Only the problem measured.</b></p></div>
       </li>
       <li id="habit-2">
         <div class="what">
           <h3 class="t">One part, one session</h3>
           <p class="r">When a task has several separate parts, give each part its own fresh session.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A new part of a task rarely needs the old conversation, but if you stay in the same session, every request carries it along.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A new part of a task rarely needs the old conversation, but if you stay in the same session, every request carries it along.</p><p class="eff"><b>Only the problem measured.</b></p></div>
       </li>
       <li id="habit-3">
         <div class="what">
@@ -478,28 +479,28 @@ html { scroll-behavior: smooth; }
           <p class="r">After a break of over an hour in a long conversation, start fresh from a handoff file. What counts as long is your call. I use about 100k tokens.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/fresh/">/fresh</a> skill also resumes work from a handoff file after a long pause.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>On a subscription the cache of the main conversation expires after one hour (while you use your plan's included usage), so after a longer pause the whole context is written again. Such requests made up 4.5 % of usage.</p></div>
+        <div class="why"><p class="lab">Why</p><p>On a subscription the cache of the main conversation expires after one hour (while you use your plan's included usage), so after a longer pause the whole context is written again. Such requests made up 4.5 % of usage.</p><p class="eff"><b>Only the problem measured.</b></p></div>
       </li>
       <li id="habit-4">
         <div class="what">
           <h3 class="t">Compact while the cache is still valid</h3>
           <p class="r">Compact (summarise the conversation) at natural breaks while the cache is still valid, never right after a long pause. Use /rewind to drop a dead end, /clear for an empty conversation.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Compacting means the agent reads the whole conversation to summarise it. That is cheap while the cache is still valid and expensive once it has expired.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Compacting means the agent reads the whole conversation to summarise it. That is cheap while the cache is still valid and expensive once it has expired.</p><p class="eff"><b>Only the problem measured.</b></p></div>
       </li>
       <li id="habit-5">
         <div class="what">
           <h3 class="t">Keep always-loaded rule files short</h3>
           <p class="r">Keep the rule files the agent loads at the start of every session short: a small index file that points to topic files, which are read only when needed.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Every line of a file that loads at the start of each session goes out with every request. Mention topic files by path in the index and do not <code>@import</code> them, because an imported file loads together with the file that imports it.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Every line of a file that loads at the start of each session goes out with every request. Mention topic files by path in the index and do not <code>@import</code> them, because an imported file loads together with the file that imports it.</p><p class="eff"><b>Only the problem measured.</b> The median context of a session's first request rose from 89k to 95k in the week after the trim and fell from 86k to 82k in a longer comparison, so the two windows disagree (see Did the rules work?).</p></div>
       </li>
       <li id="habit-6">
         <div class="what">
           <h3 class="t">Switch off unused MCP servers</h3>
           <p class="r">Turn off <span class="term" data-term="mcp-server">MCP servers</span> you do not use.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise the description of every tool (what it does and how to call it) goes out with each request.</p></div>
+        <div class="why"><p class="lab">Why</p><p>On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise the description of every tool (what it does and how to call it) goes out with each request.</p><p class="eff"><b>Only the problem measured.</b></p></div>
       </li>
       <li id="habit-7">
         <div class="what">
@@ -507,9 +508,23 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Watch the cache hit rate</h3>
           <p class="r">Check the <span class="term" data-term="cache-hit-rate">cache hit rate</span> with /usage (Claude Code v2.1.251 or later, main conversation only).</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A status line script can show the cache hit rate live (see Check your own setup).</p><p>A low rate means you pay the higher write price too often.</p></div>
+        <div class="why"><p class="lab">Why</p><p>A status line script can show the cache hit rate live (see Check your own setup).</p><p>A low rate means you pay the higher write price too often.</p><p class="eff"><b>Only the problem measured.</b></p></div>
       </li>
     </ol>
+
+    <h2>Did the rules work?</h2>
+    <p>A reader pointed out that this page shows where my usage went, but not whether a rule fixes it. So I compared the weeks before and after 26 November, when I switched on Rule 1 at the 150k mark and the two hooks behind Rules 4 and 6, and after 29 November, when I trimmed my rule file for Habit 5. Under every rule and habit above, a line says whether I measured its effect or only the problem it addresses.</p>
+    <p>Only one comparison fell the way the rule intends and beyond chance, the longer window for Habit 5, and the shorter window for the same habit rose, so I do not count it as measured. Usage per session and per message showed no difference in either window.</p>
+    <div class="tw"><table class="wide">
+      <thead><tr><th>Rule</th><th>What I counted</th><th>Before</th><th>After</th><th>What it shows</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Share of main-conversation requests with a context above 150k</td><td>17 %</td><td>30 %</td><td>It rose, the opposite of the intent. Over a longer window (29 % before, 31 % after) there is no difference.</td></tr>
+        <tr><td>4</td><td>Opus share of helper requests</td><td>20 %</td><td>6 %</td><td>It fell, but the interval includes zero, so no difference could be shown. The longer window gives 17 % and 5 % with the same result.</td></tr>
+        <tr><td>6</td><td>Share of requests that only slept in the foreground</td><td>0.58 %</td><td>0.36 %</td><td>No measurable difference, in both windows.</td></tr>
+        <tr><td>Habit 5</td><td>Median context of a session's first request</td><td>89k</td><td>95k</td><td>It rose. Over a longer window it fell from 86k to 82k, so the two windows disagree.</td></tr>
+      </tbody>
+    </table></div>
+    <p>All the rules and hooks arrived within a few days, and the weeks differ in more than the rules. In the first comparison I ran 517 sessions before and 743 after, and the share of Sonnet in my main conversations rose from 61 % to 75 %. A before and after count cannot separate that from the rules. So this page still says where usage went, and what a single rule saves would need the same work done twice, with and without it.</p>
 
     <section class="box steps" id="check-your-setup">
     <h2>Check your own setup</h2>
@@ -619,6 +634,7 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
       <h3>Summary</h3>
       <ul>
         <li>All my local Claude Code transcripts from 2026-10-07 to 2026-12-01 were read by script: 2,649 sessions with 167,649 requests. Each token is counted at what it would cost through the paid API (the API list price per model), so every share is an estimate.</li>
+        <li>A before and after comparison around 26 November found no measurable effect of any rule (see Did the rules work?).</li>
         <li>A single session can differ a lot from the whole. One long session made up an estimated 32 % of my usage in the 7 days before it ended, and helpers made 83 % of it, against 11.9 % across all sessions.</li>
       </ul>
 
@@ -658,13 +674,22 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
         <li>Loaded only when needed: CLAUDE.md files in subfolders, rule files with a <code>paths</code> filter, memory topic files. MCP tools are by default loaded only when a task needs them, so toggling a server mid-session keeps the cache. With preloaded tools it does not. Plugin skills, commands, agents and hooks never invalidate the cache. MEMORY.md is the index of the memory folder.</li>
       </ul>
 
+      <h3>Before and after comparison</h3>
+      <ul>
+        <li>Windows: for the rules of 26 November, a short one (19 to 25 November against 27 November to 3 December) and a long one (12 to 25 November against 27 November to 6 December). For the trim of 29 November, 22 to 28 November against 30 November to 6 December and 15 to 28 November against 30 November to 7 December. The day of the change is left out.</li>
+        <li>Same transcripts and filters as the rest of this page. The difference between before and after comes with a 95 % interval from 300 resamples of whole sessions. I wrote down on 8 December, before the run, that a rule counts as measured only when the number moves in the intended direction and the interval of the difference excludes zero. Only the longer window of Habit 5 did, and its shorter window contradicts it, so none is marked as measured.</li>
+        <li>The usage figures here are relative, so only their ratio carries meaning. In the short window the helper share is small and varies a lot between weeks, which is why a fall from 20 % to 6 % can still sit inside the interval.</li>
+        <li>Other changes in those weeks: sessions rose from 517 to 743, the Sonnet share of main-conversation requests from 61 % to 75 % and the Opus share fell from 32 % to 24 %. The rules and hooks came within the same days, so one rule cannot be told from another.</li>
+        <li>Count check: for 30 November I counted requests and sessions again from the raw files with a separate script. It found 4,761 requests against 4,751 in the main script (0.2 % apart) and 75 sessions against 75. The shell call counts did not match (549 against 2,117), and I did not find out why, so the numbers for Rule 6 are not confirmed by an independent count.</li>
+      </ul>
+
       <h3>Method and limitations</h3>
       <ul class="open">
         <li>Usage on this page means how much of the limit a conversation eats up, estimated at API prices.</li>
         <li>The size of the rules is about 360 tokens (1,452 characters divided by four), not a measurement.</li>
         <li>All shares on this page are estimates at API prices, not what the subscription limit counted. Anthropic does not document how the limit weighs each kind of token, so a share of usage here is not a share of a weekly limit.</li>
         <li>These are the sessions of one person, with my kind of work, my projects and my settings.</li>
-        <li>The shares show where usage went, not what a rule would save. I did not measure savings: that would need the same work done twice, with and without a rule.</li>
+        <li>The shares show where usage went, not what a rule would save. I did not measure savings: that would need the same work done twice, with and without a rule. The before and after comparison under Did the rules work? is the closest I came, and it cannot separate a rule from the other changes of those weeks.</li>
         <li>The worktree rule was not measured. Whether helpers cost less than the same work without them was not measured either.</li>
         <li>The shares for tool results (21 %) and images (5 %) are less exact than the other shares, because their sizes are guessed from characters and pixels.</li>
         <li>Rule 6 counts only sleep commands, not other ways of waiting. A hook that blocks them was not tested.</li>
@@ -672,7 +697,7 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
       </ul>
 
       <h3>Changes to this page</h3>
-      <p>What changed: added a check of your own cache numbers, a status line that shows the cache, a table of what resets the cache and what uses usage in the background, a label per rule, the cost of the rules with a prompt to compare them with your own file, and the limits moved into the chapter on how the numbers were measured. On 6 December I reworded Rules 2 and 4 so that they fit any test runner and any model line, and corrected small details after outside reviews.</p>
+      <p>What changed: added a check of your own cache numbers, a status line that shows the cache, a table of what resets the cache and what uses usage in the background, a label per rule, the cost of the rules with a prompt to compare them with your own file, and the limits moved into the chapter on how the numbers were measured. On 6 December I reworded Rules 2 and 4 so that they fit any test runner and any model line, and corrected small details after outside reviews. On 8 December I added the chapter Did the rules work? and a line under every rule that says whether its effect was measured.</p>
     </details>
 
     <details>

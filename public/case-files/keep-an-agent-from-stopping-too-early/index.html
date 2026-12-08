@@ -150,6 +150,7 @@
     .rules .why { grid-column: 2; margin: .9rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--learn); font-size: .875rem; color: var(--muted); }
     .rules .why p { margin: 0; }
     .rules .why .lab { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--learn); margin-bottom: .2rem; }
+    .rules .why .eff { margin-top: .5rem; font-size: .8125rem; color: var(--learn); }
     .box { margin: 2.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
     .box h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
     .box p, .box ul { max-width: none; margin: .5rem 0 0; }
@@ -400,7 +401,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Never end your turn while something you started is still running</h3>
           <p class="r">Wait for the result with short checks or with a watcher that wakes you, and report only after you have read the result.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Of the 104 times I had to wake an agent that had stopped without a plan and without waiting for me, 43 were stops while it waited for a result, mostly an integration into the main branch. In the log of my stop hook, 163 of 301 stops in one week (54 %) had a background run still going.</p><p>The agent had nothing that woke it, so the job sat idle for a median of 10 minutes before I noticed, and in 8 of those 43 cases for more than 30 minutes.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Of the 104 times I had to wake an agent that had stopped without a plan and without waiting for me, 43 were stops while it waited for a result, mostly an integration into the main branch. In the log of my stop hook, 163 of 301 stops in one week (54 %) had a background run still going.</p><p>The agent had nothing that woke it, so the job sat idle for a median of 10 minutes before I noticed, and in 8 of those 43 cases for more than 30 minutes.</p><p class="eff"><b>Only the problem measured.</b></p></div>
       </li>
       <li id="rule-2">
         <div class="what">
@@ -408,7 +409,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">At the start of a job with several parts, write the parts into a checklist file and tick them off</h3>
           <p class="r">Finish only when every part is ticked, and read the list once more before you say you are done.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>In 203 of the 301 logged stops a checklist still had unticked items, and in 53 the agent's own plan had unfinished steps. I read 20 of those checklist stops picked at random: 16 named work that was really still open, and 4 carried a list that belonged to another session. A list in a file survives a long conversation, a plain intention does not, but it only helps while it belongs to the job at hand.</p></div>
+        <div class="why"><p class="lab">Why</p><p>In 203 of the 301 logged stops a checklist still had unticked items, and in 53 the agent's own plan had unfinished steps. I read 20 of those checklist stops picked at random: 16 named work that was really still open, and 4 carried a list that belonged to another session. A list in a file survives a long conversation, a plain intention does not, but it only helps while it belongs to the job at hand.</p><p class="eff"><b>Only the problem measured.</b></p></div>
       </li>
       <li id="rule-3">
         <div class="what">
@@ -416,7 +417,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Do the routine next step instead of offering it</h3>
           <p class="r">Ask only when the step is a matter of my taste, cannot be undone, or is not your work.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>21 of the 104 stops ended on a question or an offer, for example whether the agent should run the next check. When the step is routine, the question only made me type a message to say yes.</p></div>
+        <div class="why"><p class="lab">Why</p><p>21 of the 104 stops ended on a question or an offer, for example whether the agent should run the next check. When the step is routine, the question only made me type a message to say yes.</p><p class="eff"><b>Only the problem measured.</b></p></div>
       </li>
       <li id="rule-4">
         <div class="what">
@@ -424,7 +425,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">End with the result and name what is still open and why</h3>
           <p class="r">Do not stop on a report that lists parts you could still build.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>27 of the 104 stops ended on a report with parts left unbuilt. A report that sounds finished makes me believe the job is done, so I find the open part late.</p></div>
+        <div class="why"><p class="lab">Why</p><p>27 of the 104 stops ended on a report with parts left unbuilt. A report that sounds finished makes me believe the job is done, so I find the open part late.</p><p class="eff"><b>Only the problem measured.</b></p></div>
       </li>
     </ol>
 
@@ -440,21 +441,21 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Mark the stops you want</h3>
           <p class="r">Where you want a human gate, write the rule so that the agent says in plain words that it is waiting for you, for example "say continue".</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>20 of my 135 wake-ups were planned stops. Without a marker I could not tell a planned gate from a stop that cost me time, so I had to read each one to sort them.</p></div>
+        <div class="why"><p class="lab">Why</p><p>20 of my 135 wake-ups were planned stops. Without a marker I could not tell a planned gate from a stop that cost me time, so I had to read each one to sort them.</p><p class="eff"><b>Only the problem measured.</b></p></div>
       </li>
       <li id="habit-2">
         <div class="what">
           <h3 class="t">Use a stop hook as a safety net, not as the cure</h3>
           <p class="r">A hook that blocks the end of a turn while a checklist has open items catches the careless stops. Keep a cap on how often it may block, so that it cannot loop.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Even with my hook, 301 stops with open items got through in one week, and in 43 of them the hook had already used up its blocks. In the same week it blocked a stop 331 times, and afterwards the agent kept working 175 times and stopped again at once 156 times. It was closed for good only 43 times, which is 13 % of the blocks. It catches the careless stops, but it cannot decide whether the job is really done.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Even with my hook, 301 stops with open items got through in one week, and in 43 of them the hook had already used up its blocks. In the same week it blocked a stop 331 times, and afterwards the agent kept working 175 times and stopped again at once 156 times. It was closed for good only 43 times, which is 13 % of the blocks. It catches the careless stops, but it cannot decide whether the job is really done.</p><p class="eff"><b>Effect measured:</b> in the week of 1 to 7 December the hook blocked a stop 331 times, and the agent kept working 175 times (53 %), stopped again at once 156 times and was closed for good 43 times (13 %). There is no before and after for it (see How the numbers were measured).</p></div>
       </li>
       <li id="habit-3">
         <div class="what">
           <h3 class="t">Count your own wake-up messages once a week</h3>
           <p class="r">Count only the ones you typed after the agent had really stopped, so you can see whether a new rule helps. The script <a href="count-wakeups.mjs" style="white-space:nowrap">count-wakeups.mjs</a> does this for Claude Code session files: run <code style="white-space:nowrap">node count-wakeups.mjs</code> and it prints the count per week.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Per 100 of my messages the count was 0.70 until 12 November, 2.79 from 13 to 15 November, 0.80 until the end of November and 2.08 in the first week of December. It followed how much parallel integration work I had, so I cannot say that the new rules lowered it.</p></div>
+        <div class="why"><p class="lab">Why</p><p>Per 100 of my messages the count was 0.70 until 12 November, 2.79 from 13 to 15 November, 0.80 until the end of November and 2.08 in the first week of December. It followed how much parallel integration work I had, so I cannot say that the new rules lowered it.</p><p class="eff"><b>Only the problem measured.</b> The wake-ups per 100 messages moved with my parallel work, so a change cannot be put down to a rule.</p></div>
       </li>
     </ol>
 

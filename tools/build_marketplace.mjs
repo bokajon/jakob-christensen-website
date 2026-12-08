@@ -88,8 +88,12 @@ const groupText = [
     "Every finished chat and every merged copy of a project stays behind until someone cleans up. These skills archive, remove and free space without touching work that is still open."],
   ["3d", "You have a 3D model from a generator and need it split into parts, turned into sprites or checked",
     "An AI generated model is usually one single mesh. These skills cut it into named parts with pivots, bake it into pixel sprites for a 2D game and check the result before you spend more on it."],
+  ["assets", "You need a batch of game props and have no artist for them",
+    "Painting, modelling, cutting and thinning each prop by hand takes days. This skill runs the whole chain for ten props at a time."],
 ];
 const kitFor = new Map(kitMembers);
+// kiln is in no Toolkit (a 3D Toolkit place is not decided, Jakob 2026-12-08), so it gets its own README group.
+kitFor.set("assets", ["kiln"]);
 // attic, tidy-sessions and tidy-worktrees are no longer chips of the Clear Desk Toolkit (they sit inside /cleanup-crew, Jakob 2026-12-07), but the README still lists them with the other clean-up skills.
 const insideCrew = ["attic", "tidy-sessions", "tidy-worktrees"];
 kitFor.set("storage", kitMembers.get("storage").flatMap((n) => (n === "cleanup-crew" ? [n, ...insideCrew] : [n])));

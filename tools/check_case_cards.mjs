@@ -50,6 +50,11 @@ for (const [, slug, n] of cards) {
 }
 // Every rule and habit carries a "Why:" line; case numbers never come from "my session".
 const oneSession = /\bmy session\b/i;
+// Every rule and habit also says whether its effect was measured (2026-12-08, reader critique that the cases measure the
+// problem but not whether a rule fixes it). Cases whose session has not marked them yet are listed here.
+const EFFECT_EXEMPT = new Set(["keep-your-rules-file-short", "stop-correcting-your-agent-twice"]); // #010 and #011: remove once marked
+const effectHtml = /<p class="eff"><b>(?:Effect measured:|Only the problem measured)/;
+const effectMd = /^\s*(?:Effect measured:|Only the problem measured)/m;
 for (const [, slug] of cards) {
   const page = join(pub, "case-files", slug, "index.html");
   const mdFile = join(pub, "case-files", `${slug}.md`);
@@ -58,6 +63,8 @@ for (const [, slug] of cards) {
     for (const [, body] of html.matchAll(/<ol class="rules"[^>]*>([\s\S]*?)<\/ol>/g)) {
       const bare = (body.match(/<li[\s\S]*?<\/li>/g) || []).filter((li) => !/class="why"/.test(li)).length;
       if (bare) fail(`${slug}: ${bare} rule or habit in the guide page has no "Why:" line`);
+      const unmarked = EFFECT_EXEMPT.has(slug) ? 0 : (body.match(/<li[\s\S]*?<\/li>/g) || []).filter((li) => !effectHtml.test(li)).length;
+      if (unmarked) fail(`${slug}: ${unmarked} rule or habit in the guide page has no "Effect measured:" or "Only the problem measured" line`);
     }
     if (oneSession.test(html)) fail(`${slug}: guide page says "my session" (case numbers describe all sessions)`);
   }
@@ -69,6 +76,8 @@ for (const [, slug] of cards) {
       const items = m[1].split(/^(?=\d+\. )/m).filter((s) => /^\d+\. /.test(s));
       const bare = items.filter((s) => !/^\s*Why:/m.test(s)).length;
       if (bare) fail(`${slug}: ${bare} rule or habit in the MD download has no "Why:" line`);
+      const unmarkedMd = EFFECT_EXEMPT.has(slug) ? 0 : items.filter((s) => !effectMd.test(s)).length;
+      if (unmarkedMd) fail(`${slug}: ${unmarkedMd} rule or habit in the MD download has no "Effect measured:" or "Only the problem measured" line`);
     }
     if (oneSession.test(md)) fail(`${slug}: MD download says "my session" (case numbers describe all sessions)`);
   }
@@ -93,5 +102,6 @@ for (const [, slug] of cards) {
   }
   if (existsSync(mdFile)) estimate(slug, "MD download", readFileSync(mdFile, "utf8").split(/^## (?:Claims checked|How the numbers were measured)\s*$/m)[0]);
 }
+for (const slug of EFFECT_EXEMPT) console.log(`NOTE: ${slug} is exempt from the effect-mark check until its session marks it`);
 if (!errors) console.log("OK: every rule has a Why line, no case speaks of one session, token estimates keep about");
 process.exit(errors ? 1 : 0);
