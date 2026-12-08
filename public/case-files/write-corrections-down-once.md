@@ -1,14 +1,41 @@
-# 4 Rules + 3 Habits to keep your rules file short
+# 7 Rules + 5 Habits to write each correction down once and keep your rules file short
 
 Jakob Christensen · 2026-12-07
 
-My rules file kept growing, and I trimmed it four times in nine days. The first three trims left it about where it started, and only the fourth brought it clearly lower. These 4 rules for your agents and 3 habits for you are what I would set up so that a rules file stays short without losing a rule.
+I gave my agents the same correction again and again, and when I wrote each one into my rules file, the file grew until I had trimmed it four times in nine days. These 7 rules for your agents and 5 habits for you are what I would set up so that a correction is written down once, stays one short line, and the rules file stays short without losing a rule.
 
-**Relevant skills:** [/nothing-lost](https://jakobchristensen.com/skills/nothing-lost/), [/now-and-then](https://jakobchristensen.com/skills/now-and-then/)
+**Relevant skills:** [/now-and-then](https://jakobchristensen.com/skills/now-and-then/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/nothing-lost](https://jakobchristensen.com/skills/nothing-lost/)
 
-A rules file that only grows costs me on every request, because the agent reads all of it at the start of every session. My global file went from 8.3 KB on 7 November to 29.0 KB on 29 November, and I trimmed it that day to 21.5 KB. Four days later it was 26.5 KB again. I trimmed it twice more, on 3 and 6 December, and on 7 December it stood at 28.0 KB, about 1 KB under the size it had before the first trim. A fourth trim later that day brought it to 23.5 KB, about 5 KB under the size before the first trim. The file for this website grew from 0.5 KB to 14.1 KB in two weeks and was never trimmed at all.
+A correction I have to give a second time costs me more than the first one, because by then I had already believed the problem was solved. I searched my own messages of five weeks for three corrections that I knew I had given more than once. The first one, that the agent must hand me a link I can click whenever it points me at a result, I gave eight times between 10 and 27 November. The second one, that the agent should publish finished work without asking, shows up as at least 46 one-line answers that only said yes. The third one, that a line of text should not break early, I gave six times between 25 November and 6 December.
 
-Rule of thumb: **A trim without a size limit only buys you a few days.** Keep each rule short, move its history into a second file, and decide in advance at what size you trim again.
+Writing each of them into my rules file was the obvious answer, and it has a cost of its own. The agent reads the whole file at the start of every session, so every rule is paid for on every request. My global file went from 8.3 KB on 7 November to 29.0 KB on 29 November, and I trimmed it that day to 21.5 KB. Four days later it was 26.5 KB again. I trimmed it twice more, on 3 and 6 December, and on 7 December it stood at 28.0 KB, about 1 KB under the size it had before the first trim. A fourth trim later that day brought it to 23.5 KB, about 5 KB under the size before the first trim. The file for this website grew from 0.5 KB to 14.1 KB in two weeks and was never trimmed at all.
+
+So the two halves belong together as one loop. When the same correction comes a second time, the agent writes it as one short line into the rules file. The date, the incident and the reasoning go into a second file that is read only when needed, and a script checks the rule where it can. When the file crosses a size I decided on in advance, I trim it with a backup and a line-by-line check that nothing got lost, and the next correction starts the loop again.
+
+Rule of thumb: **Write a correction down the second time, as one short line.** Keep its story in a second file, add a check where a script can, and trim at a size set in advance.
+
+### How often I gave each correction, 31 October to 7 December
+
+- Publish finished work without asking, one-line answers that only said yes: at least 46
+- Give me a link I can click when you point me at a result: 11 (8 before 28 November, 3 after)
+- Do not break lines of text early: 6
+
+Counted in a local copy of the messages I typed, plus 1,548 messages that the copy had left out and that I recovered from the logs of my sessions. The link messages and the line-break messages were read one by one, the yes answers were found by their wording. How this was counted is at the end of the page.
+
+### My link corrections per 100 messages
+
+- 10 to 27 November, before the rule as its own line: 0.15 (8 in 5,310 messages)
+- 28 November to 7 December, after the rule and the first check: 0.14 (3 in 2,179 messages)
+- 2 December 22:40 to 7 December, after the last gap in the check was closed: 0 (0 in 903 messages)
+
+The rate hardly changed after the rule, and each of the three corrections after it was about a kind of link the check did not look at yet. At the old rate I would have expected 1.4 corrections in the last 903 messages. Zero happens by chance in about one case in four, so it is a hint and no proof.
+
+### Replies in which the agent named a file without a link
+
+- 10 to 26 November, before the rule and the check: 25.6% (1,931 of 7,557 replies)
+- 27 November to 7 December, with the rule as its own line and the check: 13.0% (845 of 6,520 replies)
+
+The same check, run afterwards over every reply with which an agent ended a turn, in the wording the agent wrote first. In the same stretch the check itself stopped 669 replies that named a file without a link, out of 8,018 turns (8.3%). Each of them is a correction I would otherwise have had to notice myself.
 
 ### Size of my global rules file in tokens, 7 November to 7 December
 
@@ -35,43 +62,89 @@ Tokens were counted with Claude Sonnet 5, and the size in kilobytes is in bracke
 
 Tokens counted the same way, from the version history of the file, last state of each day. It had 43 changes in these two weeks and one of them made it smaller, by 0.4 KB.
 
-
-
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
 Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session. Paste the rules into the file your agent reads.
 
-1. **When you add a rule, first change the line that already covers the topic.** Search the file for the topic, extend or sharpen the line you find, and add a new line only when none fits.
+1. **When your human gives you the same correction a second time, write it into the rules file in that turn.** Write it as one short line that says what you do and when. First search the file for a line that already covers the topic, and sharpen that line if its trigger fits the moment.
 
-   Why: The number of rule lines in my file barely moved, from 52 on 2 December to 55 on 7 December, before the fourth trim, but the file got 1.4 KB bigger in the same days, because the existing lines got longer. The longest line is now 2,195 characters, and the average rule line grew from 289 characters on 7 November to 485 on 7 December.
+   Why: I gave the correction about links eight times between 10 and 27 November, and the version of the rule that held was written only at the end of that stretch. The old rule sat inside the longest line of my file and never matched the moment, so it never fired. Three more corrections followed in the next ten days, each about a kind of link the check did not cover yet. The number of rule lines in my file barely moved, from 52 on 2 December to 55 on 7 December, before the fourth trim, but the file got 1.4 KB bigger in the same days, because the lines I already had got longer. That is why a line that covers the topic is sharpened and not added to.
 
-2. **Keep a rule in the file as a short instruction and move its history to a second file.** Put the date, the incident and the reasoning into a detail file that you read only when you act on that rule, and leave one line with the instruction in the rules file.
+   Only the problem measured.
+
+2. **Do not turn every correction into a rule.** A correction stays out of the rules file when it is about one task or one file, when it is a taste that may change next week, or when an existing line already covers it, so you sharpen that line. A permission that applies every time is the exception and becomes a standing line at once (rule 5).
+
+   Why: Writing everything down is how my global file went from 8.3 KB on 7 November to 29.0 KB on 29 November. Of the 85 edits to it in that month, 79 made it longer, by 17.6 KB together. Claude Sonnet 5 labelled 29 of them as following a correction after a mistake of the agent, 20 as a request from me and 36 as unclear. I did not count how many of my corrections would have stayed out under this rule, so it is the rule I would set and not one I tested.
+
+   Only the problem measured. I did not count how many corrections would have stayed out under this rule.
+
+3. **Start every rule with the moment it applies.** Name the moment by what you do, for example "whenever you name a file", not by what you were told to do.
+
+   Why: The old rule about links sat inside the longest line of my file and applied only when the agent was told to point me at something. A result list with a folder path and bare file names never matched that, so the rule never fired. Its own line with the trigger "you name a file" fixed it.
+
+   Effect measured: together with rule 4, 25.6% of the replies with which agents ended a turn named a file without a link before the rule as its own line and the check, and 13.0% with both. The line and the check arrived together, so I cannot say how much of the drop is the trigger.
+
+4. **Where a script can check the rule, add a check that runs when you finish.** A rule says what to do and a check notices when you did not, so give a rule a check whenever the break is visible in the text.
+
+   Why: The link rule had nothing that enforced it, which is why I had to repeat it. Before the rule as its own line and the check, 25.6% of the replies with which agents ended a turn named a file without a link, and with both it was 13.0%, so the rule roughly halved the misses, but the agent still forgot it in about one reply in eight. In the same stretch the check stopped 669 replies that would have reached me without a link. What I cannot show is that the check alone caused the halving, because the rule and the check arrived together and the work was not the same in both stretches.
+
+   Effect measured: 25.6% of the replies with which agents ended a turn named a file without a link before the rule as its own line and the check, and 13.0% with both, and the check stopped 669 replies that would have reached me without a link. The rule and the check arrived together and the work was not the same in both stretches, so the check alone is not shown to have caused the drop.
+
+5. **Look up a permission that was already given before you ask for it again.** Write a permission that applies every time as a standing one, name the exact action, and ask only for what it does not cover.
+
+   Why: 36 times before 1 December my only message to an agent was a yes to push or deploy, in 33 sessions, 10 of them on one day, and the messages I recovered from the logs of my sessions add at least 7 more of the same kind, 6 before 1 December and 1 after. Each time I had already given the same answer in another session.
+
+   Only the problem measured.
+
+6. **Keep a rule in the file as a short instruction and move its history to a second file.** Put the date, the incident and the reasoning into a detail file that you read only when you act on that rule, and leave one line with the instruction in the rules file.
 
    Why: Every trim I made kept the old wording in a second file: it grew from 98 KB on 3 December to 125 KB on 7 December and to 127 KB after the fourth trim, while the rules file stayed between 26 and 30 KB until that fourth trim brought it to 23.5 KB. The agent reads the first one every time and the second only when it needs it.
 
-3. **Before you trim, save the old text and check that every old line is still somewhere.** Copy the whole file to a dated backup, move text word for word, and compare line by line before you finish.
+   Only the problem measured.
 
-   Why: I made four trims in nine days, and each left a copy of the old wording in the detail file, 29.0 KB for the first one. That is why I could look up what a rule said before it was shortened, and why a rule I regretted cutting could come back unchanged.
-
-4. **Write down the size at which you trim, and trim when the file crosses it.** Pick a size in bytes for the rules file, check it at the end of a session that changed it, and trim at once when it is above.
+7. **Write down the size at which you trim, back up the old text, and trim when the file crosses that size.** Pick a size in bytes for the rules file, check it at the end of a session that changed it, and trim at once when it is above. Before you trim, copy the whole file to a dated backup, move text word for word, and compare line by line before you finish.
 
    Why: After the first trim the file went from 21.5 KB to 29.7 KB in four days. Each of my last three trims started when the file was already above 27 KB, so a size written down in advance would have caught them earlier.
 
-Every line in a rules file is read on every request. The four rules above are 826 characters. Claude Sonnet 5 counts them as 238 tokens. My own file is 23.5 KB after the fourth trim, which is 7,817 tokens at the start of each session. Before that trim it was 28.0 KB and 9,221 tokens.
+   I made four trims in nine days, and each left a copy of the old wording in the detail file, 29.0 KB for the first one. That is why I could look up what a rule said before it was shortened, and why a rule I regretted cutting could come back unchanged.
+
+Every line in a rules file is read on every request. The seven rules above are 1771 characters, which is about 443 tokens. My own file is 23.5 KB after the fourth trim, which is 7,817 tokens at the start of each session. Before that trim it was 28.0 KB and 9,221 tokens.
+
+   Only the problem measured.
 
 ## Habits for you (an agent cannot do these)
 
-1. **Weigh the file once a week and write the number down.** Run one command that prints the size in bytes and the number of lines, and keep the result in a note with the date.
+1. **Say a correction so that it fits in a rule.** Name the thing, the moment it applies and what should happen, for example "when you point me at a result, give me the link".
 
-   Why: My global file is not under version control. I could rebuild its history only from four moments when an agent wrote the whole file and from the backups I had made before trims, so I have no value for the days in between.
+   Why: A correction like "remember this" has no moment in it, so there is nothing for the agent or for me to put into a file. The ones that held were the ones where I could write the moment and the action as one sentence.
 
-2. **Put the rules file under version control.** Keep the file in a folder that git tracks, or copy it into one when you change it, so each change has a date and a size.
+   Only the problem measured.
+
+2. **When the same correction comes a second time, ask why the agent missed it.** Ask the agent to find where the rule is, what triggers it and why that did not fire, before you ask it to try harder.
+
+   Why: After my eighth message about links I asked exactly that, and the answer was a rule hidden in a long line with a narrow trigger. Asking the agent to remember it better had not worked in the seven messages before.
+
+   Only the problem measured.
+
+3. **Once a week, count your repeats and weigh the file.** Search your own messages for the words you use when you repeat yourself and list the corrections that appear three or more times. Run one command that prints the size of the rules file in bytes and its number of lines, and keep both results in a note with the date.
+
+   Why: Check the tool you count with, not only the numbers. My own note said I gave the line-break correction more than five separate times, and the copy of my messages showed three, so I trusted the copy. The note was right: the copy had left out every message that the app had put a notice in front of, and with those recovered the count is six.
+
+   My global file is not under version control. I could rebuild its history only from four moments when an agent wrote the whole file and from the backups I had made before trims, so I have no value for the days in between.
+
+   Only the problem measured.
+
+4. **Put the rules file under version control.** Keep the file in a folder that git tracks, or copy it into one when you change it, so each change has a date and a size.
 
    Why: The file for this website is tracked, and its 43 changes gave me an exact curve in minutes. For the global file the same question took a scan of about 3,000 transcripts.
 
-3. **When a second tool reads a copy of the file, compare the two after each change.** Run a diff of the file and its copy and write down on purpose which lines differ and why.
+   Only the problem measured.
+
+5. **When a second tool reads a copy of the file, compare the two after each change.** Run a diff of the file and its copy and write down on purpose which lines differ and why.
 
    Why: My Codex copy is 25.7 KB against 23.5 KB for the Claude file, and the diff shows nine changed lines, because the copy keeps the lines that the first file moved into hooks. I found the difference only because I measured it.
+
+   Only the problem measured.
 
 ## What else I measured
 
@@ -140,10 +213,14 @@ In my real sessions, 46,439 answers from 22 October to 7 December, the orange sh
 
 ## Claims checked
 
-Here are three statements about trimming a rules file, and what I found for each.
+Here are seven statements about repeated corrections and about trimming a rules file, and what I found for each.
 
 | Claim | What I found |
 | --- | --- |
+| "If you say it once, the agent will remember." | Not in my data. The link correction took eight messages, and the rule that existed already did not fire, because its trigger was too narrow. |
+| "A rule in the file is enough." | No. With the rule as its own line and a check, 13.0% of the agents' replies still named a file without a link, against 25.6% before, so the rule roughly halved the misses and the agent still forgot it in about one reply in eight. The check stopped 669 of those replies before they reached me. |
+| "A permission given once is given for good." | Only if it is written down as a standing one. Before I wrote it down I typed a yes at least 42 times, and I typed at least four more after 1 December, so I cannot say that the written rule removed every one. |
+| "Write every correction into the rules file." | Not every one. Doing that took my global file from 8.3 KB to 29.0 KB in three weeks, so the page sets a rule for which corrections stay out and a size at which to trim. |
 | "A trim makes the file short for good." | Not in my data. After the first trim the file was back to 26.5 KB within three days and to 29.7 KB within four. |
 | "Trimming deletes rules." | Not in my case. Each trim kept the long wording into a second file, which grew by 27 KB in four days, so the text is still there when I need it. |
 | "Only the rules I add make the file grow." | Not in my data. The number of rule lines rose from 52 to 55 while the file grew by 1.4 KB, because the lines I already had got longer. |
@@ -152,12 +229,22 @@ Here are three statements about trimming a rules file, and what I found for each
 
 ### Summary
 
+- I searched my messages from 31 October to 7 December for three corrections I knew I had repeated, and read the link and line-break matches one by one. For the link correction I also ran the same check that now stops the agent, afterwards, over every reply with which an agent ended a turn, to see what the agent did and not only what I said.
 - I read the size of my global rules file from the times an agent wrote the whole file, from the copies I saved before trims and from the file itself, and the size of the website's file from its version history. I counted rule lines and named checks in each saved copy.
 
 ### Measurements
 
 | What | Value | Where it comes from |
 | --- | --- | --- |
+| Messages I typed | 9,979, 31 October to 7 December (8,431 from the copy plus 1,548 recovered, so 15.5% were missing from the copy) | the local copy, and the messages recovered from the session logs |
+| My link corrections, before | 8 in 5,310 messages (0.15 per 100), on 10, 20, 24 (twice), 25 and 27 (three times) November | read one by one |
+| My link corrections, after | 3 in 2,179 messages (0.14 per 100), on 28 November and twice on 2 December | read one by one |
+| My link corrections since the last gap was closed | 0 in 903 messages, 2 December 22:40 to 7 December (1.4 expected at the old rate) | read one by one |
+| Agent replies that named a file without a link, 10 to 26 November | 25.6% (1,931 of 7,557) | the same check, run afterwards over every reply that ended a turn in the main sessions, in the wording written first |
+| Agent replies that named a file without a link, 27 November to 7 December | 13.0% (845 of 6,520), daily values from 7.1% to 11.9% on 30 November to 3 December and 16.2% to 22.2% on 4 to 7 December | the same check, run afterwards |
+| Replies the check stopped, 27 November to 7 December | 669 for files without a link in 8,018 turns (8.3%), 759 (9.5%) with chat links, web addresses and page addresses | the entries the check wrote to the session logs |
+| One-line yes answers to push, deploy or publish | at least 46: 39 counted in the copy (36 before 1 December, 3 after) plus at least 7 in the recovered messages (6 before, 1 after) | found by their wording, not read in context |
+| Line-break corrections | 6: 25 November, 26 November and four times on 6 December | read one by one |
 | Global rules file | 8.3 KB on 7 November, 29.0 KB on 29 November, 28.0 KB before and 23.5 KB after the fourth trim on 7 December | saved copies and whole-file writes |
 | Trims of the global file | 4, on 29 November, 3, 6 and 7 December | from the detail file and my notes |
 | Rule lines in the global file | 52 on 2 December, 55 on 7 December, before the fourth trim | counted in the saved copies |
@@ -169,12 +256,22 @@ Here are three statements about trimming a rules file, and what I found for each
 | Size series | 80 runs at 8.3, 30.4, 60.0 and 120.7 KB, plus 16 replacement runs and 80 marks runs | claude -p, scripts and a blind second model |
 | Place of the marks line | 80 runs: 4 versions, 20 tasks, 1 run each | claude -p, script count of answers with a line starting with the mark |
 
+### Counting trap: check the tool you count with
+
+My rules file said that I gave the line-break correction more than five separate times, and the copy of my messages showed three, so I trusted the copy. That was wrong. The copy had left out every message that the app had put a notice in front of, which was 15.5% of all my messages. After I recovered them from the session logs the line-break count is six, and the link count went from five to eight. A count is only as good as the tool that makes it, so test the tool against a second source before you trust the number.
+
 ### Counting trap: the edits are dated, but they are not a curve
 
 I scanned the transcripts for every write and edit of the global file and found 85, and all of them carry a date. Adding up the edits still gives only a total of what each edit added, because the trims are whole-file writes without a size I could read, so the figure uses the saved copies and the whole-file writes. The first scan read 2,941 transcripts and the later scan of hook texts 3,437, and I did not trace the difference.
 
 ### Method and limitations
 
+- A search finds only the wording I searched for, so a correction in other words is not counted and the numbers are a floor.
+- The yes answers were found by their wording and not read in context, so a few may answer another question, and I cannot say that each one was avoidable. I do not give a rate per 100 messages for them, because the 39 come from the incomplete copy.
+- The check run afterwards counts every file name with an extension, even when the file does not exist, so it counts somewhat too much, in both stretches alike.
+- The two stretches differ in length and in the work I did, and the daily values moved: the share was lowest on 30 November to 3 December and went up again from 4 December. I did not check why.
+- Zero link corrections in 903 messages happens by chance in about one case in four if the old rate still held, so it is a hint and no proof. Over the whole of 28 November to 7 December the rate hardly changed (0.15 before, 0.14 after).
+- The days of the rules and checks come from my notes and file dates, not from a log of when each one was active. I did not show that the rule or the check alone caused the drop in the agents' misses.
 - Only some moments of the file size are known exactly, and the other sizes come from copies saved before a trim. The sizes right after the second and third trim were not saved, so I cannot say how much each of them removed. The size after the fourth trim was saved.
 - The size before the first trim comes from the saved long form in the detail file. With its own heading and introduction that section is 29.0 KB, and the rule text alone, with its headings set back one level, is 28.8 KB (28,766 bytes). The 9,437 tokens were counted on that rule text.
 - Tokens are the model's own count, made with Claude Code on Claude Sonnet 5, minus a fixed baseline for the empty request, and each file was counted twice. The 7,817 tokens after the fourth trim were counted on 7 December against a baseline of 621 tokens measured again that day, because the baseline had dropped from 639 since the first counts. With that baseline the file before the fourth trim counts 9,220 tokens, one less than the 9,221 in the chart. Kilobytes are the size in bytes divided by 1,000. Other models, Codex included, give other counts.
@@ -190,4 +287,4 @@ I scanned the transcripts for every write and edit of the global file and found 
 
 ## Sources
 
-- My own files: the rules files and their saved copies, the detail file and the transcripts, read-only
+- My own files: the copy of the messages I typed, the session logs, my rule notes and the check files, the rules files and their saved copies, the detail file and the transcripts, read-only

@@ -5,3 +5,9 @@
 /skills/take-a-number /skills/mission-brief/ 301
 /skills/take-a-number/ /skills/mission-brief/ 301
 /agent-skills/take-a-number/SKILL.md /agent-skills/mission-brief/SKILL.md 301
+/case-files/stop-correcting-your-agent-twice /case-files/write-corrections-down-once/ 301
+/case-files/stop-correcting-your-agent-twice/ /case-files/write-corrections-down-once/ 301
+/case-files/stop-correcting-your-agent-twice.md /case-files/write-corrections-down-once.md 301
+/case-files/keep-your-rules-file-short /case-files/write-corrections-down-once/ 301
+/case-files/keep-your-rules-file-short/ /case-files/write-corrections-down-once/ 301
+/case-files/keep-your-rules-file-short.md /case-files/write-corrections-down-once.md 301

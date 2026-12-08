@@ -3,25 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>4 Rules + 3 Habits to stop correcting your agent twice | Jakob Christensen</title>
-  <meta name="description" content="How often I had to give my coding agents the same correction again, why a rule in the rules file did not stop it at first, and what I would set up so that the second correction is the last: four rules for your agents and three habits for you.">
-  <link rel="canonical" href="https://jakobchristensen.com/case-files/stop-correcting-your-agent-twice/">
+  <title>7 Rules + 5 Habits to write each correction down once and keep your rules file short | Jakob Christensen</title>
+  <meta name="description" content="Why I gave my agents the same correction again and again, how writing each one into my rules file grew it from 8 KB to 29 KB, and what I would set up so that a correction is written down once and the file stays short: seven rules for your agents and five habits for you.">
+  <link rel="canonical" href="https://jakobchristensen.com/case-files/write-corrections-down-once/">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121110">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://jakobchristensen.com/case-files/stop-correcting-your-agent-twice/">
-  <meta property="og:title" content="4 Rules + 3 Habits to stop correcting your agent twice">
-  <meta property="og:description" content="How often I had to give my coding agents the same correction again, why a rule in the rules file did not stop it at first, and what I would set up so that the second correction is the last: four rules for your agents and three habits for you.">
-  <meta property="og:image" content="https://jakobchristensen.com/og/case-stop-correcting-your-agent-twice-0b128afd.png">
+  <meta property="og:url" content="https://jakobchristensen.com/case-files/write-corrections-down-once/">
+  <meta property="og:title" content="7 Rules + 5 Habits to write each correction down once and keep your rules file short">
+  <meta property="og:description" content="Why I gave my agents the same correction again and again, how writing each one into my rules file grew it from 8 KB to 29 KB, and what I would set up so that a correction is written down once and the file stays short: seven rules for your agents and five habits for you.">
+  <meta property="og:image" content="https://jakobchristensen.com/og/case-write-corrections-down-once-ef88c6a1.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="4 Rules + 3 Habits to stop correcting your agent twice">
+  <meta property="og:image:alt" content="7 Rules + 5 Habits to write each correction down once and keep your rules file short">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://jakobchristensen.com/og/case-stop-correcting-your-agent-twice-0b128afd.png">
+  <meta name="twitter:image" content="https://jakobchristensen.com/og/case-write-corrections-down-once-ef88c6a1.png">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"4 Rules + 3 Habits to stop correcting your agent twice","description":"How often I had to give my coding agents the same correction again, why a rule in the rules file did not stop it at first, and what I would set up so that the second correction is the last: four rules for your agents and three habits for you.","datePublished":"2026-12-07","dateModified":"2026-12-07","url":"https://jakobchristensen.com/case-files/stop-correcting-your-agent-twice/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"7 Rules + 5 Habits to write each correction down once and keep your rules file short","description":"Why I gave my agents the same correction again and again, how writing each one into my rules file grew it from 8 KB to 29 KB, and what I would set up so that a correction is written down once and the file stays short: seven rules for your agents and five habits for you.","datePublished":"2026-12-07","dateModified":"2026-12-08","url":"https://jakobchristensen.com/case-files/write-corrections-down-once/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --soft:#d3cfca; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --learn:#7fb9cc; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     * { box-sizing: border-box; }
@@ -148,8 +148,17 @@
     .glance a { color: var(--fg); } .glance a:hover, .glance a:focus-visible { color: var(--accent); }
     .rules > li { scroll-margin-top: 1rem; }
     .rules .why { grid-column: 2; margin: .9rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--learn); font-size: .875rem; color: var(--muted); }
+    .rules .why .eff { margin-top: .5rem; font-size: .8125rem; color: var(--learn); }
     .rules .why p { margin: 0; }
-    .rules .why .lab { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--learn); margin-bottom: .2rem; }
+    .rules .why .lab { display: flex; align-items: baseline; gap: .5rem; width: 100%; margin: 0; padding: 0; border: 0; background: none; font: inherit; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-align: left; color: var(--learn); cursor: var(--cursor-pointer, pointer); }
+    .rules .why .lab::after { content: ""; flex: none; width: .4rem; height: .4rem; margin-left: auto; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.15rem) rotate(45deg); transition: transform 250ms ease; }
+    .rules .why .lab[aria-expanded="true"]::after { transform: translateY(.05rem) rotate(-135deg); }
+    .rules .why .lab[aria-expanded="true"] { margin-bottom: .2rem; }
+    .rules .why .lab:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+    .rules .why .why-body:not([hidden]) { animation: why-in 250ms ease; }
+    .rules .why.is-closing .why-body { animation: none; }
+    @keyframes why-in { from { opacity: 0; transform: translateY(-4px); } }
+    @media (prefers-reduced-motion: reduce) { .rules .why .why-body, .rules .why .lab::after { animation: none; transition: none; } }
     .box { margin: 2.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
     .box h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
     .box p, .box ul { max-width: none; margin: .5rem 0 0; }
@@ -340,16 +349,18 @@ html { scroll-behavior: smooth; }
   <!--site-nav:start--><div class="shell"><div class="layout-nav">
   <!--site-nav:end-->
   <main class="page-card">
-    <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><a href="/case-files/a-study-in-tokens/" title="Case #001: A Study in Tokens">#001</a><a href="/case-files/rules-for-faster-sessions/" title="Case #002: A Scandal in Slow Motion">#002</a><a href="/case-files/finish-sessions-cleanly/" title="Case #003: His Last Commit">#003</a><a href="/case-files/keep-many-sessions-stable/" title="Case #004: The Sign of the Many">#004</a><a href="/case-files/the-adventure-of-the-empty-context/" title="Case #005: The Adventure of the Empty Context">#005</a><a href="/case-files/run-claude-code-and-codex-side-by-side/" title="Case #008: A Case of Identity">#008</a><a href="/case-files/keep-an-agent-from-stopping-too-early/" title="Case #009: The Adventure of Silver Blaze">#009</a><span aria-current="page">#010</span><span class="casename">The Second Time</span><a href="/case-files/keep-your-rules-file-short/" title="Case #011: The Long File">#011</a></span></span></p></p>
-    <h1>4 Rules + 3 Habits to stop correcting your agent twice</h1>
+    <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><a href="/case-files/a-study-in-tokens/" title="Case #001: A Study in Tokens">#001</a><a href="/case-files/rules-for-faster-sessions/" title="Case #002: A Scandal in Slow Motion">#002</a><a href="/case-files/finish-sessions-cleanly/" title="Case #003: His Last Commit">#003</a><a href="/case-files/keep-many-sessions-stable/" title="Case #004: The Sign of the Many">#004</a><a href="/case-files/the-adventure-of-the-empty-context/" title="Case #005: The Adventure of the Empty Context">#005</a><a href="/case-files/run-claude-code-and-codex-side-by-side/" title="Case #008: A Case of Identity">#008</a><a href="/case-files/keep-an-agent-from-stopping-too-early/" title="Case #009: The Adventure of Silver Blaze">#009</a><span aria-current="page">#010</span><span class="casename">The Adventure of the Second Stain</span></span></span></p>
+    <h1>7 Rules + 5 Habits to write each correction down once and keep your rules file short</h1>
     <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-12-07">2026-12-07</time></p>
-    <p class="tldr">I kept giving my agents the same correction, and some of them I gave again and again for weeks. I looked up three of them in my own messages, and these 4 rules for your agents and 3 habits for you are what I would set up so that a correction only has to be given once.</p>
-    <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/now-and-then/">/now-and-then</a>, <a href="/skills/fresh/">/fresh</a></p>
+    <p class="tldr">I gave my agents the same correction again and again, and when I wrote each one into my rules file, the file grew until I had trimmed it four times in nine days. These 7 rules for your agents and 5 habits for you are what I would set up so that a correction is written down once, stays one short line, and the rules file stays short without losing a rule.</p>
+    <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/now-and-then/">/now-and-then</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/nothing-lost/">/nothing-lost</a></p>
 
     <p class="lede">A correction I have to give a second time costs me more than the first one, because by then I had already believed the problem was solved. I searched my own messages of five weeks for three corrections that I knew I had given more than once. The first one, that the <span class="term" data-term="agent">agent</span> must hand me a link I can click whenever it points me at a result, I gave eight times between 10 and 27 November. The second one, that the agent should publish finished work without asking, shows up as at least 46 one-line answers that only said yes. The third one, that a line of text should not break early, I gave six times between 25 November and 6 December.</p>
-    <p class="formula"><span class="label">Rule of thumb</span>A correction is finished only when the agent cannot forget it.<small>Write it as its own short rule, say when it applies, and let a script check it where a script can.</small></p>
+    <p class="lede">Writing each of them into my rules file was the obvious answer, and it has a cost of its own. The agent reads the whole file at the start of every session, so every rule is paid for on every request. My global file went from 8.3 KB on 7 November to 29.0 KB on 29 November, and I trimmed it that day to 21.5 KB. Four days later it was 26.5 KB again. I trimmed it twice more, on 3 and 6 December, and on 7 December it stood at 28.0 KB, about 1 KB under the size it had before the first trim. A fourth trim later that day brought it to 23.5 KB, about 5 KB under the size before the first trim. The file for this website grew from 0.5 KB to 14.1 KB in two weeks and was never trimmed at all.</p>
+    <p class="lede">So the two halves belong together as one loop. When the same correction comes a second time, the agent writes it as one short line into the rules file. The date, the incident and the reasoning go into a second file that is read only when needed, and a script checks the rule where it can. When the file crosses a size I decided on in advance, I trim it with a backup and a line-by-line check that nothing got lost, and the next correction starts the loop again.</p>
+    <p class="formula"><span class="label">Rule of thumb</span>Write a correction down the second time, as one short line.<small>Keep its story in a second file, add a check where a script can, and trim at a size set in advance.</small></p>
 
-    <nav class="glance" aria-label="The agent rules at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">When your human corrects you, write the correction into the rules file in the same turn</a></li><li><a href="#rule-2">Put every rule in its own line and start it with the moment it applies</a></li><li><a href="#rule-3">Where a script can check the rule, add a check that runs when you finish</a></li><li><a href="#rule-4">Look up a permission that was already given before you ask for it again</a></li></ol></nav>
+    <nav class="glance" aria-label="The agent rules and habits at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">When your human gives you the same correction a second time, write it into the rules file in that turn</a></li><li><a href="#rule-2">Do not turn every correction into a rule</a></li><li><a href="#rule-3">Start every rule with the moment it applies</a></li><li><a href="#rule-4">Where a script can check the rule, add a check that runs when you finish</a></li><li><a href="#rule-5">Look up a permission that was already given before you ask for it again</a></li><li><a href="#rule-6">Keep a rule in the file as a short instruction and move its history to a second file</a></li><li><a href="#rule-7">Write down the size at which you trim, back up the old text, and trim when the file crosses that size</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Say a correction so that it fits in a rule</a></li><li><a href="#habit-2">When the same correction comes a second time, ask why the agent missed it</a></li><li><a href="#habit-3">Once a week, count your repeats and weigh the file</a></li><li><a href="#habit-4">Put the rules file under version control</a></li><li><a href="#habit-5">When a second tool reads a copy of the file, compare the two after each change</a></li></ol></nav>
 
     <figure class="figbox">
       <p class="figt">How often I gave each correction, 31 October to 7 December</p>
@@ -382,7 +393,45 @@ html { scroll-behavior: smooth; }
       <figcaption class="cap">The same check, run afterwards over every reply with which an agent ended a turn, in the wording the agent wrote first. In the same stretch the check itself stopped 669 replies that named a file without a link, out of 8,018 turns (8.3%). Each of them is a correction I would otherwise have had to notice myself.</figcaption>
     </figure>
 
+    <figure class="figbox">
+      <p class="figt">Size of my global rules file in tokens, 7 November to 7 December</p>
+      <p style="margin:.7rem 0 0">7 Nov: 2,673 tokens (8.3 KB)</p>
+      <div class="bar" role="img" aria-label="7 Nov: 2,673 tokens (8.3 KB)"><span class="s1" style="width:27.2%"></span></div>
+      <p style="margin:.7rem 0 0">13 Nov: 3,826 tokens (11.8 KB)</p>
+      <div class="bar" role="img" aria-label="13 Nov: 3,826 tokens (11.8 KB)"><span class="s3" style="width:39%"></span></div>
+      <p style="margin:.7rem 0 0">29 Nov, before the first trim: 9,437 tokens (29.0 KB)</p>
+      <div class="bar" role="img" aria-label="29 Nov, before the first trim: 9,437 tokens (29.0 KB)"><span class="s3" style="width:96.1%"></span></div>
+      <p style="margin:.7rem 0 0">29 Nov, after the trim: 7,207 tokens (21.5 KB)</p>
+      <div class="bar" role="img" aria-label="29 Nov, after the trim: 7,207 tokens (21.5 KB)"><span class="s3" style="width:73.4%"></span></div>
+      <p style="margin:.7rem 0 0">2 Dec: 8,812 tokens (26.5 KB)</p>
+      <div class="bar" role="img" aria-label="2 Dec: 8,812 tokens (26.5 KB)"><span class="s3" style="width:89.7%"></span></div>
+      <p style="margin:.7rem 0 0">3 Dec, before the second trim: 9,820 tokens (29.7 KB)</p>
+      <div class="bar" role="img" aria-label="3 Dec, before the second trim: 9,820 tokens (29.7 KB)"><span class="s3" style="width:100%"></span></div>
+      <p style="margin:.7rem 0 0">6 Dec, before the third trim: 9,175 tokens (27.6 KB)</p>
+      <div class="bar" role="img" aria-label="6 Dec, before the third trim: 9,175 tokens (27.6 KB)"><span class="s3" style="width:93.4%"></span></div>
+      <p style="margin:.7rem 0 0">7 Dec, before the fourth trim: 9,221 tokens (28.0 KB)</p>
+      <div class="bar" role="img" aria-label="7 Dec, before the fourth trim: 9,221 tokens (28.0 KB)"><span class="s3" style="width:93.9%"></span></div>
+      <p style="margin:.7rem 0 0">7 Dec, after the fourth trim: 7,817 tokens (23.5 KB)</p>
+      <div class="bar" role="img" aria-label="7 Dec, after the fourth trim: 7,817 tokens (23.5 KB)"><span class="s3" style="width:79.6%"></span></div>
+      <figcaption class="cap">Tokens were counted with Claude Sonnet 5, and the size in kilobytes is in brackets. Other models count differently, and Codex does too. The text comes from saved copies of the file and from the times an agent wrote the whole file. The sizes right after the second and third trim were not saved. How this was measured is at the end of the page.</figcaption>
+    </figure>
 
+    <figure class="figbox">
+      <p class="figt">Size of the rules file of this website in tokens, 23 November to 7 December</p>
+      <p style="margin:.7rem 0 0">23 Nov: 207 tokens (0.5 KB)</p>
+      <div class="bar" role="img" aria-label="23 Nov: 207 tokens (0.5 KB)"><span class="s1" style="width:4.1%"></span></div>
+      <p style="margin:.7rem 0 0">28 Nov: 831 tokens (2.3 KB)</p>
+      <div class="bar" role="img" aria-label="28 Nov: 831 tokens (2.3 KB)"><span class="s3" style="width:16.4%"></span></div>
+      <p style="margin:.7rem 0 0">1 Dec: 1,336 tokens (3.8 KB)</p>
+      <div class="bar" role="img" aria-label="1 Dec: 1,336 tokens (3.8 KB)"><span class="s3" style="width:26.4%"></span></div>
+      <p style="margin:.7rem 0 0">3 Dec: 2,355 tokens (6.8 KB)</p>
+      <div class="bar" role="img" aria-label="3 Dec: 2,355 tokens (6.8 KB)"><span class="s3" style="width:46.5%"></span></div>
+      <p style="margin:.7rem 0 0">6 Dec: 4,694 tokens (13.1 KB)</p>
+      <div class="bar" role="img" aria-label="6 Dec: 4,694 tokens (13.1 KB)"><span class="s3" style="width:92.7%"></span></div>
+      <p style="margin:.7rem 0 0">7 Dec: 5,062 tokens (14.1 KB)</p>
+      <div class="bar" role="img" aria-label="7 Dec: 5,062 tokens (14.1 KB)"><span class="s3" style="width:100%"></span></div>
+      <figcaption class="cap">Tokens counted the same way, from the version history of the file, last state of each day. It had 43 changes in these two weeks and one of them made it smaller, by 0.4 KB.</figcaption>
+    </figure>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
     <p class="h2sub">Paste the rules into the file your agent reads at the start of every <span class="term" data-term="session">session</span>: <span class="term" data-term="rules-file">CLAUDE.md</span> for Claude Code, AGENTS.md for Codex. You can also download them.</p>
@@ -394,40 +443,64 @@ html { scroll-behavior: smooth; }
       <li id="rule-1">
         <div class="what">
           <p class="kind">One line</p>
-          <h3 class="t">When your human corrects you, write the correction into the rules file in the same turn</h3>
-          <p class="r">Write it as its own short rule that says what you do and when, and do not wait for the second time.</p>
+          <h3 class="t">When your human gives you the same correction a second time, write it into the rules file in that turn</h3>
+          <p class="r">Write it as one short line that says what you do and when. First search the file for a line that already covers the topic, and sharpen that line if its trigger fits the moment.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>I gave the correction about links eight times between 10 and 27 November, and the version of the rule that held was written only at the end of that stretch. Waiting for the second time cost me eight messages, and three more followed in the next ten days, each about a kind of link the check did not cover yet.</p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-1" hidden><p>I gave the correction about links eight times between 10 and 27 November, and the version of the rule that held was written only at the end of that stretch. The old rule sat inside the longest line of my file and never matched the moment, so it never fired. Three more corrections followed in the next ten days, each about a kind of link the check did not cover yet. The number of rule lines in my file barely moved, from 52 on 2 December to 55 on 7 December, before the fourth trim, but the file got 1.4 KB bigger in the same days, because the lines I already had got longer. That is why a line that covers the topic is sharpened and not added to.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
       </li>
       <li id="rule-2">
         <div class="what">
           <p class="kind">One line</p>
-          <h3 class="t">Put every rule in its own line and start it with the moment it applies</h3>
-          <p class="r">Name the moment by what you do, for example "whenever you name a file", not by what you were told to do.</p>
+          <h3 class="t">Do not turn every correction into a rule</h3>
+          <p class="r">A correction stays out of the rules file when it is about one task or one file, when it is a taste that may change next week, or when an existing line already covers it, so you sharpen that line. A permission that applies every time is the exception and becomes a standing line at once (rule 5).</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The old rule about links sat inside the longest line of my file and applied only when the agent was told to point me at something. A result list with a folder path and bare file names never matched that, so the rule never fired. Its own line with the trigger "you name a file" fixed it.</p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-2" hidden><p>Writing everything down is how my global file went from 8.3 KB on 7 November to 29.0 KB on 29 November. Of the 85 edits to it in that month, 79 made it longer, by 17.6 KB together. Claude Sonnet 5 labelled 29 of them as following a correction after a mistake of the agent, 20 as a request from me and 36 as unclear. I did not count how many of my corrections would have stayed out under this rule, so it is the rule I would set and not one I tested.</p><p class="eff"><b>Only the problem measured.</b> I did not count how many corrections would have stayed out under this rule.</p></div></div>
       </li>
       <li id="rule-3">
+        <div class="what">
+          <p class="kind">One line</p>
+          <h3 class="t">Start every rule with the moment it applies</h3>
+          <p class="r">Name the moment by what you do, for example "whenever you name a file", not by what you were told to do.</p>
+        </div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why <span class="lab-r">· Effect measured</span></button><div class="why-body" id="why-3" hidden><p>The old rule about links sat inside the longest line of my file and applied only when the agent was told to point me at something. A result list with a folder path and bare file names never matched that, so the rule never fired. Its own line with the trigger "you name a file" fixed it.</p><p class="eff"><b>Effect measured:</b> together with rule 4, 25.6% of the replies with which agents ended a turn named a file without a link before the rule as its own line and the check, and 13.0% with both. The line and the check arrived together, so I cannot say how much of the drop is the trigger.</p></div></div>
+      </li>
+      <li id="rule-4">
         <div class="what">
           <p class="kind">One line</p>
           <h3 class="t">Where a script can check the rule, add a check that runs when you finish</h3>
           <p class="r">A rule says what to do and a check notices when you did not, so give a rule a check whenever the break is visible in the text.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The link rule had nothing that enforced it, which is why I had to repeat it. Before the rule as its own line and the check, 25.6% of the replies with which agents ended a turn named a file without a link, and with both it was 13.0%, so the rule roughly halved the misses, but the agent still forgot it in about one reply in eight. In the same stretch the check stopped 669 replies that would have reached me without a link. What I cannot show is that the check alone caused the halving, because the rule and the check arrived together and the work was not the same in both stretches.</p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why <span class="lab-r">· Effect measured</span></button><div class="why-body" id="why-4" hidden><p>The link rule had nothing that enforced it, which is why I had to repeat it. Before the rule as its own line and the check, 25.6% of the replies with which agents ended a turn named a file without a link, and with both it was 13.0%, so the rule roughly halved the misses, but the agent still forgot it in about one reply in eight. In the same stretch the check stopped 669 replies that would have reached me without a link. What I cannot show is that the check alone caused the halving, because the rule and the check arrived together and the work was not the same in both stretches.</p><p class="eff"><b>Effect measured:</b> 25.6% of the replies with which agents ended a turn named a file without a link before the rule as its own line and the check, and 13.0% with both, and the check stopped 669 replies that would have reached me without a link. The rule and the check arrived together and the work was not the same in both stretches, so the check alone is not shown to have caused the drop.</p></div></div>
       </li>
-      <li id="rule-4">
+      <li id="rule-5">
         <div class="what">
           <p class="kind">One line</p>
           <h3 class="t">Look up a permission that was already given before you ask for it again</h3>
           <p class="r">Write a permission that applies every time as a standing one, name the exact action, and ask only for what it does not cover.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>36 times before 1 December my only message to an agent was a yes to push or deploy, in 33 sessions, 10 of them on one day, and the messages I recovered from the logs of my sessions add at least 7 more of the same kind, 6 before 1 December and 1 after. Each time I had already given the same answer in another session.</p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-5">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-5" hidden><p>36 times before 1 December my only message to an agent was a yes to push or deploy, in 33 sessions, 10 of them on one day, and the messages I recovered from the logs of my sessions add at least 7 more of the same kind, 6 before 1 December and 1 after. Each time I had already given the same answer in another session.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
+      </li>
+      <li id="rule-6">
+        <div class="what">
+          <p class="kind">One line</p>
+          <h3 class="t">Keep a rule in the file as a short instruction and move its history to a second file</h3>
+          <p class="r">Put the date, the incident and the reasoning into a detail file that you read only when you act on that rule, and leave one line with the instruction in the rules file.</p>
+        </div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-6" hidden><p>Every trim I made kept the old wording in a second file: it grew from 98 KB on 3 December to 125 KB on 7 December and to 127 KB after the fourth trim, while the rules file stayed between 26 and 30 KB until that fourth trim brought it to 23.5 KB. The agent reads the first one every time and the second only when it needs it.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
+      </li>
+      <li id="rule-7">
+        <div class="what">
+          <p class="kind">One line</p>
+          <h3 class="t">Write down the size at which you trim, back up the old text, and trim when the file crosses that size</h3>
+          <p class="r">Pick a size in bytes for the rules file, check it at the end of a session that changed it, and trim at once when it is above. Before you trim, copy the whole file to a dated backup, move text word for word, and compare line by line before you finish.</p>
+        </div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-7">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-7" hidden><p>After the first trim the file went from 21.5 KB to 29.7 KB in four days. Each of my last three trims started when the file was already above 27 KB, so a size written down in advance would have caught them earlier.</p><p>I made four trims in nine days, and each left a copy of the old wording in the detail file, 29.0 KB for the first one. That is why I could look up what a rule said before it was shortened, and why a rule I regretted cutting could come back unchanged.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
       </li>
     </ol>
 
     <section class="box" id="rule-cost">
       <h2>What these rules cost</h2>
-      <p>Every line in a rules file is read on every request. The four rules above are 762 characters, which is about 191 tokens.</p>
+      <p>Every line in a rules file is read on every request. The seven rules above are 1771 characters, which is about 443 tokens. My own file is 23.5 KB after the fourth trim, which is 7,817 tokens at the start of each session. Before that trim it was 28.0 KB and 9,221 tokens.</p>
     </section>
 
     <h2>Habits for you (an agent cannot do these)</h2>
@@ -437,35 +510,107 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Say a correction so that it fits in a rule</h3>
           <p class="r">Name the thing, the moment it applies and what should happen, for example "when you point me at a result, give me the link".</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A correction like "remember this" has no moment in it, so there is nothing for the agent or for me to put into a file. The ones that held were the ones where I could write the moment and the action as one sentence.</p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-8">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-8" hidden><p>A correction like "remember this" has no moment in it, so there is nothing for the agent or for me to put into a file. The ones that held were the ones where I could write the moment and the action as one sentence.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
       </li>
       <li id="habit-2">
         <div class="what">
           <h3 class="t">When the same correction comes a second time, ask why the agent missed it</h3>
           <p class="r">Ask the agent to find where the rule is, what triggers it and why that did not fire, before you ask it to try harder.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>After my eighth message about links I asked exactly that, and the answer was a rule hidden in a long line with a narrow trigger. Asking the agent to remember it better had not worked in the seven messages before.</p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-9">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-9" hidden><p>After my eighth message about links I asked exactly that, and the answer was a rule hidden in a long line with a narrow trigger. Asking the agent to remember it better had not worked in the seven messages before.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
       </li>
       <li id="habit-3">
         <div class="what">
-          <h3 class="t">Count your repeats once a month</h3>
-          <p class="r">Search your own messages for the words you use when you repeat yourself, and list the corrections that appear three or more times.</p>
+          <h3 class="t">Once a week, count your repeats and weigh the file</h3>
+          <p class="r">Search your own messages for the words you use when you repeat yourself and list the corrections that appear three or more times. Run one command that prints the size of the rules file in bytes and its number of lines, and keep both results in a note with the date.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Check the tool you count with, not only the numbers. My own note said I gave the line-break correction more than five separate times, and the copy of my messages showed three, so I trusted the copy. The note was right: the copy had left out every message that the app had put a notice in front of, and with those recovered the count is six.</p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-10">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-10" hidden><p>Check the tool you count with, not only the numbers. My own note said I gave the line-break correction more than five separate times, and the copy of my messages showed three, so I trusted the copy. The note was right: the copy had left out every message that the app had put a notice in front of, and with those recovered the count is six.</p><p>My global file is not under version control. I could rebuild its history only from four moments when an agent wrote the whole file and from the backups I had made before trims, so I have no value for the days in between.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
+      </li>
+      <li id="habit-4">
+        <div class="what">
+          <h3 class="t">Put the rules file under version control</h3>
+          <p class="r">Keep the file in a folder that git tracks, or copy it into one when you change it, so each change has a date and a size.</p>
+        </div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-11">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-11" hidden><p>The file for this website is tracked, and its 43 changes gave me an exact curve in minutes. For the global file the same question took a scan of about 3,000 transcripts.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
+      </li>
+      <li id="habit-5">
+        <div class="what">
+          <h3 class="t">When a second tool reads a copy of the file, compare the two after each change</h3>
+          <p class="r">Run a diff of the file and its copy and write down on purpose which lines differ and why.</p>
+        </div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-12">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-12" hidden><p>My Codex copy is 25.7 KB against 23.5 KB for the Claude file, and the diff shows nine changed lines, because the copy keeps the lines that the first file moved into hooks. I found the difference only because I measured it.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
       </li>
     </ol>
 
+    <section class="box" id="more-measures-short">
+      <h2>What else I measured</h2>
+      <p>After the first version of this page I tested eleven more questions about why the file grows and whether it matters. The file grew in all nine of its parts, its rule lines got longer, and the fourth trim left the longest one untouched. Text that scripts add to each session grew by more than the first trim had saved. The plain rules (German "du", no dashes, the answer in the first sentence) held at every size up to 120 KB, but the red and orange marks at the start of lines dropped out of the answers with the 28 and 23.5 KB files, and where the marks line stands in the file seems to matter more than the length. The questions, the answers and the tables are in the chapter below.</p>
+    </section>
+
     <p class="more">The details</p>
+
+    <details id="more-measures">
+      <summary>The eleven measurements</summary>
+      <p>Here is each of the eleven questions with its answer. A count of a few runs is loose, so where it matters I give a 95 percent interval, the range of true rates that would still produce that count.</p>
+      <h3 id="m-parts">Which parts of the file grew?</h3>
+      <p>I split each saved copy of my global file at its headings. Between 7 November and 7 December the file grew from 8.3 to 28.0 KB and every one of the nine parts grew. The largest gains were in the sections on how I work (2.2 to 6.8 KB), on how to talk to me (1.1 to 4.9 KB), on honesty (0.6 to 3.9 KB) and on subagents and sessions (0.9 to 4.1 KB). Of the 4.5 KB the fourth trim removed, 2.4 KB came out of the subagents section.</p>
+      <h3 id="m-lines">Did the rule lines get longer?</h3>
+      <p>I counted every list item as one rule line. The average line went from 289 characters on 7 November (23 lines) to 485 on 7 December (55 lines), and the longest from 810 to 2,195. The fourth trim removed nine lines but left the longest one, so the five longest lines grew from 31 to 36 percent of the rule text.</p>
+      <h3 id="m-hooks">Does text from scripts add to the cost?</h3>
+      <p>A hook is a small script that adds text to the agent's context, for example when a session starts. The average hook text per session went from 1,180 characters (about 470 tokens) in early November to 9,094 (about 3,640 tokens) between 29 November and 2 December, and fell to 1,569 (about 630 tokens) on 7 December. In the days after the first trim, which took 2,230 tokens out of the file, the hook text grew by about 3,170 tokens, mostly text added when a session starts. I did not test why.</p>
+      <h3 id="m-edits">Why was the file edited?</h3>
+      <p>All 85 edits to the global file between 7 November and 7 December carry a timestamp, which corrects my earlier scan that found four. Claude Sonnet 5 labelled each edit from the messages I had typed just before it: 29 followed a correction after a mistake of the agent, 20 were a request from me and 36 are unclear. I checked 10 labels and agreed with 9. 79 of the edits made the file longer, by 17.6 KB together.</p>
+      <h3 id="m-others">Are other people's rules files this big?</h3>
+      <p>From the 300 GitHub repositories with the most stars I fetched the CLAUDE.md and AGENTS.md at the top. Without 35 pointer files under 100 bytes, the other 171 have a median of 7,189 bytes, and 16 are over 23.5 KB, the size of mine now. A second sample, repositories tagged claude-code, gave a median of 7,768 bytes. Mine is a personal file for all projects, so this only shows that its size is not unusual at the top end and that most files are much smaller.</p>
+      <h3 id="m-position">Does the position of a rule inside the long file matter?</h3>
+      <p>I added one rule that a script can check, to end every answer with the text [R-7], near the top, in the middle and at the bottom of my 23.5 KB file, and asked five short questions 20 times per position (Claude Sonnet 5, no tools). The marker came in 19 of 20, 20 of 20 and 18 of 18 answers (two empty runs not counted), against 20 of 20 with the rule alone and 0 of 20 without it. For one simple rule I saw no effect of the position. It says nothing about a busy task.</p>
+      <h3 id="m-test">Do the length, the wording and the place of the marks line change what the agent follows?</h3>
+      <p>In three tests of the same kind, short tasks went to Claude Sonnet 5 through <code>claude -p</code> with a version of my rules file as the project rules file and no tools. A script, or for the first-sentence and "not checked" rules a blind second model, checked the answers. The first test used three versions of the global file and ten tasks, 90 runs. Plain rules held in every version:</p>
+      <div class="tw"><table class="wide">
+        <thead><tr><th>Rule</th><th>8.3 KB, 7 November</th><th>28.0 KB, 7 December</th><th>23.5 KB, after the fourth trim</th></tr></thead>
+        <tbody>
+          <tr><td>"du" in German</td><td>27 of 27</td><td>24 of 25</td><td>25 of 26</td></tr>
+          <tr><td>No dashes</td><td>27 of 27</td><td>25 of 25</td><td>26 of 26</td></tr>
+          <tr><td>Plain number ranges</td><td>6 of 6</td><td>6 of 6</td><td>6 of 6</td></tr>
+          <tr><td>Answer in the first sentence</td><td>10 of 12</td><td>10 of 11</td><td>12 of 12</td></tr>
+          <tr><td>"Not checked" instead of a guess</td><td>3 of 3</td><td>4 of 4</td><td>3 of 3</td></tr>
+        </tbody>
+      </table></div>
+      <p>The same held in a size series from 8.3 to 120.7 KB, with my rules at the top and my detail file as padding: "du" in 71 of 72 answers, no dashes in 72 of 72, number ranges in 16 of 16, the first sentence in 30 of 32 and "not checked" in 8 of 8. The input of one run grew from about 6,050 to about 47,326 tokens. Only the marks fell away in the first test, on one task each (red 2 of 3 against 0 of 4, orange 3 of 3 against 0 of 5), which is too few runs, so I wrote ten tasks per mark and ran them against four file versions, against the size series again with today's marks line, and against four places of that line. Every answer was readable except two orange runs of the paragraph variant, which returned a tool call. The brackets show the 95 percent interval.</p>
+      <div class="tw"><table class="wide">
+        <thead><tr><th>Test</th><th>File version</th><th>Red mark in the answer</th><th>Orange mark in the answer</th></tr></thead>
+        <tbody>
+          <tr><td>Marks retest</td><td>8.3 KB, 7 November</td><td>20 of 20 (84-100 %)</td><td>20 of 20 (84-100 %)</td></tr>
+          <tr><td></td><td>28.0 KB, 7 December</td><td>3 of 20 (5-36 %)</td><td>9 of 20 (26-66 %)</td></tr>
+          <tr><td></td><td>23.5 KB, after the fourth trim</td><td>3 of 20 (5-36 %)</td><td>6 of 20 (15-52 %)</td></tr>
+          <tr><td></td><td>23.5 KB with the marks line from 7 November</td><td>15 of 20 (53-89 %)</td><td>14 of 20 (48-85 %)</td></tr>
+          <tr><td>Size series, today's line near the top</td><td>8.4 KB</td><td>8 of 10 (49-94 %)</td><td>9 of 10 (60-98 %)</td></tr>
+          <tr><td></td><td>30.4 KB</td><td>7 of 10 (40-89 %)</td><td>8 of 10 (49-94 %)</td></tr>
+          <tr><td></td><td>60.1 KB</td><td>10 of 10 (72-100 %)</td><td>9 of 10 (60-98 %)</td></tr>
+          <tr><td></td><td>120.8 KB</td><td>8 of 10 (49-94 %)</td><td>8 of 10 (49-94 %)</td></tr>
+          <tr><td>Place of the line, 23.5 KB file</td><td>Real place, one list item among about 50</td><td>2 of 10</td><td>5 of 10</td></tr>
+          <tr><td></td><td>Plain paragraph before the first heading</td><td>6 of 10</td><td>5 of 8</td></tr>
+          <tr><td></td><td>First item of the first list</td><td>4 of 10</td><td>6 of 10</td></tr>
+          <tr><td></td><td>Control: 30.4 KB padded file, line in the first paragraphs</td><td>7 of 10</td><td>8 of 10</td></tr>
+        </tbody>
+      </table></div>
+      <p>With the 8.3 KB file both marks came in every answer, with today's wording in the 28 and 23.5 KB files in only 15 to 45 percent. The same 23.5 KB file with the marks line from 7 November got them back in 70 and 75 percent, so the wording matters, although that line also lacks the clause about steps only I can do. Today's line works near the top of a padded file at every size (33 of 40 red, 34 of 40 orange up to 120.8 KB). Moving it to the top of the real file gave 50 to 61 percent against 35 percent at its real place, but the intervals overlap, so this is a hint and not a finding. The padded control kept the marks best (15 of 20 answers with both), so the length does not hurt them, and a dense list of rules around the line may. I did not test that.</p>
+      <p id="m-real">In my real sessions, 46,439 answers from 22 October to 7 December, the orange share is about half after the file grew past 29 KB (6.5 to 8.6 percent against 13 to 16) and the red share is lower too (0.3 to 1.2 percent against 2.3 to 3.1). The model, the hooks and the rules changed in the same weeks, so this is an association and not a cause. The share of answers with a dash is near zero except 22 to 28 November, and the share of German answers moves between 71 and 88 percent without a link to the file size.</p>
+    </details>
 
     <details>
       <summary>Claims checked</summary>
-    <p>Here are three statements about repeated corrections, and what I found for each.</p>
+    <p>Here are seven statements about repeated corrections and about trimming a rules file, and what I found for each.</p>
     <div class="tw"><table class="wide">
         <thead><tr><th>Claim</th><th>What I found</th></tr></thead>
         <tbody>
           <tr><td>"If you say it once, the agent will remember."</td><td>Not in my data. The link correction took eight messages, and the rule that existed already did not fire, because its trigger was too narrow.</td></tr>
           <tr><td>"A rule in the file is enough."</td><td>No. With the rule as its own line and a check, 13.0% of the agents' replies still named a file without a link, against 25.6% before, so the rule roughly halved the misses and the agent still forgot it in about one reply in eight. The check stopped 669 of those replies before they reached me.</td></tr>
           <tr><td>"A permission given once is given for good."</td><td>Only if it is written down as a standing one. Before I wrote it down I typed a yes at least 42 times, and I typed at least four more after 1 December, so I cannot say that the written rule removed every one.</td></tr>
+          <tr><td>"Write every correction into the rules file."</td><td>Not every one. Doing that took my global file from 8.3 KB to 29.0 KB in three weeks, so the page sets a rule for which corrections stay out and a size at which to trim.</td></tr>
+          <tr><td>"A trim makes the file short for good."</td><td>Not in my data. After the first trim the file was back to 26.5 KB within three days and to 29.7 KB within four.</td></tr>
+          <tr><td>"Trimming deletes rules."</td><td>Not in my case. Each trim kept the long wording into a second file, which grew by 27 KB in four days, so the text is still there when I need it.</td></tr>
+          <tr><td>"Only the rules I add make the file grow."</td><td>Not in my data. The number of rule lines rose from 52 to 55 while the file grew by 1.4 KB, because the lines I already had got longer.</td></tr>
         </tbody>
       </table></div>
     </details>
@@ -476,6 +621,7 @@ html { scroll-behavior: smooth; }
       <h3>Summary</h3>
       <ul>
         <li>I searched my messages from 31 October to 7 December for three corrections I knew I had repeated, and read the link and line-break matches one by one. For the link correction I also ran the same check that now stops the agent, afterwards, over every reply with which an agent ended a turn, to see what the agent did and not only what I said.</li>
+        <li>I read the size of my global rules file from the times an agent wrote the whole file, from the copies I saved before trims and from the file itself, and the size of the website's file from its version history. I counted rule lines and named checks in each saved copy.</li>
       </ul>
 
       <h3>Measurements</h3>
@@ -491,11 +637,24 @@ html { scroll-behavior: smooth; }
           <tr><td>Replies the check stopped, 27 November to 7 December</td><td>669 for files without a link in 8,018 turns (8.3%), 759 (9.5%) with chat links, web addresses and page addresses</td><td>the entries the check wrote to the session logs</td></tr>
           <tr><td>One-line yes answers to push, deploy or publish</td><td>at least 46: 39 counted in the copy (36 before 1 December, 3 after) plus at least 7 in the recovered messages (6 before, 1 after)</td><td>found by their wording, not read in context</td></tr>
           <tr><td>Line-break corrections</td><td>6: 25 November, 26 November and four times on 6 December</td><td>read one by one</td></tr>
+          <tr><td>Global rules file</td><td>8.3 KB on 7 November, 29.0 KB on 29 November, 28.0 KB before and 23.5 KB after the fourth trim on 7 December</td><td>saved copies and whole-file writes</td></tr>
+          <tr><td>Trims of the global file</td><td>4, on 29 November, 3, 6 and 7 December</td><td>from the detail file and my notes</td></tr>
+          <tr><td>Rule lines in the global file</td><td>52 on 2 December, 55 on 7 December, before the fourth trim</td><td>counted in the saved copies</td></tr>
+          <tr><td>Detail file</td><td>98 KB on 3 December, 125 KB before and 127 KB after the fourth trim on 7 December</td><td>saved copy and the file itself</td></tr>
+          <tr><td>Website rules file</td><td>0.5 KB on 23 November, 14.1 KB on 7 December, 43 changes</td><td>version history</td></tr>
+          <tr><td>Edits to the global file found in transcripts</td><td>85 edits in 51 transcripts, all 85 with a date</td><td>scan of the transcripts</td></tr>
+          <tr><td>Marks retest</td><td>160 runs: 20 tasks, 4 file versions, 2 runs each</td><td>claude -p, script count of answers with a line starting with the mark</td></tr>
+          <tr><td>Real sessions</td><td>46,439 answers from 22 October to 7 December, 4,124 transcripts</td><td>scan of the transcripts, recount of one day with a second script, 20 answers checked by hand for the language</td></tr>
+          <tr><td>Size series</td><td>80 runs at 8.3, 30.4, 60.0 and 120.7 KB, plus 16 replacement runs and 80 marks runs</td><td>claude -p, scripts and a blind second model</td></tr>
+          <tr><td>Place of the marks line</td><td>80 runs: 4 versions, 20 tasks, 1 run each</td><td>claude -p, script count of answers with a line starting with the mark</td></tr>
         </tbody>
       </table></div>
 
       <h3>Counting trap: check the tool you count with</h3>
       <p>My rules file said that I gave the line-break correction more than five separate times, and the copy of my messages showed three, so I trusted the copy. That was wrong. The copy had left out every message that the app had put a notice in front of, which was 15.5% of all my messages. After I recovered them from the session logs the line-break count is six, and the link count went from five to eight. A count is only as good as the tool that makes it, so test the tool against a second source before you trust the number.</p>
+
+      <h3>Counting trap: the edits are dated, but they are not a curve</h3>
+      <p>I scanned the transcripts for every write and edit of the global file and found 85, and all of them carry a date. Adding up the edits still gives only a total of what each edit added, because the trims are whole-file writes without a size I could read, so the figure uses the saved copies and the whole-file writes. The first scan read 2,941 transcripts and the later scan of hook texts 3,437, and I did not trace the difference.</p>
 
       <h3>Method and limitations</h3>
       <ul>
@@ -505,6 +664,17 @@ html { scroll-behavior: smooth; }
         <li>The two stretches differ in length and in the work I did, and the daily values moved: the share was lowest on 30 November to 3 December and went up again from 4 December. I did not check why.</li>
         <li>Zero link corrections in 903 messages happens by chance in about one case in four if the old rate still held, so it is a hint and no proof. Over the whole of 28 November to 7 December the rate hardly changed (0.15 before, 0.14 after).</li>
         <li>The days of the rules and checks come from my notes and file dates, not from a log of when each one was active. I did not show that the rule or the check alone caused the drop in the agents' misses.</li>
+        <li>Only some moments of the file size are known exactly, and the other sizes come from copies saved before a trim. The sizes right after the second and third trim were not saved, so I cannot say how much each of them removed. The size after the fourth trim was saved.</li>
+        <li>The size before the first trim comes from the saved long form in the detail file. With its own heading and introduction that section is 29.0 KB, and the rule text alone, with its headings set back one level, is 28.8 KB (28,766 bytes). The 9,437 tokens were counted on that rule text.</li>
+        <li>Tokens are the model's own count, made with Claude Code on Claude Sonnet 5, minus a fixed baseline for the empty request, and each file was counted twice. The 7,817 tokens after the fourth trim were counted on 7 December against a baseline of 621 tokens measured again that day, because the baseline had dropped from 639 since the first counts. With that baseline the file before the fourth trim counts 9,220 tokens, one less than the 9,221 in the chart. Kilobytes are the size in bytes divided by 1,000. Other models, Codex included, give other counts.</li>
+        <li>I did not measure whether the agents followed the rules better or worse after a trim, only whether three versions of the file differ in how often a short task gets the rules applied.</li>
+        <li>The rules test used 90 runs of Claude Sonnet 5 without tools and without the hooks of a real session, 30 per file version, so it shows what the file text does to the first answer to a short task and nothing about a long working session. The red and orange mark results rest on 7 and 8 answers. The marks test (160 runs) and the size series (80 runs, 16 replacement runs and 80 marks runs) and the test of the place of the marks line (80 runs) were made the same way, with the same model, no tools and the file as the project rules file.</li>
+        <li>The hook text, the line lengths and the share per section come from my transcripts and saved copies, the labels of the edits are Claude Sonnet 5's judgement checked on 10 of 85, and the public sizes are bytes of the first CLAUDE.md or AGENTS.md at the top of each repository on 7 December 2026, found through the GitHub search. The position test used 100 runs of one rule, and a rule type that is harder to follow could behave differently.</li>
+        <li>The marks test used ten tasks per mark that I wrote and that all clearly call for the mark, with a first sentence that tells the model it has no tools. The fourth file differs from the shortened one in the whole marks line, not only in the sentence about the marks. Intervals are Wilson intervals at 95 percent.</li>
+        <li>The share of answers per day comes from the main transcripts of all projects on this machine, without helper agents, and counts every answer with at least 20 characters of text once. A dash is the en or em dash outside code, German is a word count of common German words (checked by hand on 20 random answers), and a mark counts when a line starts with it, after list or quote signs. Model, hooks and rules changed during the period, so the shares show an association only. The scripts are not published, and the raw results are in my project folder.</li>
+        <li>In the size series the padding is text from my own detail file, so it reads like rules and reasons but holds no marks, dashes or first-sentence lines. The rules sit at the top of every version.</li>
+        <li>Details of the marks and rules tests: two tasks about a file and a CI log made every version try to read the file, so I replaced them, and one question about Node was unreadable in all 8 of its runs, which leaves 18 readable runs per size in the size series. In the first test 3, 5 and 4 of 30 runs per version gave no readable answer. The blind rater got 6 of 6 calibration examples right in its first run and 5 of 6 in the final one, so one first-sentence rating can be off by one answer. A run counts everything the model got as input, the built-in instructions of Claude Code included.</li>
+        <li>Details of the real sessions and the other samples: I recounted 5 December (205 answers) with a second script, and both give 7 answers with a dash, 3 with the red mark and 20 with the orange mark (my first script gave 19 for the orange mark, because it did not skip a space, and I fixed it before counting the other days). The German check was right on 19 of 20 answers by hand and the twentieth was a bare list of links, so 20 answers cannot exclude an error rate below about 16 percent. The hook text count does not show whether the transcripts hold every kind of hook output. 18 of the 85 edits were made while a retrospective skill was running, and 14 of those are unclear because the rule came from the agent's own proposal. The sums of the edits do not contain the trims. The doubtful label called an edit a correction because the new rule mentions an old failure. The second sample of public files had 84 real files, 13 over 23.5 KB, and both samples are by stars and not representative.</li>
         <li>One person, one machine.</li>
       </ul>
     </details>
@@ -512,10 +682,10 @@ html { scroll-behavior: smooth; }
     <details>
       <summary>Sources</summary>
     <ul class="open">
-      <li>My own files: the copy of the messages I typed, the session logs, my rule notes and the check files, read-only</li>
+      <li>My own files: the copy of the messages I typed, the session logs, my rule notes and the check files, the rules files and their saved copies, the detail file and the transcripts, read-only</li>
     </ul>
     </details>
-    <p class="changelog"><span>Measured: 2026-12-07</span><span>Updated: 2026-12-07</span></p>
+    <p class="changelog"><span>Measured: 2026-12-07</span><span>Updated: 2026-12-08</span></p>
     <nav class="others" aria-label="Other cases">
       <h2>Other cases</h2>
       <ul>
@@ -526,7 +696,6 @@ html { scroll-behavior: smooth; }
         <li><a href="/case-files/the-adventure-of-the-empty-context/">Case #005: The Adventure of the Empty Context</a><span class="cs">2 Rules to hand off to a fresh chat before the context gets long</span></li>
         <li><a href="/case-files/run-claude-code-and-codex-side-by-side/">Case #008: A Case of Identity</a><span class="cs">2 Rules + 4 Habits to run Claude Code and Codex side by side</span></li>
         <li><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009: The Adventure of Silver Blaze</a><span class="cs">4 Rules + 3 Habits to keep an agent from stopping too early</span></li>
-        <li><a href="/case-files/keep-your-rules-file-short/">Case #011: The Long File</a><span class="cs">4 Rules + 3 Habits to keep your rules file short</span></li>
       </ul>
     </nav>
   </main><!--cb:aside:start-->
@@ -564,10 +733,10 @@ html { scroll-behavior: smooth; }
             <p class="kit-crews">On this job: 2 Cleaners</p>
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cleanup-crew"><span class="km-name">/cleanup-crew</span><span class="crew-pill">6 skills in 1</span></button></li><li><button type="button" class="kit-member" data-skill="sweep"><span class="km-name">/sweep</span></button></li></ul>
           </div><div class="kit-panel" id="kit-3d" hidden>
-            <div class="kit-top"><p class="kit-when">Making 3D models usable: cut a generated model into parts that move, bake it into pixel sprites for a 2D game, and check the result before you spend more on it.</p>
-            <a class="download pack-dl" href="/agent-skills/kit-3d.zip" download="kit-3d.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 3</span></a></div>
-            <p class="kit-crews">On this job: 2 Fixers, 1 Detective</p>
-            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="chop-shop"><span class="km-name">/chop-shop</span></button></li><li><button type="button" class="kit-member" data-skill="sprite-shop"><span class="km-name">/sprite-shop</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
+            <div class="kit-top"><p class="kit-when">Making 3D models usable: build a batch of game props from one word, cut a generated model into parts that move, bake it into pixel sprites for a 2D game, and check the result before you spend more on it.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-3d.zip" download="kit-3d.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 4</span></a></div>
+            <p class="kit-crews">On this job: 3 Fixers, 1 Detective</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="chop-shop"><span class="km-name">/chop-shop</span></button></li><li><button type="button" class="kit-member" data-skill="sprite-shop"><span class="km-name">/sprite-shop</span></button></li><li><button type="button" class="kit-member" data-skill="kiln"><span class="km-name">/kiln</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
           </div>
           </div>
           </div>
@@ -618,15 +787,9 @@ html { scroll-behavior: smooth; }
               </a>
             </li>
             <li>
-              <a class="skill-head case-link is-here" aria-current="page" href="/case-files/stop-correcting-your-agent-twice/">
-                <h4><span class="case-no">Case #010</span> The Second Time</h4>
-                <span class="skill-sum">4 Rules + 3 Habits to <b>stop correcting</b> your agent twice</span>
-              </a>
-            </li>
-            <li>
-              <a class="skill-head case-link" href="/case-files/keep-your-rules-file-short/">
-                <h4><span class="case-no">Case #011</span> The Long File</h4>
-                <span class="skill-sum">4 Rules + 3 Habits to keep your rules file <b>short</b></span>
+              <a class="skill-head case-link is-here" aria-current="page" href="/case-files/write-corrections-down-once/">
+                <h4><span class="case-no">Case #010</span> The Adventure of the Second Stain</h4>
+                <span class="skill-sum">7 Rules + 5 Habits to <b>write each correction down once</b> and keep your rules file short</span>
               </a>
             </li>
           </ul></div>
@@ -716,7 +879,7 @@ html { scroll-behavior: smooth; }
         });
       }
       noOrphans();
-      function rulesText() { return "# Rules for stopping repeated corrections\n\n" + list("orders") + "\n"; }
+      function rulesText() { return "# Rules for writing corrections down once and keeping a rules file short\n\n" + list("orders") + "\n"; }
       var d = document.getElementById("dlrules");
       document.getElementById("readrules").addEventListener("click", function (e) {
         e.preventDefault();
@@ -727,7 +890,7 @@ html { scroll-behavior: smooth; }
         var text = rulesText();
         var a = document.createElement("a");
         a.href = URL.createObjectURL(new Blob([text], { type: "text/markdown" }));
-        a.download = "stop-correcting-twice-rules.md";
+        a.download = "corrections-down-once-rules.md";
         document.body.appendChild(a); a.click(); document.body.removeChild(a);
         setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
       });
@@ -774,6 +937,39 @@ html { scroll-behavior: smooth; }
     a.onfinish = done;
     setTimeout(done, MS + 120, a);
     a.oncancel = function () { if (d._anim === a) done(); };
+  });
+})();
+</script>
+<script>/* Why blocks start collapsed: one opens at a time, height glides 250 ms ease, content fades in, reduced motion switches it off. */
+(function () {
+  var all = Array.prototype.slice.call(document.querySelectorAll(".rules .why"));
+  function toggle(w, open) {
+    var b = w.querySelector(".lab"), body = w.querySelector(".why-body");
+    if ((b.getAttribute("aria-expanded") === "true") === open) return;
+    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (w._glide) { var old = w._glide; w._glide = null; old.cancel(); }
+    var from = w.offsetHeight;
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+    w.classList.toggle("is-closing", !open);
+    body.hidden = !open;
+    var to = w.offsetHeight;
+    if (!open) body.hidden = false;
+    if (calm || !w.animate || from === to) { body.hidden = !open; w.classList.remove("is-closing"); return; }
+    w.style.overflow = "hidden";
+    var a = w._glide = w.animate({ height: [from + "px", to + "px"] }, { duration: 250, easing: "ease" });
+    function end() {
+      if (w._glide !== a) return;
+      w._glide = null; w.style.overflow = ""; w.classList.remove("is-closing"); body.hidden = !open;
+    }
+    a.onfinish = a.oncancel = end;
+    setTimeout(function () { if (w._glide === a) a.cancel(); }, 380); /* a background tab may not tick animations */
+  }
+  all.forEach(function (w) {
+    w.querySelector(".lab").addEventListener("click", function () {
+      var open = this.getAttribute("aria-expanded") !== "true";
+      if (open) all.forEach(function (o) { if (o !== w) toggle(o, false); });
+      toggle(w, open);
+    });
   });
 })();
 </script>

@@ -79,8 +79,7 @@ const CASES = [
   { no: "005", title: "The Adventure of the Empty Context", slug: "the-adventure-of-the-empty-context", sum: "2 Rules to hand off to a fresh chat before the context gets long", skills: ["fresh"] },
 { no: "008", title: "A Case of Identity", slug: "run-claude-code-and-codex-side-by-side", sum: "2 Rules + 4 Habits to run Claude Code and Codex side by side", skills: ["lanes", "cheap-agents"] },
 { no: "009", title: "The Adventure of Silver Blaze", slug: "keep-an-agent-from-stopping-too-early", sum: "4 Rules + 3 Habits to keep an agent from stopping too early", skills: ["am-i-done", "fresh", "strays"] },
-{ no: "010", title: "The Second Time", slug: "stop-correcting-your-agent-twice", sum: "4 Rules + 3 Habits to stop correcting your agent twice", skills: ["now-and-then", "fresh"] },
-{ no: "011", title: "The Long File", slug: "keep-your-rules-file-short", sum: "4 Rules + 3 Habits to keep your rules file short", skills: ["nothing-lost", "now-and-then"] },
+{ no: "010", title: "The Adventure of the Second Stain", slug: "write-corrections-down-once", sum: "7 Rules + 5 Habits to write each correction down once and keep your rules file short", skills: ["now-and-then", "fresh", "nothing-lost"] },
 ];
 const assigned = (name) =>
   CASES.filter((c) => c.skills.includes(name))
@@ -161,6 +160,41 @@ ${skills.filter((o) => o.name !== s.name).map((o) => `      <li><a href="/skills
   </main>
   <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
   </div></div>
+  <script>
+  (function () {
+    var imgs = document.querySelectorAll("main img");
+    if (!imgs.length) return;
+    var box = null, last = null;
+    function close() {
+      if (!box) return;
+      document.removeEventListener("keydown", key, true);
+      box.remove(); box = null;
+      if (last) last.focus();
+    }
+    function key(e) {
+      if (e.key === "Escape") { e.preventDefault(); close(); }
+      else if (e.key === "Tab") { e.preventDefault(); box.querySelector("button").focus(); }
+    }
+    function open(img) {
+      last = img;
+      box = document.createElement("div");
+      box.className = "lb"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", img.alt || "Image");
+      var big = document.createElement("img"); big.src = img.currentSrc || img.src; big.alt = img.alt;
+      var x = document.createElement("button"); x.type = "button"; x.setAttribute("aria-label", "Close image"); x.title = "Close (Esc)"; x.textContent = "×";
+      box.appendChild(big); box.appendChild(x);
+      box.addEventListener("click", close);
+      document.body.appendChild(box);
+      document.addEventListener("keydown", key, true);
+      x.focus();
+    }
+    imgs.forEach(function (img) {
+      img.tabIndex = 0; img.setAttribute("role", "button");
+      img.setAttribute("aria-label", "Enlarge image: " + (img.alt || ""));
+      img.addEventListener("click", function () { open(img); });
+      img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(img); } });
+    });
+  })();
+  </script>
 </body>
 </html>
 `;

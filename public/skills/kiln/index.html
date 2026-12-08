@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>/kiln - skill for coding agents | Jakob Christensen</title>
+  <meta name="description" content="Builds a batch of game props end to end. A free skill for coding agents by Jakob Christensen.">
+  <link rel="canonical" href="https://jakobchristensen.com/skills/kiln/">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#121110">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jakobchristensen.com/skills/kiln/">
+  <meta property="og:title" content="/kiln - skill for coding agents | Jakob Christensen">
+  <meta property="og:description" content="Builds a batch of game props end to end. A free skill for coding agents by Jakob Christensen.">
+  <meta property="og:image" content="https://jakobchristensen.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="/kiln - skill for coding agents | Jakob Christensen">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://jakobchristensen.com/og.png">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/kiln","description":"Builds a batch of game props end to end","url":"https://jakobchristensen.com/skills/kiln/","codeRepository":"https://jakobchristensen.com/agent-skills/kiln/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <style>
+    :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.6; }
+    main { max-width: 52rem; margin:0 auto; padding: 3rem 1rem 2rem; }
+    a { color: var(--accent); }
+    .crumb { color: var(--muted); font-size: .9rem; margin:0 0 1.5rem; }
+    h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); margin:0 0 .25rem; letter-spacing:-.02em; }
+    h1 .wip { font-size: .5em; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+    h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
+    .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
+    .case { margin: -0.75rem 0 1.5rem; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .dl { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin: 1.5rem 0; }
+    .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); text-decoration:none; }
+    .btn:hover { border-color: var(--accent); }
+    .more-skills { margin: 3.5rem 0 0; padding-top: 1.1rem; border-top: 1px solid var(--border); }
+    .more-skills h2 { margin: 0 0 .6rem; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .more { list-style: none; margin: 0; padding: 0; color: var(--muted); font-size: .92rem; }
+    .more li { padding: .3rem 0; }
+    .more a { color: var(--fg); text-decoration: none; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-weight: 700; }
+    .more a:hover, .more a:focus-visible { color: var(--accent); }
+    code { background: var(--surface); padding: .1rem .35rem; border-radius:.3rem; }
+    footer { max-width:52rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size:.9rem; }
+/* Touch: every link and button has a 44 px tap area; inline links grow without changing the line height. */
+@media (pointer: coarse) {
+  .btn { min-height: 44px; }
+  .crumb a, .dl > a:not(.btn), .more a, footer a { display: inline-block; padding-block: .75rem; margin-block: -.75rem; }
+  .more li { padding: .45rem 0; }
+}
+.shot{margin:1.4rem 0}
+.shot img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid rgba(255,255,255,.12)}
+.shot figcaption{margin-top:.5rem;font-size:.9em;opacity:.75}
+/* Lightbox: click or Enter on a figure image shows it large over a dark backdrop, Esc or a click closes it. */
+.shot img{cursor:zoom-in}
+.shot img:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.lb{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(8,7,6,.92);cursor:zoom-out;animation:lb-in .2s ease}
+.lb img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:6px;box-shadow:0 8px 40px rgba(0,0,0,.6)}
+.lb button{position:absolute;top:.75rem;right:.75rem;min-width:44px;min-height:44px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(0,0,0,.5);color:#fff;font-size:1.4rem;line-height:1;cursor:pointer}
+.lb button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@keyframes lb-in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.lb{animation:none}}
+
+ .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
+.layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 26rem))) minmax(0, 1fr); align-items: start; }
+.layout-nav > * { min-width: 0; grid-column: 2; }
+.layout-nav > main, .layout-nav > footer { max-width: none; margin-left: 0; margin-right: 0; }
+:root { --border-strong: #423e3b; --f-names: ui-monospace, "Cascadia Mono", Consolas, monospace; --f-body: system-ui, -apple-system, "Segoe UI", sans-serif; }
+@media (max-width: 60rem) { .layout-nav { grid-template-columns: minmax(0, 1fr); } .layout-nav > * { grid-column: 1; } .layout-nav > main, .layout-nav > footer { padding-left: 0; padding-right: 0; } }
+@media (max-width: 30rem) { .shell { padding-inline: 0.75rem; } }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+<!--cb:head:start-->
+<script>try{window.__classic=localStorage.getItem("sh-view")!=="sherlock"}catch(e){window.__classic=true}if(window.__classic)document.documentElement.setAttribute("data-view","classic");else{document.documentElement.removeAttribute("data-theme");document.write("<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link href=\"https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap\" rel=\"stylesheet\">")}</script><style id="sk">    @keyframes group-in { from { opacity: 0; transform: translateY(-4px); } }
+    .download { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.62rem 0.3rem 0.5rem; border: 1px solid transparent; border-radius: 999px; color: var(--muted); line-height: 1; text-decoration: none; transition: color 0.15s, border-color 0.15s, background-color 0.15s; }
+    .download svg { flex: none; width: 0.95rem; height: 0.95rem; }
+    .download .ext { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; }
+    .download:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .kits { margin: -0.6rem 0 0; padding: 1.445rem 0 0.605rem; border-top: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+  .kits-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0 1.1rem; }
+  .kits-head { cursor: pointer; -webkit-user-select: none; user-select: none; }
+  .kits-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+  .kits-head:hover .skill-group { color: var(--accent); }
+  .kits:not(.is-collapsed) .group-sign::before, .kits:not(.is-collapsed) .group-sign::after { transform: rotate(180deg); }
+  .kits.is-collapsed .kits-head { margin-bottom: 0; }
+  .kits.is-collapsed .kits-body { display: none; }
+  .kit-track { display: flex; flex-wrap: wrap; gap: 0.45rem 0; align-items: center; }
+  .kit-step { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.75rem 0.4rem 0.55rem; border: 1px solid var(--border-strong); border-radius: 999px; background: transparent; color: var(--fg); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: border-color 0.15s, color 0.15s, background-color 0.15s; }
+  .kit-step + .kit-step { margin-left: 1.35rem; position: relative; }
+  .kit-step + .kit-step::before { content: ""; position: absolute; left: -1.2rem; top: 50%; width: 1.05rem; height: 1px; background: var(--border-strong); }
+  .kit-icon svg { width: 1.15rem; height: 1.15rem; display: block; color: var(--accent); }
+  .kit-step:hover { border-color: var(--accent); color: var(--accent); }
+  .kit-step[aria-expanded="true"] { border-color: var(--accent); background: var(--accent-tint); color: var(--accent); }
+  @media (max-width: 40rem) { .kit-track { gap: 0.45rem; } .kit-step + .kit-step { margin-left: 0; } .kit-step + .kit-step::before { display: none; } }
+  .kit-panel { margin-top: 0.8rem; padding: 0.9rem 1rem 1rem; border: 1px solid var(--border); border-radius: 0.8rem; background: var(--hover); animation: group-in 0.25s ease; }
+  .kit-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+  .kit-intro { margin: 0 0 0.9rem; font-size: 0.95rem; color: var(--muted, #c3b296); text-wrap: wrap; }
+  .kit-when { margin: 0; flex: 1 1 18rem; font-size: 1rem; color: var(--fg); text-wrap: wrap; }
+  .kit-crews { margin: 0.35rem 0 0.7rem; font-size: 0.8rem; color: var(--muted); }
+  .kit-members { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+  .kit-member { display: inline-flex; align-items: baseline; gap: 0.5rem; padding: 0.3rem 0.65rem; border: 1px solid var(--border-strong); border-radius: 0.5rem; background: transparent; color: var(--fg); font: inherit; cursor: pointer; }
+  .kit-member:hover { border-color: var(--accent); }
+  .km-name { font-family: var(--f-names); font-size: 0.9rem; }
+  .download.pack-dl { border-color: var(--border-strong); color: var(--accent); }
+  .download.pack-dl:hover { border-color: var(--accent); background: var(--accent-tint); }
+  .kit-chip-flash { animation: chip-flash 1.4s ease; }
+  .kit-trail { position: fixed; left: 50%; bottom: 1.25rem; z-index: 30; display: flex; align-items: center; gap: .85rem; max-width: calc(100vw - 1.5rem); padding: .5rem .5rem .5rem 1rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface); color: var(--fg); box-shadow: var(--rest); font-size: .9rem; opacity: 0; transform: translate(-50%, .75rem); pointer-events: none; transition: opacity .35s ease, transform .35s ease; }
+  .kit-trail.is-on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .kit-trail .where { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kit-trail .where b { color: var(--fg); font-weight: 600; }
+  .kit-trail button { flex: none; display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .85rem; border: 1px solid var(--accent-soft); border-radius: 999px; background: var(--accent-tint); color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; transition: background .2s ease; }
+  .kit-trail button:hover, .kit-trail button:focus-visible { background: var(--accent-soft); color: var(--fg); outline: none; }
+  @media (prefers-reduced-motion: reduce) { .kit-trail, .skills details { transition: none; } .kit-chip-flash { animation: none; } }
+  .kit-member .crew-pill { margin: 0 0 0 0.5rem; }
+  :root .kit-track { counter-reset: kit; }
+  :root .kit-step { counter-increment: kit; gap: 0.5rem; padding: 0.25rem 0; border: 0; border-radius: 0.4rem; background: none; font-size: 0.875rem; }
+  :root .kit-icon svg { display: none; }
+  :root .kit-icon { display: inline-grid; place-items: center; flex: none; width: 1.45rem; height: 1.45rem; border: 1px solid var(--border-strong); border-radius: 50%; font-family: var(--f-names); font-size: 0.75rem; font-weight: 500; color: var(--muted); transition: color 0.15s, border-color 0.15s, background-color 0.15s; }
+  :root .kit-icon::before { content: counter(kit); }
+  :root .kit-step:hover .kit-icon { border-color: var(--accent); color: var(--accent); }
+  :root .kit-step[aria-expanded="true"] { background: none; }
+  :root .kit-step[aria-expanded="true"] .kit-icon { border-color: var(--accent); background: var(--accent); color: var(--surface); }
+  .kit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0; }
+  .kit-row .kit-track-extra { margin-left: 0.8rem; padding-left: 0.8rem; border-left: 1px solid var(--border-strong); }
+  .kit-row .kit-track-extra.is-wrapped { margin-left: 0; padding-left: 0; border-left: 0; }
+  :root .kit-track-extra .kit-icon::before { content: "3D"; font-size: 0.55rem; letter-spacing: 0; }
+  .shell { padding-top: 3.4rem; }
+  .view-toggle { right: 1rem; }
+/* Casebook view (Jakob, 2026-12-07: variant A). Source: tools/casebook.mjs reads this file. Applied only in the Sherlock view; the Classic view switches this style sheet off. */
+  /* ===== Mockup part 3: content 3/4, side section 1/4, no right navigation ===== */
+  :root { --frame: 83rem; }
+  .shell { max-width: 83rem; }
+  .layout-nav { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); column-gap: 1.5rem; align-items: start; }
+  .layout-nav > * { min-width: 0; }
+  .layout-nav > :not(.side) { grid-column: 1; }
+  .layout-nav > .side { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+  .layout-nav > main.page-card, .layout-nav > footer { max-width: none; margin-left: 0; margin-right: 0; }
+  @media (max-width: 60rem) {
+    .layout-nav { grid-template-columns: minmax(0, 1fr); }
+    .layout-nav > .side { grid-column: 1; grid-row: auto; margin-top: 1.5rem; }
+  }
+  .theme-toggle { display: none; }
+  .side { min-width: 0; }
+  .side .kits-head { display: none; }
+  .side .kits.is-collapsed .kits-body { display: block; }
+  .side .kit-track { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0.05rem; }
+  .side .kit-step { margin-left: 0 !important; width: 100%; justify-content: flex-start; text-align: left; font-size: inherit; color: inherit; font-family: inherit; }
+  .side .kit-step::before { display: none !important; }
+  .side .kit-panel { margin: 0.6rem 0 0.2rem; padding: 0.75rem 0.8rem 0.85rem; border-radius: 0.35rem; }
+  .side .kit-top { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; justify-content: flex-start; gap: 0.55rem; }
+  .side .kit-top > * { flex: none; min-height: 0; min-width: 0; max-width: 100%; }
+  .side .kit-when, .side .kit-crews { font-size: 0.85rem; line-height: 1.45; margin: 0; }
+  .side .kit-members { display: flex; flex-wrap: wrap; gap: 0.3rem; padding: 0; margin: 0.5rem 0 0; list-style: none; }
+  .side ul.skills { list-style: none; margin: 0; padding: 0; }
+  .side .case-link { display: block; padding: 0.45rem 0; text-decoration: none; color: inherit; }
+  .side .case-link h4 { margin: 0; font-size: 1rem; line-height: 1.25; font-weight: 400; font-family: inherit; letter-spacing: 0; color: inherit; overflow-wrap: anywhere; white-space: normal; }
+  .side .kits-body { border: 0; padding: 0; margin: 0; }
+  .side .case-no { display: block; font-size: 0.75rem; letter-spacing: 0.06em; margin-bottom: 0.1rem; }
+  .side .case-link .skill-sum { display: block; margin-top: 0.2rem; font-size: 0.82rem; line-height: 1.35; }
+  .side .pgrid { display: block; list-style: none; margin: 0; padding: 0; }
+  .side .pgrid li + li { margin-top: 0.1rem; }
+  .side .pgrid .card { display: block; background: none; border: 0; box-shadow: none; padding: 0.4rem 0; border-radius: 0; color: inherit; transform: none; }
+  .side .pgrid .card::before, .side .pgrid .card::after { display: none; }
+  .side .pgrid .desc { display: none; }
+  .side .pgrid .card-head { gap: 0.1rem; align-items: flex-start; }
+  .side .pgrid .card h2 { margin: 0; font-size: 1rem; line-height: 1.25; font-weight: 400; letter-spacing: 0; font-family: inherit; color: inherit; text-align: left; }
+  /* project address: left aligned, breaks only after a slash (the <wbr> in the markup), never inside a word */
+  .side .pgrid .card-head .link, .side .pgrid .card-head .coming { display: block; padding: 0; border: 0; background: none; font-size: 0.78rem; border-radius: 0; text-align: left; overflow-wrap: normal; word-break: normal; }
+  .side .pgrid .card-head .link::after { display: none; }
+  /* current entry */
+  .side .is-here, .side .kit-step[data-here] .kit-name { color: var(--accent); }
+  .side .kit-step[data-here] .kit-name::after { content: " \25CF"; font-size: 0.6em; vertical-align: 0.15em; }
+  .side .case-link.is-here h4::after { content: " \25CF"; font-size: 0.6em; vertical-align: 0.15em; }
+  .side .kit-member.is-here { border-color: var(--accent); color: var(--accent); }
+  /* whole site: the page card */
+  main.page-card { padding: 2.2rem 2.2rem 2.4rem; }
+  @media (max-width: 40rem) { main.page-card, .card-main { padding: 1.4rem 1.1rem; } }
+  main.page-card h1, main.page-card h2, main.page-card h3 { font-family: var(--f-display); }
+  main.page-card .crumb { font-family: var(--f-body); }
+  main.page-card code, main.page-card pre, .install-cmd { font-family: var(--f-mono); }
+  body { font-family: var(--f-body); }
+  :root:not([data-theme="light"]) {
+    --bg: #150f09; --surface: #261b11; --surface-2: #2b1f14; --fg: #eadfc8; --soft: #d9cdb4; --muted: #b3a183; --border: #3d2c1a; --border-strong: #5a4129;
+    --accent: #dcb569; --accent-soft: rgba(220, 181, 105, 0.5); --accent-tint: rgba(220, 181, 105, 0.1); --hover: rgba(255, 235, 200, 0.045);
+    --f-display: "IM Fell English SC", Georgia, serif; --f-body: "IM Fell English", Georgia, serif; --f-names: "IM Fell English", Georgia, serif; --f-mono: ui-monospace, "Cascadia Mono", Consolas, monospace; --mono: var(--f-mono);
+    --w-display: 400; --w-title: 400; --w-names: 400; --ls-display: 0.03em; --ls-title: 0.02em; --sub-style: italic; --sub-weight: 400;
+  }
+  :root:not([data-theme="light"]) body { background: radial-gradient(120% 60% at 50% -10%, rgba(255, 190, 100, 0.10), transparent 60%), radial-gradient(90% 60% at 100% 100%, rgba(0, 0, 0, 0.5), transparent 70%), #150f09; font-size: 1.06rem; }
+  header h1 { color: #e8c883; font-size: clamp(2.3rem, 7.5vw, 3.6rem); }
+  header .subtitle { color: #b9a47f; }
+  .card-main, main.page-card { background: radial-gradient(140% 40% at 50% -6%, rgba(255, 196, 110, 0.09), transparent 62%), linear-gradient(180deg, #251a10, #1d140b); border: 1px solid #4d331c; border-radius: 0.45rem;
+    box-shadow: inset 0 0 0 5px #1d140b, inset 0 0 0 6px rgba(218, 174, 70, 0.38), inset 0 0 0 9px #1d140b, inset 0 0 0 10px rgba(218, 174, 70, 0.16), 0 12px 28px -8px rgba(0, 0, 0, 0.7); }
+  .card-main { --pad: 2.2rem; }
+  main.page-card { padding: 2.6rem 2.6rem 2.6rem; }
+  .skill-group, .card.card-main h2 { color: #e0be78; }
+  main.page-card h1, main.page-card h2 { color: #e8c883; font-weight: 400; }
+  main.page-card h2 { border-bottom: 1px solid rgba(218, 174, 70, 0.25); padding-bottom: 0.2rem; }
+  .group-head, main.page-card .more-skills { border-top-color: rgba(218, 174, 70, 0.25); }
+  .install { font-family: var(--f-body); }
+  .btn, .copy-btn { border-color: #5a4129; }
+  /* side */
+  .side-a { padding: 1.5rem 1.2rem 1.4rem; border-radius: 0.45rem; color: #eadfc8; font-size: 1.02rem;
+    background: radial-gradient(140% 45% at 50% -8%, rgba(255, 196, 110, 0.13), transparent 62%), radial-gradient(90% 70% at 100% 100%, rgba(0, 0, 0, 0.35), transparent 70%), linear-gradient(180deg, #33231a, #261a10);
+    border: 1px solid #5a3a1e;
+    box-shadow: inset 0 0 0 5px #261a10, inset 0 0 0 6px rgba(218, 174, 70, 0.38), inset 0 0 0 9px #261a10, inset 0 0 0 10px rgba(218, 174, 70, 0.16), 0 12px 28px -8px rgba(0, 0, 0, 0.7); }
+  .side-a .side-sec + .side-sec { margin-top: 1rem; }
+  .side-a .side-sec + .side-sec::before { content: "\2766"; display: block; text-align: center; color: #b98f45; font-size: 1.1rem; margin-bottom: 0.7rem; }
+  .side-a .side-h { font-family: "IM Fell English SC", Georgia, serif; font-weight: 400; text-align: center; color: #dcb569; font-size: 1.3rem; letter-spacing: 0.05em; margin: 0 0 0.55rem; }
+  .side-a .kit-icon { border-color: #6b4d2c; color: #c9a466; font-family: "IM Fell English", Georgia, serif; font-size: 0.85rem; }
+  .side-a .kit-step:hover, .side-a .case-link:hover, .side-a a.card:hover h2 { color: #f0c873; }
+  .side-a .kit-step[aria-expanded="true"] { color: #f0c873; }
+  .side-a .kit-step[aria-expanded="true"] .kit-icon { background: #dcb569; border-color: #dcb569; color: #261a10; }
+  .side-a .kit-panel { background: rgba(0, 0, 0, 0.22); border-color: #4d331c; }
+  .side-a .kit-when, .side-a .kit-crews { color: #c3b296; font-style: italic; }
+  .side-a .case-no { color: #c39a55; font-family: "IM Fell English SC", Georgia, serif; font-size: 0.85rem; }
+  .side-a .skill-sum, .side-a .pgrid .link, .side-a .pgrid .coming { color: #ad9a7e; font-style: italic; font-size: 0.88rem; }
+  .side-a .kit-member { font-family: var(--f-body); }
+</style><script>if(window.__classic)document.getElementById("sk").media="not all"</script><style>
+  body { position: relative; }
+  .view-toggle { position: absolute; top: 0.9rem; right: 4rem; z-index: 20; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 1px solid transparent; border-radius: 999px; background: transparent; color: #a29d98; cursor: pointer; }
+  .view-toggle:hover, .view-toggle:focus-visible { color: #daae46; border-color: #423e3b; background: rgba(255, 255, 255, 0.045); }
+  .view-toggle:focus-visible { outline: 2px solid #daae46; outline-offset: 2px; }
+  .view-toggle svg { width: 1.15rem; height: 1.15rem; }
+  .view-toggle::after { content: attr(data-tip); position: absolute; top: calc(100% + 6px); right: 0; padding: 0.3rem 0.6rem; border: 1px solid #423e3b; border-radius: 0.5rem; background: #1c1a19; color: #f0eeec; font: 500 0.75rem/1.2 system-ui, sans-serif; letter-spacing: 0; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.15s; }
+  .view-toggle:hover::after, .view-toggle:focus-visible::after { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .view-toggle::after { transition: none; } }
+</style>
+<!--cb:head:end-->
+</head>
+<body><!--cb:view:start--><button class="view-toggle" type="button" aria-label="Classic view" title="Classic view" data-tip="Classic view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M14.5 4.5v15M7 9h4M7 12.5h4"/></svg></button>
+<script>(function () { var b = document.querySelector(".view-toggle"), c = !!window.__classic, t = c ? "Sherlock view" : "Classic view"; b.setAttribute("aria-label", t); b.title = t; b.dataset.tip = t; b.addEventListener("click", function () { try { localStorage.setItem("sh-view", c ? "sherlock" : "classic"); } catch (e) {} location.reload(); }); })();</script><!--cb:view:end-->
+  <div class="shell"><div class="layout-nav">
+  <main class="page-card">
+    <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
+    <h1>/kiln</h1>
+    <p class="sum">Builds a batch of game props end to end</p>
+    <p>A game needs many small props: barrels, carts, fences, crosses. Each one drawn and modelled by hand costs an afternoon, and ten of them in a matching style cost a week. Generators can make each step, but gluing them together by hand (paint a sheet, build a model, cut it apart, make it light enough for a game) is where the time goes.</p>
+    <p><strong>This skill runs that whole chain for one batch of ten props. You type a word or a list, and it picks ten assets from your project's catalogue, paints them on one sheet with Codex, builds one 3D model from the sheet with Tripo, cuts the model into ten named parts and thins each part to a game version.</strong></p>
+    <figure class="shot"><img src="/skills/kiln/set2-sheet.webp" width="1536" height="1024" alt="Ten painted props on a dark background: an oil barrel, a milk can, a woodpile, a mine cart, a mine support, a wire obstacle, a sandbag wall, a signpost, a snow fence and a lantern post, all weathered wood and rusty iron with frost on top." loading="lazy"><figcaption>The sheet Codex paints for one set: ten props of the same world in one matching style, ready to become one 3D model.</figcaption></figure>
+    <p>The skill itself is only a launcher. It reads one config file in your project, <code>.claude/kiln.json</code>, which holds everything that belongs to your game: the style reference images, the world and tone text, the asset catalogue, the output folders, the Blender path and the commands for your project's own commit and filing steps. On the first run it copies an example config and fills it from your project's documents, asking only for what the documents do not answer. Then it starts one fresh agent session that follows a short runbook and asks nothing more.</p>
+    <p>The cut works on the one model Tripo returns. Its pieces are found by their shape, grouped by position into the grid of the sheet and named in the order of your prompt. A run stops with a list when two assets touch each other, so you can paint the sheet again. Every part is thinned on its own, by default to about 6000 triangles, and a check confirms that all ten parts exist and stay inside the triangle range. You see each result as it is made: the painted sheet, the cut with every part in its own colour and pulled apart, the game version, and a closing page with the credits and the time of each step.</p>
+    <figure class="shot"><img src="/skills/kiln/set2-cut.webp" width="2800" height="690" alt="The same ten props as a 3D model in ten flat colours, seen from the front, right, back and left, with a colour legend listing the ten parts by name." loading="lazy"><figcaption>The cut of the one model Tripo returns, from four sides. Every colour is one named part, and the legend lists the ten. The labels are in German because the skill was first run in a German project.</figcaption></figure>
+    <figure class="shot"><img src="/skills/kiln/set2-game.webp" width="1320" height="1070" alt="The ten thinned game parts pulled apart on a dark background, each in its own colour, next to the same colour legend." loading="lazy"><figcaption>The game version: the ten parts pulled apart, each thinned to a few thousand triangles and checked.</figcaption></figure>
+    <p>It does not overwrite anything. Every new result gets a new version number next to the old one. The Codex and Tripo steps cost credits, about 50 Tripo credits per set according to the reference run, and the skill names them before it starts.</p>
+    <p>What it does not do: only the kind props exists, rigged figures and buildings are not built. Running two sets in parallel (<code>/kiln props 2</code>) has never been run end to end. It needs Blender (a 3D program), Python 3 with Pillow and numpy, the Codex CLI and a Tripo account. Start it with <code>/kiln</code>, or <code>/kiln props barrel, bell, well</code> to name the assets.</p>
+    <p class="dl">
+      <a class="btn" href="/agent-skills/kiln.zip" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download ZIP</a>
+      <a href="/agent-skills/kiln/SKILL.md">Read SKILL.md</a>
+      <a href="https://github.com/bokajon/skills/tree/main/plugins/kiln/skills/kiln">GitHub Source</a>
+    </p>
+    <h2>When the agent uses it</h2>
+    <p>Turns one word into a finished set of game assets without asking anything - picks 10 assets from the project's catalogue, paints one sheet with Codex CLI, builds one 3D model with Tripo (image to model), cuts it into 10 named parts, thins each to a game version, checks, commits and files it. Use with /kiln, /kiln props, /kiln props barrel, bell, well or /kiln props 2 (two sets in parallel, untested), when the user wants a batch of game props made end to end. Game-neutral: everything project-specific lives in .claude/kiln.json. Not for single hand-made assets, rigged figures (kind figur, later), or editing existing art.</p>
+    <h2>Install</h2>
+    <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex, copy the unzipped skill folder into <code>~/.agents/skills</code> instead (the folder the Codex documentation names for personal skills) and restart Codex if the skill does not show up.</p>
+    <nav class="more-skills" aria-label="More skills">
+    <h2>More skills</h2>
+    <ul class="more">
+      <li><a href="/skills/mission-brief/">/mission-brief</a> - Collects small tasks and builds them together in one batch</li>
+      <li><a href="/skills/cheap-agents/">/cheap-agents</a> - Decides if a helper agent is worth it, and which model is good enough</li>
+      <li><a href="/skills/lanes/">/lanes</a> - Keeps agent sessions from overwriting each other's work in one repo</li>
+      <li><a href="/skills/fresh/">/fresh</a> - Spots when a session gets too long and hands the work to a fresh one</li>
+      <li><a href="/skills/now-and-then/">/now-and-then</a> - Remembers decisions and open points, so every session knows them</li>
+      <li><a href="/skills/touch-grass/">/touch-grass</a> - Works through your plan alone while you are away, then reports back</li>
+      <li><a href="/skills/cold-case/">/cold-case</a> - Collects every question your sessions are waiting on into clickable boxes</li>
+      <li><a href="/skills/chop-shop/">/chop-shop</a> - Cuts a one-piece 3D model into parts that move</li>
+      <li><a href="/skills/sprite-shop/">/sprite-shop</a> - Turns a 3D model's motion into pixel sprites</li>
+      <li><a href="/skills/workaround/">/workaround</a> - Finds another route when the direct one is blocked</li>
+      <li><a href="/skills/reroll/">/reroll</a> - Asks again in a new chat that never saw the first answer</li>
+      <li><a href="/skills/unrobot/">/unrobot</a> (WIP) - Makes a text read as if a person wrote it</li>
+      <li><a href="/skills/cleanup-crew/">/cleanup-crew</a> - Tidies up after agent work, asking all questions at once</li>
+      <li><a href="/skills/strays/">/strays</a> - Finds commits you never pushed, and pushes them after your OK</li>
+      <li><a href="/skills/tidy-sessions/">/tidy-sessions</a> - Archives finished sessions in Claude Code Desktop, keeps the rest</li>
+      <li><a href="/skills/tidy-worktrees/">/tidy-worktrees</a> - Removes merged worktrees and branches, keeps the rest</li>
+      <li><a href="/skills/stamped/">/stamped</a> - Puts a ✓ check mark on finished sessions in Claude Code Desktop</li>
+      <li><a href="/skills/attic/">/attic</a> - Archives sessions that have a ✓ check mark in Claude Code Desktop</li>
+      <li><a href="/skills/sweep/">/sweep</a> - Frees disk space on Windows drives, deletes only what you approve</li>
+      <li><a href="/skills/morning-paper/">/morning-paper</a> - After a break, shows where your work stands in one report</li>
+      <li><a href="/skills/lost-and-found/">/lost-and-found</a> - Finds the questions and ideas you once typed into a chat</li>
+      <li><a href="/skills/fingerprints/">/fingerprints</a> - Checks a folder for names, paths and keys before you share it</li>
+      <li><a href="/skills/nothing-lost/">/nothing-lost</a> - Backs up before a big rewrite, then checks that no line got lost</li>
+      <li><a href="/skills/lie-detector/">/lie-detector</a> - Makes your agent measure claims like faster, smaller or unused</li>
+      <li><a href="/skills/blindfold/">/blindfold</a> - Blind-tests whether a changed prompt really is better</li>
+      <li><a href="/skills/measure-ui/">/measure-ui</a> - Checks a web page with measured numbers instead of by eye</li>
+      <li><a href="/skills/media-review/">/media-review</a> - Checks generated images, audio, video and 3D models against your brief</li>
+      <li><a href="/skills/am-i-done/">/am-i-done</a> - Checks whether the whole task is finished before you close the chat</li>
+    </ul>
+    </nav>
+  </main><!--cb:aside:start-->
+      <aside class="side side-a" aria-label="Toolkits, cases and projects">
+        <section class="side-sec" aria-labelledby="sh-kits">
+          <h3 class="side-h" id="sh-kits">Toolkits</h3>
+          <div class="kits is-collapsed" id="bundles">
+            <div class="kits-head" id="bundles-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="kits-body"><h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="k-l" d="M4 7.5v9L12 21V12"/><path class="k-r" d="M20 7.5v9L12 21"/><path class="k-tape k-tape2" d="M16 9.75v3.5"/><path class="ex k-handle" d="M8.5 4.6C8.5 -.6 15.5 -.6 15.5 4.6"/><g class="ex k-lines"><path d="M-1 10h4M-2 13h5M0 16h3"/></g><path class="ex k-arrow" d="M12 -2v7M9.2 2.4L12 5.2l2.8-2.8"/><path class="ex k-label" d="M14.4 14.6l3.4-1.9v3.2l-3.4 1.9z"/><g class="ex k-rays"><path d="M12 -2.4v-2.2M6 -.6l-1.6-1.6M18 -.6l1.6-1.6"/></g><path class="ex k-rim" d="M4 7.5L12 3l8 4.5-8 4.5z"/><g class="k-lid"><path d="M4 7.5L12 3l8 4.5-8 4.5z"/><path class="k-tape k-tape1" d="M8 5.25l8 4.5"/></g><path class="ex k-item" d="M12 5.2l1.8 1.8-1.8 1.8L10.2 7z"/><g class="ex k-mini"><path d="M12 3.4l2.4 1.4v2.8L12 9 9.6 7.6V4.8z"/><path d="M9.6 4.8L12 6.2l2.4-1.4M12 6.2V9"/></g></svg><span class="group-text"><span>Toolkits</span></span></h3><span class="group-meta"><span class="group-sign" aria-hidden="true"></span></span></div>
+            <div class="kits-body" id="kits-body">
+            <p class="kit-intro">Six bundles of skills: five for the stages of a job with coding agents (open the case, investigate, collect evidence, close it and clear the desk) and one for work with 3D models. Pick one to see its skills and download them together as one ZIP.</p>
+            <div class="kit-row"><div class="kit-track"><button class="kit-step" type="button" data-kit="opened" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Case Opened</span></button><button class="kit-step" type="button" data-kit="investigation" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Investigation</span></button><button class="kit-step" type="button" data-kit="evidence" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Evidence</span></button><button class="kit-step" type="button" data-kit="closed" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Case Closed</span></button><button class="kit-step" type="button" data-kit="storage" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Clear Desk</span></button></div><div class="kit-track kit-track-extra"><button class="kit-step" type="button" data-kit="3d" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">3D</span></button></div></div>
+            <div class="kit-panel" id="kit-opened" hidden>
+            <div class="kit-top"><p class="kit-when">Starting a work day: see where your projects stand, what your sessions are waiting on, what was decided, find a question you once typed, and queue small tasks.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-case-opened.zip" download="kit-case-opened.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 5</span></a></div>
+            <p class="kit-crews">On this job: 3 Handlers, 2 Detectives</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="morning-paper"><span class="km-name">/morning-paper</span></button></li><li><button type="button" class="kit-member" data-skill="cold-case"><span class="km-name">/cold-case</span></button></li><li><button type="button" class="kit-member" data-skill="now-and-then"><span class="km-name">/now-and-then</span></button></li><li><button type="button" class="kit-member" data-skill="lost-and-found"><span class="km-name">/lost-and-found</span></button></li><li><button type="button" class="kit-member" data-skill="mission-brief"><span class="km-name">/mission-brief</span></button></li></ul>
+          </div><div class="kit-panel" id="kit-investigation" hidden>
+            <div class="kit-top"><p class="kit-when">While agents are working: pick helper agents, keep parallel sessions apart, get around a blocker, retry an answer, or let it run while you are away.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-investigation.zip" download="kit-investigation.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 5</span></a></div>
+            <p class="kit-crews">On this job: 3 Handlers, 2 Fixers</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cheap-agents"><span class="km-name">/cheap-agents</span></button></li><li><button type="button" class="kit-member" data-skill="lanes"><span class="km-name">/lanes</span></button></li><li><button type="button" class="kit-member" data-skill="workaround"><span class="km-name">/workaround</span></button></li><li><button type="button" class="kit-member" data-skill="reroll"><span class="km-name">/reroll</span></button></li><li><button type="button" class="kit-member" data-skill="touch-grass"><span class="km-name">/touch-grass</span></button></li></ul>
+          </div><div class="kit-panel" id="kit-evidence" hidden>
+            <div class="kit-top"><p class="kit-when">Before you share: measure claims and layouts, check media, test prompt changes blind, catch lost or private content.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-evidence.zip" download="kit-evidence.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 7</span></a></div>
+            <p class="kit-crews">On this job: 1 Fixer, 6 Detectives</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="lie-detector"><span class="km-name">/lie-detector</span></button></li><li><button type="button" class="kit-member" data-skill="measure-ui"><span class="km-name">/measure-ui</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li><li><button type="button" class="kit-member" data-skill="blindfold"><span class="km-name">/blindfold</span></button></li><li><button type="button" class="kit-member" data-skill="nothing-lost"><span class="km-name">/nothing-lost</span></button></li><li><button type="button" class="kit-member" data-skill="fingerprints"><span class="km-name">/fingerprints</span></button></li><li><button type="button" class="kit-member" data-skill="unrobot"><span class="km-name">/unrobot</span></button></li></ul>
+          </div><div class="kit-panel" id="kit-closed" hidden>
+            <div class="kit-top"><p class="kit-when">Ending a chat: check the task is really finished, push forgotten work, mark the chat as done, and hand over to a fresh session.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-case-closed.zip" download="kit-case-closed.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 4</span></a></div>
+            <p class="kit-crews">On this job: 1 Handler, 2 Cleaners, 1 Detective</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="am-i-done"><span class="km-name">/am-i-done</span></button></li><li><button type="button" class="kit-member" data-skill="strays"><span class="km-name">/strays</span></button></li><li><button type="button" class="kit-member" data-skill="stamped"><span class="km-name">/stamped</span></button></li><li><button type="button" class="kit-member" data-skill="fresh"><span class="km-name">/fresh</span></button></li></ul>
+          </div><div class="kit-panel" id="kit-storage" hidden>
+            <div class="kit-top"><p class="kit-when">When things pile up: archive finished chats, remove merged copies of your project, and free disk space.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-clear-desk.zip" download="kit-clear-desk.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 8</span></a></div>
+            <p class="kit-crews">On this job: 2 Cleaners</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cleanup-crew"><span class="km-name">/cleanup-crew</span><span class="crew-pill">6 skills in 1</span></button></li><li><button type="button" class="kit-member" data-skill="sweep"><span class="km-name">/sweep</span></button></li></ul>
+          </div><div class="kit-panel" id="kit-3d" hidden>
+            <div class="kit-top"><p class="kit-when">Making 3D models usable: build a batch of game props from one word, cut a generated model into parts that move, bake it into pixel sprites for a 2D game, and check the result before you spend more on it.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-3d.zip" download="kit-3d.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 4</span></a></div>
+            <p class="kit-crews">On this job: 3 Fixers, 1 Detective</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="chop-shop"><span class="km-name">/chop-shop</span></button></li><li><button type="button" class="kit-member" data-skill="sprite-shop"><span class="km-name">/sprite-shop</span></button></li><li><button type="button" class="kit-member is-here" data-skill="kiln"><span class="km-name">/kiln</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
+          </div>
+          </div>
+          </div>
+        </section>
+        <section class="side-sec" aria-labelledby="sh-cases">
+          <h3 class="side-h" id="sh-cases">Cases</h3>
+          <div class="side-cases" id="cases"><ul class="skills">
+            <li>
+              <a class="skill-head case-link" href="/case-files/a-study-in-tokens/">
+                <h4><span class="case-no">Case #001</span> A Study in Tokens</h4>
+                <span class="skill-sum">7 Rules + 7 Habits to <b>reduce</b> Agent Usage</span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/rules-for-faster-sessions/">
+                <h4><span class="case-no">Case #002</span> A Scandal in Slow Motion</h4>
+                <span class="skill-sum">6 Rules + 3 Habits to <b>speed up</b> Agent Sessions</span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/finish-sessions-cleanly/">
+                <h4><span class="case-no">Case #003</span> His Last Commit</h4>
+                <span class="skill-sum">6 Rules + 3 Habits to <b>finish</b> Agent Sessions cleanly</span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/keep-many-sessions-stable/">
+                <h4><span class="case-no">Case #004</span> The Sign of the Many</h4>
+                <span class="skill-sum">8 Rules to keep parallel Agent Sessions <b>stable</b></span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/the-adventure-of-the-empty-context/">
+                <h4><span class="case-no">Case #005</span> The Adventure of the Empty Context</h4>
+                <span class="skill-sum">2 Rules to <b>hand off</b> to a fresh chat before the context gets long</span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/run-claude-code-and-codex-side-by-side/">
+                <h4><span class="case-no">Case #008</span> A Case of Identity</h4>
+                <span class="skill-sum">2 Rules + 4 Habits to run Claude Code and Codex <b>side by side</b></span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/keep-an-agent-from-stopping-too-early/">
+                <h4><span class="case-no">Case #009</span> The Adventure of Silver Blaze</h4>
+                <span class="skill-sum">4 Rules + 3 Habits to keep an agent from <b>stopping too early</b></span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/write-corrections-down-once/">
+                <h4><span class="case-no">Case #010</span> The Adventure of the Second Stain</h4>
+                <span class="skill-sum">7 Rules + 5 Habits to <b>write each correction down once</b> and keep your rules file short</span>
+              </a>
+            </li>
+          </ul></div>
+        </section>
+        <section class="side-sec" aria-labelledby="sh-projects">
+          <h3 class="side-h" id="sh-projects">Projects</h3>
+          <div id="projects"><ul class="projects pgrid">
+      <li>
+        <div class="card is-soon" title="Lost lanterns against the mountain dark." id="p-little-lights-an-alpine-retreat" aria-disabled="true">
+          <div class="card-head">
+            <h2>Little Lights: An Alpine Retreat</h2>
+            <span class="coming">Coming soon</span>
+          </div>
+          <p class="desc">Lost lanterns against the mountain dark.</p>
+        </div>
+      </li>
+      <li>
+        <div class="card is-soon" title="Where the tinkering happens." id="p-tinkerlodge" aria-disabled="true">
+          <div class="card-head">
+            <h2>TinkerLodge</h2>
+            <span class="coming">Coming soon</span>
+          </div>
+          <p class="desc">Where the tinkering happens.</p>
+        </div>
+      </li>
+      <li>
+        <a class="card" title="Learn Unreal Engine's Niagara by playing with every module in your browser. Made for Realtime Art &amp; Visual Effects students at the Salzburg University of Applied Sciences (FH Salzburg)." id="p-niagara-workshop" href="/niagara-workshop/">
+          <div class="card-head">
+            <h2>Niagara Workshop</h2>
+            <span class="link">jakobchristensen.com/<wbr>niagara-workshop</span>
+          </div>
+          <p class="desc">Learn Unreal Engine's Niagara by playing with every module in your browser. Made for Realtime Art &amp; Visual Effects students at the Salzburg University of Applied Sciences (FH Salzburg).</p>
+        </a>
+      </li>
+      <li>
+        <a class="card" title="A tool for getting feedback on a concept from many sides, using an AI like Claude or ChatGPT. It writes the prompts, and a simulated persona plays each side, so the feedback is varied and detailed." id="p-choir-critique-orchestrator" href="https://choirtool.com">
+          <div class="card-head">
+            <h2>Choir&nbsp;&nbsp;·&nbsp;&nbsp;Critique Orchestrator</h2>
+            <span class="link">choirtool.com</span>
+          </div>
+          <p class="desc">A tool for getting feedback on a concept from many sides, using an AI like Claude or ChatGPT. It writes the prompts, and a simulated persona plays each side, so the feedback is varied and detailed.</p>
+        </a>
+      </li>
+      <li>
+        <a class="card" title="Small pixel students walk across the page and react to the objects you place there. You create the objects with two built-in programs: Inca for 3D and Pict for 2D drawing." id="p-students-on-the-loose" href="/students-on-the-loose/">
+          <div class="card-head">
+            <h2>Students on the Loose</h2>
+            <span class="link">jakobchristensen.com/<wbr>students-on-the-loose</span>
+          </div>
+          <p class="desc">Small pixel students walk across the page and react to the objects you place there. You create the objects with two built-in programs: Inca for 3D and Pict for 2D drawing.</p>
+        </a>
+      </li>
+      <li>
+        <a class="card" title="A guide for animation students at the Salzburg University of Applied Sciences (FH Salzburg) in Austria: equipment, software, student events, film festivals, jobs and discounts." id="p-student-handbook" href="https://studentbenefits.page">
+          <div class="card-head">
+            <h2>Student Handbook</h2>
+            <span class="link">studentbenefits.page</span>
+          </div>
+          <p class="desc">A guide for animation students at the Salzburg University of Applied Sciences (FH Salzburg) in Austria: equipment, software, student events, film festivals, jobs and discounts.</p>
+        </a>
+      </li>
+        </ul></div>
+        </section>
+      </aside><script>if(window.__classic)document.currentScript.previousElementSibling.remove()</script><!--cb:aside:end-->
+  <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
+  </div></div>
+  <script>
+  (function () {
+    var imgs = document.querySelectorAll("main img");
+    if (!imgs.length) return;
+    var box = null, last = null;
+    function close() {
+      if (!box) return;
+      document.removeEventListener("keydown", key, true);
+      box.remove(); box = null;
+      if (last) last.focus();
+    }
+    function key(e) {
+      if (e.key === "Escape") { e.preventDefault(); close(); }
+      else if (e.key === "Tab") { e.preventDefault(); box.querySelector("button").focus(); }
+    }
+    function open(img) {
+      last = img;
+      box = document.createElement("div");
+      box.className = "lb"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", img.alt || "Image");
+      var big = document.createElement("img"); big.src = img.currentSrc || img.src; big.alt = img.alt;
+      var x = document.createElement("button"); x.type = "button"; x.setAttribute("aria-label", "Close image"); x.title = "Close (Esc)"; x.textContent = "×";
+      box.appendChild(big); box.appendChild(x);
+      box.addEventListener("click", close);
+      document.body.appendChild(box);
+      document.addEventListener("keydown", key, true);
+      x.focus();
+    }
+    imgs.forEach(function (img) {
+      img.tabIndex = 0; img.setAttribute("role", "button");
+      img.setAttribute("aria-label", "Enlarge image: " + (img.alt || ""));
+      img.addEventListener("click", function () { open(img); });
+      img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(img); } });
+    });
+  })();
+  </script>
+<!--cb:js:start--><script>
+(function () {
+  // Side section on the skill page and the Case File: the toolkit steps open one panel at a time (250 ms ease), nothing is open at load.
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function glide(el, change) {
+    var from = el.offsetHeight;
+    if (el._glide) el._glide.cancel();
+    change();
+    var to = el.offsetHeight;
+    if (calm || from === to) return;
+    el.style.overflow = "hidden";
+    var a = el._glide = el.animate({ height: [from + "px", to + "px"] }, { duration: 250, easing: "ease" });
+    a.onfinish = a.oncancel = function () { if (el._glide !== a) return; el._glide = null; el.style.overflow = ""; };
+  }
+  var steps = document.querySelectorAll(".kit-step"), body = document.getElementById("kits-body");
+  steps.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var open = b.getAttribute("aria-expanded") === "true";
+      glide(body, function () {
+        steps.forEach(function (s) { s.setAttribute("aria-expanded", "false"); });
+        document.querySelectorAll(".kit-panel").forEach(function (p) { p.hidden = true; });
+        if (!open) { b.setAttribute("aria-expanded", "true"); document.getElementById("kit-" + b.dataset.kit).hidden = false; }
+      });
+    });
+  });
+  // a skill chip opens that skill's page
+  document.querySelectorAll(".kit-member").forEach(function (m) {
+    m.addEventListener("click", function () { location.href = "/skills/" + m.dataset.skill + "/"; });
+  });
+})();
+</script><!--cb:js:end-->
+</body>
+</html>

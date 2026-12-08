@@ -149,7 +149,15 @@
     .rules > li { scroll-margin-top: 1rem; }
     .rules .why { grid-column: 2; margin: .9rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--learn); font-size: .875rem; color: var(--muted); }
     .rules .why p { margin: 0; }
-    .rules .why .lab { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--learn); margin-bottom: .2rem; }
+    .rules .why .lab { display: flex; align-items: baseline; gap: .5rem; width: 100%; margin: 0; padding: 0; border: 0; background: none; font: inherit; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-align: left; color: var(--learn); cursor: var(--cursor-pointer, pointer); }
+    .rules .why .lab::after { content: ""; flex: none; width: .4rem; height: .4rem; margin-left: auto; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.15rem) rotate(45deg); transition: transform 250ms ease; }
+    .rules .why .lab[aria-expanded="true"]::after { transform: translateY(.05rem) rotate(-135deg); }
+    .rules .why .lab[aria-expanded="true"] { margin-bottom: .2rem; }
+    .rules .why .lab:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+    .rules .why .why-body:not([hidden]) { animation: why-in 250ms ease; }
+    .rules .why.is-closing .why-body { animation: none; }
+    @keyframes why-in { from { opacity: 0; transform: translateY(-4px); } }
+    @media (prefers-reduced-motion: reduce) { .rules .why .why-body, .rules .why .lab::after { animation: none; transition: none; } }
     .rules .why .eff { margin-top: .5rem; font-size: .8125rem; color: var(--learn); }
     .box { margin: 2.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
     .box h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
@@ -341,7 +349,7 @@ html { scroll-behavior: smooth; }
   <!--site-nav:start--><div class="shell"><div class="layout-nav">
   <!--site-nav:end-->
   <main class="page-card">
-    <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><a href="/case-files/a-study-in-tokens/" title="Case #001: A Study in Tokens">#001</a><a href="/case-files/rules-for-faster-sessions/" title="Case #002: A Scandal in Slow Motion">#002</a><a href="/case-files/finish-sessions-cleanly/" title="Case #003: His Last Commit">#003</a><a href="/case-files/keep-many-sessions-stable/" title="Case #004: The Sign of the Many">#004</a><a href="/case-files/the-adventure-of-the-empty-context/" title="Case #005: The Adventure of the Empty Context">#005</a><span aria-current="page">#008</span><span class="casename">A Case of Identity</span><a href="/case-files/keep-an-agent-from-stopping-too-early/" title="Case #009: The Adventure of Silver Blaze">#009</a><a href="/case-files/stop-correcting-your-agent-twice/" title="Case #010: The Second Time">#010</a><a href="/case-files/keep-your-rules-file-short/" title="Case #011: The Long File">#011</a></span></span></p>
+    <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><a href="/case-files/a-study-in-tokens/" title="Case #001: A Study in Tokens">#001</a><a href="/case-files/rules-for-faster-sessions/" title="Case #002: A Scandal in Slow Motion">#002</a><a href="/case-files/finish-sessions-cleanly/" title="Case #003: His Last Commit">#003</a><a href="/case-files/keep-many-sessions-stable/" title="Case #004: The Sign of the Many">#004</a><a href="/case-files/the-adventure-of-the-empty-context/" title="Case #005: The Adventure of the Empty Context">#005</a><span aria-current="page">#008</span><span class="casename">A Case of Identity</span><a href="/case-files/keep-an-agent-from-stopping-too-early/" title="Case #009: The Adventure of Silver Blaze">#009</a><a href="/case-files/write-corrections-down-once/" title="Case #010: The Adventure of the Second Stain">#010</a></span></span></p>
     <h1>Run Claude Code and Codex side by side on one project</h1>
     <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-12-07">2026-12-07</time></p>
     <p class="tldr">I use Claude Code for almost everything and Codex for a few jobs, in the same projects on one Windows machine. In one week that was 897 Claude Code sessions against 30 Codex sessions, and keeping the two in step took real work. These 2 rules for your agents and 4 habits for you are what I would set up first.</p>
@@ -350,7 +358,7 @@ html { scroll-behavior: smooth; }
     <p class="lede">I run two coding <span class="term" data-term="agent">agents</span> next to each other: Claude Code for most of my work and Codex for a few jobs, in the same projects on one Windows 10 machine. The comparisons I found online were mostly about which one is better, and none counted what a person does with both over weeks, so I counted my own use and what it costs to keep the two in step.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Give each agent its own job, its own worktree and one shared set of rules.<small>That is how I run them: Claude Code for almost everything, Codex for images and a few side jobs.</small></p>
 
-    <nav class="glance" aria-label="The agent rules at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Work in your own worktree on a branch with your own prefix</a></li><li><a href="#rule-2">Name yourself in every commit</a></li></ol></nav>
+    <nav class="glance" aria-label="The agent rules and habits at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Work in your own worktree on a branch with your own prefix</a></li><li><a href="#rule-2">Name yourself in every commit</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Give each agent its own job</a></li><li><a href="#habit-2">Keep one rules file and let the other import it</a></li><li><a href="#habit-3">Write down which rules only a hook enforces</a></li><li><a href="#habit-4">Compare the cost per finished task, not per subscription</a></li></ol></nav>
 
     <figure class="figbox">
       <p class="figt">Sessions I started in one week, 26 November to 3 December</p>
@@ -387,7 +395,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Work in your own worktree on a branch with your own prefix</h3>
           <p class="r">Never work in the main checkout. Create a worktree for your task and a branch whose name starts with your own prefix, for example claude/<topic> or codex/<topic>, and never touch a branch with the other agent's prefix.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Git lets a branch be checked out in only one place, so two agents working in one folder get in each other's way. Both tools can create worktrees, and in my game repository 34 branches start with codex/ and 218 with claude/.</p><p>Codex mostly works in its own worktrees, and I have no measured case of a conflict between the two prefixes. I did not search for one.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-1" hidden><p>Git lets a branch be checked out in only one place, so two agents working in one folder get in each other's way. Both tools can create worktrees, and in my game repository 34 branches start with codex/ and 218 with claude/.</p><p>Codex mostly works in its own worktrees, and I have no measured case of a conflict between the two prefixes. I did not search for one.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
       </li>
       <li id="rule-2">
         <div class="what">
@@ -395,7 +403,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Name yourself in every commit</h3>
           <p class="r">End every commit message with a line that names the agent that made the change, for example "Agent: codex" or "Agent: claude".</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Codex adds no co-author line: none of the 171 git commit commands in its session files contains one. In my game repository 479 of the 1,505 commits since 26 November carry no Claude line, and the author is me in 1,485 of them, so git cannot tell me how many of the 479 are Codex's.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-2" hidden><p>Codex adds no co-author line: none of the 171 git commit commands in its session files contains one. In my game repository 479 of the 1,505 commits since 26 November carry no Claude line, and the author is me in 1,485 of them, so git cannot tell me how many of the 479 are Codex's.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
       </li>
     </ol>
 
@@ -411,28 +419,28 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Give each agent its own job</h3>
           <p class="r">Decide which jobs go to which agent and write it down, instead of letting both do everything. For me Codex makes images and checks which Claude branches are not pushed yet, and Claude Code does the rest.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>In the week from 26 November to 3 December I started 897 Claude Code sessions and 30 Codex sessions. Codex called its image tool 261 times in 57 sessions, and 466 image files sit in its folder, while Claude Code's documentation lists no image generation. In Codex a turn with an image uses up the allowance about 3-5 times faster, so it pays to keep that work in one place.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-3" hidden><p>In the week from 26 November to 3 December I started 897 Claude Code sessions and 30 Codex sessions. Codex called its image tool 261 times in 57 sessions, and 466 image files sit in its folder, while Claude Code's documentation lists no image generation. In Codex a turn with an image uses up the allowance about 3-5 times faster, so it pays to keep that work in one place.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
       </li>
       <li id="habit-2">
         <div class="what">
           <h3 class="t">Keep one rules file and let the other import it</h3>
           <p class="r">Keep your rules in one file, for example AGENTS.md, and let CLAUDE.md pull it in with an import line. Check the size now and then, because Codex stops reading rules files after 32 KiB in total.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>My two files are 86 and 85 lines and differ in only 4 places, and I keep them in step by hand. AGENTS.md has 30,076 of the 32,768 bytes that Codex reads (91.8 %) and grew by 3.5 KB in five days.</p><p>Claude Code reads AGENTS.md on its own only when there is no CLAUDE.md, which is why the import line is needed. I have not set up the import myself yet.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-4" hidden><p>My two files are 86 and 85 lines and differ in only 4 places, and I keep them in step by hand. AGENTS.md has 30,076 of the 32,768 bytes that Codex reads (91.8 %) and grew by 3.5 KB in five days.</p><p>Claude Code reads AGENTS.md on its own only when there is no CLAUDE.md, which is why the import line is needed. I have not set up the import myself yet.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
       </li>
       <li id="habit-3">
         <div class="what">
           <h3 class="t">Write down which rules only a hook enforces</h3>
           <p class="r">List the rules that depend on a hook, so you know that the other agent sees only text for them.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>A hook is a small script that runs at a fixed moment, for example before every shell command, and it enforces a rule even when the agent forgets it. Claude Code runs 34 hook entries for me, Codex runs 1, so the rest of my 86 Codex rules is text that the agent may forget.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-5">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-5" hidden><p>A hook is a small script that runs at a fixed moment, for example before every shell command, and it enforces a rule even when the agent forgets it. Claude Code runs 34 hook entries for me, Codex runs 1, so the rest of my 86 Codex rules is text that the agent may forget.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
       </li>
       <li id="habit-4">
         <div class="what">
           <h3 class="t">Compare the cost per finished task, not per subscription</h3>
           <p class="r">Run the same task in both agents and note what it used up, with image turns counted separately.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>The two limits are counted in different units: Claude Code in percent of a time window, Codex in a range of messages per 5 hours for each model plus credits. In 101 of my Claude Code sessions I mention Codex, for example when I reached its limit.</p><p>I have no measured cost per task for either agent, so I cannot say which is cheaper.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-6" hidden><p>The two limits are counted in different units: Claude Code in percent of a time window, Codex in a range of messages per 5 hours for each model plus credits. In 101 of my Claude Code sessions I mention Codex, for example when I reached its limit.</p><p>I have no measured cost per task for either agent, so I cannot say which is cheaper.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
       </li>
     </ol>
 
@@ -515,8 +523,7 @@ html { scroll-behavior: smooth; }
         <li><a href="/case-files/keep-many-sessions-stable/">Case #004: The Sign of the Many</a><span class="cs">8 Rules to keep parallel Agent Sessions stable</span></li>
         <li><a href="/case-files/the-adventure-of-the-empty-context/">Case #005: The Adventure of the Empty Context</a><span class="cs">2 Rules to hand off to a fresh chat before the context gets long</span></li>
         <li><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009: The Adventure of Silver Blaze</a><span class="cs">4 Rules + 3 Habits to keep an agent from stopping too early</span></li>
-        <li><a href="/case-files/stop-correcting-your-agent-twice/">Case #010: The Second Time</a><span class="cs">4 Rules + 3 Habits to stop correcting your agent twice</span></li>
-        <li><a href="/case-files/keep-your-rules-file-short/">Case #011: The Long File</a><span class="cs">4 Rules + 3 Habits to keep your rules file short</span></li>
+        <li><a href="/case-files/write-corrections-down-once/">Case #010: The Adventure of the Second Stain</a><span class="cs">7 Rules + 5 Habits to write each correction down once and keep your rules file short</span></li>
       </ul>
     </nav>
   </main><!--cb:aside:start-->
@@ -554,10 +561,10 @@ html { scroll-behavior: smooth; }
             <p class="kit-crews">On this job: 2 Cleaners</p>
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cleanup-crew"><span class="km-name">/cleanup-crew</span><span class="crew-pill">6 skills in 1</span></button></li><li><button type="button" class="kit-member" data-skill="sweep"><span class="km-name">/sweep</span></button></li></ul>
           </div><div class="kit-panel" id="kit-3d" hidden>
-            <div class="kit-top"><p class="kit-when">Making 3D models usable: cut a generated model into parts that move, bake it into pixel sprites for a 2D game, and check the result before you spend more on it.</p>
-            <a class="download pack-dl" href="/agent-skills/kit-3d.zip" download="kit-3d.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 3</span></a></div>
-            <p class="kit-crews">On this job: 2 Fixers, 1 Detective</p>
-            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="chop-shop"><span class="km-name">/chop-shop</span></button></li><li><button type="button" class="kit-member" data-skill="sprite-shop"><span class="km-name">/sprite-shop</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
+            <div class="kit-top"><p class="kit-when">Making 3D models usable: build a batch of game props from one word, cut a generated model into parts that move, bake it into pixel sprites for a 2D game, and check the result before you spend more on it.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-3d.zip" download="kit-3d.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 4</span></a></div>
+            <p class="kit-crews">On this job: 3 Fixers, 1 Detective</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="chop-shop"><span class="km-name">/chop-shop</span></button></li><li><button type="button" class="kit-member" data-skill="sprite-shop"><span class="km-name">/sprite-shop</span></button></li><li><button type="button" class="kit-member" data-skill="kiln"><span class="km-name">/kiln</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
           </div>
           </div>
           </div>
@@ -608,15 +615,9 @@ html { scroll-behavior: smooth; }
               </a>
             </li>
             <li>
-              <a class="skill-head case-link" href="/case-files/stop-correcting-your-agent-twice/">
-                <h4><span class="case-no">Case #010</span> The Second Time</h4>
-                <span class="skill-sum">4 Rules + 3 Habits to <b>stop correcting</b> your agent twice</span>
-              </a>
-            </li>
-            <li>
-              <a class="skill-head case-link" href="/case-files/keep-your-rules-file-short/">
-                <h4><span class="case-no">Case #011</span> The Long File</h4>
-                <span class="skill-sum">4 Rules + 3 Habits to keep your rules file <b>short</b></span>
+              <a class="skill-head case-link" href="/case-files/write-corrections-down-once/">
+                <h4><span class="case-no">Case #010</span> The Adventure of the Second Stain</h4>
+                <span class="skill-sum">7 Rules + 5 Habits to <b>write each correction down once</b> and keep your rules file short</span>
               </a>
             </li>
           </ul></div>
@@ -764,6 +765,39 @@ html { scroll-behavior: smooth; }
     a.onfinish = done;
     setTimeout(done, MS + 120, a);
     a.oncancel = function () { if (d._anim === a) done(); };
+  });
+})();
+</script>
+<script>/* Why blocks start collapsed: one opens at a time, height glides 250 ms ease, content fades in, reduced motion switches it off. */
+(function () {
+  var all = Array.prototype.slice.call(document.querySelectorAll(".rules .why"));
+  function toggle(w, open) {
+    var b = w.querySelector(".lab"), body = w.querySelector(".why-body");
+    if ((b.getAttribute("aria-expanded") === "true") === open) return;
+    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (w._glide) { var old = w._glide; w._glide = null; old.cancel(); }
+    var from = w.offsetHeight;
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+    w.classList.toggle("is-closing", !open);
+    body.hidden = !open;
+    var to = w.offsetHeight;
+    if (!open) body.hidden = false;
+    if (calm || !w.animate || from === to) { body.hidden = !open; w.classList.remove("is-closing"); return; }
+    w.style.overflow = "hidden";
+    var a = w._glide = w.animate({ height: [from + "px", to + "px"] }, { duration: 250, easing: "ease" });
+    function end() {
+      if (w._glide !== a) return;
+      w._glide = null; w.style.overflow = ""; w.classList.remove("is-closing"); body.hidden = !open;
+    }
+    a.onfinish = a.oncancel = end;
+    setTimeout(function () { if (w._glide === a) a.cancel(); }, 380); /* a background tab may not tick animations */
+  }
+  all.forEach(function (w) {
+    w.querySelector(".lab").addEventListener("click", function () {
+      var open = this.getAttribute("aria-expanded") !== "true";
+      if (open) all.forEach(function (o) { if (o !== w) toggle(o, false); });
+      toggle(w, open);
+    });
   });
 })();
 </script>
