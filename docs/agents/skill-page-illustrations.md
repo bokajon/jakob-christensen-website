@@ -31,4 +31,4 @@ Taken from the approved /lanes image. Every explanatory image uses the same shap
 - The canvas is 3:1 at 2172 x 724 pixels like the reference, with the same margins.
 - A process too big for one image becomes two images, each readable at the width of the skill page.
 
-Approved images are kept in `docs/agents/skill-image-refs/`. They are the style references for new images: a new image is painted against the newest ones there, and an image enters the folder only after Jakob approved it.
+Approved images are kept in `docs/agents/skill-image-refs/` and listed in `approved.txt`, one file name per line. Only the listed files are the style references for new images, at most the last 3 lines. An image enters the list only after Jakob approved it. The old `lanes-workflow.png` stays in the folder unused.

@@ -1,17 +1,17 @@
 ---
 name: skill-image
-description: Makes the explanatory process image for one skill page - plans it from the skill text, has Codex CLI paint it in the approved style, checks it against the plan, files every attempt, places the best one on the page and builds a comparison page. Use with /skill-image <skill name>, for example /skill-image fresh. Private to this website repo.
-argument-hint: <skill name>
+description: Makes the explanatory process image for one skill page - plans it from the skill text, has Codex CLI paint variants in rounds, lets a blind subagent check them, files every variant, places a faultless one on the page and builds a comparison page. Use with /skill-image <skill name> [variants], for example /skill-image fresh 5. Private to this website repo.
+argument-hint: <skill name> [variants per round, default 3]
 disable-model-invocation: true
 ---
 
 # skill-image
 
-Makes `workflow_vN.png` for one skill page. Codex paints, never Claude: no SVG, no HTML render, no hand-drawn path. Claude plans, drives Codex CLI, checks and files.
+Makes `workflow_rN_vM.png` for one skill page: round N, variant M. Codex paints, never Claude: no SVG, no HTML render, no hand-drawn path. Claude plans, drives Codex CLI, lets a blind checker read the images and files the result.
 
-Style and visual grammar live only in [`docs/agents/skill-page-illustrations.md`](../../../docs/agents/skill-page-illustrations.md). Read it first and open the newest approved references in `docs/agents/skill-image-refs/`. This skill copies none of it. The fixed text that goes to Codex is [`style-prompt.md`](style-prompt.md).
+Style and visual grammar live only in [`docs/agents/skill-page-illustrations.md`](../../../docs/agents/skill-page-illustrations.md). Read it first and open the approved references listed in `docs/agents/skill-image-refs/approved.txt`. This skill copies none of it. The fixed text that goes to Codex is [`style-prompt.md`](style-prompt.md).
 
-`<name>` = the argument. No argument: stop and ask for one skill name. Work in your own worktree of this repo, never in the main checkout. Variables: `W` = `temp/skill-image/<name>` (create it), `SKILLPNG` = `public/skills/<name>`.
+Arguments: `<name> [K]`. `<name>` = the skill, no name: stop and ask. `K` = variants per round, default 3. Cost: each round spends Codex credits for every variant plus one subagent run, at most 3 rounds. Work in your own worktree of this repo, never in the main checkout. Variables: `W` = `temp/skill-image/<name>` (create it), `SKILLPNG` = `public/skills/<name>`.
 
 ## Steps
 
@@ -29,25 +29,22 @@ Style and visual grammar live only in [`docs/agents/skill-page-illustrations.md`
 
 3. **Check the plan.** Go through the plan line by line against the skill text. For each node, arrow, decision and return path find the sentence in the skill that justifies it, and for each skill step that matters find its node. Fix the plan until every line has its source and no important step is missing. Write the result as a `Checked` section at the end of the plan (line, source quote, ok). Paint only after this section has no open line.
 
-4. **Prompt and paint.**
-   - Version `N` = the next free number of `SKILLPNG/workflow_vN.png`.
-   - Build `W/prompt_vN.md`: the text of `style-prompt.md`, then a line `Save the PNG at: <W>\attempt_vN.png`, then the `plan.md` sections `Canvas` to `Labels` (not `Caption`, not `Checked`). On a retry add a `Correction:` paragraph that names each fault of the last attempt.
-   - References: the at most 3 newest files of `docs/agents/skill-image-refs/` (newest by modified time).
-   - Run Codex through the kiln runner, in PowerShell, one call, foreground (plan 3 to 5 minutes):
-     `& 'C:\Users\fhs30332\.claude\skills\kiln\scripts\codex_run.ps1' -Prompt <W>\prompt_vN.md -OutDir <W> -Expect <W>\attempt_vN.png -Style '<ref1>','<ref2>'`
-     Pass the refs as separate quoted strings, not as one comma string through `-File`. The runner starts `codex exec -m <model> -s workspace-write -C <W> -i <ref> ... --skip-git-repo-check -` with the prompt on stdin. Exit 0 = PNG exists. Exit 2 = Codex ended without a PNG, read its log in `W`. Exit 5 = no Codex found, stop and report. Exit 3 or 4: report.
+4. **Paint a round.** Round `R` = the next free number (look at `SKILLPNG/workflow_rR_v*.png`).
+   - Build one prompt per variant, `W/prompt_rR_vM.md`: the text of `style-prompt.md`, a line `Save the PNG at: <W>\rR_vM.png`, then the `plan.md` sections `Canvas` to `Labels` (not `Caption`, not `Checked`). From round 2 add a `Correction:` paragraph with the notes of step 6.
+   - References: the at most 3 last lines of `docs/agents/skill-image-refs/approved.txt` (files in that folder). Never scan the folder.
+   - Paint the `K` variants through the kiln runner, in PowerShell, one call per variant, all started with `-NoWait`:
+     `& 'C:\Users\fhs30332\.claude\skills\kiln\scripts\codex_run.ps1' -Prompt <W>\prompt_rR_vM.md -OutDir <W> -Expect <W>\rR_vM.png -Style '<ref1>','<ref2>' -NoWait`
+     Then poll with `Test-Path` and `Get-Process -Id <pid>` until each PNG exists or its process ended (plan 3 to 5 minutes). Pass the refs as separate quoted strings, not one comma string through `-File`. The runner starts `codex exec -m <model> -s workspace-write -C <W> -i <ref> ... --skip-git-repo-check -` with the prompt on stdin. A variant without a PNG: read its log in `W`. No Codex found: stop and report.
+   - Copy every variant to `SKILLPNG/workflow_rR_vM.png`, never onto an existing file.
 
-5. **Check the image.** Open `attempt_vN.png` and read it yourself, at full size and at the width the page shows it. Compare with the plan:
-   - every label as painted against `Labels` (spelling, uppercase, legible),
-   - every arrow and its direction, every outcome word and every return path against `Arrows`, `Decisions` and `Return paths`,
-   - nothing extra: no people, no extra words or colours,
-   - palette, canvas size and margins against the references.
-   Write the verdict as a table in `W/check_vN.md`. Any fault: run step 4 again with a `Correction:` note, at most 3 attempts in all. After the third, stop painting and report every open fault.
+5. **Blind check.** Start one fresh subagent with the Agent tool, model Sonnet. Its brief is [`blind-check-brief.md`](blind-check-brief.md) with the two blanks filled: the path of the skill's SKILL.md and the paths of this round's variants. Nothing else goes in: never the plan, never the painter's prompt, never an earlier round. Save its answer as `W/blind_rR.md`.
 
-6. **File.** Copy each attempt, also the faulty ones, to `SKILLPNG/workflow_vN.png` with the `_vN` of its number, never onto an existing file. Place the best attempt on the page `tools/skill-pages/<name>.html` with the figure pattern of `tools/skill-pages/lanes.html` (class `shot`, `width="2172" height="724"`, `loading="lazy"`, a plain alt text that describes the process, `<figcaption>` = the plan's caption), after the bold first paragraph and one line of context. The lightbox comes with the page build. Run `node tools/build_skill_pages.mjs`. A faulty best attempt is not placed as correct: say in the report which faults remain.
+6. **Compare with the plan.** Read each description of the checker against `plan.md`. Every missing or wrong node, arrow, outcome word, return path or label is a fault of that variant. Also check what the checker cannot know: style, canvas and palette against the references. Write `W/check_rR.md` (variant, faults, the checker's two rankings). Turn the faults of the top-ranked variant into concrete correction notes, for example "draw the FAIL arrow from FULL CHECK back to FIX BRANCH".
 
-7. **Compare.** TinkerLodge shows no website pages by itself. A comparison goes in as one self-contained HTML page (images as `data:` URIs, inline style, a `<title>`) that `/tl` files as a `vorschlag`. Build `W/compare.html`: the new attempts on top, every existing skill image under `public/skills/*/` (`*.png`, `*.webp`) below, each with its skill name, all on the dark page background. Then file it with the `tl` skill (`D:\NiagaraUI\.claude\skills\tl\SKILL.md`) and name the room link in the report.
+7. **Stop or go on.** Stop when the top-ranked variant has no correctness error, or after round 3. Otherwise go to step 4 with the notes.
 
-8. **Ship.** Follow `CLAUDE.md` section "Integrate" (commit named files, run every listed check, merge `--ff-only`, remove the worktree) and section "Deploy" (`public/` changed, so deploy after a green check). Report in German, short: first sentence is the result, then the image links, the faults still open, the attempts used.
+8. **Place and compare.** Only a variant without open fault goes on the page `tools/skill-pages/<name>.html`, with the figure pattern of `tools/skill-pages/lanes.html` (class `shot`, `width="2172" height="724"`, `loading="lazy"`, a plain alt text, `<figcaption>` = the plan's caption), after the bold first paragraph and one line of context, then `node tools/build_skill_pages.mjs`. With faults left, place nothing as correct. Build `W/compare.html` for TinkerLodge: the winners, their remaining faults and the rankings on top, every existing skill image under `public/skills/*/` (`*.png`, `*.webp`) below, each with its skill name. It is one self-contained page (images as `data:` URIs, inline style, a `<title>`), filed with the `tl` skill (`D:\NiagaraUI\.claude\skills\tl\SKILL.md`) as a `vorschlag`. TinkerLodge does not show website pages by itself.
 
-9. **Approval.** Only after Jakob approves an image, copy it to `docs/agents/skill-image-refs/<name>-workflow.png` (never onto an existing file) and commit it. An unapproved image never becomes a reference.
+9. **Ship.** Follow `CLAUDE.md` section "Integrate" (commit named files, run every listed check, merge `--ff-only`, remove the worktree) and section "Deploy" (`public/` changed, so deploy after a green check). Report in German, short: first sentence is the result, then the image links, the faults still open, rounds used.
+
+10. **Approval.** Only after Jakob approves an image, copy it to `docs/agents/skill-image-refs/<name>-workflow.png` (never onto an existing file), append that file name as a new last line to `approved.txt` and commit both. An unapproved image never becomes a reference.
