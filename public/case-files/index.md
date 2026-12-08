@@ -59,6 +59,7 @@ For these cases a script of mine produced a number that the case quotes, and it 
 
 - [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/#run-on-your-logs): measure-session-time.mjs: agent time, your reply time and command times
 - [Case #003](https://jakobchristensen.com/case-files/finish-sessions-cleanly/#run-on-your-logs): count-loose-ends.mjs: extra worktrees, unmerged branches and commits on no remote
+- [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/#run-on-your-logs): count-rule-file-edits.mjs: how often an agent edited your rules file, and on which days
 
 ## How this page was compiled
 

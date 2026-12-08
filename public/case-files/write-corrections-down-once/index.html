@@ -163,6 +163,7 @@
     .box h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
     .box p, .box ul { max-width: none; margin: .5rem 0 0; }
     .box ul { padding-left: 1.2rem; } .box li + li { margin-top: .4rem; }
+    .box .btn.copy { font-size: .875rem; padding: .35rem .7rem; color: var(--accent); margin: .5rem 0 0; }
     .box pre { white-space: pre-wrap; margin: .75rem 0 .25rem; font-size: .875rem; background: var(--bg); }
     .box .fine { margin: .5rem 0 0; }
     .changelog { margin: 3rem 0 0; font-size: .875rem; color: var(--muted); max-width: none; }
@@ -548,6 +549,14 @@ html { scroll-behavior: smooth; }
       <p>After the first version of this page I tested eleven more questions about why the file grows and whether it matters. The file grew in all nine of its parts, its rule lines got longer, and the fourth trim left the longest one untouched. Text that scripts add to each session grew by more than the first trim had saved. The plain rules (German "du", no dashes, the answer in the first sentence) held at every size up to 120 KB, but the red and orange marks at the start of lines dropped out of the answers with the 28 and 23.5 KB files, and where the marks line stands in the file seems to matter more than the length. The questions, the answers and the tables are in the chapter below.</p>
     </section>
 
+    <section class="box" id="run-on-your-logs">
+      <h2>Run it on your own logs</h2>
+      <p>The script <a href="count-rule-file-edits.mjs" style="white-space:nowrap">count-rule-file-edits.mjs</a> counts how often an agent wrote or edited one file in your own Claude Code session files, for example your global rules file, and on which days. It counts every Edit, MultiEdit and Write call on that file once, and it only reads and changes nothing. Edits you made by hand or with a script are not seen, and neither are sessions whose files are already deleted. Give it the path of the file, and start it with Node 18 or later:</p>
+<pre id="run-edits"><code>node count-rule-file-edits.mjs &lt;path to your rules file&gt;</code></pre>
+      <button class="btn copy" type="button" data-copy="run-edits">Copy the command</button>
+      <p>It prints the total, the number of session files, the first and last day and a count per month. Add <code>--until 2026-12-07</code> to stop at the end of a day, and <code>--list</code> for one line per edit. The count shows how often the file was touched, not how much each edit added, so read it next to the size of the file.</p>
+    </section>
+
     <p class="more">The details</p>
 
     <details id="more-measures">
@@ -644,7 +653,7 @@ html { scroll-behavior: smooth; }
           <tr><td>Rule lines in the global file</td><td>52 on 2 December, 55 on 7 December, before the fourth trim</td><td>counted in the saved copies</td></tr>
           <tr><td>Detail file</td><td>98 KB on 3 December, 125 KB before and 127 KB after the fourth trim on 7 December</td><td>saved copy and the file itself</td></tr>
           <tr><td>Website rules file</td><td>0.5 KB on 23 November, 14.1 KB on 7 December, 43 changes</td><td>version history</td></tr>
-          <tr><td>Edits to the global file found in transcripts</td><td>85 edits in 51 transcripts, all 85 with a date</td><td>scan of the transcripts</td></tr>
+          <tr><td>Edits to the global file found in transcripts</td><td>85 edits in 51 transcripts, all 85 with a date, up to 20:16 UTC on 7 December. Counted to the end of 7 December the script finds 90 in 53</td><td>scan of the transcripts, and the script <a href="count-rule-file-edits.mjs">count-rule-file-edits.mjs</a> with <code>--until 2026-12-07T20:16:21Z</code></td></tr>
           <tr><td>Marks retest</td><td>160 runs: 20 tasks, 4 file versions, 2 runs each</td><td>claude -p, script count of answers with a line starting with the mark</td></tr>
           <tr><td>Real sessions</td><td>46,439 answers from 22 October to 7 December, 4,124 transcripts</td><td>scan of the transcripts, recount of one day with a second script, 20 answers checked by hand for the language</td></tr>
           <tr><td>Size series</td><td>80 runs at 8.3, 30.4, 60.0 and 120.7 KB, plus 16 replacement runs and 80 marks runs</td><td>claude -p, scripts and a blind second model</td></tr>
@@ -656,7 +665,7 @@ html { scroll-behavior: smooth; }
       <p>My rules file said that I gave the line-break correction more than five separate times, and the copy of my messages showed three, so I trusted the copy. That was wrong. The copy had left out every message that the app had put a notice in front of, which was 15.5% of all my messages. After I recovered them from the session logs the line-break count is six, and the link count went from five to eight. A count is only as good as the tool that makes it, so test the tool against a second source before you trust the number.</p>
 
       <h3>Counting trap: the edits are dated, but they are not a curve</h3>
-      <p>I scanned the transcripts for every write and edit of the global file and found 85, and all of them carry a date. Adding up the edits still gives only a total of what each edit added, because the trims are whole-file writes without a size I could read, so the figure uses the saved copies and the whole-file writes. The first scan read 2,941 transcripts and the later scan of hook texts 3,437, and I did not trace the difference.</p>
+      <p>I scanned the transcripts for every write and edit of the global file and found 85, and all of them carry a date. The script <a href="count-rule-file-edits.mjs">count-rule-file-edits.mjs</a> counts every Edit, MultiEdit and Write call on the file once per call, and it gives the same 85 in 51 transcripts when it stops at 20:16 UTC on 7 December. My first scan did not keep its time, so I found that moment by trying, and I cannot show that it was the moment of the first scan. The edits that came after it (5 more by the end of 7 December, 90 in 53 transcripts) are not in the 85, and the labels and sums on this page use the 85. Adding up the edits still gives only a total of what each edit added, because the trims are whole-file writes without a size I could read, so the figure uses the saved copies and the whole-file writes. The first scan read 2,941 transcripts and the later scan of hook texts 3,437, and I did not trace the difference.</p>
 
       <h3>Method and limitations</h3>
       <ul>
@@ -895,6 +904,14 @@ html { scroll-behavior: smooth; }
         });
       }
       noOrphans();
+      Array.prototype.forEach.call(document.querySelectorAll("button[data-copy]"), function (b) {
+        var old = b.textContent, timer;
+        b.addEventListener("click", function () {
+          var t = document.getElementById(b.getAttribute("data-copy")).textContent;
+          function show(s) { b.textContent = s; clearTimeout(timer); timer = setTimeout(function () { b.textContent = old; }, 1500); }
+          (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { show("Copied"); }, function () { show("Select and copy the text above"); });
+        });
+      });
       function rulesText() { return "# Rules for writing corrections down once and keeping a rules file short\n\n" + list("orders") + "\n"; }
       var d = document.getElementById("dlrules");
       document.getElementById("readrules").addEventListener("click", function (e) {

@@ -3,7 +3,7 @@
 // one-word forms), typed after the agent had really ended its turn.
 //
 // Usage:  node count-wakeups.mjs [--from 2026-10-31] [--to 2026-12-07] [--dir <projects folder>]
-// Reads ~/.claude/projects/*/*.jsonl, read-only. No dependencies. Prints a count per week.
+// Reads the session files in the projects folder of Claude Code in your home folder, read-only. No dependencies. Prints a count per week.
 //
 // What does NOT count:
 //   - a message sent while the agent was still working (the file marks the
@@ -16,6 +16,7 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import readline from 'node:readline'
 
 const args = process.argv.slice(2)
 const arg = (name, fallback) => {
@@ -60,23 +61,27 @@ const dropped = { queued: 0, tooFast: 0, restart: 0, weekPause: 0 }
 const seen = new Set()
 
 for (const file of files) {
-  let recs
-  try {
-    recs = fs.readFileSync(file, 'utf8').split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l))
-  } catch {
-    continue
-  }
+  // Read line by line. A session file can be several hundred MB, and reading one whole
+  // file into a string fails or exhausts memory, so only the current line is held.
   const enq = new Map()
-  for (const d of recs) {
+  let prev = null
+  const rl = readline.createInterface({ input: fs.createReadStream(file, { encoding: 'utf8' }), crlfDelay: Infinity })
+  for await (const line of rl) {
+    if (!line.trim()) continue
+    let d
+    try { d = JSON.parse(line) } catch { continue }
+    // a queued copy is written before the message it belongs to, so one pass is enough
     if (d.type === 'queue-operation' && d.operation === 'enqueue' && typeof d.content === 'string' && !d.content.startsWith('<')) {
       const k = d.content.trim()
       if (!enq.has(k)) enq.set(k, [])
       enq.get(k).push(d.timestamp || '')
+      continue
     }
-  }
-  let prev = null
-  for (const d of recs) {
-    if (d.type === 'assistant') { prev = d; continue }
+    if (d.type === 'assistant') {
+      // keep only what the checks below need, not the whole record
+      prev = { timestamp: d.timestamp, message: { stop_reason: d.message && d.message.stop_reason, content: d.message && d.message.content } }
+      continue
+    }
     if (d.type !== 'user' || d.isMeta || d.isSidechain) continue
     let s = textOf(d.message && d.message.content)
     if (s === null || s === undefined) continue

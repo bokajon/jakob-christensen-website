@@ -2,7 +2,7 @@
 // last agent turn left a task list with unfinished steps and that you never answered.
 //
 // Usage:  node count-silent-stops.mjs [--from 2026-10-31] [--to 2026-12-07] [--dir <projects folder>] [--list]
-// Reads ~/.claude/projects/*/*.jsonl line by line, read-only. No dependencies.
+// Reads the session files in the projects folder of Claude Code in your home folder line by line, read-only. No dependencies.
 // Prints the counts, and with --list one line per hit (file id, date, open steps) for a hand check.
 //
 // A session is in the window when its first message falls in the dates and it holds at
