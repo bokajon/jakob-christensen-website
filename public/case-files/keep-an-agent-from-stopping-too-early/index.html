@@ -149,7 +149,15 @@
     .rules > li { scroll-margin-top: 1rem; }
     .rules .why { grid-column: 2; margin: .9rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--learn); font-size: .875rem; color: var(--muted); }
     .rules .why p { margin: 0; }
-    .rules .why .lab { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--learn); margin-bottom: .2rem; }
+    .rules .why .lab { display: flex; align-items: baseline; gap: .5rem; width: 100%; margin: 0; padding: 0; border: 0; background: none; font: inherit; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-align: left; color: var(--learn); cursor: var(--cursor-pointer, pointer); }
+    .rules .why .lab::after { content: ""; flex: none; width: .4rem; height: .4rem; margin-left: auto; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.15rem) rotate(45deg); transition: transform 250ms ease; }
+    .rules .why .lab[aria-expanded="true"]::after { transform: translateY(.05rem) rotate(-135deg); }
+    .rules .why .lab[aria-expanded="true"] { margin-bottom: .2rem; }
+    .rules .why .lab:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+    .rules .why .why-body:not([hidden]) { animation: why-in 250ms ease; }
+    .rules .why.is-closing .why-body { animation: none; }
+    @keyframes why-in { from { opacity: 0; transform: translateY(-4px); } }
+    @media (prefers-reduced-motion: reduce) { .rules .why .why-body, .rules .why .lab::after { animation: none; transition: none; } }
     .rules .why .eff { margin-top: .5rem; font-size: .8125rem; color: var(--learn); }
     .box { margin: 2.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
     .box h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
@@ -350,7 +358,7 @@ html { scroll-behavior: smooth; }
     <p class="lede">An agent that stops too early costs me more than a slow one, because I find out only when I look at the screen again. In about five weeks I had to wake an <span class="term" data-term="agent">agent</span> 135 times after it had really ended its turn: 84 times with a bare one-word "continue", 36 times with a short order like "done, continue", and 15 times with a longer message asking why it had stopped. Between the end of its turn and my message the agent sat finished and waiting for 86 hours in total, 48 of them outside three overnight gaps. I read what the agent had written before each of those 135 messages and sorted them by reason.</p>
     <p class="formula"><span class="label">Rule of thumb</span>An agent stops only when the job is done or only I can decide.<small>Everything else is a reason to keep working, and a stop that waits for a result is the most common one.</small></p>
 
-    <nav class="glance" aria-label="The agent rules at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Never end your turn while something you started is still running</a></li><li><a href="#rule-2">At the start of a job with several parts, write the parts into a checklist file and tick them off</a></li><li><a href="#rule-3">Do the routine next step instead of offering it</a></li><li><a href="#rule-4">End with the result and name what is still open and why</a></li></ol></nav>
+    <nav class="glance" aria-label="The agent rules and habits at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Never end your turn while something you started is still running</a></li><li><a href="#rule-2">At the start of a job with several parts, write the parts into a checklist file and tick them off</a></li><li><a href="#rule-3">Do the routine next step instead of offering it</a></li><li><a href="#rule-4">End with the result and name what is still open and why</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Mark the stops you want</a></li><li><a href="#habit-2">Use a stop hook as a safety net, not as the cure</a></li><li><a href="#habit-3">Count your own wake-up messages once a week</a></li></ol></nav>
 
     <figure class="figbox">
       <p class="figt">Why the agent stopped, the 135 times I had to wake it (31 October to 7 December)</p>
@@ -401,7 +409,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Never end your turn while something you started is still running</h3>
           <p class="r">Wait for the result with short checks or with a watcher that wakes you, and report only after you have read the result.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Of the 104 times I had to wake an agent that had stopped without a plan and without waiting for me, 43 were stops while it waited for a result, mostly an integration into the main branch. In the log of my stop hook, 163 of 301 stops in one week (54 %) had a background run still going.</p><p>The agent had nothing that woke it, so the job sat idle for a median of 10 minutes before I noticed, and in 8 of those 43 cases for more than 30 minutes.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-1" hidden><p>Of the 104 times I had to wake an agent that had stopped without a plan and without waiting for me, 43 were stops while it waited for a result, mostly an integration into the main branch. In the log of my stop hook, 163 of 301 stops in one week (54 %) had a background run still going.</p><p>The agent had nothing that woke it, so the job sat idle for a median of 10 minutes before I noticed, and in 8 of those 43 cases for more than 30 minutes.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
       </li>
       <li id="rule-2">
         <div class="what">
@@ -409,7 +417,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">At the start of a job with several parts, write the parts into a checklist file and tick them off</h3>
           <p class="r">Finish only when every part is ticked, and read the list once more before you say you are done.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>In 203 of the 301 logged stops a checklist still had unticked items, and in 53 the agent's own plan had unfinished steps. I read 20 of those checklist stops picked at random: 16 named work that was really still open, and 4 carried a list that belonged to another session. A list in a file survives a long conversation, a plain intention does not, but it only helps while it belongs to the job at hand.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-2" hidden><p>In 203 of the 301 logged stops a checklist still had unticked items, and in 53 the agent's own plan had unfinished steps. I read 20 of those checklist stops picked at random: 16 named work that was really still open, and 4 carried a list that belonged to another session. A list in a file survives a long conversation, a plain intention does not, but it only helps while it belongs to the job at hand.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
       </li>
       <li id="rule-3">
         <div class="what">
@@ -417,7 +425,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Do the routine next step instead of offering it</h3>
           <p class="r">Ask only when the step is a matter of my taste, cannot be undone, or is not your work.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>21 of the 104 stops ended on a question or an offer, for example whether the agent should run the next check. When the step is routine, the question only made me type a message to say yes.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-3" hidden><p>21 of the 104 stops ended on a question or an offer, for example whether the agent should run the next check. When the step is routine, the question only made me type a message to say yes.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
       </li>
       <li id="rule-4">
         <div class="what">
@@ -425,7 +433,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">End with the result and name what is still open and why</h3>
           <p class="r">Do not stop on a report that lists parts you could still build.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>27 of the 104 stops ended on a report with parts left unbuilt. A report that sounds finished makes me believe the job is done, so I find the open part late.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-4" hidden><p>27 of the 104 stops ended on a report with parts left unbuilt. A report that sounds finished makes me believe the job is done, so I find the open part late.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
       </li>
     </ol>
 
@@ -441,21 +449,21 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Mark the stops you want</h3>
           <p class="r">Where you want a human gate, write the rule so that the agent says in plain words that it is waiting for you, for example "say continue".</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>20 of my 135 wake-ups were planned stops. Without a marker I could not tell a planned gate from a stop that cost me time, so I had to read each one to sort them.</p><p class="eff"><b>Only the problem measured.</b></p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-5">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-5" hidden><p>20 of my 135 wake-ups were planned stops. Without a marker I could not tell a planned gate from a stop that cost me time, so I had to read each one to sort them.</p><p class="eff"><b>Only the problem measured.</b></p></div></div>
       </li>
       <li id="habit-2">
         <div class="what">
           <h3 class="t">Use a stop hook as a safety net, not as the cure</h3>
           <p class="r">A hook that blocks the end of a turn while a checklist has open items catches the careless stops. Keep a cap on how often it may block, so that it cannot loop.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Even with my hook, 301 stops with open items got through in one week, and in 43 of them the hook had already used up its blocks. In the same week it blocked a stop 331 times, and afterwards the agent kept working 175 times and stopped again at once 156 times. It was closed for good only 43 times, which is 13 % of the blocks. It catches the careless stops, but it cannot decide whether the job is really done.</p><p class="eff"><b>Effect measured:</b> in the week of 1 to 7 December the hook blocked a stop 331 times, and the agent kept working 175 times (53 %), stopped again at once 156 times and was closed for good 43 times (13 %). There is no before and after for it (see How the numbers were measured).</p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why <span class="lab-r">· Effect measured</span></button><div class="why-body" id="why-6" hidden><p>Even with my hook, 301 stops with open items got through in one week, and in 43 of them the hook had already used up its blocks. In the same week it blocked a stop 331 times, and afterwards the agent kept working 175 times and stopped again at once 156 times. It was closed for good only 43 times, which is 13 % of the blocks. It catches the careless stops, but it cannot decide whether the job is really done.</p><p class="eff"><b>Effect measured:</b> in the week of 1 to 7 December the hook blocked a stop 331 times, and the agent kept working 175 times (53 %), stopped again at once 156 times and was closed for good 43 times (13 %). There is no before and after for it (see How the numbers were measured).</p></div></div>
       </li>
       <li id="habit-3">
         <div class="what">
           <h3 class="t">Count your own wake-up messages once a week</h3>
           <p class="r">Count only the ones you typed after the agent had really stopped, so you can see whether a new rule helps. The script <a href="count-wakeups.mjs" style="white-space:nowrap">count-wakeups.mjs</a> does this for Claude Code session files: run <code style="white-space:nowrap">node count-wakeups.mjs</code> and it prints the count per week.</p>
         </div>
-        <div class="why"><p class="lab">Why</p><p>Per 100 of my messages the count was 0.70 until 12 November, 2.79 from 13 to 15 November, 0.80 until the end of November and 2.08 in the first week of December. It followed how much parallel integration work I had, so I cannot say that the new rules lowered it.</p><p class="eff"><b>Only the problem measured.</b> The wake-ups per 100 messages moved with my parallel work, so a change cannot be put down to a rule.</p></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-7">Why <span class="lab-r">· Only the problem measured</span></button><div class="why-body" id="why-7" hidden><p>Per 100 of my messages the count was 0.70 until 12 November, 2.79 from 13 to 15 November, 0.80 until the end of November and 2.08 in the first week of December. It followed how much parallel integration work I had, so I cannot say that the new rules lowered it.</p><p class="eff"><b>Only the problem measured.</b> The wake-ups per 100 messages moved with my parallel work, so a change cannot be put down to a rule.</p></div></div>
       </li>
     </ol>
 
@@ -571,10 +579,10 @@ html { scroll-behavior: smooth; }
             <p class="kit-crews">On this job: 2 Cleaners</p>
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cleanup-crew"><span class="km-name">/cleanup-crew</span><span class="crew-pill">6 skills in 1</span></button></li><li><button type="button" class="kit-member" data-skill="sweep"><span class="km-name">/sweep</span></button></li></ul>
           </div><div class="kit-panel" id="kit-3d" hidden>
-            <div class="kit-top"><p class="kit-when">Making 3D models usable: cut a generated model into parts that move, bake it into pixel sprites for a 2D game, and check the result before you spend more on it.</p>
-            <a class="download pack-dl" href="/agent-skills/kit-3d.zip" download="kit-3d.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 3</span></a></div>
-            <p class="kit-crews">On this job: 2 Fixers, 1 Detective</p>
-            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="chop-shop"><span class="km-name">/chop-shop</span></button></li><li><button type="button" class="kit-member" data-skill="sprite-shop"><span class="km-name">/sprite-shop</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
+            <div class="kit-top"><p class="kit-when">Making 3D models usable: build a batch of game props from one word, cut a generated model into parts that move, bake it into pixel sprites for a 2D game, and check the result before you spend more on it.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-3d.zip" download="kit-3d.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 4</span></a></div>
+            <p class="kit-crews">On this job: 3 Fixers, 1 Detective</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="chop-shop"><span class="km-name">/chop-shop</span></button></li><li><button type="button" class="kit-member" data-skill="sprite-shop"><span class="km-name">/sprite-shop</span></button></li><li><button type="button" class="kit-member" data-skill="kiln"><span class="km-name">/kiln</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
           </div>
           </div>
           </div>
@@ -775,6 +783,39 @@ html { scroll-behavior: smooth; }
     a.onfinish = done;
     setTimeout(done, MS + 120, a);
     a.oncancel = function () { if (d._anim === a) done(); };
+  });
+})();
+</script>
+<script>/* Why blocks start collapsed: one opens at a time, height glides 250 ms ease, content fades in, reduced motion switches it off. */
+(function () {
+  var all = Array.prototype.slice.call(document.querySelectorAll(".rules .why"));
+  function toggle(w, open) {
+    var b = w.querySelector(".lab"), body = w.querySelector(".why-body");
+    if ((b.getAttribute("aria-expanded") === "true") === open) return;
+    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (w._glide) { var old = w._glide; w._glide = null; old.cancel(); }
+    var from = w.offsetHeight;
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+    w.classList.toggle("is-closing", !open);
+    body.hidden = !open;
+    var to = w.offsetHeight;
+    if (!open) body.hidden = false;
+    if (calm || !w.animate || from === to) { body.hidden = !open; w.classList.remove("is-closing"); return; }
+    w.style.overflow = "hidden";
+    var a = w._glide = w.animate({ height: [from + "px", to + "px"] }, { duration: 250, easing: "ease" });
+    function end() {
+      if (w._glide !== a) return;
+      w._glide = null; w.style.overflow = ""; w.classList.remove("is-closing"); body.hidden = !open;
+    }
+    a.onfinish = a.oncancel = end;
+    setTimeout(function () { if (w._glide === a) a.cancel(); }, 380); /* a background tab may not tick animations */
+  }
+  all.forEach(function (w) {
+    w.querySelector(".lab").addEventListener("click", function () {
+      var open = this.getAttribute("aria-expanded") !== "true";
+      if (open) all.forEach(function (o) { if (o !== w) toggle(o, false); });
+      toggle(w, open);
+    });
   });
 })();
 </script>
