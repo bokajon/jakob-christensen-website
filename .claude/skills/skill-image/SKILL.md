@@ -23,7 +23,7 @@ Style and visual grammar live only in [`docs/agents/skill-page-illustrations.md`
    - `Arrows`: in execution order, `id -> id | outcome word or none`. A fan-out or fan-in is one line per arrow.
    - `Decisions`: per decision circle, both outcomes with the word set on each arrow.
    - `Return paths`: every failure and retry path, from where to where.
-   - `Labels`: every text of the image in final wording, uppercase, at most 3 words per box (frame titles at most 4), no other text.
+   - `Labels`: every text of the image in final wording, uppercase, aim for 3 words per box, at most 5 (frame titles at most 5), no other text.
    - `Caption`: two plain sentences for the page, no semicolons, no dashes.
    Show only what the skill does. Skip a detail rather than imply a wrong process.
 

@@ -1,6 +1,6 @@
 # Skill page illustrations
 
-Use this guide when creating explanatory images for an individual skill page. The approved visual reference is `public/skills/lanes/workflow.png`. Open the actual image before designing; match its visual treatment rather than copying its subject or exact flow.
+Use this guide when creating explanatory images for an individual skill page. The approved visual reference is `public/skills/lanes/workflow-v2.png`. Open the actual image before designing; match its visual treatment rather than copying its subject or exact flow.
 
 ## Visual direction
 
@@ -27,7 +27,7 @@ Taken from the approved /lanes image. Every explanatory image uses the same shap
 - A circle is a check.
 - A large rounded frame is a place or a group. Its title sits above or inside its top edge.
 - A word on an arrow is the outcome of a decision (PASS, FAIL, CHANGED and the like). Every outcome of a check has its own arrow.
-- All labels are uppercase, at most 3 words per box. Frame titles stay short too.
+- All labels are uppercase. Aim for 3 words per box, at most 5. Frame titles are at most 5 words.
 - The canvas is 3:1 at 2172 x 724 pixels like the reference, with the same margins.
 - A process too big for one image becomes two images, each readable at the width of the skill page.
 
