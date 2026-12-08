@@ -9,7 +9,7 @@ import { inflateRawSync } from 'node:zlib';
 
 const root = join(import.meta.dirname, '..');
 const home = readFileSync(join(root, 'public', 'index.html'), 'utf8');
-const EXEMPT = { 'kiln': 'needs Blender, Codex and Tripo, a 3D Toolkit is not decided yet (Jakob, 2026-12-08)', 'cleanup-crew': 'is itself a bundle of the Cleaners', 'attic': 'inside /cleanup-crew, which Clear Desk lists (Jakob, 2026-12-07)', 'tidy-sessions': 'inside /cleanup-crew, which Clear Desk lists (Jakob, 2026-12-07)', 'tidy-worktrees': 'inside /cleanup-crew, which Clear Desk lists (Jakob, 2026-12-07)' };
+const EXEMPT = { 'cleanup-crew': 'is itself a bundle of the Cleaners', 'attic': 'inside /cleanup-crew, which Clear Desk lists (Jakob, 2026-12-07)', 'tidy-sessions': 'inside /cleanup-crew, which Clear Desk lists (Jakob, 2026-12-07)', 'tidy-worktrees': 'inside /cleanup-crew, which Clear Desk lists (Jakob, 2026-12-07)' };
 
 const cards = [...home.matchAll(/<details id="s-([a-z0-9-]+)">/g)].map((m) => m[1]);
 const kits = new Map();
