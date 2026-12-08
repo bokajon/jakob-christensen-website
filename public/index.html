@@ -266,6 +266,18 @@
       /* The negative margin keeps the pill out of the row height, so it centres on the text. */
       .skill-head .download { align-self: center; justify-self: start; margin-block: -0.5rem; }
     }
+    /* Hover-only icon button at the far right of a skill row that opens the skill's own page (Jakob, 2026-12-08). */
+    .skill-open { display: none; }
+    @media (min-width: 40rem) {
+      .skill-open { display: inline-flex; position: absolute; right: 0.65rem; top: 50%; translate: 0 -50%; align-items: center; justify-content: center; width: 1.9rem; height: 1.9rem; border: 1px solid transparent; background: var(--hover); border-radius: 999px; color: var(--muted); opacity: 0; pointer-events: none; transition: opacity 0.15s, color 0.15s, border-color 0.15s, background-color 0.15s; }
+      .skill-open svg { width: 1rem; height: 1rem; }
+      .skill-head:has(.skill-open) .skill-sum { padding-right: 2.4rem; }
+      .skill-head:hover .skill-open, .skill-head:focus-within .skill-open { opacity: 1; pointer-events: auto; }
+      .skill-open:hover, .skill-open:focus-visible { color: var(--accent); border-color: var(--accent); }
+      .skill-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .skill-open::after { content: attr(data-tip); position: absolute; right: 0; bottom: calc(100% + 0.35rem); padding: 0.3rem 0.55rem; border-radius: 0.4rem; border: 1px solid var(--border-strong); background: var(--surface); color: var(--fg); font-size: 0.77rem; line-height: 1.3; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.12s; }
+      .skill-open:hover::after, .skill-open:focus-visible::after { opacity: 1; }
+    }
     /* Case Files stand apart from the four skill groups: a little more air above, a stronger rule, and a wider title column for the long case titles. */
     .group.group-cases { margin-top: 0.3rem; }
     .group-cases .group-head { border-top: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
@@ -1874,5 +1886,24 @@
   }, true);
 })();
 </script><!--cb:js:end-->
+<script>
+(function () {
+  /* Adds the hover-only "open skill page" button to every skill row, taking the address from the row's own "Full page" link. */
+  var icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+  Array.prototype.forEach.call(document.querySelectorAll('.skills details'), function (d) {
+    var head = d.querySelector(':scope > summary.skill-head'), more = d.querySelector('.skill-more a');
+    if (!head || !more || head.querySelector('.skill-open')) return;
+    var name = (head.querySelector('h4').textContent || '').trim();
+    var a = document.createElement('a');
+    a.className = 'skill-open';
+    a.href = more.getAttribute('href');
+    var t = 'Open the page for ' + name;
+    a.setAttribute('aria-label', t);
+    a.setAttribute('data-tip', t);
+    a.innerHTML = icon;
+    head.appendChild(a);
+  });
+})();
+</script>
 </body>
 </html>
