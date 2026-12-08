@@ -77,6 +77,7 @@ const CASES = [
   { no: "003", title: "His Last Commit", slug: "finish-sessions-cleanly", sum: "6 Rules + 3 Habits to finish Agent Sessions cleanly", skills: ["strays", "am-i-done", "stamped", "tidy-worktrees", "lanes", "fresh", "tidy-sessions", "attic"] },
   { no: "004", title: "The Sign of the Many", slug: "keep-many-sessions-stable", sum: "8 Rules to keep parallel Agent Sessions stable", skills: ["lanes", "tidy-worktrees", "am-i-done"] },
   { no: "005", title: "The Adventure of the Empty Context", slug: "the-adventure-of-the-empty-context", sum: "2 Rules to hand off to a fresh chat before the context gets long", skills: ["fresh"] },
+{ no: "006", title: "The Adventure of the Two Consultants", slug: "choose-the-smaller-model-first", sum: "2 Rules + 2 Habits to choose between the bigger and the smaller model", skills: ["cheap-agents"] },
 { no: "008", title: "A Case of Identity", slug: "run-claude-code-and-codex-side-by-side", sum: "2 Rules + 4 Habits to run Claude Code and Codex side by side", skills: ["lanes", "cheap-agents"] },
 { no: "009", title: "The Adventure of Silver Blaze", slug: "keep-an-agent-from-stopping-too-early", sum: "4 Rules + 3 Habits to keep an agent from stopping too early", skills: ["am-i-done", "fresh", "strays"] },
 { no: "010", title: "The Adventure of the Second Stain", slug: "write-corrections-down-once", sum: "7 Rules + 5 Habits to write each correction down once and keep your rules file short", skills: ["now-and-then", "fresh", "nothing-lost"] },
