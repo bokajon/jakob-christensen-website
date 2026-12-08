@@ -85,7 +85,7 @@ Here are three statements about trimming a rules file, and what I found for each
 
 ## What else I measured
 
-After the first version of this page I tested ten more questions about why the file grows and whether it matters. Some of them found little, and I list those too. The table gives the answer to each in one sentence and links to the details. A count of a few runs is loose, so where it matters the text gives a 95 percent interval, the range of true rates that would still produce that count.
+After the first version of this page I tested eleven more questions about why the file grows and whether it matters. Some of them found little, and I list those too. The table gives the answer to each in one sentence and links to the details. A count of a few runs is loose, so where it matters the text gives a 95 percent interval, the range of true rates that would still produce that count.
 
 | Question | Result |
 | --- | --- |
@@ -96,9 +96,10 @@ After the first version of this page I tested ten more questions about why the f
 | [Are other people's rules files this big?](#other-peoples-rules-files) | Most are much smaller, with a median of 7.2 KB, and 16 of 171 are over 23.5 KB. |
 | [Does the position of a rule inside the long file matter?](#does-the-position-of-a-rule-inside-the-long-file-matter) | Not for one simple rule: 19 of 20, 20 of 20 and 18 of 18 at top, middle and bottom. |
 | [Does a long file make agents follow its rules less often?](#does-a-long-file-make-agents-follow-its-rules-less-often) | Not for five of the seven rules I checked. The red and orange marks dropped, on one task each, which is too few runs to be sure. |
-| [Is it the length or the wording that drops the marks?](#is-it-the-length-or-the-wording-that-drops-the-red-and-orange-marks) | The wording matters: with the old marks line in the 23.5 KB file the marks came back in 70 and 75 percent of the answers, against 15 and 30 with today's line. Today's line works too near the top of a file (see the last row). |
+| [Is it the length or the wording that drops the marks?](#is-it-the-length-or-the-wording-that-drops-the-red-and-orange-marks) | The wording matters: with the old marks line in the 23.5 KB file the marks came back in 70 and 75 percent of the answers, against 15 and 30 with today's line. Today's line works too near the top of a file (see the row on 120 KB). |
 | [Do marks and dashes in my real sessions move with the file size?](#do-the-marks-and-dashes-in-my-real-sessions-move-with-the-size-of-the-file) | The orange and red shares halve after the file grew past 29 KB, but the model, the hooks and the rules changed in the same weeks, so this is an association. |
-| [Does the size matter up to 120 KB?](#does-the-size-of-the-file-matter-from-8-kb-up-to-120-kb) | Not for the rules I checked, which held at 8.3, 30.4, 60.0 and 120.7 KB. Today's marks line also worked at all four sizes (70 to 100 percent), but only with the line near the top of the file, so its place in the file may matter. |
+| [Does the size matter up to 120 KB?](#does-the-size-of-the-file-matter-from-8-kb-up-to-120-kb) | Not for the rules I checked, which held at 8.3, 30.4, 60.0 and 120.7 KB. Today's marks line also worked at all four sizes (70 to 100 percent) when it stood near the top of the padded file, and the next question tests whether the place of the line matters. |
+| [Does the place of the marks line in the file matter?](#does-the-place-of-the-marks-line-in-the-file-matter) | Probably a little: with the line at the top the marks came in 50 to 61 percent of the answers against 35 at its real place, but the intervals overlap, so it is a hint and not a finding. |
 
 
 ### Which parts of the file grew
@@ -192,7 +193,20 @@ For that second run I took the same four sizes, but put today's marks line (the 
 | 60.1 KB | 10 of 10 (72-100 %) | 9 of 10 (60-98 %) | 25,688 |
 | 120.8 KB | 8 of 10 (49-94 %) | 8 of 10 (49-94 %) | 47,429 |
 
-With today's wording near the top, the red mark came in 33 of 40 answers and the orange one in 34 of 40, and I see no drop from 8.4 to 120.8 KB. That differs from the 23.5 and 28.0 KB files of the marks test, where the same wording got the marks in only 15 to 45 percent of the answers. So neither the wording nor the length explains the drop alone. What differs is where the line stands and what surrounds it: here it sits in the first paragraphs of a short prose file, in the real files it is one bullet among about 50 further down. I did not test the place of the line, so that is a guess and not a finding. The limits are the same as before, with ten tasks per mark and one run each, so each cell has a wide interval.
+With today's wording near the top, the red mark came in 33 of 40 answers and the orange one in 34 of 40, and I see no drop from 8.4 to 120.8 KB. That differs from the 23.5 and 28.0 KB files of the marks test, where the same wording got the marks in only 15 to 45 percent of the answers. So neither the wording nor the length explains the drop alone. What differs is where the line stands and what surrounds it, and the next section tests that. The limits are the same as before, with ten tasks per mark and one run each, so each cell has a wide interval.
+
+### Does the place of the marks line in the file matter?
+
+The size series left a puzzle: today's marks line worked at all sizes in the padded file, but not in my real 23.5 KB file. I tested four versions of the real file with the same twenty marks tasks, one run per task, which makes 80 runs. In the first the line stands where it really stands, as one list item under the section on how to talk to me. In the second I took it out of the list and put the same text as a plain paragraph at the very top, before the first heading. In the third it is the first item of the first list. The fourth is the 30.4 KB padded file from the size series, with the line in the first paragraphs, as a control. Two of the orange runs in the second version came back as a tool call and are not counted.
+
+| Where the marks line stands | Red mark | Orange mark | Both marks together |
+| --- | --- | --- | --- |
+| Real place, one list item among about 50 (23.5 KB) | 2 of 10 | 5 of 10 | 7 of 20 (18-57 %) |
+| Plain paragraph before the first heading (23.5 KB) | 6 of 10 | 5 of 8 | 11 of 18 (39-80 %) |
+| First item of the first list (23.5 KB) | 4 of 10 | 6 of 10 | 10 of 20 (30-70 %) |
+| Control: padded file, line in the first paragraphs (30.4 KB) | 7 of 10 | 8 of 10 | 15 of 20 (53-89 %) |
+
+The marks appeared in 35 percent of the answers with the line at its real place, in 50 to 61 percent when I moved it to the top and in 75 percent in the padded control. The direction fits a place effect, but the intervals overlap heavily (18 to 57 against 39 to 80 for the plain paragraph), so with this many runs I cannot call it a finding. What stands out is the control: the longest file, with the most text between the line and the end, kept the marks best. So the length does not hurt the marks, and a dense list of rules around the line may. I did not test that, and with one run per task and one model the result is a hint for the next test and not a rule for your file.
 
 ## How the numbers were measured
 
@@ -213,6 +227,7 @@ With today's wording near the top, the red mark came in 33 of 40 answers and the
 | Marks retest | 160 runs: 20 tasks, 4 file versions, 2 runs each | claude -p, script count of answers with a line starting with the mark |
 | Real sessions | 46,439 answers from 22 October to 7 December, 4,124 transcripts | scan of the transcripts, recount of one day with a second script, 20 answers checked by hand for the language |
 | Size series | 80 runs at 8.3, 30.4, 60.0 and 120.7 KB, plus 16 replacement runs and 80 marks runs | claude -p, scripts and a blind second model |
+| Place of the marks line | 80 runs: 4 versions, 20 tasks, 1 run each | claude -p, script count of answers with a line starting with the mark |
 
 ### Counting trap: the edits are dated, but they are not a curve
 
@@ -224,7 +239,7 @@ I scanned the transcripts for every write and edit of the global file and found 
 - The size before the first trim comes from the saved long form in the detail file. With its own heading and introduction that section is 29.0 KB, and the rule text alone, with its headings set back one level, is 28.8 KB (28,766 bytes). The 9,437 tokens were counted on that rule text.
 - Tokens are the model's own count, made with Claude Code on Claude Sonnet 5, minus a fixed baseline for the empty request, and each file was counted twice. The 7,817 tokens after the fourth trim were counted on 7 December against a baseline of 621 tokens measured again that day, because the baseline had dropped from 639 since the first counts. With that baseline the file before the fourth trim counts 9,220 tokens, one less than the 9,221 in the chart. Kilobytes are the size in bytes divided by 1,000. Other models, Codex included, give other counts.
 - I did not measure whether the agents followed the rules better or worse after a trim, only whether three versions of the file differ in how often a short task gets the rules applied.
-- The rules test used 90 runs of Claude Sonnet 5 without tools and without the hooks of a real session, 30 per file version, so it shows what the file text does to the first answer to a short task and nothing about a long working session. The red and orange mark results rest on 7 and 8 answers. The marks test (160 runs) and the size series (80 runs, 16 replacement runs and 80 marks runs) were made the same way, with the same model, no tools and the file as the project rules file.
+- The rules test used 90 runs of Claude Sonnet 5 without tools and without the hooks of a real session, 30 per file version, so it shows what the file text does to the first answer to a short task and nothing about a long working session. The red and orange mark results rest on 7 and 8 answers. The marks test (160 runs) and the size series (80 runs, 16 replacement runs and 80 marks runs) and the test of the place of the marks line (80 runs) were made the same way, with the same model, no tools and the file as the project rules file.
 - The hook text, the line lengths and the share per section come from my transcripts and saved copies, the labels of the edits are Claude Sonnet 5's judgement checked on 10 of 85, and the public sizes are bytes of the first CLAUDE.md or AGENTS.md at the top of each repository on 7 December 2026, found through the GitHub search. The position test used 100 runs of one rule, and a rule type that is harder to follow could behave differently.
 - The marks test used ten tasks per mark that I wrote and that all clearly call for the mark, with a first sentence that tells the model it has no tools. The fourth file differs from the shortened one in the whole marks line, not only in the sentence about the marks. Intervals are Wilson intervals at 95 percent.
 - The share of answers per day comes from the main transcripts of all projects on this machine, without helper agents, and counts every answer with at least 20 characters of text once. A dash is the en or em dash outside code, German is a word count of common German words (checked by hand on 20 random answers), and a mark counts when a line starts with it, after list or quote signs. Model, hooks and rules changed during the period, so the shares show an association only. The scripts are not published, and the raw results are in my project folder.
