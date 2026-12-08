@@ -10,6 +10,8 @@ Lines and lettering: outlines and arrows look hand-painted in chalky beige, with
 
 Shapes: a box is a step. A circle is a check. A large rounded frame is a place or a group and carries its title above or inside its top edge. A word set on an arrow is the outcome of a decision. Arrows run in the order the plan lists them, with generous spacing, and never cross a label.
 
-Content: only the shapes, arrows and words of the plan below. No people, no animals, no scenery, no icons, no decoration, no logo, no border, no caption, no extra words, no numbers unless the plan has them.
+Title: the skill name with a leading slash, uppercase (for example /LANES), set small in the top left corner, in the same beige lettering, outside all frames. It is the only text that is not a plan node, frame title or outcome word.
+
+Content: only the shapes, arrows and words of the plan below. No people, no animals, no scenery, no icons, no decoration, no logo, no border, no caption, no extra words except the skill name (see Title), no numbers unless the plan has them.
 
 Output: save exactly one PNG at the path named below. Never overwrite a file, create no other images, change nothing else. Afterwards report the saved path and list every label as painted, plus every arrow and return path as painted, so it can be compared with the plan.

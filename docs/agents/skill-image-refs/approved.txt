@@ -1,2 +1,4 @@
-lanes-workflow-v2.png
 fresh-workflow.png
+lanes-workflow-v2.png
+lanes-workflow-v3.png
+fresh-workflow-v2.png
