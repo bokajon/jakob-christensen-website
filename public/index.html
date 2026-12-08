@@ -222,7 +222,12 @@
     .group[open] > .skills { animation: group-in 0.3s ease; }
     /* The legend closes the list from below, right-aligned, and takes over the gap that the list kept before. */
     .group > .skills:has(+ .fav-legend) { padding-bottom: 0.7rem; }
-    .group.is-closing > .skills, .group.is-closing > .fav-legend { opacity: 0; }
+    .group.is-closing > .skills, .group.is-closing > .fav-legend, .group.is-closing > .cases-all { opacity: 0; }
+    /* Link to the Case Files overview under the list of cases: it closes the list from below and takes over the gap the list kept before (same glide as the list). */
+    .group > .skills:has(+ .cases-all) { padding-bottom: 0.7rem; }
+    .group > .cases-all { margin: 0 0 1.85rem; padding-left: 0.65rem; transition: opacity 0.2s ease; }
+    .group:last-of-type > .cases-all { margin-bottom: calc(var(--pad) + 0.3rem); }
+    .group[open] > .cases-all { animation: group-in 0.3s ease; }
     @keyframes group-in { from { opacity: 0; transform: translateY(-4px); } }
     /* One row per skill. The whole row opens it, the pill downloads it. */
     .skills { padding-left: 0; list-style: none; }
@@ -1138,6 +1143,7 @@
               </a>
             </li>
           </ul>
+          <p class="skill-desc skill-more cases-all"><a href="case-files/">Overview of the Case Files →</a></p>
           </details></template><script>if(window.__classic){var t=document.currentScript.previousElementSibling;t.replaceWith(t.content)}</script><!--cb:piece2:end-->
         </div>
 <!--cb:proj:start--><template id="cb-proj">        <div class="group-divider pd" role="presentation" id="projects"><span>Projects</span></div>

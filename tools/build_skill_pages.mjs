@@ -214,7 +214,7 @@ for (const s of skills) {
 if (added) out(path.join(pub, "index.html"), home);
 
 // Sitemap
-const urls = [{ loc: ORIGIN + "/", pri: "1.0" }, ...skills.map((s) => ({ loc: `${ORIGIN}/skills/${s.name}/`, pri: "0.7" })), ...CASES.map((c) => ({ loc: `${ORIGIN}/case-files/${c.slug}/`, pri: "0.7" }))];
+const urls = [{ loc: ORIGIN + "/", pri: "1.0" }, ...skills.map((s) => ({ loc: `${ORIGIN}/skills/${s.name}/`, pri: "0.7" })), { loc: `${ORIGIN}/case-files/`, pri: "0.8" }, ...CASES.map((c) => ({ loc: `${ORIGIN}/case-files/${c.slug}/`, pri: "0.7" }))];
 out(
   path.join(pub, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
@@ -227,7 +227,7 @@ out(
   path.join(pub, "llms.txt"),
   `# Jakob Christensen\n\n> Tools, toys and tinkering: free skills for coding agents, teaching tools for visual effects, and a game in the making.\n\n## Agent skills\n\n` +
     skills.map((s) => `- [/${s.name}](${ORIGIN}/skills/${s.name}/)${s.wip ? " (WIP)" : ""}: ${s.sum}`).join("\n") +
-    `\n\n## Cases\n\n` +
+    `\n\n## Cases\n\n- [Case Files overview](${ORIGIN}/case-files/): all cases, the rules that come back across them and the findings that contradicted my assumptions\n` +
     CASES.map((c) => `- [Case #${c.no}: ${c.title}](${ORIGIN}/case-files/${c.slug}/): ${c.sum}`).join("\n") +
     `\n\n## Optional\n\n- [Home](${ORIGIN}/): overview of all projects\n`
 );

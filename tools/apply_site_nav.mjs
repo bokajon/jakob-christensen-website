@@ -1,4 +1,4 @@
-// Puts the homepage card width (tools/site_nav.mjs) into the four Case Files and removes the old right-hand navigation, idempotent.
+// Puts the homepage card width (tools/site_nav.mjs) into the Case Files and the Case Files overview (public/case-files/index.html) and removes the old right-hand navigation, idempotent.
 // node tools/apply_site_nav.mjs          writes the pages
 // node tools/apply_site_nav.mjs --check  writes nothing, exit 1 when a page is out of date
 import fs from "node:fs";
@@ -8,7 +8,8 @@ import { undecorate, decoratePage } from "./casebook.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..");
 const CHECK = process.argv.includes("--check");
-const slugs = ["a-study-in-tokens", "rules-for-faster-sessions", "finish-sessions-cleanly", "keep-many-sessions-stable", "the-adventure-of-the-empty-context", "choose-the-smaller-model-first", "run-claude-code-and-codex-side-by-side", "keep-an-agent-from-stopping-too-early", "write-corrections-down-once"];
+// null stands for the overview page public/case-files/index.html (no case is current there)
+const slugs = [null, "a-study-in-tokens", "rules-for-faster-sessions", "finish-sessions-cleanly", "keep-many-sessions-stable", "the-adventure-of-the-empty-context", "choose-the-smaller-model-first", "run-claude-code-and-codex-side-by-side", "keep-an-agent-from-stopping-too-early", "write-corrections-down-once"];
 function strip(s, a, b) {
   const A = "<!--" + a + "-->", B = "<!--" + b + "-->";
   for (let i = s.indexOf(A); i >= 0; i = s.indexOf(A)) {
@@ -24,7 +25,7 @@ function strip(s, a, b) {
 const homeRaw = fs.readFileSync(path.join(root, "public", "index.html"), "utf8");
 let stale = 0;
 for (const slug of slugs) {
-  const file = path.join(root, "public", "case-files", slug, "index.html");
+  const file = slug ? path.join(root, "public", "case-files", slug, "index.html") : path.join(root, "public", "case-files", "index.html");
   const raw = fs.readFileSync(file, "utf8");
   const crlf = raw.includes("\r\n");
   let s = undecorate(raw); // the Casebook view (tools/casebook.mjs) is put back at the end
@@ -34,7 +35,7 @@ for (const slug of slugs) {
   s = s.replace("</head>", `<!--site-nav-css:start-->\n  <style>\n${navCss}\n  </style>\n<!--site-nav-css:end-->\n</head>`);
   s = s.replace(/<body>\n\s*<main>/, `<body>\n  <!--site-nav:start--><div class="shell"><div class="layout-nav">\n  <!--site-nav:end-->\n  <main>`);
   s = s.replace(/(<footer>[^\n]*<\/footer>)/, `$1\n  <!--site-nav-end:start--></div></div><!--site-nav-end:end-->`);
-  s = decoratePage(s, homeRaw, { caseSlug: slug });
+  s = decoratePage(s, homeRaw, slug ? { caseSlug: slug } : {});
   const out = crlf ? s.replace(/\n/g, "\r\n") : s;
   if (out !== raw) { stale++; if (!CHECK) fs.writeFileSync(file, out); }
 }
