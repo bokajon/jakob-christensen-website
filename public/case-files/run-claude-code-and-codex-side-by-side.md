@@ -6,7 +6,9 @@ My setup: one person on Windows 10, about 40 to 100 Claude Code sessions a day, 
 
 Measured 7 October to 7 December 2026 in Claude Code and 6 November to 3 December 2026 in Codex.
 
-I use Claude Code for almost everything and Codex for a few jobs, in the same projects on one Windows machine. In one week that was 897 Claude Code sessions against 30 Codex sessions, and keeping the two in step took real work. These 2 rules for your agents and 4 habits for you are what I would set up first.
+If you use Claude Code and Codex in the same projects, the numbers you read from Codex's files are inflated by your Claude Code work, because Codex Desktop copies Claude Code sessions into its own files. On my machine Codex's database lists 1,918 sessions and only 177 of them I started in Codex, so my first count of Codex use was far too high. Apart from that, I use Claude Code for almost everything and Codex for a few jobs, and in one week that was 897 Claude Code sessions against 30 Codex sessions. Keeping the two in step took real work. These 2 rules for your agents and 4 habits for you are what I would set up first.
+
+**Before you count anything:** Codex copies your Claude Code sessions into its own files, so count only the sessions you started in Codex. For me that was 177 of 1,918 database rows.
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/)
 
@@ -48,7 +50,7 @@ The two rules are 434 characters, which is about 109 tokens, and they go into bo
 
 2. **Keep one rules file and let the other import it.** Keep your rules in one file, for example AGENTS.md, and let CLAUDE.md pull it in with an import line. Check the size now and then, because Codex stops reading rules files after 32 KiB in total.
 
-   Why: My two files are 86 and 85 lines and differ in only 4 places, and I keep them in step by hand. AGENTS.md has 30,076 of the 32,768 bytes that Codex reads (91.8 %) and grew by 3.5 KB in five days. Claude Code reads AGENTS.md on its own only when there is no CLAUDE.md, which is why the import line is needed. I have not set up the import myself yet.
+   Why: My two files are 86 and 85 lines and differ in only 4 places, and I keep them in step by hand. AGENTS.md has 30,076 of the 32,768 bytes that Codex reads (91.8 %) and grew by 3.5 KB in five days. Claude Code reads AGENTS.md on its own only when there is no CLAUDE.md, which is why the import line is needed. I have not set up the import myself yet. How to keep that shared file short and write each correction into it only once is the subject of [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/).
 
 3. **Write down which rules only a hook enforces.** List the rules that depend on a hook, so you know that the other agent sees only text for them.
 
