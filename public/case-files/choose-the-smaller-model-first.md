@@ -2,7 +2,7 @@
 
 Jakob Christensen · 2026-12-08
 
-My setup: one person on Windows 10, about 40 to 100 Claude Code sessions a day, working alone, with changes going straight onto the main branch without a review.
+My setup: one person on Windows 10, working alone, with changes going straight onto the main branch without a review.
 
 Measured 5 to 8 December 2026 with Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5 in Claude Code.
 
