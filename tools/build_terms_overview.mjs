@@ -72,7 +72,7 @@ const page = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Case File tooltips</title>
 <style>
-:root { color-scheme: dark; --bg: #101010; --card: #1e1e1e; --text: #ece8e0; --dim: #a8a39a; --ice: #7fb9cc; --gold: #daae46; }
+:root { color-scheme: dark; --bg: #101010; --card: #1e1e1e; --text: #ece8e0; --dim: #a8a39a; --ice: #a7b95a; --gold: #daae46; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
