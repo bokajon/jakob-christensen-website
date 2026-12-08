@@ -134,6 +134,16 @@ Every line in a rules file is read on every request. The seven rules above are 1
 
 After the first version of this page I tested eleven more questions about why the file grows and whether it matters. The file grew in all nine of its parts, its rule lines got longer, and the fourth trim left the longest one untouched. Text that scripts add to each session grew by more than the first trim had saved. The plain rules (German "du", no dashes, the answer in the first sentence) held at every size up to 120 KB, but the red and orange marks at the start of lines dropped out of the answers with the 28 and 23.5 KB files, and where the marks line stands in the file seems to matter more than the length. The questions, the answers and the tables are in the chapter "The eleven measurements" below.
 
+## Run it on your own logs
+
+The script [count-rule-file-edits.mjs](https://jakobchristensen.com/case-files/write-corrections-down-once/count-rule-file-edits.mjs) counts how often an agent wrote or edited one file in your own Claude Code session files, for example your global rules file, and on which days. It counts every Edit, MultiEdit and Write call on that file once, and it only reads and changes nothing. Edits you made by hand or with a script are not seen, and neither are sessions whose files are already deleted. Give it the path of the file, and start it with Node 18 or later:
+
+```
+node count-rule-file-edits.mjs <path to your rules file>
+```
+
+It prints the total, the number of session files, the first and last day and a count per month. Add `--until 2026-12-07` to stop at the end of a day, and `--list` for one line per edit. The count shows how often the file was touched, not how much each edit added, so read it next to the size of the file.
+
 ## The eleven measurements
 
 Here is each of the eleven questions with its answer. A count of a few runs is loose, so where it matters I give a 95 percent interval, the range of true rates that would still produce that count.
@@ -235,7 +245,7 @@ Here are seven statements about repeated corrections and about trimming a rules 
 | Rule lines in the global file | 52 on 2 December, 55 on 7 December, before the fourth trim | counted in the saved copies |
 | Detail file | 98 KB on 3 December, 125 KB before and 127 KB after the fourth trim on 7 December | saved copy and the file itself |
 | Website rules file | 0.5 KB on 23 November, 14.1 KB on 7 December, 43 changes | version history |
-| Edits to the global file found in transcripts | 85 edits in 51 transcripts, all 85 with a date | scan of the transcripts |
+| Edits to the global file found in transcripts | 85 edits in 51 transcripts, all 85 with a date, up to 20:16 UTC on 7 December. Counted to the end of 7 December the script finds 90 in 53 | scan of the transcripts, and the script [count-rule-file-edits.mjs](https://jakobchristensen.com/case-files/write-corrections-down-once/count-rule-file-edits.mjs) with `--until 2026-12-07T20:16:21Z` |
 | Marks retest | 160 runs: 20 tasks, 4 file versions, 2 runs each | claude -p, script count of answers with a line starting with the mark |
 | Real sessions | 46,439 answers from 22 October to 7 December, 4,124 transcripts | scan of the transcripts, recount of one day with a second script, 20 answers checked by hand for the language |
 | Size series | 80 runs at 8.3, 30.4, 60.0 and 120.7 KB, plus 16 replacement runs and 80 marks runs | claude -p, scripts and a blind second model |
@@ -247,7 +257,7 @@ My rules file said that I gave the line-break correction more than five separate
 
 ### Counting trap: the edits are dated, but they are not a curve
 
-I scanned the transcripts for every write and edit of the global file and found 85, and all of them carry a date. Adding up the edits still gives only a total of what each edit added, because the trims are whole-file writes without a size I could read, so the figure uses the saved copies and the whole-file writes. The first scan read 2,941 transcripts and the later scan of hook texts 3,437, and I did not trace the difference.
+I scanned the transcripts for every write and edit of the global file and found 85, and all of them carry a date. The script [count-rule-file-edits.mjs](https://jakobchristensen.com/case-files/write-corrections-down-once/count-rule-file-edits.mjs) counts every Edit, MultiEdit and Write call on the file once per call, and it gives the same 85 in 51 transcripts when it stops at 20:16 UTC on 7 December. My first scan did not keep its time, so I found that moment by trying, and I cannot show that it was the moment of the first scan. The edits that came after it (5 more by the end of 7 December, 90 in 53 transcripts) are not in the 85, and the labels and sums on this page use the 85. Adding up the edits still gives only a total of what each edit added, because the trims are whole-file writes without a size I could read, so the figure uses the saved copies and the whole-file writes. The first scan read 2,941 transcripts and the later scan of hook texts 3,437, and I did not trace the difference.
 
 ### Method and limitations
 
