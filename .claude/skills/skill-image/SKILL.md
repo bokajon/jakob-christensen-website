@@ -2,7 +2,6 @@
 name: skill-image
 description: Makes the explanatory process image for one skill page - plans it from the skill text, has Codex CLI paint variants in rounds, lets a blind subagent check them, files every variant, places a faultless one on the page and builds a comparison page. Use with /skill-image <skill name> [variants], for example /skill-image fresh 5. Private to this website repo.
 argument-hint: <skill name> [variants per round, default 3]
-disable-model-invocation: true
 ---
 
 # skill-image
