@@ -59,7 +59,7 @@
     .formula { margin: 1.25rem 0 1.5rem; padding: 1rem 1.1rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: .6rem; background: var(--surface); font-size: clamp(1.15rem, 4.5vw, 1.45rem); line-height: 1.35; color: var(--fg); font-weight: 600; }
     .formula small { display: block; margin-top: .4rem; font-size: .875rem; font-weight: 400; color: var(--muted); }
     .formula .label { display: block; margin-bottom: .35rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-    @media (min-width: 52rem) { .formula, .formula small { white-space: nowrap; } } /* desktop: main and side sentence each on one line (Jakob, 2026-12-01); keep the main sentence under about 69 characters and the side sentence under about 115 */
+    @media (min-width: 52rem) { .formula { white-space: nowrap; } } /* desktop: main sentence on one line (Jakob, 2026-12-01); the side sentence may take two lines (Jakob, 2026-12-08) */
 
     /* Lead picture and number tiles */
     .figbox { margin: 1.5rem 0 0; padding: 1.1rem 1.2rem 1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
@@ -219,7 +219,7 @@ html { scroll-behavior: smooth; }
   .kit-member { display: inline-flex; align-items: baseline; gap: 0.5rem; padding: 0.3rem 0.65rem; border: 1px solid var(--border-strong); border-radius: 0.5rem; background: transparent; color: var(--fg); font: inherit; cursor: pointer; }
   .kit-member:hover { border-color: var(--accent); }
   .km-name { font-family: var(--f-names); font-size: 0.9rem; }
-  .download.pack-dl { border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: var(--accent-tint); color: var(--accent); }
+  .download.pack-dl { border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: color-mix(in srgb, var(--accent) 3%, transparent); color: var(--accent); }
   .download.pack-dl:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
   .kit-chip-flash { animation: chip-flash 1.4s ease; }
   .kit-trail { position: fixed; left: 50%; bottom: 1.25rem; z-index: 30; display: flex; align-items: center; gap: .85rem; max-width: calc(100vw - 1.5rem); padding: .5rem .5rem .5rem 1rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface); color: var(--fg); box-shadow: var(--rest); font-size: .9rem; opacity: 0; transform: translate(-50%, .75rem); pointer-events: none; transition: opacity .35s ease, transform .35s ease; }
