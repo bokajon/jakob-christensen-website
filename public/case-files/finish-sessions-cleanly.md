@@ -52,6 +52,16 @@ Look at this repository and tell me three numbers: how many local branches are n
 
 I tested this prompt in a practice repository. The result is under Claims checked. Because the prompt fetches nothing, "only on this computer" is measured against what your computer last heard from the remote.
 
+## Run it on your own repositories
+
+The script [count-loose-ends.mjs](https://jakobchristensen.com/case-files/finish-sessions-cleanly/count-loose-ends.mjs) counts what I counted in my repositories: the extra worktrees (and how many hold changes nobody committed), the local branches that are not in the default branch, and the commits that exist on no remote. It only reads your repositories, it fetches nothing and it changes nothing. Give it a repository or a folder that holds several, and start it with Node 18 or later and git installed:
+
+```
+node count-loose-ends.mjs ~/code
+```
+
+It prints one line per repository and the totals. Because it never fetches, it measures against what your computer last heard from the remote. A count tells you how much is open, not which items are forgotten and which are there on purpose, so run it before you close a batch of sessions and look at the biggest repository first.
+
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
 These rules are written for your agent, not for you, which is why they read like orders. Paste them into the file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. You can also download them.

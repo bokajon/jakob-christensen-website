@@ -52,6 +52,13 @@ In four cases the numbers did not match what a rule, a hook or a popular claim p
 - [Case #009: The Adventure of Silver Blaze](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/): 4 Rules + 3 Habits to keep an agent from stopping too early
 - [Case #010: The Adventure of the Second Stain](https://jakobchristensen.com/case-files/write-corrections-down-once/): 7 Rules + 5 Habits to write each correction down once and keep your rules file short
 
+## Measure it yourself
+
+For these cases a script of mine produced a number that the case quotes, and it runs on your own Claude Code session files or repositories. Each one only reads and changes nothing. The page of the case says how to start it.
+
+- [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/#run-on-your-logs): measure-session-time.mjs: agent time, your reply time and command times
+- [Case #003](https://jakobchristensen.com/case-files/finish-sessions-cleanly/#run-on-your-logs): count-loose-ends.mjs: extra worktrees, unmerged branches and commits on no remote
+
 ## How this page was compiled
 
 Every number on this page is copied word for word from the case it links to, and none was measured again for this page. I found the seven recurring rules by reading the rule titles of all nine cases and keeping only those that I could find in at least two of them. The four findings are results where a case says that its own numbers did not match a rule, a hook or a claim.

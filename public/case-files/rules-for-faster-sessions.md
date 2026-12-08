@@ -78,6 +78,16 @@ Find out how long my project's full check takes, and how long the tests that bel
 
 I tested this prompt on 2026-12-06 in a scratch project. The result is under Claims checked.
 
+## Run it on your own logs
+
+The script [measure-session-time.mjs](https://jakobchristensen.com/case-files/rules-for-faster-sessions/measure-session-time.mjs) counts the same things for your sessions that I counted for mine: how long the agent works per message of yours, how long you take to reply, and how long the commands you name run. It only reads the session files that Claude Code keeps in your home folder, and it changes nothing. Save it in any folder and start it with Node 18 or later, using the dates and the commands you want to look at:
+
+```
+node measure-session-time.mjs --from 2026-10-01 --to 2026-11-30 --cmd "npm run check" --cmd "npm ci"
+```
+
+It prints the number of sessions, the median and the 90th percentile of both times, the share of agent time and one line per command. I ran it on my own sessions of October and November and it printed the numbers of this case. Your numbers show which side to work on: a large agent share means the rules above can help, a large reply share means the habits can. It can only count sessions whose files still exist, so a short window gives a short list.
+
 ## What these rules cost
 
 Every line in a rule file is read on every request, and Anthropic's best practices page says the file works best short. The six rules above are 1,556 characters, which is about 390 tokens. All 24 rules of the first four cases together come to about 1,420 tokens by the same count.

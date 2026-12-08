@@ -465,6 +465,14 @@ html { scroll-behavior: smooth; }
       <p class="fine">I tested this prompt on 2026-12-06 in a scratch project. The result is under Claims checked.</p>
     </section>
 
+    <section class="box" id="run-on-your-logs">
+      <h2>Run it on your own logs</h2>
+      <p>The script <a href="measure-session-time.mjs" style="white-space:nowrap">measure-session-time.mjs</a> counts the same things for your sessions that I counted for mine: how long the agent works per message of yours, how long you take to reply, and how long the commands you name run. It only reads the session files that Claude Code keeps in your home folder, and it changes nothing. Save it in any folder and start it with Node 18 or later, using the dates and the commands you want to look at:</p>
+<pre id="p-run-time"><code>node measure-session-time.mjs --from 2026-10-01 --to 2026-11-30 --cmd "npm run check" --cmd "npm ci"</code></pre>
+      <button class="btn copy" type="button" data-copy="p-run-time">Copy the command</button>
+      <p>It prints the number of sessions, the median and the 90th percentile of both times, the share of agent time and one line per command. I ran it on my own sessions of October and November and it printed the numbers of this case. Your numbers show which side to work on: a large agent share means the rules above can help, a large reply share means the habits can. It can only count sessions whose files still exist, so a short window gives a short list.</p>
+    </section>
+
     <section class="box" id="rule-cost">
       <h2>What these rules cost</h2>
       <p>Every line in a rule file is read on every request, and Anthropic's best practices page says the file works best short. The six rules above are 1,438 characters, which is about 360 <span class="term" data-term="token">tokens</span>. All 24 rules of the first four cases together come to about 1,420 tokens by the same count.</p>
