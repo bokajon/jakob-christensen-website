@@ -34,6 +34,9 @@
     h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
     .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
     .case { margin: -0.75rem 0 1.5rem; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .case p, .case ul { margin: 0; }
+    .case ul { list-style: none; padding: 0; margin-top: .35rem; }
+    .case li { margin: .3rem 0; }
     .dl { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin: 1.5rem 0; }
     .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); text-decoration:none; }
     .btn:hover { border-color: var(--accent); }
@@ -238,7 +241,10 @@ html { scroll-behavior: smooth; }
     <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
     <h1>/now-and-then</h1>
     <p class="sum">Remembers decisions and open points, so every session knows them</p>
-    <p class="case">Featured in <a href="/case-files/write-corrections-down-once/">Case #010: The Adventure of the Second Stain</a></p>
+    <div class="case"><p class="case-label">Featured in</p>
+    <ul>
+      <li><a href="/case-files/write-corrections-down-once/">Case #010: The Adventure of the Second Stain</a></li>
+    </ul></div>
     <p>Agents forget what you settled last week. In every new session you explain the same name or the same rule again.</p>
     <p><strong>This skill writes down what you decide about a project in a dated log (DECISIONS.md) and keeps the current state and the open points in a short second file (STATE.md). Every session starts by reading both.</strong></p>
     <p>A decision goes into the log the moment you state it. When you later ask for something that contradicts an earlier decision, the agent stops and asks whether the decision has changed. If your message already names the new choice, it records the change and goes ahead. Old entries stay readable, and both files are created or committed only with your yes. The skill never stores keys or personal data, and an entry in the log never counts as permission to commit, deploy or delete.</p>

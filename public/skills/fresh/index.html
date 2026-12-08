@@ -34,6 +34,9 @@
     h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
     .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
     .case { margin: -0.75rem 0 1.5rem; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .case p, .case ul { margin: 0; }
+    .case ul { list-style: none; padding: 0; margin-top: .35rem; }
+    .case li { margin: .3rem 0; }
     .dl { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin: 1.5rem 0; }
     .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); text-decoration:none; }
     .btn:hover { border-color: var(--accent); }
@@ -238,11 +241,14 @@ html { scroll-behavior: smooth; }
     <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
     <h1>/fresh</h1>
     <p class="sum">Spots when a session gets too long and hands the work to a fresh one</p>
-    <p class="case">Featured in <a href="/case-files/a-study-in-tokens/">Case #001: A Study in Tokens</a></p>
-    <p class="case">Featured in <a href="/case-files/finish-sessions-cleanly/">Case #003: His Last Commit</a></p>
-    <p class="case">Featured in <a href="/case-files/the-adventure-of-the-empty-context/">Case #005: The Adventure of the Empty Context</a></p>
-    <p class="case">Featured in <a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009: The Adventure of Silver Blaze</a></p>
-    <p class="case">Featured in <a href="/case-files/write-corrections-down-once/">Case #010: The Adventure of the Second Stain</a></p>
+    <div class="case"><p class="case-label">Featured in</p>
+    <ul>
+      <li><a href="/case-files/a-study-in-tokens/">Case #001: A Study in Tokens</a></li>
+      <li><a href="/case-files/finish-sessions-cleanly/">Case #003: His Last Commit</a></li>
+      <li><a href="/case-files/the-adventure-of-the-empty-context/">Case #005: The Adventure of the Empty Context</a></li>
+      <li><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009: The Adventure of Silver Blaze</a></li>
+      <li><a href="/case-files/write-corrections-down-once/">Case #010: The Adventure of the Second Stain</a></li>
+    </ul></div>
     <p>The longer a session runs, the more context piles up. Context is all the text the agent carries along and reads again with every request, and the more of it there is, the slower, more expensive and less precise the agent gets.</p>
     <p><strong>This skill moves your work to a fresh agent session at a natural break, such as after a long conversation, a long pause, a change of topic or a finished task.</strong></p>
     <figure class="shot"><img src="/skills/fresh/workflow-titled.png" width="2172" height="724" alt="Diagram of two flows. Writing a handoff: a check whether context is large or the task is done, then draft, clean and save the file, offer the hook once, close with one message and offer a new session. Resuming from a handoff: ask the user first if another session picked it up, then stamp the handoff, check the real state and name the differences." loading="lazy"><figcaption>Fresh writes a handoff file at a natural break and closes the old session with one message. The next session checks the real state before it continues, and asks first if another session already took the handoff.</figcaption></figure>

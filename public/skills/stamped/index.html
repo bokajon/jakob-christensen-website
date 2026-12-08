@@ -34,6 +34,9 @@
     h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
     .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
     .case { margin: -0.75rem 0 1.5rem; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .case p, .case ul { margin: 0; }
+    .case ul { list-style: none; padding: 0; margin-top: .35rem; }
+    .case li { margin: .3rem 0; }
     .dl { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin: 1.5rem 0; }
     .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); text-decoration:none; }
     .btn:hover { border-color: var(--accent); }
@@ -238,7 +241,10 @@ html { scroll-behavior: smooth; }
     <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
     <h1>/stamped</h1>
     <p class="sum">Puts a ✓ check mark on finished sessions in Claude Code Desktop</p>
-    <p class="case">Featured in <a href="/case-files/finish-sessions-cleanly/">Case #003: His Last Commit</a></p>
+    <div class="case"><p class="case-label">Featured in</p>
+    <ul>
+      <li><a href="/case-files/finish-sessions-cleanly/">Case #003: His Last Commit</a></li>
+    </ul></div>
     <p>In a long session list you cannot tell which chats are done and which still hide open work.</p>
     <p><strong>This skill puts a ✓ check mark at the very start of a finished session's title and marks the session completed. It also ends the chat with a short bullet report and the word "Done."</strong></p>
     <p>It seals a session, that is marks it as finished, only after it has checked that nothing is open: everything you asked for was done and shown, no question is waiting, no job is still running and git shows no uncommitted changes. It never archives or deletes a session.</p>

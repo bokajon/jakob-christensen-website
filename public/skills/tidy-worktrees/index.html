@@ -34,6 +34,9 @@
     h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
     .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
     .case { margin: -0.75rem 0 1.5rem; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .case p, .case ul { margin: 0; }
+    .case ul { list-style: none; padding: 0; margin-top: .35rem; }
+    .case li { margin: .3rem 0; }
     .dl { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin: 1.5rem 0; }
     .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); text-decoration:none; }
     .btn:hover { border-color: var(--accent); }
@@ -238,8 +241,11 @@ html { scroll-behavior: smooth; }
     <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
     <h1>/tidy-worktrees</h1>
     <p class="sum">Removes merged worktrees and branches, keeps the rest</p>
-    <p class="case">Featured in <a href="/case-files/finish-sessions-cleanly/">Case #003: His Last Commit</a></p>
-    <p class="case">Featured in <a href="/case-files/keep-many-sessions-stable/">Case #004: The Sign of the Many</a></p>
+    <div class="case"><p class="case-label">Featured in</p>
+    <ul>
+      <li><a href="/case-files/finish-sessions-cleanly/">Case #003: His Last Commit</a></li>
+      <li><a href="/case-files/keep-many-sessions-stable/">Case #004: The Sign of the Many</a></li>
+    </ul></div>
     <p>Old worktrees (extra working folders of a git repository) and branches pile up, and it is hard to tell which of them are safe to delete.</p>
     <p><strong>This skill removes a worktree or branch only when all its commits are already in the default branch and the worktree has no uncommitted changes. Everything else stays.</strong></p>
     <p>It never pushes and never forces a removal. It also leaves locked worktrees and the one you are working in alone. A worktree that holds local files git ignores, such as notes or a .env settings file, is kept too, because those files exist nowhere else. Build and dependency folders do not count.</p>
