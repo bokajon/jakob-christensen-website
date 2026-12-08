@@ -34,7 +34,7 @@ In four cases the numbers did not match what a rule, a hook or a popular claim p
 
 1. **Quality does not break at 150k tokens.** One blog reports a sharp drop in quality at about 150k tokens of context. In my messages the share that corrected the agent rises gradually instead: 14.0 % below 110k, 16.3 % at 130-150k and 18.3 % above 150k, and it does not jump at 150k. [Case #005](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/) has the full count.
 
-2. **My own rules showed no measurable effect.** I switched on the handoff rule to keep contexts short, and the share of requests with a context above 150k went from 17 % in the week before to 30 % in the week after, the opposite of the intent. Usage per session and per message showed no difference in either window. [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/) shows the comparison.
+2. **Most of my own rules showed no measurable effect.** I switched on the handoff rule to keep contexts short, and the share of requests with a context above 150k went from 17 % in the week before to 31 % in the week after, the opposite of the intent. Of the rules I compared, only the one on waiting in the background moved the way it intends. Usage per session and per request showed no difference in six of eight comparisons. [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/) shows the comparison.
 
 3. **The bigger model does not save tokens.** One claim says the bigger model saves tokens because it needs fewer attempts. In my 240 runs Opus wrote more output per run than Sonnet (median 11,316 against 8,222 tokens) and sent more requests (median 17 against 11). [Case #006](https://jakobchristensen.com/case-files/choose-the-smaller-model-first/) has the runs.
 
@@ -57,6 +57,7 @@ In four cases the numbers did not match what a rule, a hook or a popular claim p
 
 For these cases a script of mine produced a number that the case quotes, and it runs on your own Claude Code session files or repositories. Each one only reads and changes nothing. The page of the case says how to start it.
 
+- [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/#run-on-your-logs): measure-tokens.mjs: requests, context size, where the usage went and a before and after check
 - [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/#run-on-your-logs): measure-session-time.mjs: agent time, your reply time and command times
 - [Case #003](https://jakobchristensen.com/case-files/finish-sessions-cleanly/#run-on-your-logs): count-loose-ends.mjs: extra worktrees, unmerged branches and commits on no remote
 - [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/#run-on-your-logs): count-rule-file-edits.mjs: how often an agent edited your rules file, and on which days
