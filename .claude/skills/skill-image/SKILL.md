@@ -23,7 +23,7 @@ Arguments: `<name> [K]`. `<name>` = the skill, no name: stop and ask. `K` = vari
    - `Arrows`: in execution order, `id -> id | outcome word or none`. A fan-out or fan-in is one line per arrow.
    - `Decisions`: per decision circle, both outcomes with the word set on each arrow.
    - `Return paths`: every failure and retry path, from where to where.
-   - `Labels`: every text of the image in final wording, uppercase, aim for 3 words per box, at most 5 (frame titles at most 5), no other text.
+   - `Labels`: every text of the image in final wording, uppercase, aim for 3 words per box, at most 5 (frame titles at most 5), no other text except the title `/<SKILL NAME>` in the top left corner, which the style prompt adds on its own (do not list it as a node, but expect it when you compare).
    - `Caption`: two plain sentences for the page, no semicolons, no dashes.
    Show only what the skill does. Skip a detail rather than imply a wrong process.
 
