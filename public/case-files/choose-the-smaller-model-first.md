@@ -2,57 +2,71 @@
 
 Jakob Christensen · 2026-12-08
 
-I use Opus for hard jobs and Sonnet for building, and I never checked whether that pays. So I ran ten real coding jobs on both models, twice each: Sonnet solved 19 of 20 runs and Opus 20 of 20, and a finished job cost Opus 2.1 times as much.
+I use Opus for hard jobs and Sonnet for building, and I never checked whether that pays. So I ran 18 real coding jobs on four setups, 240 runs in all: Opus solved 60 of 60 runs, Sonnet 56, Haiku 53, and a finished job cost Opus 2.3 times as much as Sonnet.
 
 **Relevant skills:** [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/)
 
 I run Opus on hard jobs and Sonnet on building, and I had never checked whether that habit pays. A model that costs twice as much per token has to finish more of my jobs or finish them with less work to be worth it, and I wanted to see which of the two happens.
 
-So I took ten real jobs from the history of my game project: changes I had already made once, each with a test that says whether the result is right. I gave every job to each model twice, 40 runs in all, with the test hidden from the agent, and counted how many runs passed, what each cost and how long it took. Five jobs are small, one function or one rule. The other five are bigger: three build a whole new module from a long description, and two change rules or physics across several files.
+A first pilot with ten jobs and 40 runs had two weaknesses. It mixed two model generations because the names sonnet and opus changed meaning halfway through, and 39 of the 40 runs passed, so no job could show a difference. This is the larger version. It uses fixed model versions (Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5) and four setups: Haiku, Sonnet, Sonnet with a high effort setting, and Opus. The jobs are real changes from the history of my game project and of this website, each with a test that says whether the result is right. Ten jobs ran twice per setup: five small ones (one function or one rule) and five where the brief describes a whole module or a change across several files. Eight further jobs are bugs that took me more than one try to fix, and each ran five times per setup. The brief says what goes wrong and not where. The test stayed hidden from the agent. That makes 240 runs, and I counted how many passed, what each cost and how long it took.
 
-Rule of thumb: **Start with the smaller model and move up only when a test fails.** Only one of the ten jobs had a run that failed its test, so the rerun on the larger model is rarely needed and starting small saves money on the rest.
+Rule of thumb: **Start with the smaller model and move up only when a test fails.** Across all 240 runs Opus failed none and the three smaller setups failed 11 of 180, so the rerun on the larger model is rarely needed and starting small saves money on the rest.
 
-## How much more Opus cost per run, job by job
+## What a finished job cost
 
-Opus cost between 1.1 and 5.2 times as much as Sonnet per run, and on no job was it cheaper. Each figure is the average cost of the two Opus runs of a job divided by the average cost of its two Sonnet runs. Jobs 1 to 5 ran on Claude Sonnet 5 and Opus 5, jobs 6 to 10 on Sonnet 5.5 and Opus 5.5, so the two groups differ in the model version as well as in the size of the jobs.
+A finished job cost 0.19 dollars on Haiku and 1.14 on Opus, and the order held for every size of job. Total cost of the runs divided by the runs that passed, per setup and size of job. The bars share one scale.
 
-| Job | What it asks | Opus cost as a multiple of Sonnet |
-| --- | --- | --- |
-| 1 | new small function | 1.3 times |
-| 2 | fix a support check | 1.8 times |
-| 3 | move a helper into the game code | 1.1 times |
-| 4 | rule change for the worm | 2.7 times |
-| 5 | extend a rule for the sling | 2.1 times |
-| 6 | new module: a run as a state machine | 5.2 times |
-| 7 | new module: a run log | 2.9 times |
-| 8 | new module: a player script | 2.8 times |
-| 9 | rules: residents with hit points | 3.5 times |
-| 10 | physics: a barn frame that falls | 3.5 times |
-
-Averaged over the group, Opus cost 1.8 times as much on the small jobs (1 to 5) and 3.4 times on the bigger ones (6 to 10).
-
-## What the 40 runs showed
-
-On the five small jobs both models solved every run, 10 of 10 each. Opus cost 1.42 dollars more per run on average (the 95 % interval of that difference is 0.54 to 2.32 dollars). It was not clearly faster: its time was 18 seconds shorter per job on average, and the interval (minus 52 to plus 16 seconds) includes zero.
-
-On the five bigger jobs Sonnet solved 9 of 10 runs and Opus 10 of 10. The one failure was the physics job, where 1 of 18 hidden tests stayed red, and the other Sonnet run on the same job passed all 18. Opus cost 2.02 dollars per run against 0.60 for Sonnet, which is 3.4 times as much, and it took 97 seconds longer per job on average (interval plus 62 to plus 135 seconds). It also sent more requests, about 15 per run against about 10, so the higher price per token was not the only reason.
-
-| Jobs | Model | Runs solved | Average cost of a run | Median time of a run |
+| Jobs | Haiku | Sonnet | Sonnet, high effort | Opus |
 | --- | --- | --- | --- | --- |
-| Five small jobs | Sonnet | 10 of 10 | 1.70 dollars | 194 s |
-| Five small jobs | Opus | 10 of 10 | 3.12 dollars | 219 s |
-| Five bigger jobs | Sonnet | 9 of 10 | 0.60 dollars | 105 s |
-| Five bigger jobs | Opus | 10 of 10 | 2.02 dollars | 231 s |
-| All ten jobs | Sonnet | 19 of 20 | 1.15 dollars (1.21 per solved run) | 120 s |
-| All ten jobs | Opus | 20 of 20 | 2.57 dollars (2.57 per solved run) | 225 s |
+| Jobs 1 to 5, the small jobs | 0.10 dollars (10 of 10 solved) | 0.41 dollars (10 of 10 solved) | 0.44 dollars (10 of 10 solved) | 0.77 dollars (10 of 10 solved) |
+| Jobs 6 to 10, a module from a long brief | 0.42 dollars (8 of 10 solved) | 0.80 dollars (8 of 10 solved) | 0.98 dollars (10 of 10 solved) | 1.61 dollars (10 of 10 solved) |
+| Jobs 11 to 18, bugs that took me more than one try | 0.16 dollars (35 of 40 solved) | 0.44 dollars (38 of 40 solved) | 0.54 dollars (40 of 40 solved) | 1.11 dollars (40 of 40 solved) |
+| All 18 jobs | 0.19 dollars (53 of 60 solved) | 0.49 dollars (56 of 60 solved) | 0.59 dollars (60 of 60 solved) | 1.14 dollars (60 of 60 solved) |
 
-The two groups of jobs also ran on different model generations, so the table shows two groups next to each other and not one trend (see How the numbers were measured).
+The cost is the figure Claude Code reports for each run at API list prices, failed runs included. The small jobs and the module jobs ran twice per setup (10 runs each), the bug jobs five times (40 runs each). How this was measured is at the end of the page.
+
+## What the 240 runs showed
+
+On the five small jobs all four setups solved every run, 10 of 10 each. Opus cost plus 0.36 dollars more per run than Sonnet (interval plus 0.23 to plus 0.49), Haiku 0.31 dollars less. The setups only differ in what they cost: a finished small job was 0.10 dollars on Haiku, 0.41 on Sonnet and 0.77 on Opus.
+
+On the five module jobs Opus and Sonnet with high effort solved 10 of 10 runs, Sonnet and Haiku 8 of 10. All four missed runs are the physics job (a barn frame that falls), where one of 18 hidden tests stayed red. Opus cost 1.61 dollars per run against 0.64 for Sonnet, and it took 94 seconds longer per job on average (interval plus 53 to plus 142 seconds).
+
+On the eight bug jobs Opus solved 40 of 40 runs, Sonnet with high effort 40 of 40, Sonnet 38 of 40 and Haiku 35 of 40. Haiku's misses are five of five runs on one job, the second review round of the checker tool, where the agents could not run the Python tests at all (see the limits at the end), and Haiku wrote far more output per run than the others (median 24,493 tokens against 8,472 for Sonnet). Sonnet missed one run of the ground-foes bug (10 of 11 hidden tests green) and one run of the frontmatter bug, where it said it could not run Python and changed nothing.
+
+| Jobs | Setup | Runs solved | Average cost of a run | Cost of a finished job | Median time of a run |
+| --- | --- | --- | --- | --- | --- |
+| Five small jobs | Haiku | 10 of 10 | 0.10 dollars | 0.10 dollars | 77 s |
+| Five small jobs | Sonnet | 10 of 10 | 0.41 dollars | 0.41 dollars | 39 s |
+| Five small jobs | Sonnet, high effort | 10 of 10 | 0.44 dollars | 0.44 dollars | 64 s |
+| Five small jobs | Opus | 10 of 10 | 0.77 dollars | 0.77 dollars | 67 s |
+| Five module jobs | Haiku | 8 of 10 | 0.33 dollars | 0.42 dollars | 354 s |
+| Five module jobs | Sonnet | 8 of 10 | 0.64 dollars | 0.80 dollars | 141 s |
+| Five module jobs | Sonnet, high effort | 10 of 10 | 0.98 dollars | 0.98 dollars | 282 s |
+| Five module jobs | Opus | 10 of 10 | 1.61 dollars | 1.61 dollars | 288 s |
+| Eight bug jobs | Haiku | 35 of 40 | 0.14 dollars | 0.16 dollars | 118 s |
+| Eight bug jobs | Sonnet | 38 of 40 | 0.42 dollars | 0.44 dollars | 77 s |
+| Eight bug jobs | Sonnet, high effort | 40 of 40 | 0.54 dollars | 0.54 dollars | 123 s |
+| Eight bug jobs | Opus | 40 of 40 | 1.11 dollars | 1.11 dollars | 150 s |
+| All 18 jobs | Haiku | 53 of 60 | 0.16 dollars | 0.19 dollars | 120 s |
+| All 18 jobs | Sonnet | 56 of 60 | 0.45 dollars | 0.49 dollars | 77 s |
+| All 18 jobs | Sonnet, high effort | 60 of 60 | 0.59 dollars | 0.59 dollars | 123 s |
+| All 18 jobs | Opus | 60 of 60 | 1.14 dollars | 1.14 dollars | 149 s |
+
+Over all 18 jobs, with each job counted once, Opus cost plus 0.68 (interval plus 0.54 to plus 0.84) dollars more per run than Sonnet and solved plus 7.8 (interval plus 0.0 to plus 21.1) points more of its runs. Sonnet with high effort cost plus 0.16 (interval plus 0.09 to plus 0.24) dollars more and solved plus 7.8 (interval plus 0.0 to plus 20.0) points more. Haiku cost 0.29 dollars less (interval 0.27 to 0.33 less) and its share of solved runs was minus 3.3 (interval minus 15.6 to plus 4.4) points against Sonnet, so the gap could be zero or a loss. The solved-run intervals of Opus and Sonnet with high effort start at zero, so I cannot rule out that the difference is nothing. The cost differences are clear.
+
+Per finished job Opus cost 2.3 times as much as Sonnet (interval 2.0 to 2.7), Sonnet with high effort 1.2 times (interval 1.1 to 1.4) and Haiku 0.38 times (interval 0.27 to 0.50). Opus was slower too: its time was 49 seconds longer per job than Sonnet's (interval plus 21 to plus 78 seconds). Haiku was 86 seconds slower per job (interval plus 46 to plus 127 seconds), because it needed more requests and more output.
+
+### Where the runs failed
+
+Opus failed no run in the study. The 11 misses of the three smaller setups sit on four jobs. The physics job (job 10) was missed by both Haiku runs and both Sonnet runs, each with 17 of 18 hidden tests green, and solved by all four runs with high effort or Opus. Job 17, the second review round of the checker tool, was missed by all five Haiku runs. Job 12, the ground foes that stand still, and job 18, the unquoted colon in the frontmatter, each cost Sonnet one run. High effort missed none, but the one job where it made the difference is a single physics job, which is too thin to call high effort better than Sonnet in general.
 
 ## When starting small stops paying
 
-Starting on Sonnet and rerunning on Opus only after a failed test stays cheaper than using Opus for everything until Sonnet fails more than about 59 % of runs. In my runs it failed 5 %.
+Starting on Sonnet and rerunning on Opus only after a failed test stays cheaper than using Opus for everything until Sonnet fails more than about 41 % of runs. In my runs it failed 7 % (4 of 60). Move the slider to see where the two costs cross.
 
-The formula: cost per finished job with Sonnet first = 1.15 dollars + p x 2.40 dollars, where p is the share of runs where Sonnet fails its test, 1.15 dollars is the average Sonnet run and 2.40 dollars is what an Opus run cost on the one job Sonnet failed. Opus only costs 2.57 dollars (the average Opus run). The two are equal at p = (2.57 - 1.15) / 2.40 = 59 %. At my 5 % Sonnet first costs about 1.27 dollars. The calculation counts dollars only, not waiting time. (The page has a slider for p.)
+The formula: cost per finished job with Sonnet first = 0.45 dollars + p x 1.68 dollars, where p is the share of runs where Sonnet fails its test. Opus only costs 1.14 dollars. The two are equal at p = 41 %. At my 7 % Sonnet first costs about 0.57 dollars. The calculation counts dollars only, not waiting time. (The page has a slider for p.)
+
+The same calculation for a ladder with three steps shows how far the idea goes. Opus for everything costs 1.14 dollars per finished job, Sonnet first and Opus after a failed test 0.57, and Haiku first, then Sonnet, then Opus 0.28. The ladder assumes that every rerun solves the job and it counts no waiting time, and Haiku's runs were slower, so I treat it as a ceiling on the saving and not as a promise.
 
 ## How I use the two models today
 
@@ -60,21 +74,21 @@ Between 7 October and 1 December Opus carried 61 % of the usage of my main conve
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
-Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session, and Claude Code reads AGENTS.md only when there is no CLAUDE.md. Paste the rules into the file your agent reads.
+Paste the rules into the file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md.
 
 1. **Give a helper agent the smaller model when a test decides whether it worked.** When you hand a job to a helper agent and the job has a clear brief and a test or check that says whether it worked, start the helper on the smaller model.
 
-   Why: In my 40 runs the smaller model finished 19 of 20 and the larger one 20 of 20, so the larger one finished one more run. A finished job cost 1.21 dollars with the smaller model and 2.57 dollars with the larger one, which is 2.1 times as much. On the five small jobs each model solved all 10 of its runs, and the larger one cost 1.42 dollars more per run. The jobs came from one game project and each had a test, so the rule fits jobs like these and not open questions where nothing decides whether the result is right.
+   Why: In my 240 runs Sonnet finished 56 of 60 and Opus 60 of 60. A finished job cost 0.49 dollars with Sonnet and 1.14 dollars with Opus, which is 2.3 times as much (interval 2.0 to 2.7). On the five small jobs every setup solved all 10 of its runs and Opus cost 0.36 dollars more per run. Haiku was the cheapest per finished job at 0.19 dollars, but it finished 53 of 60 and missed all five runs of one job, so I use it only where a failed test costs little. The jobs came from my own projects and each had a test, so the rule fits jobs like these and not open questions where nothing decides whether the result is right.
 
-   Effect measured: same jobs, same briefs, same hidden tests, only the model changed: the smaller model solved 19 of 20 runs at 1.21 dollars per finished job, the larger one 20 of 20 at 2.57 dollars.
+   Effect measured: same jobs, same briefs, same hidden tests, only the model changed: Sonnet solved 56 of 60 runs at 0.49 dollars per finished job, Opus 60 of 60 at 1.14 dollars.
 
 2. **Rerun a job on the larger model after the smaller one failed its test.** If the test still fails after the smaller model's attempt, start a new run of the same job on the larger model and tell it what the test showed. Do not switch models in the middle of a run.
 
-   Why: One of the 20 Sonnet runs failed: a physics job where 17 of 18 hidden tests passed, and the other Sonnet run on the same job passed all 18. Opus solved both of its runs on that job, at 2.40 dollars each on average. If every job had started on Sonnet and only the failed one had been rerun on Opus, a finished job would have cost about 1.27 dollars instead of 2.57 (1.15 dollars for the average Sonnet run plus one in twenty times 2.40 dollars) Starting on Sonnet stays cheaper than Opus for everything until Sonnet fails more than about 59 % of runs. I say to start a new run and not to switch in the middle because in my real sessions the first request after a model switch wrote 71 % of the context to the cache anew, against 1.5 % for other requests (see [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/)).
+   Why: 4 of the 60 Sonnet runs failed: two on the physics job (17 of 18 hidden tests green), one on a bug job (10 of 11) and one where Sonnet could not run Python and changed nothing. Opus solved all 60 of its runs. One of these four was rerun on Opus for real, with the output of the failed tests in the brief: it passed all 18 tests at 1.81 dollars. The other three reruns could not be run, so I costed them at what Opus cost on the same job. If every job had started on Sonnet and only the failed runs had been rerun on Opus, a finished job would have cost about 0.57 dollars instead of 1.14 (0.45 dollars for the average Sonnet run plus 4 in 60 times 1.68 dollars). Starting on Sonnet stays cheaper than Opus for everything until Sonnet fails more than about 41 % of runs (see the slider above). I say to start a new run and not to switch in the middle because in my real sessions the first request after a model switch wrote 71 % of the context to the cache anew, against 1.5 % for other requests (see Case #001).
 
-   The saving is a calculation from these runs, I did not run the rule itself.
+   The saving is a calculation from these runs, and only one of the four reruns was run for real.
 
-## What these rules cost
+### What these rules cost
 
 Every line in a rules file is read on every request. The two rules above are 344 characters, which is about 85 tokens.
 
@@ -82,13 +96,13 @@ Every line in a rules file is read on every request. The two rules above are 344
 
 1. **Compare models by what a finished job costs, not by the price per token.** Before you change a default model, count what a finished job cost with each model, including the runs that failed.
 
-   Why: The price list says Opus 5.5 costs twice as much per token as Sonnet 5.5, so the price ratio alone would have told me 2. In my runs the cost of the same job with the larger model went from 1.1 times (one small job) to 5.2 times (a job that builds a new module), and over the five bigger jobs it was 3.4 times. The larger model also sent more requests on those bigger jobs, about 15 per run against about 10, so the price per token was only part of the difference.
+   Why: The price list says Opus 5.5 costs twice as much per token as Sonnet 5.5, so the price ratio alone would have told me 2. In my runs a finished job cost 2.3 times as much, and the cost per run of the same job with Opus went from 1.2 times (one job) to 4.0 times the cost with Sonnet (another job). Opus also sent more requests (median 17 per run against 11 for Sonnet), so the price per token was only part of the difference. Haiku cost a sixth of Opus per finished job (0.19 against 1.14 dollars), although each of its runs wrote more output. Effort is a second dial. Sonnet with high effort solved all 60 runs at 1.2 times Sonnet's cost per finished job (interval 1.1 to 1.4), and the one job where it mattered was a single physics job.
 
 2. **Test a model on a few of your own old jobs before you trust a before and after.** To learn whether a model is worth its price for you, run a few finished jobs of your own on both models with the test hidden, instead of comparing your sessions from before and after a change.
 
-   Why: On 26 November I started allowing Opus helpers only with my permission. In my real sessions the share of helper requests on Opus went from 20 % to 6 %, but the interval for that change (minus 23 to plus 10 points) includes zero, so I cannot say the rule did anything. The controlled runs answered what the sessions could not: 40 runs, about 74 dollars at list price, found the cost difference clearly (plus 0.89 to plus 1.91 dollars per run) and the difference in solved runs only faintly (plus 0 to plus 15 points).
+   Why: On 26 November I started allowing Opus helpers only with my permission. In my real sessions the share of helper requests on Opus went from 20 % to 6 %, but the interval for that change (minus 23 to plus 10 points) includes zero, so I cannot say the rule did anything. The controlled runs answered what the sessions could not: 240 runs, 140.98 dollars at list price, found the cost difference clearly (plus 0.54 to plus 0.84 dollars per run) and the difference in solved runs only faintly (plus 0 to plus 21 points).
 
-   Effect measured: the before and after of my real sessions could not tell the models apart, the 40 controlled runs could for cost and only just for solved runs.
+   Effect measured: the before and after of my real sessions could not tell the models apart, the 240 controlled runs could for cost and only just for solved runs.
 
 ## Claims checked
 
@@ -96,49 +110,60 @@ Here are four statements about the bigger model that I read or heard, and what t
 
 | Claim | Measured |
 | --- | --- |
-| "Opus is always better for code." | Not what I found on these jobs. Opus solved 20 of 20 runs against 19 of 20 for Sonnet, a gap of one run, and on nine of the ten jobs both models solved both runs. With 20 runs per model I cannot call a one-run gap a difference. |
-| "The bigger model saves tokens because it needs fewer attempts." | Not in my runs. Over all ten jobs Opus wrote about as many output tokens as Sonnet (17,900 against 17,700 per run on average) and sent more requests per run (15.8 against 13.7). |
-| "Opus costs five times as much as Sonnet." | Out of date for the current pair. The price list shows twice as much for Opus 5.5 (4 against 2 dollars per million input tokens, 20 against 10 for output). Older generations had other ratios. |
-| "Opus uses up the weekly limit about five times as fast." | I did not take this over. Anthropic's help page for the Pro and Max plans names no such factor, and I did not measure how much of my limit the runs used. |
+| "Opus is always better for code." | Not what I found on these jobs. Opus solved 60 of 60 runs against 56 of 60 for Sonnet, a gap of 4 runs, and Sonnet solved every run on 15 of the 18 jobs. The interval of the difference in solved runs (plus 0.0 to plus 21.1 points) starts at zero, so with 60 runs per setup I cannot call it a settled difference. |
+| "The bigger model saves tokens because it needs fewer attempts." | Not in my runs. Opus wrote more output per run than Sonnet (median 11,316 against 8,222 tokens) and sent more requests (median 17 against 11). |
+| "Opus costs five times as much as Sonnet." | Out of date for the current pair. The price list shows twice as much for Opus 5.5 (4 against 2 dollars per million input tokens, 20 against 10 for output), and in my runs a finished job cost 2.3 times as much. Older generations had other ratios. |
+| "Opus uses up the weekly limit about five times as fast." | I did not take this over. Anthropic's help page for the Pro and Max plans names no such factor, and I did not measure how much of my limit the runs used. The study did run into the weekly limit of its account on 8 December. |
 
 ## How the numbers were measured
 
 ### Summary
 
-- I ran ten jobs from my game project, each twice on Sonnet and twice on Opus, 40 runs in all, and checked every run against hidden tests taken from my original change. The runs cost 74.37 dollars at list price.
+- I ran 18 jobs on four setups, 80 runs on ten jobs from my game project (two per setup and job) and 160 runs on eight bug jobs (five per setup and job), and checked every run against hidden tests taken from my original change. The runs cost 140.98 dollars at list price.
 - Unless a rule says Effect measured, its numbers show the problem, not whether the rule fixed it.
+- Two checks I planned are not finished: the rerun of every failed Sonnet run on Opus (1 of 4 done) and a blind rating of how readable the passing changes are. The weekly limit of the account stopped them on 8 December, and I will extend this page when it resets on 10 December.
 
 ### Measurements
 
-| Job | What it asks | Sonnet solved | Opus solved | Sonnet cost per run (dollars) | Opus cost per run (dollars) |
+| Job | What it asks | Haiku (solved, cost per run) | Sonnet (solved, cost per run) | Sonnet, high effort (solved, cost per run) | Opus (solved, cost per run) |
 | --- | --- | --- | --- | --- | --- |
-| 1 | new small function | 2 of 2 | 2 of 2 | 0.66, 1.38 | 1.39, 1.22 |
-| 2 | fix a support check | 2 of 2 | 2 of 2 | 2.25, 2.85 | 4.27, 4.67 |
-| 3 | move a helper into the game code | 2 of 2 | 2 of 2 | 1.49, 1.72 | 2.24, 1.29 |
-| 4 | rule change for the worm | 2 of 2 | 2 of 2 | 1.99, 1.67 | 5.19, 4.56 |
-| 5 | extend a rule for the sling | 2 of 2 | 2 of 2 | 1.39, 1.61 | 2.53, 3.83 |
-| 6 | new module: a run as a state machine | 2 of 2 | 2 of 2 | 0.29, 0.29 | 1.35, 1.69 |
-| 7 | new module: a run log | 2 of 2 | 2 of 2 | 0.42, 0.42 | 1.43, 1.00 |
-| 8 | new module: a player script | 2 of 2 | 2 of 2 | 0.66, 1.11 | 2.63, 2.24 |
-| 9 | rules: residents with hit points | 2 of 2 | 2 of 2 | 0.75, 0.70 | 2.46, 2.56 |
-| 10 | physics: a barn frame that falls | 1 of 2 | 2 of 2 | 0.71, 0.66 | 2.45, 2.35 |
+| 1 | new small function | 2 of 2, 0.02 dollars | 2 of 2, 0.29 dollars | 2 of 2, 0.28 dollars | 2 of 2, 0.55 dollars |
+| 2 | fix a support check | 2 of 2, 0.33 dollars | 2 of 2, 0.71 dollars | 2 of 2, 0.73 dollars | 2 of 2, 0.85 dollars |
+| 3 | move a helper into the game code | 2 of 2, 0.02 dollars | 2 of 2, 0.27 dollars | 2 of 2, 0.28 dollars | 2 of 2, 0.64 dollars |
+| 4 | rule change for the worm | 2 of 2, 0.07 dollars | 2 of 2, 0.36 dollars | 2 of 2, 0.43 dollars | 2 of 2, 0.94 dollars |
+| 5 | extend a rule for the sling | 2 of 2, 0.06 dollars | 2 of 2, 0.39 dollars | 2 of 2, 0.46 dollars | 2 of 2, 0.84 dollars |
+| 6 | new module: a run as a state machine | 2 of 2, 0.02 dollars | 2 of 2, 0.32 dollars | 2 of 2, 0.41 dollars | 2 of 2, 0.75 dollars |
+| 7 | new module: a run log | 2 of 2, 0.20 dollars | 2 of 2, 0.43 dollars | 2 of 2, 0.72 dollars | 2 of 2, 1.19 dollars |
+| 8 | new module: a player script | 2 of 2, 0.42 dollars | 2 of 2, 0.64 dollars | 2 of 2, 1.35 dollars | 2 of 2, 1.95 dollars |
+| 9 | rules: residents with hit points | 2 of 2, 0.39 dollars | 2 of 2, 0.89 dollars | 2 of 2, 1.16 dollars | 2 of 2, 2.09 dollars |
+| 10 | physics: a barn frame that falls | 0 of 2, 0.63 dollars | 0 of 2, 0.91 dollars | 2 of 2, 1.26 dollars | 2 of 2, 2.08 dollars |
+| 11 | bug: a planned move ends on the wrong spot | 5 of 5, 0.22 dollars | 5 of 5, 0.50 dollars | 5 of 5, 0.70 dollars | 5 of 5, 1.20 dollars |
+| 12 | bug: ground foes stand still | 5 of 5, 0.28 dollars | 4 of 5, 0.60 dollars | 5 of 5, 0.68 dollars | 5 of 5, 1.21 dollars |
+| 13 | bug: the ram is always mounted when driving | 5 of 5, 0.17 dollars | 5 of 5, 0.52 dollars | 5 of 5, 0.73 dollars | 5 of 5, 1.58 dollars |
+| 14 | bug: a lit oven draws every swarm | 5 of 5, 0.03 dollars | 5 of 5, 0.35 dollars | 5 of 5, 0.37 dollars | 5 of 5, 0.82 dollars |
+| 15 | bug: shots to the right of a foe land too early | 5 of 5, 0.29 dollars | 5 of 5, 0.50 dollars | 5 of 5, 0.58 dollars | 5 of 5, 1.26 dollars |
+| 16 | bug: the menu showcase shows too many districts | 5 of 5, 0.03 dollars | 5 of 5, 0.28 dollars | 5 of 5, 0.33 dollars | 5 of 5, 0.69 dollars |
+| 17 | checker tool: second review round of fixes | 0 of 5, 0.03 dollars | 5 of 5, 0.25 dollars | 5 of 5, 0.33 dollars | 5 of 5, 0.80 dollars |
+| 18 | checker tool: unquoted colon in frontmatter | 5 of 5, 0.07 dollars | 4 of 5, 0.34 dollars | 5 of 5, 0.58 dollars | 5 of 5, 1.35 dollars |
 
-Over all ten jobs the average difference in cost per run between Opus and Sonnet, with each job counted once, was plus 1.42 dollars (interval 0.89 to 1.91), the average difference in time plus 39.6 seconds (interval minus 1.8 to plus 85.3) and the difference in the share of solved runs plus 5 points (interval 0 to 15). The medians and averages in the table at the top come from the same 40 runs.
+The cost figures are the average cost of the runs of a setup on a job. Over all 18 jobs the average difference in cost per run between Opus and Sonnet, with each job counted once, was plus 0.68 (interval plus 0.54 to plus 0.84) dollars, the average difference in time plus 49 (interval plus 21 to plus 78) seconds and the difference in the share of solved runs plus 7.8 (interval plus 0.0 to plus 21.1) points.
 
 ### Method and limitations
 
-- Each run started in a fresh folder with the code as it was just before my original change, without the docs, art and Markdown files. One headless run of Claude Code (`claude -p`) got the brief and could read, edit and write files, search, run the test runner and the type checker, and look at the git status and diff. It had no web access. My own settings, hooks and global rules file were switched off, and the hooks of the project were removed, so these runs show the models without my setup.
-- Every run started with a rules file of project text that had nothing to do with the job, so that the start was about the size of my real sessions: between 69k and 87k tokens at the first request, median 75.5k.
-- A run counts as solved when all hidden tests of my original change pass (between 3 and 18 tests per job). The agent never saw them and wrote its own tests. I checked every job before the runs: the hidden test is red on the code before my change and green on the code after it.
-- The cost is the figure Claude Code reports for each run at API list prices, not what my subscription charges, and I did not measure how much of my weekly limit the runs used. The time includes waiting for the API and other sessions of mine that ran at the same time, and I did not record the load of the machine.
-- Budget caps of 4 dollars (Sonnet) and 8 dollars (Opus) and a limit of 60 turns per run were set. No counted run hit a cap, the most expensive one cost 5.19 dollars.
-- The first five jobs ran from 5 to 7 December, and there the model names `sonnet` and `opus` pointed to Claude Sonnet 5 and Claude Opus 5. The other five ran on 8 December, when the same names pointed to Claude Sonnet 5.5 and Claude Opus 5.5. Both models of one job were always the same generation, but the two groups differ in the model version as well as in the size of the jobs, so the comparison between the groups mixes both. The price ratio of 2 comes from the list for the 5.5 pair, and I did not check the list for the older pair.
-- The runs of the five bigger jobs first failed for an invalid reason: a hook of my repository blocked every write in the run folder, so none of them could change a file. I removed the hooks from the run folders, discarded all 20 results and ran them again. Before that, one earlier batch had stopped on a session limit and was run again too, and one run crashed with a system error and was repeated. The discarded runs are kept apart and none of them is counted.
-- I wrote the briefs from my original changes. Three of the bigger jobs build a whole new module from a brief of 490 to 530 words that nearly sketches the code, so they test how well a model follows a long description more than how it solves an open problem. I left out harder candidates because no fair brief was possible without giving away the test. The ten jobs are also changes that my own sessions had already solved, with Sonnet 5.5 as co-author in the commit lines, which could favour Sonnet.
-- There are two runs per model and job. One failed run moves the solved share by 5 points. The intervals come from drawing whole jobs again with replacement (1,000 draws, seed 7), because the two runs of one job resemble each other. With ten jobs they are wide.
-- I did not set the effort level, so every run used the default of its model. Effort is a second dial next to the model, and I did not measure it.
-- The break-even of 59 % is a calculation from these runs, not a measurement. It uses the average Sonnet run (1.15 dollars) and the Opus cost of the one job Sonnet failed (2.40 dollars) as the price of a rerun. If a failed job cost as much as the average Opus run (2.57 dollars), the break-even would be 55 %. It counts dollars only: a rerun also adds the time of a second run, so waiting time is not in the calculation. The failure share of 5 % is one failed run in 20, so it is a rough figure.
-- One person, one machine, one project, one programming language.
+- Each run started in a fresh folder with the code as it was just before my original change, without the docs, art and Markdown files. Where a job needed images or sounds that the export leaves out, I added empty placeholder files so that the tests could load. One headless run of Claude Code (claude -p) got the brief and could read, edit and write files, search, run the test runner and the type checker, and look at the git status and diff. It had no web access. My own settings, hooks and global rules file were switched off, and the hooks of the project were removed, so these runs show the models without my setup.
+- Every run of the ten first jobs and the six bugs from my game project started with a rules file of project text that had nothing to do with the job, so that the start was about the size of my real sessions (median 75k tokens at the first request over all runs). The two jobs from this website kept the rules file of the website repository.
+- A run counts as solved when all hidden tests of my original change pass (between 2 and 71 tests per job). The agent never saw them and wrote its own tests. I checked every job before the runs: the hidden test is red on the code before my change and green on the code after it.
+- The two website jobs run Python tests, and Python commands were not on the list of commands the agent could run, because the list was written for the game project. Every setup was equally affected, but the agents had to work without running the checker, which is where Haiku failed five of five runs and one Sonnet run changed nothing. I counted those runs as failures and did not filter them out afterwards.
+- The cost is the figure Claude Code reports for each run at API list prices, not what my subscription charges, and I did not measure how much of my weekly limit the runs used. The time includes waiting for the API and the other runs that ran at the same time, because three runs were active at once. I did not record the load of the machine.
+- Budget caps per run were set and a limit of 80 turns and 60 minutes for the bug jobs. The caps per run for the ten first jobs were 4 dollars for Haiku and Sonnet, 6 for Sonnet with high effort and 8 for Opus, and for the bug jobs 6, 8, 10 and 12 dollars. 0 counted runs ended without a normal finish and the most expensive run cost 2.12 dollars.
+- I fixed the model versions per run (Claude Haiku 5.5, Sonnet 5.5, Opus 5.5) and read the version Claude Code reported. Claude Code also sends small side requests to Haiku in every run, so Haiku appears as a second model in the report of the other setups. The set effort was high only for the setup called high effort, every other run used the default of its model.
+- I wrote the briefs from my original changes. The module jobs (6 to 9) are a brief that nearly sketches the code, so they test how well a model follows a long description more than how it solves an open problem. The bug jobs describe what goes wrong and not where. All jobs are changes that my own sessions had already solved, with Claude as co-author in the commit lines, which could favour Claude models.
+- To find jobs that can make Opus fail, I first ran two Opus runs on each of 15 candidate bugs. Opus solved 30 of 30, so no job showed the mixed result I had planned to select by. I took the eight candidates with the highest Opus cost in those trial runs instead (cost as a stand-in for hard), which means the bug jobs are selected for effort and not for failure. The trial runs cost 27.00 dollars and are not part of any number above.
+- Runs that failed for a reason outside the model do not count. Two runs of the ten first jobs stopped on a session limit and ran again, three runs of the bug jobs ran while the disk was full and ran again, and the cost of those partial runs is not in the table. One more run (Sonnet with high effort on the menu showcase bug) lost its test result when the disk filled up, so I applied its saved change to a fresh copy of the code and ran the hidden tests again: it passed all 71. Its original result line is kept and the rerun is listed in a separate file. All discarded runs are kept apart.
+- There are two runs per setup on each of the ten first jobs and five on each bug job. One failed run moves the solved share of the small jobs by 10 points and of the bug jobs by 2.5. The intervals come from drawing whole jobs again with replacement (1,000 draws, seed 7), because the runs of one job resemble each other. With 18 jobs they are wide.
+- The break-even of 41 % is a calculation from these runs, not a measurement. It uses the average Sonnet run (0.45 dollars) and the average Opus cost on the four jobs where Sonnet failed a run (1.68 dollars) as the price of a rerun. Only one of the four reruns was really run, with the test output in the brief (passed, 1.81 dollars, where the average for that job was 2.08), the other three could not run because the weekly limit of the account was reached. It counts dollars only, so waiting time is not in it. The failure share of 7 % is 4 runs in 60, so it is a rough figure.
+- I wanted a blind rating of the passing changes (readability, size, maintainability) by readers who do not know which setup wrote them. A first trial rated only three of the 18 jobs before the weekly limit stopped it, which is too little to say anything, so no rating is reported here.
+- One person, one machine, 16 jobs from one game project and two from one website, written in TypeScript and Python.
 
 ## Sources
 
@@ -147,3 +172,4 @@ Over all ten jobs the average difference in cost per run between Opus and Sonnet
 - [Claude Code, costs](https://code.claude.com/docs/en/costs): costs grow with the context, and Opus as the default is named as a usual reason for high spending
 - [Anthropic, effort](https://platform.claude.com/docs/en/build-with-claude/effort): effort as a second setting next to the model, read only as an overview
 - [Using Claude Code with your Pro or Max plan](https://support.claude.com/en/articles/11145838): weekly and 5-hour limits, no factor between models
+
