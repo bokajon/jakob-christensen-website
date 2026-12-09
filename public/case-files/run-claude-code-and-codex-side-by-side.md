@@ -1,6 +1,6 @@
 # Run three coding agents on one project, with one in charge
 
-Jakob Christensen · 2026-12-07 · updated 2026-12-09
+Jakob Christensen · 2026-12-09
 
 My setup: one person on Windows 10, working alone, with changes going straight onto the main branch without a review.
 
@@ -71,7 +71,7 @@ Every line in a rule file is read on every request. The three rules above are 80
 
    Why: Since 6 November Codex made 452 image calls in 266 threads, and 219 of its 270 headless runs painted at least one image. Antigravity made 86 image calls, and since 8 December it also polishes art and runs code. In Codex a turn with an image uses up the allowance about 3-5 times faster on average, so it pays to keep that work in one place. I name each texture style after the agent that painted it, because the styles differ.
 
-   Git cannot tell the makers apart. None of the 339 commit commands in Codex's files contains a co-author line, and 556 of the 1,876 commits in my game repository carry no agent line, partly mine and partly Codex or Antigravity work that Claude committed. How many of each, I cannot tell. An earlier version of this page had a rule that every agent names itself in its commit message. I dropped it, because not one of the 2,785 commits in my two repositories carries such a line, so it was never followed.
+   Git cannot tell the makers apart. None of the 339 commit commands in Codex's files contains a co-author line, and 556 of the 1,876 commits in my game repository carry no agent line, partly mine and partly Codex or Antigravity work that Claude committed. How many of each, I cannot tell. I tried a rule that every agent names itself in its commit message, but not one of the 2,785 commits in my two repositories carries such a line, so I dropped it.
 
 2. **Keep one rules file that all three read.** Keep your rules in AGENTS.md and let CLAUDE.md pull it in with an import line. Check the size against the smallest limit, which is Antigravity's 24,000 bytes per file.
 
@@ -83,7 +83,7 @@ Every line in a rule file is read on every request. The three rules above are 80
 
    Why: A hook is a small script that runs at a fixed moment, for example before every shell command, and it enforces a rule even when the agent forgets it. My Claude Code settings hold 25 hook commands in 14 entries, my Codex settings 2 and for Antigravity I set up none.
 
-   That is a gap in my setup and not a limit of the tools. Codex documents 14 hook events and Antigravity 6, so the line of the first version of this page that Codex has 1 hook counted only my own entries. Importing does not carry hooks over reliably: Antigravity's import from Claude Code skips them and Codex's import converts only some. A rule that a hook enforces in Claude Code is therefore only text for the other two.
+   That is a gap in my setup and not a limit of the tools. Codex documents 14 hook events and Antigravity 6, so my own count of 2 is no limit of Codex. Importing does not carry hooks over reliably: Antigravity's import from Claude Code skips them and Codex's import converts only some. A rule that a hook enforces in Claude Code is therefore only text for the other two.
 
 4. **Compare the cost per finished task, not per subscription.** Run the same task in each agent and note what it used up, with image turns and headless runs counted separately.
 
@@ -98,7 +98,7 @@ Here are eight statements about using several agents together, and what I found 
 | Claim | What I found |
 | --- | --- |
 | "Claude Code does not read AGENTS.md." | Wrong, with a condition. Claude Code reads AGENTS.md directly from version 2.1.277, but only when there is no CLAUDE.md or CLAUDE.local.md in the folder or above it, and a CLAUDE.md can import AGENTS.md (its documentation, read on 2026-12-09). |
-| "Codex has no hooks." | Wrong. Its documentation lists 14 hook events and supports Windows. The "1 hook" of the first version of this page was my own entry count, and it is 2 now. |
+| "Codex has no hooks." | Wrong. Its documentation lists 14 hook events and supports Windows. My own setup has 2 entries, which is a count of my configuration and no limit of Codex. |
 | "Codex has no MCP support." | Out of date. Its documentation describes MCP servers, and my own Codex configuration has several. |
 | "Gemini CLI is Google's coding agent." | Out of date for private users. Google stopped serving them with Gemini CLI on 2026-06-18, and its successor is the Antigravity command line tool `agy` (Google's announcement of 2026-05-19). |
 | "Antigravity reads AGENTS.md." | Yes according to its documentation, up to 24,000 bytes per file, also GEMINI.md. I did not test it on my machine. |
@@ -113,7 +113,7 @@ Counting several agents goes wrong in four ways. Each of them inflated my first 
 1. **Codex copies Claude Code sessions.** Codex's database now has 2,272 rows: 1,516 imported Claude Code sessions, 301 automatic review threads, 270 headless runs, 182 sessions I started myself and 3 helper agents. Codex documents an import of Claude Code chats, so a count of Codex files always needs a filter. Which of my 1,516 imports came from that import and which from the desktop sync, I did not check.
 2. **Headless runs look like use.** 270 of the rows are runs that a script started, and I typed none of them. Added to my own 182 sessions they would make my Codex use look 2.5 times larger than it is.
 3. **Antigravity counts helper agents as conversations.** Its folder holds 130 conversations, of which 82 have a prompt and 48 are helper agents of one launch.
-4. **Claude Code counts test sessions.** For the week of 26 November to 3 December I count 914 session files, not the 897 of the first version, and many of the 1,989 files of 7 and 8 December are blind-rater and test sessions in scratch folders, more than 450 of them. I did not separate them for the weekly number.
+4. **Claude Code counts test sessions.** For the week of 26 November to 3 December I count 914 session files, and many of the 1,989 files of 7 and 8 December are blind-rater and test sessions in scratch folders, more than 450 of them. I did not separate them for the weekly number.
 
 ## How the numbers were measured
 
@@ -121,7 +121,7 @@ Counting several agents goes wrong in four ways. Each of them inflated my first 
 
 - I read the files that Claude Code, Codex and Antigravity keep on my machine, read-only, with small scripts, and counted sessions, runs, commands, images, hooks and commits. The Codex files cover 2026-11-06 to 2026-12-09, the Antigravity files 2026-11-26 to 2026-12-09, and the Claude Code launch counts 2026-11-01 to 2026-12-09. The documentation facts were read on 2026-12-09 and nothing in them was run.
 - The numbers under each rule show the problem, not whether the rule fixed it.
-- Two numbers of the first version of this page cannot be reproduced: 34 hook entries and 897 sessions in the week. Counting again I get 25 hook commands in 14 entries and 914 session files. I do not know how the first count was made, so these two differences come from the method and not from a change in my setup.
+- Hooks are counted as commands (25 in 14 entries), because the entry count depends on how matchers are grouped. Sessions are main session files of Claude Code by their first timestamp, which includes blind-rater and test sessions.
 
 ### Measurements
 

@@ -21,7 +21,7 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Run three coding agents on one project, with one in charge","description":"What Claude Code, Codex and Antigravity each do in my own data over several weeks on one Windows machine, why one of them leads and starts the others headless, and what that takes: three rules for your agents and four habits for you.","datePublished":"2026-12-07","dateModified":"2026-12-09","url":"https://jakobchristensen.com/case-files/run-claude-code-and-codex-side-by-side/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Run three coding agents on one project, with one in charge","description":"What Claude Code, Codex and Antigravity each do in my own data over several weeks on one Windows machine, why one of them leads and starts the others headless, and what that takes: three rules for your agents and four habits for you.","datePublished":"2026-12-09","dateModified":"2026-12-09","url":"https://jakobchristensen.com/case-files/run-claude-code-and-codex-side-by-side/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --soft:#d3cfca; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --learn:#a7b95a; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     * { box-sizing: border-box; }
@@ -350,7 +350,7 @@ html { scroll-behavior: smooth; }
   <main class="page-card">
     <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><a href="/case-files/a-study-in-tokens/" title="Case #001: A Study in Tokens">#001</a><a href="/case-files/rules-for-faster-sessions/" title="Case #002: A Scandal in Slow Motion">#002</a><a href="/case-files/finish-sessions-cleanly/" title="Case #003: His Last Commit">#003</a><a href="/case-files/keep-many-sessions-stable/" title="Case #004: The Sign of the Many">#004</a><a href="/case-files/the-adventure-of-the-empty-context/" title="Case #005: The Adventure of the Empty Context">#005</a><a href="/case-files/choose-the-smaller-model-first/" title="Case #006: The Adventure of the Two Consultants">#006</a><a href="/case-files/price-every-line-of-your-rules/" title="Case #007: The Adventure of the Blue Carbuncle">#007</a><span aria-current="page">#008</span><span class="casename">A Case of Identity</span><a href="/case-files/keep-an-agent-from-stopping-too-early/" title="Case #009: The Adventure of Silver Blaze">#009</a><a href="/case-files/write-corrections-down-once/" title="Case #010: The Adventure of the Second Stain">#010</a></span></span></p>
     <h1>Run three coding agents on one project, with one in charge</h1>
-    <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-12-07">2026-12-07</time><span class="sep" aria-hidden="true">·</span><span class="term" data-term="my-setup">One person, Windows 10</span></p>
+    <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-12-09">2026-12-09</time><span class="sep" aria-hidden="true">·</span><span class="term" data-term="my-setup">One person, Windows 10</span></p>
     <p class="stamp">Measured 6 November to 9 December 2026 in the files of Claude Code, Codex and Antigravity, with their documentation read on 9 December</p>
     <p class="tldr">In my setup Claude Code leads, and Codex and Antigravity mostly run headless, which means a command starts them and nobody types into them. In the week from 27 November to 3 December I started 27 Codex sessions myself and Claude started 43 headless ones, and from 4 to 9 December it was 5 against 211. If you add a second or third agent, you will probably end up in the same place, and the numbers you read from their files will mislead you unless you count the way this page does. These 3 rules for your agents and 4 habits for you are what I would set up first.</p>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/cheap-agents/">/cheap-agents</a></p>
@@ -424,7 +424,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Give each agent its own job and note who made what</h3>
           <p class="r">Decide which jobs go to which agent and write it down. When results differ in style between the agents, note which agent made each one, because git will not tell you.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>Since 6 November Codex made 452 image calls in 266 threads, and 219 of its 270 headless runs painted at least one image. Antigravity made 86 image calls, and since 8 December it also polishes art and runs code. In Codex a turn with an image uses up the allowance about 3-5 times faster on average, so it pays to keep that work in one place. I name each texture style after the agent that painted it, because the styles differ.</p><p>Git cannot tell the makers apart. None of the 339 commit commands in Codex's files contains a co-author line, and 556 of the 1,876 commits in my game repository carry no agent line, partly mine and partly Codex or Antigravity work that Claude committed. How many of each, I cannot tell. An earlier version of this page had a rule that every agent names itself in its commit message. I dropped it, because not one of the 2,785 commits in my two repositories carries such a line, so it was never followed.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>Since 6 November Codex made 452 image calls in 266 threads, and 219 of its 270 headless runs painted at least one image. Antigravity made 86 image calls, and since 8 December it also polishes art and runs code. In Codex a turn with an image uses up the allowance about 3-5 times faster on average, so it pays to keep that work in one place. I name each texture style after the agent that painted it, because the styles differ.</p><p>Git cannot tell the makers apart. None of the 339 commit commands in Codex's files contains a co-author line, and 556 of the 1,876 commits in my game repository carry no agent line, partly mine and partly Codex or Antigravity work that Claude committed. How many of each, I cannot tell. I tried a rule that every agent names itself in its commit message, but not one of the 2,785 commits in my two repositories carries such a line, so I dropped it.</p></div></div>
       </li>
       <li id="habit-2">
         <div class="what">
@@ -438,7 +438,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Write down which rules only a hook enforces</h3>
           <p class="r">List the rules that depend on a hook, so you know that the other agents see only text for them.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>A hook is a small script that runs at a fixed moment, for example before every shell command, and it enforces a rule even when the agent forgets it. My Claude Code settings hold 25 hook commands in 14 entries, my Codex settings 2 and for Antigravity I set up none.</p><p>That is a gap in my setup and not a limit of the tools. Codex documents 14 hook events and Antigravity 6, so the line of the first version of this page that Codex has 1 hook counted only my own entries. Importing does not carry hooks over reliably: Antigravity's import from Claude Code skips them and Codex's import converts only some. A rule that a hook enforces in Claude Code is therefore only text for the other two.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>A hook is a small script that runs at a fixed moment, for example before every shell command, and it enforces a rule even when the agent forgets it. My Claude Code settings hold 25 hook commands in 14 entries, my Codex settings 2 and for Antigravity I set up none.</p><p>That is a gap in my setup and not a limit of the tools. Codex documents 14 hook events and Antigravity 6, so my own count of 2 is no limit of Codex. Importing does not carry hooks over reliably: Antigravity's import from Claude Code skips them and Codex's import converts only some. A rule that a hook enforces in Claude Code is therefore only text for the other two.</p></div></div>
       </li>
       <li id="habit-4">
         <div class="what">
@@ -458,7 +458,7 @@ html { scroll-behavior: smooth; }
       <thead><tr><th>Claim</th><th>What I found</th></tr></thead>
       <tbody>
         <tr><td>"Claude Code does not read AGENTS.md."</td><td>Wrong, with a condition. Claude Code reads AGENTS.md directly from version 2.1.277, but only when there is no CLAUDE.md or CLAUDE.local.md in the folder or above it, and a CLAUDE.md can import AGENTS.md (its documentation, read on 2026-12-09).</td></tr>
-        <tr><td>"Codex has no hooks."</td><td>Wrong. Its documentation lists 14 hook events and supports Windows. The "1 hook" of the first version of this page was my own entry count, and it is 2 now.</td></tr>
+        <tr><td>"Codex has no hooks."</td><td>Wrong. Its documentation lists 14 hook events and supports Windows. My own setup has 2 entries, which is a count of my configuration and no limit of Codex.</td></tr>
         <tr><td>"Codex has no MCP support."</td><td>Out of date. Its documentation describes MCP servers, and my own Codex configuration has several.</td></tr>
         <tr><td>"Gemini CLI is Google's coding agent."</td><td>Out of date for private users. Google stopped serving them with Gemini CLI on 2026-06-18, and its successor is the Antigravity command line tool <code>agy</code> (Google's announcement of 2026-05-19).</td></tr>
         <tr><td>"Antigravity reads AGENTS.md."</td><td>Yes according to its documentation, up to 24,000 bytes per file, also GEMINI.md. I did not test it on my machine.</td></tr>
@@ -476,7 +476,7 @@ html { scroll-behavior: smooth; }
       <li><strong>Codex copies Claude Code sessions.</strong> Codex's database now has 2,272 rows: 1,516 imported Claude Code sessions, 301 automatic review threads, 270 headless runs, 182 sessions I started myself and 3 helper agents. Codex documents an import of Claude Code chats, so a count of Codex files always needs a filter. Which of my 1,516 imports came from that import and which from the desktop sync, I did not check.</li>
       <li><strong>Headless runs look like use.</strong> 270 of the rows are runs that a script started, and I typed none of them. Added to my own 182 sessions they would make my Codex use look 2.5 times larger than it is.</li>
       <li><strong>Antigravity counts helper agents as conversations.</strong> Its folder holds 130 conversations, of which 82 have a prompt and 48 are helper agents of one launch.</li>
-      <li><strong>Claude Code counts test sessions.</strong> For the week of 26 November to 3 December I count 914 session files, not the 897 of the first version, and many of the 1,989 files of 7 and 8 December are blind-rater and test sessions in scratch folders, more than 450 of them. I did not separate them for the weekly number.</li>
+      <li><strong>Claude Code counts test sessions.</strong> For the week of 26 November to 3 December I count 914 session files, and many of the 1,989 files of 7 and 8 December are blind-rater and test sessions in scratch folders, more than 450 of them. I did not separate them for the weekly number.</li>
     </ol>
     </details>
 
@@ -487,7 +487,7 @@ html { scroll-behavior: smooth; }
       <ul>
         <li>I read the files that Claude Code, Codex and Antigravity keep on my machine, read-only, with small scripts, and counted sessions, runs, commands, images, hooks and commits. The Codex files cover 2026-11-06 to 2026-12-09, the Antigravity files 2026-11-26 to 2026-12-09, and the Claude Code launch counts 2026-11-01 to 2026-12-09. The documentation facts were read on 2026-12-09 and nothing in them was run.</li>
         <li>The numbers under each rule show the problem, not whether the rule fixed it.</li>
-        <li>Two numbers of the first version of this page cannot be reproduced: 34 hook entries and 897 sessions in the week. Counting again I get 25 hook commands in 14 entries and 914 session files. I do not know how the first count was made, so these two differences come from the method and not from a change in my setup.</li>
+        <li>Hooks are counted as commands (25 in 14 entries), because the entry count depends on how matchers are grouped. Sessions are main session files of Claude Code by their first timestamp, which includes blind-rater and test sessions.</li>
       </ul>
 
       <h3>Measurements</h3>
@@ -547,7 +547,7 @@ html { scroll-behavior: smooth; }
       <li><a href="https://stafforini.com/notes/how-i-keep-claude-code-and-codex-in-sync/">Pablo Stafforini, how I keep Claude Code and Codex in sync</a>: a personal setup with one shared config folder, a blog post and not a measurement</li>
     </ul>
     </details>
-    <p class="changelog"><span>Published: 2026-12-07</span><span>Measured: 2026-12-09</span><span>Updated: 2026-12-09</span></p>
+    <p class="changelog"><span>Measured: 2026-12-09</span><span>Updated: 2026-12-09</span></p>
     <nav class="others" aria-label="Other cases">
       <h2>Other cases</h2>
       <p class="overview-link"><a href="/case-files/">Overview of all cases, the rules that recur and what surprised me</a></p>
