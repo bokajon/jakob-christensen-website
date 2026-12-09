@@ -65,6 +65,20 @@ function frontDesc(name) {
   const d = t.match(/^description:\s*(.+)$/m);
   return d ? unquoteYaml(d[1]) : "";
 }
+// "When the agent uses it" shows only the part of the description from its first "Use" sentence on, because the page text above
+// already says what the skill does. The heading talks about the agent in the third person, so the text does too ("The agent uses it"
+// instead of the imperative "Use"), and "Not for" gets its own paragraph (Jakob, 2026-12-09). Without a "Use" sentence the whole
+// description stays.
+function whenParas(full) {
+  const i = full.indexOf(". Use ");
+  if (i < 0) return [full];
+  const when = full.slice(i + 2)
+    .replace(/^Use (it )?/, "The agent uses it ")
+    .replace(/\. Also use it /g, ". The agent also uses it ")
+    .replace(/\. Also use /g, ". The agent also uses it ");
+  const j = when.search(/\. Not /);
+  return j < 0 ? [when] : [when.slice(0, j + 1), when.slice(j + 2)];
+}
 function metaDesc(sum) {
   const s = `${sum}. A free skill for coding agents by Jakob Christensen.`;
   return s.length > 160 ? s.slice(0, 157) + "..." : s;
@@ -156,7 +170,7 @@ ${navCss}
       <a href="${GITHUB}/plugins/${s.name}/skills/${s.name}">GitHub Source</a>
     </p>
     <h2>When the agent uses it</h2>
-    <p>${esc(full)}</p>
+    ${whenParas(full).map(p => `<p>${esc(p)}</p>`).join("\n    ")}
     <h2>Install</h2>
     <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex, copy the unzipped skill folder into <code>~/.agents/skills</code> instead (the folder the Codex documentation names for personal skills) and restart Codex if the skill does not show up.</p>
     <nav class="more-skills" aria-label="More skills">
