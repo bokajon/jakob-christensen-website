@@ -4,9 +4,9 @@ Jakob Christensen · 2026-12-08 · Online: https://jakobchristensen.com/case-fil
 
 My setup: one person on Windows 10, working alone, with changes going straight onto the main branch without a review.
 
-Compiled on 8 December 2026 from the nine cases below.
+Compiled on 8 December 2026 from the ten cases below.
 
-I use coding agents all day, and I kept wondering which of my habits and rules actually help. So I measured them, and the Case Files are nine case studies from that work with Claude Code and Codex. All numbers are mine, from one person on Windows with many sessions running in parallel.
+I use coding agents all day, and I kept wondering which of my habits and rules actually help. So I measured them, and the Case Files are ten case studies from that work with Claude Code and Codex. All numbers are mine, from one person on Windows with many sessions running in parallel.
 
 Each case ends in rules you can paste into the file your agent reads at the start of every session, the rules file, and sometimes in habits for you. Under every rule a Why line says what I counted or why I think the rule works, so you can judge whether it fits your own setup before you copy it. The chapter How the numbers were measured at the bottom of a case says how I counted, for example in [Case #005](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/), where two small models labelled 6,284 of my messages as a correction or not.
 
@@ -40,7 +40,7 @@ In four cases the numbers did not match what a rule, a hook or a popular claim p
 
 4. **A stop hook closes few stops for good.** A stop hook blocks the agent from ending its turn while open items remain. In the week of 1 to 7 December mine blocked a stop 331 times. The agent kept working 175 times (53 %), stopped again at once 156 times and was closed for good only 43 times, which is 13 % of the blocks. [Case #009](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/) says why the hook is a safety net and not the cure.
 
-## The nine cases
+## The ten cases
 
 - [Case #001: A Study in Tokens](https://jakobchristensen.com/case-files/a-study-in-tokens/): 5 Rules + 6 Habits to reduce Agent Usage
 - [Case #002: A Scandal in Slow Motion](https://jakobchristensen.com/case-files/rules-for-faster-sessions/): 6 Rules + 3 Habits to speed up Agent Sessions
@@ -64,4 +64,4 @@ For these cases a script of mine produced a number that the case quotes, and it 
 
 ## How this page was compiled
 
-Every number on this page is copied word for word from the case it links to, and none was measured again for this page. I found the seven recurring rules by reading the rule titles of all nine cases and keeping only those that I could find in at least two of them. The four findings are results where a case says that its own numbers did not match a rule, a hook or a claim.
+Every number on this page is copied word for word from the case it links to, and none was measured again for this page. I found the seven recurring rules by reading the rule titles of all ten cases and keeping only those that I could find in at least two of them. The four findings are results where a case says that its own numbers did not match a rule, a hook or a claim.

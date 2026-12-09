@@ -297,6 +297,11 @@
     .group-cases .case-link .skill-sum { margin-left: 0; }
     .group-cases .cases-intro { margin-bottom: 1.475rem; } /* same gap below the intro line as between two cases (head padding-bottom + li gap) */
     @media (min-width: 40rem) { .group-cases .cases-intro { margin-bottom: 1.6rem; } }
+    /* Overview link sits between the intro and the first case */
+    .group-cases .cases-intro { margin-bottom: 0.6rem; }
+    .group-cases > .cases-all, .group-cases:last-of-type > .cases-all { margin-bottom: 1.475rem; }
+    @media (min-width: 40rem) { .group-cases > .cases-all, .group-cases:last-of-type > .cases-all { margin-bottom: 1.6rem; } }
+    .group-cases > .skills:last-child { margin-bottom: calc(var(--pad) + 0.3rem); }
     .case-link .skill-sum b { color: var(--cases-hue, #4fb3a5); font-weight: 400; }
     /* Cases head (Jakob, 2026-12-07: lively folder icon + stamp counter): on hover the icon tilts, the folder flap folds forward and a sheet slides out; the counter is a slightly turned frame stamp in the second colour of the Case Files (--learn #4fb3a5, Jakob 2026-12-07) that straightens a little. */
     .group-cases .f-front { fill: var(--surface); transform-origin: 3px 19.5px; transition: transform 300ms ease; }
@@ -1102,7 +1107,8 @@
             <h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 18V9a1.5 1.5 0 0 0-1.5-1.5h-7.2L10.5 5H4.5A1.5 1.5 0 0 0 3 6.5z"/><rect class="f-sheet" x="6.5" y="10.5" width="11" height="6" rx="0.8"/><path class="f-front" d="M3 10.5h18V18a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18z"/></svg><span class="group-text"><span>Cases</span></span></h3>
             <span class="group-meta"><span class="group-count"></span><span class="group-sign" aria-hidden="true"></span></span>
           </summary>
-          <p class="skill-desc cases-intro">Case studies from my own sessions with coding agents: one problem each, with the rules and habits that solved it.</p>
+          <p class="skill-desc cases-intro">Case studies from my agent sessions: one problem each, and what solved it.</p>
+          <p class="skill-desc skill-more cases-all"><a href="case-files/">Overview of the Case Files →</a></p>
           <ul class="skills">
             <li>
               <a class="skill-head case-link" href="case-files/a-study-in-tokens/">
@@ -1165,7 +1171,6 @@
               </a>
             </li>
           </ul>
-          <p class="skill-desc skill-more cases-all"><a href="case-files/">Overview of the Case Files →</a></p>
           </details></template><script>if(window.__classic){var t=document.currentScript.previousElementSibling;t.replaceWith(t.content)}</script><!--cb:piece2:end-->
         </div>
 <!--cb:proj:start--><template id="cb-proj">        <div class="group-divider pd" role="presentation" id="projects"><span>Projects</span></div>
