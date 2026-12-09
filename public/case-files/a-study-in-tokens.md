@@ -1,4 +1,4 @@
-# 5 Rules + 6 Habits to reduce Agent Usage
+# 5 Rules + 5 Habits to reduce Agent Usage
 
 Jakob Christensen · 2026-11-27 · Online: https://jakobchristensen.com/case-files/a-study-in-tokens/
 
@@ -70,29 +70,25 @@ My test run in a scratch folder is under Claims checked. Claude Code also has `/
 
 ## Habits for you (an agent cannot do these)
 
-1. **Pick the model before you start.** Pick model and effort at the start of a session. A model switch mid-session loses the cache. An effort change does not on current models (see Claims checked). In Claude Code, the setting `model` sets the model it starts with and `effortLevel` sets a default effort level.
-
-   Why: A new model cannot use the old model's cache, so the whole context is written to the cache again, which costs more than reading it. Such requests were rare in my sessions, 0.5 % of usage.
-
-2. **One part, one session.** When a task has several separate parts, give each part its own fresh session.
+1. **One part, one session.** When a task has several separate parts, give each part its own fresh session.
 
    Why: A new part of a task rarely needs the old conversation, but if you stay in the same session, every request carries it along.
 
-3. **After a long break, start fresh.** After a break of over an hour in a long conversation, start fresh from a handoff file. What counts as long is your call. I count the growth since the start: about 30k tokens, which is about 120k in total for me (see [Case #005](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/)). Look at /context in a fresh session first, because a session can already start with tens of thousands of tokens of rules, tools and instructions.
+2. **After a long break, start fresh.** After a break of over an hour in a long conversation, start fresh from a handoff file. What counts as long is your call. I count the growth since the start: about 30k tokens, which is about 120k in total for me (see [Case #005](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/)). Look at /context in a fresh session first, because a session can already start with tens of thousands of tokens of rules, tools and instructions.
 
    Why: On a subscription the cache of the main conversation expires after one hour (while you use your plan's included usage), so after a longer pause the whole context is written again. Such requests made up 4.6 % of usage.
 
    The [/fresh](https://jakobchristensen.com/skills/fresh/) skill also resumes work from a handoff file after a long pause.
 
-4. **Compact while the cache is still valid.** Compact (summarise the conversation) at natural breaks while the cache is still valid, never right after a long pause. Use /rewind to drop a dead end, /clear for an empty conversation.
+3. **Compact while the cache is still valid.** Compact (summarise the conversation) at natural breaks while the cache is still valid, never right after a long pause. Use /rewind to drop a dead end, /clear for an empty conversation.
 
    Why: Compacting means the agent reads the whole conversation to summarise it. That is cheap while the cache is valid and expensive once it has expired.
 
-5. **Switch off unused MCP servers.** Turn off MCP servers you do not use.
+4. **Switch off unused MCP servers.** Turn off MCP servers you do not use.
 
    Why: An MCP server is a connection that gives the agent access to an external tool. On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise the description of every tool (what it does and how to call it) goes out with each request.
 
-6. **Watch the cache hit rate.** Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only). In Claude Code, the setting `statusLine` can run a script that shows the cache hit rate live (see Check your own setup).
+5. **Watch the cache hit rate.** Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only). In Claude Code, the setting `statusLine` can run a script that shows the cache hit rate live (see Check your own setup).
 
    Why: The cache hit rate is the share of the context that was read from the cache instead of written again. A low rate means you pay the higher write price too often.
 
@@ -239,6 +235,7 @@ Claude Code can also send requests while you are away. The documentation lists t
 | Cache lifetime | `promptCacheTtl` (main conversation) and `subagentPromptCacheTtl` (everything else), each `5m` or `1h`, Claude Code v2.1.242 or later. On a subscription the main conversation gets one hour, most helper requests and compaction (summarising the conversation) get five minutes. |
 | Silent drop to 5 min | Once your plan's usage limit is used up and Claude Code draws on usage credits (extra usage billed beyond the plan limit), the main conversation drops from a 1-hour to a 5-minute cache. To keep 1 hour, set `promptCacheTtl` to `"1h"`. That is not always better: a write for 5 minutes costs less than a write for 1 hour, so 1 hour pays only if you often come back after more than five minutes. |
 | Actions that always reset the cache | Switching fast mode (a faster setting at a higher cost per token, with its own cache), updating Claude Code. Reloading plugins and denying a whole tool only sometimes reset it, see the table above. |
+| Model and effort | Pick them at the start of a session. A model switch mid-session loses the cache, an effort change does not on current models (see Claims checked). `model` sets the model Claude Code starts with, `effortLevel` sets a default effort level. |
 | /usage | Breaks usage down by skills, helper agents (Claude Code calls them subagents), plugins and MCP servers. |
 
 ## How the numbers were measured

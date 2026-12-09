@@ -3,25 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>5 Rules + 6 Habits to reduce Agent Usage | Jakob Christensen</title>
+  <title>5 Rules + 5 Habits to reduce Agent Usage | Jakob Christensen</title>
   <meta name="description" content="Rules and habits from my own use of coding agents for using fewer tokens, each with its reason.">
   <link rel="canonical" href="https://jakobchristensen.com/case-files/a-study-in-tokens/">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121110">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://jakobchristensen.com/case-files/a-study-in-tokens/">
-  <meta property="og:title" content="5 Rules + 6 Habits to reduce Agent Usage">
+  <meta property="og:title" content="5 Rules + 5 Habits to reduce Agent Usage">
   <meta property="og:description" content="Rules and habits for using less of your agent usage limit, each with its reason.">
   <meta property="og:image" content="https://jakobchristensen.com/og/case-a-study-in-tokens-cbb0e084.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="5 Rules + 6 Habits to reduce Agent Usage">
+  <meta property="og:image:alt" content="5 Rules + 5 Habits to reduce Agent Usage">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://jakobchristensen.com/og/case-a-study-in-tokens-cbb0e084.png">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"5 Rules + 6 Habits to reduce Agent Usage","description":"Rules and habits for using less of your agent usage limit, each with its reason.","datePublished":"2026-11-27","dateModified":"2026-12-08","url":"https://jakobchristensen.com/case-files/a-study-in-tokens/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"5 Rules + 5 Habits to reduce Agent Usage","description":"Rules and habits for using less of your agent usage limit, each with its reason.","datePublished":"2026-11-27","dateModified":"2026-12-08","url":"https://jakobchristensen.com/case-files/a-study-in-tokens/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --soft:#d3cfca; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --learn:#4fb3a5; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     * { box-sizing: border-box; }
@@ -357,7 +357,7 @@ html { scroll-behavior: smooth; }
   <!--site-nav:end-->
   <main class="page-card">
     <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><span aria-current="page">#001</span><span class="casename">A Study in Tokens</span><a href="/case-files/rules-for-faster-sessions/" title="Case #002: A Scandal in Slow Motion">#002</a><a href="/case-files/finish-sessions-cleanly/" title="Case #003: His Last Commit">#003</a><a href="/case-files/keep-many-sessions-stable/" title="Case #004: The Sign of the Many">#004</a><a href="/case-files/the-adventure-of-the-empty-context/" title="Case #005: The Adventure of the Empty Context">#005</a><a href="/case-files/choose-the-smaller-model-first/" title="Case #006: The Adventure of the Two Consultants">#006</a><a href="/case-files/price-every-line-of-your-rules/" title="Case #007: The Adventure of the Blue Carbuncle">#007</a><a href="/case-files/run-claude-code-and-codex-side-by-side/" title="Case #008: A Case of Identity">#008</a><a href="/case-files/keep-an-agent-from-stopping-too-early/" title="Case #009: The Adventure of Silver Blaze">#009</a><a href="/case-files/write-corrections-down-once/" title="Case #010: The Adventure of the Second Stain">#010</a></span></span></p>
-    <h1>5 Rules + 6 Habits to reduce Agent Usage</h1>
+    <h1>5 Rules + 5 Habits to reduce Agent Usage</h1>
     <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-11-27">2026-11-27</time><span class="sep" aria-hidden="true">·</span><span class="term" data-term="my-setup">One person, Windows 10</span></p>
     <p class="stamp">Measured 7 October to 1 December 2026 with Opus, Sonnet, Haiku and Fable in Claude Code</p>
     <p class="tldr">My usage limit ran out faster than I expected, so I measured where it went. The main driver is the conversation itself: every request sends the whole conversation to the model again, so each request costs more the longer a session runs. These 5 rules for your agent and 6 habits for you are meant to make the limit last longer. For one of the rules I also measured whether it changed anything.</p>
@@ -366,7 +366,7 @@ html { scroll-behavior: smooth; }
     <p class="lede">To see where my <span class="term" data-term="usage-limit">subscription limit</span> went, I had a <span class="term" data-term="script">script</span> read the 2,202 Claude Code <span class="term" data-term="session">sessions</span> on my computer from 7 October to 1 December 2026. By usage I mean how much of the limit a conversation eats up. Under several rules you will find a <span class="term" data-term="skill">skill</span>, for example /fresh.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Usage ≈ number of requests × average conversation length<small>because every request re-reads the whole conversation.</small></p>
 
-    <nav class="glance" aria-label="The agent rules and habits at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Keep long output out of the conversation</a></li><li><a href="#rule-2">Measure layouts, don't screenshot them</a></li><li><a href="#rule-3">Give helpers the cheapest model that works</a></li><li><a href="#rule-4">Search first, then call helpers</a></li><li><a href="#rule-5">One worktree per parallel session</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Pick the model before you start</a></li><li><a href="#habit-2">One part, one session</a></li><li><a href="#habit-3">After a long break, start fresh</a></li><li><a href="#habit-4">Compact while the cache is still valid</a></li><li><a href="#habit-5">Switch off unused MCP servers</a></li><li><a href="#habit-6">Watch the cache hit rate</a></li></ol></nav>
+    <nav class="glance" aria-label="The agent rules and habits at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Keep long output out of the conversation</a></li><li><a href="#rule-2">Measure layouts, don't screenshot them</a></li><li><a href="#rule-3">Give helpers the cheapest model that works</a></li><li><a href="#rule-4">Search first, then call helpers</a></li><li><a href="#rule-5">One worktree per parallel session</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">One part, one session</a></li><li><a href="#habit-2">After a long break, start fresh</a></li><li><a href="#habit-3">Compact while the cache is still valid</a></li><li><a href="#habit-4">Switch off unused MCP servers</a></li><li><a href="#habit-5">Watch the cache hit rate</a></li></ol></nav>
 
     <p class="more" style="margin-top:2.25rem">Example</p>
     <p>A request is each time the <span class="term" data-term="agent">agent</span> sends the conversation to the <span class="term" data-term="model">model</span>. That happens for every reply and every tool step, and each time the whole <span class="term" data-term="context">conversation so far</span> goes along. The model service keeps a temporary copy of it (the cache) that makes re-reading cheaper, but only until the copy expires. Reading from the cache is cheap, writing the context into it again costs more. Five requests in a row add up like this:</p>
@@ -446,19 +446,12 @@ html { scroll-behavior: smooth; }
     <ol class="rules" id="habits">
       <li id="habit-1">
         <div class="what">
-          <h3 class="t">Pick the model before you start</h3>
-          <p class="r">Pick model and effort at the start of a session. A model switch mid-session loses the <span class="term" data-term="cache">cache</span>. An effort change does not on current models (see Claims checked). In Claude Code, the setting <code>model</code> sets the model it starts with and <code>effortLevel</code> sets a default effort level.</p>
-        </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>A new model cannot use the old model's cache, so the whole context is written to the cache again, which costs more than reading it. Such requests were rare in my sessions, 0.5 % of usage.</p></div></div>
-      </li>
-      <li id="habit-2">
-        <div class="what">
           <h3 class="t">One part, one session</h3>
           <p class="r">When a task has several separate parts, give each part its own fresh session.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-7">Why</button><div class="why-body" id="why-7" hidden><p>A new part of a task rarely needs the old conversation, but if you stay in the same session, every request carries it along.</p></div></div>
       </li>
-      <li id="habit-3">
+      <li id="habit-2">
         <div class="what">
           <h3 class="t">After a long break, start fresh</h3>
           <p class="r">After a break of over an hour in a long conversation, start fresh from a handoff file. What counts as long is your call. I count the growth since the start: about 30k tokens, which is about 120k in total for me (see <a href="/case-files/the-adventure-of-the-empty-context/">Case #005</a>). Look at /context in a fresh session first, because a session can already start with tens of thousands of tokens of rules, tools and instructions.</p>
@@ -466,21 +459,21 @@ html { scroll-behavior: smooth; }
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-8">Why</button><div class="why-body" id="why-8" hidden><p>On a subscription the cache of the main conversation expires after one hour (while you use your plan's included usage), so after a longer pause the whole context is written again. Such requests made up 4.6 % of usage.</p></div></div>
       </li>
-      <li id="habit-4">
+      <li id="habit-3">
         <div class="what">
           <h3 class="t">Compact while the cache is still valid</h3>
           <p class="r">Compact (summarise the conversation) at natural breaks while the cache is still valid, never right after a long pause. Use <span class="term" data-term="slash-command">/rewind</span> to drop a dead end, /clear for an empty conversation.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-9">Why</button><div class="why-body" id="why-9" hidden><p>Compacting means the agent reads the whole conversation to summarise it. That is cheap while the cache is valid and expensive once it has expired.</p></div></div>
       </li>
-      <li id="habit-5">
+      <li id="habit-4">
         <div class="what">
           <h3 class="t">Switch off unused MCP servers</h3>
           <p class="r">Turn off <span class="term" data-term="mcp-server">MCP servers</span> you do not use.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-10">Why</button><div class="why-body" id="why-10" hidden><p>On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise the description of every tool (what it does and how to call it) goes out with each request.</p></div></div>
       </li>
-      <li id="habit-6">
+      <li id="habit-5">
         <div class="what">
           <h3 class="t">Watch the cache hit rate</h3>
           <p class="r">Check the <span class="term" data-term="cache-hit-rate">cache hit rate</span> with /usage (Claude Code v2.1.251 or later, main conversation only). In Claude Code, the setting <code>statusLine</code> can run a script that shows the cache hit rate live (see Check your own setup).</p>
@@ -610,6 +603,7 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
         <tr><th scope="row">Cache lifetime</th><td><code>promptCacheTtl</code> (main conversation) and <code>subagentPromptCacheTtl</code> (everything else), each <code>5m</code> or <span class="nw"><code>1h</code>,</span> Claude Code v2.1.242 or later. On a subscription the main conversation gets one hour, most helper requests and compaction (summarising the conversation) get five minutes.</td></tr>
         <tr><th scope="row">Silent drop to 5 min</th><td>Once your plan's usage limit is used up and Claude Code draws on usage credits (extra usage billed beyond the plan limit), the main conversation drops from a 1-hour to a 5-minute cache. To keep 1 hour, set <code>promptCacheTtl</code> to <code>"1h"</code>. That is not always better: a write for 5 minutes costs less than a write for 1 hour, so 1 hour pays only if you often come back after more than five minutes.</td></tr>
         <tr><th scope="row">Actions that always reset the cache</th><td>Switching fast mode (a faster setting at a higher cost per token, with its own cache), updating Claude Code. Reloading plugins and denying a whole tool only sometimes reset it, see the table above.</td></tr>
+        <tr><th scope="row">Model and effort</th><td>Pick them at the start of a session. A model switch mid-session loses the <span class="term" data-term="cache">cache</span>, an effort change does not on current models (see Claims checked). <code>model</code> sets the model Claude Code starts with, <code>effortLevel</code> sets a default effort level.</td></tr>
         <tr><th scope="row">/usage</th><td>Breaks usage down by skills, helper agents (Claude Code calls them subagents), plugins and MCP servers.</td></tr>
       </tbody>
     </table></div>
@@ -768,7 +762,7 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
             <li>
               <a class="skill-head case-link is-here" aria-current="page" href="/case-files/a-study-in-tokens/">
                 <h4><span class="case-no">Case #001</span> A Study in Tokens</h4>
-                <span class="skill-sum">5 Rules + 6 Habits to <b>reduce</b> Agent Usage</span>
+                <span class="skill-sum">5 Rules + 5 Habits to <b>reduce</b> Agent Usage</span>
               </a>
             </li>
             <li>
