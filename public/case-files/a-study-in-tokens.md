@@ -184,6 +184,7 @@ Four statements that sound plausible, each checked against the documentation or 
 | Helper agents save usage. | Each helper has its own context. Across my sessions, helpers made 11.8 % of usage. Whether the same work without them would have cost less was not measured. |
 | /compact always saves. | It reads the whole conversation: cheap while the cache is still valid, full price once it expired. |
 | Changing effort costs the cache. | Not on Fable 5.1 and later (Fable is the Claude model line for the hardest and longest tasks), Opus 5.5, Sonnet 5.5 and Haiku 5.5. A model switch mid-session does. |
+| A model switch mid-session is expensive. | Only once: the new model writes the whole context into its own cache one time and then reads it like any other request. The warning Claude Code shows makes it sound worse. In my sessions requests after a switch were 0.5 % of usage, which also reflects how rarely I switched. What one switch costs in ordinary requests I did not measure. |
 | More rules make a better agent. | I did not measure how well agents follow more rules. Every line of an always-loaded file is sent with every request, so more rules cost more. |
 
 ### Compare your rules with the downloaded rules (the prompt under Rules for your agent)
