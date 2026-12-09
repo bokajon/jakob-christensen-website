@@ -14,7 +14,7 @@ Archiving a chat does not mean its work has landed.
 
 I learned this from an agent that told me its work was merged and then deleted its work folder. The check was still running, and the commit it had reported did not exist. The branch was still there, so nothing was lost. After that I counted what else was lying around in my repositories.
 
-By landed I mean merged into the project's default branch (usually main), the branch that everything else builds on. If your team reviews pull requests, the agent can finish its part while the work still waits for approval. Until then the work sits on a side branch, and closing the chat is the easiest way to forget it. The rules below are meant to make an agent finish all of it before it says "done". The habits after them are the part only you can do.
+By landed I mean merged into the project's default branch (usually main), the branch that everything else builds on. If your team reviews pull requests, the agent can finish its part while the work still waits for approval. Until then the work sits on a side branch, and closing the chat is the easiest way to forget it. The rules below are for your agent. The habits after them are the part only you can do.
 
 Rule of thumb: **Done means committed, merged, pushed and nothing waiting.** An agent that says "done" after the first one leaves the rest for you to find later.
 
@@ -38,7 +38,7 @@ When I counted my 14 repositories on 7 December, this was still open:
 - 146 extra work folders (worktrees) were still there, 21 of them with changes nobody had committed.
 - 45 commits in the repositories with a remote had no copy there, as far as my machine knew.
 
-Much of it has been open for more than a week: 55 of the 68 branches, 11 of the 21 work folders with uncommitted changes and 26 of the 45 commits without a copy on a remote. Not all of this was forgotten. Some of it was work in progress, some was on purpose. But a list of branches does not tell you which is which, and that is why the agent should finish its part before it says done.
+Much of it has been open for more than a week: 55 of the 68 branches, 11 of the 21 work folders with uncommitted changes and 26 of the 45 commits without a copy on a remote. Not all of this was forgotten, because some of it was work in progress or on purpose. But a list of branches does not tell you which is which, and that is why the agent should finish its part before it says done.
 
 When I opened the 11 work folders whose uncommitted changes were older than a week, only one held real work: a change to a game project's speed tests that looks finished, spread over four files and never committed. Five held the same generated copy of a settings file, two held Python cache files, one an 82 MB test build, one a leftover line in a preview config, and one a two-line menu change on a branch that never reached main. In the list, all eleven looked the same.
 
@@ -78,7 +78,7 @@ These rules are written for your agent, not for you, which is why they read like
 
 3. **Check the branch before removing its worktree.** Remove a worktree from outside its folder, and only after its branch is in the default branch and the folder holds no uncommitted work: `git merge-base --is-ancestor <branch> <default>` succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, `git merge-tree --write-tree <default> <branch>` exits with 0 and prints the same id as `git rev-parse <default>^{tree}`, which means merging the branch now would add nothing. If anything is unclear, keep the branch and the folder. Delete the branch with `git branch -d`, and use `-D` only after that second check. In Claude Code, a hook can enforce this: a script can run these checks before the agent removes the work folder.
 
-   Why: Before the agent deletes a work folder, it checks that the folder's branch is already in the default branch. The commands are for the agent, and the second one is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged. The work folder is the easiest place to finish a branch, because everything the agent worked on is still there. Without it, you have to look the branch up again.
+   Why: The commands are for the agent, and the second one is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged. The work folder is the easiest place to finish a branch, because everything the agent worked on is still there. Without it, you have to look the branch up again.
 
 4. **Close with a report that can be checked.** End with a short report that can be checked: what is not pushed, what is not deployed (not live yet), and for each finished step the check or command you ran and what it showed, one line each. Leave out secrets.
 
@@ -138,7 +138,7 @@ I tried the commands this leads to in a practice repository with 2 unmerged bran
 
 ### What these rules cost (the comparison prompt)
 
-I tried it in a practice repository whose rules file said "never merge anything yourself", "run the tests before you commit" and "write down open to-dos in TODO.md". It found the to-do rule as already there, flagged rule 1 as a contradiction of the merge ban, and listed rules 3, 4 and 5 as missing. It also counted rule 2 as already there because of the test rule, which is a looser match than I would make, so read its answer before you act on it.
+I tried it in a practice repository whose rules file said "never merge anything yourself", "run the tests before you commit" and "write down open to-dos in TODO.md". It found the to-do rule as already there, flagged rule 1 as a contradiction of the merge ban, and listed rules 3, 4 and 5 as missing. It also counted rule 2 as already there because of the test rule, which is a looser match than I would make.
 
 ## Why a hook
 

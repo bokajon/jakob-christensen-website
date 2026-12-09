@@ -356,7 +356,7 @@ html { scroll-behavior: smooth; }
     <p class="tldr">My Claude app kept crashing whenever I ran many agent sessions side by side. The problem was not the sessions but the programs they left running. These 7 rules clean up those leftovers.</p>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/am-i-done/">/am-i-done</a></p>
 
-    <p class="lede">With many <span class="term" data-term="agent">agent</span> <span class="term" data-term="session">sessions</span> open at once, the Claude app on my Windows computer kept crashing. I often had several running side by side, each in its own <span class="term" data-term="worktree">worktree</span>.</p>
+    <p class="lede">With many <span class="term" data-term="agent">agent</span> <span class="term" data-term="session">sessions</span> open at once, each in its own <span class="term" data-term="worktree">worktree</span>, the Claude app on my Windows computer kept crashing.</p>
     <p class="lede">The obvious suspect was the number of sessions. What I found instead was what they left running: on the evening of 13 November a session that cleaned up my computer found 42 <span class="term" data-term="node-exe">Node processes</span> before it started and 4 after it had stopped the leftovers.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Crashes came from what sessions left running, not from the sessions.<small>Dev servers, test workers and browsers that nobody stopped filled up the computer's memory.</small></p>
 
@@ -364,7 +364,7 @@ html { scroll-behavior: smooth; }
     <p>Three kinds of program piled up: <span class="term" data-term="dev-server">dev servers</span>, <span class="term" data-term="test-worker">test workers</span> and <span class="term" data-term="headless-browser">headless browsers</span>. Each of them holds memory until someone stops it, and in my sessions often nobody did.</p>
 
     <p class="more" style="margin-top:2.25rem">Example</p>
-    <p>When Windows runs short of memory, it writes a warning to its event log (event 2004, "low virtual memory condition", which Windows writes when the memory it can still promise to programs is nearly used up). The warning names the three programs holding the most memory. This is how many of those warnings my computer logged each day:</p>
+    <p>When Windows runs short of memory, it writes a warning to its event log (event 2004, "low virtual memory condition", meaning the memory it can still promise to programs is nearly used up). The warning names the three programs holding the most memory. This is how many of those warnings my computer logged each day:</p>
 
     <figure class="figbox" style="margin-top:1rem">
       <p class="figt">Warnings fell from about 24 to 2 a day after the cleanup</p><p class="figs">Windows low-memory warnings per day, 20 Oct to 29 Nov 2026</p>
@@ -533,10 +533,10 @@ html { scroll-behavior: smooth; }
         <li>Later peaks came from other work: Unreal (17-18 Nov, up to 10.9 GB), Python scripts (26-27 Nov, up to 32 GB), Firefox and <code>claude.exe</code> itself (up to 4.9 GB).</li>
         <li>The warning names the programs holding the most memory, not whether they were leftovers.</li>
         <li>Only one setup was measured: one person, one Windows machine, one project at that time.</li>
-        <li>How much any single rule helps was not measured. I introduced the rules on different days. The table above gives the dates. Running tests in forks instead of threads was not measured on its own either.</li>
+        <li>How much any single rule helps was not measured, because I introduced the rules on different days (dates in the table above). Running tests in forks instead of threads was not measured on its own either.</li>
         <li>The first average (24 a day) covers 5 November to 13 November 19:37. The second (2 a day) covers the days after that up to 29 November.</li>
         <li>The labels are my reading of that page, not something I measured.</li>
-        <li>The size of the eight agent rules is about 1,070 characters, which I estimate at 270 tokens (characters divided by 4). The token figure is a character count divided by 4, not a measurement.</li>
+        <li>The size of the eight agent rules is about 1,070 characters, which I estimate at 270 tokens (characters divided by 4, not a measurement).</li>
       </ul>
 
       <h3>Changes to this page</h3>

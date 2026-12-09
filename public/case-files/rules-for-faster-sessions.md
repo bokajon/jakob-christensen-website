@@ -10,9 +10,9 @@ My agent sessions felt slow, so I measured where the time went. The agent was wo
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/cold-case](https://jakobchristensen.com/skills/cold-case/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/)
 
-A session can feel slow for two reasons: the agent is busy working, or the agent is waiting for you to answer. I measured both across 2,018 of my own sessions. The agent was working in 59 % of the session time, and it was waiting for my reply in 41 %.
+A session can feel slow for two reasons: the agent is busy working, or the agent is waiting for you to answer. I measured both across 2,018 of my own sessions.
 
-That is why the rules below go after both. Some make the agent's work shorter, and some make it wait for you less often.
+So the rules below go after both: some make the agent's work shorter, and some make it wait for you less often.
 
 A session is one conversation with the agent. It is made of back-and-forths: you send a message, the agent works, and it replies.
 
@@ -90,7 +90,7 @@ The script [measure-session-time.mjs](https://jakobchristensen.com/case-files/ru
 node measure-session-time.mjs --from 2026-10-01 --to 2026-11-30 --cmd "npm run check" --cmd "vitest related" --cmd "npm run lint" --cmd "npm run worktree" --cmd "npm ci"
 ```
 
-It prints the number of sessions, the median and the 90th percentile of both times, the share of agent time and one line per command. This is the exact command that I ran on my own sessions on 2026-12-09, and it printed the numbers of this case: 2,018 sessions with a message of mine (out of 2,658 session files in the window), 59 % agent time, and the command table at the end. It took about two minutes on my machine. Replace the five `--cmd` values with the commands of your own project, such as `npm test`. The order of the `--cmd` values matters, because a call that matches several of them, such as `npm run lint && vitest related`, counts once, under the first one given. Your numbers show which side to work on: a large agent share means the rules above can help, a large reply share means the habits can. It can only count sessions whose files still exist. Claude Code deletes session files after 30 days by default, so with the default setting a window of two months finds only the last month. The setting `cleanupPeriodDays` in your settings file raises that.
+It prints the number of sessions, the median and the 90th percentile of both times, the share of agent time and one line per command. I ran this exact command on my own sessions on 2026-12-09, and it printed the numbers of this case: 2,018 sessions with a message of mine (out of 2,658 session files in the window), 59 % agent time, and the command table at the end. It took about two minutes on my machine. Replace the five `--cmd` values with the commands of your own project, such as `npm test`. The order of the `--cmd` values matters, because a call that matches several of them, such as `npm run lint && vitest related`, counts once, under the first one given. Your numbers show which side to work on: a large agent share means the rules above can help, a large reply share means the habits can. It can only count sessions whose files still exist. Claude Code deletes session files after 30 days by default, so with the default setting a window of two months finds only the last month. The setting `cleanupPeriodDays` in your settings file raises that.
 
 ## What these rules cost
 
@@ -167,10 +167,10 @@ The worktree test, run on 2026-12-06 in one npm project (540 MB of packages, 20,
 - The two rows have different counts (9,227 and 7,437) because the last turn of a session has an agent time but no reply time, and because each row leaves out its own values over 30 minutes. An agent time over 30 minutes does not always come with a reply time over 30 minutes.
 - Times come from the timestamps of the transcript entries. A command's time includes any wait for a permission prompt, so it can be longer than the command itself.
 - Agent time per back-and-forth includes my approvals of permission prompts and any time the agent waited for a background job. Reply time includes everything I did between back-and-forths, not only reading.
-- I did not measure how much any rule saves. That would need the same work done twice, with and without the rule. The rules above come from experience. Only the worktree rule was tested on its own, with the same work done both ways. Rule 6 has no measurement behind it at all, not even of the problem it addresses.
+- I did not measure how much any rule saves. That would need the same work done twice, with and without the rule. The rules above come from experience. Only the worktree rule was tested on its own. Rule 6 has no measurement behind it at all, not even of the problem it addresses.
 - Only my work was measured: one person, one machine, two main projects and a website.
 - The gap between related tests (24 s) and the full check (62 s) compares different changes. It is not the same change run both ways, so it is not a saving per change.
-- The worktree test is five runs per variant in one project on one machine. Each run started from a fresh worktree and timed only the node_modules step. Vitest ran through the link and finished, but I did not time a full check. The test of `npm install` and `npm ci` through a link used one tiny project with one package, not the 540 MB project. A link shares one folder, so a tool that writes a cache into node_modules writes it for every worktree, and I did not test that. The setting worktree.symlinkDirectories was not run, I made the link by hand. A hand-made link and the setting should do the same thing, but that comes from the documentation, not from a test.
+- The worktree test is five runs per variant in one project on one machine. Each run started from a fresh worktree and timed only the node_modules step. Vitest ran through the link and finished, but I did not time a full check. The test of `npm install` and `npm ci` through a link used one tiny project with one package, not the 540 MB project. A link shares one folder, so a tool that writes a cache into node_modules writes it for every worktree, and I did not test that. The setting worktree.symlinkDirectories was not run: I made the link by hand. That the two should do the same thing comes from the documentation, not from a test.
 
 - The test of the check-your-own-setup prompt is one run per number (10.0 s against 5.4 s), so it is a rough comparison.
 - The cost of the rules is a size estimate in tokens, not a measured cost.

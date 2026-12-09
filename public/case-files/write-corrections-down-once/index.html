@@ -371,7 +371,7 @@ html { scroll-behavior: smooth; }
       <div class="bar" role="img" aria-label="Give me a link I can click when you point me at a result: 11, of which 8 before 28 November and 3 after"><span class="s3" style="width:17.4%"></span><span class="s2" style="width:6.5%"></span></div>
       <p style="margin:.7rem 0 0">Do not break lines of text early: 6</p>
       <div class="bar" role="img" aria-label="Do not break lines of text early: 6"><span class="s3" style="width:13%"></span></div>
-      <figcaption class="cap">The yes answers give a permission, the other two rows are corrections. Counted in a local copy of the messages I typed, plus 1,548 messages that the copy had left out and that I recovered from the logs of my sessions. The link messages and the line-break messages were read one by one, the yes answers were found by their wording. How this was counted is at the end of the page.</figcaption>
+      <figcaption class="cap">Counted in a local copy of the messages I typed, plus 1,548 messages that the copy had left out and that I recovered from the logs of my sessions. The link messages and the line-break messages were read one by one, the yes answers were found by their wording. How this was counted is at the end of the page.</figcaption>
     </figure>
 
     <figure class="figbox">
@@ -418,7 +418,7 @@ html { scroll-behavior: smooth; }
       <div class="bar" role="img" aria-label="9 Dec, before the fifth trim: 24.5 KB, tokens not counted"><span class="s3" style="width:82.5%"></span></div>
       <p style="margin:.7rem 0 0">9 Dec, after the fifth trim: 3.4 KB (tokens not counted)</p>
       <div class="bar" role="img" aria-label="9 Dec, after the fifth trim: 3.4 KB, tokens not counted"><span class="s1" style="width:11.4%"></span></div>
-      <figcaption class="cap">Tokens were counted with Claude Sonnet 5, and the size in kilobytes is in brackets. Other models count differently, and Codex does too. The text comes from saved copies of the file and from the times an agent wrote the whole file. The sizes right after the second and third trim were not saved. The two rows of 9 December are sizes in bytes only (24,521 and 3,429), taken from the copy saved before the reset and from the file itself, and their bars are scaled by size against 29.7 KB. How this was measured is at the end of the page.</figcaption>
+      <figcaption class="cap">Tokens were counted with Claude Sonnet 5, and the size in kilobytes is in brackets. Other models, Codex included, count differently. The text comes from saved copies of the file and from the times an agent wrote the whole file. The sizes right after the second and third trim were not saved. The two rows of 9 December are sizes in bytes only (24,521 and 3,429), taken from the copy saved before the reset and from the file itself, and their bars are scaled by size against 29.7 KB. How this was measured is at the end of the page.</figcaption>
     </figure>
 
     <figure class="figbox">
@@ -471,7 +471,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Where a script can check the rule, add a check that runs when you finish</h3>
           <p class="r">A rule says what to do and a check notices when you did not, so give a rule a check whenever the break is visible in the text. In Claude Code, a <span class="term" data-term="hook">hook</span> can enforce this: a <span class="term" data-term="stop-hook">Stop hook</span> runs a script when the agent finishes and can send the agent back to work, and Claude Code ends that loop itself after eight blocks in a row.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>The link rule had nothing that enforced it, which is why I had to repeat it. With the rule as its own line and the check, the share of replies without a link fell by about half over the whole stretch, but it was back at 16.2 to 22.2 percent on 4 to 7 December, and over the whole stretch the agent still forgot the link in about one reply in eight.</p><p class="eff"><b>Effect measured:</b> 25.6% of the replies with which agents ended a turn named a file without a link before the rule as its own line and the check, and 13.0% with both (7.1 to 11.9% a day on 30 November to 3 December, 16.2 to 22.2% a day on 4 to 7 December), and the check stopped 669 replies that would have reached me without a link. The rule and the check arrived together and the work was not the same in both stretches, so the check alone is not shown to have caused the drop.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>The link rule had nothing that enforced it, which is why I had to repeat it. With the rule as its own line and the check, the share of replies without a link fell by about half over the whole stretch, but it was back at 16.2 to 22.2 percent on 4 to 7 December, and the agent still forgot the link in about one reply in eight.</p><p class="eff"><b>Effect measured:</b> 25.6% of the replies with which agents ended a turn named a file without a link before the rule as its own line and the check, and 13.0% with both (7.1 to 11.9% a day on 30 November to 3 December, 16.2 to 22.2% a day on 4 to 7 December), and the check stopped 669 replies that would have reached me without a link. The rule and the check arrived together and the work was not the same in both stretches, so the check alone is not shown to have caused the drop.</p></div></div>
       </li>
       <li id="rule-5">
         <div class="what">
@@ -485,7 +485,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Keep a rule in the file as a short instruction and move its history to a second file</h3>
           <p class="r">Put the date, the incident and the reasoning into a detail file that you read only when you act on that rule, and leave one line with the instruction in the rules file. In Claude Code, name the detail file by its path and do not import it with <code>@path</code>, because an imported file loads together with the file that imports it.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>Every trim kept the old wording in a second file, which grew from 98 KB on 3 December to 125 KB on 7 December and 127 KB after the fourth trim, while the rules file stayed between 26 and 30 KB until that trim brought it to 23.5 KB. On 9 December the fifth trim moved the whole old text of the rules into that file as one section. The file grew from 141 KB to 173 KB, more than the 21 KB the rules file lost, and I did not check what else went in. The agent reads the rules file every time and the second file only when it needs it.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>Every trim kept the old wording in a second file, which grew from 98 KB on 3 December to 125 KB on 7 December and 127 KB after the fourth trim, while the rules file stayed between 26 and 30 KB until that trim brought it to 23.5 KB. On 9 December the fifth trim moved the whole old text of the rules into that file as one section. The file grew from 141 KB to 173 KB, more than the 21 KB the rules file lost, and I did not check what else went in.</p></div></div>
       </li>
       <li id="rule-7">
         <div class="what">
@@ -498,7 +498,7 @@ html { scroll-behavior: smooth; }
 
     <section class="box" id="rule-cost">
       <h2>What these rules cost</h2>
-      <p>Every line in a rules file is read on every request. The seven rules above are 1,908 characters as downloaded, which is about 477 tokens by the rough rule of four characters per token. My own file was 23.5 KB after the fourth trim, which was 7,817 tokens at the start of each session, and 28.0 KB and 9,221 tokens before that trim. After the fifth trim it is 3.4 KB, which I did not count in tokens.</p>
+      <p>The seven rules above are 1,908 characters as downloaded, which is about 477 tokens by the rough rule of four characters per token. My own file was 23.5 KB after the fourth trim, which was 7,817 tokens at the start of each session, and 28.0 KB and 9,221 tokens before that trim. After the fifth trim it is 3.4 KB, which I did not count in tokens.</p>
     </section>
 
     <section class="box" id="built-in">
@@ -568,7 +568,7 @@ html { scroll-behavior: smooth; }
 
     <details id="more-measures">
       <summary>The six measurements</summary>
-      <p>Here is each of the six questions with its answer. A count of a few runs is loose, so where it matters I give a 95 percent interval, the range of true rates that would still produce that count.</p>
+      <p>A count of a few runs is loose, so where it matters I give a 95 percent interval, the range of true rates that would still produce that count.</p>
       <h3 id="m-parts">Which parts of the file grew?</h3>
       <p>I split each saved copy of my global file at its headings. Between 7 November and 7 December the file grew from 8.3 to 28.0 KB and every one of the nine parts grew, most in the sections on how I work (2.2 to 6.8 KB), on how to talk to me (1.1 to 4.9 KB), on honesty (0.6 to 3.9 KB) and on <span class="term" data-term="helper-agent">subagents</span> and sessions (0.9 to 4.1 KB). Of the 4.5 KB the fourth trim removed, 2.4 KB came out of the subagents section.</p>
       <h3 id="m-lines">Did the rule lines get longer?</h3>
@@ -586,7 +586,7 @@ html { scroll-behavior: smooth; }
 
     <details>
       <summary>Claims checked</summary>
-    <p>Here are seven statements about repeated corrections and about trimming a rules file, and what I found for each.</p>
+    <p>I checked seven statements about repeated corrections and trimming a rules file.</p>
     <div class="tw"><table class="wide">
       <thead><tr><th>Claim</th><th>What I found</th></tr></thead>
       <tbody>
@@ -635,7 +635,7 @@ html { scroll-behavior: smooth; }
         </tbody>
       </table></div>
       <h3>Counting trap: check the tool you count with</h3>
-      <p>My rules file said that I gave the line-break correction more than five times, and the copy of my messages showed three, so I trusted the copy. That was wrong: the copy had left out every message that the app had put a notice in front of, which was 15.5% of all my messages. With those recovered from the session logs the line-break count is six, and the link count went from five to eight. Test the tool you count with against a second source before you trust the number.</p>
+      <p>My rules file said I gave the line-break correction more than five times and the copy of my messages showed three, so I trusted the copy. That was wrong because the copy had left out every message that the app had put a notice in front of, which was 15.5% of all my messages. With those recovered from the session logs the line-break count is six, and the link count went from five to eight. Test the tool you count with against a second source before you trust the number.</p>
       <h3>Counting trap: the edits are dated, but they are not a curve</h3>
       <p>I scanned the transcripts for every write and edit of the global file and found 85, all with a date. The script counts every Edit, MultiEdit and Write call once and gives the same 85 in 51 transcripts when it stops at 20:16 UTC on 7 December. My first scan did not keep its time, so I found that moment by trying. The 5 edits after it (90 in 53 transcripts by the end of 7 December) are not in the 85, and the labels and sums on this page use the 85. The trims are whole-file writes without a size I could read, so the sizes come from the saved copies. The first scan read 2,941 transcripts and a later scan of hook texts 3,437, and I did not trace the difference.</p>
       <h3>Method and limitations</h3>

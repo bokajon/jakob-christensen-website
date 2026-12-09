@@ -10,7 +10,7 @@ My agents kept ending a job with work still left, and I kept typing a one-word m
 
 **Relevant skills:** [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/strays](https://jakobchristensen.com/skills/strays/)
 
-An agent that stops too early costs me more than a slow one, because I find out only when I look at the screen again. In about five weeks I had to wake an agent 135 times after it had really ended its turn: 84 times with a bare one-word "continue", 36 times with a short order like "done, continue", and 15 times with a longer message asking why it had stopped. Between the end of its turn and my message the agent sat finished and waiting for 86 hours in total, 48 of them outside three overnight gaps. I read what the agent had written before each of those 135 messages and sorted them by reason.
+An agent that stops too early costs me more than a slow one, because I find out only when I look at the screen again. In about five weeks I had to wake an agent 135 times after it had really ended its turn: 84 times with a bare one-word "continue", 36 times with a short order like "done, continue", and 15 times with a longer message asking why it had stopped. In between the agent sat finished and waiting for 86 hours in total, 48 of them outside three overnight gaps. I read what the agent had written before each of those 135 messages and sorted them by reason.
 
 Rule of thumb: **An agent stops only when the job is done or only I can decide.** Everything else is a reason to keep working, and a stop that waits for a result is the most common one.
 
@@ -34,7 +34,7 @@ Counted by hand from what the agent had written just before my message. How this
 - A note I wrote by hand: 21
 - I had told the agent to work alone while I was away: 17
 
-Every one of these 301 stops still had something open. The hook lets a stop through in these cases, so this is not a count of every early stop.
+Every one of these 301 stops still had something open. The hook lets these through, so this is not a count of every early stop.
 
 
 
@@ -74,7 +74,7 @@ Every line in a rules file is read on every request. The four rules above, as yo
 
    Why: Even with my hook, 301 stops with open items got through in one week, 43 of them after the hook had used up its blocks. The hook catches the careless stops, but it cannot decide whether the job is really done.
 
-   In Claude Code, the cap is built in: after 8 blocks in a row Claude Code ends the turn anyway, and the count starts again whenever the agent calls a tool. In Claude Code, the setting `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` (an environment variable) changes that number. The Codex documentation names no such cap, so a Codex hook needs its own. The input of a stop hook holds the agent's last message as `last_assistant_message`, so the hook does not have to open the session file. In Claude Code, a stop hook can also be a prompt hook, where a model reads the input and decides whether the job is done. Codex reads such hooks but skips them.
+   In Claude Code, the cap is built in: after 8 blocks in a row Claude Code ends the turn anyway, and the count starts again whenever the agent calls a tool. The setting `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` (an environment variable) changes that number. The Codex documentation names no such cap, so a Codex hook needs its own. The input of a stop hook holds the agent's last message as `last_assistant_message`, so the hook does not have to open the session file. In Claude Code, a stop hook can also be a prompt hook, where a model reads the input and decides whether the job is done. Codex reads such hooks but skips them.
 
    Effect I could measure: in the week of 1 to 7 December the hook blocked a stop 331 times. The agent kept working after 175 of them (53 %) and stopped again at once after 156. In 43 of the 175 (13 % of all blocks) the hook did not meet the same open items again, which I counted as closed. That does not prove the job was finished, and there is no before and after for it (see How the numbers were measured).
 

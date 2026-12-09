@@ -20,7 +20,7 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 
 A request is each time the agent sends the conversation to the model. That happens for every reply and every tool step, and each time the whole conversation so far (the context) goes along. The model service keeps a temporary copy of it (the cache) that makes re-reading cheaper, but only until the copy expires. Reading from the cache is cheap, writing the context into it again costs more. Here is how five requests in a row add up: Request 1 sends one block of text. Request 2 sends that block again plus one new block, and request 5 sends everything requests 1 to 4 added again plus one new block. The illustration on the live page uses equal steps.
 
-Real conversations look the same, only longer. In my sessions requests carried far more context than in this example: the median request carried 141k tokens of context, and one in ten carried more than 329k. A token is a small piece of text, about three quarters of a word.
+Real conversations look the same, only longer: the median request carried 141k tokens of context, and one in ten carried more than 329k. A token is a small piece of text, about three quarters of a word.
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
@@ -250,7 +250,7 @@ Claude Code can also send requests while you are away. The documentation lists t
 - My local Claude Code transcripts from 2026-10-07 to 2026-12-01 were read by the script measure-tokens.mjs (see Run it on your own logs): 2,202 sessions with 167,818 requests. I left out 515 more sessions (2,717 in all) with `--skip temp`, which drops every session whose project folder name contains the text temp. Those are my throwaway test folders, where I ran tests and automated checks, and 495 of the 515 fall in the week of 19 to 25 November. The exclusion changes one result, see Before and after comparison. Each token is counted at what it would cost through the paid API (the API list price per model), so every share is an estimate.
 - A before and after comparison around 26 November found a measurable effect for one rule, the one on waiting in the background, and none for the others (see Did the rules work?).
 - A single session can differ a lot from the whole. One long session made up an estimated 32 % of my usage in the 7 days before it ended, and helpers made 83 % of it, against 11.8 % across all sessions.
-- The numbers under the rules show the problem, not whether a rule fixed it. Only the rule on waiting in the background has a measured effect.
+- The numbers under the rules show the problem, not whether a rule fixed it.
 
 ### Measurements
 
@@ -267,7 +267,7 @@ Claude Code can also send requests while you are away. The documentation lists t
 | Largest tenth of sessions | 62 % of all usage |
 | Rule of thumb | requests × average context explains the differences in usage between 2,090 sessions with 5 or more requests with an R² (the share of the variation that a formula explains) of 0.98, partly by construction |
 
-All numbers are estimated from the local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects, one per conversation and per helper agent). Each token is counted at its API list price per model. Shares are not amounts paid. Shares are weighted by price, so the 98 % cache hit rate (the share of tokens read from the cache) and the 33.7 % of usage that went to cache writes (which cost more per token) do not contradict each other. Claude Code writes some requests into the transcript more than once. Each was counted only once. Writing to the cache costs more when the cache is kept for one hour than for five minutes. I priced each write by the kind the transcript records. Uncached input is 0.0 % because nearly all input was served from or written to the cache. Where Claude Code records its own cost for a session of more than 1 USD (1,169 sessions), my estimate matched it at the median.
+All numbers are estimated from the local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects, one per conversation and per helper agent). Shares are not amounts paid. Shares are weighted by price, so the 98 % cache hit rate (the share of tokens read from the cache) and the 33.7 % of usage that went to cache writes (which cost more per token) do not contradict each other. Claude Code writes some requests into the transcript more than once, and each was counted once. Writing to the cache costs more when the cache is kept for one hour than for five minutes. I priced each write by the kind the transcript records. Uncached input is 0.0 % because nearly all input was served from or written to the cache. Where Claude Code records its own cost for a session of more than 1 USD (1,169 sessions), my estimate matched it at the median.
 
 The sizes of tool results and images are rougher: four characters of text count as one token, images are counted by their pixel size, and each result counts again for every later request until the conversation is compacted. A script of mine shortens some long shell output, so those sizes may be low. Newer models also split the same text into more tokens than four characters per token suggests (Anthropic gives up to about 30 % more for Opus 4.7 and later, a figure I did not check myself), so the sizes may be low for that reason too.
 
@@ -301,8 +301,8 @@ By token type: cache reads 47.1 %, cache writes 33.7 %, output 19.2 %, input 0.0
 - The five-request illustration at the top uses equal steps and is not measured.
 - All shares on this page are estimates at API prices, not what the subscription limit counted. Anthropic does not document how the limit weighs each kind of token, so a share of usage here is not a share of a weekly limit.
 - These are the sessions of one person, with my kind of work, my projects and my settings.
-- The shares show where usage went, not what a rule would save. I did not measure savings: that would need the same work done twice, with and without a rule. The before and after comparison under Did the rules work? is the closest I came, and it cannot separate a rule from the other changes of those weeks.
-- The one measured result, on waiting in the background, depends on which sessions are left out: it holds in both windows with `--skip temp` and in one of them without it. The exclusion is my choice and it moves this result, so treat the result with caution.
+- The shares show where usage went, not what a rule would save. I did not measure savings, which would need the same work done twice, with and without a rule. The before and after comparison under Did the rules work? is the closest I came, and it cannot separate a rule from the other changes of those weeks.
+- The one measured result, on waiting in the background, depends on which sessions are left out: it holds in both windows with `--skip temp` and in one of them without it. The exclusion is my choice and it moves this result, so treat it with caution.
 - The worktree rule was not measured. Whether helpers cost less than the same work without them was not measured either.
 - The shares for tool results (14 %) and images (2 %) are less exact than the other shares, because their sizes are guessed from characters and pixels.
 - The count of requests that only slept covers only sleep commands, not other ways of waiting. A hook that blocks them was not tested.

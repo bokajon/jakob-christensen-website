@@ -10,7 +10,7 @@ My Claude app kept crashing whenever I ran many agent sessions side by side. The
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/)
 
-With many agent sessions (conversations with the agent) open at once, the Claude app on my Windows computer kept crashing. I often had several running side by side, each in its own copy of the project (a worktree).
+With many agent sessions (conversations with the agent) open at once, each in its own copy of the project (a worktree), the Claude app on my Windows computer kept crashing.
 
 The obvious suspect was the number of sessions. What I found instead was what they left running: on the evening of 13 November a session that cleaned up my computer found 42 Node processes (the programs that run JavaScript tools such as dev servers) before it started and 4 after it had stopped the leftovers.
 
@@ -20,7 +20,7 @@ Three kinds of program piled up. Dev servers serve your project on your own comp
 
 **Example**
 
-When Windows runs short of memory, it writes a warning to its event log (event 2004, "low virtual memory condition", which Windows writes when the memory it can still promise to programs is nearly used up). The warning names the three programs holding the most memory. The daily counts of those warnings are listed in the table under "How the numbers were measured". On the evening of 13 November a cleanup stopped the leftover programs, and the new rules went in.
+When Windows runs short of memory, it writes a warning to its event log (event 2004, "low virtual memory condition", meaning the memory it can still promise to programs is nearly used up). The warning names the three programs holding the most memory. The daily counts of those warnings are listed in the table under "How the numbers were measured". On the evening of 13 November a cleanup stopped the leftover programs, and the new rules went in.
 
 **Key numbers**
 
@@ -222,7 +222,7 @@ The counts are a snapshot of 2026-11-29. Session numbers come from local transcr
 - Later peaks came from other work: Unreal (17-18 Nov, up to 10.9 GB), Python scripts (26-27 Nov, up to 32 GB), Firefox and `claude.exe` itself (up to 4.9 GB).
 - The warning names the programs holding the most memory, not whether they were leftovers.
 - Only one setup was measured: one person, one Windows machine, one project at that time.
-- How much any single rule helps was not measured. I introduced the rules on different days. The table above gives the dates. Running tests in forks instead of threads was not measured on its own either.
+- How much any single rule helps was not measured, because I introduced the rules on different days (dates in the table above). Running tests in forks instead of threads was not measured on its own either.
 - The first average (24 a day) covers 5 November to 13 November 19:37. The second (2 a day) covers the days after that up to 29 November.
 
 ## Sources

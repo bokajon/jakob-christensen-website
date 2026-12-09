@@ -24,7 +24,7 @@ Rule of thumb: **Write a correction down the second time, as one short line.** K
 - Give me a link I can click when you point me at a result: 11 (8 before 28 November, 3 after)
 - Do not break lines of text early: 6
 
-The yes answers give a permission, the other two rows are corrections. Counted in a local copy of the messages I typed, plus 1,548 messages that the copy had left out and that I recovered from the logs of my sessions. The link messages and the line-break messages were read one by one, the yes answers were found by their wording. How this was counted is at the end of the page.
+Counted in a local copy of the messages I typed, plus 1,548 messages that the copy had left out and that I recovered from the logs of my sessions. The link messages and the line-break messages were read one by one, the yes answers were found by their wording. How this was counted is at the end of the page.
 
 ### My link corrections per 100 messages
 
@@ -55,7 +55,7 @@ The same check, run afterwards over every reply with which an agent ended a turn
 - 9 Dec, before the fifth trim: 24.5 KB (tokens not counted)
 - 9 Dec, after the fifth trim: 3.4 KB (tokens not counted)
 
-Tokens were counted with Claude Sonnet 5, and the size in kilobytes is in brackets. Other models count differently, and Codex does too. The text comes from saved copies of the file and from the times an agent wrote the whole file. The sizes right after the second and third trim were not saved. The two rows of 9 December are sizes in bytes only (24,521 and 3,429), taken from the copy saved before the reset and from the file itself. How this was measured is at the end of the page.
+Tokens were counted with Claude Sonnet 5, and the size in kilobytes is in brackets. Other models, Codex included, count differently. The text comes from saved copies of the file and from the times an agent wrote the whole file. The sizes right after the second and third trim were not saved. The two rows of 9 December are sizes in bytes only (24,521 and 3,429), taken from the copy saved before the reset and from the file itself. How this was measured is at the end of the page.
 
 ### Size of the rules file of this website in tokens, 23 November to 7 December
 
@@ -88,7 +88,7 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 4. **Where a script can check the rule, add a check that runs when you finish.** A rule says what to do and a check notices when you did not, so give a rule a check whenever the break is visible in the text. In Claude Code, a hook (a small script that Claude Code runs at a fixed moment) can enforce this: a Stop hook runs a script when the agent finishes and can send the agent back to work, and Claude Code ends that loop itself after eight blocks in a row.
 
-   Why: The link rule had nothing that enforced it, which is why I had to repeat it. With the rule as its own line and the check, the share of replies without a link fell by about half over the whole stretch, but it was back at 16.2 to 22.2 percent on 4 to 7 December, and over the whole stretch the agent still forgot the link in about one reply in eight.
+   Why: The link rule had nothing that enforced it, which is why I had to repeat it. With the rule as its own line and the check, the share of replies without a link fell by about half over the whole stretch, but it was back at 16.2 to 22.2 percent on 4 to 7 December, and the agent still forgot the link in about one reply in eight.
 
    Effect measured: 25.6% of the replies with which agents ended a turn named a file without a link before the rule as its own line and the check, and 13.0% with both (7.1 to 11.9% a day on 30 November to 3 December, 16.2 to 22.2% a day on 4 to 7 December), and the check stopped 669 replies that would have reached me without a link. The rule and the check arrived together and the work was not the same in both stretches, so the check alone is not shown to have caused the drop.
 
@@ -98,7 +98,7 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 6. **Keep a rule in the file as a short instruction and move its history to a second file.** Put the date, the incident and the reasoning into a detail file that you read only when you act on that rule, and leave one line with the instruction in the rules file. In Claude Code, name the detail file by its path and do not import it with `@path`, because an imported file loads together with the file that imports it.
 
-   Why: Every trim kept the old wording in a second file, which grew from 98 KB on 3 December to 125 KB on 7 December and 127 KB after the fourth trim, while the rules file stayed between 26 and 30 KB until that trim brought it to 23.5 KB. On 9 December the fifth trim moved the whole old text of the rules into that file as one section. The file grew from 141 KB to 173 KB, more than the 21 KB the rules file lost, and I did not check what else went in. The agent reads the rules file every time and the second file only when it needs it.
+   Why: Every trim kept the old wording in a second file, which grew from 98 KB on 3 December to 125 KB on 7 December and 127 KB after the fourth trim, while the rules file stayed between 26 and 30 KB until that trim brought it to 23.5 KB. On 9 December the fifth trim moved the whole old text of the rules into that file as one section. The file grew from 141 KB to 173 KB, more than the 21 KB the rules file lost, and I did not check what else went in.
 
 7. **Write down the size at which you trim, back up the old text, and trim when the file crosses that size.** Pick a size in bytes for the rules file, check it at the end of a session that changed it, and trim at once when it is above. Before you trim, copy the whole file to a dated backup, move text word for word, and compare line by line before you finish. In Claude Code, a file over the recommended 200 lines gets a warning at startup and in `/status`, but that counts lines and not bytes, so the size you write down is still yours to check.
 
@@ -106,7 +106,7 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    The fifth trim, on 9 December, is the strongest case for this rule so far. The global file went from 24,521 to 3,429 bytes, 86 percent less, against 26 percent for the first trim and 16 percent for the fourth. It now names its own budget of about 1,200 tokens in its first lines, and 3,429 bytes are about 860 tokens by the rough rule of four bytes per token. Before I cut, I saved a copy of every file I changed, with a list of their hashes and a script that undoes everything, and the old wording of every rule went word for word into the detail file. A line-by-line check found no missing line in the global file. All five trims left a copy of the old wording there, 29.0 KB for the first, so I can look up what a rule said before it was shortened. The reset is new, so I do not know whether the file stays small, and I did not measure whether agents follow the shorter rules as well.
 
-What these rules cost: every line in a rules file is read on every request. The seven rules above are 1,908 characters as downloaded, which is about 477 tokens by the rough rule of four characters per token. My own file was 23.5 KB after the fourth trim, which was 7,817 tokens at the start of each session, and 28.0 KB and 9,221 tokens before that trim. After the fifth trim it is 3.4 KB, which I did not count in tokens.
+What these rules cost: the seven rules above are 1,908 characters as downloaded, which is about 477 tokens by the rough rule of four characters per token. My own file was 23.5 KB after the fourth trim, which was 7,817 tokens at the start of each session, and 28.0 KB and 9,221 tokens before that trim. After the fifth trim it is 3.4 KB, which I did not count in tokens.
 
 ## What Claude Code already does for you
 
@@ -157,7 +157,7 @@ It prints the total, the number of session files, the first and last day and a c
 
 ## The six measurements
 
-Here is each of the six questions with its answer. A count of a few runs is loose, so where it matters I give a 95 percent interval, the range of true rates that would still produce that count.
+A count of a few runs is loose, so where it matters I give a 95 percent interval, the range of true rates that would still produce that count.
 
 ### Which parts of the file grew?
 
@@ -187,7 +187,7 @@ Only two marks dropped out, a red and an orange circle at the start of a line th
 
 ## Claims checked
 
-Here are seven statements about repeated corrections and about trimming a rules file, and what I found for each.
+I checked seven statements about repeated corrections and trimming a rules file.
 
 | Claim | What I found |
 | --- | --- |
@@ -232,7 +232,7 @@ Here are seven statements about repeated corrections and about trimming a rules 
 
 ### Counting trap: check the tool you count with
 
-My rules file said that I gave the line-break correction more than five times, and the copy of my messages showed three, so I trusted the copy. That was wrong: the copy had left out every message that the app had put a notice in front of, which was 15.5% of all my messages. With those recovered from the session logs the line-break count is six, and the link count went from five to eight. Test the tool you count with against a second source before you trust the number.
+My rules file said I gave the line-break correction more than five times and the copy of my messages showed three, so I trusted the copy. That was wrong because the copy had left out every message that the app had put a notice in front of, which was 15.5% of all my messages. With those recovered from the session logs the line-break count is six, and the link count went from five to eight. Test the tool you count with against a second source before you trust the number.
 
 ### Counting trap: the edits are dated, but they are not a curve
 

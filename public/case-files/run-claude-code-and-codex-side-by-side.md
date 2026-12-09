@@ -6,15 +6,15 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured 6 November to 9 December 2026 in the files of Claude Code, Codex and Antigravity, with their documentation read on 9 December.
 
-Several coding agents on one machine get in each other's way, and the numbers you read from their files mislead you about who did what. In my setup Claude Code, Codex (OpenAI's coding agent, not the ChatGPT chat app) and Antigravity (Google's coding agent, which runs Gemini models) work side by side: Claude Code leads, and Codex and Antigravity mostly run headless, which means a command starts them and nobody types into them. From 6 November to 3 December I started 177 Codex sessions myself and Claude started 59 headless ones. On 8 December alone Claude started 192, and from 4 to 9 December it was 5 sessions by me against 211 headless runs. That is one day after I built launchers, so I do not yet know whether it stays the normal. If you add a second or third agent, the numbers you read from their files will mislead you unless you count the way this page does. These 3 rules for your agents and 4 habits for you are what I would set up first.
+Several coding agents on one machine get in each other's way, and the numbers you read from their files mislead you about who did what. In my setup Claude Code, Codex (OpenAI's coding agent, not the ChatGPT chat app) and Antigravity (Google's coding agent, which runs Gemini models) work side by side: Claude Code leads, and Codex and Antigravity mostly run headless, which means a command starts them and nobody types into them. From 6 November to 3 December I started 177 Codex sessions myself and Claude started 59 headless ones. On 8 December alone Claude started 192, and from 4 to 9 December it was 5 sessions by me against 211 headless runs. That is one day after I built launchers, so I do not yet know whether it stays the normal. If you add a second or third agent, count the way this page does. These 3 rules for your agents and 4 habits for you are what I would set up first.
 
 **Before you count anything:** Codex copies your Claude Code sessions into its own files, and most of what it holds is headless runs and review threads. On my machine Codex's database lists 2,272 rows and only 182 of them I started myself. The other counting traps are in the chapter below.
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/)
 
-I run these three agents on one Windows 10 machine. Antigravity replaced the Gemini command line tool for private users in June. The comparisons I found online asked which one is better. None counted what a person does with several agents over weeks, so I counted my own use, and it turned out that Claude starts nearly all Codex runs and every Antigravity run I found, so my own typing went into Claude Code.
+Antigravity replaced the Gemini command line tool for private users in June. The comparisons I found online asked which one is better. None counted what a person does with several agents over weeks, so I counted my own use, and it turned out that Claude starts nearly all Codex runs and every Antigravity run I found, so my own typing went into Claude Code.
 
-Rule of thumb: **One agent leads, the others work as tools whose results it checks.** That is how I run them: Claude Code leads, Codex and Antigravity run headless, and each run ends in a file that the leader reads.
+Rule of thumb: **One agent leads, the others work as tools whose results it checks.** That is how I run them: each headless run ends in a file that the leader reads.
 
 ## Codex runs per week
 
@@ -54,13 +54,13 @@ Claude Code reads CLAUDE.md, Codex reads AGENTS.md, and Antigravity reads AGENTS
 
    Why: Antigravity's documentation says that in headless mode an action that needs approval is turned down quietly: the run goes on, exits with 0 and leaves only a note in the error output. Two reports on its GitHub page describe exit 0 with empty output, or a hang on Windows, when another program starts it. Both were closed by September, but reports kept coming until late October, so closed does not mean fixed.
 
-   I have not counted how often this happened in my own runs, but a headless Codex run on 8 December ended without building anything, which is the same kind of failure: a finished run that had done nothing.
+   I have not counted how often this happened in my own runs, but a headless Codex run on 8 December ended without building anything, which is the same kind of failure.
 
 3. **Give every headless run a budget, a lock, a time limit and its own output folder.** The launcher that one agent uses to start another must cap the number of runs, allow only one painting or editing run at a time, stop a run after a set time and send its output to a folder that no other run writes to.
 
    Why: Only one of my four launchers has all four limits. The one for skill images allows at most 7 runs per image and one painting session at a time, and the one for art sets stops a run after 900 seconds and never overwrites a picture. The two for code runs have no time limit, budget or lock, and the Antigravity one sets its print timeout to 0 seconds, which means none.
 
-   The volume is why it matters: 59 headless Codex runs from 6 November to 3 December, then 211 in the six days from 4 to 9 December, 192 of them on 8 December alone. On 1 December Antigravity started 58 conversations in one burst and hit a quota error in 10 of its 71 log files.
+   The volume is why it matters: 59 headless Codex runs from 6 November to 3 December, then 211 from 4 to 9 December, 192 of them on 8 December alone. On 1 December Antigravity started 58 conversations in one burst and hit a quota error in 10 of its 71 log files.
 
    Headless runs also draw from your plan: the Codex plugin for Claude Code says its usage counts toward Codex limits, and Anthropic's help page says that `claude -p` draws from subscription limits. Antigravity's plans page says nothing about it. The official Codex plugin for Claude Code hands a task to Codex with `/codex:rescue`, so you do not have to build a launcher for that route. I did not test it.
 
@@ -76,7 +76,7 @@ Every line in a rule file is read on every request. The three rules above are 1,
 
 2. **Keep one rules file that all three read.** Keep your rules in AGENTS.md and let CLAUDE.md pull it in with an import line. Check the size against the smallest limit, which is Antigravity's 24,000 bytes per file. In Claude Code, the setting Project instructions in `/config` set to `claude-md-and-agents-md` makes it read both files.
 
-   Why: Claude Code reads AGENTS.md on its own only when no CLAUDE.md exists in the folder or above it (from version 2.1.277), so with a CLAUDE.md it needs an import line or the setting. Codex stops adding rule files after 32 KiB in total. Antigravity cuts every rule file at 24,000 bytes and shares a 20,000-token budget between all active rules, and above that it replaces the largest files with a pointer. The smallest limit decides.
+   Why: Claude Code reads AGENTS.md on its own only when no CLAUDE.md exists in the folder or above it (from version 2.1.277), so with a CLAUDE.md it needs an import line or the setting. Codex stops adding rule files after 32 KiB in total. Antigravity cuts every rule file at 24,000 bytes and shares a 20,000-token budget between all active rules, and above that it replaces the largest files with a pointer.
 
    My CLAUDE.md and AGENTS.md are identical today, 3,429 bytes and 25 lines each, which is 10.5 % of Codex's limit and 14.3 % of Antigravity's limit per file. Until I reset my rule files on 9 December they were 24,521 and 25,938 bytes (79.2 % of Codex's limit) and differed in 7 lines, so both were above the 24,000 bytes at which Antigravity cuts a file off. I wrote into the file that both are to be changed together, so they stay identical only as long as I copy every change over by hand. My global rules file for Antigravity is empty, so my rules reach it through the brief its launcher prepends, and through AGENTS.md only if it reads that file on its own, which I did not test. How to keep that shared file short and write each correction into it only once is the subject of [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/).
 
@@ -109,12 +109,12 @@ Here are eight statements about using several agents together, and what I found 
 
 ## Four counting traps
 
-Counting several agents goes wrong in four ways. Each of them inflated my first numbers.
+Counting several agents goes wrong in four ways, and each inflated my first numbers.
 
 1. **Codex copies Claude Code sessions.** Codex's database now has 2,272 rows: 1,516 imported Claude Code sessions, 301 automatic review threads, 270 headless runs, 182 sessions I started myself and 3 helper agents. Codex documents an import of Claude Code chats, so a count of Codex files always needs a filter. Which of my 1,516 imports came from that import and which from the desktop sync, I did not check.
 2. **Headless runs look like use.** 270 of the rows are runs that a script started, and I typed none of them. Added to my own 182 sessions they would make my Codex use look 2.5 times larger than it is.
 3. **Antigravity counts helper agents as conversations.** Its folder holds 130 conversations, of which 82 have a prompt and 48 are helper agents of one launch.
-4. **Claude Code counts test sessions.** For 26 November to 3 December I count 914 session files, and many of the 1,989 files of 7 and 8 December are blind-rater and test sessions in scratch folders, more than 450 of them. I did not separate them, so this page gives no count of Claude Code sessions. For Claude Code it uses the launch calls and my typed messages instead.
+4. **Claude Code counts test sessions.** For 26 November to 3 December I count 914 session files, and many of the 1,989 files of 7 and 8 December are blind-rater and test sessions in scratch folders, more than 450 of them. I did not separate them, so this page gives no count of Claude Code sessions. It uses the launch calls and my typed messages instead.
 
 ## How the numbers were measured
 
