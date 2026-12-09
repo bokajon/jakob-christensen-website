@@ -53,7 +53,7 @@ In four cases the numbers did not match what a rule, a hook or a popular claim p
 ## The ten cases
 
 - [Case #001: A Study in Tokens](https://jakobchristensen.com/case-files/a-study-in-tokens/): 5 Rules + 6 Habits to reduce Agent Usage
-- [Case #002: A Scandal in Slow Motion](https://jakobchristensen.com/case-files/rules-for-faster-sessions/): 6 Rules + 3 Habits to speed up Agent Sessions
+- [Case #002: A Scandal in Slow Motion](https://jakobchristensen.com/case-files/rules-for-faster-sessions/): 6 Rules + 3 Habits to speed up Sessions
 - [Case #003: His Last Commit](https://jakobchristensen.com/case-files/finish-sessions-cleanly/): 6 Rules + 3 Habits to finish Sessions cleanly
 - [Case #004: The Sign of the Many](https://jakobchristensen.com/case-files/keep-many-sessions-stable/): 7 Rules to keep parallel Sessions stable
 - [Case #005: The Adventure of the Empty Context](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/): Start a fresh chat before context gets long
