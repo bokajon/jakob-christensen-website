@@ -28,6 +28,7 @@ const VIEW_CSS = `<style>
   .view-toggle svg { width: 1.15rem; height: 1.15rem; }
   .view-toggle::after { content: attr(data-tip); position: absolute; top: calc(100% + 6px); right: 0; padding: 0.3rem 0.6rem; border: 1px solid #423e3b; border-radius: 0.5rem; background: #1c1a19; color: #f0eeec; font: 500 0.75rem/1.2 system-ui, sans-serif; letter-spacing: 0; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.15s; }
   .view-toggle:hover::after, .view-toggle:focus-visible::after { opacity: 1; }
+  .view-toggle:hover::after { transition-delay: 0.5s; /* hover tooltips wait like native ones, keyboard focus shows at once (Jakob, 2026-12-10) */ }
   @media (prefers-reduced-motion: reduce) { .view-toggle::after { transition: none; } }
 </style>`;
 
