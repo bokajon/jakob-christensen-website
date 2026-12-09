@@ -16,16 +16,13 @@ Rule of thumb: **One agent leads, the others work as tools whose results it chec
 
 ## What each agent does for me
 
-These are differences I measured in my own folders, not a ranking. The windows differ: Codex since 6 November, Antigravity and commits since 26 November, hooks and rule files as of 9 December.
+These are differences I measured in my own folders, not a ranking. The windows differ: Codex since 6 November, Antigravity and commits since 26 November.
 
 |  | Claude Code | Codex | Antigravity |
 | --- | --- | --- | --- |
 | Who starts it | Me | Me until 3 Dec (177 sessions since 6 Nov), since then mostly Claude (211 headless runs from 4 to 9 Dec, 192 of them on 8 Dec) | Claude: all 82 prompts since 26 Nov are briefs written by an agent, none typed by me |
 | Typical job | Leading, building, skills, documents, not counted by type | Images (452 image calls in 266 threads since 6 Nov) and code runs in separate worktrees | Images (86 image calls in 43 conversations, none since 4 Dec) and art polish |
-| Hooks I set up | 25 hook commands in 14 entries | 2 | None |
-| Rules file | CLAUDE.md, 3,429 bytes (24,521 before the reset of my rule files on 9 Dec) | AGENTS.md, 3,429 of 32,768 bytes (25,938 before the reset) | Reads AGENTS.md up to 24,000 bytes per file, my own global file is empty |
-| Commits | 1,320 of 1,876 commits since 26 Nov in the game repository carry its co-author line, a closing line of the commit message that names the agent | Adds no co-author line (0 in 339 commit commands) | Adds none, no commit is attributed to it |
-| Branches | 227 branches contain claude/ | 36 branches contain codex/, 116 folders in its own worktree folder | No branch prefix of its own |
+| Co-author line | 1,320 of 1,876 commits since 26 Nov in the game repository carry its co-author line, a closing line of the commit message that names the agent | Adds no co-author line (0 in 339 commit commands) | Adds none, no commit is attributed to it |
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
@@ -84,8 +81,7 @@ Every line in a rule file is read on every request. The three rules above are 1,
 | Claim | What I found |
 | --- | --- |
 | "Claude Code does not read AGENTS.md." | Wrong, with a condition. Claude Code reads AGENTS.md directly from version 2.1.277, but only when there is no CLAUDE.md or CLAUDE.local.md in the folder or above it, and a CLAUDE.md can import AGENTS.md. The setting Project instructions in `/config` can make it read both files (its documentation, read on 2026-12-09). |
-| "Codex has no hooks." | Wrong. Its documentation lists 14 hook events and supports Windows. My own setup has 2 entries, which is a count of my configuration and no limit of Codex. |
-| "Codex has no MCP support." | Out of date. Its documentation describes MCP servers, and my own Codex configuration has several. |
+| "Codex has no hooks and no MCP support." | Wrong on hooks and out of date on MCP. Its documentation lists 14 hook events, supports Windows and describes MCP servers. My own setup has 2 hook entries and several MCP servers, which counts my configuration and is no limit of Codex. |
 | "Gemini CLI is Google's coding agent." | Out of date for private users. Google stopped serving them with Gemini CLI on 2026-06-18, and its successor is the Antigravity command line tool `agy` (Google's announcement of 2026-05-19). |
 | "Antigravity reads AGENTS.md." | Yes according to its documentation, up to 24,000 bytes per file and a 20,000-token budget for all active rules together, also GEMINI.md. I did not test it on my machine. |
 | "Headless runs started by another agent are free." | Wrong for Codex, whose Claude Code plugin states that usage counts toward Codex limits, and for `claude -p`, which draws from subscription limits on the help page of 2026-10-30. For `agy -p` the plans page does not say. |

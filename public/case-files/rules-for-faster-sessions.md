@@ -16,7 +16,7 @@ A session is one conversation with the agent, made of back-and-forths: you send 
 
 Rule of thumb: **Session time ≈ back-and-forths × (agent time + your reply time).** Commands run inside the agent time.
 
-The formula needs averages, not medians: per back-and-forth my agent time averaged 190 s and my reply time 163 s, but the medians at the end are 50 s and 60 s, because a few very long turns carry much of the time.
+The formula needs averages, not medians, because a few very long turns carry much of the time (the numbers are in the chapter on how the numbers were measured).
 
 Where the session time went: the agent was working in 59 % of it (487 h of 823 h), and it was waiting for my reply in 41 %. This is from 2,018 of my own sessions. How this was measured is at the end of the page.
 
@@ -157,6 +157,7 @@ The worktree test, run on 2026-12-06 in one npm project (540 MB of packages, 20,
 
 ### Method and limitations
 
+- The formula needs averages, not medians: per back-and-forth my agent time averaged 190 s and my reply time 163 s, but the medians are 50 s and 60 s, because a few very long turns carry much of the time.
 - The 59 % is calculated from the sums, because the medians cannot be added up: the agent has the smaller median but the longer outliers. The 823 h are added-up session time, and sessions can run in parallel, so it is more than the time on the clock.
 - The first version of this page said 52 % (367 h of 703 h) and 2,659 sessions. The script left out the last agent turn of every session, because no later message of mine ended it. Counting it adds 1,684 agent times and 120 h, which gives 59 %. The 2,659 were all session files with an entry in the window, and the 2,018 are those with a message of mine.
 - The two rows have different counts (9,227 and 7,437) because the last turn of a session has an agent time but no reply time, and because each row leaves out its own values over 30 minutes. An agent time over 30 minutes does not always come with a reply time over 30 minutes.

@@ -30,7 +30,7 @@ Four of the five tasks cost more with the long start, by 0.46 to 0.78 dollars ea
 
 From this I get a price (my own calculation): 0.41 dollars divided by the 19,945 extra tokens is about 2.1 cents per thousand tokens of rules text per task, and about 0.6 to 3.4 cents at the ends of the interval. The price list predicts less. Sonnet 5 costs 2 dollars per million input tokens, writing text to the cache (a store that lets the model reread text it has already seen at a lower price) for an hour costs twice that, and reading it back costs 0.1 times. For 19,945 tokens over the 17 requests of an average run that comes to about 0.14 dollars, or 0.72 cents per thousand tokens, which lies inside the low end of my interval.
 
-Part of the gap comes from the runs themselves. On average the long runs wrote 22,000 more tokens to the cache, read 338,000 more tokens from it and produced 4,600 more output tokens than the lean runs, which the 17-request calculation does not include. At list prices these extras add up to about 0.20 of the 0.41 dollars. Claude Code also reports higher totals than the price list gives for the logged tokens of my runs (1.00 and 1.20 dollars per run against the reported 1.63 and 2.04), and I did not find out why. So I can explain about half of the difference and do not know the rest.
+The gap to the price list is partly explained by the runs themselves, but I can explain only about half of it (see the chapter on how the numbers were measured).
 
 As a worked example, the cost per task is the tokens of rules text / 1,000 x 2.06 cents (interval 0.55 to 3.36 cents, price list alone 0.72 cents for Sonnet 5). My global rules file has about 5,400 tokens, so it costs about 11.1 cents per task, or about 11.10 dollars a week at 100 tasks (interval 2.98 to 18.14, price list alone 3.89). It assumes a task with about 17 requests like the five I ran, and a cost that grows in a straight line with the text, which I did not test beyond 20,000 tokens. The dollars are API list prices as Claude Code reports them, and how much of a subscription limit this uses is not measured.
 
@@ -69,7 +69,7 @@ Ask the questions from the top and stop at the first yes.
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
-Paste the rules into the file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md.
+Paste the rules into the file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. Rule 1 rests on my experiment. For rules 2 to 4 I did not measure an effect: the amounts of hook text and the time of the Stop hook come from my logs, the savings follow from the docs and from the price per token in the experiment, and I did not test whether a line moved into a hook is obeyed more often.
 
 1. **Name the cost and the real mistake before a line goes into the rules file.** Before you add a line to CLAUDE.md or AGENTS.md, write down how many tokens it adds (characters divided by four) and the one real mistake it prevents. If you cannot name a mistake that happened, do not add the line.
 
@@ -81,19 +81,13 @@ Paste the rules into the file your agent reads at the start of every session: CL
 
    Why: The docs call CLAUDE.md context, not enforced configuration, and describe a hook as deterministic. A hook that checks something and prints nothing adds no text to the conversation, so by the docs the deleted line cost tokens on every task and the hook costs none. A hook costs time instead: my Stop hook ran 19,481 times at an average of 0.28 seconds, 1.5 hours in total.
 
-   Not measured: whether moving a line into a hook made my agent obey it more often. The time of the Stop hook is measured, the saving in tokens is a calculation from the docs.
-
 3. **Keep hook output short: silent when it passes, one sentence when it blocks.** Let a hook print nothing on success. When it blocks, give one sentence that says what is wrong and what to do, because the agent reads that message and it counts as text in the context.
 
    Why: Text a hook returns as additional context becomes context, capped at 10,000 characters per string. The message of a hook that blocks goes to the agent too, so it is paid for the same way. In my logs, hooks returned 6.86 million characters of context over 1,908 sessions, about 1.71 million tokens. 5.38 million came from SessionStart hooks, about 1,285 tokens per session with such a hook. The Stop hook blocked with 1,808 messages of about 553 characters each. I do not know how much of that text the agent used.
 
-   The amounts are measured. The effect of shorter output is not: I have not shortened them and rerun.
-
 4. **Put text that only matters for some folders in a path rule, and rare procedures in a skill.** If a line only applies to one folder or file type, put it into a rules file that names those paths, and if it describes a procedure you need rarely, make it a skill, so it is not loaded on every task. In Claude Code, a rules file in the folder .claude/rules with a `paths:` list at its top loads only when matching files are used, and a skill is a folder with a SKILL.md file whose description alone is loaded at the start.
 
    Why: By the docs, a rule with a path loads when matching files are used, and a skill loads only its description at the start and its full text when it is called. A called skill stays in the context for the rest of the session, so a long skill has a price too. After a compaction, rules with paths load again only once matching files are used again. I use path rules in my game project and skills for rare jobs, but have no run with and without them.
-
-   Not measured here. The saving follows from the docs and from the price per token in the experiment above.
 
 ### What these rules cost
 
@@ -143,6 +137,7 @@ One number of mine was wrong before this page. My first summary said the long st
 - Each run started in a fresh folder with the code as it was just before the original fix. One headless run of Claude Code (claude -p) got the brief and could edit files, search and run the tests. My own settings, hooks and global rules file were switched off (--setting-sources project,local), so these runs have no hooks. The extra 19,945 tokens were project documentation, which is filler and not real rules.
 - Two runs per task and start, five tasks, one repository. One failed run would have moved the solved share by 10 points, and none failed. The interval of the cost difference is wide because the tasks differ: four cost more with the long start and one cost less.
 - Each task had about 10 to 25 requests on average. The cost grows with the number of requests and I did not test how the price changes with it, so the price per thousand tokens fits tasks of this length.
+- On average the long runs wrote 22,000 more tokens to the cache, read 338,000 more tokens from it and produced 4,600 more output tokens than the lean runs, which the 17-request calculation does not include. At list prices these extras add up to about 0.20 of the 0.41 dollars. Claude Code also reports higher totals than the price list gives for the logged tokens of my runs (1.00 and 1.20 dollars per run against the reported 1.63 and 2.04), and I did not find out why. So I can explain about half of the difference and do not know the rest.
 - The cost is the figure Claude Code reports for each run at API list prices, not what a subscription charges. I did not measure how much of a weekly limit the runs used.
 - The price list calculation assumes one cache write of the extra tokens at the one hour price and a read for each of the other 16 requests. The one hour write fits my runs, which wrote no five minute cache at all. Claude Code asks for the one hour cache by itself when you use a subscription. With an API key the cache lasts 5 minutes by default, a write costs 1.25 times, and the same calculation gives about 0.11 dollars, or 0.57 cents per thousand tokens.
 - A script reads the session files and adds up the text that hooks attached to a session or that a blocking hook returned, split by hook event and by context or blocking message. Characters divided by four give the tokens and are an estimate.

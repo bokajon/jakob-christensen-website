@@ -360,7 +360,7 @@ html { scroll-behavior: smooth; }
     <p class="lede">A <span class="term" data-term="session">session</span> can feel slow for two reasons: the <span class="term" data-term="agent">agent</span> is busy working, or it is waiting for you to answer. The rules below go after both: some make the agent's work shorter, and some make it wait for you less often.</p>
     <p class="lede">Every session is made of back-and-forths: you send a message, the agent works, and it replies.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Session time ≈ back-and-forths × (agent time + your reply time)<small>Commands run inside the agent time.</small></p>
-    <p>The formula needs averages, not medians: per back-and-forth my agent time averaged 190 s and my reply time 163 s, but the medians at the end are 50 s and 60 s, because a few very long turns carry much of the time.</p>
+    <p>The formula needs averages, not medians, because a few very long turns carry much of the time (the numbers are in the chapter on how the numbers were measured).</p>
 
     <nav class="glance" aria-label="The agent rules and habits at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Test only what changed</a></li><li><a href="#rule-2">Long commands go to the background</a></li><li><a href="#rule-3">No go-ahead questions for routine steps</a></li><li><a href="#rule-4">Give new scripts a time limit</a></li><li><a href="#rule-5">Link node_modules into a new worktree</a></li><li><a href="#rule-6">Split parallel work by file</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Bundle decisions into one question</a></li><li><a href="#habit-2">Write a brief that needs no follow-up</a></li><li><a href="#habit-3">Batch small requests</a></li></ol></nav>
 
@@ -535,6 +535,7 @@ html { scroll-behavior: smooth; }
       </table></div>
       <h3>Method and limitations</h3>
       <ul class="open">
+        <li>The formula needs averages, not medians: per back-and-forth my agent time averaged 190 s and my reply time 163 s, but the medians are 50 s and 60 s, because a few very long turns carry much of the time.</li>
         <li>The 59 % is calculated from the sums, because the medians cannot be added up: the agent has the smaller median but the longer outliers. The 823 h are added-up session time, and sessions can run in parallel, so it is more than the time on the clock.</li>
         <li>The first version of this page said 52 % (367 h of 703 h) and 2,659 sessions. The script left out the last agent turn of every session, because no later message of mine ended it. Counting it adds 1,684 agent times and 120 h, which gives 59 %. The 2,659 were all session files with an entry in the window, and the 2,018 are those with a message of mine.</li>
         <li>The two rows have different counts (9,227 and 7,437) because the last turn of a session has an agent time but no reply time, and because each row leaves out its own values over 30 minutes. An agent time over 30 minutes does not always come with a reply time over 30 minutes.</li>

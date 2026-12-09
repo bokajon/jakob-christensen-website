@@ -99,18 +99,11 @@ Each row is something I claim on this page, next to what the logs showed.
 
 ## Why crashes can happen while memory looks free
 
-What limits Windows is the memory it has promised to programs (its commit charge), which cannot exceed the commit limit. The limit is the RAM plus the page file, the space on disk that Windows uses as overflow. When a program asks for more memory than the limit allows, the request fails, even if Task Manager shows RAM that nobody is using. That fits what I saw, but I did not record the commit figures at the moment of a crash, so it is the likely mechanism, not a proven one. The warning (event 2004) means the commit charge has reached a critical level.
+What limits Windows is the memory it has promised to programs (its commit charge), which cannot exceed the commit limit. The limit is the RAM plus the page file, the space on disk that Windows uses as overflow. When a program asks for more memory than the limit allows, the request fails, even if Task Manager shows RAM that nobody is using. That fits what I saw, but I did not record the commit figures at the moment of a crash, so it is the likely mechanism, not a proven one. The warning (event 2004) means the commit charge has reached a critical level. This follows a Microsoft blog post of 2008 about Windows Vista and Server 2008 and a Microsoft Learn page of 2010 about Windows Server 2008 R2, so check your own Windows version.
 
-Windows does not end a process's child processes when it ends the process, so a dev server can outlive the session that started it. Claude Code covers this only partly. On macOS and Linux it stops background shell commands when the operating system reports critical memory pressure and the session has been idle for 30 minutes. It does not use that signal on Windows, so on my computer that setting does nothing.
+Windows does not end a process's child processes when it ends the process, so a dev server can outlive the session that started it. Claude Code covers this only partly. On macOS and Linux it stops background shell commands when the operating system reports critical memory pressure and the session has been idle for 30 minutes (`CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1` turns it off, version 2.1.193 and later). It does not use that signal on Windows, so on my computer that setting does nothing.
 
-| What | Where it comes from | Year |
-|---|---|---|
-| The commit limit is the sum of physical memory and the page files (not quite all of the RAM counts), and allocations fail when the commit charge reaches it. | Mark Russinovich, "Pushing the Limits of Windows: Virtual Memory", Microsoft blog. It describes Windows Vista and Server 2008, so check your own Windows version. | 2008 |
-| The warning names the top three consumers of committed memory when the commit charge reaches a critical level. The same page calls it a normal condition. | Microsoft Learn, "Event ID 2004 - Resource Exhaustion Detector", for Windows Server 2008 R2. I did not check that Windows 10 and 11 word it the same way. | 2010 |
-| Ending a process does not end the child processes it created. A job object with the kill-on-close flag ends all of its processes when its last handle closes. | Microsoft Learn, "Terminating a Process" and "Job Objects" | 2025 |
-| macOS and Linux: Claude Code stops background shells under critical memory pressure after 30 idle minutes (`CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1` turns it off, v2.1.193 and later). Windows: Claude Code does not use it there, so no effect. | Claude Code docs, environment variables page, read on 6 December 2026 | 2026 |
-
-The years are the dates the pages carry, so the two oldest describe the Windows of their time. The pages I read do not say whether Claude Code stops detached programs on Windows when it exits, so I treat it as not guaranteed. I did not look up what macOS and Linux do on their own beyond that setting.
+The pages I read do not say whether Claude Code stops detached programs on Windows when it exits, so I treat it as not guaranteed. I did not look up what macOS and Linux do on their own beyond that setting.
 
 ## How the numbers were measured
 

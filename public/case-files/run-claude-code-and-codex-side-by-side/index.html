@@ -370,17 +370,13 @@ html { scroll-behavior: smooth; }
     </figure>
 
     <h2>What each agent does for me</h2>
-    <p class="h2sub">These are differences I measured in my own folders, not a ranking. The windows differ: Codex since 6 November, Antigravity and <span class="term" data-term="commit">commits</span> since 26 November, <span class="term" data-term="hook">hooks</span> and rule files as of 9 December.</p>
+    <p class="h2sub">These are differences I measured in my own folders, not a ranking. The windows differ: Codex since 6 November, Antigravity and <span class="term" data-term="commit">commits</span> since 26 November.</p>
     <div class="tw"><table class="wide">
       <thead><tr><th></th><th>Claude Code</th><th>Codex</th><th>Antigravity</th></tr></thead>
       <tbody>
           <tr><td>Who starts it</td><td>Me</td><td>Me until 3 Dec (177 sessions since 6 Nov), since then mostly Claude (211 headless runs from 4 to 9 Dec, 192 of them on 8 Dec)</td><td>Claude: all 82 <span class="term" data-term="prompt">prompts</span> since 26 Nov are briefs written by an agent, none typed by me</td></tr>
           <tr><td>Typical job</td><td>Leading, building, <span class="term" data-term="skill">skills</span>, documents, not counted by type</td><td>Images (452 image calls in 266 threads since 6 Nov) and code runs in separate <span class="term" data-term="worktree">worktrees</span></td><td>Images (86 image calls in 43 conversations, none since 4 Dec) and art polish</td></tr>
-          <tr><td>Hooks I set up</td><td>25 hook commands in 14 entries</td><td>2</td><td>None</td></tr>
-          <tr><td>Rules file</td><td>CLAUDE.md, 3,429 bytes (24,521 before the reset of my rule files on 9 Dec)</td><td>AGENTS.md, 3,429 of 32,768 bytes (25,938 before the reset)</td><td>Reads AGENTS.md up to 24,000 bytes per file, my own global file is empty</td></tr>
-          <tr><td>Commits</td><td>1,320 of 1,876 commits since 26 Nov in the game <span class="term" data-term="repository">repository</span> carry its co-author line, a closing line of the commit message that names the agent</td><td>Adds no co-author line (0 in 339 commit commands)</td><td>Adds none, no commit is attributed to it</td></tr>
-          <tr><td>Branches</td><td>227 branches contain claude/</td><td>36 branches contain codex/, 116 folders in its own worktree folder</td><td>No branch prefix of its own</td></tr>
-      </tbody>
+          <tr><td>Co-author line</td><td>1,320 of 1,876 commits since 26 Nov in the game <span class="term" data-term="repository">repository</span> carry its co-author line, a closing line of the commit message that names the agent</td><td>Adds no co-author line (0 in 339 commit commands)</td><td>Adds none, no commit is attributed to it</td></tr>      </tbody>
     </table></div>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
@@ -457,8 +453,7 @@ html { scroll-behavior: smooth; }
       <thead><tr><th>Claim</th><th>What I found</th></tr></thead>
       <tbody>
         <tr><td>"Claude Code does not read AGENTS.md."</td><td>Wrong, with a condition. Claude Code reads AGENTS.md directly from version 2.1.277, but only when there is no CLAUDE.md or CLAUDE.local.md in the folder or above it, and a CLAUDE.md can import AGENTS.md. The setting Project instructions in <code>/config</code> can make it read both files (its documentation, read on 2026-12-09).</td></tr>
-        <tr><td>"Codex has no hooks."</td><td>Wrong. Its documentation lists 14 hook events and supports Windows. My own setup has 2 entries, which is a count of my configuration and no limit of Codex.</td></tr>
-        <tr><td>"Codex has no <span class="term" data-term="mcp-server">MCP</span> support."</td><td>Out of date. Its documentation describes MCP servers, and my own Codex configuration has several.</td></tr>
+        <tr><td>"Codex has no hooks and no <span class="term" data-term="mcp-server">MCP</span> support."</td><td>Wrong on hooks and out of date on MCP. Its documentation lists 14 hook events, supports Windows and describes MCP servers. My own setup has 2 hook entries and several MCP servers, which counts my configuration and is no limit of Codex.</td></tr>
         <tr><td>"Gemini CLI is Google's coding agent."</td><td>Out of date for private users. Google stopped serving them with Gemini CLI on 2026-06-18, and its successor is the Antigravity command line tool <code>agy</code> (Google's announcement of 2026-05-19).</td></tr>
         <tr><td>"Antigravity reads AGENTS.md."</td><td>Yes according to its documentation, up to 24,000 bytes per file and a 20,000-token budget for all active rules together, also GEMINI.md. I did not test it on my machine.</td></tr>
         <tr><td>"Headless runs started by another agent are free."</td><td>Wrong for Codex, whose Claude Code plugin states that usage counts toward Codex limits, and for <code>claude -p</code>, which draws from subscription limits on the help page of 2026-10-30. For <code>agy -p</code> the plans page does not say.</td></tr>

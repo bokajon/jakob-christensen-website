@@ -16,7 +16,7 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 
 **Example**
 
-A request is each time the agent sends the conversation to the model. That happens for every reply and every tool step, and each time the whole conversation so far (the context) goes along. The model service keeps a temporary copy of it (the cache) that makes re-reading cheaper, but only until the copy expires. Reading from the cache is cheap, writing the context into it again costs more. Five requests in a row add up like this: Request 1 sends one block of text. Request 2 sends that block again plus one new block, and request 5 sends everything requests 1 to 4 added again plus one new block. The illustration on the live page uses equal steps.
+A request is each time the agent sends the whole conversation so far (the context) to the model, which happens for every reply and every tool step. The model service keeps a temporary copy of it (the cache) that makes re-reading cheaper until the copy expires, and five requests in a row add up with equal steps like this: each request sends everything before it again plus one new block.
 
 Real conversations look the same, only longer: the median request carried 141k tokens of context, and one in ten carried more than 329k. A token is a small piece of text, about three quarters of a word.
 
@@ -304,7 +304,7 @@ By token type: cache reads 47.1 %, cache writes 33.7 %, output 19.2 %, input 0.0
 
 ### Changes to this page
 
-I added a check of your own cache numbers, a status line that shows the cache, a table of what resets the cache and what uses usage in the background, the cost of the rules with a prompt to compare them with your own file, and the limits moved into the chapter on how the numbers were measured. On 6 December I reworded the rules on long output and on helper models so that they fit any test runner and any model line, and corrected small details after outside reviews. On 8 December I added the chapter Did the rules work?, with a line under rule 3 and sentences in the text that say whether an effect was measured. I also moved the rules on handoff, on waiting in the background and on a short rule file to the cases that measure them (Cases #005, #002 and #010), and cut the test advice from the rule on long output, which Case #002 owns. Then I rebuilt every number on this page with the new script measure-tokens.mjs, because the first calculation could not be repeated, which changed the numbers of sessions and requests, several shares and the result for the rule on waiting in the background. On 9 December I ran the script again, named the exclusion I had used (`--skip temp`) and added the results without it, changed the result for the short rule file, which no longer shows a fall, reconciled the 100k, 120k and 150k marks, said that only one rule was measured, and corrected the wording of several small details.
+On 8 and 9 December I rebuilt every number on this page with the script measure-tokens.mjs, because the first calculation could not be repeated, which changed the counts of sessions and requests, several shares and the result for the short rule file, which no longer shows a fall. On 8 December I also added the chapter Did the rules work? and moved the rules on handoff, on waiting in the background and on a short rule file to the cases that measure them (Cases #005, #002 and #010).
 
 ## Sources
 
