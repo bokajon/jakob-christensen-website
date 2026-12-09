@@ -770,7 +770,7 @@
                 <a class="download" href="agent-skills/lanes.zip" download="lanes.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">Keeps agent sessions from overwriting each other's work in one repo</span>
               </summary>
-              <p class="skill-desc"><strong>Sessions that edit the same project folder at once eventually overwrite one another, so <code>/lanes</code> gives every session a private copy of the folder (a git worktree) on its own branch.</strong></p>
+              <p class="skill-desc"><strong>Sessions that edit the same project folder at once eventually overwrite one another, so <code>/lanes</code> gives every session its own git worktree on its own branch.</strong></p>
               <p class="skill-desc">When a session is done, its branch is merged into the main branch, one session at a time. First a bundled script runs your project's full check (tests and build) on the merged result, and the main branch moves only if that check passes. Work other sessions have not committed yet is never touched.</p>
               <p class="skill-desc">The script needs Windows PowerShell and git and is installed only after your yes. Start it <span class="nw">with <code>/lanes</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/lanes/" aria-label="Open the page for /lanes">Full Skill Page →</a></p>
@@ -783,7 +783,7 @@
                 <a class="download" href="agent-skills/fresh/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Spots when a session gets too long and hands the work to a fresh one</span>
               </summary>
-              <p class="skill-desc"><strong>The longer a conversation runs, the slower and more forgetful an agent gets. At a natural break <code>/fresh</code> therefore writes a summary of the work (the handoff), suggests a model and an effort level (how hard the model thinks) for the next session and offers to start it.</strong></p>
+              <p class="skill-desc"><strong>The longer a conversation runs, the slower and more forgetful an agent gets. At a natural break <code>/fresh</code> therefore writes a summary of the work (the handoff), suggests a model and an effort level for the next session and offers to start it.</strong></p>
               <p class="skill-desc">The skill decides on its own when a break is natural: after a long conversation, a long pause, a new topic or a finished task. If you continue from a summary, or after a crash, the new session first lists where the summary no longer matches the real files.</p>
               <p class="skill-desc">Four of its rules for the summary come from <a href="https://www.aihero.dev/" target="_blank" rel="noopener"><strong>Matt Pocock</strong></a>'s fantastic <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener"><code>/handoff</code></a> skill. To use this one, <span class="nw">type <code>/fresh</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/fresh/" aria-label="Open the page for /fresh">Full Skill Page →</a></p>
@@ -798,7 +798,7 @@
               </summary>
               <p class="skill-desc"><strong>Agents forget what you settled last week, so <code>/now-and-then</code> writes each decision into a dated log file (DECISIONS.md) the moment you state it and keeps today's state in a short second file (STATE.md).</strong></p>
               <p class="skill-desc">Every new session starts from both files, so you stop explaining the same name or rule again. If a request contradicts an earlier decision, the agent stops and asks whether that decision has changed. Both files are created or committed only with your yes.</p>
-              <p class="skill-desc">Start it <span class="nw">with <code>/now-and-then</code></span>. It then offers to add one line to your agent's instruction file (CLAUDE.md or AGENTS.md, the file your agent reads at the start). Say yes to that line, because without it the skill rarely starts on its own.</p>
+              <p class="skill-desc">Start it <span class="nw">with <code>/now-and-then</code></span>. It then offers to add one line to your agent's instruction file (CLAUDE.md or AGENTS.md). Say yes to that line, because without it the skill rarely starts on its own.</p>
               <p class="skill-desc skill-more"><a href="skills/now-and-then/" aria-label="Open the page for /now-and-then">Full Skill Page →</a></p>
               </details>
             </li>
@@ -810,7 +810,7 @@
                 <span class="skill-sum">Works through your plan alone while you are away, then reports back</span>
               </summary>
               <p class="skill-desc"><strong>Normally an agent stops at its next question and the session waits for hours, so <code>/touch-grass</code> lets it keep going: it answers those questions with its own recommendation and leaves aside what only you can decide.</strong></p>
-              <p class="skill-desc">Each decision becomes its own small commit (a saved step in git) with a note on how to undo it. Pushing, publishing, spending money, signing in and deleting what has no backup are things the agent skips and leaves for you.</p>
+              <p class="skill-desc">Each decision becomes its own small commit with a note on how to undo it. Pushing, publishing, spending money, signing in and deleting what has no backup are things the agent skips and leaves for you.</p>
               <p class="skill-desc">The report is colour-coded (orange needs you, red failed, yellow means later steps build on it, green is easy to undo) and numbers every decision, so you can reply "undo number 3". Start it <span class="nw">with <code>/touch-grass</code></span> or say you are away.</p>
               <p class="skill-desc skill-more"><a href="skills/touch-grass/" aria-label="Open the page for /touch-grass">Full Skill Page →</a></p>
               </details>
@@ -846,7 +846,7 @@
               </summary>
               <p class="skill-desc"><strong>A generated or downloaded 3D model is usually one solid lump, say a car or a cupboard. <code>/chop-shop</code> separates it into named pieces with a pivot each, adds simple motion clips and exports GLB, FBX and STL.</strong></p>
               <p class="skill-desc">First you get a sheet with every piece in its own colour, to check the cuts. Then each piece moves the way its job suggests: wheels spin, arms swing, doors open. FBX suits game engines, STL 3D printing. Ropes, sacks and cloth get a bundled simulation instead of a clip. Not for characters that bend like a person or animal.</p>
-              <p class="skill-desc">Needs Blender 4.2 or newer (a 3D program) and Python 3. Start it <span class="nw">with <code>/chop-shop</code></span>.</p>
+              <p class="skill-desc">Needs Blender 4.2 or newer and Python 3. Start it <span class="nw">with <code>/chop-shop</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/chop-shop/" aria-label="Open the page for /chop-shop">Full Skill Page →</a></p>
               </details>
             </li>
@@ -859,7 +859,7 @@
               </summary>
               <p class="skill-desc"><strong>A 3D character or machine with animation looks out of place in a pixel game until someone redraws it by hand. <code>/sprite-shop</code> draws each clip in Blender as small frames, snaps all of them to one fixed palette with light steps and a 1 px outline, and moves in steps instead of smoothly.</strong></p>
               <p class="skill-desc">You get a sheet and single frames per clip, a lossless animated WebP and an atlas file for your engine. All clips share the palette. An option holds a flickering head still on whole pixels. It reads chop-shop clips and skinned figures such as Mixamo characters.</p>
-              <p class="skill-desc">Needs Blender 4.4 or newer (a 3D program), Python 3, Pillow and numpy. Start it <span class="nw">with <code>/sprite-shop</code></span>.</p>
+              <p class="skill-desc">Needs Blender 4.4 or newer, Python 3, Pillow and numpy. Start it <span class="nw">with <code>/sprite-shop</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/sprite-shop/" aria-label="Open the page for /sprite-shop">Full Skill Page →</a></p>
               </details>
             </li>
@@ -872,7 +872,7 @@
               </summary>
               <p class="skill-desc"><strong>A game needs dozens of small things like barrels and carts, and modelling each by hand is slow. <code>/kiln</code> picks ten assets from your catalogue, has Codex paint them on one sheet, has Tripo build a 3D model from it, then cuts that into named parts and thins each to a game version.</strong></p>
               <p class="skill-desc">A fresh agent session does the work and shows every step. Style images, catalogue and folders of your game live in one config file.</p>
-              <p class="skill-desc">Needs Blender (a 3D program), Python 3 with Pillow and numpy, the Codex CLI and a Tripo account, which cost credits. Start it <span class="nw">with <code>/kiln</code></span>.</p>
+              <p class="skill-desc">Needs Blender, Python 3 with Pillow and numpy, the Codex CLI and a Tripo account, which cost credits. Start it <span class="nw">with <code>/kiln</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/kiln/" aria-label="Open the page for /kiln">Full Skill Page →</a></p>
               </details>
             </li>
@@ -945,7 +945,7 @@
                 <a class="download" href="agent-skills/strays/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Finds commits you never pushed, and pushes them after your OK</span>
               </summary>
-              <p class="skill-desc"><strong>Work you committed but never sent to GitHub or another remote copy of your repository is easy to forget, so <code>/strays</code> looks on every branch and in every worktree (an extra working folder of a repository) for commits that exist only on your computer and lists them in one table.</strong></p>
+              <p class="skill-desc"><strong>Work you committed but never sent to GitHub or another remote copy of your repository is easy to forget, so <code>/strays</code> looks on every branch and in every worktree for commits that exist only on your computer and lists them in one table.</strong></p>
               <p class="skill-desc">Nothing is sent before you say OK, and never by force. Branches that also changed on the remote copy, and changes you have not committed yet, are left to you.</p>
               <p class="skill-desc">Start it <span class="nw">with <code>/strays</code></span>. If you type <code>/strays push everything</code>, it shows the table and then pushes without asking again.</p>
               <p class="skill-desc skill-more"><a href="skills/strays/" aria-label="Open the page for /strays">Full Skill Page →</a></p>
@@ -971,7 +971,7 @@
                 <a class="download" href="agent-skills/tidy-worktrees/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Removes merged worktrees and branches, keeps the rest</span>
               </summary>
-              <p class="skill-desc"><strong>Old extra working folders of a git repository (worktrees) and side branches pile up, and nobody dares delete them. <code>/tidy-worktrees</code> deletes one only when all its commits already sit in the default branch (the main line, often called main) and nothing in it is uncommitted.</strong></p>
+              <p class="skill-desc"><strong>Old worktrees and side branches pile up, and nobody dares delete them. <code>/tidy-worktrees</code> deletes one only when all its commits already sit in the default branch and nothing in it is uncommitted.</strong></p>
               <p class="skill-desc">It keeps locked worktrees (ones git protects from removal), the one you are working in, and worktrees holding local files git ignores, such as notes or a .env file. It never pushes and never forces a removal.</p>
               <p class="skill-desc">Needs git 2.31 or newer. Start it <span class="nw">with <code>/tidy-worktrees</code></span> and it removes the safe ones without asking. To see the list first, ask which worktrees would be removed.</p>
               <p class="skill-desc skill-more"><a href="skills/tidy-worktrees/" aria-label="Open the page for /tidy-worktrees">Full Skill Page →</a></p>
@@ -1011,7 +1011,7 @@
                 <span class="skill-sum">Frees disk space on Windows drives, deletes only what you approve</span>
               </summary>
               <p class="skill-desc"><strong>Windows slowly fills the system drive with caches and temp files that programs rebuild on their own, so <code>/sweep</code> measures how much room they take, shows the result in a size table and also finds duplicate files and the biggest files in folders you name.</strong></p>
-              <p class="skill-desc">Caches and temp files that programs rebuild on their own are deleted after one yes for the whole table. Your own files are listed with numbers, and only the ones whose number you pick are deleted. Duplicates are proven identical by checksum (a fingerprint of the content) first. Files in use stay.</p>
+              <p class="skill-desc">Caches and temp files that programs rebuild on their own are deleted after one yes for the whole table. Your own files are listed with numbers, and only the ones whose number you pick are deleted. Duplicates are proven identical by checksum first. Files in use stay.</p>
               <p class="skill-desc">Windows only. Start it <span class="nw">with <code>/sweep</code></span>, or ask for disk space.</p>
               <p class="skill-desc skill-more"><a href="skills/sweep/" aria-label="Open the page for /sweep">Full Skill Page →</a></p>
               </details>
@@ -1085,7 +1085,7 @@
                 <span class="skill-sum">Makes your agent measure claims like faster, smaller or unused</span>
               </summary>
               <p class="skill-desc"><strong>After a single run, or none at all, an agent often reports that something is quicker, lighter or dead code. <code>/lie-detector</code> makes it support every claim about speed, size or unused code with repeated measurements and mark what it could not measure as "not checked".</strong></p>
-              <p class="skill-desc">For timings it checks that the machine is not busy, runs once as a warm-up (a first run that is not counted), repeats the measurement and reports the median (the middle value) and how much the runs differ. A difference smaller than that variation counts as no difference. Before it calls code unused, it searches code, tests, config, scripts and docs for it.</p>
+              <p class="skill-desc">For timings it checks that the machine is not busy, runs once as a warm-up, repeats the measurement and reports the median and how much the runs differ. A difference smaller than that variation counts as no difference. Before it calls code unused, it searches code, tests, config, scripts and docs for it.</p>
               <p class="skill-desc">Start it <span class="nw">with <code>/lie-detector</code></span>, or ask whether something really got faster.</p>
               <p class="skill-desc skill-more"><a href="skills/lie-detector/" aria-label="Open the page for /lie-detector">Full Skill Page →</a></p>
               </details>
@@ -1136,7 +1136,7 @@
                 <a class="download" href="agent-skills/am-i-done/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Checks whether the whole task is finished before you close the chat</span>
               </summary>
-              <p class="skill-desc"><strong>Closing a chat can leave work behind that nobody remembers, so before you close one <code>/am-i-done</code> lists what it left open: requests that were never done, sessions still running or waiting for you, and work that is not yet committed (saved in git), merged into the main branch or deployed (put online).</strong></p>
+              <p class="skill-desc"><strong>Closing a chat can leave work behind that nobody remembers, so before you close one <code>/am-i-done</code> lists what it left open: requests that were never done, sessions still running or waiting for you, and work that is not yet committed, merged into the main branch or deployed.</strong></p>
               <p class="skill-desc">It answers with a colour: green means you can close the chat, orange means nothing open was found but not everything could be checked, red comes with the list of open points. It only reports and never fixes anything.</p>
               <p class="skill-desc">It has not yet been tested with many sessions running at once. Start it <span class="nw">with <code>/am-i-done</code></span>, or ask in your own words, for example "can I close this chat?".</p>
               <p class="skill-desc skill-more"><a href="skills/am-i-done/" aria-label="Open the page for /am-i-done">Full Skill Page →</a></p>

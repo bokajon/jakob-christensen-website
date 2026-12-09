@@ -20,7 +20,7 @@ The formula needs averages, not medians, because a few very long turns carry muc
 
 Where the session time went: the agent was working in 59 % of it (487 h of 823 h), and it was waiting for my reply in 41 %. This is from 2,018 of my own sessions. How this was measured is at the end of the page.
 
-The checks are the biggest block of agent time that I could name, but not most of it: calls of the full check took 14 % of the agent time (69 of 487 h), and the other test and lint calls another 7 %. A check runs the project's tests, its lint (an automatic scan for style and coding errors) and its build. The agent often needs only the related tests, which cover the changed files. Typically the related tests took 24 s and the full check 62 s.
+The checks are the biggest block of agent time that I could name, but not most of it: calls of the full check took 14 % of the agent time (69 of 487 h), and the other test and lint calls another 7 %. A check runs the project's tests, its lint and its build. The agent often needs only the related tests, which cover the changed files. Typically the related tests took 24 s and the full check 62 s.
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
@@ -46,7 +46,7 @@ Anthropic's best practices page says a line in this file is a request the agent 
 
 5. **Link node_modules into a new worktree.** In an npm (JavaScript) project without workspaces, create a worktree by linking `node_modules` from the main checkout when the lockfile and the Node version match (on Windows a junction, which is a link to a folder). If they do not match, or the worktree needs different dependencies, remove the link first (`rmdir node_modules` removes only the link) and then run `npm ci` inside the new worktree. Never run `npm ci` through the link, because it empties the main checkout's `node_modules`. In Claude Code, the setting `worktree.symlinkDirectories` links the folders you list into every worktree that Claude Code creates, without checking the lockfile or the Node version, and it does not apply to worktrees made by your own script.
 
-   Why: A worktree is a separate folder for the same project, usually on its own branch, so parallel sessions do not collide. The two checks, the lockfile (the file that pins the exact package versions) and the Node version, guard against copying packages that do not fit the project. Because a link shares one folder, what npm does inside the worktree can reach the main checkout. I tested this on 2026-12-09 in a tiny throwaway project (Windows 10, npm 11): `npm install` replaced the link with the worktree's own folder and left the main checkout alone, but `npm ci` emptied the main checkout's `node_modules` before it installed into the worktree. After I had removed the link with `rmdir`, `npm ci` left the main checkout alone.
+   Why: The two checks, the lockfile and the Node version, guard against copying packages that do not fit the project. Because a link shares one folder, what npm does inside the worktree can reach the main checkout. I tested this on 2026-12-09 in a tiny throwaway project (Windows 10, npm 11): `npm install` replaced the link with the worktree's own folder and left the main checkout alone, but `npm ci` emptied the main checkout's `node_modules` before it installed into the worktree. After I had removed the link with `rmdir`, `npm ci` left the main checkout alone.
 
    Effect measured: linking took 0.02 s, a copy 4.4 s and `npm ci` 8.6 s for the same worktree (median of five runs, see How the numbers were measured).
 
@@ -60,9 +60,9 @@ Anthropic's best practices page says a line in this file is a request the agent 
 
    Why: My reply time was 41 % of all session time, so every question that can be avoided or bundled saves a wait.
 
-   Or use the [/cold-case](https://jakobchristensen.com/skills/cold-case/) skill (a reusable instruction file for your agent): it collects the open questions of all your sessions into one pass.
+   Or use the [/cold-case](https://jakobchristensen.com/skills/cold-case/) skill: it collects the open questions of all your sessions into one pass.
 
-2. **Write a brief that needs no follow-up.** Give the agent a brief (your description of the task) it can finish without follow-up questions.
+2. **Write a brief that needs no follow-up.** Give the agent a brief it can finish without follow-up questions.
 
    Why: Each follow-up question stops the agent until you have answered, so a brief that settles the open points up front saves those waits.
 

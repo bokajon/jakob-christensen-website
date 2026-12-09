@@ -20,11 +20,11 @@ Rule of thumb: **Done means committed, merged, pushed and nothing waiting.** An 
 
 **Four questions to ask before you close a chat**
 
-You can ask your agent each of them in plain words. I type the skill named on each card instead (a ready-made instruction file my agent follows when I type its name). Skills are free: download one from its page, drag it into your agent's chat and write "Install this skill."
+You can ask your agent each of them in plain words. I type the skill named on each card instead. Skills are free: download one from its page, drag it into your agent's chat and write "Install this skill."
 
 **1. Committed?** A commit is a saved snapshot of your changes in git, the tool that keeps the project's history. Until then, the changes are only files on disk. Ask: "Is anything still not committed?" Ask in the chat that did the work, because another chat may work in a different folder. Or use the [/stamped](https://jakobchristensen.com/skills/stamped/) skill: it checks that nothing is left uncommitted, then puts a ✓ on the finished chat.
 
-**2. Merged into main?** Agents usually work on a branch, a separate line of changes, so they do not get in each other's way. Merging brings that branch back into main. Ask: "Is all of this work in main?" If not, have the agent merge it before it deletes its extra work folder (a worktree). I use [/lanes](https://jakobchristensen.com/skills/lanes/) when I start parallel sessions: it gives each one its own worktree and branch. Before I close them, I still check whether their work reached main.
+**2. Merged into main?** Agents usually work on a branch so they do not get in each other's way. Ask: "Is all of this work in main?" If not, have the agent merge it before it deletes its worktree. I use [/lanes](https://jakobchristensen.com/skills/lanes/) when I start parallel sessions: it gives each one its own worktree and branch. Before I close them, I still check whether their work reached main.
 
 **3. Pushed?** Pushing sends your commits to the remote, the copy on a server such as GitHub. Until then they exist on your computer only. Ask: "Is anything saved only on my computer?" I use [/strays](https://jakobchristensen.com/skills/strays/) to find commits I never pushed and to push them after my OK.
 
@@ -49,7 +49,7 @@ The closest I have to a check of the main rule: in October and November, 349 of 
 The numbers above are mine. To get yours, give your agent this prompt in a repository you work in. It does not change your project files, branches or commits, and it does not fetch from the remote.
 
 ```
-Look at this repository and tell me three numbers: how many local branches are not merged into this repository's default branch (say which branch you used), how many extra work folders (git worktrees) exist besides this one and how many of those have changes nobody has committed, and how many commits exist only on this computer, meaning they are reachable from a local branch but not from any remote-tracking branch (if there is no remote, say so). Only look, change nothing, and do not run git fetch. Answer in three short lines.
+Look at this repository and tell me three numbers: how many local branches are not merged into this repository's default branch (say which branch you used), how many git worktrees exist besides this one and how many of those have changes nobody has committed, and how many commits exist only on this computer, meaning they are reachable from a local branch but not from any remote-tracking branch (if there is no remote, say so). Only look, change nothing, and do not run git fetch. Answer in three short lines.
 ```
 
 I tested it in a practice repository (see Claims checked). Because the prompt fetches nothing, "only on this computer" is measured against what your computer last heard from the remote.
@@ -88,13 +88,13 @@ These rules are written for your agent, so they read like orders. Paste them int
 
    Why: A handoff note is what a session leaves for the next one, so the next one can continue without reading the old chat. The next session has not seen this conversation. Whatever the note leaves out, it has to dig up again on its own.
 
-6. **Write down what you put off.** Write every step you put off into the project's existing to-do or handoff file in the repository, in the same turn (one reply of the agent), without duplicates. If the project has none, ask where to put it. Do not edit files during read-only tasks.
+6. **Write down what you put off.** Write every step you put off into the project's existing to-do or handoff file in the repository, in the same turn, without duplicates. If the project has none, ask where to put it. Do not edit files during read-only tasks.
 
    Why: A step that exists only in a chat is out of sight once the chat is closed, and nobody reads old chats to find it. A file in the repository is still there when the next session starts.
 
 ## What these rules cost
 
-Every line in the rules file costs space in every session. These six rules come to about 560 tokens (the units a model reads). That is small, but [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:
+Every line in the rules file costs space in every session. These six rules come to about 560 tokens. That is small, but [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:
 
 ```
 Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me three things: which of these rules I already have in other words, which of them contradict a rule of mine, and which are missing from my file. Change nothing.
@@ -124,7 +124,7 @@ If a branch is deleted or a chat closed too early, these can still bring the wor
 
 | Safety net | Holds for | What it does not catch |
 | --- | --- | --- |
-| Git's log of recent moves (the reflog) | 30 days by default for commits that no branch points to anymore, counted from the move that left them behind. Git removes the entry when it tidies up (`git gc`) after that. | It lives on this computer only, so it does not help if the disk is lost. |
+| Git's reflog | 30 days by default for commits that no branch points to anymore, counted from the move that left them behind. Git removes the entry when it tidies up (`git gc`) after that. | It lives on this computer only, so it does not help if the disk is lost. |
 | The chat itself (its transcript) | 30 days by default (setting `cleanupPeriodDays`) | After that the old chat disappears from `/resume` and its record of what the agent did is deleted. Chats started in Claude Desktop are kept at any age by default. |
 | Undo in Claude Code (`/rewind`) | The 100 most recent checkpoints, swept after about 30 days like the transcript | A file that only a shell command changed is not tracked. The docs themselves point to git for that. |
 | A work folder Claude Code made for you | A clean one is removed when the session ends, without a question (a named session asks first). One that holds work stays until you confirm. Work folders made for subagents or background sessions are swept after `cleanupPeriodDays` (30 days by default), unless they still hold work. | Files git ignores, such as `.env`, do not count as work, so they are deleted with the folder. If you answer "remove", the folder and its branch go with the work in them. A session run with `-p` has no exit question, so its work folder stays. |

@@ -369,7 +369,7 @@ html { scroll-behavior: smooth; }
     <nav class="glance" aria-label="The agent rules and habits at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Keep long output out of the conversation</a></li><li><a href="#rule-2">Measure layouts, don't screenshot them</a></li><li><a href="#rule-3">Give helpers the cheapest model that works</a></li><li><a href="#rule-4">Search first, then call helpers</a></li><li><a href="#rule-5">One worktree per parallel session</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">One part, one session</a></li><li><a href="#habit-2">After a long break, start fresh</a></li><li><a href="#habit-3">Compact while the cache is still valid</a></li><li><a href="#habit-4">Switch off unused MCP servers</a></li><li><a href="#habit-5">Watch the cache hit rate</a></li></ol></nav>
 
     <p class="more" style="margin-top:2.25rem">Example</p>
-    <p>A request is each time the <span class="term" data-term="agent">agent</span> sends the whole <span class="term" data-term="context">conversation so far</span> to the <span class="term" data-term="model">model</span>, which happens for every reply and every tool step. The model service keeps a temporary copy of it (the cache) that makes re-reading cheaper until the copy expires, and five requests in a row add up with equal steps like this:</p>
+    <p>A request is each time the <span class="term" data-term="agent">agent</span> sends the whole <span class="term" data-term="context">conversation so far</span> to the <span class="term" data-term="model">model</span>, which happens for every reply and every tool step. The model service keeps it in a cache, which makes re-reading cheaper until it expires, and five requests in a row add up with equal steps like this:</p>
 
     <figure class="figbox" style="margin-top:1rem">
       <p class="figt">Why a long conversation costs so much</p>
@@ -412,7 +412,7 @@ html { scroll-behavior: smooth; }
           <p class="r">When you start a <span class="term" data-term="helper-agent">helper agent</span>, set its model explicitly and use the cheapest model that can do the job, escalating only when it cannot. For example Haiku (small) for search and reading, Sonnet (mid-size) at medium <span class="term" data-term="effort">effort</span> for building from a clear brief, the largest model for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context. In Claude Code, the environment variable <code>CLAUDE_CODE_SUBAGENT_MODEL</code> (set it in your shell or under <code>env</code> in your settings file) sets the model a helper gets when nothing else names one.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/cheap-agents/">/cheap-agents</a> skill decides whether a helper is worth starting and picks the cheapest model that does its job.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>Haiku, Sonnet and Opus are Claude models, from small to large. Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 11.8 % of my usage.</p><p class="eff">The Opus share of helper requests fell from 20 % to 6 %, but the <span class="term" data-term="confidence-interval">interval</span> includes zero, so no difference could be shown (see Did the rules work?).</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 11.8 % of my usage.</p><p class="eff">The Opus share of helper requests fell from 20 % to 6 %, but the <span class="term" data-term="confidence-interval">interval</span> includes zero, so no difference could be shown (see Did the rules work?).</p></div></div>
       </li>
       <li id="rule-4">
         <div class="what">
@@ -431,7 +431,7 @@ html { scroll-behavior: smooth; }
       </li>
     </ol>
     <p>Handing off to a fresh session at a natural break once the context reaches about 120k tokens is measured in <a href="/case-files/the-adventure-of-the-empty-context/">Case #005</a>, which counts how often I corrected the agent at each context size. You see the context size with /context in Claude Code, or in the <span class="term" data-term="status-line">status&nbsp;line</span>. On this page the share of requests with a context above 150k did not fall after the rule came in on 26 November (see Did the rules work?). The <a href="/skills/fresh/">/fresh</a> skill notices a long session, writes a <span class="term" data-term="handoff">handoff file</span> and moves the work to a new session. Four of its summary rules come from Matt Pocock's <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener">/handoff</a> skill.</p>
-    <p>Running long commands in the background and never waiting in a loop (checking again and again) is the subject of <a href="/case-files/rules-for-faster-sessions/">Case #002</a>, which measures where the time of a session goes. Here it matters because each check whether a command is done sends a new request that carries the whole conversation. Such requests were 1.1 % of all requests and 0.6 % of my usage. Their share fell after 26 November, beyond chance in both windows with my throwaway test folders left out and in the longer window with them included (see Did the rules work?).</p>
+    <p>Running long commands in the background and never waiting in a loop is the subject of <a href="/case-files/rules-for-faster-sessions/">Case #002</a>, which measures where the time of a session goes. Here it matters because each check whether a command is done sends a new request that carries the whole conversation. Such requests were 1.1 % of all requests and 0.6 % of my usage. Their share fell after 26 November, beyond chance in both windows with my throwaway test folders left out and in the longer window with them included (see Did the rules work?).</p>
 
     <section class="box" id="rule-cost">
       <h2>What these rules cost</h2>
@@ -462,7 +462,7 @@ html { scroll-behavior: smooth; }
       <li id="habit-3">
         <div class="what">
           <h3 class="t">Compact while the cache is still valid</h3>
-          <p class="r">Compact (summarise the conversation) at natural breaks while the cache is still valid, never right after a long pause. Use <span class="term" data-term="slash-command">/rewind</span> to drop a dead end, /clear for an empty conversation.</p>
+          <p class="r">Compact at natural breaks while the cache is still valid, never right after a long pause. Use <span class="term" data-term="slash-command">/rewind</span> to drop a dead end, /clear for an empty conversation.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-9">Why</button><div class="why-body" id="why-9" hidden><p>Compacting means the agent reads the whole conversation to summarise it. That is cheap while the cache is valid and expensive once it has expired.</p></div></div>
       </li>
@@ -471,7 +471,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Switch off unused MCP servers</h3>
           <p class="r">Turn off <span class="term" data-term="mcp-server">MCP servers</span> you do not use.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-10">Why</button><div class="why-body" id="why-10" hidden><p>On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise the description of every tool (what it does and how to call it) goes out with each request.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-10">Why</button><div class="why-body" id="why-10" hidden><p>On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise the description of every tool goes out with each request.</p></div></div>
       </li>
       <li id="habit-5">
         <div class="what">

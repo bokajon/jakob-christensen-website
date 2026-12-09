@@ -16,7 +16,7 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 
 **Example**
 
-A request is each time the agent sends the whole conversation so far (the context) to the model, which happens for every reply and every tool step. The model service keeps a temporary copy of it (the cache) that makes re-reading cheaper until the copy expires, and five requests in a row add up with equal steps like this: each request sends everything before it again plus one new block.
+A request is each time the agent sends the whole conversation so far to the model, which happens for every reply and every tool step. The model service keeps it in a cache, which makes re-reading cheaper until it expires, and five requests in a row add up with equal steps like this: each request sends everything before it again plus one new block.
 
 Real conversations look the same, only longer: the median request carried 141k tokens of context, and one in ten carried more than 329k. A token is a small piece of text, about three quarters of a word.
 
@@ -38,7 +38,7 @@ Each rule is a sentence in the file, and where Claude Code can do the same throu
 
 3. **Give helpers the cheapest model that works.** When you start a helper agent, set its model explicitly and use the cheapest model that can do the job, escalating only when it cannot. For example Haiku (small) for search and reading, Sonnet (mid-size) at medium effort for building from a clear brief, the largest model for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context. In Claude Code, the environment variable `CLAUDE_CODE_SUBAGENT_MODEL` (set it in your shell or under `env` in your settings file) sets the model a helper gets when nothing else names one.
 
-   Why: A helper agent is a second agent the main one starts for a side job. Haiku, Sonnet and Opus are Claude models, from small to large. Effort is a setting for how long the model thinks before it answers. Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 11.8 % of my usage.
+   Why: Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 11.8 % of my usage.
 
    The Opus share of helper requests fell from 20 % to 6 %, but the interval includes zero, so no difference could be shown (see Did the rules work?).
 
@@ -50,13 +50,13 @@ Each rule is a sentence in the file, and where Claude Code can do the same throu
 
 5. **One worktree per parallel session.** If you run several sessions on one repository at the same time, give each its own worktree and branch (`claude --worktree <name>` in Claude Code), and merge one branch at a time into the main branch.
 
-   Why: A worktree is a second folder for the same project (repository), on its own branch. Two sessions working in the same folder can overwrite each other's changes, and repairing that costs extra requests.
+   Why: Two sessions working in the same folder can overwrite each other's changes, and repairing that costs extra requests.
 
    The [/lanes](https://jakobchristensen.com/skills/lanes/) skill gives each parallel session its own worktree and branch.
 
 Handing off to a fresh session at a natural break once the context reaches about 120k tokens is measured in [Case #005](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/), which counts how often I corrected the agent at each context size. A handoff file is a short summary of the state, written so a fresh session can continue. You see the context size with /context in Claude Code, or in the status line, the bar at the bottom. On this page the share of requests with a context above 150k did not fall after the rule came in on 26 November (see Did the rules work?). The [/fresh](https://jakobchristensen.com/skills/fresh/) skill notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's [/handoff](https://www.aihero.dev/skills-handoff) skill.
 
-Running long commands in the background and never waiting in a loop (checking again and again) is the subject of [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/), which measures where the time of a session goes. Here it matters because each check whether a command is done sends a new request that carries the whole conversation. Such requests were 1.1 % of all requests and 0.6 % of my usage. Their share fell after 26 November, beyond chance in both windows with my throwaway test folders left out and in the longer window with them included (see Did the rules work?).
+Running long commands in the background and never waiting in a loop is the subject of [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/), which measures where the time of a session goes. Here it matters because each check whether a command is done sends a new request that carries the whole conversation. Such requests were 1.1 % of all requests and 0.6 % of my usage. Their share fell after 26 November, beyond chance in both windows with my throwaway test folders left out and in the longer window with them included (see Did the rules work?).
 
 ## What these rules cost
 
@@ -80,13 +80,13 @@ My test run in a scratch folder is under Claims checked. Claude Code also has `/
 
    The [/fresh](https://jakobchristensen.com/skills/fresh/) skill also resumes work from a handoff file after a long pause.
 
-3. **Compact while the cache is still valid.** Compact (summarise the conversation) at natural breaks while the cache is still valid, never right after a long pause. Use /rewind to drop a dead end, /clear for an empty conversation.
+3. **Compact while the cache is still valid.** Compact at natural breaks while the cache is still valid, never right after a long pause. Use /rewind to drop a dead end, /clear for an empty conversation.
 
    Why: Compacting means the agent reads the whole conversation to summarise it. That is cheap while the cache is valid and expensive once it has expired.
 
 4. **Switch off unused MCP servers.** Turn off MCP servers you do not use.
 
-   Why: An MCP server is a connection that gives the agent access to an external tool. On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise the description of every tool (what it does and how to call it) goes out with each request.
+   Why: On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise the description of every tool goes out with each request.
 
 5. **Watch the cache hit rate.** Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only). In Claude Code, the setting `statusLine` can run a script that shows the cache hit rate live (see Check your own setup).
 
@@ -121,7 +121,7 @@ Type `/usage` in Claude Code and look under Session for the line Prompt cache (m
 Prompt cache (main):   14 requests · 91% of input tokens from cache · 2 misses (last 6m 10s ago, 310.2k tokens re-cached) · 1 expected rebuild (compaction or tool-result clearing) · warm (1h TTL, last activity 40s ago)
 ```
 
-Here 91 % of the input came from the cache. A miss is a request that had to write into the cache again what it already held. An expected rebuild is a miss after a compaction (Claude Code shortening the conversation into a summary) or the clearing of old tool results, so it is no surprise. In my main conversations about 98 % of the input came from the cache, and still 33.7 % of my usage went to cache writes, because writes cost far more per token than reads. A low share with many misses is the sign to read the table What resets the cache, and what uses usage in the background below.
+Here 91 % of the input came from the cache. A miss is a request that had to write into the cache again what it already held. An expected rebuild is a miss after a compaction or the clearing of old tool results, so it is no surprise. In my main conversations about 98 % of the input came from the cache, and still 33.7 % of my usage went to cache writes, because writes cost far more per token than reads. A low share with many misses is the sign to read the table What resets the cache, and what uses usage in the background below.
 
 ### 2. Let your agent add it up
 

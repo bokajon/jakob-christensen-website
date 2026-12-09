@@ -28,7 +28,7 @@ Both groups solved 10 of 10 runs. A run cost 1.63 dollars on average with the le
 
 Four of the five tasks cost more with the long start, by 0.46 to 0.78 dollars each, and one cost 0.23 dollars less, so the average rise is not carried by a single task.
 
-From this I get a price (my own calculation): 0.41 dollars divided by the 19,945 extra tokens is about 2.1 cents per thousand tokens of rules text per task, and about 0.6 to 3.4 cents at the ends of the interval. The price list predicts less. Sonnet 5 costs 2 dollars per million input tokens, writing text to the cache (a store that lets the model reread text it has already seen at a lower price) for an hour costs twice that, and reading it back costs 0.1 times. For 19,945 tokens over the 17 requests of an average run that comes to about 0.14 dollars, or 0.72 cents per thousand tokens, which lies inside the low end of my interval.
+From this I get a price (my own calculation): 0.41 dollars divided by the 19,945 extra tokens is about 2.1 cents per thousand tokens of rules text per task, and about 0.6 to 3.4 cents at the ends of the interval. The price list predicts less. Sonnet 5 costs 2 dollars per million input tokens, writing text to the cache for an hour costs twice that, and reading it back costs 0.1 times. For 19,945 tokens over the 17 requests of an average run that comes to about 0.14 dollars, or 0.72 cents per thousand tokens, which lies inside the low end of my interval.
 
 The gap to the price list is partly explained by the runs themselves, but I can explain only about half of it (see the chapter on how the numbers were measured).
 

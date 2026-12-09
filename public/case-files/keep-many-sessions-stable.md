@@ -10,7 +10,7 @@ My Claude app kept crashing whenever I ran many agent sessions side by side. The
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/)
 
-With many agent sessions (conversations with the agent) open at once, each in its own copy of the project (a worktree), the Claude app on my Windows computer kept crashing.
+With many agent sessions open at once, each in its own worktree, the Claude app on my Windows computer kept crashing.
 
 On the evening of 13 November a session that cleaned up my computer found 42 Node processes (the programs that run JavaScript tools such as dev servers) before it started and 4 after it had stopped the leftovers.
 

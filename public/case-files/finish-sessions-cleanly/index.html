@@ -380,7 +380,7 @@ html { scroll-behavior: smooth; }
         </section>
         <section class="fix">
           <h3><span class="n">2</span>Merged into main?</h3>
-          <p>Agents usually work on a <span class="term" data-term="branch">branch</span> so they do not get in each other's way. Merging brings that branch back into main.</p>
+          <p>Agents usually work on a <span class="term" data-term="branch">branch</span> so they do not get in each other's way.</p>
           <p class="ask">Ask: "Is all of this work in main?"</p>
           <p>If not, have the agent merge it before it deletes its worktree.</p>
           <p class="skill">I use <a href="/skills/lanes/">/lanes</a> when I start parallel sessions: it gives each one its own worktree and branch. Before I close them, I still check whether their work reached main.</p>
@@ -414,7 +414,7 @@ html { scroll-behavior: smooth; }
     <section class="box" id="check-your-setup">
       <h2>Check your own setup</h2>
       <p>The numbers above are mine. To get yours, give your agent this <span class="term" data-term="prompt">prompt</span> in a repository you work in. It does not change your project files, branches or commits, and it does not fetch from the remote.</p>
-      <pre id="selftest"><code>Look at this repository and tell me three numbers: how many local branches are not merged into this repository's default branch (say which branch you used), how many extra work folders (git worktrees) exist besides this one and how many of those have changes nobody has committed, and how many commits exist only on this computer, meaning they are reachable from a local branch but not from any remote-tracking branch (if there is no remote, say so). Only look, change nothing, and do not run git fetch. Answer in three short lines.</code></pre>
+      <pre id="selftest"><code>Look at this repository and tell me three numbers: how many local branches are not merged into this repository's default branch (say which branch you used), how many git worktrees exist besides this one and how many of those have changes nobody has committed, and how many commits exist only on this computer, meaning they are reachable from a local branch but not from any remote-tracking branch (if there is no remote, say so). Only look, change nothing, and do not run git fetch. Answer in three short lines.</code></pre>
       <button class="btn copy" type="button" data-copy="selftest">Copy the prompt</button>
       <p class="fine">I tested it in a practice repository (see Claims checked). Because the prompt fetches nothing, "only on this computer" is measured against what your computer last heard from the remote.</p>
     </section>
@@ -472,7 +472,7 @@ html { scroll-behavior: smooth; }
       <li id="rule-6">
         <div class="what">
           <h3 class="t">Write down what you put off</h3>
-          <p class="r">Write every step you put off into the project's existing to-do or handoff file in the repository, in the same turn (one reply of the agent), without duplicates. If the project has none, ask where to put it. Do not edit files during read-only tasks.</p>
+          <p class="r">Write every step you put off into the project's existing to-do or handoff file in the repository, in the same turn, without duplicates. If the project has none, ask where to put it. Do not edit files during read-only tasks.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>A step that exists only in a chat is out of sight once the chat is closed, and nobody reads old chats to find it. A file in the repository is still there when the next session starts.</p></div></div>
       </li>
@@ -518,7 +518,7 @@ html { scroll-behavior: smooth; }
     <div class="tw"><table class="wide">
       <thead><tr><th>Safety net</th><th>Holds for</th><th>What it does not catch</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Git's log of recent moves (the reflog)</th><td>30 days by default for commits that no branch points to anymore, counted from the move that left them behind. Git removes the entry when it tidies up (<code>git gc</code>) after that.</td><td>It lives on this computer only, so it does not help if the disk is lost.</td></tr>
+        <tr><th scope="row">Git's reflog</th><td>30 days by default for commits that no branch points to anymore, counted from the move that left them behind. Git removes the entry when it tidies up (<code>git gc</code>) after that.</td><td>It lives on this computer only, so it does not help if the disk is lost.</td></tr>
         <tr><th scope="row">The chat itself (its transcript)</th><td>30 days by default (setting <code>cleanupPeriodDays</code>)</td><td>After that the old chat disappears from <code>/resume</code> and its record of what the agent did is deleted. Chats started in Claude Desktop are kept at any age by default.</td></tr>
         <tr><th scope="row">Undo in Claude Code (<code>/rewind</code>)</th><td>The 100 most recent checkpoints, swept after about 30 days like the transcript</td><td>A file that only a shell command changed is not tracked. The docs themselves point to git for that.</td></tr>
         <tr><th scope="row">A work folder Claude Code made for you</th><td>A clean one is removed when the session ends, without a question (a named session asks first). One that holds work stays until you confirm. Work folders made for subagents or background sessions are swept after <code>cleanupPeriodDays</code> (30 days by default), unless they still hold work.</td><td>Files git ignores, such as <code>.env</code>, do not count as work, so they are deleted with the folder. If you answer "remove", the folder and its branch go with the work in them. A session run with <code>-p</code> has no exit question, so its work folder stays.</td></tr>
