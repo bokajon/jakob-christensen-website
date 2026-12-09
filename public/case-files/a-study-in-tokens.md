@@ -119,13 +119,13 @@ The numbers above are mine. You can check your own session's cache usage in thre
 
 ### 1. Read the cache line
 
-Type `/usage` in Claude Code and look under Session for the line that starts with Prompt cache (main). It appears with Claude Code v2.1.251 and counts the main conversation only, not helpers. The documentation shows this example:
+Type `/usage` in Claude Code and look under Session for the line Prompt cache (main). It appears from Claude Code v2.1.251 and counts the main conversation only. The documentation shows this example:
 
 ```text
 Prompt cache (main):   14 requests · 91% of input tokens from cache · 2 misses (last 6m 10s ago, 310.2k tokens re-cached) · 1 expected rebuild (compaction or tool-result clearing) · warm (1h TTL, last activity 40s ago)
 ```
 
-14 requests were sent, and 91 % of their input tokens came from the cache. A miss is a request that read again what the cache already held. Here there were 2, the last one 6 minutes 10 seconds ago, and together they wrote 310.2k tokens back into the cache. An expected rebuild is a miss that follows a compaction or the clearing of old tool results, so it is not a surprise. At the end the line says whether the cache is still warm and how long it lives (1h TTL means one hour). For comparison, about 98 % of the input in my main conversations came from the cache. Reads cost far less per token than writes, so even then 33.7 % of my usage went to cache writes. A low share with many misses is the sign to read the table What resets the cache, and what uses usage in the background below.
+Here 91 % of the input came from the cache. A miss is a request that had to write into the cache again what it already held. An expected rebuild is a miss after a compaction (Claude Code shortening the conversation into a summary) or the clearing of old tool results, so it is no surprise. In my main conversations about 98 % of the input came from the cache, and still 33.7 % of my usage went to cache writes, because writes cost far more per token than reads. A low share with many misses is the sign to read the table What resets the cache, and what uses usage in the background below.
 
 ### 2. Let your agent add it up
 
@@ -135,11 +135,11 @@ If /usage has no such line, or you want the sums yourself, give your agent this 
 Look at this session's transcript file (the newest .jsonl file for this project under .claude/projects in my home folder, and if several sessions run, ask me which). The file can repeat the same request several times, so count each request once (by its message id). For those requests add up three token sums: tokens read from the cache, tokens written to the cache, and tokens sent uncached. Then calculate the share of input that came from the cache as cache reads divided by the sum of all three, and count how many requests were sent more than one hour after the one before. Show the three sums, the share and the count in a small table. Read only the numbers, and do not show me any conversation text.
 ```
 
-Keep the sentence about repeated requests in the prompt, because without it the agent can count the same request twice. I ran this prompt on a short session. The result is under Claims checked.
+Keep the sentence about repeated requests, because without it the agent can count the same request twice. My test run on a short session is under Claims checked.
 
 ### 3. Show the cache in the status line
 
-The status line is the bar at the bottom of Claude Code. A script can fill it, and from v2.1.251 Claude Code hands that script a `prompt_cache` object. These fields are the useful ones: `warm` says whether the cache is still alive, `expires_at` when it goes cold (in epoch seconds, the seconds since 1 January 1970), `hit_ratio` the share of input from the cache (0 to 1), and, from v2.1.260, `last_miss_cause` the likely reason for the last miss, for example `tools_changed`, `system_prompt_changed`, `ttl_expired_5m` or `likely_server_side`. `caching_observed` is `false` when prompt caching is off or your provider does not report it. Claude Code runs the script again when a warm cache reaches its expiry time, so the line switches to cold by itself. This script (it needs Node.js) prints something like `cache warm until 14:32 · hit 91% · last miss: tools_changed`. Save it as `~/.claude/cache-line.js`:
+The status line is the bar at the bottom of Claude Code. A script can fill it, and from v2.1.251 Claude Code hands that script a `prompt_cache` object. It says whether the cache is still warm and until when (`warm`, `expires_at`), how much input came from it (`hit_ratio`) and, from v2.1.260, the likely cause of the last miss (`last_miss_cause`). This script (it needs Node.js) prints something like `cache warm until 14:32 · hit 91% · last miss: tools_changed` and switches to cold by itself. Save it as `~/.claude/cache-line.js`:
 
 ```js
 let s = "";
@@ -154,7 +154,7 @@ process.stdin.on("data", d => s += d).on("end", () => {
 });
 ```
 
-Then add this to your existing settings file (`~/.claude/settings.json`):
+Then add this to your settings file (`~/.claude/settings.json`):
 
 ```json
 {
@@ -165,7 +165,7 @@ Then add this to your existing settings file (`~/.claude/settings.json`):
 }
 ```
 
-Check that the line shows up in your status line. If your status line already shows something, add the cache part to that script instead. It covers the main conversation only. I tested this script with sample data. The result is under Claims checked.
+If your status line already shows something, add the cache part to that script instead. Like /usage, it covers the main conversation only. My test with sample data is under Claims checked.
 
 ## Run it on your own logs
 
