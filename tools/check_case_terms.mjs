@@ -38,7 +38,7 @@ for (const [k, v] of Object.entries(terms)) {
 const used = new Set()
 let pages = 0
 // Skill pages (public/skills/<name>/) use the same list since 2026-12-09, their markup lives in tools/skill-pages/<name>.html
-const pageDirs = [...readdirSync(dir).map((n) => [n, join(dir, n)]), ...readdirSync(join(root, 'public', 'skills')).map((n) => ['skills/' + n, join(root, 'public', 'skills', n)])]
+const pageDirs = [['homepage', join(root, 'public')],...readdirSync(dir).map((n) => [n, join(dir, n)]), ...readdirSync(join(root, 'public', 'skills')).map((n) => ['skills/' + n, join(root, 'public', 'skills', n)])]
 for (const [name, d] of pageDirs) {
   const p = join(d, 'index.html')
   if (!existsSync(p)) continue
@@ -46,10 +46,19 @@ for (const [name, d] of pageDirs) {
   const html = readFileSync(p, 'utf8')
   const seen = {}
   for (const m of html.matchAll(/class="term" data-term="([^"]+)"/g)) seen[m[1]] = (seen[m[1]] || 0) + 1
-  for (const [k, n] of Object.entries(seen)) {
+  for (const k of Object.keys(seen)) {
     used.add(k)
     if (!(k in terms)) errors.push(`${name}: term "${k}" has no explanation in terms.js`)
-    if (n > 1) errors.push(`${name}: term "${k}" is marked ${n} times, once per page is the rule`)
+  }
+  // The homepage holds two views in one file (Sherlock: sidebar live, <template> pieces inert; Classic: pieces unwrapped,
+  // sidebar removed), so "once per page" counts per view there.
+  const views = name === 'homepage'
+    ? [['Sherlock view', html.replace(/<template[\s\S]*?<\/template>/g, '')], ['Classic view', html.replace(/<aside[\s\S]*?<\/aside>/g, '')]]
+    : [['', html]]
+  for (const [view, text] of views) {
+    const count = {}
+    for (const m of text.matchAll(/class="term" data-term="([^"]+)"/g)) count[m[1]] = (count[m[1]] || 0) + 1
+    for (const [k, n] of Object.entries(count)) if (n > 1) errors.push(`${name}${view ? ' (' + view + ')' : ''}: term "${k}" is marked ${n} times, once per page is the rule`)
   }
   const loads = html.includes('<script src="/case-files/terms.js" defer></script>')
   if (Object.keys(seen).length && !loads) errors.push(`${name}: marked terms but terms.js is not loaded`)
