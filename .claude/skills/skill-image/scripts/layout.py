@@ -8,12 +8,15 @@ Needs Pillow. Fails loudly (exit 1, one line per fault on stderr) on:
   - an arrow to or from an unknown id
   - a decision (circle) with fewer than 2 outgoing arrows, or an outgoing arrow without an outcome word
   - a node with no outgoing arrow that is not marked `end`
+  - a node marked `end` without a line in `## Ends` (`id | why nothing follows`, at least 12 characters), or a KEEP/KEPT node whose end reason names neither the report nor the other image
   - a node without a grid cell, two nodes in one cell, a cell outside the grid
   - more than 15 nodes (boxes and circles) or more than 4 decisions (circles)
   - an arrow segment that runs through a node that is not its start or end
+  - an outcome word that does not fit on any segment of its arrow without covering a node, or two outcome words that overlap
 
 Plan sections read (all other sections are ignored):
   ## Nodes     `id | box|circle [end] | LABEL`   or   `id | frame | TITLE`
+  ## Ends      `id | reason`  one line per `end` node: why nothing follows in this image
   ## Arrows    `a -> b | OUTCOME or none | route`   route (optional): hv (default), vh, hvh, u, d
   ## Layout    `Grid | COLS,ROWS`, then `id | col,row` per node, then `FRAME_ID | col,row col,row ...`
 """
@@ -102,10 +105,15 @@ def parse(path):
             nodes[key]["cell"] = cells[0]
         else:
             errors.append(f"Layout: node {key} needs exactly one cell")
-    return nodes, order, arrows, grid, errors
+    ends = {}
+    for line in sec.get("ends", []):
+        parts = [p.strip() for p in line.split("|", 1)]
+        if len(parts) == 2:
+            ends[parts[0]] = parts[1]
+    return nodes, order, arrows, grid, errors, ends
 
 
-def validate(nodes, arrows, grid, errors):
+def validate(nodes, arrows, grid, errors, ends):
     if grid is None:
         errors.append("Layout: line 'Grid | COLS,ROWS' missing")
     real = [n for n in nodes.values() if n["kind"] != "frame"]
@@ -132,6 +140,16 @@ def validate(nodes, arrows, grid, errors):
             errors.append(f"node {n['id']} ({n['label']}): no outgoing arrow and not marked end")
         if out[n["id"]] and n["end"]:
             errors.append(f"node {n['id']} is marked end but has an outgoing arrow")
+    for n in real:
+        if n["end"]:
+            why = ends.get(n["id"], "")
+            if len(why) < 12:
+                errors.append(f"node {n['id']} ({n['label']}): marked end but '## Ends' has no reason for it (id | why nothing follows, at least 12 characters)")
+            elif re.search(r"KEEP|KEPT", n["label"]) and not re.search(r"report|image [ab]", why, re.I):
+                errors.append(f"node {n['id']} ({n['label']}): a keep box is a dead end unless its Ends reason names where it goes (the report or the other image)")
+    for k in ends:
+        if k not in nodes or not nodes[k]["end"]:
+            errors.append(f"Ends: '{k}' is not a node marked end")
     seen = {}
     for n in real:
         if n["cell"] is None:
@@ -301,6 +319,58 @@ def arrowhead(draw, p, q, size=15):
                   (q[0] + size * math.cos(a2), q[1] + size * math.sin(a2))], fill=LINE)
 
 
+def word_pill(ar, tw, nodes, geo):
+    """Centre (x, y, clear) of the outcome word: the first segment where its pill touches no node."""
+    segs = list(zip(ar["pts"], ar["pts"][1:]))
+    lens = [abs(q[0] - p[0]) + abs(q[1] - p[1]) for p, q in segs]
+    order = sorted(range(len(segs)), key=lambda i: (lens[i] < tw + 24, i if lens[i] >= tw + 24 and lens[0] >= tw + 24 and i == 0 else 1, -lens[i]))
+    best = None
+    for k in order:
+        p, q = segs[k]
+        ts = (0.5, 0.35, 0.65, 0.2, 0.8) if lens[k] >= tw + 24 else (0.5,)
+        for t in ts:
+            mx, my = p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t
+            box = (mx - tw / 2 - 5, my - 13, mx + tw / 2 + 5, my + 13)
+            hit = False
+            # the pill must never cover the arrowhead: keep the last 16 px of the path free
+            (hp, hq) = segs[-1]
+            hl = abs(hq[0] - hp[0]) + abs(hq[1] - hp[1]) or 1
+            hx, hy = hq[0] + (hp[0] - hq[0]) * min(1, 16 / hl), hq[1] + (hp[1] - hq[1]) * min(1, 16 / hl)
+            if box[0] < max(hq[0], hx) + 2 and box[2] > min(hq[0], hx) - 2 and box[1] < max(hq[1], hy) + 2 and box[3] > min(hq[1], hy) - 2:
+                hit = True
+            for n in nodes.values():
+                if hit:
+                    break
+                if n["kind"] == "frame" or n["cell"] is None:
+                    continue
+                r = geo.rect(n)
+                if box[0] < r[2] and box[2] > r[0] and box[1] < r[3] and box[3] > r[1]:
+                    hit = True
+                    break
+            if not hit:
+                return (mx, my, True)
+            if best is None:
+                best = (mx, my, False)
+    return best
+
+
+def check_words(arrows, nodes, geo, errors):
+    f = font(19)
+    boxes = []
+    for ar in arrows:
+        if not ar["word"]:
+            continue
+        tw = f.getlength(ar["word"])
+        pill = word_pill(ar, tw, nodes, geo)
+        if not pill[2]:
+            errors.append(f"arrow {ar['a']} -> {ar['b']}: the word '{ar['word']}' does not fit on any segment without covering a node: shorten it or give the arrow a longer route")
+        box = (pill[0] - tw / 2 - 5, pill[1] - 13, pill[0] + tw / 2 + 5, pill[1] + 13)
+        for other, ob in boxes:
+            if box[0] < ob[2] and box[2] > ob[0] and box[1] < ob[3] and box[3] > ob[1]:
+                errors.append(f"arrows {other['a']} -> {other['b']} and {ar['a']} -> {ar['b']}: their outcome words overlap: shorten one or move a node")
+        boxes.append((ar, box))
+
+
 def render(nodes, order, arrows, geo, name, out):
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
@@ -334,11 +404,8 @@ def render(nodes, order, arrows, geo, name, out):
             continue
         f = font(19)
         tw = d.textlength(ar["word"], font=f)
-        segs = list(zip(ar["pts"], ar["pts"][1:]))
-        lens = [abs(q[0] - p[0]) + abs(q[1] - p[1]) for p, q in segs]
-        k = 0 if lens[0] >= tw + 24 else lens.index(max(lens))
-        p, q = segs[k]
-        mx, my = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2
+        pill = word_pill(ar, tw, nodes, geo)
+        mx, my = pill[0], pill[1]
         d.rectangle((mx - tw / 2 - 5, my - 13, mx + tw / 2 + 5, my + 13), fill=BG)
         d.text((mx - tw / 2, my - 12), ar["word"], font=f, fill=LINE)
     im.save(out)
@@ -354,12 +421,13 @@ def main():
     ap.add_argument("--name", required=True)
     ap.add_argument("--check-only", action="store_true")
     args = ap.parse_args()
-    nodes, order, arrows, grid, errors = parse(args.plan)
-    validate(nodes, arrows, grid, errors)
+    nodes, order, arrows, grid, errors, ends = parse(args.plan)
+    validate(nodes, arrows, grid, errors, ends)
     if not errors:
         geo = Geo(grid)
         plan_routes(nodes, arrows, geo)
         check_crossings(nodes, arrows, geo, errors)
+        check_words(arrows, nodes, geo, errors)
     if errors:
         for e in errors:
             print("LAYOUT FAULT: " + e, file=sys.stderr)
