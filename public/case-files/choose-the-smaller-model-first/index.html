@@ -254,7 +254,7 @@ html { scroll-behavior: smooth; }
   .kit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0; }
   .kit-row .kit-track-extra { margin-left: 0.8rem; padding-left: 0.8rem; border-left: 1px solid var(--border-strong); }
   .kit-row .kit-track-extra.is-wrapped { margin-left: 0; padding-left: 0; border-left: 0; }
-  :root .kit-track-extra .kit-icon::before { content: "3D"; font-size: 0.55rem; letter-spacing: 0; }
+  :root .kit-track-extra .kit-icon::before { content: ""; width: 0.8rem; height: 0.8rem; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M12 3 20 7.5v9L12 21l-8-4.5v-9z'/%3E%3Cpath d='M4 7.5 12 12l8-4.5M12 12v9'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M12 3 20 7.5v9L12 21l-8-4.5v-9z'/%3E%3Cpath d='M4 7.5 12 12l8-4.5M12 12v9'/%3E%3C/svg%3E") center / contain no-repeat; } /* a cube instead of the text "3D" (Jakob, 2026-12-10) */
   .shell { padding-top: 3.4rem; }
   .view-toggle { right: 1rem; }
 /* Casebook view (Jakob, 2026-12-07: variant A). Source: tools/casebook.mjs reads this file. Applied only in the Sherlock view; the Classic view switches this style sheet off. */
