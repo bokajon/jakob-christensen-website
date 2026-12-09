@@ -6,7 +6,7 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured 7 October to 1 December 2026 with Opus, Sonnet, Haiku and Fable in Claude Code.
 
-My usage limit kept running out fast, and I had no idea where it went. It turns out every request re-reads the whole conversation. These 5 rules for your agent and 6 habits for you are meant to make it last longer. I measured where my usage went, and for only one of the rules whether it changed anything.
+My usage limit ran out faster than I expected, so I measured where it went. The main driver is the conversation itself: every request sends the whole conversation to the model again, so each request costs more the longer a session runs. These 5 rules for your agent and 6 habits for you are meant to make the limit last longer. For one of the rules I also measured whether it changed anything.
 
 **Relevant skills:** [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/lanes](https://jakobchristensen.com/skills/lanes/), [/measure-ui](https://jakobchristensen.com/skills/measure-ui/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/), [/blindfold](https://jakobchristensen.com/skills/blindfold/)
 

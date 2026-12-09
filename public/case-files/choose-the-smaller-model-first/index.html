@@ -85,17 +85,13 @@
     .pj-t span { position: absolute; left: 0; top: .2rem; bottom: .2rem; background: var(--learn); border-radius: 0 .2rem .2rem 0; }
     .pj-v { position: absolute; top: 50%; transform: translateY(-50%); right: .2rem; font-size: .8125rem; color: var(--learn); font-variant-numeric: tabular-nums; }
     @media (max-width: 640px) { .pj-row { grid-template-columns: minmax(0,1fr); } .pj-t { height: 1.2rem; } }
-    .be-lab { display: block; margin: 0 0 .5rem; }
     .be-n { color: var(--learn); font-variant-numeric: tabular-nums; }
-    .be-sl { position: relative; padding-bottom: 2.1rem; }
-    .be-sl input { width: 100%; margin: 0; accent-color: var(--learn); height: 1.4rem; cursor: pointer; }
-    .be-tick { position: absolute; top: 1.5rem; left: calc((100% - 16px) * var(--x) + 8px); width: 0; font-size: .75rem; color: var(--muted); white-space: nowrap; }
-    .be-tick i { position: absolute; left: -1px; top: -.35rem; height: .5rem; border-left: 2px solid var(--learn); }
-    .be-tick em { position: absolute; left: 0; top: .2rem; transform: translateX(-50%); font-style: normal; }
-    .be-bl { margin: .6rem 0 0; }
-    .be-bar span { transition: width .25s ease; }
-    .be-out { margin: .3rem 0 0; font-weight: 600; }
-    @media (prefers-reduced-motion: reduce) { .be-bar span { transition: none; } }
+    .th-row { margin: .9rem 0 0; }
+    .th-name { margin: 0 0 .35rem; }
+    .th-track { position: relative; height: 1.6rem; border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; background: linear-gradient(to right, transparent var(--be), var(--border) var(--be)); }
+    .th-run { position: absolute; left: 0; top: 0; bottom: 0; background: var(--learn); }
+    .th-be { position: absolute; top: 0; bottom: 0; left: var(--be); border-left: 2px dashed var(--learn); }
+    .th-lab { display: flex; justify-content: space-between; gap: 1rem; font-size: .875rem; color: var(--muted); margin: .3rem 0 0; }
     .legend { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .875rem; color: var(--soft); }
     .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: .15rem; margin-right: .4rem; vertical-align: -.05rem; border: 1px solid var(--border); }
     .sw.s0 { background: var(--bg); }
@@ -440,17 +436,16 @@ html { scroll-behavior: smooth; }
     <p>A passing test does not say whether the change is one a colleague would want to keep, so I had the passing changes read blind. Two readers scored 49 changes from 13 jobs, one per setup and job, from 1 to 5 for readability, for how well the size of the change fits the task, and for maintainability. The model names were removed and the order was shuffled for each job. The means were Haiku 3.50 (interval 3.06 to 3.91), Sonnet 3.39 (interval 3.03 to 3.75), Sonnet, high effort 3.86 (interval 3.58 to 4.13), Opus 3.64 (interval 3.31 to 3.91). The intervals overlap, so no setup wrote changes that were clearly easier to keep. The changes differ in size: on average Haiku 180, Sonnet 127, Sonnet, high effort 219, Opus 209 changed lines.</p>
     <p>Treat this as weak evidence: both readers are Sonnet, and their rankings agreed only moderately (from -0.5 to 1.0 on single jobs). The limits of the rating are listed at the end of the page.</p>
     <h2>When starting small stops paying</h2>
-    <p>Starting on Sonnet and rerunning on Opus only after a failed test stays cheaper than using Opus for everything until Sonnet fails more than about 43 % of runs. In my runs it failed 7 % (4 of 60). Move the slider to see where the two costs cross.</p>
-    <figure class="figbox be" id="breakeven">
-      <p class="figt">Cost of a finished job at the share of runs where Sonnet fails</p>
-      <label class="be-lab" for="be-range">Share of runs where Sonnet fails its test: <b class="be-n" id="be-p">7 %</b></label>
-      <div class="be-sl"><input type="range" id="be-range" min="0" max="100" step="1" value="7" aria-describedby="be-out"><span class="be-tick" style="--x:0.07"><i></i><em>my runs, 7 %</em></span><span class="be-tick be-x" style="--x:0.43"><i></i><em>break-even, 43 %</em></span></div>
-      <p class="be-bl" id="be-l1">Sonnet first, Opus after a failed test: <b class="be-n" id="be-c1">0.56 dollars</b> per finished job</p>
-      <div class="bar be-bar" aria-hidden="true"><span class="s1" id="be-b1" style="width:25.5%"></span></div>
-      <p class="be-bl">Opus only: <b class="be-n">1.14 dollars</b> per finished job</p>
-      <div class="bar be-bar" aria-hidden="true"><span class="s3" style="width:51.7%"></span></div>
-      <p class="be-out" id="be-out" aria-live="polite">At 7 % starting on Sonnet is cheaper by 0.58 dollars per finished job.</p>
-      <figcaption class="cap">Cost of Sonnet first = 0.45 dollars (the average Sonnet run) + the failure share times 1.61 dollars (the price of a rerun: 1.81 dollars for the one rerun I ran and, for the other three, the average Opus run of the same job). Opus only = 1.14 dollars (the average Opus run). The two are equal at (1.14 - 0.45) / 1.61 = 43 %. The calculation counts dollars only, not waiting time: a rerun adds the time of a second run. Only one of the four reruns was run for real, see How the numbers were measured.</figcaption>
+    <p>Starting on Sonnet and rerunning on Opus only after a failed test stays cheaper than using Opus for everything until Sonnet fails more than about 43 % of runs. In my runs it failed 7 % (4 of 60). Haiku has even more room: starting on Haiku and rerunning on Sonnet after a failed test stays cheaper than Sonnet for everything until Haiku fails more than about 64 % of runs, and it failed 12 % (7 of 60).</p>
+    <figure class="figbox" id="breakeven">
+      <p class="figt">How often the smaller model may fail before the bigger one is cheaper</p>
+      <div class="th-row"><p class="th-name">Haiku first, Sonnet after a failed test</p>
+      <div class="th-track" style="--be:64%" role="img" aria-label="Haiku first, Sonnet after a failed test: the smaller model failed 12 % of its runs, the bigger model is cheaper above about 64 %"><span class="th-run" style="width:12%"></span><span class="th-be"></span></div>
+      <p class="th-lab"><span>my runs: <b class="be-n">12 %</b> (7 of 60)</span><span>break-even: <b class="be-n">64 %</b></span></p></div>
+      <div class="th-row"><p class="th-name">Sonnet first, Opus after a failed test</p>
+      <div class="th-track" style="--be:43%" role="img" aria-label="Sonnet first, Opus after a failed test: the smaller model failed 7 % of its runs, the bigger model is cheaper above about 43 %"><span class="th-run" style="width:7%"></span><span class="th-be"></span></div>
+      <p class="th-lab"><span>my runs: <b class="be-n">7 %</b> (4 of 60)</span><span>break-even: <b class="be-n">43 %</b></span></p></div>
+      <figcaption class="cap">Each bar is the share of runs in which the smaller model failed its hidden test. The dashed line marks the share at which rerunning on the bigger model costs as much as using the bigger model for everything, and to the right of it the bigger model is cheaper. The calculation counts dollars only, not waiting time, and assumes that every rerun solves the job. The formulas are under How the numbers were measured.</figcaption>
     </figure>
 
     <p>The same calculation for a ladder with three steps shows how far the idea goes. Opus for everything costs 1.14 dollars per finished job, Sonnet first and Opus after a failed test 0.56, and Haiku first, then Sonnet, then Opus 0.28. The ladder assumes that every rerun solves the job and it counts no waiting time, and Haiku's runs were slower, so I treat it as a ceiling on the saving and not as a promise.</p>
@@ -568,7 +563,7 @@ html { scroll-behavior: smooth; }
         <li>To find jobs that can make Opus fail, I first ran two Opus runs on each of 15 candidate bugs. Opus solved 30 of 30, so no job showed the mixed result I had planned to select by. I took the eight candidates with the highest Opus cost in those trial runs instead (cost as a stand-in for hard), which means the bug jobs are selected for effort and not for failure. The trial runs cost 27.00 dollars and are not part of any number above.</li>
         <li>Runs that failed for a reason outside the model do not count. Two runs of the first ten jobs stopped on a session limit and ran again, three runs of the bug jobs ran while the disk was full and ran again, and the cost of those partial runs is not in the table. One more run (Sonnet with high effort on the menu showcase bug) lost its test result when the disk filled up, so I applied its saved change to a fresh copy of the code and ran the hidden tests again: it passed all 71. I count it as solved, so Sonnet with high effort stands at 60 of 60, and without this correction it would be 59 of 60 (39 of 40 on the bug jobs). Its original result line is kept and the rerun is listed in a separate file. All discarded runs are kept apart.</li>
         <li>With two runs per setup on each of the first ten jobs and five on each bug job, one failed run moves the solved share of the small jobs by 10 points and of the bug jobs by 2.5. The intervals come from drawing whole jobs again with replacement (1,000 draws, seed 7), because the runs of one job resemble each other. With 18 jobs they are wide.</li>
-        <li>The break-even of 43 % is a calculation from these runs, not a measurement. The four failed Sonnet runs sit on three jobs. One of them was really rerun on Opus with the test output in the brief (passed, 1.81 dollars, where the average for that job was 2.08), and for the other three I took the average Opus run of the same job, because the weekly limit of the account was reached. If every rerun cost as much as the one I ran, the break-even would be 38 %. It counts dollars only. The failure share of 7 % is 4 runs in 60, so it is a rough figure.</li>
+        <li>The break-even of 43 % is a calculation from these runs, not a measurement. The four failed Sonnet runs sit on three jobs. One of them was really rerun on Opus with the test output in the brief (passed, 1.81 dollars, where the average for that job was 2.08), and for the other three I took the average Opus run of the same job, because the weekly limit of the account was reached. If every rerun cost as much as the one I ran, the break-even would be 38 %. For Haiku the same calculation reads 0.17 dollars (the average Haiku run) + the failure share times 0.44 dollars (the average Sonnet run on the two jobs Haiku failed) against 0.45 dollars for Sonnet only, equal at (0.45 - 0.17) / 0.44 = 64 %. No rerun on Sonnet was run, and Sonnet itself failed both runs of the barn frame job that Haiku missed, so this threshold is the more optimistic of the two. It counts dollars only. The failure share of 7 % is 4 runs in 60, so it is a rough figure.</li>
         <li>The blind rating covers 49 of the passing changes (13 jobs: the five module jobs and eight of the bug jobs), not all 229. Per job and setup only the passing run with the lowest run number was rated, which I fixed before reading any rating. The two readers are Sonnet, so their taste is one family's taste. Their rankings of a job agreed with a mean rank correlation of 0.53, and on the menu showcase bug and the checker review round they ranked the changes in opposite order. A calibration with known bad changes was passed 3 of 4 times against a bar of 3 of 4 set in advance. A first attempt that rated only three jobs before the weekly limit stopped it is not used.</li>
         <li>One person, one machine, 16 jobs from one game project and two from one website, written in TypeScript and Python.</li>
       </ul>
@@ -852,22 +847,6 @@ html { scroll-behavior: smooth; }
     setTimeout(done, MS + 120, a);
     a.oncancel = function () { if (d._anim === a) done(); };
   });
-})();
-</script>
-<script>
-(function(){
-  var r=document.getElementById("be-range"); if(!r) return;
-  var S=0.45,O=1.61,OPUS=1.14,MAX=2.2;
-  var p=document.getElementById("be-p"),c=document.getElementById("be-c1"),b=document.getElementById("be-b1"),o=document.getElementById("be-out");
-  function d(x){return x.toFixed(2);}
-  function upd(){
-    var v=+r.value,cost=S+v/100*O,diff=Math.round((OPUS-cost)*100)/100;
-    p.textContent=v+" %"; c.textContent=d(cost)+" dollars";
-    b.style.width=(cost/MAX*100).toFixed(1)+"%";
-    var t=diff>0?"At "+v+" % starting on Sonnet is cheaper by "+d(diff)+" dollars per finished job.":diff<0?"At "+v+" % using Opus for everything is cheaper by "+d(-diff)+" dollars per finished job.":"At "+v+" % both cost the same per finished job.";
-    o.textContent=t; r.setAttribute("aria-valuetext",v+" percent, Sonnet first "+d(cost)+" dollars, Opus only "+d(OPUS)+" dollars");
-  }
-  r.addEventListener("input",upd); upd();
 })();
 </script>
 <script>/* Why blocks start collapsed: one opens at a time, height glides 250 ms ease, content fades in, reduced motion switches it off. */
