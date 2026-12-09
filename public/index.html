@@ -128,6 +128,10 @@
       text-wrap: balance;
     }
     header p { margin: 0.7rem 0 0; color: var(--muted); }
+    /* Subtitle: every letter sits up to 0.2 px off and turns up to 3 degrees, a hand-set look. The plain text stays for screen readers and copying. */
+    header .subtitle { position: relative; }
+    header .subtitle .jitter span { display: inline-block; }
+    header .subtitle .jitter-text { position: absolute; inset: 0; color: transparent; white-space: nowrap; }
     header .subtitle { font-family: var(--f-display); font-style: var(--sub-style); font-weight: var(--sub-weight); font-size: clamp(1.15rem, 3.4vw, 1.45rem); line-height: 1.3; }
     .projects {
       list-style: none;
@@ -687,7 +691,7 @@
   <main class="frame">
     <header>
       <h1>Jakob Christensen</h1>
-      <p class="subtitle">Tools, Toys &amp; Tinkering</p>
+      <p class="subtitle"><span class="jitter-text">Tools, Toys &amp; Tinkering</span><span class="jitter" aria-hidden="true"><span style="transform:translate(-0.03px,-0.06px) rotate(1.57deg)">T</span><span style="transform:translate(-0.04px,0.08px) rotate(1.36deg)">o</span><span style="transform:translate(-0.17px,0.20px) rotate(-0.48deg)">o</span><span style="transform:translate(0.10px,0.09px) rotate(-0.14deg)">l</span><span style="transform:translate(-0.17px,0.10px) rotate(2.67deg)">s</span><span style="transform:translate(0.01px,-0.05px) rotate(-0.53deg)">,</span> <span style="transform:translate(0.10px,0.18px) rotate(-2.96deg)">T</span><span style="transform:translate(-0.13px,0.12px) rotate(2.21deg)">o</span><span style="transform:translate(-0.04px,0.10px) rotate(0.58deg)">y</span><span style="transform:translate(-0.05px,0.05px) rotate(-0.86deg)">s</span> <span style="transform:translate(-0.08px,0.19px) rotate(-1.15deg)">&amp;</span> <span style="transform:translate(-0.18px,-0.04px) rotate(-2.64deg)">T</span><span style="transform:translate(-0.04px,0.11px) rotate(0.42deg)">i</span><span style="transform:translate(-0.18px,0.02px) rotate(-0.09deg)">n</span><span style="transform:translate(0.01px,0.08px) rotate(2.00deg)">k</span><span style="transform:translate(-0.11px,0.18px) rotate(1.85deg)">e</span><span style="transform:translate(0.03px,-0.19px) rotate(2.17deg)">r</span><span style="transform:translate(-0.14px,0.19px) rotate(-0.50deg)">i</span><span style="transform:translate(0.13px,0.04px) rotate(-2.02deg)">n</span><span style="transform:translate(0.01px,-0.11px) rotate(-1.16deg)">g</span></span></p>
     </header>
     <div class="layout-nav">
       <div class="content">
