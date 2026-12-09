@@ -115,7 +115,7 @@ export function undecorate(s) {
 // ---------- the side section, built from the homepage ----------
 export function readPieces(homeSrc) {
   const s = undecorate(homeSrc);
-  const bundles = '<div class="group-divider" role="presentation"><span>Bundles</span></div>';
+  const bundles = '<div class="group-divider" role="presentation"><span>Skill Bundles</span></div>';
   let i0 = s.indexOf(bundles);
   if (i0 < 0) throw new Error("homepage: Bundles divider not found");
   i0 = s.lastIndexOf("\n", i0) + 1;
