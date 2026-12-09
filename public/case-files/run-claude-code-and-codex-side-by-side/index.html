@@ -352,16 +352,17 @@ html { scroll-behavior: smooth; }
     <h1>Run three agents with one in charge</h1>
     <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-12-09">2026-12-09</time><span class="sep" aria-hidden="true">·</span><span class="term" data-term="my-setup">One person, Windows 10</span></p>
     <p class="stamp">Measured 6 November to 9 December 2026 in the files of Claude Code, Codex and Antigravity, with their documentation read on 9 December</p>
-    <p class="tldr">In my setup Claude Code leads, and Codex and Antigravity mostly run headless, which means a command starts them and nobody types into them. In the week from 27 November to 3 December I started 27 Codex sessions myself and Claude started 43 headless ones, and from 4 to 9 December it was 5 against 211. If you add a second or third agent, you will probably end up in the same place, and the numbers you read from their files will mislead you unless you count the way this page does. These 3 rules for your agents and 4 habits for you are what I would set up first.</p>
+    <p class="tldr">In my setup Claude Code leads, and Codex and Antigravity mostly run headless, which means a command starts them and nobody types into them. From 6 November to 3 December I started 177 Codex sessions myself and Claude started 59 headless ones. On 8 December alone Claude started 192, and from 4 to 9 December it was 5 sessions by me against 211 headless runs. That is one day after I built launchers, so I do not yet know whether it stays the normal. If you add a second or third agent, the numbers you read from their files will mislead you unless you count the way this page does. These 3 rules for your agents and 4 habits for you are what I would set up first.</p>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/cheap-agents/">/cheap-agents</a></p>
 
-    <p class="lede">I run three coding <span class="term" data-term="agent">agents</span> on one Windows 10 machine: Claude Code, Codex (OpenAI's coding agent, not the ChatGPT chat app) and Antigravity (Google's coding agent, which runs Gemini models and replaced the Gemini command line tool for private users in June). The comparisons I found online asked which one is better. None counted what a person does with several agents over weeks, so I counted my own use, and it turned out that I no longer use two of the three by hand.</p>
+    <p class="lede">I run three coding <span class="term" data-term="agent">agents</span> on one Windows 10 machine: Claude Code, Codex (OpenAI's coding agent, not the ChatGPT chat app) and Antigravity (Google's coding agent, which runs Gemini models and replaced the Gemini command line tool for private users in June). The comparisons I found online asked which one is better. None counted what a person does with several agents over weeks, so I counted my own use, and it turned out that Claude starts nearly all Codex runs and every Antigravity run I found, so my own typing went into Claude Code.</p>
     <p class="formula"><span class="label">Rule of thumb</span>One agent leads, the others work as tools whose results it checks.<small>That is how I run them: Claude Code leads, Codex and Antigravity run headless, and each run ends in a file that the leader reads.</small></p>
 
     <nav class="glance" aria-label="The agent rules and habits at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Work in your own worktree on a branch with your own prefix</a></li><li><a href="#rule-2">Check the result file, not the return value</a></li><li><a href="#rule-3">Give every headless run a budget, a lock, a time limit and its own output folder</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Give each agent its own job and note who made what</a></li><li><a href="#habit-2">Keep one rules file that all three read</a></li><li><a href="#habit-3">Write down which rules only a hook enforces</a></li><li><a href="#habit-4">Compare the cost per finished task, not per subscription</a></li></ol><p class="gl">Before you count anything</p><p style="margin:0;line-height:1.5">Codex copies your Claude Code sessions into its own files, and most of what it holds is headless runs and review threads. On my machine Codex's database lists 2,272 rows and only 182 of them I started myself. The other counting traps are in the chapter below.</p></nav>
 
     <figure class="figbox">
       <p class="figt">Codex runs per week: started by me, or started by Claude without me</p>
+      <div class="row"><span>6-19 Nov</span><div class="track" role="img" aria-label="6 to 19 November: 125 started by me, 0 headless"><i class="old" style="width:32.3%"></i><b>125 by me, 0 headless</b></div></div>
       <div class="row"><span>20-26 Nov</span><div class="track" role="img" aria-label="20 to 26 November: 25 started by me, 16 headless"><i class="old" style="width:6.6%"></i><i class="new" style="width:4.2%"></i><b>25 by me, 16 headless</b></div></div>
       <div class="row"><span>27 Nov-3 Dec</span><div class="track" role="img" aria-label="27 November to 3 December: 27 started by me, 43 headless"><i class="old" style="width:7.1%"></i><i class="new" style="width:11.3%"></i><b>27 by me, 43 headless</b></div></div>
       <div class="row"><span>4-9 Dec</span><div class="track" role="img" aria-label="4 to 9 December: 5 started by me, 211 headless"><i class="old" style="width:1.3%"></i><i class="new" style="width:55%"></i><b>5 by me, 211 headless</b></div></div>
@@ -369,15 +370,15 @@ html { scroll-behavior: smooth; }
     </figure>
 
     <h2>What each agent does for me</h2>
-    <p class="h2sub">These are the differences I measured in my own folders. They are not a ranking.</p>
+    <p class="h2sub">These are the differences I measured in my own folders. They are not a ranking. The windows differ: Codex since 6 November, Antigravity and commits since 26 November, hooks and rule files as of 9 December.</p>
     <div class="tw"><table class="wide">
       <thead><tr><th></th><th>Claude Code</th><th>Codex</th><th>Antigravity</th></tr></thead>
       <tbody>
-          <tr><td>Who starts it</td><td>Me</td><td>Mostly Claude: 211 headless runs and 5 sessions by me from 4 to 9 Dec</td><td>Claude: all 82 prompts are briefs written by an agent, none typed by me</td></tr>
+          <tr><td>Who starts it</td><td>Me</td><td>Me until 3 Dec (177 sessions since 6 Nov), since then mostly Claude (211 headless runs from 4 to 9 Dec, 192 of them on 8 Dec)</td><td>Claude: all 82 prompts since 26 Nov are briefs written by an agent, none typed by me</td></tr>
           <tr><td>Typical job</td><td>Leading, building, skills, documents, not counted by type</td><td>Images (452 image calls in 266 threads since 6 Nov) and code runs in separate worktrees</td><td>Images (86 image calls in 43 conversations, none since 4 Dec) and art polish</td></tr>
           <tr><td>Hooks I set up</td><td>25 hook commands in 14 entries</td><td>2</td><td>None</td></tr>
           <tr><td>Rules file</td><td>CLAUDE.md, 24,521 bytes</td><td>AGENTS.md, 25,938 of 32,768 bytes</td><td>Reads AGENTS.md up to 24,000 bytes per file, my own global file is empty</td></tr>
-          <tr><td>Commits</td><td>1,320 of 1,876 in the game repository carry its co-author line</td><td>Adds no co-author line (0 in 339 commit commands)</td><td>Adds none, no commit is attributed to it</td></tr>
+          <tr><td>Commits</td><td>1,320 of 1,876 commits since 26 Nov in the game repository carry its co-author line</td><td>Adds no co-author line (0 in 339 commit commands)</td><td>Adds none, no commit is attributed to it</td></tr>
           <tr><td>Branches</td><td>227 branches contain claude/</td><td>36 branches contain codex/, 116 folders in its own worktree folder</td><td>No branch prefix of its own</td></tr>
       </tbody>
     </table></div>
@@ -408,7 +409,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Give every headless run a budget, a lock, a time limit and its own output folder</h3>
           <p class="r">The launcher that one agent uses to start another must cap the number of runs, allow only one painting or editing run at a time, stop a run after a set time and send its output to a folder that no other run writes to.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>Only one of my four launchers has all four limits. The one for skill images allows at most 7 runs per image and one painting session at a time, and it marks runs that hit a usage limit as quota runs without counting them. The one for art sets stops a run after 900 seconds and refuses to overwrite a picture that exists. The two launchers for code runs have no time limit, no budget and no lock, and the Antigravity one sets its print timeout to 0 seconds, which means no limit.</p><p>The volume is why it matters. 211 headless Codex runs started in the six days from 4 to 9 December, 192 of them on 8 December. On 1 December Antigravity started 58 conversations in one burst and answered with a quota error (HTTP 429, reset in about four hours) in 10 of its 71 log files.</p><p>Headless runs also draw from your plan. The Codex plugin for Claude Code states that its usage counts toward Codex limits, and Anthropic's help page says that <code>claude -p</code> still draws from subscription limits. For Antigravity the plans page says nothing.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>Only one of my four launchers has all four limits. The one for skill images allows at most 7 runs per image and one painting session at a time, and it marks runs that hit a usage limit as quota runs without counting them. The one for art sets stops a run after 900 seconds and refuses to overwrite a picture that exists. The two launchers for code runs have no time limit, no budget and no lock, and the Antigravity one sets its print timeout to 0 seconds, which means no limit.</p><p>The volume is why it matters. From 6 November to 3 December there were 59 headless Codex runs together, and then 211 in the six days from 4 to 9 December, 192 of them on 8 December alone. On 1 December Antigravity started 58 conversations in one burst and answered with a quota error (HTTP 429, reset in about four hours) in 10 of its 71 log files.</p><p>Headless runs also draw from your plan. The Codex plugin for Claude Code states that its usage counts toward Codex limits, and Anthropic's help page says that <code>claude -p</code> still draws from subscription limits. For Antigravity the plans page says nothing.</p></div></div>
       </li>
     </ol>
 
@@ -494,8 +495,8 @@ html { scroll-behavior: smooth; }
       <div class="tw"><table class="wide">
         <thead><tr><th>What</th><th>Value</th><th>Where it comes from</th></tr></thead>
         <tbody>
-          <tr><td>Codex sessions I started, by week from 20 Nov</td><td>25, 27, 5 (the last one six days)</td><td>Codex's session database, imports and automatic threads left out</td></tr>
-          <tr><td>Headless <code>codex exec</code> runs, same weeks</td><td>16, 43, 211, together 270 since 6 Nov</td><td>Codex's session database</td></tr>
+          <tr><td>Codex sessions I started, 6-19 Nov and then by week</td><td>125, 25, 27, 5 (the last one six days)</td><td>Codex's session database, imports and automatic threads left out</td></tr>
+          <tr><td>Headless <code>codex exec</code> runs, same weeks</td><td>0, 16, 43, 211, together 270 since 6 Nov, 192 of the 211 on 8 Dec</td><td>Codex's session database</td></tr>
           <tr><td>Database rows</td><td>2,272 (1,516 imports, 301 review threads, 270 headless, 182 mine, 3 helpers)</td><td>Codex's session database</td></tr>
           <tr><td>Image calls in Codex</td><td>452 in 266 threads (227 in my sessions, 225 in headless runs)</td><td>the Codex session files, all 452 now readable</td></tr>
           <tr><td>Image files in Codex's folder</td><td>725 in 263 folders</td><td>Codex's image folder</td></tr>
@@ -520,7 +521,7 @@ html { scroll-behavior: smooth; }
         <li>The job of each agent comes from first messages, tool calls and working folders, not from labelling each session. One person, one machine, two main projects.</li>
         <li>Who wrote the 556 commits without an agent line cannot be read from git. Branch counts include remote branches, and deleted branches are not visible.</li>
         <li>Codex's sandbox on Windows 10 is documented as best effort and its newer sandbox needs Windows 11. The sandbox problems of 8 December are from the text of my own rule notes, not from a test.</li>
-        <li>Whether the painting launcher's ledgers hold quota runs, I did not read.</li>
+        <li>Counts are a snapshot of 9 December, runs that started later are not in them. Whether the painting launcher's ledgers hold quota runs, I did not read.</li>
         <li>Token use is not compared, and there is no measured cost per task for any of the three.</li>
       </ul>
     </details>

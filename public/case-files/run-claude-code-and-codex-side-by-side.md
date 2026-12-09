@@ -6,18 +6,19 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured 6 November to 9 December 2026 in the files of Claude Code, Codex and Antigravity, with their documentation read on 9 December.
 
-In my setup Claude Code leads, and Codex and Antigravity mostly run headless, which means a command starts them and nobody types into them. In the week from 27 November to 3 December I started 27 Codex sessions myself and Claude started 43 headless ones, and from 4 to 9 December it was 5 against 211. If you add a second or third agent, you will probably end up in the same place, and the numbers you read from their files will mislead you unless you count the way this page does. These 3 rules for your agents and 4 habits for you are what I would set up first.
+In my setup Claude Code leads, and Codex and Antigravity mostly run headless, which means a command starts them and nobody types into them. From 6 November to 3 December I started 177 Codex sessions myself and Claude started 59 headless ones. On 8 December alone Claude started 192, and from 4 to 9 December it was 5 sessions by me against 211 headless runs. That is one day after I built launchers, so I do not yet know whether it stays the normal. If you add a second or third agent, the numbers you read from their files will mislead you unless you count the way this page does. These 3 rules for your agents and 4 habits for you are what I would set up first.
 
 **Before you count anything:** Codex copies your Claude Code sessions into its own files, and most of what it holds is headless runs and review threads. On my machine Codex's database lists 2,272 rows and only 182 of them I started myself. The other counting traps are in the chapter below.
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/)
 
-I run three coding agents on one Windows 10 machine: Claude Code, Codex (OpenAI's coding agent, not the ChatGPT chat app) and Antigravity (Google's coding agent, which runs Gemini models and replaced the Gemini command line tool for private users in June). The comparisons I found online asked which one is better. None counted what a person does with several agents over weeks, so I counted my own use, and it turned out that I no longer use two of the three by hand.
+I run three coding agents on one Windows 10 machine: Claude Code, Codex (OpenAI's coding agent, not the ChatGPT chat app) and Antigravity (Google's coding agent, which runs Gemini models and replaced the Gemini command line tool for private users in June). The comparisons I found online asked which one is better. None counted what a person does with several agents over weeks, so I counted my own use, and it turned out that Claude starts nearly all Codex runs and every Antigravity run I found, so my own typing went into Claude Code.
 
 Rule of thumb: **One agent leads, the others work as tools whose results it checks.** That is how I run them: Claude Code leads, Codex and Antigravity run headless, and each run ends in a file that the leader reads.
 
 ## Codex runs per week
 
+- 6-19 Nov: 125 by me, 0 headless
 - 20-26 Nov: 25 by me, 16 headless
 - 27 Nov-3 Dec: 27 by me, 43 headless
 - 4-9 Dec (six days): 5 by me, 211 headless
@@ -26,15 +27,15 @@ Imported Claude Code sessions and Codex's automatic review threads are not count
 
 ## What each agent does for me
 
-These are the differences I measured in my own folders. They are not a ranking.
+These are the differences I measured in my own folders. They are not a ranking. The windows differ: Codex since 6 November, Antigravity and commits since 26 November, hooks and rule files as of 9 December.
 
 |  | Claude Code | Codex | Antigravity |
 | --- | --- | --- | --- |
-| Who starts it | Me | Mostly Claude: 211 headless runs and 5 sessions by me from 4 to 9 Dec | Claude: all 82 prompts are briefs written by an agent, none typed by me |
+| Who starts it | Me | Me until 3 Dec (177 sessions since 6 Nov), since then mostly Claude (211 headless runs from 4 to 9 Dec, 192 of them on 8 Dec) | Claude: all 82 prompts since 26 Nov are briefs written by an agent, none typed by me |
 | Typical job | Leading, building, skills, documents, not counted by type | Images (452 image calls in 266 threads since 6 Nov) and code runs in separate worktrees | Images (86 image calls in 43 conversations, none since 4 Dec) and art polish |
 | Hooks I set up | 25 hook commands in 14 entries | 2 | None |
 | Rules file | CLAUDE.md, 24,521 bytes | AGENTS.md, 25,938 of 32,768 bytes | Reads AGENTS.md up to 24,000 bytes per file, my own global file is empty |
-| Commits | 1,320 of 1,876 in the game repository carry its co-author line | Adds no co-author line (0 in 339 commit commands) | Adds none, no commit is attributed to it |
+| Commits | 1,320 of 1,876 commits since 26 Nov in the game repository carry its co-author line | Adds no co-author line (0 in 339 commit commands) | Adds none, no commit is attributed to it |
 | Branches | 227 branches contain claude/ | 36 branches contain codex/, 116 folders in its own worktree folder | No branch prefix of its own |
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
@@ -59,7 +60,7 @@ Claude Code reads CLAUDE.md, Codex reads AGENTS.md, and Antigravity reads AGENTS
 
    Why: Only one of my four launchers has all four limits. The one for skill images allows at most 7 runs per image and one painting session at a time, and it marks runs that hit a usage limit as quota runs without counting them. The one for art sets stops a run after 900 seconds and refuses to overwrite a picture that exists. The two launchers for code runs have no time limit, no budget and no lock, and the Antigravity one sets its print timeout to 0 seconds, which means no limit.
 
-   The volume is why it matters. 211 headless Codex runs started in the six days from 4 to 9 December, 192 of them on 8 December. On 1 December Antigravity started 58 conversations in one burst and answered with a quota error (HTTP 429, reset in about four hours) in 10 of its 71 log files.
+   The volume is why it matters. From 6 November to 3 December there were 59 headless Codex runs together, and then 211 in the six days from 4 to 9 December, 192 of them on 8 December alone. On 1 December Antigravity started 58 conversations in one burst and answered with a quota error (HTTP 429, reset in about four hours) in 10 of its 71 log files.
 
    Headless runs also draw from your plan. The Codex plugin for Claude Code states that its usage counts toward Codex limits, and Anthropic's help page says that `claude -p` still draws from subscription limits. For Antigravity the plans page says nothing.
 
@@ -127,8 +128,8 @@ Counting several agents goes wrong in four ways. Each of them inflated my first 
 
 | What | Value | Where it comes from |
 | --- | --- | --- |
-| Codex sessions I started, by week from 20 Nov | 25, 27, 5 (the last one six days) | Codex's session database, imports and automatic threads left out |
-| Headless `codex exec` runs, same weeks | 16, 43, 211, together 270 since 6 Nov | Codex's session database |
+| Codex sessions I started, 6-19 Nov and then by week | 125, 25, 27, 5 (the last one six days) | Codex's session database, imports and automatic threads left out |
+| Headless `codex exec` runs, same weeks | 0, 16, 43, 211, together 270 since 6 Nov, 192 of the 211 on 8 Dec | Codex's session database |
 | Database rows | 2,272 (1,516 imports, 301 review threads, 270 headless, 182 mine, 3 helpers) | Codex's session database |
 | Image calls in Codex | 452 in 266 threads (227 in my sessions, 225 in headless runs) | the Codex session files, all 452 now readable |
 | Image files in Codex's folder | 725 in 263 folders | Codex's image folder |
@@ -151,7 +152,7 @@ Counting several agents goes wrong in four ways. Each of them inflated my first 
 - The job of each agent comes from first messages, tool calls and working folders, not from labelling each session. One person, one machine, two main projects.
 - Who wrote the 556 commits without an agent line cannot be read from git. Branch counts include remote branches, and deleted branches are not visible.
 - Codex's sandbox on Windows 10 is documented as best effort and its newer sandbox needs Windows 11. The sandbox problems of 8 December are from the text of my own rule notes, not from a test.
-- Whether the painting launcher's ledgers hold quota runs, I did not read.
+- Counts are a snapshot of 9 December, runs that started later are not in them. Whether the painting launcher's ledgers hold quota runs, I did not read.
 - Token use is not compared, and there is no measured cost per task for any of the three.
 
 ## Sources
