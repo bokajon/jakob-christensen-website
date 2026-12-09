@@ -659,7 +659,11 @@
   .group-divider:hover .gd-sign, .group-divider:focus-visible .gd-sign, .group-divider[aria-expanded="false"] .gd-sign { opacity: 0.75; }
   .group-divider[aria-expanded="false"] .gd-sign { rotate: -45deg; }
   .is-folded { display: none !important; }
-  @media (prefers-reduced-motion: reduce) { .group-divider[role="button"] span, .group-divider .gd-sign { transition: none; } }
+  /* Folded dividers sit at one even distance (Jakob, 2026-12-09: "distanz zwischen skill bundles und skills ... sollte gleich sein"). The margins above are tuned to the rows below a divider, so a folded divider and the divider after it fall back to the plain Skills / Reading spacing. The margin change glides with the rows. */
+  .group-divider[role="button"] { transition: margin 0.25s ease; }
+  :root .group-divider[aria-expanded="false"] { margin-bottom: 0.2rem; }
+  :root .group-divider.gd-after-fold { margin-top: 0.19rem; }
+  @media (prefers-reduced-motion: reduce) { .group-divider[role="button"], .group-divider[role="button"] span, .group-divider .gd-sign { transition: none; } }
   :root[data-view="classic"] .kits .group-icon { rotate: -3deg; }
   :root[data-view="classic"] #g-handlers .group-icon { rotate: 2deg; }
   :root[data-view="classic"] #g-fixers .group-icon { rotate: -4.5deg; }
@@ -1999,6 +2003,10 @@
     }
     return out;
   }
+  function nextDivider(dv) {
+    for (var el = dv.nextElementSibling; el; el = el.nextElementSibling) if (el.classList.contains("group-divider")) return el;
+    return null;
+  }
   // Current box of a row: border-box height plus padding, border and margin, so a fold to zero ends exactly where display: none would.
   function box(el) {
     var cs = getComputedStyle(el), o = { height: el.offsetHeight + "px" };
@@ -2027,6 +2035,8 @@
   function set(dv, open, instant) {
     if ((dv.getAttribute("aria-expanded") === "true") === open) return;
     dv.setAttribute("aria-expanded", open ? "true" : "false");
+    var nx = nextDivider(dv);
+    if (nx) nx.classList.toggle("gd-after-fold", !open);
     dv._rows.forEach(function (el) {
       var folded = el.classList.contains("is-folded");
       var from = folded ? zero(el) : box(el);
