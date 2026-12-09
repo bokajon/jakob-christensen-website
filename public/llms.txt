@@ -1,6 +1,6 @@
 # Jakob Christensen
 
-> Tools, toys and tinkering: free skills for coding agents and case studies of working with them.
+> Tools, toys and tinkering: free skills for coding agents, case studies and other small tools.
 
 ## Agent skills
 
