@@ -6,6 +6,8 @@ skill starts Codex. Never call codex_run.ps1 directly.
       [-Correction <file>] [-Check]
   paint.ps1 -Name <skill> [-Image A] -Status            show the ledger and what is left, paint nothing
   paint.ps1 -Name <skill> [-Image A] -Close [-Winner <file name>]   mark the image done (committed winner or stopped)
+  paint.ps1 -Name <skill> [-Image A] -Reopen -Reason "<text>"      reopen a closed image (its winner was wrong): the reason goes into
+                                                                    budget.json, rounds and runs used stay counted, the next round is painted
 
 Files under W = <worktree>\temp\skill-image\<name> (image main has no prefix, A and B have "A_" or "B_"):
   plan.md | plan_A.md          the plan (sections Canvas, Nodes, Arrows, Decisions, Return paths, Labels go into the prompt)
@@ -16,7 +18,8 @@ Files under W = <worktree>\temp\skill-image\<name> (image main has no prefix, A 
 
 Limits (refused with exit 10, nothing started):
   - at most 3 rounds per image, rounds in order
-  - round 1 at most 3 variants, rounds 2 and 3 at most 2 each, at most 7 runs per image in total
+  - round 1 at most 3 variants, rounds 2 and 3 at most 2 each, at most 7 runs per image in total;
+    default without -Variants: 1 when a layout template exists (variants of a template are identical in content), else 3 in round 1 and 2 later
   - an image closed with a winner is never painted again
   - one painting session at a time: lock file D:\Temp\skill-image-paint.lock (PIDs and start time); a lock whose
     processes are all gone is taken over, a live one refuses (exit 11)
@@ -32,6 +35,8 @@ param(
   [switch]$Check,
   [switch]$Status,
   [switch]$Close,
+  [switch]$Reopen,
+  [string]$Reason = '',
   [string]$Winner = '',
   [string]$LockPath = 'D:\Temp\skill-image-paint.lock'
 )
@@ -104,9 +109,20 @@ if ($Status) {
   Write-Output (Remaining-Text $img)
   foreach ($r in @($img.runs)) { Write-Output ("  round {0} v{1} {2} {3}" -f $r.round, $r.variant, $r.state, $r.png) }
   if ($img.closed) { Write-Output "  CLOSED, winner: $($img.winner)" }
+  if ($img.PSObject.Properties.Name -contains 'reopened') { foreach ($x in @($img.reopened)) { Write-Output "  reopened $($x.at): $($x.reason)" } }
   $o = @(Get-LockOwners)
   if ($o.Count -gt 0 -and $o[0].procs -and (Lock-Alive $o[0])) { Write-Output "  LOCK HELD: $($o[0].name) image $($o[0].image) round $($o[0].round) since $($o[0].started)" } else { Write-Output '  lock free' }
   Save-Ledger $led; exit 0
+}
+if ($Reopen) {
+  if (-not $Reason.Trim()) { Refuse 12 'reopen needs -Reason "<text>": why the closed image has to be painted again' }
+  if (-not $img.closed) { Refuse 10 "image $Image of $Name is not closed, nothing to reopen." }
+  $entry = [pscustomobject]@{ at = (Get-Date).ToString('o'); reason = $Reason.Trim(); previousWinner = [string]$img.winner }
+  if (-not ($img.PSObject.Properties.Name -contains 'reopened')) { $img | Add-Member -NotePropertyName reopened -NotePropertyValue @() }
+  $img.reopened = @($img.reopened) + $entry
+  $img.closed = $false; $img.winner = ''
+  Save-Ledger $led
+  Write-Output "REOPENED image $Image of $Name, reason '$($Reason.Trim())'. Rounds and runs stay counted. $(Remaining-Text $img)"; exit 0
 }
 if ($Close) {
   $img.closed = $true; $img.winner = $Winner
@@ -124,7 +140,10 @@ if ($Round -gt $maxR + 1) { Refuse 10 "round $Round refused: rounds go in order,
 if ($Round -lt $maxR) { Refuse 10 "round $Round refused: round $maxR is already painted for this image." }
 $cap = Cap $Round
 $usedRound = @($counted | Where-Object { $_.round -eq $Round }).Count
-if ($Variants -le 0) { $Variants = if ($Round -eq 1) { 3 } else { 2 } }
+if ($Variants -le 0) {
+  $tplEarly = Join-Path $W $(if ($Image -eq 'main') { 'layout.png' } else { "layout_$Image.png" })
+  $Variants = if (Test-Path -LiteralPath $tplEarly) { 1 } elseif ($Round -eq 1) { 3 } else { 2 }
+}
 if ($Variants -gt $cap) { Refuse 10 "round $Round allows at most $cap variants, you asked for $Variants." }
 if ($usedRound + $Variants -gt $cap) { Refuse 10 "round $Round already has $usedRound runs, cap is $cap. $(Remaining-Text $img)" }
 if ($counted.Count + $Variants -gt $MaxRuns) { Refuse 10 "$($counted.Count) runs used, $Variants more would pass the cap of $MaxRuns. $(Remaining-Text $img)" }
