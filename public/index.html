@@ -1962,7 +1962,7 @@
     root.querySelectorAll('.group-divider > span').forEach(function (sp) {
       if (sp.dataset.jit) return; sp.dataset.jit = 1;
       var t = sp.textContent; sp.textContent = '';
-      for (var c of t) { if (c === ' ') { sp.append(' '); continue; } var i = document.createElement('i'); i.style.setProperty('--y', (y[k++ % y.length] * 0.2).toFixed(1) + 'px'); i.textContent = c; sp.append(i); }
+      for (var c of t) { if (c === ' ') { sp.append(' '); continue; } var i = document.createElement('i'); i.style.setProperty('--y', (y[k++ % y.length] * 0.075).toFixed(3) + 'px'); i.textContent = c; sp.append(i); }
     });
   }
   document.querySelectorAll('template').forEach(function (t) { split(t.content); });
