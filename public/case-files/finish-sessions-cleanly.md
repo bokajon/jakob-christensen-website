@@ -14,21 +14,21 @@ Archiving a chat does not mean its work has landed.
 
 I learned this from an agent that told me its work was merged and then deleted its work folder. The check was still running, and the commit it had reported did not exist. The branch was still there, so nothing was lost. After that I counted what else was lying around in my repositories.
 
-By landed I mean merged into the project's default branch (usually main), the branch that everything else builds on. If your team reviews pull requests, the agent can finish its part while the work still waits for approval. Until then the work sits on a side branch, and closing the chat is the easiest way to forget it. The rules below are for your agent. The habits after them are the part only you can do.
+By landed I mean merged into the project's default branch (usually main), the branch that everything else builds on. If your team reviews pull requests, the agent can finish its part while the work still waits for approval. Until then the work sits on a side branch, and closing the chat is the easiest way to forget it.
 
 Rule of thumb: **Done means committed, merged, pushed and nothing waiting.** An agent that says "done" after the first one leaves the rest for you to find later.
 
 **Four questions to ask before you close a chat**
 
-You can ask your agent each of them in plain words. I don't ask any more: I type a skill instead, a ready-made instruction file my agent follows when I type its name. Each card names the one I use. They are free: download one from its page, drag it into your agent's chat and write "Install this skill."
+You can ask your agent each of them in plain words. I type the skill named on each card instead (a ready-made instruction file my agent follows when I type its name). Skills are free: download one from its page, drag it into your agent's chat and write "Install this skill."
 
-**1. Committed?** A commit is a saved snapshot of your changes in git, the tool that keeps the project's history. Until then, the changes are only files on disk. Ask: "Is anything still not committed?" Ask in the chat that did the work, because another chat may be working in a different folder and may not know where to look. Or use the [/stamped](https://jakobchristensen.com/skills/stamped/) skill: it checks that nothing is left uncommitted, then puts a ✓ on the finished chat.
+**1. Committed?** A commit is a saved snapshot of your changes in git, the tool that keeps the project's history. Until then, the changes are only files on disk. Ask: "Is anything still not committed?" Ask in the chat that did the work, because another chat may work in a different folder. Or use the [/stamped](https://jakobchristensen.com/skills/stamped/) skill: it checks that nothing is left uncommitted, then puts a ✓ on the finished chat.
 
-**2. Merged into main?** Agents usually work on a branch, a separate line of changes, so they do not get in each other's way. Merging brings that branch back into main, the project's main line (also called the default branch). Ask: "Is all of this work in main?" If not, have the agent merge it before it deletes its extra work folder (a worktree). I use [/lanes](https://jakobchristensen.com/skills/lanes/) when I start parallel sessions: it gives each one its own worktree and branch. Before I close them, I still check whether their work reached main.
+**2. Merged into main?** Agents usually work on a branch, a separate line of changes, so they do not get in each other's way. Merging brings that branch back into main. Ask: "Is all of this work in main?" If not, have the agent merge it before it deletes its extra work folder (a worktree). I use [/lanes](https://jakobchristensen.com/skills/lanes/) when I start parallel sessions: it gives each one its own worktree and branch. Before I close them, I still check whether their work reached main.
 
 **3. Pushed?** Pushing sends your commits to the remote, the copy on a server such as GitHub. Until then they exist on your computer only. Ask: "Is anything saved only on my computer?" I use [/strays](https://jakobchristensen.com/skills/strays/) to find commits I never pushed and to push them after my OK.
 
-**4. Nothing waiting?** No open question, no command still running in the background, no folder left behind. Ask: "Are you still waiting for me or for a running job?" In a list of chats, one that waits for your answer looks just like one that is finished. Or use the [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) skill: it checks whether the whole task is finished before you close the chat. Once the task is settled, I remove merged worktrees and branches with [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/) and archive finished chats with [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/), or with [/attic](https://jakobchristensen.com/skills/attic/) for the chats that carry a ✓. If a chat has grown too long to continue in, [/fresh](https://jakobchristensen.com/skills/fresh/) hands the work to a new one.
+**4. Nothing waiting?** No open question, no command still running in the background, no folder left behind. Ask: "Are you still waiting for me or for a running job?" In a list of chats, one that waits for your answer looks just like one that is finished. Or use the [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) skill: it checks whether the whole task is finished before you close the chat. Afterwards I remove merged worktrees and branches with [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), archive finished chats with [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/) or [/attic](https://jakobchristensen.com/skills/attic/) (for chats with a ✓), and hand an overlong chat to a new one with [/fresh](https://jakobchristensen.com/skills/fresh/).
 
 **What I found in my repositories**
 
@@ -38,11 +38,11 @@ When I counted my 14 repositories on 7 December, this was still open:
 - 146 extra work folders (worktrees) were still there, 21 of them with changes nobody had committed.
 - 45 commits in the repositories with a remote had no copy there, as far as my machine knew.
 
-Much of it has been open for more than a week: 55 of the 68 branches, 11 of the 21 work folders with uncommitted changes and 26 of the 45 commits without a copy on a remote. Not all of this was forgotten, because some of it was work in progress or on purpose. But a list of branches does not tell you which is which, and that is why the agent should finish its part before it says done.
+Much of it has been open for more than a week: 55 of the 68 branches, 11 of the 21 work folders with uncommitted changes and 26 of the 45 commits without a copy on a remote. Some of it was work in progress or on purpose, but a list of branches does not tell you which is which. That is why the agent should finish its part before it says done.
 
 When I opened the 11 work folders whose uncommitted changes were older than a week, only one held real work: a change to a game project's speed tests that looks finished, spread over four files and never committed. Five held the same generated copy of a settings file, two held Python cache files, one an 82 MB test build, one a leftover line in a preview config, and one a two-line menu change on a branch that never reached main. In the list, all eleven looked the same.
 
-The closest I have to a check of the main rule comes from my own sessions in October and November. 349 of them ended with my closing word ("Done." or "Fertig.", the German word for it) and had created a branch. For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I cannot tell. That counts what happened without the rules. It is not a test of them, and the 11 may include branches that were merged by squash (see Method and limitations).
+The closest I have to a check of the main rule: in October and November, 349 of my sessions ended with my closing word ("Done." or "Fertig.", the German word for it) and had created a branch. For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I cannot tell. That counts what happened without the rules, so it is not a test of them. The 11 may include squash merges (see Method and limitations).
 
 ## Check your own setup
 
@@ -52,21 +52,21 @@ The numbers above are mine. To get yours, give your agent this prompt in a repos
 Look at this repository and tell me three numbers: how many local branches are not merged into this repository's default branch (say which branch you used), how many extra work folders (git worktrees) exist besides this one and how many of those have changes nobody has committed, and how many commits exist only on this computer, meaning they are reachable from a local branch but not from any remote-tracking branch (if there is no remote, say so). Only look, change nothing, and do not run git fetch. Answer in three short lines.
 ```
 
-I tested this prompt in a practice repository. The result is under Claims checked. Because the prompt fetches nothing, "only on this computer" is measured against what your computer last heard from the remote.
+I tested it in a practice repository (see Claims checked). Because the prompt fetches nothing, "only on this computer" is measured against what your computer last heard from the remote.
 
 ## Run it on your own repositories
 
-The script [count-loose-ends.mjs](https://jakobchristensen.com/case-files/finish-sessions-cleanly/count-loose-ends.mjs) counts what I counted in my repositories: the extra worktrees (and how many hold changes nobody committed), the local branches that are not in the default branch, and the commits that exist on no remote. It only reads your repositories, it fetches nothing and it changes nothing. Give it a repository or a folder that holds several, and start it with Node 18 or later and git installed:
+The script [count-loose-ends.mjs](https://jakobchristensen.com/case-files/finish-sessions-cleanly/count-loose-ends.mjs) counts the same three things as the prompt. It only reads, so it fetches and changes nothing. Give it a repository or a folder that holds several, and start it with Node 18 or later and git installed:
 
 ```
 node count-loose-ends.mjs ~/code
 ```
 
-It prints one line per repository and the totals. Because it never fetches, it measures against what your computer last heard from the remote. A count tells you how much is open, not which items are forgotten and which are there on purpose, so run it before you close a batch of sessions and look at the biggest repository first.
+It prints one line per repository and the totals. Like the prompt, it measures against what your computer last heard from the remote. Run it before you close a batch of sessions and look at the biggest repository first.
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
-These rules are written for your agent, not for you, which is why they read like orders. Paste them into the file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex. By default Claude Code reads AGENTS.md only when there is no CLAUDE.md. In Claude Code, the setting "Project instructions" in `/config` makes it read both files (from version 2.1.277). You can also download the rules. Anthropic's best-practices page says a rule with no exceptions belongs in a hook, a script Claude Code runs itself, because a line in a rules file is only a request that the agent can miss.
+These rules are written for your agent, so they read like orders. Paste them into the file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex. By default Claude Code reads AGENTS.md only when there is no CLAUDE.md, but from version 2.1.277 the setting "Project instructions" in `/config` makes it read both. Anthropic's best-practices page says a rule with no exceptions belongs in a hook, a script Claude Code runs itself.
 
 1. **Merge before you say done.** Commit your own finished work and, where the project's workflow and the user allow it, merge it into the default branch before you report a session as done. Then push it if a remote exists, otherwise say that it stays local. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.
 
@@ -78,7 +78,7 @@ These rules are written for your agent, not for you, which is why they read like
 
 3. **Check the branch before removing its worktree.** Remove a worktree from outside its folder, and only after its branch is in the default branch and the folder holds no uncommitted work: `git merge-base --is-ancestor <branch> <default>` succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, `git merge-tree --write-tree <default> <branch>` exits with 0 and prints the same id as `git rev-parse <default>^{tree}`, which means merging the branch now would add nothing. If anything is unclear, keep the branch and the folder. Delete the branch with `git branch -d`, and use `-D` only after that second check. In Claude Code, a hook can enforce this: a script can run these checks before the agent removes the work folder.
 
-   Why: The commands are for the agent, and the second one is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged. The work folder is the easiest place to finish a branch, because everything the agent worked on is still there. Without it, you have to look the branch up again.
+   Why: The second command is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged. The work folder is the easiest place to finish a branch, because everything the agent worked on is still there. Without it, you have to look the branch up again.
 
 4. **Close with a report that can be checked.** End with a short report that can be checked: what is not pushed, what is not deployed (not live yet), and for each finished step the check or command you ran and what it showed, one line each. Leave out secrets.
 
@@ -94,7 +94,7 @@ These rules are written for your agent, not for you, which is why they read like
 
 ## What these rules cost
 
-Your agent reads its rules file at the start of every session, so every line in it costs space each time. These six rules come to about 560 tokens (the units a model reads). That is small, but [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:
+Every line in the rules file costs space in every session. These six rules come to about 560 tokens (the units a model reads). That is small, but [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:
 
 ```
 Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me three things: which of these rules I already have in other words, which of them contradict a rule of mine, and which are missing from my file. Change nothing.
@@ -102,7 +102,7 @@ Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me thr
 [paste the six rules here]
 ```
 
-I tested this prompt in a practice repository. The result is under Claims checked. Read its answer before you act on it, because it can count a rule as already there on a looser match than you would make.
+Read its answer before you act on it, because it can count a rule as already there on a looser match than you would make (see Claims checked).
 
 ## Habits for you (an agent cannot do these)
 
@@ -116,11 +116,11 @@ I tested this prompt in a practice repository. The result is under Claims checke
 
 3. **Let a hook catch a false "done".** In Claude Code, ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs. In other agents, ask whether they offer a similar hook. Without a script, you can type `/goal` with a condition such as "everything is committed, merged and pushed": after each answer a model checks the condition and sends the agent back to work until it holds. It applies to the current session only.
 
-   Why: A Stop hook is a small script Claude Code runs when the agent finishes responding normally. "Why a hook" further down lists what to watch out for when you set one up. A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time.
+   Why: A Stop hook is a small script Claude Code runs when the agent finishes responding normally. "Why a hook" below lists what to watch out for. A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time.
 
 ## How long the safety nets hold
 
-If a branch is deleted or a chat closed too early, a few things can still bring the work back. Here is what each safeguard can recover and where it stops helping. I checked these against the Claude Code and git documentation on 2026-12-06, and the work folder row and the hook advice again on 2026-12-09. The times are defaults, yours may differ.
+If a branch is deleted or a chat closed too early, these can still bring the work back, each up to a limit. I checked these against the Claude Code and git documentation on 2026-12-06, and the work folder row and the hook advice again on 2026-12-09. The times are defaults, yours may differ.
 
 | Safety net | Holds for | What it does not catch |
 | --- | --- | --- |
@@ -142,7 +142,7 @@ I tried it in a practice repository whose rules file said "never merge anything 
 
 ## Why a hook
 
-A line in CLAUDE.md is a request: Claude Code's docs say there is no guarantee it is followed. A `Stop` hook is a script Claude Code runs every time the agent finishes responding. If it exits with code 2, the agent gets the script's message and keeps working.
+A line in CLAUDE.md is a request: Claude Code's docs say there is no guarantee it is followed. If a `Stop` hook exits with code 2, the agent gets the script's message and keeps working.
 
 Five things to get right when your agent sets it up:
 
@@ -184,7 +184,7 @@ Five things to get right when your agent sets it up:
 | Commits on no remote, repositories with a remote (45) | 15 | 4 | 4 | 22 |
 | Commits on no remote, repositories without a remote (1,136) | 0 | 1 | 97 | 1,038 |
 
-Age is counted in full days up to 2026-12-07. One of the 21 worktrees with uncommitted changes has only deleted files and so has no file to date. On 2026-12-01 I counted only the oldest commit, so there are no older buckets to compare.
+Age is counted in full days up to 2026-12-07. On 2026-12-01 I counted only the oldest commit, so there are no older buckets to compare.
 
 ### Commands
 
@@ -207,7 +207,7 @@ The counts are a snapshot of 2026-12-07, taken read-only. The 2026-12-01 counts 
 
 ### Method and limitations
 
-- No `git fetch` was run, so "on no remote" is relative to the remote state at my last fetch. Some of the 45 commits may already be pushed. The 45 count only the nine repositories that have a remote. My five repositories without one held 1,136 more.
+- No `git fetch` was run, so "on no remote" is relative to the remote state at my last fetch. Some of the 45 commits may already be pushed.
 - On 2026-12-01, 79 of the 112 commits were in one repository I deliberately do not push. I did not check again which of today's 45 are in that repository, and I did not check why the count fell from 112 to 45.
 - A branch counts as unmerged against the local default branch only. A branch landed by squash or cherry-pick can still show as unmerged.
 - The 68 branches and 146 worktrees include work in progress that is not meant to be finished yet. They show how much is open at once, not how much was forgotten.
@@ -218,7 +218,7 @@ The counts are a snapshot of 2026-12-07, taken read-only. The 2026-12-01 counts 
 - I counted the sessions and branches again on 2026-12-07 with the same rules and got 1,050 closing sessions and 349 with a branch, one fewer each than on 2026-12-01. The re-run did not find the one session that showed a branch as unmerged although its change was in the default branch. All session numbers above are from the re-run.
 - To tell merged from not merged for branches that are gone, I looked for traces in 20 repositories, six of them not among the 14 above, because many of these sessions worked in one of those six. The traces, in this order: a merge commit on the default branch made after the session began that names the branch (as the merged branch or as the branch the default branch was merged into), a commit hash that the transcript shows for the branch and that is in the default branch, a `git branch -d` that the transcript shows succeeding, and an OK line of my merge script that names the branch. Only 1 branch was decided by a commit hash.
 - The merge commit and the OK line are matched by branch name and date only. If I reused a name for a later branch, the trace can belong to that one.
-- `git branch -d` refuses a branch that is not merged, but it compares the branch with its upstream branch, or with the branch that is checked out when there is no upstream. A success therefore shows the branch was merged into that, not necessarily into the default branch. 117 sessions rest on it alone for at least one branch.
+- `git branch -d` compares the branch with its upstream, or with the checked-out branch when there is none, so a success does not prove a merge into the default branch. 117 sessions rest on it alone for at least one branch.
 - A `git branch -D` forces the deletion. I counted it as "not merged" only when I found no trace of a merge, and a squash merge can leave no such trace. So the 11 sessions with a branch not merged may include branches that were merged by squash. 12 branches had traces of both kinds and I counted them as merged.
 - Only my work was measured: one person, one machine, my own repositories.
 - I did not measure how much any rule helps. The rules come from experience.
@@ -226,7 +226,7 @@ The counts are a snapshot of 2026-12-07, taken read-only. The 2026-12-01 counts 
 
 ### Changes to this page
 
-What changed on 2026-12-09: the page now says in the text that 11 of 349 sessions that said done left a branch unmerged, and that the rules are meant to make agents finish, not shown to. The token count of the rules is 560, as the downloaded text gives it. The hook advice now names the limit of 8 blocks in a row and the lists of background jobs the hook receives, and mentions /goal. The table row on work folders is complete. Rule texts are unchanged. Before that, on 2026-12-07: I counted the open branches, worktrees and unpushed commits again and show the 2026-12-01 counts next to them. I also opened the 11 work folders with uncommitted changes older than a week and describe what they held under What I found in my repositories. Each open item now has an age. For the sessions that created a branch I looked up the branches that no longer exist in merge commits, commit hashes, delete commands and merge logs, so only 43 of 349 sessions are left as "cannot tell". Before that: added a self-check prompt, a note on what the rules cost with a prompt to compare them with your own file, and a table of how long the safety nets hold.
+On 2026-12-09: the text now says that 11 of 349 sessions that said done left a branch unmerged, and that the rules are meant to make agents finish, not shown to. The token count of the rules is 560, as the downloaded text gives it. The hook advice now names the limit of 8 blocks in a row and the lists of background jobs the hook receives, and mentions /goal. The table row on work folders is complete. Rule texts are unchanged. Before that, on 2026-12-07: I counted the open branches, worktrees and unpushed commits again and show the 2026-12-01 counts next to them. I also opened the 11 work folders with uncommitted changes older than a week and describe what they held. Each open item now has an age. I looked up deleted branches in merge commits, commit hashes, delete commands and merge logs, so only 43 of 349 sessions are left as "cannot tell". Before that: added a self-check prompt, a note on what the rules cost with a prompt to compare them with your own file, and a table of how long the safety nets hold.
 
 ## Sources
 

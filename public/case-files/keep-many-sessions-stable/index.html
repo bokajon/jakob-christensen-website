@@ -357,11 +357,11 @@ html { scroll-behavior: smooth; }
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/am-i-done/">/am-i-done</a></p>
 
     <p class="lede">With many <span class="term" data-term="agent">agent</span> <span class="term" data-term="session">sessions</span> open at once, each in its own <span class="term" data-term="worktree">worktree</span>, the Claude app on my Windows computer kept crashing.</p>
-    <p class="lede">The obvious suspect was the number of sessions. What I found instead was what they left running: on the evening of 13 November a session that cleaned up my computer found 42 <span class="term" data-term="node-exe">Node processes</span> before it started and 4 after it had stopped the leftovers.</p>
+    <p class="lede">On the evening of 13 November a session that cleaned up my computer found 42 <span class="term" data-term="node-exe">Node processes</span> before it started and 4 after it had stopped the leftovers.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Crashes came from what sessions left running, not from the sessions.<small>Dev servers, test workers and browsers that nobody stopped filled up the computer's memory.</small></p>
 
     <nav class="glance" aria-label="The agent rules at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Stop your dev servers after the merge</a></li><li><a href="#rule-2">Clean up leftovers at the start</a></li><li><a href="#rule-3">Give each dev server a fixed port</a></li><li><a href="#rule-4">Keep other sessions' folders out of the watcher</a></li><li><a href="#rule-5">Run tests in few, separate processes</a></li><li><a href="#rule-6">One integration at a time</a></li><li><a href="#rule-7">Retry a red check once with one worker</a></li></ol></nav>
-    <p>Three kinds of program piled up: <span class="term" data-term="dev-server">dev servers</span>, <span class="term" data-term="test-worker">test workers</span> and <span class="term" data-term="headless-browser">headless browsers</span>. Each of them holds memory until someone stops it, and in my sessions often nobody did.</p>
+    <p>Three kinds of program piled up: <span class="term" data-term="dev-server">dev servers</span>, <span class="term" data-term="test-worker">test workers</span> and <span class="term" data-term="headless-browser">headless browsers</span>.</p>
 
     <p class="more" style="margin-top:2.25rem">Example</p>
     <p>When Windows runs short of memory, it writes a warning to its event log (event 2004, "low virtual memory condition", meaning the memory it can still promise to programs is nearly used up). The warning names the three programs holding the most memory. This is how many of those warnings my computer logged each day:</p>
@@ -424,7 +424,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">One integration at a time</h3>
           <p class="r">Allow one integration at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when that process no longer exists. The lock file does the enforcing, so the agent does not have to remember the rule.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>A lock makes a second integration wait until the first has finished.</p><p>A full check starts many processes at once, and two checks running at the same time need the memory for both.</p><p class="eff">The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>A full check starts many processes at once, and two checks running at the same time need the memory for both.</p><p class="eff">The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).</p></div></div>
       </li>
       <li id="rule-7">
         <div class="what">
@@ -434,11 +434,11 @@ html { scroll-behavior: smooth; }
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-7">Why</button><div class="why-body" id="why-7" hidden><p>Only the agent can put the possible concurrency problem into the report to the human, so this is one line in the agent rules.</p><p>Under load a test can fail on timing alone, for example on a time limit because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code.</p><p class="eff">The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).</p></div></div>
       </li>
     </ol>
-    <p>Letting a small <span class="term" data-term="commit">commit</span> test only the files it touches, and running the <span class="term" data-term="full-check">full check</span> only when you integrate, is measured in <a href="/case-files/rules-for-faster-sessions/">Case #002</a>. It matters here for a second reason: a full test run on every commit starts test workers far more often than needed, and when several sessions commit at the same time those runs stack up. Integrating means merging a finished branch into main after the full check.</p>
+    <p>Letting a small <span class="term" data-term="commit">commit</span> test only the files it touches, and running the <span class="term" data-term="full-check">full check</span> only when you integrate, is measured in <a href="/case-files/rules-for-faster-sessions/">Case #002</a>. It also matters here: a full test run on every commit starts test workers far more often than needed, and when several sessions commit at the same time those runs stack up. Integrating means merging a finished branch into main after the full check.</p>
 
     <section class="box" id="check-your-setup">
       <h2>Check your own setup</h2>
-      <p>Give your agent this <span class="term" data-term="prompt">prompt</span> to see what your own sessions have left running. It only reports and stops nothing.</p>
+      <p>This <span class="term" data-term="prompt">prompt</span> shows what your sessions have left running. It only reports and stops nothing.</p>
       <pre id="p-selftest"><code>Check what my agent sessions may have left running on this computer. List every Node process with its start time and the project folder named in its command line, and every program that is listening on a network port, with the port number. Say which ones look like a dev server, a test worker or a browser without a window. If a folder in a command line no longer exists, say so. If you cannot tell something, say that instead of guessing. Stop nothing, only report, and finish with the number of Node processes and the number of listening ports.</code></pre>
       <button class="btn copy" type="button" data-copy="p-selftest">Copy the prompt</button>
       <p>Many Node processes are normal, because editors start some too, for example their language servers. What matters is a dev server or test worker whose folder is gone (rule 2), and a count that grows from one day to the next.</p>
@@ -447,7 +447,7 @@ html { scroll-behavior: smooth; }
 
     <section class="box" id="rule-cost">
       <h2>What these rules cost</h2>
-      <p>The seven agent rules above are 1,195 characters, which is about 300 tokens. Your agent reads them at the start of every session, and Anthropic advises keeping that file short, so the rules should replace lines you already have, not add to them. This prompt does that comparison:</p>
+      <p>The seven agent rules above are 1,195 characters, which is about 300 tokens. Your agent reads them in every session, and Anthropic advises keeping that file short, so the rules should replace lines you already have, not add to them. This prompt does that comparison:</p>
       <pre id="p-costcheck"><code>Compare my rules file (CLAUDE.md in this folder) with the rules in claude-code-stability-rules.md. For each rule in the second file, tell me whether my file already has it, contradicts it, or lacks it, and give the matching line of my file where there is one. Change nothing.</code></pre>
       <button class="btn copy" type="button" data-copy="p-costcheck">Copy the prompt</button>
       <p>Download the rules with the button above and save them as <code>claude-code-stability-rules.md</code> next to your rules file.</p>
@@ -477,8 +477,8 @@ html { scroll-behavior: smooth; }
 
     <details>
       <summary>Why crashes can happen while memory looks free</summary>
-      <p>What limits Windows is the memory it has promised to programs (its commit charge), which cannot exceed the commit limit. The limit is the RAM plus the page file, the space on disk that Windows uses as overflow. When a program asks for more memory than the limit allows, the request fails, even if Task Manager shows RAM that nobody is using. That fits what I saw, but I did not record the commit figures at the moment of a crash, so it is the likely mechanism, not a proven one. The warning (event 2004) is Windows telling you the commit charge has reached a critical level, and each warning names the three programs with the largest share.</p>
-      <p>Programs that a tool starts can keep running after the tool stops. Windows does not end a process's child processes when it ends the process, which is why a dev server can outlive the session that started it. Claude Code adds only partial cover. On macOS and Linux it stops background shell commands when the operating system reports critical memory pressure and the session has been idle for 30 minutes. Claude Code does not use that signal on Windows, so on my computer that setting does nothing.</p>
+      <p>What limits Windows is the memory it has promised to programs (its commit charge), which cannot exceed the commit limit. The limit is the RAM plus the page file, the space on disk that Windows uses as overflow. When a program asks for more memory than the limit allows, the request fails, even if Task Manager shows RAM that nobody is using. That fits what I saw, but I did not record the commit figures at the moment of a crash, so it is the likely mechanism, not a proven one. The warning (event 2004) means the commit charge has reached a critical level.</p>
+      <p>Windows does not end a process's child processes when it ends the process, so a dev server can outlive the session that started it. Claude Code covers this only partly. On macOS and Linux it stops background shell commands when the operating system reports critical memory pressure and the session has been idle for 30 minutes. It does not use that signal on Windows, so on my computer that setting does nothing.</p>
       <div class="tw"><table class="wide">
         <thead><tr><th>What</th><th>Where it comes from</th><th>Year</th></tr></thead>
         <tbody>
@@ -488,7 +488,7 @@ html { scroll-behavior: smooth; }
           <tr><td>macOS and Linux: Claude Code stops background shells under critical memory pressure after 30 idle minutes (<code>CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1</code> turns it off, v2.1.193 and later). Windows: Claude Code does not use it there, so no effect.</td><td>Claude Code docs, environment variables page, read on 6 December 2026</td><td>2026</td></tr>
         </tbody>
       </table></div>
-      <p>The years are the dates the pages carry, so the two oldest describe the Windows of their time. Whether Claude Code also stops detached programs on Windows when it exits is not stated on the pages I read, so I treat it as not guaranteed. I did not look up what macOS and Linux do on their own beyond that setting.</p>
+      <p>The years are the dates the pages carry, so the two oldest describe the Windows of their time. The pages I read do not say whether Claude Code stops detached programs on Windows when it exits, so I treat it as not guaranteed. I did not look up what macOS and Linux do on their own beyond that setting.</p>
     </details>
 
     <details>

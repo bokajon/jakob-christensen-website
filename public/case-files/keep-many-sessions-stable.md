@@ -12,15 +12,15 @@ My Claude app kept crashing whenever I ran many agent sessions side by side. The
 
 With many agent sessions (conversations with the agent) open at once, each in its own copy of the project (a worktree), the Claude app on my Windows computer kept crashing.
 
-The obvious suspect was the number of sessions. What I found instead was what they left running: on the evening of 13 November a session that cleaned up my computer found 42 Node processes (the programs that run JavaScript tools such as dev servers) before it started and 4 after it had stopped the leftovers.
+On the evening of 13 November a session that cleaned up my computer found 42 Node processes (the programs that run JavaScript tools such as dev servers) before it started and 4 after it had stopped the leftovers.
 
 Rule of thumb: **Crashes came from what sessions left running, not from the sessions.** Dev servers, test workers and browsers that nobody stopped filled up the computer's memory.
 
-Three kinds of program piled up. Dev servers serve your project on your own computer while you work on it, for example Vite, a common JavaScript development tool. Test workers are the processes that each run part of a test suite. Headless browsers are browsers without a window that scripts start in the background. Each of them holds memory until someone stops it, and in my sessions often nobody did.
+Three kinds of program piled up. Dev servers serve your project on your own computer while you work on it, for example Vite, a common JavaScript development tool. Test workers each run part of a test suite. Headless browsers are browsers without a window that scripts start in the background.
 
 **Example**
 
-When Windows runs short of memory, it writes a warning to its event log (event 2004, "low virtual memory condition", meaning the memory it can still promise to programs is nearly used up). The warning names the three programs holding the most memory. The daily counts of those warnings are listed in the table under "How the numbers were measured". On the evening of 13 November a cleanup stopped the leftover programs, and the new rules went in.
+When Windows runs short of memory, it writes a warning to its event log (event 2004, "low virtual memory condition", meaning the memory it can still promise to programs is nearly used up). The warning names the three programs holding the most memory. The daily counts are in the table under "How the numbers were measured". On the evening of 13 November a cleanup stopped the leftover programs, and the new rules went in.
 
 **Key numbers**
 
@@ -29,7 +29,7 @@ Warnings fell from about 24 to 2 a day after the cleanup.
 - 24 → 2 warnings a day, before and after the cleanup. More sessions were active per day afterwards.
 - 19 of 20 crashes or hangs of the Claude app came within 30 minutes of a warning.
 
-The skills linked at the top are ready-made instruction files (a skill is a file the agent follows when a task fits it).
+The skills linked at the top are ready-made instruction files that the agent follows when a task fits them.
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
@@ -37,7 +37,7 @@ Paste the rules into the file your agent reads at every start: CLAUDE.md for Cla
 
 1. **Stop your dev servers after the merge.** After a branch is merged, stop the dev servers that its worktree started, and no others. In Claude Code, a hook that runs after the merge command can stop those dev servers.
 
-   Why: A worktree is a second folder for the same project, on its own branch. Parallel sessions usually get one each. A dev server is a node.exe process (node.exe is the Windows program that runs JavaScript outside a browser), and it keeps its memory until someone stops it, even after the branch it served is merged.
+   Why: A dev server is a node.exe process, and it keeps its memory until someone stops it, even after the branch it served is merged.
 
    The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
 
@@ -67,7 +67,7 @@ Paste the rules into the file your agent reads at every start: CLAUDE.md for Cla
 
 6. **One integration at a time.** Allow one integration at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when that process no longer exists. The lock file does the enforcing, so the agent does not have to remember the rule.
 
-   Why: A lock makes a second integration wait until the first has finished. A full check starts many processes at once, and two checks running at the same time need the memory for both.
+   Why: A full check starts many processes at once, and two checks running at the same time need the memory for both.
 
    The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
 
@@ -77,11 +77,11 @@ Paste the rules into the file your agent reads at every start: CLAUDE.md for Cla
 
    The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
 
-Letting a small commit test only the files it touches, and running the full check only when you integrate, is measured in [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/). The full check is the project's whole run of tests, lint and build. It matters here for a second reason: a full test run on every commit starts test workers far more often than needed, and when several sessions commit at the same time those runs stack up. Integrating means merging a finished branch into main after the full check.
+Letting a small commit test only the files it touches, and running the full check only when you integrate, is measured in [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/). The full check is the project's whole run of tests, lint and build. It also matters here: a full test run on every commit starts test workers far more often than needed, and when several sessions commit at the same time those runs stack up. Integrating means merging a finished branch into main after the full check.
 
 ## Check your own setup
 
-Give your agent this prompt to see what your own sessions have left running. It only reports and stops nothing.
+This prompt shows what your sessions have left running. It only reports and stops nothing.
 
 ```
 Check what my agent sessions may have left running on this computer. List every Node process with its start time and the project folder named in its command line, and every program that is listening on a network port, with the port number. Say which ones look like a dev server, a test worker or a browser without a window. If a folder in a command line no longer exists, say so. If you cannot tell something, say that instead of guessing. Stop nothing, only report, and finish with the number of Node processes and the number of listening ports.
@@ -93,7 +93,7 @@ I tested this prompt on 2026-12-06 in a scratch project. The result is under Cla
 
 ## What these rules cost
 
-The seven agent rules above are 1,195 characters, which is about 300 tokens. Your agent reads them at the start of every session, and Anthropic advises keeping that file short, so the rules should replace lines you already have, not add to them. This prompt does that comparison:
+The seven agent rules above are 1,195 characters, which is about 300 tokens. Your agent reads them in every session, and Anthropic advises keeping that file short, so the rules should replace lines you already have, not add to them. This prompt does that comparison:
 
 ```
 Compare my rules file (CLAUDE.md in this folder) with the rules in claude-code-stability-rules.md. For each rule in the second file, tell me whether my file already has it, contradicts it, or lacks it, and give the matching line of my file where there is one. Change nothing.
@@ -117,9 +117,9 @@ Each row is something I claim on this page, next to what the logs showed.
 
 ## Why crashes can happen while memory looks free
 
-What limits Windows is the memory it has promised to programs (its commit charge), which cannot exceed the commit limit. The limit is the RAM plus the page file, the space on disk that Windows uses as overflow. When a program asks for more memory than the limit allows, the request fails, even if Task Manager shows RAM that nobody is using. That fits what I saw, but I did not record the commit figures at the moment of a crash, so it is the likely mechanism, not a proven one. The warning (event 2004) is Windows telling you the commit charge has reached a critical level, and each warning names the three programs with the largest share.
+What limits Windows is the memory it has promised to programs (its commit charge), which cannot exceed the commit limit. The limit is the RAM plus the page file, the space on disk that Windows uses as overflow. When a program asks for more memory than the limit allows, the request fails, even if Task Manager shows RAM that nobody is using. That fits what I saw, but I did not record the commit figures at the moment of a crash, so it is the likely mechanism, not a proven one. The warning (event 2004) means the commit charge has reached a critical level.
 
-Programs that a tool starts can keep running after the tool stops. Windows does not end a process's child processes when it ends the process, which is why a dev server can outlive the session that started it. Claude Code adds only partial cover. On macOS and Linux it stops background shell commands when the operating system reports critical memory pressure and the session has been idle for 30 minutes. Claude Code does not use that signal on Windows, so on my computer that setting does nothing.
+Windows does not end a process's child processes when it ends the process, so a dev server can outlive the session that started it. Claude Code covers this only partly. On macOS and Linux it stops background shell commands when the operating system reports critical memory pressure and the session has been idle for 30 minutes. It does not use that signal on Windows, so on my computer that setting does nothing.
 
 | What | Where it comes from | Year |
 |---|---|---|
@@ -128,7 +128,7 @@ Programs that a tool starts can keep running after the tool stops. Windows does 
 | Ending a process does not end the child processes it created. A job object with the kill-on-close flag ends all of its processes when its last handle closes. | Microsoft Learn, "Terminating a Process" and "Job Objects" | 2025 |
 | macOS and Linux: Claude Code stops background shells under critical memory pressure after 30 idle minutes (`CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1` turns it off, v2.1.193 and later). Windows: Claude Code does not use it there, so no effect. | Claude Code docs, environment variables page, read on 6 December 2026 | 2026 |
 
-The years are the dates the pages carry, so the two oldest describe the Windows of their time. Whether Claude Code also stops detached programs on Windows when it exits is not stated on the pages I read, so I treat it as not guaranteed. I did not look up what macOS and Linux do on their own beyond that setting.
+The years are the dates the pages carry, so the two oldest describe the Windows of their time. The pages I read do not say whether Claude Code stops detached programs on Windows when it exits, so I treat it as not guaranteed. I did not look up what macOS and Linux do on their own beyond that setting.
 
 ## How the numbers were measured
 
