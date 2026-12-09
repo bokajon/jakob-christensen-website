@@ -67,6 +67,7 @@
 @keyframes lb-in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.lb{animation:none}}
 
+    :root { --soft: #d3cfca; --learn: #4fb3a5; } /* term tooltips (terms.js, shared with the Case Files) */
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
 .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 26rem))) minmax(0, 1fr); align-items: start; }
 .layout-nav > * { min-width: 0; grid-column: 2; }
@@ -247,9 +248,9 @@ html { scroll-behavior: smooth; }
       <li><a href="/case-files/choose-the-smaller-model-first/">Case #006: The Adventure of the Two Consultants</a></li>
       <li><a href="/case-files/run-claude-code-and-codex-side-by-side/">Case #008: A Case of Identity</a></li>
     </ul></div>
-    <p>Agents can hand part of a job to a helper, a second agent session that takes over that part and reports back. Each helper costs extra tokens, and someone has to check whether its report is true, so a helper is only worth it when it saves more than that.</p>
+    <p>Agents can hand part of a job to a helper, a second agent session that takes over that part and reports back. Each helper costs extra <span class="term" data-term="token">tokens</span>, and someone has to check whether its report is true, so a helper is only worth it when it saves more than that.</p>
     <p><strong>This skill makes the agent decide first whether a helper is worth it at all, and then pick the cheapest model that still does the job well.</strong></p>
-    <figure class="shot"><img src="/skills/cheap-agents/workflow_r2_v3.png" width="2172" height="724" alt="Diagram of the cheap-agents flow: decide whether delegating is worth it, otherwise do it yourself. If so, pick role and model and ask whether the user's yes is needed because of a strong role, more than two helpers or no request for helpers. Ask and wait: a yes goes on to the brief, a no uses the middle role or does it yourself. Write the brief, start the helper, then if no report comes back or it failed check the real files first, read the files and the diff if edited, run the final command if there is one and report to the user." loading="lazy"><figcaption>The skill hands work to a helper only when that is cheaper or faster than doing it yourself, on the cheapest model that can do it, and it asks first for a strong role, more than two helpers or a user who did not ask for helpers. What a helper reports counts as a claim until the real files have been checked. The picture leaves out the check for a tool without helpers, the check whether a helper already owns the task, stating count and cost, multi-stage jobs, the old-branch-base check and what happens when the files contradict the report.</figcaption></figure>
+    <figure class="shot"><img src="/skills/cheap-agents/workflow_r2_v3.png" width="2172" height="724" alt="Diagram of the cheap-agents flow: decide whether delegating is worth it, otherwise do it yourself. If so, pick role and model and ask whether the user's yes is needed because of a strong role, more than two helpers or no request for helpers. Ask and wait: a yes goes on to the brief, a no uses the middle role or does it yourself. Write the brief, start the helper, then if no report comes back or it failed check the real files first, read the files and the diff if edited, run the final command if there is one and report to the user." loading="lazy"><figcaption>The skill hands work to a helper only when that is cheaper or faster than doing it yourself, on the cheapest <span class="term" data-term="model">model</span> that can do it, and it asks first for a strong role, more than two helpers or a user who did not ask for helpers. What a helper reports counts as a claim until the real files have been checked. The picture leaves out the check for a tool without helpers, the check whether a helper already owns the task, stating count and cost, multi-stage jobs, the old-branch-base check and what happens when the files contradict the report.</figcaption></figure>
     <p>Before it starts a helper you did not ask for, more than two helpers, or a helper on the strongest model, the agent waits for your yes. It first tells you how many helpers it wants, which models they will use and a rough cost class (small, medium or large). When a helper reports back, the agent checks the report against the real files before it relies on it.</p>
     <p>Start it with <code>/cheap-agents</code>, or simply ask your agent to use helpers.</p>
     <p class="dl">
@@ -462,6 +463,7 @@ html { scroll-behavior: smooth; }
       </aside><script>if(window.__classic)document.currentScript.previousElementSibling.remove()</script><!--cb:aside:end-->
   <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
   </div></div>
+  <script src="/case-files/terms.js" defer></script>
   <script>
   (function () {
     var imgs = document.querySelectorAll("main img");

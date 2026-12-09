@@ -67,6 +67,7 @@
 @keyframes lb-in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.lb{animation:none}}
 
+    :root { --soft: #d3cfca; --learn: #4fb3a5; } /* term tooltips (terms.js, shared with the Case Files) */
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
 .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 26rem))) minmax(0, 1fr); align-items: start; }
 .layout-nav > * { min-width: 0; grid-column: 2; }
@@ -247,7 +248,7 @@ html { scroll-behavior: smooth; }
     </ul></div>
     <p>Big rewrites lose words and numbers without anyone noticing, and by the time you see a gap, the old text is long gone.</p>
     <p><strong>This skill first saves the old state in git so it can be restored. The agent then moves text word for word, and a script checks that every old line still exists in the new files.</strong></p>
-    <figure class="shot"><img src="/skills/nothing-lost/workflow_r3_v2.png" width="2172" height="724" alt="Diagram of the nothing-lost flow: save the old state, list changes and drops. If there is text to drop, the user confirms the drop: a yes allows that line, a no keeps the text. Move the text verbatim and run the loss check. If any line is lost, restore it. If the same line is lost twice, ask the user whether it goes: a yes allows the line, a no keeps the line in, and the check runs again. If no line is lost, read the changed pairs if there are any. A pair that changed meaning is fixed and the check runs again. Otherwise commit after OK and report the counts." loading="lazy"><figcaption>Before a big rewrite the skill saves the old state, and afterwards a script checks line by line that nothing disappeared, and a line goes only when the user said so. Lost lines are restored and checked again, a changed pair is fixed and checked again, and only a clean check allows the commit. The picture shows saving the old state as one step, although the skill takes different snapshots depending on git state, and it leaves out the script's exit code for a wrong call or unreadable input and the report of skipped files.</figcaption></figure>
+    <figure class="shot"><img src="/skills/nothing-lost/workflow_r3_v2.png" width="2172" height="724" alt="Diagram of the nothing-lost flow: save the old state, list changes and drops. If there is text to drop, the user confirms the drop: a yes allows that line, a no keeps the text. Move the text verbatim and run the loss check. If any line is lost, restore it. If the same line is lost twice, ask the user whether it goes: a yes allows the line, a no keeps the line in, and the check runs again. If no line is lost, read the changed pairs if there are any. A pair that changed meaning is fixed and the check runs again. Otherwise commit after OK and report the counts." loading="lazy"><figcaption>Before a big rewrite the skill saves the old state, and afterwards a <span class="term" data-term="script">script</span> checks line by line that nothing disappeared, and a line goes only when the user said so. Lost lines are restored and checked again, a changed pair is fixed and checked again, and only a clean check allows the <span class="term" data-term="commit">commit</span>. The picture shows saving the old state as one step, although the skill takes different snapshots depending on <span class="term" data-term="git">git</span> state, and it leaves out the script's exit code for a wrong call or unreadable input and the report of skipped files.</figcaption></figure>
     <p>The script lists every old line found in none of the new files and marks lines that changed on purpose. It does not check the order of lines or how often a line appears.</p>
     <p>Use it when a rewrite touches about 5 or more files or 100 or more lines of text. It needs Python 3 and git. Start it with <code>/nothing-lost</code>, or ask that nothing gets lost in a rewrite. To install it, unzip it into the folder where your agent keeps its skills.</p>
     <p class="dl">
@@ -460,6 +461,7 @@ html { scroll-behavior: smooth; }
       </aside><script>if(window.__classic)document.currentScript.previousElementSibling.remove()</script><!--cb:aside:end-->
   <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
   </div></div>
+  <script src="/case-files/terms.js" defer></script>
   <script>
   (function () {
     var imgs = document.querySelectorAll("main img");

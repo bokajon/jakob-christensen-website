@@ -67,6 +67,7 @@
 @keyframes lb-in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.lb{animation:none}}
 
+    :root { --soft: #d3cfca; --learn: #4fb3a5; } /* term tooltips (terms.js, shared with the Case Files) */
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
 .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 26rem))) minmax(0, 1fr); align-items: start; }
 .layout-nav > * { min-width: 0; grid-column: 2; }
@@ -241,7 +242,7 @@ html { scroll-behavior: smooth; }
     <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
     <h1>/cold-case</h1>
     <p class="sum">Collects every question your sessions are waiting on into clickable boxes</p>
-    <p>With many sessions open, some of them stop and wait for an answer from you, and in a long sidebar you do not see which ones. Their questions wait unseen.</p>
+    <p>With many <span class="term" data-term="session">sessions</span> open, some of them stop and wait for an answer from you, and in a long sidebar you do not see which ones. Their questions wait unseen.</p>
     <p><strong>This skill reads how each session ended, collects every question that a session is still waiting on and puts them into clickable boxes of up to four questions. Every question carries a link to its session.</strong></p>
     <p>The recommended option comes first in every question, and answering "R" picks it. Your answers go back to the sessions they came from, and the skill never answers on your behalf. Questions that do not fit into a box, such as one that needs you to paste a text or a step that only you can do, go into the report instead.</p>
     <p>By default it reads only sessions that were active in the last 3 days and do not carry a ✓ check mark. It works only in the Claude desktop app (Code tab). Start it with <code>/cold-case</code>, or ask what is waiting on you.</p>
@@ -455,6 +456,7 @@ html { scroll-behavior: smooth; }
       </aside><script>if(window.__classic)document.currentScript.previousElementSibling.remove()</script><!--cb:aside:end-->
   <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
   </div></div>
+  <script src="/case-files/terms.js" defer></script>
   <script>
   (function () {
     var imgs = document.querySelectorAll("main img");

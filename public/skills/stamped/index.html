@@ -67,6 +67,7 @@
 @keyframes lb-in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.lb{animation:none}}
 
+    :root { --soft: #d3cfca; --learn: #4fb3a5; } /* term tooltips (terms.js, shared with the Case Files) */
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
 .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 26rem))) minmax(0, 1fr); align-items: start; }
 .layout-nav > * { min-width: 0; grid-column: 2; }
@@ -245,7 +246,7 @@ html { scroll-behavior: smooth; }
     <ul>
       <li><a href="/case-files/finish-sessions-cleanly/">Case #003: His Last Commit</a></li>
     </ul></div>
-    <p>In a long session list you cannot tell which chats are done and which still hide open work.</p>
+    <p>In a long <span class="term" data-term="session">session</span> list you cannot tell which chats are done and which still hide open work.</p>
     <p><strong>This skill puts a ✓ check mark at the very start of a finished session's title and marks the session completed. It also ends the chat with a short bullet report and the word "Done."</strong></p>
     <p>It seals a session, that is marks it as finished, only after it has checked that nothing is open: everything you asked for was done and shown, no question is waiting, no job is still running and git shows no uncommitted changes. It never archives or deletes a session.</p>
     <p>Renaming a session needs the Claude desktop app (Code tab). Elsewhere the skill writes only the report. Start it with <code>/stamped</code>, ask it to seal a finished session, or let other skills call it.</p>
@@ -459,6 +460,7 @@ html { scroll-behavior: smooth; }
       </aside><script>if(window.__classic)document.currentScript.previousElementSibling.remove()</script><!--cb:aside:end-->
   <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
   </div></div>
+  <script src="/case-files/terms.js" defer></script>
   <script>
   (function () {
     var imgs = document.querySelectorAll("main img");

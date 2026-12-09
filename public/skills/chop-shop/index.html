@@ -67,6 +67,7 @@
 @keyframes lb-in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.lb{animation:none}}
 
+    :root { --soft: #d3cfca; --learn: #4fb3a5; } /* term tooltips (terms.js, shared with the Case Files) */
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
 .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 26rem))) minmax(0, 1fr); align-items: start; }
 .layout-nav > * { min-width: 0; grid-column: 2; }
@@ -243,13 +244,13 @@ html { scroll-behavior: smooth; }
     <p class="sum">Cuts a one-piece 3D model into parts that move</p>
     <p>A 3D model often comes as one solid piece, whether it was generated, scanned or downloaded. A car, a turret or a cupboard looks right, but nothing on it can turn, swing or open until it is cut into parts.</p>
     <p><strong>This skill cuts the model into named parts with their own pivots, gives the parts motion clips that need no skeleton (the bone structure used to animate characters), and exports GLB, FBX for Unreal or Unity, and STL per part for 3D printing.</strong></p>
-    <p>It works on anything Blender can import. It measures the model first (size, loose islands meaning separate pieces, histograms along each axis), then you or the agent write a small parts file: a name, a parent, a pivot (the point the part turns around) and a role for each part, and rules that say which triangles belong where. The cut script builds the node tree, the hierarchy of the parts, and closes the cut faces. It then renders a colour-coded parts sheet with an exploded view and stops, so you can check the cuts before anything is animated.</p>
+    <p>It works on anything <span class="term" data-term="blender">Blender</span> can import. It measures the model first (size, loose islands meaning separate pieces, histograms along each axis), then you or the agent write a small parts file: a name, a parent, a pivot (the point the part turns around) and a role for each part, and rules that say which triangles belong where. The cut script builds the node tree, the hierarchy of the parts, and closes the cut faces. It then renders a colour-coded parts sheet with an exploded view and stops, so you can check the cuts before anything is animated.</p>
     <figure class="shot"><img src="/skills/chop-shop/parts-sheet.webp" width="1600" height="1100" alt="A small tracked vehicle cut into 13 colour-coded parts, shown exploded: hull, weapon arm, mowing bar, two tracks, window shield, bell, lantern, two tanks, winding key and two sets of handles." loading="lazy"><figcaption>The parts sheet the skill renders for a tracked vehicle: every colour is one named part, laid out exploded so you can check the cuts.</figcaption></figure>
-    <figure class="shot"><img src="/skills/chop-shop/parts-textured.webp" width="1600" height="1100" alt="The same exploded vehicle with its original rusty orange and metal textures instead of part colours." loading="lazy"><figcaption>The same parts with the model’s own textures. Cutting keeps the materials, so the parts look like the original.</figcaption></figure>
+    <figure class="shot"><img src="/skills/chop-shop/parts-textured.webp" width="1600" height="1100" alt="The same exploded vehicle with its original rusty orange and metal textures instead of part colours." loading="lazy"><figcaption>The same parts with the model’s own <span class="term" data-term="texture">textures</span>. Cutting keeps the materials, so the parts look like the original.</figcaption></figure>
     <figure class="shot"><img src="/skills/chop-shop/parts-views.webp" width="2000" height="1333" alt="The same colour-coded vehicle from six sides: both sides, front, back, top and an angled view." loading="lazy"><figcaption>The same cut from six sides, so a part that sits in the wrong colour shows up before anything is animated.</figcaption></figure>
     <p>The clips come from moods (idle, startup, hit, defect, victory, alert, gust, attack, spin, open). The role of a part decides what it does: wheels spin, arms swing, antennas spring back, lamps hang and sway, doors open. Loops are seamless. Every number lives in a moods file you can edit. A test animation renders as a frame strip, and a small three.js viewer page in the ZIP lists the nodes and plays the clips.</p>
     <p>Soft things such as a rope, a sack, a canopy, a hose or a sling cannot be animated with a fixed clip, because how they move depends on what happens to them. The skill cuts them like any other part and marks them with a soft role. They get no clip. A small simulation ships in the ZIP (plain JavaScript, no dependencies): your game or viewer reads the marker and steps the part live, with wind, ground and a drag when the carrier moves, and optional wear such as a rope that frays and tears. Characters that bend like a person or an animal are still a job for an auto-rigger.</p>
-    <p>For printing, the export counts open edges per part and tells you which ones need a repair, because holes in the source mesh stay open.</p>
+    <p>For printing, the export counts open edges per part and tells you which ones need a repair, because holes in the source <span class="term" data-term="mesh">mesh</span> stay open.</p>
     <p>Needs Blender 4.2 or newer and Python 3 (Pillow for the parts sheet). Set <code>CHOP_BLENDER</code> if Blender is not on the PATH. The FBX and GLB were not opened in Unreal for this release, so check them there before you rely on them. Start it with <code>/chop-shop</code>, or ask to cut a model into moving parts.</p>
     <p class="dl">
       <a class="btn" href="/agent-skills/chop-shop.zip" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download ZIP</a>
@@ -461,6 +462,7 @@ html { scroll-behavior: smooth; }
       </aside><script>if(window.__classic)document.currentScript.previousElementSibling.remove()</script><!--cb:aside:end-->
   <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
   </div></div>
+  <script src="/case-files/terms.js" defer></script>
   <script>
   (function () {
     var imgs = document.querySelectorAll("main img");

@@ -67,6 +67,7 @@
 @keyframes lb-in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.lb{animation:none}}
 
+    :root { --soft: #d3cfca; --learn: #4fb3a5; } /* term tooltips (terms.js, shared with the Case Files) */
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
 .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 26rem))) minmax(0, 1fr); align-items: start; }
 .layout-nav > * { min-width: 0; grid-column: 2; }
@@ -246,9 +247,9 @@ html { scroll-behavior: smooth; }
       <li><a href="/case-files/finish-sessions-cleanly/">Case #003: His Last Commit</a></li>
       <li><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009: The Adventure of Silver Blaze</a></li>
     </ul></div>
-    <p>Work you have committed but never pushed, which means sent to a remote copy such as GitHub, is easy to forget. If your computer fails, that work exists nowhere else.</p>
+    <p>Work you have <span class="term" data-term="commit">committed</span> but never pushed, which means sent to a remote copy such as GitHub, is easy to forget. If your computer fails, that work exists nowhere else.</p>
     <p><strong>This skill finds git commits that exist only on your computer, whether they sit on a side branch, on the wrong branch or in an extra working folder (a worktree), and shows them in one table before anything is sent.</strong></p>
-    <figure class="shot"><img src="/skills/strays/workflow_r5_v3a.png" width="2172" height="724" alt="Diagram, part A of the strays flow: count the remotes (none stops, several asks which), fetch without pruning and stop with the error if that fails, find the default branch (a failed lookup stops all pushes, no default asks you), sort every branch and show the overview table, then end if there is nothing to release or only a lookup was asked, otherwise skip or ask the push question, and continue in part B." loading="lazy"><figcaption>Part A: the skill first finds the remote and the default branch, shows one table of what is only on your computer and pushes nothing until you answer.</figcaption></figure>
+    <figure class="shot"><img src="/skills/strays/workflow_r5_v3a.png" width="2172" height="724" alt="Diagram, part A of the strays flow: count the remotes (none stops, several asks which), fetch without pruning and stop with the error if that fails, find the default branch (a failed lookup stops all pushes, no default asks you), sort every branch and show the overview table, then end if there is nothing to release or only a lookup was asked, otherwise skip or ask the push question, and continue in part B." loading="lazy"><figcaption>Part A: the skill first finds the remote and the default <span class="term" data-term="branch">branch</span>, shows one table of what is only on your computer and pushes nothing until you answer.</figcaption></figure>
     <figure class="shot"><img src="/skills/strays/workflow_r5_v3b.png" width="2172" height="724" alt="Diagram, part B of the strays flow: for each released branch read the remote tip, skip the branch and name it if the tip is not in your history, otherwise push by exact commit. A hook failure reports the error, another error goes on to the next entry, an auth or network error stops all pushes. If the default branch was released, look up the tips again, show the commits and push only when the tip is in your history, then verify, suggest a pull request when it is protected or stop on auth or network errors. A five-line report closes it." loading="lazy"><figcaption>Part B: every released commit goes up by its exact hash without force, and the default branch is only fast-forwarded and only when you released it. Left out on purpose: a remote named in the request, the push-only-this-one answer when there is a single entry, the next, all or stop mode per branch, the report of a failed lookup, a failed default-branch push for any reason other than protection or auth, and the details of the five-line report.</figcaption></figure>
     <p>It pushes only after your OK and never by force. Branches that have also changed on the remote copy, and changes you have not committed yet, are left to you.</p>
     <p>Start it with <code>/strays</code>. If you add "push everything", it skips the question.</p>
@@ -462,6 +463,7 @@ html { scroll-behavior: smooth; }
       </aside><script>if(window.__classic)document.currentScript.previousElementSibling.remove()</script><!--cb:aside:end-->
   <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
   </div></div>
+  <script src="/case-files/terms.js" defer></script>
   <script>
   (function () {
     var imgs = document.querySelectorAll("main img");

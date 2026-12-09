@@ -67,6 +67,7 @@
 @keyframes lb-in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.lb{animation:none}}
 
+    :root { --soft: #d3cfca; --learn: #4fb3a5; } /* term tooltips (terms.js, shared with the Case Files) */
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
 .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 26rem))) minmax(0, 1fr); align-items: start; }
 .layout-nav > * { min-width: 0; grid-column: 2; }
@@ -244,7 +245,7 @@ html { scroll-behavior: smooth; }
     <p>You remember asking a good question in some Claude Code chat a few weeks ago, but not which chat. The app's own search is weak on short messages, so it often finds nothing, and the chat logs themselves get deleted after a retention period.</p>
     <p><strong>This skill keeps a local copy of the messages you typed in your chats, and nothing the agent wrote, so you can search it by word, project and period and get back the message with its date and session.</strong></p>
     <p>On the first run it asks once before it copies anything, because every message you typed is stored in plain text on your computer until you delete it. Obvious keys and passwords are replaced by a marker in the copy, but a pattern list cannot catch everything. Messages longer than 1,500 characters are skipped, since those are almost always orders or handovers. Later runs only read the logs that changed, so they take seconds.</p>
-    <p>It has three modes. The first searches by word, and all words must appear as letters, so "camera" does not find "lens". The second picks the most interesting questions of a period, such as last week, by handing the printed list to a cheap helper model that keeps the ones worth finding again. The third lists messages that sound like an idea you wanted to keep, and can check whether the idea is already in your notes. You can remove single messages, a whole session or a project from the copy, and they stay out when it updates.</p>
+    <p>It has three modes. The first searches by word, and all words must appear as letters, so "camera" does not find "lens". The second picks the most interesting questions of a period, such as last week, by handing the printed list to a cheap helper model that keeps the ones worth finding again. The third lists messages that sound like an idea you wanted to keep, and can check whether the idea is already in your notes. You can remove single messages, a whole <span class="term" data-term="session">session</span> or a project from the copy, and they stay out when it updates.</p>
     <p>It reads Claude Code logs only and only your own messages. It does not restore a whole deleted chat, and the quality of the ranking step has not been measured. It needs Python 3.7 or newer and nothing else. Start it with <code>/lost-and-found</code>, or ask where you once asked about something. To install it, unzip it into the folder where your agent keeps its skills.</p>
     <p class="dl">
       <a class="btn" href="/agent-skills/lost-and-found.zip" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download ZIP</a>
@@ -456,6 +457,7 @@ html { scroll-behavior: smooth; }
       </aside><script>if(window.__classic)document.currentScript.previousElementSibling.remove()</script><!--cb:aside:end-->
   <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
   </div></div>
+  <script src="/case-files/terms.js" defer></script>
   <script>
   (function () {
     var imgs = document.querySelectorAll("main img");

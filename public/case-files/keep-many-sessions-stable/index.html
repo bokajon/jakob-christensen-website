@@ -387,7 +387,7 @@ html { scroll-behavior: smooth; }
       <li id="rule-1">
         <div class="what">
           <h3 class="t">Stop your dev servers after the merge</h3>
-          <p class="r">After a branch is merged, stop the dev servers that its worktree started, and no others. In Claude Code, a hook that runs after the merge command can stop those dev servers.</p>
+          <p class="r">After a <span class="term" data-term="branch">branch</span> is merged, stop the dev servers that its worktree started, and no others. In Claude Code, a hook that runs after the merge command can stop those dev servers.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>A dev server is a node.exe process, and it keeps its memory until someone stops it, even after the branch it served is merged.</p><p class="eff">The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).</p></div></div>
       </li>
@@ -434,11 +434,11 @@ html { scroll-behavior: smooth; }
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-7">Why</button><div class="why-body" id="why-7" hidden><p>Only the agent can put the possible concurrency problem into the report to the human, so this is one line in the agent rules.</p><p>Under load a test can fail on timing alone, for example when it runs out of time because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code itself.</p><p class="eff">The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).</p></div></div>
       </li>
     </ol>
-    <p>Letting a small commit test only the files it touches, and running the <span class="term" data-term="full-check">full check</span> only when you integrate, is measured in <a href="/case-files/rules-for-faster-sessions/">Case #002</a>. It matters here for a second reason: a full test run on every commit starts test workers far more often than needed, and when several sessions commit at the same time those runs stack up. Integrating means merging a finished branch into main after the full check.</p>
+    <p>Letting a small <span class="term" data-term="commit">commit</span> test only the files it touches, and running the <span class="term" data-term="full-check">full check</span> only when you integrate, is measured in <a href="/case-files/rules-for-faster-sessions/">Case #002</a>. It matters here for a second reason: a full test run on every commit starts test workers far more often than needed, and when several sessions commit at the same time those runs stack up. Integrating means merging a finished branch into main after the full check.</p>
 
     <section class="box" id="check-your-setup">
       <h2>Check your own setup</h2>
-      <p>Give your agent this prompt to see what your own sessions have left running. It only reports and stops nothing.</p>
+      <p>Give your agent this <span class="term" data-term="prompt">prompt</span> to see what your own sessions have left running. It only reports and stops nothing.</p>
       <pre id="p-selftest"><code>Check what my agent sessions may have left running on this computer. List every Node process with its start time and the project folder named in its command line, and every program that is listening on a network port, with the port number. Say which ones look like a dev server, a test worker or a browser without a window. If a folder in a command line no longer exists, say so. If you cannot tell something, say that instead of guessing. Stop nothing, only report, and finish with the number of Node processes and the number of listening ports.</code></pre>
       <button class="btn copy" type="button" data-copy="p-selftest">Copy the prompt</button>
       <p>Many Node processes are normal, because editors start some too, for example their language servers. What matters is a dev server or test worker whose folder is gone (rule 2), and a count that grows from one day to the next.</p>

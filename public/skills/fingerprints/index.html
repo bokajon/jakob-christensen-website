@@ -67,6 +67,7 @@
 @keyframes lb-in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.lb{animation:none}}
 
+    :root { --soft: #d3cfca; --learn: #4fb3a5; } /* term tooltips (terms.js, shared with the Case Files) */
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
 .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 26rem))) minmax(0, 1fr); align-items: start; }
 .layout-nav > * { min-width: 0; grid-column: 2; }
@@ -243,7 +244,7 @@ html { scroll-behavior: smooth; }
     <p class="sum">Checks a folder for names, paths and keys before you share it</p>
     <p>A folder you share can carry your name, a home folder path or a key without you noticing, and once it is published, that is hard to take back.</p>
     <p><strong>This skill checks a skill, repository, project or site before you share it and lists what to fix: private words you give it, absolute and home paths, email addresses, keys and tokens.</strong></p>
-    <p>It changes nothing unless you ask for fixes. It does not read the git history, so old commits are not checked, and it does not replace a dedicated secret scanner.</p>
+    <p>It changes nothing unless you ask for fixes. It does not read the <span class="term" data-term="git">git</span> history, so old commits are not checked, and it does not replace a dedicated secret scanner.</p>
     <p>It needs Python 3. Start it with <code>/fingerprints</code>, or ask whether a folder is safe to share. To install it, unzip it into the folder where your agent keeps its skills.</p>
     <p class="dl">
       <a class="btn" href="/agent-skills/fingerprints.zip" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download ZIP</a>
@@ -455,6 +456,7 @@ html { scroll-behavior: smooth; }
       </aside><script>if(window.__classic)document.currentScript.previousElementSibling.remove()</script><!--cb:aside:end-->
   <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
   </div></div>
+  <script src="/case-files/terms.js" defer></script>
   <script>
   (function () {
     var imgs = document.querySelectorAll("main img");

@@ -1,5 +1,5 @@
 // Checks the term tooltips of the Case Files: every marked term has an explanation in
-// public/case-files/terms.js, a term is marked at most once per page, no explanation is
+// public/case-files/terms.js (Case Files and skill pages), a term is marked at most once per page, no explanation is
 // unused, a page with marked terms loads the script, and no explanation holds a semicolon.
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
@@ -37,8 +37,10 @@ for (const [k, v] of Object.entries(terms)) {
 
 const used = new Set()
 let pages = 0
-for (const name of readdirSync(dir)) {
-  const p = join(dir, name, 'index.html')
+// Skill pages (public/skills/<name>/) use the same list since 2026-12-09, their markup lives in tools/skill-pages/<name>.html
+const pageDirs = [...readdirSync(dir).map((n) => [n, join(dir, n)]), ...readdirSync(join(root, 'public', 'skills')).map((n) => ['skills/' + n, join(root, 'public', 'skills', n)])]
+for (const [name, d] of pageDirs) {
+  const p = join(d, 'index.html')
   if (!existsSync(p)) continue
   pages++
   const html = readFileSync(p, 'utf8')

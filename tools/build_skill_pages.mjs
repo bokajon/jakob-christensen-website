@@ -139,6 +139,7 @@ for (const s of skills) {
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
   <style>
 ${css}
+    :root { --soft: #d3cfca; --learn: #4fb3a5; } /* term tooltips (terms.js, shared with the Case Files) */
 ${navCss}
   </style>
 </head>
@@ -167,7 +168,7 @@ ${skills.filter((o) => o.name !== s.name && !o.off).map((o) => `      <li><a hre
   </main>
   <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
   </div></div>
-  <script>
+${pageText(s).some((l) => l.includes('class="term"')) ? '  <script src="/case-files/terms.js" defer></script>\n' : ""}  <script>
   (function () {
     var imgs = document.querySelectorAll("main img");
     if (!imgs.length) return;

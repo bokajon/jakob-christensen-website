@@ -383,7 +383,7 @@ html { scroll-behavior: smooth; }
       <li id="rule-1">
         <div class="what">
           <h3 class="t">Test only what changed</h3>
-          <p class="r">Before a commit, run the smallest relevant check for the changed files (for example <code>vitest related --run &lt;files&gt;</code>). Run the full check before you merge or open a pull request, and again when related tests cannot be identified.</p>
+          <p class="r">Before a <span class="term" data-term="commit">commit</span>, run the smallest relevant check for the changed files (for example <code>vitest related --run &lt;files&gt;</code>). Run the full check before you merge or open a <span class="term" data-term="pull-request">pull request</span>, and again when related tests cannot be identified.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>The full check is the project's whole test, lint and build run, and the related tests are only the ones that cover the changed files.</p><p>The commit has to wait until the tests are through, so a shorter test run means a shorter wait.</p></div></div>
       </li>
@@ -413,12 +413,12 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Link node_modules into a new worktree</h3>
           <p class="r">In an npm (JavaScript) project without workspaces, create a <span class="term" data-term="worktree">worktree</span> by linking <code>node_modules</code> from the main checkout when the lockfile and the Node version match (on Windows a junction, in Claude Code the setting <code>worktree.symlinkDirectories</code>). If they do not match, or the worktree needs different dependencies, run <code>npm ci</code> inside the new worktree.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-5">Why</button><div class="why-body" id="why-5" hidden><p>The two checks, the lockfile (the file that pins the exact package versions) and the Node version, guard against copying packages that do not fit the project. A link is also quicker: in my test it took 0.02 s, against 4.4 s for a copy and 8.6 s for <code>npm ci</code>. Because a link shares one folder, an <code>npm install</code> in the worktree replaces the link with the worktree's own folder and leaves the main checkout alone.</p><p class="eff"><b>Effect measured:</b> linking took 0.02 s, a copy 4.4 s and <code>npm ci</code> 8.6 s for the same worktree (median of five runs, see How the numbers were measured).</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-5">Why</button><div class="why-body" id="why-5" hidden><p>The two checks, the lockfile (the file that pins the exact package versions) and the Node version, guard against copying packages that do not fit the project. A link is also quicker: in my test it took 0.02 s, against 4.4 s for a copy and 8.6 s for <code>npm ci</code>. Because a link shares one folder, an <code>npm install</code> in the worktree replaces the link with the worktree's own folder and leaves the main checkout alone.</p><p class="eff"><b>Effect measured:</b> linking took 0.02 s, a copy 4.4 s and <code>npm ci</code> 8.6 s for the same worktree (<span class="term" data-term="median">median</span> of five runs, see How the numbers were measured).</p></div></div>
       </li>
       <li id="rule-6">
         <div class="what">
           <h3 class="t">Split parallel work by file</h3>
-          <p class="r">When several sessions work in one repository, stay inside the files your task names, so two branches never touch the same file.</p>
+          <p class="r">When several sessions work in one <span class="term" data-term="repository">repository</span>, stay inside the files your task names, so two <span class="term" data-term="branch">branches</span> never touch the same file.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>Two branches that change the same file can end in a merge conflict, which means git cannot combine the two edits by itself and someone has to resolve it before the work lands.</p></div></div>
       </li>
@@ -463,7 +463,7 @@ html { scroll-behavior: smooth; }
       <p>The script <a href="measure-session-time.mjs" style="white-space:nowrap">measure-session-time.mjs</a> counts the same things for your sessions that I counted for mine: how long the agent works per message of yours, how long you take to reply, and how long the commands you name run. It only reads the session files that Claude Code keeps in your home folder, and it changes nothing. Save it in any folder and start it with Node 18 or later, using the dates and the commands you want to look at:</p>
 <pre id="p-run-time"><code>node measure-session-time.mjs --from 2026-10-01 --to 2026-11-30 --cmd "npm run check" --cmd "npm ci"</code></pre>
       <button class="btn copy" type="button" data-copy="p-run-time">Copy the command</button>
-      <p>It prints the number of sessions, the median and the 90th percentile of both times, the share of agent time and one line per command. I ran it on my own sessions of October and November and it printed the numbers of this case. Your numbers show which side to work on: a large agent share means the rules above can help, a large reply share means the habits can. It can only count sessions whose files still exist, so a short window gives a short list.</p>
+      <p>It prints the number of sessions, the median and the <span class="term" data-term="percentile">90th percentile</span> of both times, the share of agent time and one line per command. I ran it on my own sessions of October and November and it printed the numbers of this case. Your numbers show which side to work on: a large agent share means the rules above can help, a large reply share means the habits can. It can only count sessions whose files still exist, so a short window gives a short list.</p>
     </section>
 
     <section class="box" id="rule-cost">
@@ -483,7 +483,7 @@ html { scroll-behavior: smooth; }
     <div class="tw"><table class="wide">
       <thead><tr><th>Claim</th><th>Measured</th></tr></thead>
       <tbody>
-        <tr><td>"A worktree with copied or linked <code>node_modules</code> is faster than <code>npm ci</code>."</td><td>Yes, and a link is faster still. Test of 2026-12-06, median of five runs: link 0.02 s, copy 4.4 s, <code>npm ci</code> 8.6 s. The transcript values (8 s for a new worktree, 11 s for <code>npm ci</code>) come from different calls.</td></tr>
+        <tr><td>"A worktree with copied or linked <code>node_modules</code> is faster than <code>npm ci</code>."</td><td>Yes, and a link is faster still. Test of 2026-12-06, median of five runs: link 0.02 s, copy 4.4 s, <code>npm ci</code> 8.6 s. The <span class="term" data-term="transcript">transcript</span> values (8 s for a new worktree, 11 s for <code>npm ci</code>) come from different calls.</td></tr>
         <tr><td>"Running only the related tests is faster than the full check."</td><td>Typical times 24 s against 62 s. These are different changes, not the same change run both ways, so the gap is not a saving per change.</td></tr>
         <tr><td>"One of my two main projects is much faster than the other." An agent once guessed this was due to old worktrees and large files, without measuring speed.</td><td>Agent time per back-and-forth: the median was 45 s against 61 s, but the average was 182 s against 180 s. The medians differ, the averages do not.</td></tr>
       </tbody>

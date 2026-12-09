@@ -370,15 +370,15 @@ html { scroll-behavior: smooth; }
     </figure>
 
     <h2>What each agent does for me</h2>
-    <p class="h2sub">These are the differences I measured in my own folders. They are not a ranking. The windows differ: Codex since 6 November, Antigravity and commits since 26 November, hooks and rule files as of 9 December.</p>
+    <p class="h2sub">These are the differences I measured in my own folders. They are not a ranking. The windows differ: Codex since 6 November, Antigravity and <span class="term" data-term="commit">commits</span> since 26 November, <span class="term" data-term="hook">hooks</span> and rule files as of 9 December.</p>
     <div class="tw"><table class="wide">
       <thead><tr><th></th><th>Claude Code</th><th>Codex</th><th>Antigravity</th></tr></thead>
       <tbody>
-          <tr><td>Who starts it</td><td>Me</td><td>Me until 3 Dec (177 sessions since 6 Nov), since then mostly Claude (211 headless runs from 4 to 9 Dec, 192 of them on 8 Dec)</td><td>Claude: all 82 prompts since 26 Nov are briefs written by an agent, none typed by me</td></tr>
-          <tr><td>Typical job</td><td>Leading, building, skills, documents, not counted by type</td><td>Images (452 image calls in 266 threads since 6 Nov) and code runs in separate worktrees</td><td>Images (86 image calls in 43 conversations, none since 4 Dec) and art polish</td></tr>
+          <tr><td>Who starts it</td><td>Me</td><td>Me until 3 Dec (177 sessions since 6 Nov), since then mostly Claude (211 headless runs from 4 to 9 Dec, 192 of them on 8 Dec)</td><td>Claude: all 82 <span class="term" data-term="prompt">prompts</span> since 26 Nov are briefs written by an agent, none typed by me</td></tr>
+          <tr><td>Typical job</td><td>Leading, building, <span class="term" data-term="skill">skills</span>, documents, not counted by type</td><td>Images (452 image calls in 266 threads since 6 Nov) and code runs in separate <span class="term" data-term="worktree">worktrees</span></td><td>Images (86 image calls in 43 conversations, none since 4 Dec) and art polish</td></tr>
           <tr><td>Hooks I set up</td><td>25 hook commands in 14 entries</td><td>2</td><td>None</td></tr>
           <tr><td>Rules file</td><td>CLAUDE.md, 24,521 bytes</td><td>AGENTS.md, 25,938 of 32,768 bytes</td><td>Reads AGENTS.md up to 24,000 bytes per file, my own global file is empty</td></tr>
-          <tr><td>Commits</td><td>1,320 of 1,876 commits since 26 Nov in the game repository carry its co-author line</td><td>Adds no co-author line (0 in 339 commit commands)</td><td>Adds none, no commit is attributed to it</td></tr>
+          <tr><td>Commits</td><td>1,320 of 1,876 commits since 26 Nov in the game <span class="term" data-term="repository">repository</span> carry its co-author line</td><td>Adds no co-author line (0 in 339 commit commands)</td><td>Adds none, no commit is attributed to it</td></tr>
           <tr><td>Branches</td><td>227 branches contain claude/</td><td>36 branches contain codex/, 116 folders in its own worktree folder</td><td>No branch prefix of its own</td></tr>
       </tbody>
     </table></div>
@@ -393,9 +393,9 @@ html { scroll-behavior: smooth; }
       <li id="rule-1">
         <div class="what">
           <h3 class="t">Work in your own worktree on a branch with your own prefix</h3>
-          <p class="r">Never work in the main checkout. Create a worktree for your task and a branch whose name starts with your own prefix, for example claude/&lt;topic&gt; or codex/&lt;topic&gt;, and never touch a branch with another agent's prefix. When one agent starts another, the starter first brings the helper's worktree up to date with master and afterwards commits the helper's result itself.</p>
+          <p class="r">Never work in the main checkout. Create a worktree for your task and a branch whose name starts with your own prefix, for example claude/&lt;topic&gt; or codex/&lt;topic&gt;, and never touch a branch with another agent's prefix. When one agent starts another, the starter first brings the <span class="term" data-term="helper-agent">helper</span>'s worktree up to date with master and afterwards commits the helper's result itself.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>Git lets a branch be checked out in only one place, so agents working in one folder get in each other's way. In my game repository 36 branches contain codex/ and 227 contain claude/, no branch carries an Antigravity prefix, and I found no clash between the prefixes.</p><p>The part about the starter comes from one failed run on 8 December. The first headless Codex run built nothing, because its worktree was behind master, its sandbox could not write git's own data for the worktree and its approval requests were turned down at once. Since then both launchers merge master into the helper's branch right before the start, and the Claude session that started the run commits and integrates afterwards. I did not measure a before and after. Eight commits sit unmerged on codex/ branches, and 4 of them carry a Claude co-author line, which means Claude finished that work.</p><p>The Antigravity launcher runs with the flag that approves every tool request, which I allowed on purpose. Its sandbox does not block git, as a test on 8 December showed, so for that agent only this rule and a warning protect the branch, which the launcher prints when the branch changed during the run. The warning did not appear in any of the 8 launcher logs I have.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p><span class="term" data-term="git">Git</span> lets a branch be checked out in only one place, so agents working in one folder get in each other's way. In my game repository 36 branches contain codex/ and 227 contain claude/, no branch carries an Antigravity prefix, and I found no clash between the prefixes.</p><p>The part about the starter comes from one failed run on 8 December. The first headless Codex run built nothing, because its worktree was behind master, its sandbox could not write git's own data for the worktree and its approval requests were turned down at once. Since then both launchers merge master into the helper's branch right before the start, and the Claude session that started the run commits and integrates afterwards. I did not measure a before and after. Eight commits sit unmerged on codex/ branches, and 4 of them carry a Claude co-author line, which means Claude finished that work.</p><p>The Antigravity launcher runs with the flag that approves every tool request, which I allowed on purpose. Its sandbox does not block git, as a test on 8 December showed, so for that agent only this rule and a warning protect the branch, which the launcher prints when the branch changed during the run. The warning did not appear in any of the 8 launcher logs I have.</p></div></div>
       </li>
       <li id="rule-2">
         <div class="what">
@@ -415,7 +415,7 @@ html { scroll-behavior: smooth; }
 
     <section class="box" id="rule-cost">
       <h2>What these rules cost</h2>
-      <p>Every line in a rule file is read on every request. The three rules above are 802 characters, which is about 201 tokens, and they go into all rule files.</p>
+      <p>Every line in a rule file is read on every request. The three rules above are 802 characters, which is about 201 <span class="term" data-term="token">tokens</span>, and they go into all rule files.</p>
     </section>
 
     <h2>Habits for you (an agent cannot do these)</h2>
@@ -460,7 +460,7 @@ html { scroll-behavior: smooth; }
       <tbody>
         <tr><td>"Claude Code does not read AGENTS.md."</td><td>Wrong, with a condition. Claude Code reads AGENTS.md directly from version 2.1.277, but only when there is no CLAUDE.md or CLAUDE.local.md in the folder or above it, and a CLAUDE.md can import AGENTS.md (its documentation, read on 2026-12-09).</td></tr>
         <tr><td>"Codex has no hooks."</td><td>Wrong. Its documentation lists 14 hook events and supports Windows. My own setup has 2 entries, which is a count of my configuration and no limit of Codex.</td></tr>
-        <tr><td>"Codex has no MCP support."</td><td>Out of date. Its documentation describes MCP servers, and my own Codex configuration has several.</td></tr>
+        <tr><td>"Codex has no <span class="term" data-term="mcp-server">MCP</span> support."</td><td>Out of date. Its documentation describes MCP servers, and my own Codex configuration has several.</td></tr>
         <tr><td>"Gemini CLI is Google's coding agent."</td><td>Out of date for private users. Google stopped serving them with Gemini CLI on 2026-06-18, and its successor is the Antigravity command line tool <code>agy</code> (Google's announcement of 2026-05-19).</td></tr>
         <tr><td>"Antigravity reads AGENTS.md."</td><td>Yes according to its documentation, up to 24,000 bytes per file, also GEMINI.md. I did not test it on my machine.</td></tr>
         <tr><td>"Headless runs started by another agent are free."</td><td>Wrong for Codex, whose Claude Code plugin states that usage counts toward Codex limits, and for <code>claude -p</code>, which draws from subscription limits on the help page of 2026-10-30. For <code>agy -p</code> the plans page does not say.</td></tr>
