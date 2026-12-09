@@ -119,16 +119,17 @@ export function readPieces(homeSrc) {
   let i0 = s.indexOf(bundles);
   if (i0 < 0) throw new Error("homepage: Bundles divider not found");
   i0 = s.lastIndexOf("\n", i0) + 1;
-  // Source order: Bundles (piece), Skills (plain), Reading + Cases (piece2). Jakob, 2026-12-07: Toolkits come before Skills.
-  let i1 = s.indexOf('<div class="group-divider" role="presentation"><span>Skills</span></div>');
-  if (i1 < 0) throw new Error("homepage: Skills divider not found");
-  i1 = s.lastIndexOf("\n", i1) + 1;
+  // Source order (Jakob, 2026-12-10): Skills (plain), Bundles (piece), Reading + Cases (piece2). The Bundles piece ends where Reading starts.
+  let sk = s.indexOf('<div class="group-divider" role="presentation"><span>Skills</span></div>');
+  if (sk < 0) throw new Error("homepage: Skills divider not found");
+  sk = s.lastIndexOf("\n", sk) + 1;
   let j0 = s.indexOf('<div class="group-divider" role="presentation"><span>Reading</span></div>');
   if (j0 < 0) throw new Error("homepage: Reading divider not found");
   j0 = s.lastIndexOf("\n", j0) + 1;
+  const i1 = j0;
   const ic = s.indexOf('id="cases"');
   const j1 = s.indexOf("</details>", ic) + "</details>".length;
-  if (!(i0 < i1 && i1 < j0 && j0 < j1)) throw new Error("homepage: order must be Bundles, Skills, Reading/Cases");
+  if (!(sk < i0 && i0 < j0 && j0 < j1)) throw new Error("homepage: order must be Skills, Bundles, Reading/Cases");
   const piece = s.slice(i0, i1);
   const piece2 = s.slice(j0, j1);
   const kits = piece.slice(piece.indexOf('<div class="kits')).trimEnd();
