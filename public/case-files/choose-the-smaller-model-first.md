@@ -1,4 +1,4 @@
-# 2 Rules + 2 Habits to choose between the bigger and the smaller model
+# 2 Rules + 2 Habits to pick the right model
 
 Jakob Christensen · 2026-12-08
 

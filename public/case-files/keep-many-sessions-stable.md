@@ -1,4 +1,4 @@
-# 7 Rules to keep parallel Agent Sessions stable
+# 7 Rules to keep parallel Sessions stable
 
 Jakob Christensen · 2026-11-29
 

@@ -1,4 +1,4 @@
-# 4 Rules + 3 Habits to keep an agent from stopping too early
+# 4 Rules + 3 Habits against stopping early
 
 Jakob Christensen · 2026-12-07
 

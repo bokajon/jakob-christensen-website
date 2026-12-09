@@ -1,4 +1,4 @@
-# 6 Rules + 3 Habits to finish Agent Sessions cleanly
+# 6 Rules + 3 Habits to finish Sessions cleanly
 
 Jakob Christensen · 2026-11-29
 

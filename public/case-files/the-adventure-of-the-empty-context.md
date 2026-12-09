@@ -1,4 +1,4 @@
-# Start a fresh chat before the context gets long
+# Start a fresh chat before context gets long
 
 Jakob Christensen · 2026-12-07
 

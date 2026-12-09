@@ -1,4 +1,4 @@
-# 4 Rules + 2 Habits to price every line of your rules and hooks
+# 4 Rules + 2 Habits to price your rules
 
 Jakob Christensen · 2026-12-08
 

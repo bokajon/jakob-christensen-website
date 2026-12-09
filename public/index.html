@@ -1866,6 +1866,27 @@
   document.addEventListener("focusout", clear);
 })();
 </script>
+<script>
+(function () {
+  /* Adds the hover-only "open skill page" button to every skill row, taking the address from the row's own "Full page" link. */
+  var icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+  Array.prototype.forEach.call(document.querySelectorAll('.skills details'), function (d) {
+    var head = d.querySelector(':scope > summary.skill-head'), more = d.querySelector('.skill-more a');
+    if (!head || !more || head.querySelector('.skill-open')) return;
+    var name = (head.querySelector('h4').textContent || '').trim();
+    var a = document.createElement('a');
+    a.className = 'skill-open';
+    a.href = more.getAttribute('href');
+    var t = 'Open the page for ' + name;
+    a.setAttribute('aria-label', t);
+    a.setAttribute('data-tip', t);
+    a.innerHTML = icon;
+    head.appendChild(a);
+  });
+  /* Coming back with the browser's back button restores focus on the link that was clicked: drop it, so the button only shows on hover. */
+  window.addEventListener('pageshow', function () { var f = document.activeElement; if (f && f.classList && f.classList.contains('skill-open')) f.blur(); });
+})();
+</script>
 <!--cb:js:start--><script>
 (function () {
   // Side section: one thing open at a time across the page. A skill group opening shuts an open toolkit, a toolkit opening shuts open groups.
@@ -1889,26 +1910,5 @@
   }, true);
 })();
 </script><!--cb:js:end-->
-<script>
-(function () {
-  /* Adds the hover-only "open skill page" button to every skill row, taking the address from the row's own "Full page" link. */
-  var icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
-  Array.prototype.forEach.call(document.querySelectorAll('.skills details'), function (d) {
-    var head = d.querySelector(':scope > summary.skill-head'), more = d.querySelector('.skill-more a');
-    if (!head || !more || head.querySelector('.skill-open')) return;
-    var name = (head.querySelector('h4').textContent || '').trim();
-    var a = document.createElement('a');
-    a.className = 'skill-open';
-    a.href = more.getAttribute('href');
-    var t = 'Open the page for ' + name;
-    a.setAttribute('aria-label', t);
-    a.setAttribute('data-tip', t);
-    a.innerHTML = icon;
-    head.appendChild(a);
-  });
-  /* Coming back with the browser's back button restores focus on the link that was clicked: drop it, so the button only shows on hover. */
-  window.addEventListener('pageshow', function () { var f = document.activeElement; if (f && f.classList && f.classList.contains('skill-open')) f.blur(); });
-})();
-</script>
 </body>
 </html>

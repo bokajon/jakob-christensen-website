@@ -1,4 +1,4 @@
-# 7 Rules + 5 Habits to write each correction down once and keep your rules file short
+# 7 Rules + 5 Habits to write corrections once
 
 Jakob Christensen · 2026-12-07
 

@@ -1,4 +1,4 @@
-# Run three coding agents on one project, with one in charge
+# Run three agents with one in charge
 
 Jakob Christensen · 2026-12-09
 
