@@ -16,7 +16,7 @@ Short version since 2026-12-09. The full old text with every date and Jakob quot
 - Name only what a reader has (a to-do file, not OFFEN.md). Case numbers cover all sessions of the measured window. Hedges go in "How the numbers were measured". No "The catch:" labels. No semicolons in sentences.
 - Every rule and habit has its own "Why:" line under it. Rules carry no kind label; a rule with a Claude Code setting or hook ends with one sentence naming it.
 - Structure may differ per case. A layout change to one Case File page applies to all of them and their MD copies, unless Jakob limits it.
-- Colours: second colour `--learn` `#727dcb` (blue lilac) marks what teaches (Why label and bar, tooltip underline and card edge, tag pill) and the statistics. Gold stays on links, buttons, rule numbers, Skill label, rule-of-thumb box. The homepage keeps gold.
+- Colours: second colour `--learn` `#7b8ec6` (dove blue) marks what teaches (Why label and bar, tooltip underline and card edge, tag pill) and the statistics. Gold stays on links, buttons, rule numbers, Skill label, rule-of-thumb box. The homepage keeps gold.
 - Homepage card: bold first paragraph is a full sentence saying how the skill works in other words than the summary line, 45-120 words, no separate problem line.
 
 ## Layout and motion
