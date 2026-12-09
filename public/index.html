@@ -311,8 +311,8 @@
     .group-cases > .group-head:hover .f-sheet, .group-cases > .group-head:focus-visible .f-sheet, .group-cases[open]:not(.is-closing) > .group-head .f-sheet { transform: translateY(-4.4px); }
     .group-cases > .group-head:hover .f-front, .group-cases > .group-head:focus-visible .f-front, .group-cases[open]:not(.is-closing) > .group-head .f-front { transform: skewX(-8deg) scaleY(.78); }
     .group-cases > .group-head:hover .group-icon, .group-cases > .group-head:focus-visible .group-icon, .group-cases[open]:not(.is-closing) > .group-head .group-icon { transform: rotate(-6deg) scale(1.08); }
-    .group-cases .group-count { display: inline-block; padding: 0.18rem 0.55rem; border: 2px solid color-mix(in srgb, var(--muted) 75%, transparent); border-radius: 4px; color: var(--cases-hue); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; transform: rotate(-4deg); }
-    /* Jakob, 2026-12-09: the stamp frame turns grey like the "9 skills" counts, its text keeps the petrol (the reverse, grey text in a petrol frame, was rejected the same day). */
+    .group-cases .group-count { display: inline-block; padding: 0.18rem 0.55rem; border: 2px solid color-mix(in srgb, var(--muted) 75%, transparent); border-radius: 4px; color: color-mix(in srgb, var(--muted) 75%, transparent); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; transform: rotate(-4deg); }
+    /* Jakob, 2026-12-09: the stamp is grey, frame and text in the same grey (petrol frame with grey text and grey frame with petrol text were both tried the same day and dropped). */
     /* Case rows (Jakob, 2026-12-07, hover of mockup 01): a dark rounded surface with shadow, gold title, the row glides 4px. */
     .group-cases .skills li { position: relative; border-radius: 0.9rem; transition: transform 250ms ease, box-shadow 250ms ease, background-color 250ms ease; }
     .group-cases .skills li:hover, .group-cases .skills li:focus-within { transform: translateX(4px); background: #2a2a2a; box-shadow: 0 8px 22px -8px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.35); }
