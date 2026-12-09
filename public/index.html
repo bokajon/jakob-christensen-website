@@ -311,8 +311,9 @@
     .group-cases > .group-head:hover .f-sheet, .group-cases > .group-head:focus-visible .f-sheet, .group-cases[open]:not(.is-closing) > .group-head .f-sheet { transform: translateY(-4.4px); }
     .group-cases > .group-head:hover .f-front, .group-cases > .group-head:focus-visible .f-front, .group-cases[open]:not(.is-closing) > .group-head .f-front { transform: skewX(-8deg) scaleY(.78); }
     .group-cases > .group-head:hover .group-icon, .group-cases > .group-head:focus-visible .group-icon, .group-cases[open]:not(.is-closing) > .group-head .group-icon { transform: rotate(-6deg) scale(1.08); }
-    .group-cases .group-count { display: inline-block; padding: 0.18rem 0.55rem; border: 2px solid color-mix(in srgb, var(--muted) 75%, transparent); border-radius: 4px; color: color-mix(in srgb, var(--muted) 75%, transparent); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; transform: rotate(-4deg); }
-    /* Jakob, 2026-12-09: the stamp is grey, frame and text in the same grey (petrol frame with grey text and grey frame with petrol text were both tried the same day and dropped). */
+    .group-cases .group-count { --stamp: color-mix(in srgb, var(--muted) 75%, var(--surface)); position: relative; display: inline-block; padding: 0.18rem 0.55rem; border: 2px solid var(--stamp); border-radius: 0 4px 4px 4px; color: var(--stamp); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; transform: rotate(-4deg); }
+    /* Jakob, 2026-12-09: the stamp is grey, frame and text in the same grey (petrol frame with grey text and grey frame with petrol text were both tried the same day and dropped), and the frame is an index card with a raised tab on the left. The tab reaches 2px down over the card's top edge and covers it with the card background, so tab and card read as one outline. The grey is opaque so the overlapping edges do not darken. */
+    .group-cases .group-count::before { content: ""; position: absolute; left: -2px; top: -9px; width: 42%; height: 9px; box-sizing: border-box; border: 2px solid var(--stamp); border-bottom: 0; border-radius: 4px 4px 0 0; background: var(--surface); }
     /* Case rows (Jakob, 2026-12-07, hover of mockup 01): a dark rounded surface with shadow, gold title, the row glides 4px. */
     .group-cases .skills li { position: relative; border-radius: 0.9rem; transition: transform 250ms ease, box-shadow 250ms ease, background-color 250ms ease; }
     .group-cases .skills li:hover, .group-cases .skills li:focus-within { transform: translateX(4px); background: #2a2a2a; box-shadow: 0 8px 22px -8px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.35); }
@@ -1565,7 +1566,17 @@
           if (onOpen) onOpen();
           openIt(d);
           setTimeout(function () {
-            if (!window.__kitNav && d.getBoundingClientRect().top < 0) d.scrollIntoView();
+            if (window.__kitNav) return;
+            if (d.getBoundingClientRect().top < 0) d.scrollIntoView();
+            // Opening a group (the skill groups and Cases) scrolls down until its last row and a little space under it are on screen (Jakob, 2026-12-09). Only down, never up.
+            if (d.matches("details.group")) {
+              var rows = d.querySelectorAll("ul.skills > li");
+              var last = rows[rows.length - 1];
+              var down = last ? last.getBoundingClientRect().bottom + 24 - window.innerHeight : 0;
+              // A group taller than the screen stops with its head at the top edge, so the head never scrolls away.
+              down = Math.min(down, d.getBoundingClientRect().top);
+              if (down > 0) window.scrollBy({ top: down, behavior: still ? "auto" : "smooth" });
+            }
           }, still ? 0 : opts.duration + 30);
         });
       }
