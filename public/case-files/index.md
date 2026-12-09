@@ -10,15 +10,18 @@ I use coding agents all day, and I kept wondering which of my habits and rules a
 
 Each case ends in rules you can paste into the file your agent reads at the start of every session, the rules file, and sometimes in habits for you. Under every rule a Why line says what I counted or why I think the rule works, so you can judge whether it fits your own setup before you copy it. The chapter How the numbers were measured at the bottom of a case says how I counted, for example in [Case #005](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/), where two small models labelled 6,284 of my messages as a correction or not.
 
-## Measure it yourself
+## The ten cases
 
-For these cases a script of mine produced a number that the case quotes, and it runs on your own Claude Code session files or repositories. Each one only reads and changes nothing. The page of the case says how to start it.
-
-- [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/#run-on-your-logs): measure-tokens.mjs: requests, context size, where the usage went and a before and after check
-- [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/#run-on-your-logs): measure-session-time.mjs: agent time, your reply time and command times
-- [Case #003](https://jakobchristensen.com/case-files/finish-sessions-cleanly/#run-on-your-logs): count-loose-ends.mjs: extra worktrees, unmerged branches and commits on no remote
-- [Case #009](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/): count-wakeups.mjs and count-silent-stops.mjs: your messages typed after the agent had really stopped, and sessions that ended with open steps
-- [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/#run-on-your-logs): count-rule-file-edits.mjs: how often an agent edited your rules file, and on which days
+- [Case #001: A Study in Tokens](https://jakobchristensen.com/case-files/a-study-in-tokens/): 5 Rules + 6 Habits to reduce Agent Usage
+- [Case #002: A Scandal in Slow Motion](https://jakobchristensen.com/case-files/rules-for-faster-sessions/): 6 Rules + 3 Habits to speed up Sessions
+- [Case #003: His Last Commit](https://jakobchristensen.com/case-files/finish-sessions-cleanly/): 6 Rules + 3 Habits to finish Sessions cleanly
+- [Case #004: The Sign of the Many](https://jakobchristensen.com/case-files/keep-many-sessions-stable/): 7 Rules to keep parallel Sessions stable
+- [Case #005: The Adventure of the Empty Context](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/): Start a fresh chat before context gets long
+- [Case #006: The Adventure of the Two Consultants](https://jakobchristensen.com/case-files/choose-the-smaller-model-first/): 2 Rules + 2 Habits to pick the right model
+- [Case #007: The Adventure of the Blue Carbuncle](https://jakobchristensen.com/case-files/price-every-line-of-your-rules/): 4 Rules + 2 Habits to price your rules
+- [Case #008: A Case of Identity](https://jakobchristensen.com/case-files/run-claude-code-and-codex-side-by-side/): Run three agents with one in charge
+- [Case #009: The Adventure of Silver Blaze](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/): 4 Rules + 3 Habits against stopping early
+- [Case #010: The Adventure of the Second Stain](https://jakobchristensen.com/case-files/write-corrections-down-once/): 7 Rules + 5 Habits to write corrections once
 
 ## Rules that come back
 
@@ -38,6 +41,7 @@ Seven rules show up in more than one case. Each line names the case that sets th
 
 7. **Do not ask for a go-ahead on a routine step.** [Case #009](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/) sets the rule out and counts that 21 of the 104 stops ended on a question or an offer. [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/) has the same rule for routine steps such as a commit of your own work.
 
+
 ## Findings that contradicted my assumptions
 
 In four cases the numbers did not match what a rule, a hook or a popular claim promised. Each number below is quoted from its case, where the counting is explained.
@@ -50,15 +54,13 @@ In four cases the numbers did not match what a rule, a hook or a popular claim p
 
 4. **A stop hook settles few stops.** A stop hook blocks the agent from ending its turn while open items remain. In the week of 1 to 7 December mine blocked a stop 331 times. The agent kept working 175 times (53 %), stopped again at once 156 times and the hook did not meet the same open items again only 43 times, which is 13 % of the blocks and no proof that the work was done. [Case #009](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/) says why the hook is a safety net and not the cure.
 
-## The ten cases
 
-- [Case #001: A Study in Tokens](https://jakobchristensen.com/case-files/a-study-in-tokens/): 5 Rules + 6 Habits to reduce Agent Usage
-- [Case #002: A Scandal in Slow Motion](https://jakobchristensen.com/case-files/rules-for-faster-sessions/): 6 Rules + 3 Habits to speed up Sessions
-- [Case #003: His Last Commit](https://jakobchristensen.com/case-files/finish-sessions-cleanly/): 6 Rules + 3 Habits to finish Sessions cleanly
-- [Case #004: The Sign of the Many](https://jakobchristensen.com/case-files/keep-many-sessions-stable/): 7 Rules to keep parallel Sessions stable
-- [Case #005: The Adventure of the Empty Context](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/): Start a fresh chat before context gets long
-- [Case #006: The Adventure of the Two Consultants](https://jakobchristensen.com/case-files/choose-the-smaller-model-first/): 2 Rules + 2 Habits to pick the right model
-- [Case #007: The Adventure of the Blue Carbuncle](https://jakobchristensen.com/case-files/price-every-line-of-your-rules/): 4 Rules + 2 Habits to price your rules
-- [Case #008: A Case of Identity](https://jakobchristensen.com/case-files/run-claude-code-and-codex-side-by-side/): Run three agents with one in charge
-- [Case #009: The Adventure of Silver Blaze](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/): 4 Rules + 3 Habits against stopping early
-- [Case #010: The Adventure of the Second Stain](https://jakobchristensen.com/case-files/write-corrections-down-once/): 7 Rules + 5 Habits to write corrections once
+## Measure it yourself
+
+For these cases a script of mine produced a number that the case quotes, and it runs on your own Claude Code session files or repositories. Each one only reads and changes nothing. The page of the case says how to start it.
+
+- [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/#run-on-your-logs): measure-tokens.mjs: requests, context size, where the usage went and a before and after check
+- [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/#run-on-your-logs): measure-session-time.mjs: agent time, your reply time and command times
+- [Case #003](https://jakobchristensen.com/case-files/finish-sessions-cleanly/#run-on-your-logs): count-loose-ends.mjs: extra worktrees, unmerged branches and commits on no remote
+- [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/#run-on-your-logs): count-rule-file-edits.mjs: how often an agent edited your rules file, and on which days
+

@@ -371,14 +371,18 @@ html { scroll-behavior: smooth; }
     <p class="lede">I use coding agents all day, and I kept wondering which of my habits and rules actually help. So I measured them, and the Case Files are ten case studies from that work with Claude Code and Codex. All numbers are mine, from one person on Windows with many sessions running in parallel.</p>
     <p>Each case ends in rules you can paste into the file your agent reads at the start of every session, the <span class="term" data-term="rules-file">rules file</span>, and sometimes in habits for you. Under every rule a Why line says what I counted or why I think the rule works, so you can judge whether it fits your own setup before you copy it. The chapter How the numbers were measured at the bottom of a case says how I counted, for example in <a href="/case-files/the-adventure-of-the-empty-context/">Case #005</a>, where two small models labelled 6,284 of my messages as a correction or not.</p>
 
-    <h2>Measure it yourself</h2>
-    <p class="h2sub">For these cases a script of mine produced a number that the case quotes, and it runs on your own Claude Code session files or repositories. Each one only reads and changes nothing. The page of the case says how to start it.</p>
+    <h2>The ten cases</h2>
     <ul class="all">
-      <li><a href="/case-files/a-study-in-tokens/#run-on-your-logs">Case #001</a><span class="cs">measure-tokens.mjs: requests, context size, where the usage went and a before and after check</span></li>
-      <li><a href="/case-files/rules-for-faster-sessions/#run-on-your-logs">Case #002</a><span class="cs">measure-session-time.mjs: agent time, your reply time and command times</span></li>
-      <li><a href="/case-files/finish-sessions-cleanly/#run-on-your-logs">Case #003</a><span class="cs">count-loose-ends.mjs: extra worktrees, unmerged branches and commits on no remote</span></li>
-      <li><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a><span class="cs">count-wakeups.mjs and count-silent-stops.mjs: your messages typed after the agent had really stopped, and sessions that ended with open steps</span></li>
-      <li><a href="/case-files/write-corrections-down-once/#run-on-your-logs">Case #010</a><span class="cs">count-rule-file-edits.mjs: how often an agent edited your rules file, and on which days</span></li>
+      <li><a href="/case-files/a-study-in-tokens/">Case #001: A Study in Tokens</a><span class="cs">5 Rules + 6 Habits to reduce Agent Usage</span></li>
+      <li><a href="/case-files/rules-for-faster-sessions/">Case #002: A Scandal in Slow Motion</a><span class="cs">6 Rules + 3 Habits to speed up Sessions</span></li>
+      <li><a href="/case-files/finish-sessions-cleanly/">Case #003: His Last Commit</a><span class="cs">6 Rules + 3 Habits to finish Sessions cleanly</span></li>
+      <li><a href="/case-files/keep-many-sessions-stable/">Case #004: The Sign of the Many</a><span class="cs">7 Rules to keep parallel Sessions stable</span></li>
+      <li><a href="/case-files/the-adventure-of-the-empty-context/">Case #005: The Adventure of the Empty Context</a><span class="cs">Start a fresh chat before context gets long</span></li>
+      <li><a href="/case-files/choose-the-smaller-model-first/">Case #006: The Adventure of the Two Consultants</a><span class="cs">2 Rules + 2 Habits to pick the right model</span></li>
+      <li><a href="/case-files/price-every-line-of-your-rules/">Case #007: The Adventure of the Blue Carbuncle</a><span class="cs">4 Rules + 2 Habits to price your rules</span></li>
+      <li><a href="/case-files/run-claude-code-and-codex-side-by-side/">Case #008: A Case of Identity</a><span class="cs">Run three agents with one in charge</span></li>
+      <li><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009: The Adventure of Silver Blaze</a><span class="cs">4 Rules + 3 Habits against stopping early</span></li>
+      <li><a href="/case-files/write-corrections-down-once/">Case #010: The Adventure of the Second Stain</a><span class="cs">7 Rules + 5 Habits to write corrections once</span></li>
     </ul>
     <h2>Rules that come back</h2>
     <p class="h2sub">Seven rules show up in more than one case. Each line names the case that sets the rule out and the cases that use or mention it.</p>
@@ -452,18 +456,13 @@ html { scroll-behavior: smooth; }
       </li>
     </ul>
 
-    <h2>The ten cases</h2>
+    <h2>Measure it yourself</h2>
+    <p class="h2sub">For these cases a script of mine produced a number that the case quotes, and it runs on your own Claude Code session files or repositories. Each one only reads and changes nothing. The page of the case says how to start it.</p>
     <ul class="all">
-      <li><a href="/case-files/a-study-in-tokens/">Case #001: A Study in Tokens</a><span class="cs">5 Rules + 6 Habits to reduce Agent Usage</span></li>
-      <li><a href="/case-files/rules-for-faster-sessions/">Case #002: A Scandal in Slow Motion</a><span class="cs">6 Rules + 3 Habits to speed up Sessions</span></li>
-      <li><a href="/case-files/finish-sessions-cleanly/">Case #003: His Last Commit</a><span class="cs">6 Rules + 3 Habits to finish Sessions cleanly</span></li>
-      <li><a href="/case-files/keep-many-sessions-stable/">Case #004: The Sign of the Many</a><span class="cs">7 Rules to keep parallel Sessions stable</span></li>
-      <li><a href="/case-files/the-adventure-of-the-empty-context/">Case #005: The Adventure of the Empty Context</a><span class="cs">Start a fresh chat before context gets long</span></li>
-      <li><a href="/case-files/choose-the-smaller-model-first/">Case #006: The Adventure of the Two Consultants</a><span class="cs">2 Rules + 2 Habits to pick the right model</span></li>
-      <li><a href="/case-files/price-every-line-of-your-rules/">Case #007: The Adventure of the Blue Carbuncle</a><span class="cs">4 Rules + 2 Habits to price your rules</span></li>
-      <li><a href="/case-files/run-claude-code-and-codex-side-by-side/">Case #008: A Case of Identity</a><span class="cs">Run three agents with one in charge</span></li>
-      <li><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009: The Adventure of Silver Blaze</a><span class="cs">4 Rules + 3 Habits against stopping early</span></li>
-      <li><a href="/case-files/write-corrections-down-once/">Case #010: The Adventure of the Second Stain</a><span class="cs">7 Rules + 5 Habits to write corrections once</span></li>
+      <li><a href="/case-files/a-study-in-tokens/#run-on-your-logs">Case #001</a><span class="cs">measure-tokens.mjs: requests, context size, where the usage went and a before and after check</span></li>
+      <li><a href="/case-files/rules-for-faster-sessions/#run-on-your-logs">Case #002</a><span class="cs">measure-session-time.mjs: agent time, your reply time and command times</span></li>
+      <li><a href="/case-files/finish-sessions-cleanly/#run-on-your-logs">Case #003</a><span class="cs">count-loose-ends.mjs: extra worktrees, unmerged branches and commits on no remote</span></li>
+      <li><a href="/case-files/write-corrections-down-once/#run-on-your-logs">Case #010</a><span class="cs">count-rule-file-edits.mjs: how often an agent edited your rules file, and on which days</span></li>
     </ul>
     <p class="changelog"><span>Compiled: 2026-12-09</span><span>Updated: 2026-12-09</span></p>
   </main><!--cb:aside:start-->
