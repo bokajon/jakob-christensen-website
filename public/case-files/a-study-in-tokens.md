@@ -32,7 +32,7 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 2. **Measure layouts, don't screenshot them.** When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.
 
-   Why: A screenshot is large and stays in the conversation. Once too many pile up, Claude Code drops the oldest ones, and the next request processes the conversation anew from that point instead of reading it from the cache.
+   Why: A screenshot is large and stays in the conversation. Once too many pile up, Claude Code drops the oldest, and the next request processes the conversation anew from that point instead of reading it from the cache.
 
    The [/measure-ui](https://jakobchristensen.com/skills/measure-ui/) skill checks a page's layout with measured element sizes and positions instead of screenshots.
 
@@ -72,7 +72,7 @@ I tested this prompt in a scratch folder. The result is under Claims checked. Cl
 
 1. **Pick the model before you start.** Pick model and effort at the start of a session. A model switch mid-session loses the cache. An effort change does not on current models (see Claims checked). In Claude Code, the setting `model` sets the model it starts with and `effortLevel` sets a default effort level.
 
-   Why: The cache is the temporary copy of the context that makes re-reading cheap, until it expires (see the example at the top). A new model cannot use the old model's cache, so the whole context is written into the cache again, and a write costs more than a read. Such requests were rare in my sessions: 0.5 % of usage.
+   Why: The cache is the temporary copy of the context that makes re-reading cheap, until it expires (see the example at the top). A new model cannot use the old model's cache, so the whole context is written to the cache again, which costs more than reading it. Such requests were rare in my sessions, 0.5 % of usage.
 
 2. **One part, one session.** When a task has several separate parts, give each part its own fresh session.
 
@@ -86,7 +86,7 @@ I tested this prompt in a scratch folder. The result is under Claims checked. Cl
 
 4. **Compact while the cache is still valid.** Compact (summarise the conversation) at natural breaks while the cache is still valid, never right after a long pause. Use /rewind to drop a dead end, /clear for an empty conversation.
 
-   Why: Compacting means the agent reads the whole conversation to summarise it. That is cheap while the cache is still valid and expensive once it has expired.
+   Why: Compacting means the agent reads the whole conversation to summarise it. That is cheap while the cache is valid and expensive once it has expired.
 
 5. **Switch off unused MCP servers.** Turn off MCP servers you do not use.
 

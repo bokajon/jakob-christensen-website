@@ -44,15 +44,15 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 1. **Never end your turn while something you started is still running.** Wait for the result with short checks or with a watcher that wakes you, and report only after you have read the result.
 
-   Why: Of the 104 times I had to wake an agent that had stopped without a plan and without waiting for me, 43 were stops while it waited for a result, mostly an integration into the main branch. In the log of my stop hook, 163 of 301 stops in one week (54 %) had a background run still going. The agent had nothing that woke it, so the job sat idle for a median of 10 minutes before I noticed, and in 8 of those 43 cases for more than 30 minutes.
+   Why: Of the 104 times I woke an agent that had stopped without a plan and without waiting for me, 43 were stops while it waited for a result, mostly an integration into the main branch. My stop hook logged 163 of 301 stops in one week (54 %) with a background run still going. Nothing woke the agent, so the job sat idle for a median of 10 minutes before I noticed, in 8 of the 43 cases for over 30 minutes.
 
 2. **At the start of a job with several parts, write the parts into a checklist file and tick them off.** Finish only when every part is ticked, and read the list once more before you say you are done.
 
-   Why: In 203 of the 301 logged stops a checklist still had unticked items, and in 53 the agent's own plan had unfinished steps. I read 20 of those checklist stops picked at random: 16 named work that was really still open, and 4 carried a list that belonged to another session. A list in a file survives a long conversation, a plain intention does not, but it only helps while it belongs to the job at hand.
+   Why: In 203 of the 301 logged stops a checklist still had unticked items, and in 53 the agent's own plan had unfinished steps. Of 20 checklist stops picked at random, 16 named work that was really still open and 4 carried another session's list. A list in a file survives a long conversation and a plain intention does not, but the list helps only while it belongs to the job at hand.
 
 3. **Do the routine next step instead of offering it.** Ask only when the step is a matter of my taste, cannot be undone, or is not your work.
 
-   Why: 21 of the 104 stops ended on a question or an offer, for example whether the agent should run the next check. When the step is routine, the question only made me type a message to say yes.
+   Why: 21 of the 104 stops ended on a question or an offer, for example whether the agent should run the next check. When the step is routine, the question only makes me type a yes.
 
 4. **End with the result and name what is still open and why.** Do not stop on a report that lists parts you could still build.
 
@@ -64,17 +64,17 @@ Every line in a rules file is read on every request. The four rules above are 63
 
 1. **Mark the stops you want.** Where you want a human gate, write the rule so that the agent says in plain words that it is waiting for you, for example "say continue".
 
-   Why: 20 of my 135 wake-ups were planned stops. Without a marker I could not tell a planned gate from a stop that cost me time, so I had to read each one to sort them.
+   Why: 20 of my 135 wake-ups were planned stops. Without a marker I could not tell a planned gate from a stop that cost me time, so I had to read each one.
 
 2. **Use a stop hook as a safety net, not as the cure.** A hook that blocks the end of a turn while a checklist has open items catches the careless stops. Keep a cap on how often it may block, so that it cannot loop.
 
-   Why: Even with my hook, 301 stops with open items got through in one week, and in 43 of them the hook had already used up its blocks. In the same week it blocked a stop 331 times, and afterwards the agent kept working 175 times and stopped again at once 156 times. It was closed for good only 43 times, which is 13 % of the blocks. It catches the careless stops, but it cannot decide whether the job is really done.
+   Why: Even with my hook, 301 stops with open items got through in one week, 43 of them after the hook had used up its blocks. The hook catches the careless stops, but it cannot decide whether the job is really done.
 
    Effect measured: in the week of 1 to 7 December the hook blocked a stop 331 times, and the agent kept working 175 times (53 %), stopped again at once 156 times and was closed for good 43 times (13 %). There is no before and after for it (see How the numbers were measured).
 
 3. **Count your own wake-up messages once a week.** Count only the ones you typed after the agent had really stopped, so you can see whether a new rule helps. The script [count-wakeups.mjs](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/count-wakeups.mjs) does this for Claude Code session files: run `node count-wakeups.mjs` and it prints the count per week.
 
-   Why: Per 100 of my messages the count was 0.70 until 12 November, 2.79 from 13 to 15 November, 0.80 until the end of November and 2.08 in the first week of December. It followed how much parallel integration work I had, so I cannot say that the new rules lowered it.
+   Why: Per 100 of my messages the count was 0.70 until 12 November, 2.79 from 13 to 15 November, 0.80 until the end of November and 2.08 in the first week of December. It followed my amount of parallel integration work, so I cannot say the new rules lowered it.
 
    The wake-ups per 100 messages moved with my parallel work, so a change cannot be put down to a rule.
 
