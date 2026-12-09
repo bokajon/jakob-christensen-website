@@ -1,0 +1,41 @@
+// Every <a class="mail-copy" data-mail="..."> copies the address on click and says so for a moment.
+// Without clipboard access it opens the mail program instead. The homepage has its own copy of this.
+(function () {
+  var css = ".mail-copy{color:inherit;text-decoration:none;text-underline-offset:.2em;cursor:copy;transition:color .15s ease}" +
+    ".mail-copy:hover,.mail-copy:focus-visible{color:var(--accent);text-decoration:underline}" +
+    ".mail-copied{position:absolute;margin-left:.6em;color:var(--accent);opacity:0;transition:opacity .2s ease;pointer-events:none;white-space:nowrap}" +
+    ".mail-copied.on{opacity:1}" +
+    "@media (prefers-reduced-motion: reduce){.mail-copy,.mail-copied{transition:none}}";
+  var st = document.createElement("style");
+  st.textContent = css;
+  document.head.appendChild(st);
+
+  function bind(a) {
+    var note = document.createElement("span"), timer;
+    note.className = "mail-copied";
+    note.setAttribute("role", "status");
+    note.setAttribute("aria-live", "polite");
+    a.insertAdjacentElement("afterend", note);
+    function done() {
+      note.textContent = "Email copied";
+      note.classList.add("on");
+      clearTimeout(timer);
+      timer = setTimeout(function () { note.classList.remove("on"); }, 1800);
+    }
+    function openMail() { location.href = a.href; }
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(a.dataset.mail).then(done, openMail); return; }
+      var ta = document.createElement("textarea"), ok = false;
+      ta.value = a.dataset.mail;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { ok = document.execCommand("copy"); } catch (err) {}
+      ta.remove();
+      if (ok) done(); else openMail();
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("a.mail-copy[data-mail]"), bind);
+})();

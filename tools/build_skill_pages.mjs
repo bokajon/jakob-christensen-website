@@ -180,7 +180,7 @@ ${skills.filter((o) => o.name !== s.name && !o.off).map((o) => `      <li><a hre
     </ul>
     </nav>
   </main>
-  <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a> &middot; <a href="/legal/">Imprint &amp; Privacy</a></footer>
+  <footer>&copy; 2026 <a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> &middot; <a href="/">jakobchristensen.com</a> &middot; <a href="/legal/">Imprint &amp; Privacy</a></footer>
   </div></div>
 ${pageText(s).some((l) => l.includes('class="term"')) ? '  <script src="/case-files/terms.js" defer></script>\n' : ""}  <script>
   (function () {
@@ -217,6 +217,7 @@ ${pageText(s).some((l) => l.includes('class="term"')) ? '  <script src="/case-fi
     });
   })();
   </script>
+<script src="/mail-copy.js" defer></script>
 </body>
 </html>
 `;
