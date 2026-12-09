@@ -247,7 +247,7 @@ out(
 // llms.txt
 out(
   path.join(pub, "llms.txt"),
-  `# Jakob Christensen\n\n> Tools, toys and tinkering: free skills for coding agents, case studies and other small tools.\n\n## Agent skills\n\n` +
+  `# Jakob Christensen\n\n> Tools, toys and tinkering: free skills for coding agents, case studies and other tools and projects.\n\n## Agent skills\n\n` +
     skills.filter((s) => !s.off).map((s) => `- [/${s.name}](${ORIGIN}/skills/${s.name}/)${s.wip ? " (WIP)" : ""}: ${s.sum}`).join("\n") +
     `\n\n## Cases\n\n- [Case Files overview](${ORIGIN}/case-files/): all cases, the rules that come back across them and the findings that contradicted my assumptions\n` +
     CASES.map((c) => `- [Case #${c.no}: ${c.title}](${ORIGIN}/case-files/${c.slug}/): ${c.sum}`).join("\n") +
