@@ -34,7 +34,7 @@ const git = (repo, ...a) => {
   }
 }
 const lines = (s) => (s ? s.split('\n').map((l) => l.trim()).filter(Boolean) : [])
-const isRepo = (d) => fs.existsSync(path.join(d, '.git'))
+const isRepo = (d) => { try { return fs.statSync(path.join(d, '.git')).isDirectory() } catch { return false } }
 const expand = (p) => path.resolve(p.startsWith('~') ? path.join(os.homedir(), p.slice(1)) : p)
 
 const repos = []

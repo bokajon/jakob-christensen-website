@@ -22,7 +22,7 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Case Files","headline":"Case Files","description":"Ten case studies from my work with Claude Code and Codex, the rules that come back across them and the findings that went against what I expected.","datePublished":"2026-12-08","dateModified":"2026-12-08","url":"https://jakobchristensen.com/case-files/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Case Files","headline":"Case Files","description":"Ten case studies from my work with Claude Code and Codex, the rules that come back across them and the findings that went against what I expected.","datePublished":"2026-12-09","dateModified":"2026-12-09","url":"https://jakobchristensen.com/case-files/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --soft:#d3cfca; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --learn:#a3b360; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     * { box-sizing: border-box; }
@@ -60,7 +60,7 @@
     .formula { margin: 1.25rem 0 1.5rem; padding: 1rem 1.1rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: .6rem; background: var(--surface); font-size: clamp(1.15rem, 4.5vw, 1.45rem); line-height: 1.35; color: var(--fg); font-weight: 600; }
     .formula small { display: block; margin-top: .4rem; font-size: .875rem; font-weight: 400; color: var(--muted); }
     .formula .label { display: block; margin-bottom: .35rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-    @media (min-width: 52rem) { .formula { white-space: nowrap; } } /* desktop: main sentence on one line (Jakob, 2026-12-01); the side sentence may take two lines (Jakob, 2026-12-08) */
+    @media (min-width: 52rem) { .formula { white-space: nowrap; } } /* desktop: main sentence on one line (Jakob, 2026-12-01); the side sentence may take two lines (Jakob, 2026-12-09) */
 
     /* Lead picture and number tiles */
     .figbox { margin: 1.5rem 0 0; padding: 1.1rem 1.2rem 1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
@@ -365,7 +365,7 @@ html { scroll-behavior: smooth; }
   <main class="page-card">
     <p class="crumb"><span><a href="/">Jakob Christensen</a> / Case Files<span class="casenav" aria-label="Cases"><a href="/case-files/a-study-in-tokens/" title="Case #001: A Study in Tokens">#001</a><a href="/case-files/rules-for-faster-sessions/" title="Case #002: A Scandal in Slow Motion">#002</a><a href="/case-files/finish-sessions-cleanly/" title="Case #003: His Last Commit">#003</a><a href="/case-files/keep-many-sessions-stable/" title="Case #004: The Sign of the Many">#004</a><a href="/case-files/the-adventure-of-the-empty-context/" title="Case #005: The Adventure of the Empty Context">#005</a><a href="/case-files/choose-the-smaller-model-first/" title="Case #006: The Adventure of the Two Consultants">#006</a><a href="/case-files/run-claude-code-and-codex-side-by-side/" title="Case #008: A Case of Identity">#008</a><a href="/case-files/keep-an-agent-from-stopping-too-early/" title="Case #009: The Adventure of Silver Blaze">#009</a><a href="/case-files/write-corrections-down-once/" title="Case #010: The Adventure of the Second Stain">#010</a></span></span></p>
     <h1>Case Files</h1>
-    <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-12-08">2026-12-08</time><span class="sep" aria-hidden="true">·</span><span class="term" data-term="my-setup">One person, Windows 10</span></p>
+    <p class="byline">Jakob Christensen<span class="sep" aria-hidden="true">·</span><time datetime="2026-12-09">2026-12-09</time><span class="sep" aria-hidden="true">·</span><span class="term" data-term="my-setup">One person, Windows 10</span></p>
     <p class="stamp">Compiled on 8 December 2026 from the ten cases below</p>
 
     <p class="lede">I use coding agents all day, and I kept wondering which of my habits and rules actually help. So I measured them, and the Case Files are ten case studies from that work with Claude Code and Codex. All numbers are mine, from one person on Windows with many sessions running in parallel.</p>
@@ -386,13 +386,13 @@ html { scroll-behavior: smooth; }
       <li id="recurring-1">
         <div class="what">
           <h3 class="t">Test only what changed before a commit</h3>
-          <p class="r"><a href="/case-files/rules-for-faster-sessions/">Case #002</a> sets the rule out. <a href="/case-files/keep-many-sessions-stable/">Case #004</a> repeats it because full test runs on every commit stack up when several sessions commit at the same time, and <a href="/case-files/a-study-in-tokens/">Case #001</a> mentions it because everything the agent reads is sent again with every later request.</p>
+          <p class="r"><a href="/case-files/rules-for-faster-sessions/">Case #002</a> sets the rule out. <a href="/case-files/keep-many-sessions-stable/">Case #004</a> points to it because full test runs on every commit stack up when several sessions commit at the same time, and <a href="/case-files/a-study-in-tokens/">Case #001</a> mentions it because everything the agent reads is sent again with every later request.</p>
         </div>
       </li>
       <li id="recurring-2">
         <div class="what">
           <h3 class="t">Run long commands in the background</h3>
-          <p class="r"><a href="/case-files/rules-for-faster-sessions/">Case #002</a> sets the rule out. <a href="/case-files/a-study-in-tokens/">Case #001</a> shows a second reason, because each time the agent checks whether a command is done, it sends a new request that carries the whole conversation. <a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a> adds the other half: the agent must not end its turn while a job it started is still running.</p>
+          <p class="r"><a href="/case-files/rules-for-faster-sessions/">Case #002</a> sets the rule out. <a href="/case-files/a-study-in-tokens/">Case #001</a> shows a second reason, because each time the agent checks whether a command is done, it sends a new request that carries the whole conversation. <a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a> adds the other half: the agent may wait only for what will wake it up, and must check everything else itself.</p>
         </div>
       </li>
       <li id="recurring-3">
@@ -410,7 +410,7 @@ html { scroll-behavior: smooth; }
       <li id="recurring-5">
         <div class="what">
           <h3 class="t">Give each parallel session its own worktree</h3>
-          <p class="r"><a href="/case-files/a-study-in-tokens/">Case #001</a> sets the rule out, and <a href="/case-files/run-claude-code-and-codex-side-by-side/">Case #008</a> applies it to Claude Code and Codex side by side with a branch prefix per agent. Three more cases cover what a <span class="term" data-term="worktree">worktree</span> needs afterwards: <a href="/case-files/rules-for-faster-sessions/">Case #002</a> links node_modules into a new one, <a href="/case-files/finish-sessions-cleanly/">Case #003</a> checks the branch before one is removed, and <a href="/case-files/keep-many-sessions-stable/">Case #004</a> gives each dev server its own fixed port.</p>
+          <p class="r"><a href="/case-files/a-study-in-tokens/">Case #001</a> sets the rule out, and <a href="/case-files/run-claude-code-and-codex-side-by-side/">Case #008</a> applies it to Claude Code, Codex and Antigravity side by side with a branch prefix per agent. Three more cases cover what a <span class="term" data-term="worktree">worktree</span> needs afterwards: <a href="/case-files/rules-for-faster-sessions/">Case #002</a> links node_modules into a new one, <a href="/case-files/finish-sessions-cleanly/">Case #003</a> checks the branch before one is removed, and <a href="/case-files/keep-many-sessions-stable/">Case #004</a> gives each dev server its own fixed port.</p>
         </div>
       </li>
       <li id="recurring-6">
@@ -432,13 +432,13 @@ html { scroll-behavior: smooth; }
     <ul class="finds">
       <li>
         <b>14.0 % to 18.3 %</b>
-        <h3>Quality does not break at 150k tokens</h3>
-        <p>One blog reports a sharp drop in quality at about 150k tokens of context. In my messages the share that corrected the agent rises gradually instead: 14.0 % below 110k, 16.3 % at 130-150k and 18.3 % above 150k, and it does not jump at 150k. <a href="/case-files/the-adventure-of-the-empty-context/">Case #005</a> has the full count.</p>
+        <h3>Quality does not clearly break at 150k tokens</h3>
+        <p>One blog reports a sharp drop in quality at about 150k tokens of context. In my messages the share that corrected the agent is flat up to about 130k and then climbs: 14.0 % below 110k, 16.3 % at 130-150k and 18.3 % above 150k. The bands are too wide to tell a sharp step at 150k from a steady slope, and above 200k the rate is 17.6 %. <a href="/case-files/the-adventure-of-the-empty-context/">Case #005</a> has the full count.</p>
       </li>
       <li>
         <b>17 % to 31 %</b>
         <h3>Most of my own rules showed no measurable effect</h3>
-        <p>I switched on the handoff rule to keep contexts short, and the share of requests with a context above 150k went from 17 % in the week before to 31 % in the week after, the opposite of the intent. Of the rules I compared, only the one on waiting in the background moved the way it intends. Usage per session and per request showed no difference in six of eight comparisons. <a href="/case-files/a-study-in-tokens/">Case #001</a> shows the comparison.</p>
+        <p>I switched on the handoff rule to keep contexts short, and the share of requests with a context above 150k went from 17 % in the week before to 31 % in the week after, the opposite of the intent. Of the rules I compared, only the one on waiting in the background moved the way it intends, and only with my throwaway test folders left out. Usage per session and per request showed a difference in just one of eight comparisons. <a href="/case-files/a-study-in-tokens/">Case #001</a> shows the comparison.</p>
       </li>
       <li>
         <b>11,316 against 8,222</b>
@@ -447,25 +447,25 @@ html { scroll-behavior: smooth; }
       </li>
       <li>
         <b>13 %</b>
-        <h3>A stop hook closes few stops for good</h3>
-        <p>A <span class="term" data-term="stop-hook">stop hook</span> blocks the agent from ending its turn while open items remain. In the week of 1 to 7 December mine blocked a stop 331 times. The agent kept working 175 times (53 %), stopped again at once 156 times and was closed for good only 43 times, which is 13 % of the blocks. <a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a> says why the hook is a safety net and not the cure.</p>
+        <h3>A stop hook settles few stops</h3>
+        <p>A <span class="term" data-term="stop-hook">stop hook</span> blocks the agent from ending its turn while open items remain. In the week of 1 to 7 December mine blocked a stop 331 times. The agent kept working 175 times (53 %), stopped again at once 156 times and the hook did not meet the same open items again only 43 times, which is 13 % of the blocks and no proof that the work was done. <a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a> says why the hook is a safety net and not the cure.</p>
       </li>
     </ul>
 
     <h2>The ten cases</h2>
     <ul class="all">
       <li><a href="/case-files/a-study-in-tokens/">Case #001: A Study in Tokens</a><span class="cs">5 Rules + 6 Habits to reduce Agent Usage</span></li>
-      <li><a href="/case-files/rules-for-faster-sessions/">Case #002: A Scandal in Slow Motion</a><span class="cs">6 Rules + 3 Habits to speed up Agent Sessions</span></li>
-      <li><a href="/case-files/finish-sessions-cleanly/">Case #003: His Last Commit</a><span class="cs">6 Rules + 3 Habits to finish Agent Sessions cleanly</span></li>
-      <li><a href="/case-files/keep-many-sessions-stable/">Case #004: The Sign of the Many</a><span class="cs">7 Rules to keep parallel Agent Sessions stable</span></li>
-      <li><a href="/case-files/the-adventure-of-the-empty-context/">Case #005: The Adventure of the Empty Context</a><span class="cs">2 Rules to hand off to a fresh chat before the context gets long</span></li>
-      <li><a href="/case-files/choose-the-smaller-model-first/">Case #006: The Adventure of the Two Consultants</a><span class="cs">2 Rules + 2 Habits to choose between the bigger and the smaller model</span></li>
-      <li><a href="/case-files/price-every-line-of-your-rules/">Case #007: The Adventure of the Blue Carbuncle</a><span class="cs">4 Rules + 2 Habits to price every line of your rules and hooks</span></li>
-      <li><a href="/case-files/run-claude-code-and-codex-side-by-side/">Case #008: A Case of Identity</a><span class="cs">3 Rules + 4 Habits to run three coding agents with one in charge</span></li>
-      <li><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009: The Adventure of Silver Blaze</a><span class="cs">4 Rules + 3 Habits to keep an agent from stopping too early</span></li>
-      <li><a href="/case-files/write-corrections-down-once/">Case #010: The Adventure of the Second Stain</a><span class="cs">7 Rules + 5 Habits to write each correction down once and keep your rules file short</span></li>
+      <li><a href="/case-files/rules-for-faster-sessions/">Case #002: A Scandal in Slow Motion</a><span class="cs">6 Rules + 3 Habits to speed up Sessions</span></li>
+      <li><a href="/case-files/finish-sessions-cleanly/">Case #003: His Last Commit</a><span class="cs">6 Rules + 3 Habits to finish Sessions cleanly</span></li>
+      <li><a href="/case-files/keep-many-sessions-stable/">Case #004: The Sign of the Many</a><span class="cs">7 Rules to keep parallel Sessions stable</span></li>
+      <li><a href="/case-files/the-adventure-of-the-empty-context/">Case #005: The Adventure of the Empty Context</a><span class="cs">Start a fresh chat before context gets long</span></li>
+      <li><a href="/case-files/choose-the-smaller-model-first/">Case #006: The Adventure of the Two Consultants</a><span class="cs">2 Rules + 2 Habits to pick the right model</span></li>
+      <li><a href="/case-files/price-every-line-of-your-rules/">Case #007: The Adventure of the Blue Carbuncle</a><span class="cs">4 Rules + 2 Habits to price your rules</span></li>
+      <li><a href="/case-files/run-claude-code-and-codex-side-by-side/">Case #008: A Case of Identity</a><span class="cs">Run three agents with one in charge</span></li>
+      <li><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009: The Adventure of Silver Blaze</a><span class="cs">4 Rules + 3 Habits against stopping early</span></li>
+      <li><a href="/case-files/write-corrections-down-once/">Case #010: The Adventure of the Second Stain</a><span class="cs">7 Rules + 5 Habits to write corrections once</span></li>
     </ul>
-    <p class="changelog"><span>Compiled: 2026-12-08</span><span>Updated: 2026-12-08</span></p>
+    <p class="changelog"><span>Compiled: 2026-12-09</span><span>Updated: 2026-12-09</span></p>
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">
         <section class="side-sec" aria-labelledby="sh-kits">

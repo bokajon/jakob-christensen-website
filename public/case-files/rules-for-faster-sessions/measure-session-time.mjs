@@ -5,11 +5,13 @@
 // Needs Node 18 or later. No dependencies. Reads <projects folder>/*/*.jsonl (default: the
 // .claude/projects folder in your home folder) and changes nothing. Dates are days in UTC, both included. Without --from and --to every day found counts.
 // Without --cmd it times: npm run check, vitest related, npm run lint, npm ci, npm test, npm run build.
-// A call that matches several patterns counts once, under the first one given.
+// A call that matches several patterns counts once, under the first one given, so the order of the --cmd options changes the counts.
+// Sessions: "with files in the window" counts every session file with an entry in the window, "with a message of yours" only those where you typed something.
 //
 // Definitions (the same as in the case):
-//   - Agent time: from a message you typed to the agent's last reply before your next message.
-//   - Reply time: from that last reply to your next message.
+//   - Agent time: from a message you typed to the agent's last reply before your next message,
+//     or, for the last message of a session, to the agent's last reply in it.
+//   - Reply time: from that last reply to your next message. The last turn of a session has none.
 //   - Gaps of 30 minutes or more count for neither (otherwise nights would count as waiting).
 //   - Only main conversations are read, not the helper agents in subagents folders.
 //   - Command time runs from the call to its result, so it includes any wait for a permission prompt.
@@ -65,12 +67,14 @@ const work = []
 const wait = []
 const byCmd = new Map(classes.map(([p]) => [p, []]))
 let sessions = 0
+let sessionsWithMessage = 0
 
 for (const file of files) {
   let last_real = null
   let last_asst = null
   const pend = new Map()
   let any = false
+  let hadMessage = false
   const rl = readline.createInterface({ input: fs.createReadStream(file, { encoding: 'utf8' }), crlfDelay: Infinity })
   for await (const line of rl) {
     if (!line) continue
@@ -102,6 +106,7 @@ for (const file of files) {
         work.push(last_asst - last_real)
         wait.push(t - last_asst)
       }
+      hadMessage = true
       last_real = t
       last_asst = null
     } else if (e.type === 'assistant') {
@@ -120,7 +125,10 @@ for (const file of files) {
       }
     }
   }
+  // The last turn of a session has no next message of yours, so it has agent time but no reply time.
+  if (last_real !== null && last_asst !== null && last_asst >= last_real) work.push(last_asst - last_real)
   if (any) sessions++
+  if (hadMessage) sessionsWithMessage++
 }
 
 const w = work.filter((x) => x < 1800)
@@ -128,7 +136,7 @@ const r = wait.filter((x) => x < 1800)
 const row = (label, v) => v.length
   ? console.log(`${label}: ${v.length} counted, median ${median(v).toFixed(1)} s, 90th percentile ${p90(v).toFixed(1)} s, total ${(sum(v) / 3600).toFixed(1)} h`)
   : console.log(`${label}: none found`)
-console.log(`Sessions with messages in the window: ${sessions}`)
+console.log(`Sessions with files in the window: ${sessions}, of them with a message of yours: ${sessionsWithMessage}`)
 row('Agent time per back-and-forth', w)
 row('Your reply time per back-and-forth', r)
 if (w.length && r.length) console.log(`Share of agent time in agent time plus reply time: ${Math.round((100 * sum(w)) / (sum(w) + sum(r)))} %`)

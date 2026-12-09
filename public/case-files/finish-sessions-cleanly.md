@@ -2,11 +2,11 @@
 
 Jakob Christensen · 2026-11-29
 
-My setup: one person on Windows 10, working alone, with changes going straight onto the main branch without a review.
+My setup: one person on Windows 10, working alone, with no review by anyone else before work is merged.
 
 Measured on 7 December 2026, over the sessions of October and November, in Claude Code.
 
-An agent once told me its work was merged when it was not, and then I found more loose ends in my repositories. These 6 rules and 3 habits make your agent finish everything before it says it is done.
+Agents say "done" while work is still unmerged, unpushed or waiting: in my repositories I counted 68 branches not merged into main. These 6 rules and 3 habits are meant to make your agent finish everything before it says it is done. I did not measure whether they work.
 
 **Relevant skills:** [/strays](https://jakobchristensen.com/skills/strays/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/stamped](https://jakobchristensen.com/skills/stamped/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/lanes](https://jakobchristensen.com/skills/lanes/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/), [/attic](https://jakobchristensen.com/skills/attic/)
 
@@ -14,7 +14,7 @@ Archiving a chat does not mean its work has landed.
 
 I learned this from an agent that told me its work was merged and then deleted its work folder. The check was still running, and the commit it had reported did not exist. The branch was still there, so nothing was lost. After that I counted what else was lying around in my repositories.
 
-By landed I mean merged into the project's default branch (usually main), the branch that everything else builds on. If your team reviews pull requests, the agent can finish its part while the work still waits for approval. Until then the work sits on a side branch, and closing the chat is the easiest way to forget it. The rules below make an agent finish all of it before it says "done". The habits after them are the part only you can do.
+By landed I mean merged into the project's default branch (usually main), the branch that everything else builds on. If your team reviews pull requests, the agent can finish its part while the work still waits for approval. Until then the work sits on a side branch, and closing the chat is the easiest way to forget it. The rules below are meant to make an agent finish all of it before it says "done". The habits after them are the part only you can do.
 
 Rule of thumb: **Done means committed, merged, pushed and nothing waiting.** An agent that says "done" after the first one leaves the rest for you to find later.
 
@@ -28,7 +28,7 @@ You can ask your agent each of them in plain words. I don't ask any more: I type
 
 **3. Pushed?** Pushing sends your commits to the remote, the copy on a server such as GitHub. Until then they exist on your computer only. Ask: "Is anything saved only on my computer?" I use [/strays](https://jakobchristensen.com/skills/strays/) to find commits I never pushed and to push them after my OK.
 
-**4. Nothing waiting?** No open question, no command still running in the background, no folder left behind. Ask: "Are you still waiting for me or for a running job?" In a list of chats, one that waits for your answer looks just like one that is finished. Or use the [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) skill: it checks whether the whole task is finished before you close the chat. Once the task is settled, I remove worktrees I no longer need and archive finished chats.
+**4. Nothing waiting?** No open question, no command still running in the background, no folder left behind. Ask: "Are you still waiting for me or for a running job?" In a list of chats, one that waits for your answer looks just like one that is finished. Or use the [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) skill: it checks whether the whole task is finished before you close the chat. Once the task is settled, I remove merged worktrees and branches with [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/) and archive finished chats with [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/), or with [/attic](https://jakobchristensen.com/skills/attic/) for the chats that carry a ✓. If a chat has grown too long to continue in, [/fresh](https://jakobchristensen.com/skills/fresh/) hands the work to a new one.
 
 **What I found in my repositories**
 
@@ -41,6 +41,8 @@ When I counted my 14 repositories on 7 December, this was still open:
 Much of it has been open for more than a week: 55 of the 68 branches, 11 of the 21 work folders with uncommitted changes and 26 of the 45 commits without a copy on a remote. Not all of this was forgotten. Some of it was work in progress, some was on purpose. But a list of branches does not tell you which is which, and that is why the agent should finish its part before it says done.
 
 When I opened the 11 work folders whose uncommitted changes were older than a week, only one held real work: a change to a game project's speed tests that looks finished, spread over four files and never committed. Five held the same generated copy of a settings file, two held Python cache files, one an 82 MB test build, one a leftover line in a preview config, and one a two-line menu change on a branch that never reached main. In the list, all eleven looked the same.
+
+The closest I have to a check of the main rule comes from my own sessions in October and November. 349 of them ended with my closing word ("Done." or "Fertig.", the German word for it) and had created a branch. For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I cannot tell. That counts what happened without the rules. It is not a test of them, and the 11 may include branches that were merged by squash (see Method and limitations).
 
 ## Check your own setup
 
@@ -64,7 +66,7 @@ It prints one line per repository and the totals. Because it never fetches, it m
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
-These rules are written for your agent, not for you, which is why they read like orders. Paste them into the file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. You can also download them.
+These rules are written for your agent, not for you, which is why they read like orders. Paste them into the file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex. By default Claude Code reads AGENTS.md only when there is no CLAUDE.md. In Claude Code, the setting "Project instructions" in `/config` makes it read both files (from version 2.1.277). You can also download the rules. Anthropic's best-practices page says a rule with no exceptions belongs in a hook, a script Claude Code runs itself, because a line in a rules file is only a request that the agent can miss.
 
 1. **Merge before you say done.** Commit your own finished work and, where the project's workflow and the user allow it, merge it into the default branch before you report a session as done. Then push it if a remote exists, otherwise say that it stays local. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.
 
@@ -80,7 +82,7 @@ These rules are written for your agent, not for you, which is why they read like
 
 4. **Close with a report that can be checked.** End with a short report that can be checked: what is not pushed, what is not deployed (not live yet), and for each finished step the check or command you ran and what it showed, one line each. Leave out secrets.
 
-   Why: With a report like that you see what is left without scrolling through the whole chat, and you can rerun any command to check what the agent claims.
+   Why: With a report like that you see what is left without scrolling through the whole chat, and you can rerun any command to check what the agent claims. Simon Willison makes the same point (see Sources): the job is to deliver code you have proven to work.
 
 5. **Name your open branches in the handoff note.** A handoff note names the open branches of this task and what each is missing from the default branch.
 
@@ -92,7 +94,7 @@ These rules are written for your agent, not for you, which is why they read like
 
 ## What these rules cost
 
-Your agent reads its rules file at the start of every session, so every line in it costs space each time. These six rules come to about 550 tokens (the units a model reads). That is small, but [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:
+Your agent reads its rules file at the start of every session, so every line in it costs space each time. These six rules come to about 560 tokens (the units a model reads). That is small, but [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:
 
 ```
 Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me three things: which of these rules I already have in other words, which of them contradict a rule of mine, and which are missing from my file. Change nothing.
@@ -112,20 +114,20 @@ I tested this prompt in a practice repository. The result is under Claims checke
 
    Why: A commit that was never pushed or backed up can be lost if your machine fails.
 
-3. **Let a hook catch a false "done".** In Claude Code, ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs. In other agents, ask whether they offer a similar hook.
+3. **Let a hook catch a false "done".** In Claude Code, ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs. In other agents, ask whether they offer a similar hook. Without a script, you can type `/goal` with a condition such as "everything is committed, merged and pushed": after each answer a model checks the condition and sends the agent back to work until it holds. It applies to the current session only.
 
    Why: A Stop hook is a small script Claude Code runs when the agent finishes responding normally. "Why a hook" further down lists what to watch out for when you set one up. A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time.
 
 ## How long the safety nets hold
 
-If a branch is deleted or a chat closed too early, a few things can still bring the work back. Here is what each safeguard can recover and where it stops helping. I checked these against the Claude Code and git documentation on 2026-12-06. The times are defaults, yours may differ.
+If a branch is deleted or a chat closed too early, a few things can still bring the work back. Here is what each safeguard can recover and where it stops helping. I checked these against the Claude Code and git documentation on 2026-12-06, and the work folder row and the hook advice again on 2026-12-09. The times are defaults, yours may differ.
 
 | Safety net | Holds for | What it does not catch |
 | --- | --- | --- |
 | Git's log of recent moves (the reflog) | 30 days by default for commits that no branch points to anymore, counted from the move that left them behind. Git removes the entry when it tidies up (`git gc`) after that. | It lives on this computer only, so it does not help if the disk is lost. |
 | The chat itself (its transcript) | 30 days by default (setting `cleanupPeriodDays`) | After that the old chat disappears from `/resume` and its record of what the agent did is deleted. Chats started in Claude Desktop are kept at any age by default. |
 | Undo in Claude Code (`/rewind`) | The 100 most recent checkpoints, swept after about 30 days like the transcript | A file that only a shell command changed is not tracked. The docs themselves point to git for that. |
-| A work folder Claude Code removes for you | Until the session ends | Files git ignores, such as `.env`, do not count as work, so they are deleted with the folder. |
+| A work folder Claude Code made for you | A clean one is removed when the session ends, without a question (a named session asks first). One that holds work stays until you confirm. Work folders made for subagents or background sessions are swept after `cleanupPeriodDays` (30 days by default), unless they still hold work. | Files git ignores, such as `.env`, do not count as work, so they are deleted with the folder. If you answer "remove", the folder and its branch go with the work in them. A session run with `-p` has no exit question, so its work folder stays. |
 | Git's safe delete (`git branch -d`) | At the moment you delete | If the branch has an upstream branch, `git branch -d` compares it with that upstream, not with main. Without an upstream it compares it with HEAD. Either way a branch can pass while main still lacks its work. |
 
 ## Claims checked
@@ -142,11 +144,13 @@ I tried it in a practice repository whose rules file said "never merge anything 
 
 A line in CLAUDE.md is a request: Claude Code's docs say there is no guarantee it is followed. A `Stop` hook is a script Claude Code runs every time the agent finishes responding. If it exits with code 2, the agent gets the script's message and keeps working.
 
-Three things to get right when your agent sets it up:
+Five things to get right when your agent sets it up:
 
 - The hook runs after every answer, not only at the end of a session. So let it check only when the last message ends with your closing word, for example "Done." as its own paragraph (the hook gets the message as `last_assistant_message`). Otherwise every question to you gets blocked too.
 - Let it pass when `stop_hook_active` is true. Claude Code sets this field when the agent is already continuing because of an earlier block. Otherwise the hook can loop.
 - Each block sends the agent into another round of work, which costs at least one more model call. A `SessionEnd` hook cannot block at all.
+- Claude Code ends the loop itself: after a hook has sent the agent back 8 times in a row, it ends the turn anyway. The count starts again each time the agent calls a tool. The environment variable `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` raises the limit.
+- The hook also receives `background_tasks`, the jobs still running in the background, and `session_crons`, the wake-ups scheduled in this session. If either list has an entry, the session is waiting, not done, so a hook that looks for open work can read them instead of guessing.
 
 ## How the numbers were measured
 
@@ -154,7 +158,6 @@ Three things to get right when your agent sets it up:
 
 - On 2026-12-07 my 14 repositories held 146 extra worktrees, 68 local branches not in the default branch, and 45 commits on no remote (in 3 of the 9 repositories with a remote). On 2026-12-01 the same counts were 132, 61 and 112. 1,050 of 2,659 main sessions in October and November ended with my closing word, "Fertig." (German for "Done.") or "Done.". 349 of them created a branch. For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I still cannot tell.
 - Most open items are older than a week: 55 of the 68 branches, 11 of the 21 worktrees with uncommitted changes and 26 of the 45 commits on no remote. No branch is older than 30 days, but 22 of the commits on no remote are.
-- The numbers under each rule show the problem, not whether the rule fixed it.
 
 ### Measurements
 
@@ -219,11 +222,11 @@ The counts are a snapshot of 2026-12-07, taken read-only. The 2026-12-01 counts 
 - A `git branch -D` forces the deletion. I counted it as "not merged" only when I found no trace of a merge, and a squash merge can leave no such trace. So the 11 sessions with a branch not merged may include branches that were merged by squash. 12 branches had traces of both kinds and I counted them as merged.
 - Only my work was measured: one person, one machine, my own repositories.
 - I did not measure how much any rule helps. The rules come from experience.
-- The token count of the rules (about 300) is estimated as the number of characters divided by four, not a measurement.
+- The token count of the rules (about 560) is estimated as the characters of the downloaded rules text divided by four (2,242 characters), not a measurement.
 
 ### Changes to this page
 
-What changed on 2026-12-07: I counted the open branches, worktrees and unpushed commits again and show the 2026-12-01 counts next to them. I also opened the 11 work folders with uncommitted changes older than a week and describe under Example what they held. Each open item now has an age. For the sessions that created a branch I looked up the branches that no longer exist in merge commits, commit hashes, delete commands and merge logs, so only 43 of 349 sessions are left as "cannot tell". Rule texts are unchanged. Before that: added a self-check prompt, a tag on each rule, a note on what the rules cost with a prompt to compare them with your own file, and a table of how long the safety nets hold.
+What changed on 2026-12-09: the page now says in the text that 11 of 349 sessions that said done left a branch unmerged, and that the rules are meant to make agents finish, not shown to. The token count of the rules is 560, as the downloaded text gives it. The hook advice now names the limit of 8 blocks in a row and the lists of background jobs the hook receives, and mentions /goal. The table row on work folders is complete. Rule texts are unchanged. Before that, on 2026-12-07: I counted the open branches, worktrees and unpushed commits again and show the 2026-12-01 counts next to them. I also opened the 11 work folders with uncommitted changes older than a week and describe what they held under What I found in my repositories. Each open item now has an age. For the sessions that created a branch I looked up the branches that no longer exist in merge commits, commit hashes, delete commands and merge logs, so only 43 of 349 sessions are left as "cannot tell". Before that: added a self-check prompt, a note on what the rules cost with a prompt to compare them with your own file, and a table of how long the safety nets hold.
 
 ## Sources
 
