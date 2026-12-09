@@ -295,6 +295,8 @@
     .group-cases .case-link h4 { transition: color 0.15s; }
     .group-cases .case-link:hover h4, .group-cases .case-link:focus-visible h4 { color: var(--accent); }
     .group-cases .case-link .skill-sum { margin-left: 0; }
+    .group-cases .cases-intro { margin-bottom: 1.475rem; } /* same gap below the intro line as between two cases (head padding-bottom + li gap) */
+    @media (min-width: 40rem) { .group-cases .cases-intro { margin-bottom: 1.6rem; } }
     .case-link .skill-sum b { color: var(--cases-hue, #a7b95a); font-weight: 400; }
     /* Cases head (Jakob, 2026-12-07: lively folder icon + stamp counter): on hover the icon tilts, the folder flap folds forward and a sheet slides out; the counter is a slightly turned frame stamp in the ice blue of the Case Files (--learn #a7b95a, Jakob 2026-12-07) that straightens a little. */
     .group-cases .f-front { fill: var(--surface); transform-origin: 3px 19.5px; transition: transform 300ms ease; }
