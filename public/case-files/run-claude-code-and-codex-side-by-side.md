@@ -39,7 +39,7 @@ These are the differences I measured in my own folders. They are not a ranking.
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
-Claude Code reads CLAUDE.md, and Codex and Antigravity read AGENTS.md at the start of every session. Paste the rules into the file your agent reads.
+Claude Code reads CLAUDE.md, Codex reads AGENTS.md, and Antigravity reads AGENTS.md or GEMINI.md at the start of every session. Paste the rules into the file your agent reads.
 
 1. **Work in your own worktree on a branch with your own prefix.** Never work in the main checkout. Create a worktree for your task and a branch whose name starts with your own prefix, for example claude/<topic> or codex/<topic>, and never touch a branch with another agent's prefix. When one agent starts another, the starter first brings the helper's worktree up to date with master and afterwards commits the helper's result itself.
 
