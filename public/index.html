@@ -261,13 +261,13 @@
     .skills h4 .wip { font-family: var(--f-body, inherit); font-weight: 400; font-size: 0.9rem; color: var(--muted); /* WIP note right after the skill name (Jakob, 2026-12-07) */ }
     .skill-sum { flex-basis: 100%; margin-left: 0; font-size: 0.9rem; line-height: 1.45; color: var(--muted); }
     @media (min-width: 40rem) {
-      .skill-head { display: grid; grid-template-columns: 11.75rem 5.5rem minmax(0, 1fr); gap: 0; align-items: baseline; padding-block: 0.675rem; }
+      .skill-head { display: grid; grid-template-columns: 12.25rem 5.5rem minmax(0, 1fr); gap: 0; align-items: baseline; padding-block: 0.675rem; }
       .skills h4 { margin: 0; }
       .skill-sum { margin-left: 0; }
       /* The negative margin keeps the pill out of the row height, so it centres on the text. */
       .skill-head .download { align-self: center; justify-self: start; margin-block: -0.5rem; }
     }
-    /* Hover-only icon button right after the skill name that opens the skill's own page (Jakob, 2026-12-08, moved next to the name 2026-12-09). The name column is 0.5rem wider for it, so even the longest names keep 7 px of air before its hover circle (Jakob, 2026-12-09: "damit der hover kreis nicht direkt an den skillnamen overlappt"). */
+    /* Hover-only icon button right after the skill name that opens the skill's own page (Jakob, 2026-12-08, moved next to the name 2026-12-09). The name column is 1rem wider for it, so even the longest names keep 7 px of air before its hover circle and 15 px before the ZIP/MD pill (Jakob, 2026-12-09: "damit der hover kreis nicht direkt an den skillnamen overlappt"). */
     .skill-open { display: none; }
     @media (min-width: 40rem) {
       .skill-open { display: inline-flex; position: relative; vertical-align: middle; margin: -0.5rem 0 -0.5rem 0.4rem; align-items: center; justify-content: center; width: 1.9rem; height: 1.9rem; border: 1px solid transparent; background: var(--hover); border-radius: 999px; color: var(--muted); opacity: 0; pointer-events: none; transition: opacity 0.15s, color 0.15s, border-color 0.15s, background-color 0.15s; }
