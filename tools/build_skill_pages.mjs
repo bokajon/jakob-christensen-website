@@ -153,7 +153,7 @@ for (const s of skills) {
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
   <style>
 ${css}
-    :root { --soft: #d3cfca; --learn: #bf7fa8; } /* term tooltips (terms.js, shared with the Case Files) */
+    :root { --soft: #d3cfca; --learn: #727dcb; } /* term tooltips (terms.js, shared with the Case Files) */
 ${navCss}
   </style>
 </head>
