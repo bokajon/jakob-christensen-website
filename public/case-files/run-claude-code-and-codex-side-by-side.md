@@ -6,7 +6,7 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured 6 November to 9 December 2026 in the files of Claude Code, Codex and Antigravity, with their documentation read on 9 December.
 
-I first wrote this case as a comparison of Claude Code and Codex side by side, and my own numbers then turned it around: in my setup Claude Code leads, and Codex and Antigravity mostly run headless, which means a command starts them and nobody types into them. In the week from 27 November to 3 December I started 27 Codex sessions myself and Claude started 43 headless ones, and from 4 to 9 December it was 5 against 211. If you add a second or third agent, you will probably end up in the same place, and the numbers you read from their files will mislead you unless you count the way this page does. These 3 rules for your agents and 4 habits for you are what I would set up first.
+In my setup Claude Code leads, and Codex and Antigravity mostly run headless, which means a command starts them and nobody types into them. In the week from 27 November to 3 December I started 27 Codex sessions myself and Claude started 43 headless ones, and from 4 to 9 December it was 5 against 211. If you add a second or third agent, you will probably end up in the same place, and the numbers you read from their files will mislead you unless you count the way this page does. These 3 rules for your agents and 4 habits for you are what I would set up first.
 
 **Before you count anything:** Codex copies your Claude Code sessions into its own files, and most of what it holds is headless runs and review threads. On my machine Codex's database lists 2,272 rows and only 182 of them I started myself. The other counting traps are in the chapter below.
 
