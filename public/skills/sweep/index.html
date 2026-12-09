@@ -46,7 +46,7 @@
     .more li { padding: .3rem 0; }
     .more a { color: var(--fg); text-decoration: none; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-weight: 700; }
     .more a:hover, .more a:focus-visible { color: var(--accent); }
-    code { background: var(--surface); padding: .1rem .35rem; border-radius:.3rem; }
+    code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .95em; background: var(--surface); padding: .1rem .35rem; border-radius:.3rem; }
     footer { max-width:52rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size:.9rem; }
 /* Touch: every link and button has a 44 px tap area; inline links grow without changing the line height. */
 @media (pointer: coarse) {
@@ -239,7 +239,7 @@ html { scroll-behavior: smooth; }
   <div class="shell"><div class="layout-nav">
   <main class="page-card">
     <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
-    <h1>/sweep</h1>
+    <h1>/sweep <span class="wip">(WIP)</span></h1>
     <p class="sum">Frees disk space on Windows drives, deletes only what you approve</p>
     <p>Windows slowly fills the system drive with caches and temp files that programs rebuild on their own, until the drive runs out of room.</p>
     <p><strong>This skill measures the junk on your drives, shows you a size table and deletes the rows you approve with one yes. In folders you name, it also finds duplicate files, archives that sit next to their extracted folder and the biggest files.</strong></p>
@@ -378,7 +378,7 @@ html { scroll-behavior: smooth; }
             <li>
               <a class="skill-head case-link" href="/case-files/run-claude-code-and-codex-side-by-side/">
                 <h4><span class="case-no">Case #008</span> A Case of Identity</h4>
-                <span class="skill-sum">2 Rules + 4 Habits to run Claude Code and Codex <b>side by side</b></span>
+                <span class="skill-sum">3 Rules + 4 Habits to run three coding agents with <b>one in charge</b></span>
               </a>
             </li>
             <li>

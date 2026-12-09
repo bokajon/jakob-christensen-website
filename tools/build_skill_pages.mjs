@@ -79,7 +79,7 @@ const CASES = [
   { no: "005", title: "The Adventure of the Empty Context", slug: "the-adventure-of-the-empty-context", sum: "2 Rules to hand off to a fresh chat before the context gets long", skills: ["fresh"] },
 { no: "006", title: "The Adventure of the Two Consultants", slug: "choose-the-smaller-model-first", sum: "2 Rules + 2 Habits to choose between the bigger and the smaller model", skills: ["cheap-agents"] },
 { no: "007", title: "The Adventure of the Blue Carbuncle", slug: "price-every-line-of-your-rules", sum: "4 Rules + 2 Habits to price every line of your rules and hooks", skills: [] },
-{ no: "008", title: "A Case of Identity", slug: "run-claude-code-and-codex-side-by-side", sum: "2 Rules + 4 Habits to run Claude Code and Codex side by side", skills: ["lanes", "cheap-agents"] },
+{ no: "008", title: "A Case of Identity", slug: "run-claude-code-and-codex-side-by-side", sum: "3 Rules + 4 Habits to run three coding agents with one in charge", skills: ["lanes", "cheap-agents"] },
 { no: "009", title: "The Adventure of Silver Blaze", slug: "keep-an-agent-from-stopping-too-early", sum: "4 Rules + 3 Habits to keep an agent from stopping too early", skills: ["am-i-done", "fresh", "strays"] },
 { no: "010", title: "The Adventure of the Second Stain", slug: "write-corrections-down-once", sum: "7 Rules + 5 Habits to write each correction down once and keep your rules file short", skills: ["now-and-then", "fresh", "nothing-lost"] },
 ];
