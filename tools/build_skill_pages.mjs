@@ -180,7 +180,7 @@ ${skills.filter((o) => o.name !== s.name && !o.off).map((o) => `      <li><a hre
     </ul>
     </nav>
   </main>
-  <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a></footer>
+  <footer>&copy; 2026 Jakob Christensen &middot; <a href="/">jakobchristensen.com</a> &middot; <a href="/legal/">Imprint &amp; Privacy</a></footer>
   </div></div>
 ${pageText(s).some((l) => l.includes('class="term"')) ? '  <script src="/case-files/terms.js" defer></script>\n' : ""}  <script>
   (function () {

@@ -11,8 +11,8 @@ import path from "node:path";
 const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"));
 export const CB_CSS = fs.readFileSync(path.join(here, "casebook.css"), "utf8").replace(/\r\n/g, "\n");
 
-const FONT_LINKS =
-  '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">';
+// IM Fell comes from this site (public/fonts/im-fell.css), not from Google Fonts: no visitor IP goes to Google (2026-12-09)
+const FONT_LINKS = '<link href="/fonts/im-fell.css" rel="stylesheet">';
 
 // Read before the first paint. Classic view is the default (Jakob, 2026-12-07: "bitte wieder normaler stil überall"). Sherlock view is dark only (the light switch is hidden there), so a stored light choice is ignored in it, not deleted.
 const HEAD_JS =

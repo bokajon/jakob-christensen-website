@@ -373,6 +373,8 @@
     footer .mail-copy:hover, footer .mail-copy:focus-visible { color: var(--accent); text-decoration-color: currentColor; }
     footer .mail-copied { position: absolute; margin-left: 0.6em; color: var(--accent); opacity: 0; transition: opacity 0.2s ease; }
     footer .mail-copied.on { opacity: 1; }
+    footer .legal-link { color: inherit; transition: color 0.15s ease; }
+    footer .legal-link:hover, footer .legal-link:focus-visible { color: var(--accent); }
     @media (max-width: 30rem) {
       .card { --pad: 1.15rem; }
       .list-label h2 { padding-left: calc(1.15rem + 1px); }
@@ -530,7 +532,7 @@
   }
 </style>
 <!--cb:head:start-->
-<script>try{window.__classic=localStorage.getItem("sh-view")!=="sherlock"}catch(e){window.__classic=true}if(window.__classic)document.documentElement.setAttribute("data-view","classic");else{document.documentElement.removeAttribute("data-theme");document.write("<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link href=\"https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap\" rel=\"stylesheet\">")}</script><style id="sk">
+<script>try{window.__classic=localStorage.getItem("sh-view")!=="sherlock"}catch(e){window.__classic=true}if(window.__classic)document.documentElement.setAttribute("data-view","classic");else{document.documentElement.removeAttribute("data-theme");document.write("<link href=\"/fonts/im-fell.css\" rel=\"stylesheet\">")}</script><style id="sk">
 /* Casebook view (Jakob, 2026-12-07: variant A). Source: tools/casebook.mjs reads this file. Applied only in the Sherlock view; the Classic view switches this style sheet off. */
   /* ===== Mockup part 3: content 3/4, side section 1/4, no right navigation ===== */
   :root { --frame: 83rem; }
@@ -629,31 +631,6 @@
   .view-toggle::after { content: attr(data-tip); position: absolute; top: calc(100% + 6px); right: 0; padding: 0.3rem 0.6rem; border: 1px solid #423e3b; border-radius: 0.5rem; background: #1c1a19; color: #f0eeec; font: 500 0.75rem/1.2 system-ui, sans-serif; letter-spacing: 0; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.15s; }
   .view-toggle:hover::after, .view-toggle:focus-visible::after { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { .view-toggle::after { transition: none; } }
-
-  /* Rough touch (Jakob, 2026-12-09, from the "ein wenig" mockups, variants 2 and 8): a faint paper grain over the page (opacity 0.07, raised to 0.11 the same day: "kaum erkennbar"), and the lines between sections and beside the Bundles / Skills / Reading labels wobble like hand-drawn ones at the same 1px as before. The old border keeps its width (layout unchanged) but turns transparent, a masked 4px strip draws the line in the same colour. */
-  :root { --wob-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 4' preserveAspectRatio='none'%3E%3Cpath d='M0 2.51 C 60 1.31, 120 3.26, 200 2.36 S 330 1.24, 420 2.21 S 560 3.41, 650 2.44 S 760 1.39, 800 2.06' stroke='%23000' stroke-width='1' fill='none' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); --wob-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 4' preserveAspectRatio='none'%3E%3Cpath d='M0 2.06 C 70 3.19, 150 1.24, 240 2.29 S 380 3.34, 470 2.36 S 600 1.16, 690 2.21 S 770 3.11, 800 2.51' stroke='%23000' stroke-width='1' fill='none' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
-  :root { --wob-c: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 4' preserveAspectRatio='none'%3E%3Cpath d='M0 2.39 C 60 1.78, 120 2.76, 200 2.31 S 330 1.75, 420 2.23 S 560 2.83, 650 2.35 S 760 1.82, 800 2.16' stroke='%23000' stroke-width='1' fill='none' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); --wob-d: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 4' preserveAspectRatio='none'%3E%3Cpath d='M0 2.16 C 70 2.72, 150 1.75, 240 2.27 S 380 2.80, 470 2.31 S 600 1.71, 690 2.23 S 770 2.69, 800 2.39' stroke='%23000' stroke-width='1' fill='none' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); } /* all wobble cut by a further 25% the same day; half the wobble for the three label lines (Jakob, 2026-12-09: "50% weniger wackelig") */
-  :root[data-view="classic"] .group-head { --rule: var(--border); position: relative; border-top-color: transparent; }
-  :root[data-view="classic"] .group-cases .group-head, :root[data-view="classic"] .kits { --rule: color-mix(in srgb, var(--accent) 45%, transparent); }
-  :root[data-view="classic"] .kits { position: relative; border-top-color: transparent; }
-  :root[data-view="classic"] .group-divider + .kits, :root[data-view="classic"] .group-divider + .group-cases .group-head, :root[data-view="classic"] .group-divider + #g-handlers .group-head { --rule: transparent; }
-  :root[data-view="classic"] .group-head::before, :root[data-view="classic"] .kits::before { content: ""; position: absolute; left: 0; right: 0; top: -2.5px; height: 4px; background-color: var(--rule); -webkit-mask: var(--wob-a) center / 100% 100% no-repeat; mask: var(--wob-a) center / 100% 100% no-repeat; pointer-events: none; }
-  :root[data-view="classic"] .group:nth-of-type(even) .group-head::before { -webkit-mask-image: var(--wob-b); mask-image: var(--wob-b); }
-  :root[data-view="classic"] .group-divider::before, :root[data-view="classic"] .group-divider::after { height: 4px; border-top: 0; background-color: var(--border-strong); -webkit-mask: var(--wob-c) center / 100% 100% no-repeat; mask: var(--wob-c) center / 100% 100% no-repeat; }
-  :root[data-view="classic"] .group-divider::after { -webkit-mask-image: var(--wob-d); mask-image: var(--wob-d); }
-  :root[data-view="classic"] body::after { content: ""; position: fixed; inset: 0; z-index: 30; pointer-events: none; opacity: 0.11; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); filter: invert(1) grayscale(1); }
-  :root[data-view="classic"][data-theme="light"] body::after { opacity: 0.08; filter: grayscale(1); }
-  /* The Cases stamp frame wobbles a little too, still 2px (Jakob, 2026-12-09: "auch im border leichtes zittern, subtil"). */
-  :root[data-view="classic"] .group-cases .group-count { position: relative; border-color: transparent; }
-  :root[data-view="classic"] .group-cases .group-count::before { content: ""; position: absolute; inset: -2px; background-color: var(--stamp); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M2.2 1.7 C 30 0.9, 66 2.3, 97.8 1.3 C 98.9 10, 98.2 20, 98.7 28.3 C 70 29.2, 34 28.1, 1.5 28.8 C 0.9 20, 1.8 10, 2.2 1.7 Z' stroke='%23000' stroke-width='2' stroke-linejoin='round' fill='none' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M2.2 1.7 C 30 0.9, 66 2.3, 97.8 1.3 C 98.9 10, 98.2 20, 98.7 28.3 C 70 29.2, 34 28.1, 1.5 28.8 C 0.9 20, 1.8 10, 2.2 1.7 Z' stroke='%23000' stroke-width='2' stroke-linejoin='round' fill='none' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; pointer-events: none; }
-  /* Hand-set feel (Jakob, 2026-12-09): each letter of the divider labels sits 0-2px higher or lower, and the group icons are turned 1-5 degrees, a fixed value per icon so nothing jumps between visits. `rotate` adds to the hover `transform` of the Cases icon instead of replacing it. */
-  .group-divider span i { display: inline-block; font-style: normal; translate: 0 var(--y, 0); }
-  :root[data-view="classic"] .kits .group-icon { rotate: -3deg; }
-  :root[data-view="classic"] #g-handlers .group-icon { rotate: 2deg; }
-  :root[data-view="classic"] #g-fixers .group-icon { rotate: -4.5deg; }
-  :root[data-view="classic"] #g-cleaners .group-icon { rotate: 1.5deg; }
-  :root[data-view="classic"] #g-detectives .group-icon { rotate: -2deg; }
-  :root[data-view="classic"] .group-cases .group-icon { rotate: 3.5deg; }
 </style>
 <!--cb:head:end-->
 </head>
@@ -1427,7 +1404,7 @@
       </aside><script>if(window.__classic)document.currentScript.previousElementSibling.remove()</script><!--cb:aside:end-->
     </div>
 
-    <footer>© 2026 <a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a><span class="mail-copied" role="status" aria-live="polite"></span></footer>
+    <footer>© 2026 <a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> &middot; <a class="legal-link" href="/legal/">Imprint &amp; Privacy</a><span class="mail-copied" role="status" aria-live="polite"></span></footer>
 
     <div class="video">
       <iframe id="clip" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -1458,10 +1435,9 @@
         box.classList.toggle("zoom-out", id === "_fxdDJYvVyE");
       }
       setZoom();
-      // The YouTube player is about 4 MB of scripts. On a phone, on mobile data or with data saver on it is
-      // loaded only after a tap on the thumbnail; elsewhere it loads at once, as before.
-      var conn = navigator.connection || {};
-      var light = window.matchMedia("(pointer: coarse)").matches || conn.saveData === true || conn.type === "cellular" || /(^|slow-)(2g|3g)$/.test(conn.effectiveType || "");
+      // The YouTube player (about 4 MB of scripts from Google) loads only after a click or tap on the thumbnail,
+      // on every device, so no YouTube script runs before the visitor asks for it (privacy note at /legal/, 2026-12-09).
+      var light = true;
       var loaded = false;
       var ready = false;
       var playing = false;
@@ -1931,6 +1907,21 @@
   window.addEventListener('pageshow', function () { var f = document.activeElement; if (f && f.classList && f.classList.contains('skill-open')) f.blur(); });
 })();
 </script>
+<script>
+/* Divider letters 0-0.4px off the line (Jakob, 2026-12-09: first 0-2px, then "statt 0-2 mach 0-0.4"). Done here, not in the markup, because the build scripts find the dividers by their plain text. Fixed offsets, so nothing jumps between visits; templates are split too, before they are cloned. */
+(function () {
+  var y = [1, -1, 2, 0, -2, 1, -1, 0, 2, -1, 1, -2, 0, 1, -1, 2, -2, 1, 0, -1], k = 0;
+  function split(root) {
+    root.querySelectorAll('.group-divider > span').forEach(function (sp) {
+      if (sp.dataset.jit) return; sp.dataset.jit = 1;
+      var t = sp.textContent; sp.textContent = '';
+      for (var c of t) { if (c === ' ') { sp.append(' '); continue; } var i = document.createElement('i'); i.style.setProperty('--y', (y[k++ % y.length] * 0.075).toFixed(3) + 'px'); i.textContent = c; sp.append(i); }
+    });
+  }
+  document.querySelectorAll('template').forEach(function (t) { split(t.content); });
+  split(document);
+})();
+</script>
 <!--cb:js:start--><script>
 (function () {
   // Side section: one thing open at a time across the page. A skill group opening shuts an open toolkit, a toolkit opening shuts open groups.
@@ -1954,20 +1945,5 @@
   }, true);
 })();
 </script><!--cb:js:end-->
-<script>
-/* Divider letters 0-0.4px off the line (Jakob, 2026-12-09: first 0-2px, then "statt 0-2 mach 0-0.4"). Done here, not in the markup, because the build scripts find the dividers by their plain text. Fixed offsets, so nothing jumps between visits; templates are split too, before they are cloned. */
-(function () {
-  var y = [1, -1, 2, 0, -2, 1, -1, 0, 2, -1, 1, -2, 0, 1, -1, 2, -2, 1, 0, -1], k = 0;
-  function split(root) {
-    root.querySelectorAll('.group-divider > span').forEach(function (sp) {
-      if (sp.dataset.jit) return; sp.dataset.jit = 1;
-      var t = sp.textContent; sp.textContent = '';
-      for (var c of t) { if (c === ' ') { sp.append(' '); continue; } var i = document.createElement('i'); i.style.setProperty('--y', (y[k++ % y.length] * 0.075).toFixed(3) + 'px'); i.textContent = c; sp.append(i); }
-    });
-  }
-  document.querySelectorAll('template').forEach(function (t) { split(t.content); });
-  split(document);
-})();
-</script>
 </body>
 </html>
