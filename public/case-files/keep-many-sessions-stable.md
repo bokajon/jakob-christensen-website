@@ -55,7 +55,7 @@ Paste the rules into the file your agent reads at every start: CLAUDE.md for Cla
 
 4. **Keep other sessions' folders out of the watcher.** Keep the worktree folders of other sessions, and the `.claude` folder Claude Code keeps in your project, out of the dev server's file watcher (in Vite: `server.watch.ignored`).
 
-   Why: The file watcher is the part of a dev server that notices changed files and reloads. Every other session's worktree is a full copy of the project, so the watcher has far more files to follow, and none of them belong to the page the server shows.
+   Why: The file watcher is the part of a dev server that notices changed files and reloads. Every other session's worktree is a full copy of the project, so the watcher follows far more files, none of which belong to the page the server shows.
 
    The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
 
@@ -73,7 +73,7 @@ Paste the rules into the file your agent reads at every start: CLAUDE.md for Cla
 
 7. **Retry a red check once with one worker.** If a check fails under load, repeat it once with a single worker. If it fails again, the failure counts. If the retry passes, name the test in your merge report as a possible flaky test or concurrency bug.
 
-   Why: Under load a test can fail on timing alone, for example when it runs out of time because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code itself.
+   Why: Under load a test can fail on timing alone, for example on a time limit because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code.
 
    The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
 

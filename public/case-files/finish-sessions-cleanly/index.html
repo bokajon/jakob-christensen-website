@@ -452,7 +452,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Check the branch before removing its worktree</h3>
           <p class="r">Remove a worktree from outside its folder, and only after its branch is in the default branch and the folder holds no uncommitted work: <code>git merge-base --is-ancestor &lt;branch&gt; &lt;default&gt;</code> succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, <code>git merge-tree --write-tree &lt;default&gt; &lt;branch&gt;</code> exits with 0 and prints the same id as <code>git rev-parse &lt;default&gt;^{tree}</code>, which means merging the branch now would add nothing. If anything is unclear, keep the branch and the folder. Delete the branch with <code>git branch -d</code>, and use <code>-D</code> only after that second check. In Claude Code, a hook can enforce this: a script can run these checks before the agent removes the work folder.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>In short: before the agent deletes a work folder, it checks that the folder's branch is already in the default branch. The commands are for the agent. The second one is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged.</p><p>The work folder is the easiest place to finish a branch from, because everything the agent was working on is still there. Once the folder is gone, you have to look the branch up again to see what is unfinished.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>Before the agent deletes a work folder, it checks that the folder's branch is already in the default branch. The commands are for the agent, and the second one is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged.</p><p>The work folder is the easiest place to finish a branch, because everything the agent worked on is still there. Without it, you have to look the branch up again.</p></div></div>
       </li>
       <li id="rule-4">
         <div class="what">
@@ -473,7 +473,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Write down what you put off</h3>
           <p class="r">Write every step you put off into the project's existing to-do or handoff file in the repository, in the same turn (one reply of the agent), without duplicates. If the project has none, ask where to put it. Do not edit files during read-only tasks.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>A step that exists only in a chat is out of sight once the chat is closed, and nobody reads an old chat to find it. A file in the repository is still there when the next session starts.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>A step that exists only in a chat is out of sight once the chat is closed, and nobody reads old chats to find it. A file in the repository is still there when the next session starts.</p></div></div>
       </li>
     </ol>
 

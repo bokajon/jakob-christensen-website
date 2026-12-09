@@ -76,7 +76,7 @@ These rules are written for your agent, not for you, which is why they read like
 
 3. **Check the branch before removing its worktree.** Remove a worktree from outside its folder, and only after its branch is in the default branch and the folder holds no uncommitted work: `git merge-base --is-ancestor <branch> <default>` succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, `git merge-tree --write-tree <default> <branch>` exits with 0 and prints the same id as `git rev-parse <default>^{tree}`, which means merging the branch now would add nothing. If anything is unclear, keep the branch and the folder. Delete the branch with `git branch -d`, and use `-D` only after that second check. In Claude Code, a hook can enforce this: a script can run these checks before the agent removes the work folder.
 
-   Why: In short: before the agent deletes a work folder, it checks that the folder's branch is already in the default branch. The commands are for the agent. The second one is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged. The work folder is the easiest place to finish a branch from, because everything the agent was working on is still there. Once the folder is gone, you have to look the branch up again to see what is unfinished.
+   Why: Before the agent deletes a work folder, it checks that the folder's branch is already in the default branch. The commands are for the agent, and the second one is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged. The work folder is the easiest place to finish a branch, because everything the agent worked on is still there. Without it, you have to look the branch up again.
 
 4. **Close with a report that can be checked.** End with a short report that can be checked: what is not pushed, what is not deployed (not live yet), and for each finished step the check or command you ran and what it showed, one line each. Leave out secrets.
 
@@ -88,7 +88,7 @@ These rules are written for your agent, not for you, which is why they read like
 
 6. **Write down what you put off.** Write every step you put off into the project's existing to-do or handoff file in the repository, in the same turn (one reply of the agent), without duplicates. If the project has none, ask where to put it. Do not edit files during read-only tasks.
 
-   Why: A step that exists only in a chat is out of sight once the chat is closed, and nobody reads an old chat to find it. A file in the repository is still there when the next session starts.
+   Why: A step that exists only in a chat is out of sight once the chat is closed, and nobody reads old chats to find it. A file in the repository is still there when the next session starts.
 
 ## What these rules cost
 

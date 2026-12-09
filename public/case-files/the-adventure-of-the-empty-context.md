@@ -22,11 +22,11 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 1. **Hand off at a natural break once the context is large.** When the context reaches about 120k tokens and the current request is done, write a handoff file with the goal, what is done, what is open and the exact paths, then start the next part in a new session.
 
-   Why: Across 6,284 of my messages the share that corrected the agent was 18 % above 150k tokens, against 14 % below 110k. In the 207 sessions that reached both sizes, the later messages needed a correction more often in 75 sessions and less often in 45. The rise is about four percentage points and later messages may belong to harder tasks, so treat it as a gradual tendency and not as a proven break. I hand off at about 120k, a little before the rise in my corrections (16.3 % at 130-150k, 18.3 % above 150k), because every message also makes the agent read the whole session again. That choice is mine and was not measured as better than waiting until 150k.
+   Why: Across 6,284 of my messages the share that corrected the agent was 18 % above 150k tokens, against 14 % below 110k. In the 207 sessions that reached both sizes, the later messages needed a correction more often in 75 sessions and less often in 45. The rise is about four percentage points and later messages may belong to harder tasks, so it is a gradual tendency, not a proven break. I hand off at about 120k, a little before my corrections rise (16.3 % at 130-150k, 18.3 % above 150k), and because every message makes the agent read the whole session again. I did not measure that this beats waiting until 150k.
 
 2. **Finish the current request first.** Do not hand off in the middle of a task. Finish the request, commit, and only then write the handoff.
 
-   Why: A handoff file is easiest to write when nothing is half done, and the next session then does not inherit a task that stopped in the middle. I did not measure handoffs in the middle of a task, so this rule rests on that reasoning and not on a number.
+   Why: A handoff file is easiest to write when nothing is half done, and the next session does not inherit a task that stopped in the middle. I did not measure handoffs in the middle of a task, so this rule rests on that reasoning, not on a number.
 
 ## What these rules cost
 

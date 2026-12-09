@@ -405,7 +405,7 @@ html { scroll-behavior: smooth; }
           <p class="r">When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/measure-ui/">/measure-ui</a> skill checks a page's layout with measured element sizes and positions instead of screenshots.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>A screenshot is large and stays in the conversation. Once too many pile up, Claude Code drops the oldest ones, and the next request processes the conversation anew from that point instead of reading it from the cache.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>A screenshot is large and stays in the conversation. Once too many pile up, Claude Code drops the oldest, and the next request processes the conversation anew from that point instead of reading it from the cache.</p></div></div>
       </li>
       <li id="rule-3">
         <div class="what">
@@ -450,7 +450,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Pick the model before you start</h3>
           <p class="r">Pick model and effort at the start of a session. A model switch mid-session loses the <span class="term" data-term="cache">cache</span>. An effort change does not on current models (see Claims checked). In Claude Code, the setting <code>model</code> sets the model it starts with and <code>effortLevel</code> sets a default effort level.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>A new model cannot use the old model's cache, so the whole context is written into the cache again, and a write costs more than a read. Such requests were rare in my sessions: 0.5 % of usage.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>A new model cannot use the old model's cache, so the whole context is written to the cache again, which costs more than reading it. Such requests were rare in my sessions, 0.5 % of usage.</p></div></div>
       </li>
       <li id="habit-2">
         <div class="what">
@@ -472,7 +472,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Compact while the cache is still valid</h3>
           <p class="r">Compact (summarise the conversation) at natural breaks while the cache is still valid, never right after a long pause. Use <span class="term" data-term="slash-command">/rewind</span> to drop a dead end, /clear for an empty conversation.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-9">Why</button><div class="why-body" id="why-9" hidden><p>Compacting means the agent reads the whole conversation to summarise it. That is cheap while the cache is still valid and expensive once it has expired.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-9">Why</button><div class="why-body" id="why-9" hidden><p>Compacting means the agent reads the whole conversation to summarise it. That is cheap while the cache is valid and expensive once it has expired.</p></div></div>
       </li>
       <li id="habit-5">
         <div class="what">

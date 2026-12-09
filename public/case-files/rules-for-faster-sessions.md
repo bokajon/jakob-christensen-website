@@ -28,11 +28,11 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 1. **Test only what changed.** Before a commit, run the smallest relevant check for the changed files (for example `vitest related --run <files>`). Run the full check before you merge or open a pull request, and again when related tests cannot be identified.
 
-   Why: The full check is the project's whole test, lint and build run, and the related tests are only the ones that cover the changed files. The commit has to wait until the tests are through, so a shorter test run means a shorter wait.
+   Why: The full check is the project's whole test, lint and build run, and the related tests are only the ones that cover the changed files. The commit waits until the tests are through, so a shorter test run means a shorter wait.
 
 2. **Long commands go to the background.** Run any command that may take more than about two minutes in the background. While it runs, keep doing independent work, and end your reply only when nothing else is left to do. When the notification arrives, check the result before you report the work as done. Never wait in a loop.
 
-   Why: While the agent waits for a foreground command to finish, it cannot move on to its next step, and a long command can hold it up for minutes.
+   Why: While the agent waits for a foreground command, it cannot move on, and a long command can hold it up for minutes.
 
 3. **No go-ahead questions for routine steps.** Do not ask for a go-ahead on routine steps (a commit of your own work where committing is allowed, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.
 
@@ -40,17 +40,17 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 4. **Give new scripts a time limit.** Give a new script that runs over a large folder tree a time limit built into the script or your tool's timeout setting, or run it in the background with progress lines and stop it if the lines stop coming.
 
-   Why: I cannot know in advance how long a new script takes on a large folder tree. Without a time limit or progress lines, a script that hangs looks just like one that is working slowly.
+   Why: I cannot know in advance how long a new script takes on a large folder tree. Without a time limit or progress lines, a hanging script looks just like a slow one.
 
 5. **Link node_modules into a new worktree.** In an npm (JavaScript) project without workspaces, create a worktree by linking `node_modules` from the main checkout when the lockfile and the Node version match (on Windows a junction, in Claude Code the setting `worktree.symlinkDirectories`). If they do not match, or the worktree needs different dependencies, run `npm ci` inside the new worktree.
 
-   Why: A worktree is a separate folder for the same project, usually on its own branch, so parallel sessions do not collide. The two checks, the lockfile (the file that pins the exact package versions) and the Node version, guard against copying packages that do not fit the project. A link is also quicker: in my test it took 0.02 s, against 4.4 s for a copy and 8.6 s for `npm ci`. Because a link shares one folder, an `npm install` in the worktree replaces the link with the worktree's own folder and leaves the main checkout alone.
+   Why: A worktree is a separate folder for the same project, usually on its own branch, so parallel sessions do not collide. The two checks, the lockfile (the file that pins the exact package versions) and the Node version, guard against copying packages that do not fit the project. Because a link shares one folder, an `npm install` in the worktree replaces the link with the worktree's own folder and leaves the main checkout alone.
 
    Effect measured: linking took 0.02 s, a copy 4.4 s and `npm ci` 8.6 s for the same worktree (median of five runs, see How the numbers were measured).
 
 6. **Split parallel work by file.** When several sessions work in one repository, stay inside the files your task names, so two branches never touch the same file.
 
-   Why: Two branches that change the same file can end in a merge conflict, which means git cannot combine the two edits by itself and someone has to resolve it before the work lands.
+   Why: Two branches that change the same file can end in a merge conflict: git cannot combine the two edits by itself, and someone has to resolve it before the work lands.
 
 ## Habits for you (an agent cannot do these)
 

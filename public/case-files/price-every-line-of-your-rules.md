@@ -77,25 +77,25 @@ Paste the rules into the file your agent reads at the start of every session: CL
 
 1. **Name the cost and the real mistake before a line goes into the rules file.** Before you add a line to CLAUDE.md or AGENTS.md, write down how many tokens it adds (characters divided by four) and the one real mistake it prevents. If you cannot name a mistake that happened, do not add the line.
 
-   Why: In my experiment, 19,945 extra tokens of start text cost 0.41 dollars more per task (interval 0.11 to 0.67 dollars). That is about 2.1 cents per thousand tokens, and it is my own calculation from one small experiment, so treat it as an order of magnitude. One line of 200 characters is about 50 tokens and costs about 0.1 cent per task, which is nothing alone. My global rules file is about 5,400 tokens, which at this rate is about 11 cents per task, and every task pays it again. Both groups solved 10 of 10 runs, so the extra text bought nothing I could measure. The extra text was unrelated project documentation and not rules, so this says nothing about whether real rules help. [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) counts what my rules did.
+   Why: In my experiment, 19,945 extra tokens of start text cost 0.41 dollars more per task (interval 0.11 to 0.67), about 2.1 cents per thousand tokens. One small experiment gives only an order of magnitude. At that rate a line of 200 characters costs about 0.1 cent per task, and my global rules file of about 5,400 tokens about 11 cents, on every task. Both groups solved 10 of 10 runs, so the extra text bought nothing measurable. It was unrelated documentation, not rules, so this says nothing about whether real rules help. [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) counts what my rules did.
 
    The cost is measured. What a line buys is not: this rule is untested, so it is a habit of asking and not a result.
 
 2. **Turn a rule that must always hold and that a script can check into a hook.** If a rule has to hold every time and a script can check it, for example running the tests before a commit, let a hook do it and delete the line from the rules file.
 
-   Why: The docs call CLAUDE.md context and not enforced configuration, and describe a hook as deterministic where the rules file is not. A hook that checks something and prints nothing adds no text to the conversation, so the line you delete costs you tokens on every task and the hook costs none, by the docs. I did not measure a silent hook on its own. A hook has a price in time instead. My Stop hook ran 19,481 times with an average of 0.28 seconds, which is 1.5 hours in total over the period I counted.
+   Why: The docs call CLAUDE.md context, not enforced configuration, and describe a hook as deterministic. A hook that checks something and prints nothing adds no text to the conversation, so by the docs the deleted line cost tokens on every task and the hook costs none. I did not measure a silent hook on its own. A hook costs time instead: my Stop hook ran 19,481 times at an average of 0.28 seconds, 1.5 hours in total over the period I counted.
 
    Not measured: whether moving a line into a hook made my agent obey it more often. The time of the Stop hook is measured, the saving in tokens is a calculation from the docs.
 
 3. **Keep hook output short: silent when it passes, one sentence when it blocks.** Let a hook print nothing on success. When it blocks, give one sentence that says what is wrong and what to do, because the agent reads that message and it counts as text in the context.
 
-   Why: Per the hooks reference only exit code 2 blocks, and an exit code of 1 does not. Text that a hook returns as additional context becomes context, and a single string is capped at 10,000 characters. In my logs the hooks that returned context wrote 6,859,458 characters over 1,908 sessions, about 1.71 million tokens. 5,381,368 of those came from SessionStart hooks, about 5,140 characters or about 1,285 tokens per session that has such a hook. The Stop hook blocked with 1,000,644 characters in 1,808 messages, about 553 characters each. I do not know how much of that text the agent used. The counts show what I pay, not what I get.
+   Why: Per the hooks reference only exit code 2 blocks, not exit code 1. Text a hook returns as additional context becomes context, capped at 10,000 characters per string. In my logs, hooks returned 6.86 million characters of context over 1,908 sessions, about 1.71 million tokens. 5.38 million came from SessionStart hooks, about 1,285 tokens per session with such a hook. The Stop hook blocked with 1,808 messages of about 553 characters each. I do not know how much of that text the agent used. The counts show what I pay, not what I get.
 
    The amounts are measured. The effect of shorter output is not: I have not shortened them and rerun.
 
 4. **Put text that only matters for some folders in a path rule, and rare procedures in a skill.** If a line only applies to one folder or file type, put it into a rules file that names those paths, and if it describes a procedure you need rarely, make it a skill, so it is not loaded on every task.
 
-   Why: By the docs, a rule with a path is loaded when files that match it are used, and a skill loads only its description at the start and its full text when it is called. A skill that was called stays in the context for the rest of the session, so a long skill has a price too. Rules with paths are not read again after a compaction until the matching files are used again. I did not measure what this saves. I use path rules in my game project and skills for rare jobs, and I have no run with and without them.
+   Why: By the docs, a rule with a path loads when matching files are used, and a skill loads only its description at the start and its full text when it is called. A called skill stays in the context for the rest of the session, so a long skill has a price too. After a compaction, rules with paths load again only once matching files are used again. I did not measure the saving: I use path rules in my game project and skills for rare jobs, but have no run with and without them.
 
    Not measured here. The saving follows from the docs and from the price per token in the experiment above.
 
@@ -107,11 +107,11 @@ Every line in a rules file is read on every request. The four rules above are 76
 
 1. **Read /context before your first prompt.** Open a fresh session in your project and run /context before you type anything, to see what is already loaded.
 
-   Why: The docs say that before your first prompt the system prompt, the memory files, the names of tools, the descriptions of skills and your rules files are already in the context, and /context shows the real breakdown. The table in the docs with a small example is marked illustrative, so your numbers will differ. In my 2,017 sessions, my global rules file had a median of 21,605 characters, about 5,400 tokens, before any project file was added.
+   Why: By the docs, the system prompt, memory files, tool names, skill descriptions and your rules files are in the context before your first prompt, and /context shows the real breakdown. The example table in the docs is marked illustrative, so your numbers will differ. In my 2,017 sessions, my global rules file had a median of 21,605 characters, about 5,400 tokens, before any project file was added.
 
 2. **Count what your own hooks put into your sessions.** Once, look through your session logs for text that your hooks added, split by hook event, and keep the hooks whose text you can name a reason for.
 
-   Why: A hook that was written months ago keeps writing into every session whether or not anyone still reads it. My count came from the session files that Claude Code keeps on my disk: it found 6.86 million characters of hook context and 1.01 million characters of blocking messages. The counting is described under How the numbers were measured. It reads the session files and does not change anything.
+   Why: A hook written months ago keeps writing into every session, whether or not anyone still reads it. My count of the session files Claude Code keeps on my disk found 6.86 million characters of hook context and 1.01 million of blocking messages. How the numbers were measured describes the count, which only reads the session files.
 
 ## Claims checked
 
