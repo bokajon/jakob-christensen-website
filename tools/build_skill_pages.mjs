@@ -35,18 +35,19 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 const unesc = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 const strip = (s) => unesc(s.replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
 
-const cardRe = /<li>\s*<details(?: id="[^"]*")?>\s*<summary class="skill-head">\s*<h4>(?:<span class="fav [^>]*><\/span>)?\/([a-z0-9-]+)( <span class="wip">\(WIP\)<\/span>)?<\/h4>\s*<a class="download" href="([^"]+)"[\s\S]*?<span class="skill-sum">([\s\S]*?)<\/span>\s*<\/summary>([\s\S]*?)<\/details>\s*<\/li>/g;
+const cardRe = /<li>\s*<details(?: id="[^"]*")?( class="skill-off"[^>]*)?>\s*<summary class="skill-head">\s*<h4>(?:<span class="fav [^>]*><\/span>)?\/([a-z0-9-]+)( <span class="wip">\(WIP\)<\/span>)?<\/h4>\s*<a class="download" href="([^"]+)"[\s\S]*?<span class="skill-sum">([\s\S]*?)<\/span>\s*<\/summary>([\s\S]*?)<\/details>\s*<\/li>/g;
 const skills = [];
 let m;
 while ((m = cardRe.exec(home))) {
-  const [, name, wipTag, dl, sum, body] = m;
+  const [, off, name, wipTag, dl, sum, body] = m;
   const descs = [...body.matchAll(/<p class="skill-desc">(?!<a href="skills\/)([\s\S]*?)<\/p>(<ol class="crew-run">[\s\S]*?<\/ol>)?/g)].map((x) => {
     const run = x[2] ? [...x[2].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((l) => l[1]).join(" &rarr; ") : "";
     return (x[1].trim() + (run ? " " + run : "")).trim();
   });
-  skills.push({ name, wip: !!wipTag, dl, sum: strip(sum.replace(/<span class="crew-pill">[^<]*<\/span>/, "")), descs });
+  skills.push({ name, off: !!off, wip: !!wipTag, dl, sum: strip(sum.replace(/<span class="crew-pill">[^<]*<\/span>/, "")), descs });
 }
 if (!skills.length) throw new Error("no skill cards found");
+// A greyed-out card (class skill-off, Jakob 2026-12-09) keeps its own page but leaves the lists, llms.txt and the sitemap.
 
 function pageText(s) {
   const f = path.join(root, "tools", "skill-pages", `${s.name}.html`);
@@ -160,7 +161,7 @@ ${navCss}
     <nav class="more-skills" aria-label="More skills">
     <h2>More skills</h2>
     <ul class="more">
-${skills.filter((o) => o.name !== s.name).map((o) => `      <li><a href="/skills/${o.name}/">/${o.name}</a>${o.wip ? " (WIP)" : ""} - ${esc(o.sum)}</li>`).join("\n")}
+${skills.filter((o) => o.name !== s.name && !o.off).map((o) => `      <li><a href="/skills/${o.name}/">/${o.name}</a>${o.wip ? " (WIP)" : ""} - ${esc(o.sum)}</li>`).join("\n")}
     </ul>
     </nav>
   </main>
@@ -219,7 +220,7 @@ for (const s of skills) {
 if (added) out(path.join(pub, "index.html"), home);
 
 // Sitemap
-const urls = [{ loc: ORIGIN + "/", pri: "1.0" }, ...skills.map((s) => ({ loc: `${ORIGIN}/skills/${s.name}/`, pri: "0.7" })), { loc: `${ORIGIN}/case-files/`, pri: "0.8" }, ...CASES.map((c) => ({ loc: `${ORIGIN}/case-files/${c.slug}/`, pri: "0.7" }))];
+const urls = [{ loc: ORIGIN + "/", pri: "1.0" }, ...skills.filter((s) => !s.off).map((s) => ({ loc: `${ORIGIN}/skills/${s.name}/`, pri: "0.7" })), { loc: `${ORIGIN}/case-files/`, pri: "0.8" }, ...CASES.map((c) => ({ loc: `${ORIGIN}/case-files/${c.slug}/`, pri: "0.7" }))];
 out(
   path.join(pub, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
@@ -231,7 +232,7 @@ out(
 out(
   path.join(pub, "llms.txt"),
   `# Jakob Christensen\n\n> Tools, toys and tinkering: free skills for coding agents, teaching tools for visual effects, and a game in the making.\n\n## Agent skills\n\n` +
-    skills.map((s) => `- [/${s.name}](${ORIGIN}/skills/${s.name}/)${s.wip ? " (WIP)" : ""}: ${s.sum}`).join("\n") +
+    skills.filter((s) => !s.off).map((s) => `- [/${s.name}](${ORIGIN}/skills/${s.name}/)${s.wip ? " (WIP)" : ""}: ${s.sum}`).join("\n") +
     `\n\n## Cases\n\n- [Case Files overview](${ORIGIN}/case-files/): all cases, the rules that come back across them and the findings that contradicted my assumptions\n` +
     CASES.map((c) => `- [Case #${c.no}: ${c.title}](${ORIGIN}/case-files/${c.slug}/): ${c.sum}`).join("\n") +
     `\n\n## Optional\n\n- [Home](${ORIGIN}/): overview of all projects\n`

@@ -9,9 +9,9 @@ import { inflateRawSync } from 'node:zlib';
 
 const root = join(import.meta.dirname, '..');
 const home = readFileSync(join(root, 'public', 'index.html'), 'utf8');
-const EXEMPT = { 'cleanup-crew': 'is itself a bundle of the Cleaners', 'attic': 'inside /cleanup-crew, which Clear Desk lists (Jakob, 2026-12-07)', 'tidy-sessions': 'inside /cleanup-crew, which Clear Desk lists (Jakob, 2026-12-07)', 'tidy-worktrees': 'inside /cleanup-crew, which Clear Desk lists (Jakob, 2026-12-07)' };
+const EXEMPT = { 'cleanup-crew': 'is itself a bundle of the Cleaners', 'attic': 'inside /cleanup-crew, which Clear Desk lists (Jakob, 2026-12-07)', 'tidy-sessions': 'inside /cleanup-crew, which Clear Desk lists (Jakob, 2026-12-07)', 'tidy-worktrees': 'inside /cleanup-crew, which Clear Desk lists (Jakob, 2026-12-07)', 'unrobot': 'WIP, greyed out and out of all Toolkits (Jakob, 2026-12-09)', 'sweep': 'WIP, greyed out and out of all Toolkits (Jakob, 2026-12-09)' };
 
-const cards = [...home.matchAll(/<details id="s-([a-z0-9-]+)">/g)].map((m) => m[1]);
+const cards = [...home.matchAll(/<details id="s-([a-z0-9-]+)"[ >]/g)].map((m) => m[1]);
 const kits = new Map();
 for (const m of home.matchAll(/<div class="kit-panel" id="kit-([a-z0-9-]+)"[\s\S]*?<ul class="kit-members">([\s\S]*?)<\/ul>/g)) {
   kits.set(m[1], [...m[2].matchAll(/data-skill="([a-z0-9-]+)"/g)].map((x) => x[1]));

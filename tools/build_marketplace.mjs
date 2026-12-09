@@ -21,7 +21,7 @@ const strip = (s) => unesc(s.replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim(
 const json = (o) => Buffer.from(JSON.stringify(o, null, 2) + "\n");
 
 const home = fs.readFileSync(path.join(root, "public", "index.html"), "utf8");
-const cardRe = /<li>\s*<details(?: id="[^"]*")?>\s*<summary class="skill-head">\s*<h4>(?:<span class="fav [^>]*><\/span>)?\/([a-z0-9-]+)( <span class="wip">\(WIP\)<\/span>)?<\/h4>\s*<a class="download" href="([^"]+)"[\s\S]*?<span class="skill-sum">([\s\S]*?)<\/span>\s*<\/summary>/g;
+const cardRe = /<li>\s*<details(?: id="[^"]*")?(?: class="skill-off"[^>]*)?>\s*<summary class="skill-head">\s*<h4>(?:<span class="fav [^>]*><\/span>)?\/([a-z0-9-]+)( <span class="wip">\(WIP\)<\/span>)?<\/h4>\s*<a class="download" href="([^"]+)"[\s\S]*?<span class="skill-sum">([\s\S]*?)<\/span>\s*<\/summary>/g;
 const cards = new Map();
 for (let m; (m = cardRe.exec(home)); ) cards.set(m[1], strip(m[4].replace(/<span class="crew-pill">[^<]*<\/span>/, "")) + (m[2] ? " (WIP)" : ""));
 
@@ -93,6 +93,9 @@ const kitFor = new Map(kitMembers);
 // attic, tidy-sessions and tidy-worktrees are no longer chips of the Clear Desk Toolkit (they sit inside /cleanup-crew, Jakob 2026-12-07), but the README still lists them with the other clean-up skills.
 const insideCrew = ["attic", "tidy-sessions", "tidy-worktrees"];
 kitFor.set("storage", kitMembers.get("storage").flatMap((n) => (n === "cleanup-crew" ? [n, ...insideCrew] : [n])));
+// unrobot and sweep are greyed out on the homepage and out of every Toolkit for now (Jakob, 2026-12-09), but the marketplace keeps them in their old README group.
+kitFor.set("evidence", [...kitFor.get("evidence"), "unrobot"]);
+kitFor.set("storage", [...kitFor.get("storage"), "sweep"]);
 for (const id of kitMembers.keys()) if (!groupText.some((g) => g[0] === id)) throw new Error(`Toolkit "${id}" has no problem text in build_marketplace.mjs`);
 const placed = [];
 const groups = groupText.map(([id, title, text]) => {
