@@ -408,12 +408,12 @@ html { scroll-behavior: smooth; }
       <div class="be-sl"><input type="range" id="rt-range" min="0" max="30000" step="100" value="5400" aria-describedby="rt-out"><span class="be-tick" style="--x:0.18"><i></i><em>my global rules file, about 5,400</em></span><span class="be-tick" style="--x:0.665"><i></i><em>the experiment, 19,945</em></span></div>
       <label class="be-lab" for="tk-range">Tasks per week: <b class="be-n" id="tk-n">100</b></label>
       <div class="be-sl" style="padding-bottom:.5rem"><input type="range" id="tk-range" min="1" max="500" step="1" value="100" aria-describedby="rt-out"></div>
-      <p class="be-bl" id="rt-l1">With my measured price: <b class="be-n" id="rt-c1">11.1 cents</b> per task</p>
-      <div class="bar be-bar" aria-hidden="true"><span class="s1" id="rt-b1" style="width:11%"></span></div>
-      <p class="be-bl">With the price list alone: <b class="be-n" id="rt-c2">3.0 cents</b> per task</p>
-      <div class="bar be-bar" aria-hidden="true"><span class="s3" id="rt-b2" style="width:3%"></span></div>
+      <p class="be-bl" id="rt-l1">With my measured price: <b class="be-n" id="rt-c1">11.10 dollars</b> a week, <span id="rt-p1">11.1 cents</span> per task</p>
+      <div class="bar be-bar" aria-hidden="true"><span class="s1" id="rt-b1" style="width:3.6%"></span></div>
+      <p class="be-bl">With the price list alone: <b class="be-n" id="rt-c2">3.03 dollars</b> a week, <span id="rt-p2">3.0 cents</span> per task</p>
+      <div class="bar be-bar" aria-hidden="true"><span class="s3" id="rt-b2" style="width:1%"></span></div>
       <p class="be-out" id="rt-out" aria-live="polite">At about 5,400 tokens and 100 tasks a week the rules cost about 11.10 dollars a week (interval 2.98 to 18.14, price list alone 3.03).</p>
-      <figcaption class="cap">My calculation from one experiment: cost per task = tokens of rules text / 1,000 x 2.06 cents (interval 0.55 to 3.36 cents, price list alone 0.56 cents). It assumes a task with about 17 requests like the five I ran, and that the cost grows in a straight line from 0 to 30,000 tokens, which I did not test. The dollars are API list prices as Claude Code reports them. How much of a subscription limit this uses is not measured.</figcaption>
+      <figcaption class="cap">My calculation from one experiment: cost per task = tokens of rules text / 1,000 x 2.06 cents (interval 0.55 to 3.36 cents, price list alone 0.56 cents). It assumes a task with about 17 requests like the five I ran, and that the cost grows in a straight line from 0 to 30,000 tokens, which I did not test. A bar reaches the end at 30,000 tokens and 500 tasks a week with my measured price. The dollars are API list prices as Claude Code reports them. How much of a subscription limit this uses is not measured.</figcaption>
     </figure>
 
     <h2>What my hooks add</h2>
@@ -852,15 +852,15 @@ html { scroll-behavior: smooth; }
 <script>
 (function(){
   var rt=document.getElementById("rt-range"),tk=document.getElementById("tk-range"); if(!rt||!tk) return;
-  var R=0.41/19.945,LO=0.11/19.945,HI=0.67/19.945,PL=0.1125/19.945,MAX=30*HI;
+  var R=0.41/19.945,LO=0.11/19.945,HI=0.67/19.945,PL=0.1125/19.945,MAX=30*R*500;
   var el=function(i){return document.getElementById(i);};
   function f(n){return n.toLocaleString("en-US");}
   function m(x){return x<1?(x*100).toFixed(1)+" cents":x.toFixed(2)+" dollars";}
   function upd(){
     var t=+rt.value,k=+tk.value,per=t/1000*R,pl=t/1000*PL,wk=per*k;
     el("rt-n").textContent=f(t)+" tokens"; el("tk-n").textContent=f(k);
-    el("rt-c1").textContent=m(per); el("rt-c2").textContent=m(pl);
-    el("rt-b1").style.width=(per/MAX*100).toFixed(1)+"%"; el("rt-b2").style.width=(pl/MAX*100).toFixed(1)+"%";
+    el("rt-c1").textContent=wk.toFixed(2)+" dollars"; el("rt-c2").textContent=(pl*k).toFixed(2)+" dollars"; el("rt-p1").textContent=m(per); el("rt-p2").textContent=m(pl);
+    el("rt-b1").style.width=(wk/MAX*100).toFixed(1)+"%"; el("rt-b2").style.width=(pl*k/MAX*100).toFixed(1)+"%";
     el("rt-out").textContent="At "+f(t)+" tokens and "+f(k)+" tasks a week the rules cost about "+wk.toFixed(2)+" dollars a week (interval "+(t/1000*LO*k).toFixed(2)+" to "+(t/1000*HI*k).toFixed(2)+", price list alone "+(pl*k).toFixed(2)+").";
     rt.setAttribute("aria-valuetext",f(t)+" tokens, "+m(per)+" per task");
   }
