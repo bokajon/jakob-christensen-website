@@ -227,7 +227,7 @@ ${pageText(s).some((l) => l.includes('class="term"')) ? '  <script src="/case-fi
 let added = 0;
 for (const s of skills) {
   if (home.includes(`href="skills/${s.name}/"`)) continue;
-  const link = `<p class="skill-desc skill-more"><a href="skills/${s.name}/" aria-label="Open the page for /${s.name}">Full page →</a></p>`;
+  const link = `<p class="skill-desc skill-more"><a href="skills/${s.name}/" aria-label="Open the page for /${s.name}">Full Skill Page →</a></p>`;
   const re = new RegExp(`(<h4>(?:<span class="fav [^>]*></span>)?/${s.name}(?: <span class="wip">\\(WIP\\)</span>)?</h4>[\\s\\S]*?)(\\s*</details>)`);
   home = home.replace(re, (_, a, b) => `${a}\n              ${link}${b}`);
   added++;
