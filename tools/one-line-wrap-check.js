@@ -6,7 +6,7 @@
 // the right must be smaller than the first word of the next line, otherwise that word would have fitted. Hidden paragraphs
 // (closed skills, closed groups, hidden kit panels) are skipped: open them first to check them too.
 (() => {
-  const isCase = !!document.querySelector('main .why, main details');
+  const isCase = !!document.querySelector('main .why, main details, main[data-reader]'); // main[data-reader]: plain reader pages such as /legal/
   if (isCase) {
     for (const w of document.querySelectorAll('main .why-body')) w.hidden = false;
     for (const d of document.querySelectorAll('main details')) d.open = true;
