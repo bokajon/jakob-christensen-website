@@ -1955,14 +1955,14 @@
 })();
 </script><!--cb:js:end-->
 <script>
-/* Divider letters 0-2px off the line (Jakob, 2026-12-09). Done here, not in the markup, because the build scripts find the dividers by their plain text. Fixed offsets, so nothing jumps between visits; templates are split too, before they are cloned. */
+/* Divider letters 0-0.4px off the line (Jakob, 2026-12-09: first 0-2px, then "statt 0-2 mach 0-0.4"). Done here, not in the markup, because the build scripts find the dividers by their plain text. Fixed offsets, so nothing jumps between visits; templates are split too, before they are cloned. */
 (function () {
   var y = [1, -1, 2, 0, -2, 1, -1, 0, 2, -1, 1, -2, 0, 1, -1, 2, -2, 1, 0, -1], k = 0;
   function split(root) {
     root.querySelectorAll('.group-divider > span').forEach(function (sp) {
       if (sp.dataset.jit) return; sp.dataset.jit = 1;
       var t = sp.textContent; sp.textContent = '';
-      for (var c of t) { if (c === ' ') { sp.append(' '); continue; } var i = document.createElement('i'); i.style.setProperty('--y', y[k++ % y.length] + 'px'); i.textContent = c; sp.append(i); }
+      for (var c of t) { if (c === ' ') { sp.append(' '); continue; } var i = document.createElement('i'); i.style.setProperty('--y', (y[k++ % y.length] * 0.2).toFixed(1) + 'px'); i.textContent = c; sp.append(i); }
     });
   }
   document.querySelectorAll('template').forEach(function (t) { split(t.content); });
