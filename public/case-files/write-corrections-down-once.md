@@ -26,14 +26,6 @@ Rule of thumb: **Write a correction down the second time, as one short line.** K
 
 Counted in a local copy of the messages I typed, plus 1,548 messages that the copy had left out and that I recovered from the session logs. The link and line-break messages were read one by one, and the yes answers were found by their wording.
 
-### My link corrections per 100 messages
-
-- 10 to 27 November, before the rule as its own line: 0.15 (8 in 5,310 messages)
-- 28 November to 7 December, after the rule and the first check: 0.14 (3 in 2,179 messages)
-- 2 December 22:40 to 7 December, after the last gap in the check was closed: 0 (0 in 903 messages)
-
-The rate hardly changed after the rule, and each of the three corrections after it was about a kind of link the check did not look at yet. At the old rate I would have expected 1.4 corrections in the last 903 messages. Zero happens by chance in about one case in four, so it is a hint and no proof.
-
 ### Replies in which the agent named a file without a link
 
 - 10 to 26 November, before the rule and the check: 25.6% (1,931 of 7,557 replies)
@@ -43,30 +35,13 @@ Measured with the same check, run afterwards over every reply that ended a turn,
 
 ### Size of my global rules file, 7 November to 9 December
 
-- 7 Nov: 2,673 tokens (8.3 KB)
-- 13 Nov: 3,826 tokens (11.8 KB)
-- 29 Nov, before the first trim: 9,437 tokens (29.0 KB)
-- 29 Nov, after the trim: 7,207 tokens (21.5 KB)
-- 2 Dec: 8,812 tokens (26.5 KB)
-- 3 Dec, before the second trim: 9,820 tokens (29.7 KB)
-- 6 Dec, before the third trim: 9,175 tokens (27.6 KB)
-- 7 Dec, before the fourth trim: 9,221 tokens (28.0 KB)
-- 7 Dec, after the fourth trim: 7,817 tokens (23.5 KB)
-- 9 Dec, before the fifth trim: 24.5 KB (tokens not counted)
-- 9 Dec, after the fifth trim: 3.4 KB (tokens not counted)
+- 7 Nov: 8.3 KB
+- 29 Nov, before the first trim: 29.0 KB
+- 7 Dec, before the fourth trim: 28.0 KB
+- 9 Dec, before the fifth trim: 24.5 KB
+- 9 Dec, after the fifth trim: 3.4 KB
 
-Tokens were counted with Claude Sonnet 5, and the size in kilobytes is in brackets. The text comes from saved copies of the file and from the times an agent wrote the whole file. The two rows of 9 December are sizes in bytes only (24,521 and 3,429), taken from the copy saved before the reset and from the file itself.
-
-### Size of the rules file of this website in tokens, 23 November to 7 December
-
-- 23 Nov: 207 tokens (0.5 KB)
-- 28 Nov: 831 tokens (2.3 KB)
-- 1 Dec: 1,336 tokens (3.8 KB)
-- 3 Dec: 2,355 tokens (6.8 KB)
-- 6 Dec: 4,694 tokens (13.1 KB)
-- 7 Dec: 5,062 tokens (14.1 KB)
-
-Tokens counted the same way, from the version history of the file, last state of each day. It had 43 changes in these two weeks and one of them made it smaller, by 0.4 KB.
+Sizes in kilobytes, taken from saved copies of the file and from the times an agent wrote the whole file. The two sizes of 9 December are 24,521 and 3,429 bytes.
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
@@ -78,7 +53,7 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 2. **Do not turn every correction into a rule.** A correction stays out of the rules file when it is about one task or one file, when it is a taste that may change next week, or when an existing line already covers it, so you sharpen that line. A permission that applies every time is the exception and becomes a standing line at once (rule 5).
 
-   Why: Writing everything down took my global file from 8.3 KB on 7 November to 29.0 KB on 29 November. 79 of the 85 edits that month made it longer, by 17.6 KB together. I did not count how many corrections this rule would have kept out, so it is the rule I would set, not one I tested.
+   Why: Writing everything down more than tripled my global file in three weeks. 79 of the 85 edits that month made it longer, by 17.6 KB together. I did not count how many corrections this rule would have kept out, so it is the rule I would set, not one I tested.
 
 3. **Start every rule with the moment it applies.** Name the moment by what you do, for example "whenever you name a file", not by what you were told to do.
 
@@ -106,7 +81,7 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    The fifth trim, on 9 December, is the strongest case for this rule so far. The global file went from 24,521 to 3,429 bytes, 86 percent less, against 26 percent for the first trim and 16 percent for the fourth. It now names its own budget of about 1,200 tokens in its first lines, and 3,429 bytes are about 860 tokens at four bytes per token. Before I cut, I saved a copy of every file I changed, with a list of their hashes and a script that undoes everything. The old wording of every rule went word for word into the detail file, where all five trims left a copy (29.0 KB for the first), and a line-by-line check found no missing line in the global file. The reset is new, so I do not know whether the file stays small.
 
-What these rules cost: the seven rules above are 1,908 characters as downloaded, which is about 477 tokens by the rough rule of four characters per token. My own file cost 9,221 tokens at the start of each session before the fourth trim and 7,817 after it. After the fifth trim it is 3.4 KB, which I did not count in tokens.
+What these rules cost: the seven rules above are 1,908 characters as downloaded, which is about 477 tokens by the rough rule of four characters per token. My own file cost 9,221 tokens at the start of each session before the fourth trim and 7,817 after it. I did not count the file after the fifth trim in tokens.
 
 ## What Claude Code already does for you
 
@@ -143,7 +118,7 @@ Claude Code has built-in versions of some parts of this loop. I read its documen
 
 ## What else I measured
 
-I tested more questions about why the file grows and whether it matters: the file grew in all nine of its parts, its rule lines got longer, and text that scripts add to each session grew by more than the first trim had saved. Plain rules held at every file size up to 120 KB, only two colour marks dropped out. The six questions are in the chapter below.
+I tested more questions about why the file grows and whether it matters: its rule lines got longer, and text that scripts add to each session grew by more than the first trim had saved. Plain rules held at every file size up to 120 KB, only two colour marks dropped out. The six questions are in the chapter below.
 
 ## Run it on your own logs
 
@@ -155,13 +130,9 @@ node count-rule-file-edits.mjs <path to your rules file>
 
 It prints the total, the number of session files, the first and last day and a count per month. Add `--until 2026-12-07` to stop at the end of a day, and `--list` for one line per edit. The count shows how often the file was touched, not how much each edit added, so read it next to the size of the file.
 
-## The six measurements
+## The four measurements
 
 A count of a few runs is loose, so where it matters I give a 95 percent interval, the range of true rates that would still produce that count.
-
-### Which parts of the file grew?
-
-I split each saved copy of my global file at its headings. Between 7 November and 7 December the file grew from 8.3 to 28.0 KB and every one of the nine parts grew, most in the sections on how I work (2.2 to 6.8 KB), on how to talk to me (1.1 to 4.9 KB), on honesty (0.6 to 3.9 KB) and on subagents and sessions (0.9 to 4.1 KB). Of the 4.5 KB the fourth trim removed, 2.4 KB came out of the subagents section.
 
 ### Did the rule lines get longer?
 
@@ -170,10 +141,6 @@ I counted every list item as one rule line. The average line went from 289 chara
 ### Does text from scripts add to the cost?
 
 Hooks add text to the agent's context, for example when a session starts. The average hook text per session went from 1,180 characters (about 470 tokens) in early November to 9,094 (about 3,640 tokens) between 29 November and 2 December, and fell to 1,569 (about 630 tokens) on 7 December. After the first trim, which took 2,230 tokens out of the file, the hook text grew by about 3,170 tokens. I did not test why.
-
-### Why was the file edited?
-
-Claude Sonnet 5 labelled each of the 85 edits to the global file between 7 November and 7 December from the messages I had typed just before it: 29 followed a correction after a mistake of the agent, 20 were a request from me and 36 are unclear. I checked 10 labels and agreed with 9. 79 of the edits made the file longer, by 17.6 KB together.
 
 ### Are other people's rules files this big?
 
@@ -190,10 +157,10 @@ Only two marks dropped out, a red and an orange circle at the start of a line th
 | Claim | What I found |
 | --- | --- |
 | "If you say it once, the agent will remember." | Not in my data. The link correction took eight messages, and the rule that existed already did not fire, because its trigger was too narrow. |
-| "A rule in the file is enough." | No. With the rule as its own line and a check, 13.0% of the agents' replies still named a file without a link, against 25.6% before, and on 4 to 7 December the daily share was back at 16.2 to 22.2%. The check stopped 669 of those replies before they reached me. |
+| "A rule in the file is enough." | No. My link corrections stayed at the same rate after the rule (8 in 5,310 messages before, 3 in 2,179 after), and each of the three later ones was about a kind of link the check did not cover yet. With the rule as its own line and a check, 13.0% of the agents' replies still named a file without a link, against 25.6% before, and on 4 to 7 December the daily share was back at 16.2 to 22.2%. The check stopped 669 of those replies before they reached me. |
 | "A permission given once is given for good." | Only if it is written down as a standing one. Before I wrote it down I typed a yes at least 42 times, and at least four more after 1 December. |
-| "Write every correction into the rules file." | Not every one. Doing that took my global file from 8.3 KB to 29.0 KB in three weeks. |
-| "A trim makes the file short for good." | Not for the first four trims. After the first the file was back to 26.5 KB within three days, and to 24.5 KB two days after the fourth. The fifth cut it to 3.4 KB, and it is too new to say whether that lasts. |
+| "Write every correction into the rules file." | Not every one. Doing that more than tripled my global file in three weeks. |
+| "A trim makes the file short for good." | Not for the first four trims. After the first the file was back near its old size within three days, and two days after the fourth it was still large. The fifth cut it by 86 percent, and that is too new to say whether that lasts. |
 | "Trimming deletes rules." | Not in my case. Each trim kept the long wording in a second file, which grew by 27 KB in four days, and after the fifth a line-by-line check found no missing line in the global file. |
 | "Only the rules I add make the file grow." | Not in my data. In a month the rule lines went from 23 to 55 and the average line from 289 to 485 characters, so lines I already had got longer too. |
 
@@ -210,15 +177,15 @@ Only two marks dropped out, a red and an orange circle at the start of a line th
 | What | Value | Where it comes from |
 | --- | --- | --- |
 | Messages I typed | 9,979, 31 October to 7 December (8,431 from the copy plus 1,548 recovered, so 15.5% were missing from the copy) | local copy, session logs |
-| My link corrections, before | 8 in 5,310 messages (0.15 per 100), on 10, 20, 24 (twice), 25 and 27 (three times) November | read one by one |
-| My link corrections, after | 3 in 2,179 messages (0.14 per 100), on 28 November and twice on 2 December | read one by one |
+| My link corrections, before | 8 in 5,310 messages, on 10, 20, 24 (twice), 25 and 27 (three times) November | read one by one |
+| My link corrections, after | 3 in 2,179 messages, on 28 November and twice on 2 December | read one by one |
 | My link corrections since the last gap was closed | 0 in 903 messages, 2 December 22:40 to 7 December (1.4 expected at the old rate) | read one by one |
 | Agent replies that named a file without a link, 10 to 26 November | 25.6% (1,931 of 7,557) | the same check, run afterwards over every reply that ended a turn, in the wording written first |
 | Agent replies that named a file without a link, 27 November to 7 December | 13.0% (845 of 6,520), daily values from 7.1% to 11.9% on 30 November to 3 December and 16.2% to 22.2% on 4 to 7 December | the same check, run afterwards |
 | Replies the check stopped, 27 November to 7 December | 669 for files without a link in 8,018 turns (8.3%), 759 (9.5%) with chat links, web addresses and page addresses | the entries the check wrote to the session logs |
 | One-line yes answers to push, deploy or publish | at least 46: 39 counted in the copy (36 before 1 December, 3 after) plus at least 7 in the recovered messages (6 before, 1 after) | found by their wording, not read in context |
 | Line-break corrections | 6: 25 November, 26 November and four times on 6 December | read one by one |
-| Global rules file | 8.3 KB on 7 November, 29.0 KB on 29 November, 28.0 KB before and 23.5 KB after the fourth trim on 7 December, 24,521 bytes (76 lines) before and 3,429 bytes (25 lines, 16 rules) after the fifth trim on 9 December | saved copies, whole-file writes, the file itself |
+| Global rules file | sizes before and after each trim, 7 November to 9 December, and 76 lines before and 25 lines (16 rules) after the fifth trim | saved copies, whole-file writes, the file itself |
 | Trims of the global file | 5, on 29 November, 3, 6, 7 and 9 December | detail file, my notes |
 | Rule lines in the global file | 52 on 2 December, 55 on 7 December before the fourth trim, 16 on 9 December after the fifth | saved copies, the file |
 | Copy of the file for Codex | 25.7 KB on 7 December, 25,938 bytes before and 3,429 bytes after the reset on 9 December, then identical to the Claude file | saved copy, `cmp` and SHA-256 |

@@ -10,7 +10,7 @@ I never asked what my rules and hooks cost, so I ran the same five bug fixes wit
 
 I keep a global rules file of about 5,400 tokens and a set of hooks. Every line you always load is sent again with every request, so a line costs something each time the agent works. A hook that prints text adds to that cost without showing up in any rules file.
 
-This case uses what I already had: one small experiment on the price of a longer start, and a count of what my hooks wrote into my own sessions. It gives a price per thousand tokens for the calculator, the hook numbers by event and a way to decide where each line should live. It does not tell you whether your rules work. [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) and [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/) cover that.
+This case uses what I already had: one small experiment on the price of a longer start, and a count of what my hooks wrote into my own sessions. It gives a price per thousand tokens, the hook numbers by event and a way to decide where each line should live. It does not tell you whether your rules work. [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) and [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/) cover that.
 
 Rule of thumb: **Every line you always load is paid for on every request.** In my experiment a thousand tokens of rules text cost about 2.1 cents per task, so a line has to prevent a real mistake to earn its place.
 
@@ -26,19 +26,13 @@ Both groups solved 10 of 10 runs. A run cost 1.63 dollars on average with the le
 | Long | 105,951 | 10 of 10 | 2.04 dollars | 2.07 dollars | 210 s |
 | Long minus lean | 19,945 |  | plus 0.41 dollars (interval plus 0.11 to plus 0.67) | plus 0.47 dollars | plus 11 s |
 
-| Task | Lean, average of 2 runs | Long, average of 2 runs | Long minus lean | Requests per run |
-| --- | --- | --- | --- | --- |
-| Task 1 | 0.96 dollars | 1.49 dollars | plus 0.53 dollars | 10.5 |
-| Task 2 | 2.54 dollars | 2.99 dollars | plus 0.46 dollars | 20.5 |
-| Task 3 | 1.40 dollars | 1.17 dollars | minus 0.23 dollars | 15.2 |
-| Task 4 | 1.64 dollars | 2.42 dollars | plus 0.78 dollars | 25.5 |
-| Task 5 | 1.60 dollars | 2.11 dollars | plus 0.51 dollars | 15.0 |
+Four of the five tasks cost more with the long start, by 0.46 to 0.78 dollars each, and one cost 0.23 dollars less, so the average rise is not carried by a single task.
 
 From this I get a price (my own calculation): 0.41 dollars divided by the 19,945 extra tokens is about 2.1 cents per thousand tokens of rules text per task, and about 0.6 to 3.4 cents at the ends of the interval. The price list predicts less. Sonnet 5 costs 2 dollars per million input tokens, writing text to the cache (a store that lets the model reread text it has already seen at a lower price) for an hour costs twice that, and reading it back costs 0.1 times. For 19,945 tokens over the 17 requests of an average run that comes to about 0.14 dollars, or 0.72 cents per thousand tokens, which lies inside the low end of my interval.
 
 Part of the gap comes from the runs themselves. On average the long runs wrote 22,000 more tokens to the cache, read 338,000 more tokens from it and produced 4,600 more output tokens than the lean runs, which the 17-request calculation does not include. At list prices these extras add up to about 0.20 of the 0.41 dollars. Claude Code also reports higher totals than the price list gives for the logged tokens of my runs (1.00 and 1.20 dollars per run against the reported 1.63 and 2.04), and I did not find out why. So I can explain about half of the difference and do not know the rest.
 
-The formula behind the calculator on the page: cost per task = tokens of rules text / 1,000 x 2.06 cents (interval 0.55 to 3.36 cents, price list alone 0.72 cents for Sonnet 5), and cost per week = cost per task x tasks per week. At my 5,400 tokens and 100 tasks a week that is about 11.10 dollars a week (interval 2.98 to 18.14, price list alone 3.89). It assumes a task with about 17 requests, and that the cost grows in a straight line from 0 to 30,000 tokens, which I did not test. The dollars are API list prices as Claude Code reports them, and how much of a subscription limit this uses is not measured.
+As a worked example, the cost per task is the tokens of rules text / 1,000 x 2.06 cents (interval 0.55 to 3.36 cents, price list alone 0.72 cents for Sonnet 5). My global rules file has about 5,400 tokens, so it costs about 11.1 cents per task, or about 11.10 dollars a week at 100 tasks (interval 2.98 to 18.14, price list alone 3.89). It assumes a task with about 17 requests like the five I ran, and a cost that grows in a straight line with the text, which I did not test beyond 20,000 tokens. The dollars are API list prices as Claude Code reports them, and how much of a subscription limit this uses is not measured.
 
 ## What my hooks add
 
@@ -46,14 +40,16 @@ A hook is a script that Claude Code runs at fixed moments, for example when a se
 
 The window is the 3,683 main sessions that started up to 7 December (helper agents not counted), 1,908 of them with hook text.
 
-| Hook event | Characters added as context | Attachments | Characters in blocking messages | Blocking messages | Tokens (about) |
-| --- | --- | --- | --- | --- | --- |
-| SessionStart | 5,381,368 | 2,236 | 0 | 0 | 1,345,000 |
-| UserPromptSubmit | 921,013 | 3,052 | 0 | 0 | 230,000 |
-| PostToolUse | 297,620 | 1,504 | 10,908 | 32 | 77,000 |
-| PreToolUse | 259,457 | 1,138 | 0 | 0 | 65,000 |
-| Stop | 0 | 0 | 1,000,644 | 1,808 | 250,000 |
-| All events | 6,859,458 | 7,930 | 1,011,552 | 1,840 | 1,968,000 |
+| Hook event | Characters added as context | Characters in blocking messages |
+| --- | --- | --- |
+| SessionStart | 5,381,368 | 0 |
+| UserPromptSubmit | 921,013 | 0 |
+| PostToolUse | 297,620 | 10,908 |
+| PreToolUse | 259,457 | 0 |
+| Stop | 0 | 1,000,644 |
+| All events | 6,859,458 | 1,011,552 |
+
+SessionStart hooks wrote 5.38 million characters, more than all other hook events together. A character is about a quarter of a token, so that is about 1.35 million tokens. The count is text, and says nothing about how much of it the agent used.
 
 A SessionStart hook runs not only when a session starts but also when it is resumed, cleared with /clear or compacted. In my logs it ran about 2.1 times per session that has one (2,236 attachments in 1,047 sessions), and I did not check which of those moments produced the extra runs. One run adds about 2,400 characters, or about 600 tokens. Per session the hook therefore adds about 5,140 characters, or about 1,285 tokens in total, and only the first run comes before I type anything. If all of that were carried on every request like rules text, at my price it would be about 2.6 cents per task, which is my calculation and not a measurement. The blocking messages of my Stop hook average 553 characters (about 138 tokens) in 1,808 messages over 815 sessions.
 

@@ -108,7 +108,6 @@ I tested this prompt on 2026-12-06 in a scratch project. The result is under Cla
 | --- | --- |
 | "A worktree with copied or linked `node_modules` is faster than `npm ci`." | Yes, and a link is faster still. Test of 2026-12-06, median of five runs: link 0.02 s, copy 4.4 s, `npm ci` 8.6 s. The transcript values (8 s for a new worktree, 11 s for `npm ci`) come from different calls. |
 | "Running only the related tests is faster than the full check." | Typical times 24 s against 62 s. These are different changes, not the same change run both ways, so the gap is not a saving per change. |
-| "One of my two main projects is much faster than the other." An agent once guessed this was due to old worktrees and large files, without measuring speed. | Agent time per back-and-forth: the median was 45 s against 61 s, but the average was 182 s against 180 s. The medians differ, the averages do not. I did not recompute these per-project numbers after the script fix. |
 
 ### Check your own setup (the timing prompt)
 

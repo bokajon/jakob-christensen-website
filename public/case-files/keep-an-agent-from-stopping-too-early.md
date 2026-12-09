@@ -26,18 +26,6 @@ Rule of thumb: **An agent stops only when the job is done or only I can decide.*
 
 Counted by hand from what the agent had written just before my message.
 
-### Stops that my stop hook let through in one week, 1 to 7 December (301 stops)
-
-- A background run was still going: 163
-- Waiting for me or for another session: 57
-- The hook had already blocked twice: 43
-- A note I wrote by hand: 21
-- I had told the agent to work alone while I was away: 17
-
-Every one of these 301 stops still had something open.
-
-
-
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
 Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session. Paste the rules into the file your agent reads.
@@ -80,13 +68,13 @@ Every line in a rules file is read on every request. The four rules above, as yo
 
 3. **Count your own wake-up messages once a week.** Count only the ones you typed after the agent had really stopped, so you can see whether a new rule helps. The script [count-wakeups.mjs](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/count-wakeups.mjs) does this for Claude Code session files: run `node count-wakeups.mjs` and it prints the count per week.
 
-   Why: Per 100 of my messages the count was 0.70 until 12 November, 2.79 from 13 to 15 November, 0.80 until the end of November and 2.08 in the first week of December. It followed my amount of parallel integration work, so I cannot say the new rules lowered it.
+   Why: The count follows how much parallel integration work I had in each period, so it moves for reasons other than my rules and I cannot say the new rules lowered it.
 
 ## Claims checked
 
 | Claim | What I found |
 | --- | --- |
-| "A hook that blocks stopping fixes early stopping." | Not on its own. The log of my hook starts on 1 December, and the wake-ups per 100 messages in the first week of December (2.08) were higher than in the second half of November (0.80). |
+| "A hook that blocks stopping fixes early stopping." | Not on its own. In the first week of my hook's log, 301 stops with open items still got through. |
 | "Agents stop because they are lazy." | In my data most stops have a cause I can name: waiting for a result, a question, a report with a remainder. The agent ended a turn, it did not refuse to work. |
 | "Typing continue while the agent works wakes it." | It does not need to be woken then. 10 of my one-word messages arrived while the agent was still working, and they were delivered at its next step. |
 
@@ -126,7 +114,6 @@ A message typed while the agent works is not a wake-up, because it waits in line
 - Longer messages were found with a word filter, so a wake-up worded differently is not counted, and neither is a stop I never noticed.
 - Two helper agents sorted the same 135 texts without seeing my labels. Cohen's kappa, which is agreement beyond what chance would give (1 is perfect, 0 is chance), was 0.79 between the two helpers and 0.64 and 0.63 between each helper and my labels. All three agreed on 87 of the 135 texts. The lines between question, offer and my own action are the blurry ones: the most common split was my "question" against the helpers' "my action" (8 times). I re-read 10 of the 26 texts where both helpers agreed with each other against my label: in 3 my label was right, in 7 the helpers were, so some of my groups are probably a little off. I did not recount the groups.
 - Three different counts on this page are 43 by chance: stops while the agent waited for a result (of the 135), stops that came after the hook had already blocked twice (of the 301), and blocks that I counted as closed (of the 331).
-- The rates per 100 messages follow how much parallel integration work I had in each period. They show that the count moves, not why it moved.
 - The silent stops are sessions of 31 October to 7 December that hold at least one message I typed, and the script counts one when the file ends on an agent reply, the agent's last task list still has a step that is not completed, and the agent did not mark the list as finished with a closing call after the last change. Sessions that ended with a closed list are left out (1,687). My first count found 101 hits, and the published script finds 98 in the same 3,285 sessions. I cannot reproduce the other 3, so I did not redraw the hand check: I read 20 of the first 101, drawn with a seeded random number generator (seed 20261208), and judged each from its task list, its last reply and, in two cases, its last tool calls. In 9 real work was left open: 4 of them stopped after I had interrupted the agent or the app crashed, 3 were cut off in the middle of a check, a build or an integration, 1 was a coordinator still waiting for sessions that were running, and 1 was a build with 5 of its 7 steps still open when I asked how long it would take. In the other 11 the work was finished, committed or reported done, and the list had only not been ticked off, so the script counts them wrongly. 9 of 20 is 45 %, and with a sample this small the true share lies between about 26 % and 66 % (Wilson interval), which would mean roughly 25 to 65 of the 98. I did not read the other hits, and a session that was still running when I counted can look like a stop. The count does not see an agent that stopped early without keeping a task list, or one that ended with a closed list while work remained.
 - One person, one machine.
 

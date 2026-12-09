@@ -18,10 +18,6 @@ Rule of thumb: **Crashes came from what sessions left running, not from the sess
 
 Three kinds of program piled up. Dev servers serve your project on your own computer while you work on it, for example Vite, a common JavaScript development tool. Test workers each run part of a test suite. Headless browsers are browsers without a window that scripts start in the background.
 
-**Example**
-
-When Windows runs short of memory, it writes a warning to its event log (event 2004, "low virtual memory condition", meaning the memory it can still promise to programs is nearly used up). The warning names the three programs holding the most memory. The daily counts are in the table under "How the numbers were measured". On the evening of 13 November a cleanup stopped the leftover programs, and the new rules went in.
-
 **Key numbers**
 
 Warnings fell from about 24 to 2 a day after the cleanup.
@@ -39,43 +35,29 @@ Paste the rules into the file your agent reads at every start: CLAUDE.md for Cla
 
    Why: A dev server is a node.exe process, and it keeps its memory until someone stops it, even after the branch it served is merged.
 
-   The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
-
 2. **Clean up leftovers at the start.** At the start of a session, check running dev servers and headless browsers for paths that point to a worktree folder that no longer exists, and stop only those. In Claude Code, a hook can enforce this: it runs a script when a session starts that does the cleanup.
 
    Why: A server whose folder is gone has nothing left to serve but still holds its memory, so stopping it disturbs no other session.
-
-   The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
 
 3. **Give each dev server a fixed port.** Give each dev server its own fixed port per worktree and make it fail instead of moving to another one (in Vite: `strictPort`).
 
    Why: Without a fixed port, a new server quietly starts on the next free port while the old one keeps running, and you may be looking at the old page without noticing.
 
-   The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
-
 4. **Keep other sessions' folders out of the watcher.** Keep the worktree folders of other sessions, and the `.claude` folder Claude Code keeps in your project, out of the dev server's file watcher (in Vite: `server.watch.ignored`).
 
    Why: The file watcher is the part of a dev server that notices changed files and reloads. Every other session's worktree is a full copy of the project, so the watcher follows far more files, none of which belong to the page the server shows.
-
-   The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
 
 5. **Run tests in few, separate processes.** Run tests in separate processes (forks, Vitest's default) rather than threads, with only a few workers. Run tests that need no browser page (DOM) without a DOM environment. In Vitest, the setting `pool` chooses between forks and threads.
 
    Why: A test that never touches a page does not need a simulated one. Fewer workers means fewer processes holding memory at once.
 
-   The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
-
 6. **One integration at a time.** Allow one integration at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when that process no longer exists. The lock file does the enforcing, so the agent does not have to remember the rule.
 
    Why: A full check starts many processes at once, and two checks running at the same time need the memory for both.
 
-   The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
-
 7. **Retry a red check once with one worker.** If a check fails under load, repeat it once with a single worker. If it fails again, the failure counts. If the retry passes, name the test in your merge report as a possible flaky test or concurrency bug.
 
    Why: Under load a test can fail on timing alone, for example on a time limit because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code.
-
-   The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).
 
 Letting a small commit test only the files it touches, and running the full check only when you integrate, is measured in [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/). The full check is the project's whole run of tests, lint and build. It also matters here: a full test run on every commit starts test workers far more often than needed, and when several sessions commit at the same time those runs stack up. Integrating means merging a finished branch into main after the full check.
 
@@ -136,52 +118,6 @@ The years are the dates the pages carry, so the two oldest describe the Windows 
 
 - Windows low-memory warnings fell from about 24 a day to about 2 a day on the evening of 13 November 2026, while more sessions were active per day.
 - The numbers under each rule show the problem, not whether the rule fixed it.
-
-### Warnings per day (20 Oct to 29 Nov 2026)
-
-| Day | Warnings |
-| --- | --- |
-| 20.10. | 7 |
-| 21.10. | 0 |
-| 22.10. | 1 |
-| 23.10. | 1 |
-| 24.10. | 1 |
-| 25.10. | 3 |
-| 26.10. | 4 |
-| 27.10. | 2 |
-| 28.10. | 0 |
-| 29.10. | 0 |
-| 30.10. | 16 |
-| 31.10. | 33 |
-| 01.11. | 17 |
-| 02.11. | 3 |
-| 03.11. | 3 |
-| 04.11. | 5 |
-| 05.11. | 22 |
-| 06.11. | 24 |
-| 07.11. | 34 |
-| 08.11. | 32 |
-| 09.11. | 27 |
-| 10.11. | 17 |
-| 11.11. | 19 |
-| 12.11. | 11 |
-| 13.11. | 24 |
-| 14.11. | 3 |
-| 15.11. | 2 |
-| 16.11. | 0 |
-| 17.11. | 2 |
-| 18.11. | 1 |
-| 19.11. | 0 |
-| 20.11. | 0 |
-| 21.11. | 0 |
-| 22.11. | 0 |
-| 23.11. | 0 |
-| 24.11. | 4 |
-| 25.11. | 5 |
-| 26.11. | 9 |
-| 27.11. | 4 |
-| 28.11. | 1 |
-| 29.11. | 1 |
 
 ### Measurements
 

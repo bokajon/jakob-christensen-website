@@ -363,8 +363,6 @@ html { scroll-behavior: smooth; }
     <nav class="glance" aria-label="The agent rules at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Stop your dev servers after the merge</a></li><li><a href="#rule-2">Clean up leftovers at the start</a></li><li><a href="#rule-3">Give each dev server a fixed port</a></li><li><a href="#rule-4">Keep other sessions' folders out of the watcher</a></li><li><a href="#rule-5">Run tests in few, separate processes</a></li><li><a href="#rule-6">One integration at a time</a></li><li><a href="#rule-7">Retry a red check once with one worker</a></li></ol></nav>
     <p>Three kinds of program piled up: <span class="term" data-term="dev-server">dev servers</span>, <span class="term" data-term="test-worker">test workers</span> and <span class="term" data-term="headless-browser">headless browsers</span>.</p>
 
-    <p class="more" style="margin-top:2.25rem">Example</p>
-    <p>When Windows runs short of memory, it writes a warning to its event log (event 2004, "low virtual memory condition", meaning the memory it can still promise to programs is nearly used up). The warning names the three programs holding the most memory. This is how many of those warnings my computer logged each day:</p>
 
     <figure class="figbox" style="margin-top:1rem">
       <p class="figt">Warnings fell from about 24 to 2 a day after the cleanup</p><p class="figs">Windows low-memory warnings per day, 20 Oct to 29 Nov 2026</p>
@@ -389,49 +387,49 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Stop your dev servers after the merge</h3>
           <p class="r">After a <span class="term" data-term="branch">branch</span> is merged, stop the dev servers that its worktree started, and no others. In Claude Code, a hook that runs after the merge command can stop those dev servers.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>A dev server is a node.exe process, and it keeps its memory until someone stops it, even after the branch it served is merged.</p><p class="eff">The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>A dev server is a node.exe process, and it keeps its memory until someone stops it, even after the branch it served is merged.</p></div></div>
       </li>
       <li id="rule-2">
         <div class="what">
           <h3 class="t">Clean up leftovers at the start</h3>
           <p class="r">At the start of a session, check running dev servers and headless browsers for paths that point to a worktree folder that no longer exists, and stop only those. In Claude Code, a hook can enforce this: it runs a script when a session starts that does the cleanup.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>A server whose folder is gone has nothing left to serve but still holds its memory, so stopping it disturbs no other session.</p><p class="eff">The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>A server whose folder is gone has nothing left to serve but still holds its memory, so stopping it disturbs no other session.</p></div></div>
       </li>
       <li id="rule-3">
         <div class="what">
           <h3 class="t">Give each dev server a fixed port</h3>
           <p class="r">Give each dev server its own fixed port per worktree and make it fail instead of moving to another one (in Vite: <code>strictPort</code>).</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>Without a fixed port, a new server quietly starts on the next free port while the old one keeps running, and you may be looking at the old page without noticing.</p><p class="eff">The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>Without a fixed port, a new server quietly starts on the next free port while the old one keeps running, and you may be looking at the old page without noticing.</p></div></div>
       </li>
       <li id="rule-4">
         <div class="what">
           <h3 class="t">Keep other sessions' folders out of the watcher</h3>
           <p class="r">Keep the worktree folders of other sessions, and the <code>.claude</code> folder Claude Code keeps in your project, out of the dev server's <span class="term" data-term="file-watcher">file watcher</span> (in Vite: <code>server.watch.ignored</code>).</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>Every other session's worktree is a full copy of the project, so the watcher follows far more files, none of which belong to the page the server shows.</p><p class="eff">The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>Every other session's worktree is a full copy of the project, so the watcher follows far more files, none of which belong to the page the server shows.</p></div></div>
       </li>
       <li id="rule-5">
         <div class="what">
           <h3 class="t">Run tests in few, separate processes</h3>
           <p class="r">Run tests in separate processes (forks, Vitest's default) rather than threads, with only a few workers. Run tests that need no browser page (DOM) without a DOM environment. In Vitest, the setting <code>pool</code> chooses between forks and threads.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-5">Why</button><div class="why-body" id="why-5" hidden><p>A test that never touches a page does not need a simulated one.</p><p>Fewer workers means fewer processes holding memory at once.</p><p class="eff">The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-5">Why</button><div class="why-body" id="why-5" hidden><p>A test that never touches a page does not need a simulated one.</p><p>Fewer workers means fewer processes holding memory at once.</p></div></div>
       </li>
       <li id="rule-6">
         <div class="what">
           <h3 class="t">One integration at a time</h3>
           <p class="r">Allow one integration at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when that process no longer exists. The lock file does the enforcing, so the agent does not have to remember the rule.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>A full check starts many processes at once, and two checks running at the same time need the memory for both.</p><p class="eff">The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>A full check starts many processes at once, and two checks running at the same time need the memory for both.</p></div></div>
       </li>
       <li id="rule-7">
         <div class="what">
           <h3 class="t">Retry a red check once with one worker</h3>
           <p class="r">If a check fails under load, repeat it once with a single worker. If it fails again, the failure counts. If the retry passes, name the test in your merge report as a possible flaky test or concurrency bug.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-7">Why</button><div class="why-body" id="why-7" hidden><p>Only the agent can put the possible concurrency problem into the report to the human, so this is one line in the agent rules.</p><p>Under load a test can fail on timing alone, for example on a time limit because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code.</p><p class="eff">The whole set together: about 24 warnings a day before the cleanup, about 2 after (see How the numbers were measured).</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-7">Why</button><div class="why-body" id="why-7" hidden><p>Only the agent can put the possible concurrency problem into the report to the human, so this is one line in the agent rules.</p><p>Under load a test can fail on timing alone, for example on a time limit because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code.</p></div></div>
       </li>
     </ol>
     <p>Letting a small <span class="term" data-term="commit">commit</span> test only the files it touches, and running the <span class="term" data-term="full-check">full check</span> only when you integrate, is measured in <a href="/case-files/rules-for-faster-sessions/">Case #002</a>. It also matters here: a full test run on every commit starts test workers far more often than needed, and when several sessions commit at the same time those runs stack up. Integrating means merging a finished branch into main after the full check.</p>

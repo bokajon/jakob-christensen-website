@@ -8,22 +8,11 @@ Measured 6 November to 9 December 2026 in the files of Claude Code, Codex and An
 
 Several coding agents on one machine get in each other's way, and the numbers you read from their files mislead you about who did what. In my setup Claude Code, Codex (OpenAI's coding agent, not the ChatGPT chat app) and Antigravity (Google's coding agent, which runs Gemini models) work side by side: Claude Code leads, and Codex and Antigravity mostly run headless, which means a command starts them and nobody types into them. From 6 November to 3 December I started 177 Codex sessions myself and Claude started 59 headless ones. From 4 to 9 December it was 5 sessions by me against 211 headless runs, 192 of them on 8 December, one day after I built launchers, so I do not yet know whether that stays normal. If you add a second or third agent, count the way this page does. These 3 rules for your agents and 4 habits for you are what I would set up first.
 
-**Before you count anything:** Codex copies your Claude Code sessions into its own files, and most of what it holds is headless runs and review threads. On my machine Codex's database lists 2,272 rows and only 182 of them I started myself. The other counting traps follow below.
-
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/)
 
 The comparisons I found online asked which agent is better, and none counted what a person does with several agents over weeks. So I counted my own use: Claude starts nearly all Codex runs and every Antigravity run I found, and my own typing goes into Claude Code.
 
 Rule of thumb: **One agent leads, the others work as tools whose results it checks.**
-
-## Codex runs per week
-
-- 6-19 Nov: 125 by me, 0 headless
-- 20-26 Nov: 25 by me, 16 headless
-- 27 Nov-3 Dec: 27 by me, 43 headless
-- 4-9 Dec (six days): 5 by me, 211 headless
-
-Imported Claude Code sessions and Codex's automatic review threads are not counted.
 
 ## What each agent does for me
 
@@ -70,7 +59,7 @@ Every line in a rule file is read on every request. The three rules above are 1,
 
 1. **Give each agent its own job and note who made what.** Decide which jobs go to which agent and write it down. When results differ in style between the agents, note which agent made each one, because git will not tell you.
 
-   Why: Since 6 November Codex made 452 image calls, and 219 of its 270 headless runs painted at least one image. Antigravity made 86, and since 8 December it also polishes art and runs code. In Codex a turn with an image uses the allowance about 3-5 times faster, so it pays to keep that work in one place. Because the styles differ, I name each texture style after the agent that painted it.
+   Why: In Codex a turn with an image uses the allowance about 3-5 times faster, so it pays to keep that work in one place. Because the styles differ, I name each texture style after the agent that painted it.
 
    Git cannot tell the makers apart: 556 of the 1,876 commits in my game repository carry no co-author line, and I cannot tell which are mine and which are Codex or Antigravity work that Claude committed. A rule that every agent names itself in its commit message left not one such co-author line from Codex or Antigravity in 2,785 commits, so I dropped it.
 
@@ -78,7 +67,7 @@ Every line in a rule file is read on every request. The three rules above are 1,
 
    Why: Claude Code reads AGENTS.md on its own only when no CLAUDE.md exists in the folder or above it (from version 2.1.277), so with a CLAUDE.md it needs an import line or the setting. Codex stops adding rule files after 32 KiB in total. Antigravity cuts every rule file at 24,000 bytes and shares a 20,000-token budget between all active rules, and above that it replaces the largest files with a pointer.
 
-   My CLAUDE.md and AGENTS.md are identical today, 3,429 bytes and 25 lines each, which is 10.5 % of Codex's limit and 14.3 % of Antigravity's limit per file. Until I reset my rule files on 9 December they were 24,521 and 25,938 bytes (79.2 % of Codex's limit) and differed in 7 lines, so both were above the 24,000 bytes at which Antigravity cuts a file off. A note in the file says to change both together, so they stay identical only as long as I copy every change by hand. My global rules file for Antigravity is empty, so my rules reach it through the brief its launcher prepends, and through AGENTS.md only if it reads that file on its own, which I did not test. [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) shows how to keep that shared file short and write each correction into it only once.
+   Keep the one shared file below the smallest of these limits. A note in the file says to change both together, so they stay identical only as long as I copy every change by hand. [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) shows how to keep that shared file short and write each correction into it only once.
 
 3. **Write down which rules only a hook enforces.** List the rules that depend on a hook, so you know that the other agents see only text for them.
 
