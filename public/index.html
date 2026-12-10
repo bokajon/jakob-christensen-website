@@ -371,10 +371,10 @@
     .video.zoom-bars iframe, .video.zoom-bars .cover { width: 150%; height: 150%; left: -25%; top: -25%; }
     /* Fever Dog has its title text (song, band, film, label) burned into the lower left: zoom in less so the whole text stays visible. */
     .video.zoom-out iframe, .video.zoom-out .cover { width: 115%; height: 115%; left: -7.5%; top: -7.5%; }
-    /* Previous / next clip: two arrows side by side, centred at the bottom edge of the window, invisible until the pointer is over them (or a button has keyboard focus). */
-    .clip-nav { position: relative; z-index: 5; width: fit-content; margin: 0 auto; display: flex; gap: 0.25rem; padding: 0.5rem 1.5rem 0.75rem; }
-    .clip-nav button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; opacity: 0; transition: opacity 0.2s ease, color 0.15s ease; }
-    .clip-nav:hover button, .clip-nav button:focus-visible { opacity: 1; }
+    /* Previous / next clip: two arrows side by side, centred at the bottom edge of the window, invisible until the pointer is over the video or the arrow row (or a button has keyboard focus). They fade out 0.6 s late, so a short slip of the pointer does not hide them (Jakob, 2026-12-10: arrows more tolerant). */
+    .clip-nav { position: relative; z-index: 5; width: fit-content; margin: 0 auto; display: flex; gap: 0.25rem; padding: 0.5rem 3rem 1rem; }
+    .clip-nav button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; opacity: 0; transition: opacity 0.2s ease 0.6s, color 0.15s ease; }
+    .video:hover + .clip-nav button, .clip-nav:hover button, .clip-nav button:focus-visible { opacity: 1; transition-delay: 0s, 0s; }
     .clip-nav button:hover { color: var(--accent); }
     .clip-nav svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     footer { margin-top: 3rem; font-size: 0.85rem; color: var(--muted); text-align: center; }
