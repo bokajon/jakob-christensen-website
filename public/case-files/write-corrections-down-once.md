@@ -6,7 +6,7 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured 31 October to 7 December 2026 with Claude Sonnet 5 in Claude Code, file sizes up to 9 December 2026.
 
-I gave my agents the same correction again and again, and when I wrote each one into my rules file, the file grew until I had trimmed it five times in eleven days, the last time by 86 percent. These 7 rules for your agents and 5 habits for you are what I would set up so that a correction is written down once, stays one short line, and the rules file stays short without losing a rule.
+I gave my agents the same correction again and again, and when I wrote each one into my rules file, the file grew until I had trimmed it five times in eleven days, the last time by 86 percent. These 7 rules for your agents and 5 habits for you are what I would set up so that a correction is written down once, stays one short line, and the rules file stays short without losing a rule. On 10 December I tested the link rule against the link check in 80 controlled runs (see Did the rule or the check work?).
 
 **Relevant skills:** [/now-and-then](https://jakobchristensen.com/skills/now-and-then/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/nothing-lost](https://jakobchristensen.com/skills/nothing-lost/)
 
@@ -116,6 +116,21 @@ Claude Code has built-in versions of some parts of this loop. I read its documen
 
    Why: On 7 December my Codex copy was 25.7 KB against 23.5 KB for the Claude file, and the diff showed nine changed lines, because the copy kept the lines that the Claude file had moved into hooks, and I found that only by measuring it. After the reset on 9 December both files are 3,429 bytes, and a byte-for-byte comparison and their SHA-256 hashes say they are the same text. Two identical files cannot drift apart, so keeping them identical is cheaper than keeping a list of differences.
 
+## Did the rule or the check work?
+
+On 10 December I ran a controlled test of the link rule against the link check. Sonnet 5.5 answered five read-only questions about my game repository, for example which files make up the glacier terrain physics, and had to name files in its answer. Each question ran 4 times in each of four groups, 80 runs in all and all 80 valid. The groups were no rule and no check, the rule as one line in the rules file, the check as a Stop hook that sends the agent back when a reply names a file without a link, and both. Afterwards I counted the file names in the replies that had no link.
+
+| Group | Runs | File names without a link, first reply | File names without a link, last reply | Last reply fully linked | Cost per run |
+|---|---|---|---|---|---|
+| No rule, no check | 20 | 489 of 489 (100%) | 489 of 489 (100%) | 0 of 20 | 0.11 dollars |
+| Rule only | 20 | 150 of 638 (24%) | 150 of 638 (24%) | 9 of 20 | 0.14 dollars |
+| Check only | 20 | 470 of 470 (100%) | 23 of 908 (3%) | 12 of 20 | 0.15 dollars |
+| Rule and check | 20 | 149 of 748 (20%) | 26 of 502 (5%) | 15 of 20 | 0.15 dollars |
+
+Without the rule and the check the agent linked no file in any run. The rule alone removed about three quarters of the missing links in the first reply, and the check alone brought the last reply from 100% down to 3%, because the hook sent the agent back 2.0 times per run on average. The two together were best in the number of fully linked last replies, 15 of 20 against 9 of 20 for the rule alone, but the 95 percent intervals (53 to 89% against 26 to 66%) overlap, so 20 runs per group cannot show that both beat the rule. The rule cost about 0.02 dollars more per run than no rule (interval 0.01 to 0.03), the check about 0.04 dollars (0.03 to 0.05).
+
+So in this test the rule works on the first reply, the check works on the last, and neither reaches every reply. This is a test of one model on one repository with read questions only, 20 runs per group, so it does not show how the two behave in my real sessions, where 13.0% of replies still named a file without a link.
+
 ## What else I measured
 
 I tested more questions about why the file grows and whether it matters: its rule lines got longer, and text that scripts add to each session grew by more than the first trim had saved. Plain rules held at every file size up to 120 KB, only two colour marks dropped out. The six questions are in the chapter below.
@@ -217,6 +232,7 @@ I scanned the transcripts for every write and edit of the global file and found 
 - The tests used Claude Sonnet 5 without tools and without the hooks of a real session, so they show only the first answer to a short task. I wrote the tasks myself, intervals are Wilson intervals at 95 percent, and the padding of the size series is text from my own detail file without marks, dashes or first-sentence lines. In the first test the red and orange results rest on 7 and 8 answers.
 - The shares per day in my real sessions come from the main transcripts of all projects on this machine, without helper agents. A recount of 5 December (205 answers) with a second script agreed, and the German check was right on 19 of 20 answers by hand. The scripts are not published.
 - The labels of the edits are Claude Sonnet 5's judgement, and 14 of the 18 edits made while a retrospective skill was running are unclear. The public sizes are bytes of the first CLAUDE.md or AGENTS.md at the top of each repository on 7 December 2026, found through the GitHub search, and the second sample had 84 real files, 13 over 23.5 KB. Both samples are by stars and not representative.
+- The controlled test of 10 December ran one model on one repository with five read-only questions, 4 runs per question and group. Its intervals are Wilson intervals at 95 percent for the share of fully linked last replies, and the cost interval comes from 10,000 resamples. A file name counts when it ends in ts, tsx, js, mjs, json, md, css or html and stands outside a markdown link. A link counts even when its path is not absolute, and the hook uses the same pattern as the count, so it sees exactly what I counted.
 - One person, one machine.
 
 ## Sources

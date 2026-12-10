@@ -361,7 +361,7 @@ html { scroll-behavior: smooth; }
     <h1>7 Rules + 5 Habits to write corrections once</h1>
     <div class="meta-row"><span class="meta-by"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a>, <time datetime="2026-12-07">2026-12-07</time></span><button class="meta-more" type="button" aria-expanded="false" aria-controls="meta-body"><span>How this was measured</span><span class="chev" aria-hidden="true">&#9662;</span></button></div>
     <div class="meta-body" id="meta-body" hidden><p><span class="term" data-term="my-setup">One person, Windows 10</span></p><p>Measured 31 October to 7 December 2026 with Claude Sonnet 5 in Claude Code, file sizes up to 9 December 2026</p></div>
-    <p class="tldr">I gave my agents the same correction again and again, and when I wrote each one into my rules file, the file grew until I had trimmed it five times in eleven days, the last time by 86 percent. These 7 rules for your agents and 5 habits for you are what I would set up so that a correction is written down once, stays one short line, and the rules file stays short without losing a rule.</p>
+    <p class="tldr">I gave my agents the same correction again and again, and when I wrote each one into my rules file, the file grew until I had trimmed it five times in eleven days, the last time by 86 percent. These 7 rules for your agents and 5 habits for you are what I would set up so that a correction is written down once, stays one short line, and the rules file stays short without losing a rule. On 10 December I tested the link rule against the link check in 80 controlled runs (see Did the rule or the check work?).</p>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/now-and-then/">/now-and-then</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/nothing-lost/">/nothing-lost</a></p>
 
     <p class="lede">A correction I have to give a second time costs me more than the first one, because by then I had already believed the problem was solved. I searched five weeks of my own messages for three things I knew I had said more than once. I told the <span class="term" data-term="agent">agent</span> eight times between 10 and 27 November to hand me a link I can click whenever it points me at a result. I told it six times between 25 November and 6 December that a line of text should not break early. The third is a permission, not a correction: the agent should publish finished work without asking, and it shows up as at least 46 one-line answers that only said yes.</p>
@@ -519,6 +519,20 @@ html { scroll-behavior: smooth; }
       </li>
     </ol>
 
+    <h2>Did the rule or the check work?</h2>
+    <p>On 10 December I ran a controlled test of the link rule against the link check. Sonnet 5.5 answered five read-only questions about my game repository, for example which files make up the glacier terrain physics, and had to name files in its answer. Each question ran 4 times in each of four groups, 80 runs in all and all 80 valid. The groups were no rule and no check, the rule as one line in the rules file, the check as a Stop hook that sends the agent back when a reply names a file without a link, and both. Afterwards I counted the file names in the replies that had no link.</p>
+    <div class="tw"><table class="wide">
+      <thead><tr><th>Group</th><th>Runs</th><th>File names without a link, first reply</th><th>File names without a link, last reply</th><th>Last reply fully linked</th><th>Cost per run</th></tr></thead>
+      <tbody>
+        <tr><td>No rule, no check</td><td>20</td><td>489 of 489 (100%)</td><td>489 of 489 (100%)</td><td>0 of 20</td><td>0.11 dollars</td></tr>
+        <tr><td>Rule only</td><td>20</td><td>150 of 638 (24%)</td><td>150 of 638 (24%)</td><td>9 of 20</td><td>0.14 dollars</td></tr>
+        <tr><td>Check only</td><td>20</td><td>470 of 470 (100%)</td><td>23 of 908 (3%)</td><td>12 of 20</td><td>0.15 dollars</td></tr>
+        <tr><td>Rule and check</td><td>20</td><td>149 of 748 (20%)</td><td>26 of 502 (5%)</td><td>15 of 20</td><td>0.15 dollars</td></tr>
+      </tbody>
+    </table></div>
+    <p>Without the rule and the check the agent linked no file in any run. The rule alone removed about three quarters of the missing links in the first reply, and the check alone brought the last reply from 100% down to 3%, because the hook sent the agent back 2.0 times per run on average. The two together were best in the number of fully linked last replies, 15 of 20 against 9 of 20 for the rule alone, but the 95 percent intervals (53 to 89% against 26 to 66%) overlap, so 20 runs per group cannot show that both beat the rule. The rule cost about 0.02 dollars more per run than no rule (interval 0.01 to 0.03), the check about 0.04 dollars (0.03 to 0.05).</p>
+    <p>So in this test the rule works on the first reply, the check works on the last, and neither reaches every reply. This is a test of one model on one repository with read questions only, 20 runs per group, so it does not show how the two behave in my real sessions, where 13.0% of replies still named a file without a link.</p>
+
     <section class="box" id="more-measures-short">
       <h2>What else I measured</h2>
       <p>I tested more questions about why the file grows and whether it matters: its rule lines got longer, and text that scripts add to each session grew by more than the first trim had saved. Plain rules held at every file size up to 120 KB, only two colour marks dropped out. The four questions are in the chapter &ldquo;The four measurements&rdquo; below.</p>
@@ -615,6 +629,7 @@ html { scroll-behavior: smooth; }
         <li>The tests used Claude Sonnet 5 without tools and without the hooks of a real session, so they show only the first answer to a short task. I wrote the tasks myself, intervals are Wilson intervals at 95 percent, and the padding of the size series is text from my own detail file without marks, dashes or first-sentence lines. In the first test the red and orange results rest on 7 and 8 answers.</li>
         <li>The shares per day in my real sessions come from the main transcripts of all projects on this machine, without helper agents. A recount of 5 December (205 answers) with a second script agreed, and the German check was right on 19 of 20 answers by hand. The scripts are not published.</li>
         <li>The labels of the edits are Claude Sonnet 5's judgement, and 14 of the 18 edits made while a retrospective <span class="term" data-term="skill">skill</span> was running are unclear. The public sizes are bytes of the first CLAUDE.md or AGENTS.md at the top of each repository on 7 December 2026, found through the GitHub search, and the second sample had 84 real files, 13 over 23.5 KB. Both samples are by stars and not representative.</li>
+        <li>The controlled test of 10 December ran one model on one repository with five read-only questions, 4 runs per question and group. Its intervals are Wilson intervals at 95 percent for the share of fully linked last replies, and the cost interval comes from 10,000 resamples. A file name counts when it ends in ts, tsx, js, mjs, json, md, css or html and stands outside a markdown link. A link counts even when its path is not absolute, and the hook uses the same pattern as the count, so it sees exactly what I counted.</li>
         <li>One person, one machine.</li>
       </ul>
     </details>
@@ -627,7 +642,7 @@ html { scroll-behavior: smooth; }
       <li><a href="https://code.claude.com/docs/en/hooks">Hooks reference</a>: the Stop hook and its limit of eight blocks in a row, read on 9 December 2026</li>
     </ul>
     </details>
-    <p class="changelog"><span>Measured: 2026-12-07</span><span>Updated: 2026-12-09</span></p>
+    <p class="changelog"><span>Measured: 2026-12-07</span><span>Updated: 2026-12-10</span></p>
     <nav class="others" aria-label="Other cases">
       <h2>Other cases</h2>
       <p class="overview-link"><a href="/case-files/">Overview of all cases, the rules that recur and what surprised me</a></p>
