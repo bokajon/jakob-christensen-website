@@ -26,7 +26,7 @@ export function caseNavHtml(slug) {
   const ci = CASES.findIndex((c) => c[1] === slug);
   const items = CASES.map((c, i) => `<li><a href="/case-files/${c[1]}/"${i === ci ? ' aria-current="page"' : ""} title="Case #${c[0]}"><span class="cs-lab">${c[2].replace(/ (\S+)$/, "&nbsp;$1")}</span><span class="cs-no">${c[0]}</span></a></li>`).join("");
   const bar = ci < 0 ? "<span>Introduction</span>" : `<span><span class="cs-no">${CASES[ci][0]}</span>&nbsp; ${CASES[ci][2]}</span>`;
-  const who = `<div class="cs-who"><a class="tb-home" href="/" title="jakobchristensen.com"><img src="/icon-192.png" alt="" width="21" height="21"><span class="tb-name">Jakob Christensen</span></a><button class="tb-ic" type="button" data-act="mail" aria-label="Copy email address ${ADDR}" data-tb-tip="${ADDR}">${MAIL_ICON}</button></div>`;
+  const who = `<div class="cs-who"><a class="tb-home" href="/" title="jakobchristensen.com"><img src="/icon-192.png" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a><button class="tb-ic" type="button" data-act="mail" aria-label="Copy email address ${ADDR}" data-tb-tip="${ADDR}">${MAIL_ICON}</button></div>`;
   const row = `<nav class="cs-site" aria-label="Site">${SITE.map(([t, h]) => `<a href="${h}"${t === "Cases" ? ' class="is-on"' : ""}>${t}</a>`).join("")}</nav>`;
   return `<div class="pg-prog" aria-hidden="true"><span></span></div>
   <aside class="cs-side" aria-label="Case Files and site">${who}${row}<button class="cs-toggle" type="button" aria-expanded="false" aria-label="All cases" title="All cases">${bar}<span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body"><a class="cs-intro" href="/case-files/"${ci < 0 ? ' aria-current="page"' : ""}>Introduction</a><ol>${items}</ol></div></aside>
@@ -34,7 +34,7 @@ export function caseNavHtml(slug) {
 }
 
 export const caseNavCss = ` /* case navigation (tools/case_nav.mjs) */
-:root { --tb-h: 3px; --sb-w: 15.5rem; }
+:root { --tb-h: 3px; --sb-w: 18rem; }
 html { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
 body > .view-toggle { display: none !important; }
 .shell { max-width: none; margin: 0; padding: 0 0.75rem 0 1rem; }
@@ -47,24 +47,24 @@ body > .view-toggle { display: none !important; }
 .tb-ic::after { content: attr(data-tb-tip); position: absolute; top: calc(100% + 0.4rem); right: 0; white-space: nowrap; font-size: 0.75rem; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 0.4rem; padding: 0.2rem 0.5rem; opacity: 0; pointer-events: none; transition: opacity 0.15s ease; z-index: 5; }
 .tb-ic:hover::after, .tb-ic:focus-visible::after, .tb-ic.is-tip::after { opacity: 1; }
 .tb-ic.is-tip { color: var(--accent); }
-.cs-side { font-size: 0.86rem; line-height: 1.35; }
+.cs-side { font-size: 1rem; line-height: 1.35; }
 .cs-side a { color: var(--muted); text-decoration: none; transition: color 0.15s ease; }
 .cs-side a:hover, .cs-side a:focus-visible { color: var(--fg); }
 .cs-side a[aria-current="page"], .cs-side a.is-on { color: var(--accent); }
 .cs-who { display: flex; align-items: center; gap: 0.35rem; margin: 0 0 0.6rem 0.6rem; }
-.cs-who .tb-home { display: flex; align-items: center; gap: 0.5rem; color: var(--fg); font-weight: 600; font-size: 0.9rem; letter-spacing: 0.01em; white-space: nowrap; }
-.cs-who .tb-home img { width: 1.3rem; height: 1.3rem; border-radius: 0.35rem; display: block; }
+.cs-who .tb-home { display: flex; align-items: center; gap: 0.5rem; color: var(--fg); font-weight: 600; font-size: 1.05rem; letter-spacing: 0.01em; white-space: nowrap; }
+.cs-who .tb-home img { width: 1.6rem; height: 1.6rem; border-radius: 0.35rem; display: block; }
 .cs-who .tb-home:hover .tb-name { color: var(--accent); }
 .cs-who .tb-name { transition: color 0.15s ease; }
-.cs-site { display: flex; gap: 1rem; margin: 0 0 1.5rem 0.6rem; }
+.cs-site { display: flex; gap: 1.1rem; margin: 0 0 1.5rem 0.6rem; }
 .cs-site a { padding: 0.1rem 0; }
 .cs-intro { display: block; margin: 0 0 0.9rem 1.9rem; padding-left: 0.75rem; border-left: 2px solid transparent; }
 .cs-intro[aria-current="page"] { border-left-color: var(--accent); }
 .cs-side ol { list-style: none; margin: 0; padding: 0 0 0 1.9rem; }
 .cs-side li a { position: relative; display: block; padding: 0.32rem 0 0.32rem 0.75rem; border-left: 2px solid var(--border); }
 .cs-side li a[aria-current="page"] { border-left-color: var(--accent); }
-.cs-no { font-family: var(--f-names); font-size: 0.74rem; opacity: 0.75; }
-.cs-side li .cs-no { position: absolute; right: calc(100% + 0.55rem); top: 0.45rem; opacity: 0.5; }
+.cs-no { font-family: var(--f-names); font-size: 0.8rem; opacity: 0.75; }
+.cs-side li .cs-no { position: absolute; right: calc(100% + 0.55rem); top: 0.5rem; opacity: 0.5; }
 .cs-side li a[aria-current="page"] .cs-no { opacity: 0.9; }
 .cs-toggle { display: none; }
 .cs-body { overflow: hidden; }
@@ -73,7 +73,7 @@ body > .view-toggle { display: none !important; }
 @media not all and (max-width: 60rem) {
   html, body { height: 100%; overflow: hidden; }
   /* the block (text column, scrollbar, sidebar) sits in the middle of wide screens: --off is the empty space right of the sidebar, equal to the space left of the text */
-  :root { --off: max(0px, calc((100vw - 72.25rem - 10px) / 2 - 1rem)); }
+  :root { --off: max(0px, calc((100vw - 74.75rem - 10px) / 2 - 1rem)); }
   .tb-scroll { position: fixed; top: var(--tb-h); left: 0; bottom: 0; right: calc(var(--off) + var(--sb-w)); overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
   .cs-side { position: fixed; top: var(--tb-h); right: var(--off); bottom: 0; width: var(--sb-w); box-sizing: border-box; overflow-y: auto; padding: 1.6rem 1rem 1.5rem 0.9rem; scrollbar-width: none; }
   .cs-side::-webkit-scrollbar { display: none; }
