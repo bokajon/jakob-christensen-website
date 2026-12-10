@@ -66,16 +66,22 @@ function frontDesc(name) {
   return d ? unquoteYaml(d[1]) : "";
 }
 // "When the agent uses it" shows only the part of the description from its first "Use" sentence on, because the page text above
-// already says what the skill does. The heading talks about the agent in the third person, so the text does too ("The agent uses it"
-// instead of the imperative "Use"), and "Not for" gets its own paragraph (Jakob, 2026-12-09). Without a "Use" sentence the whole
-// description stays.
+// already says what the skill does. The heading already names the agent, so the text starts straight with the condition
+// ("When a task...", "After a change...") instead of the imperative "Use" (Jakob, 2026-12-10, replaces "The agent uses it" of
+// 2026-12-09). "Use with /x" becomes "When the user types /x". "Not for" gets its own paragraph. Without a "Use" sentence the
+// whole description stays.
 function whenParas(full) {
   const i = full.indexOf(". Use ");
   if (i < 0) return [full];
-  const when = full.slice(i + 2)
-    .replace(/^Use (it )?/, "The agent uses it ")
-    .replace(/\. Also use it /g, ". The agent also uses it ")
-    .replace(/\. Also use /g, ". The agent also uses it ");
+  let when = full.slice(i + 2);
+  if (when.startsWith("Use with ")) {
+    const end = when.search(/\. [A-Z]/);
+    const first = end < 0 ? when : when.slice(0, end);
+    when = "When the user types " + first.slice(9).replace(/, with \//g, ", /") + (end < 0 ? "" : when.slice(end));
+  } else {
+    when = when.replace(/^Use (it )?(\w)/, (_, _it, c) => c.toUpperCase());
+  }
+  when = when.replace(/\. Also use (it )?/g, ". Also ");
   const j = when.search(/\. Not /);
   return j < 0 ? [when] : [when.slice(0, j + 1), when.slice(j + 2)];
 }
