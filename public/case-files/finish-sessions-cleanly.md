@@ -4,7 +4,7 @@ Jakob Christensen · 2026-11-29
 
 My setup: one person on Windows 10, working alone, with no review by anyone else before work is merged.
 
-Measured on 7 December 2026, over the sessions of October and November, in Claude Code.
+Measured on 7 December 2026, over the sessions of October and November, in Claude Code, plus a controlled test on 10 December 2026 with Sonnet 5.5.
 
 Agents say "done" while work is still unmerged, unpushed or waiting: in my repositories I counted 68 branches not merged into main. These 6 rules and 3 habits are meant to make your agent finish everything before it says it is done. On 10 December I tested them in a controlled run: with the rules the agent committed and merged in 23 of 23 runs, without them in 1 of 24 (see Did the rules work?).
 

@@ -4,7 +4,7 @@ Jakob Christensen · 2026-11-27 · Online: https://jakobchristensen.com/case-fil
 
 My setup: one person on Windows 10, working alone, with changes going straight onto the main branch without a review.
 
-Measured 7 October to 1 December 2026 with Opus, Sonnet, Haiku and Fable in Claude Code.
+Measured 7 October to 1 December 2026 with Opus, Sonnet, Haiku and Fable in Claude Code, plus a controlled test on 10 December 2026 with Sonnet 5.5.
 
 My usage limit ran out faster than I expected, so I measured where it went. The main driver is the conversation itself: every request sends the whole conversation to the model again, so each request costs more the longer a session runs. These 5 rules for your agent and 5 habits for you are meant to make the limit last longer. I compared the weeks before and after some of them and ran a controlled test of the rules: it found no difference in cost or in solved tasks.
 
