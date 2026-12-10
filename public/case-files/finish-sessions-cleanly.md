@@ -14,7 +14,7 @@ Archiving a chat does not mean its work has landed.
 
 I learned this from an agent that told me its work was merged and then deleted its work folder. The check was still running, and the commit it had reported did not exist. The branch was still there, so nothing was lost. Then I counted what else was lying around.
 
-By landed I mean merged into the project's default branch (usually main), the branch that everything else builds on. If your team reviews pull requests, the agent can finish its part while the work still waits for approval. Until then the work sits on a side branch, and closing the chat is the easiest way to forget it.
+By landed I mean merged into the project's default branch (usually main). If your team reviews pull requests, the agent can finish its part while the work still waits for approval. Until then the work sits on a side branch, and closing the chat is the easiest way to forget it.
 
 Rule of thumb: **Done means committed, merged, pushed and nothing waiting.** An agent that says "done" after the first one leaves the rest for you to find later.
 
@@ -22,11 +22,11 @@ Rule of thumb: **Done means committed, merged, pushed and nothing waiting.** An 
 
 You can ask your agent each of them in plain words. I type the skill named on each card instead. Skills are free: download one from its page, drag it into your agent's chat and write "Install this skill."
 
-**1. Committed?** A commit is a saved snapshot of your changes in git, the tool that keeps the project's history. Until then, the changes are only files on disk. Ask: "Is anything still not committed?" Ask in the chat that did the work, because another chat may work in a different folder. Or use the [/stamped](https://jakobchristensen.com/skills/stamped/) skill: it checks that nothing is left uncommitted, then puts a ✓ on the finished chat.
+**1. Committed?** Until then, the changes are only files on disk. Ask: "Is anything still not committed?" Ask in the chat that did the work, because another chat may work in a different folder. Or use the [/stamped](https://jakobchristensen.com/skills/stamped/) skill: it checks that nothing is left uncommitted, then puts a ✓ on the finished chat.
 
 **2. Merged into main?** Agents usually work on a branch so they do not get in each other's way. Ask: "Is all of this work in main?" If not, have the agent merge it before it deletes its worktree. I use [/lanes](https://jakobchristensen.com/skills/lanes/) when I start parallel sessions: it gives each one its own worktree and branch. Before I close them, I still check whether their work reached main.
 
-**3. Pushed?** Pushing sends your commits to the remote, the copy on a server such as GitHub. Until then they exist on your computer only. Ask: "Is anything saved only on my computer?" I use [/strays](https://jakobchristensen.com/skills/strays/) to find commits I never pushed and to push them after my OK.
+**3. Pushed?** Pushing sends your commits to the remote. Until then they exist on your computer only. Ask: "Is anything saved only on my computer?" I use [/strays](https://jakobchristensen.com/skills/strays/) to find commits I never pushed and to push them after my OK.
 
 **4. Nothing waiting?** No open question, no command still running in the background, no folder left behind. Ask: "Are you still waiting for me or for a running job?" In a list of chats, one that waits for your answer looks just like one that is finished. Or use the [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) skill: it checks whether the whole task is finished before you close the chat. Afterwards I remove merged worktrees and branches with [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), archive finished chats with [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/) or [/attic](https://jakobchristensen.com/skills/attic/) (for chats with a ✓), and hand an overlong chat to a new one with [/fresh](https://jakobchristensen.com/skills/fresh/).
 
@@ -35,7 +35,7 @@ You can ask your agent each of them in plain words. I type the skill named on ea
 When I counted my 14 repositories on 7 December, this was still open:
 
 - 68 branches showed as not merged into main.
-- 146 extra work folders (worktrees) were still there, 21 of them with changes nobody had committed.
+- 146 extra worktrees were still there, 21 of them with changes nobody had committed.
 - 45 commits in the repositories with a remote had no copy there, as far as my machine knew.
 
 Much of it is more than a week old: 55 of the 68 branches, 11 of the 21 work folders with uncommitted changes and 26 of the 45 commits without a remote copy. Some of it is work in progress, but a list of branches does not tell you which. So the agent should finish its part before it says done.

@@ -393,7 +393,7 @@ html { scroll-behavior: smooth; }
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
     <p class="h2sub">Claude Code reads <span class="term" data-term="rules-file">CLAUDE.md</span> and Codex reads AGENTS.md at the start of every session. Claude Code reads AGENTS.md only when there is no CLAUDE.md. Paste the rules into the file your agent reads, or download them.</p>
-    <p class="h2sub">Each rule is a sentence in the file, and where Claude Code can do the same through a setting, the rule names it. Anthropic's best-practices page says a rule that must hold every time belongs in a hook, a script that Claude Code runs itself, because CLAUDE.md holds guidelines the agent may decide not to apply. Only rule 3 has such a hook behind it on my machine. The other four stay plain sentences, because each leaves room for judgement.</p>
+    <p class="h2sub">Each rule is a sentence in the file, and where Claude Code can do the same through a setting, the rule names it. Anthropic's best-practices page says a rule that must hold every time belongs in a hook, because CLAUDE.md holds guidelines the agent may decide not to apply. Only rule 3 has such a hook behind it on my machine. The other four stay plain sentences, because each leaves room for judgement.</p>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
       <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
@@ -432,7 +432,7 @@ html { scroll-behavior: smooth; }
       <li id="rule-5">
         <div class="what">
           <h3 class="t">One worktree per parallel session</h3>
-          <p class="r">If you run several sessions on one <span class="term" data-term="repository">repository</span> at the same time, give each its own <span class="term" data-term="worktree">worktree</span> and <span class="term" data-term="branch">branch</span> (<code>claude --worktree &lt;name&gt;</code> in Claude Code), and merge one branch at a time into the main branch.</p>
+          <p class="r">If you run several sessions on one <span class="term" data-term="repository">repository</span> at the same time, give each its own <span class="term" data-term="worktree">worktree</span> and <span class="term" data-term="branch">branch</span>, and merge one branch at a time into the main branch. In Claude Code, <code>claude --worktree &lt;name&gt;</code> starts a session in its own worktree.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/lanes/">/lanes</a> skill gives each parallel session its own worktree and branch.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-5">Why</button><div class="why-body" id="why-5" hidden><p>Two sessions working in the same folder can overwrite each other's changes, and repairing that costs extra requests.</p></div></div>

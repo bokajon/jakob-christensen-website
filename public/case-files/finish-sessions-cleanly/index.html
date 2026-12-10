@@ -370,7 +370,7 @@ html { scroll-behavior: smooth; }
 
     <p class="lede">Archiving a chat does not mean its work has landed.</p>
     <p class="lede">I learned this from an <span class="term" data-term="agent">agent</span> that told me its work was merged and then deleted its <span class="term" data-term="worktree">worktree</span>. The check was still running, and the <span class="term" data-term="commit">commit</span> it had reported did not exist. The branch was still there, so nothing was lost. Then I counted what else was lying around.</p>
-    <p class="lede">By landed I mean merged into the project's default branch (usually main), the branch that everything else builds on. If your team reviews <span class="term" data-term="pull-request">pull requests</span>, the agent can finish its part while the work still waits for approval. Until then the work sits on a side branch, and closing the chat is the easiest way to forget it.</p>
+    <p class="lede">By landed I mean merged into the project's default branch (usually main). If your team reviews <span class="term" data-term="pull-request">pull requests</span>, the agent can finish its part while the work still waits for approval. Until then the work sits on a side branch, and closing the chat is the easiest way to forget it.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Done means committed, merged, pushed and nothing waiting.<small>An agent that says "done" after the first one leaves the rest for you to find later.</small></p>
 
     <nav class="glance" aria-label="The agent rules and habits at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Merge before you say done</a></li><li><a href="#rule-2">Never say done while something is open</a></li><li><a href="#rule-3">Check the branch before removing its worktree</a></li><li><a href="#rule-4">Close with a report that can be checked</a></li><li><a href="#rule-5">Name your open branches in the handoff note</a></li><li><a href="#rule-6">Write down what you put off</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Ask before you close</a></li><li><a href="#habit-2">Push regularly</a></li><li><a href="#habit-3">Let a hook catch a false "done"</a></li></ol></nav>
@@ -395,7 +395,7 @@ html { scroll-behavior: smooth; }
         </section>
         <section class="fix">
           <h3><span class="n">3</span>Pushed?</h3>
-          <p>Pushing sends your commits to the remote, the copy on a server such as GitHub. Until then they exist on your computer only.</p>
+          <p>Pushing sends your commits to the remote. Until then they exist on your computer only.</p>
           <p class="ask">Ask: "Is anything saved only on my computer?"</p>
           <p class="skill">I use <a href="/skills/strays/">/strays</a> to find commits I never pushed and to push them after my OK.</p>
         </section>

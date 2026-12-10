@@ -10,7 +10,7 @@ My usage limit ran out faster than I expected, so I measured where it went. The 
 
 **Relevant skills:** [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/lanes](https://jakobchristensen.com/skills/lanes/), [/measure-ui](https://jakobchristensen.com/skills/measure-ui/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/), [/blindfold](https://jakobchristensen.com/skills/blindfold/)
 
-A script read the 2,202 Claude Code sessions on my computer from 7 October to 1 December 2026 to show where my limit went. By usage I mean how much of the limit a conversation eats up. Under several rules you will find a skill, a file of instructions the agent follows when a task fits, for example /fresh.
+A script read the 2,202 Claude Code sessions on my computer from 7 October to 1 December 2026 to show where my limit went. By usage I mean how much of the limit a conversation eats up. Under several rules you will find a skill, for example /fresh.
 
 Rule of thumb: **Usage ≈ number of requests × average conversation length**, because every request re-reads the whole conversation.
 
@@ -18,13 +18,13 @@ Rule of thumb: **Usage ≈ number of requests × average conversation length**, 
 
 A request is each time the agent sends the whole conversation so far to the model, which happens for every reply and every tool step. The model service keeps it in a cache, which makes re-reading cheaper until it expires, and five requests in a row add up with equal steps like this: each request sends everything before it again plus one new block.
 
-Real conversations look the same, only longer: the median request carried 141k tokens of context, and one in ten carried more than 329k. A token is a small piece of text, about three quarters of a word.
+Real conversations look the same, only longer: the median request carried 141k tokens of context, and one in ten carried more than 329k.
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
 Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session. Claude Code reads AGENTS.md only when there is no CLAUDE.md. Paste the rules into the file your agent reads, or download them.
 
-Each rule is a sentence in the file, and where Claude Code can do the same through a setting, the rule names it. Anthropic's best-practices page says a rule that must hold every time belongs in a hook, a script that Claude Code runs itself, because CLAUDE.md holds guidelines the agent may decide not to apply. Only rule 3 has such a hook behind it on my machine. The other four stay plain sentences, because each leaves room for judgement.
+Each rule is a sentence in the file, and where Claude Code can do the same through a setting, the rule names it. Anthropic's best-practices page says a rule that must hold every time belongs in a hook, because CLAUDE.md holds guidelines the agent may decide not to apply. Only rule 3 has such a hook behind it on my machine. The other four stay plain sentences, because each leaves room for judgement.
 
 1. **Keep long output out of the conversation.** Write long output to a log file and read only the relevant lines, not the whole file.
 
@@ -50,7 +50,7 @@ Each rule is a sentence in the file, and where Claude Code can do the same throu
 
    Why: Every helper adds requests of its own on top of the main conversation's.
 
-5. **One worktree per parallel session.** If you run several sessions on one repository at the same time, give each its own worktree and branch (`claude --worktree <name>` in Claude Code), and merge one branch at a time into the main branch.
+5. **One worktree per parallel session.** If you run several sessions on one repository at the same time, give each its own worktree and branch, and merge one branch at a time into the main branch. In Claude Code, `claude --worktree <name>` starts a session in its own worktree.
 
    Why: Two sessions working in the same folder can overwrite each other's changes, and repairing that costs extra requests.
 
