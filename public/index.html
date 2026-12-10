@@ -500,8 +500,8 @@
   .card-main { margin-bottom: 0; padding-bottom: calc(28px + 10px); }
   footer { margin-top: 2rem; }
   /* Layout: the content card sits in the middle of the page. */
-  /* Card width: min(62rem, 100% - 18rem) (Jakob, 2026-12-10: the 25% narrower card made every skill two lines, wider is better; the longest skill description needs 490 px of column room). */
-  .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(62rem, calc(100% - 18rem))) minmax(0, 1fr); align-items: start; }
+  /* Card width: min(62rem, 44.5% + 20.75rem), 913 px at 1280 as before, but 799 px instead of 657 px at 1024 (Jakob, 2026-12-10: the intro wrapped to 3 + 2 lines on medium windows; the longest skill description needs 490 px of column room). */
+  .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(62rem, calc(44.5% + 20.75rem))) minmax(0, 1fr); align-items: start; }
   .layout-nav > * { min-width: 0; }
   .layout-nav > * { grid-column: 2; }
   /* Projects: a 3-column grid below the Skills card. */
@@ -2124,6 +2124,19 @@
   document.querySelectorAll(".group-cases .group-count").forEach(function (c) { c.style.setProperty("--tilt", (-rnd(2.5, 5.5)).toFixed(1) + "deg"); });
   document.querySelectorAll(".group-icon").forEach(function (c) { c.style.setProperty("--tilt", (sign() * rnd(1, 5)).toFixed(1) + "deg"); });
   document.querySelectorAll(".subtitle .jitter span, .title .jitter .w span").forEach(function (c) { c.style.transform = "translate(" + rnd(-0.06, 0.06).toFixed(2) + "px," + rnd(-0.06, 0.06).toFixed(2) + "px) rotate(" + rnd(-3, 3).toFixed(2) + "deg)"; });
+})();
+</script>
+<script>/* noOrphans: the last two words of every paragraph and list item stay on one line (Jakob, 2026-12-10: "work." stood alone under the intro). */
+(function () {
+  var done = [];
+  Array.prototype.forEach.call(document.querySelectorAll("main p, main li"), function (el) {
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null;
+    while ((n = w.nextNode())) { if (n.nodeValue.trim() && !(n.parentNode.closest && n.parentNode.closest("pre, script, style"))) last = n; }
+    if (!last || done.indexOf(last) > -1) return;
+    done.push(last);
+    var v = last.nodeValue, t = v.replace(/\s+$/, ""), i = t.lastIndexOf(" ");
+    if (i > 0 && t.slice(0, i).trim()) last.nodeValue = t.slice(0, i) + "\u00a0" + t.slice(i + 1) + v.slice(t.length);
+  });
 })();
 </script>
 <script src="/case-files/terms.js" defer></script>
