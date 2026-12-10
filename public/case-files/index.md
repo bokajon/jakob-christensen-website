@@ -10,7 +10,7 @@ Rules for coding agents are easy to write and hard to check. So I measured which
 
 Each case ends in rules you can paste into your rules file, and some also end in habits for you. Under every rule a Why line says what I counted or why I think it works, so you can decide whether it fits your setup. At the end of each case, the chapter How the numbers were measured shows how I counted. In [Case #005](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/), for example, two small models sorted 6,284 of my messages into corrections and everything else.
 
-## The ten cases
+## The cases
 
 - [Case #001: A Study in Tokens](https://jakobchristensen.com/case-files/a-study-in-tokens/): 5 Rules + 5 Habits to reduce Agent Usage
 - [Case #002: A Scandal in Slow Motion](https://jakobchristensen.com/case-files/rules-for-faster-sessions/): 6 Rules + 3 Habits to speed up Sessions

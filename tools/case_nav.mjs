@@ -24,12 +24,14 @@ const MAIL_ICON = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" s
 // slug = the current case, null on the introduction
 export function caseNavHtml(slug) {
   const ci = CASES.findIndex((c) => c[1] === slug);
-  const items = CASES.map((c, i) => `<li><a href="/case-files/${c[1]}/"${i === ci ? ' aria-current="page"' : ""} title="Case #${c[0]}"><span class="cs-lab">${c[2].replace(/ (\S+)$/, "&nbsp;$1")}</span><span class="cs-no">${c[0]}</span></a></li>`).join("");
-  const bar = ci < 0 ? "<span>Introduction</span>" : `<span><span class="cs-no">${CASES[ci][0]}</span>&nbsp; ${CASES[ci][2]}</span>`;
+  // the introduction is case 000: the first row of the same list
+  const ALL = [["000", "", "Introduction"], ...CASES];
+  const items = ALL.map((c, i) => i === ci + 1 ? `<li><a href="/case-files/${c[1] ? c[1] + "/" : ""}" aria-current="page" title="${c[1] ? "Case #" + c[0] : "Introduction"}"><span class="cs-lab">${c[2].replace(/ (\S+)$/, "&nbsp;$1")}</span><span class="cs-no">${c[0]}</span></a></li>` : `<li><a href="/case-files/${c[1] ? c[1] + "/" : ""}" title="${c[1] ? "Case #" + c[0] : "Introduction"}"><span class="cs-lab">${c[2].replace(/ (\S+)$/, "&nbsp;$1")}</span><span class="cs-no">${c[0]}</span></a></li>`).join("");
+  const bar = ci < 0 ? `<span><span class="cs-no">000</span>&nbsp; Introduction</span>` : `<span><span class="cs-no">${CASES[ci][0]}</span>&nbsp; ${CASES[ci][2]}</span>`;
   const who = `<div class="cs-who"><a class="tb-home" href="/" title="jakobchristensen.com"><img src="/icon-192.png" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a><button class="tb-ic" type="button" data-act="mail" aria-label="Copy email address ${ADDR}" data-tb-tip="${ADDR}">${MAIL_ICON}</button></div>`;
   const row = `<nav class="cs-site" aria-label="Site">${SITE.map(([t, h]) => `<a href="${h}"${t === "Cases" ? ' class="is-on"' : ""}>${t}</a>`).join("")}</nav>`;
   return `<div class="pg-prog" aria-hidden="true"><span></span></div>
-  <aside class="cs-side" aria-label="Case Files and site">${who}${row}<button class="cs-toggle" type="button" aria-expanded="false" aria-label="All cases" title="All cases">${bar}<span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body"><a class="cs-intro" href="/case-files/"${ci < 0 ? ' aria-current="page"' : ""}>Introduction</a><ol>${items}</ol></div></aside>
+  <aside class="cs-side" aria-label="Case Files and site">${who}${row}<button class="cs-toggle" type="button" aria-expanded="false" aria-label="All cases" title="All cases">${bar}<span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body"><ol>${items}</ol></div></aside>
   <div class="tb-scroll">`;
 }
 
@@ -58,8 +60,6 @@ body > .view-toggle { display: none !important; }
 .cs-who .tb-name { transition: color 0.15s ease; }
 .cs-site { display: flex; gap: 1.1rem; margin: 0 0 1.5rem 0.6rem; }
 .cs-site a { padding: 0.1rem 0; }
-.cs-intro { display: block; margin: 0 0 0.9rem 1.9rem; padding-left: 0.75rem; border-left: 2px solid transparent; }
-.cs-intro[aria-current="page"] { border-left-color: var(--accent); }
 .cs-side ol { list-style: none; margin: 0; padding: 0 0 0 1.9rem; }
 .cs-side li a { position: relative; display: block; padding: 0.32rem 0 0.32rem 0.75rem; border-left: 2px solid var(--border); }
 .cs-side li a[aria-current="page"] { border-left-color: var(--accent); }
