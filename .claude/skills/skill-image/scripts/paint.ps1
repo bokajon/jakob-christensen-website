@@ -24,6 +24,10 @@ Limits (refused with exit 10, nothing started):
   - one painting session at a time: lock file D:\Temp\skill-image-paint.lock (PIDs and start time); a lock whose
     processes are all gone is taken over, a live one refuses (exit 11)
 A run that ended without a PNG because Codex refused for quota (usage limit) is marked "quota" and does not count.
+Painter (-Painter auto|codex|antigravity, default auto): auto paints with Codex unless Codex hit its usage limit within
+the last 5 hours (marker D:\Temp\skill-image-codex-quota.json, written when a Codex run is marked "quota" or with
+-CodexOut), then with Antigravity (agy_run.ps1, own quota). A quota run is repainted with the same call: its variant
+number is free again and auto now picks Antigravity. -Status names the painter auto would pick.
 Exit: 0 started, 10 budget refusal, 11 lock held, 12 input missing, 13 runner failed to start.
 #>
 param(
@@ -38,12 +42,17 @@ param(
   [switch]$Reopen,
   [string]$Reason = '',
   [string]$Winner = '',
-  [string]$LockPath = 'D:\Temp\skill-image-paint.lock'
+  [string]$LockPath = 'D:\Temp\skill-image-paint.lock',
+  [ValidateSet('auto', 'codex', 'antigravity')][string]$Painter = 'auto',
+  [switch]$CodexOut,
+  [string]$QuotaPath = 'D:\Temp\skill-image-codex-quota.json',
+  [int]$QuotaHours = 5
 )
 $ErrorActionPreference = 'Stop'
 $Root = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path
 $W = Join-Path $Root "temp\skill-image\$Name"
-$Runner = 'C:\Users\fhs30332\.claude\skills\kiln\scripts\codex_run.ps1'
+$CodexRunner = 'C:\Users\fhs30332\.claude\skills\kiln\scripts\codex_run.ps1'
+$AgyRunner = Join-Path $PSScriptRoot 'agy_run.ps1'
 $Ledger = Join-Path $W 'budget.json'
 $MaxRounds = 3; $MaxRuns = 7
 $pre = if ($Image -eq 'main') { '' } else { "${Image}_" }
@@ -89,9 +98,22 @@ function Sync-Runs($img) {
     $dir = Split-Path -Parent $r.png
     $txt = ''
     foreach ($f in (Get-ChildItem -LiteralPath $dir -Filter 'codex-run-*' -ErrorAction SilentlyContinue)) { $txt += (Get-Content -LiteralPath $f.FullName -Raw -ErrorAction SilentlyContinue) }
-    if ($txt -match '(?i)usage limit|hit your .*limit|quota|rate.?limit|try again at') { $r.state = 'quota' } else { $r.state = 'nopng' }
+    if ($txt -match '(?i)usage limit|hit your .*limit|quota|rate.?limit|try again at|resource.?exhausted') {
+      $r.state = 'quota'
+      if (-not ($r.PSObject.Properties.Name -contains 'painter') -or $r.painter -eq 'codex') { Set-CodexOut "run $($r.png)" }
+    } else { $r.state = 'nopng' }
   }
 }
+function Set-CodexOut($why) {
+  $o = [ordered]@{ at = (Get-Date).ToString('o'); why = $why }
+  New-Item -ItemType Directory -Force -Path (Split-Path -Parent $QuotaPath) | Out-Null
+  ($o | ConvertTo-Json) | Set-Content -LiteralPath $QuotaPath -Encoding UTF8
+}
+function Codex-Out {
+  if (-not (Test-Path -LiteralPath $QuotaPath)) { return $false }
+  try { $q = Get-Content -LiteralPath $QuotaPath -Raw | ConvertFrom-Json; return (((Get-Date) - [datetime]$q.at).TotalHours -lt $QuotaHours) } catch { return $false }
+}
+function Pick-Painter { if ($Painter -ne 'auto') { return $Painter } if (Codex-Out) { return 'antigravity' } return 'codex' }
 function Counted($img) { return @(@($img.runs) | Where-Object { $_.state -ne 'quota' }) }
 function Cap($round) { if ($round -eq 1) { return 3 } else { return 2 } }
 function Remaining-Text($img) {
@@ -105,8 +127,10 @@ $led = Load-Ledger
 $img = Get-Img $led
 Sync-Runs $img
 
+if ($CodexOut) { Set-CodexOut 'set by hand (-CodexOut)'; Write-Output "Codex marked out of quota for $QuotaHours h, auto paints with Antigravity."; exit 0 }
 if ($Status) {
   Write-Output (Remaining-Text $img)
+  Write-Output "  painter auto would pick: $(Pick-Painter)"
   foreach ($r in @($img.runs)) { Write-Output ("  round {0} v{1} {2} {3}" -f $r.round, $r.variant, $r.state, $r.png) }
   if ($img.closed) { Write-Output "  CLOSED, winner: $($img.winner)" }
   if ($img.PSObject.Properties.Name -contains 'reopened') { foreach ($x in @($img.reopened)) { Write-Output "  reopened $($x.at): $($x.reason)" } }
@@ -154,6 +178,8 @@ $planFile = Join-Path $W $(if ($Image -eq 'main') { 'plan.md' } else { "plan_$Im
 $tplFile = Join-Path $W $(if ($Image -eq 'main') { 'layout.png' } else { "layout_$Image.png" })
 $styleFile = Join-Path $Root '.claude\skills\skill-image\style-prompt.md'
 $refDir = Join-Path $Root 'docs\agents\skill-image-refs'
+$use = Pick-Painter
+$Runner = if ($use -eq 'antigravity') { $AgyRunner } else { $CodexRunner }
 foreach ($f in @($planFile, $styleFile, $Runner)) { if (-not (Test-Path -LiteralPath $f)) { Refuse 12 "missing input: $f" } }
 if ($Correction -and -not (Test-Path -LiteralPath $Correction)) { Refuse 12 "missing correction file: $Correction" }
 $refs = @(Get-Content -LiteralPath (Join-Path $refDir 'approved.txt') | Where-Object { $_.Trim() } | Select-Object -Last 3 | ForEach-Object { Join-Path $refDir $_.Trim() })
@@ -168,7 +194,7 @@ $nums = @(); $n = 1
 while ($nums.Count -lt $Variants) { if ($taken -notcontains $n) { $nums += $n }; $n++ }
 
 if ($Check) {
-  Write-Output "CHECK ok: would paint image $Image round $Round variants $($nums -join ',') with $($inputs.Count) input images (template first: $useTpl)."
+  Write-Output "CHECK ok: would paint image $Image round $Round variants $($nums -join ',') with $use, $($inputs.Count) input images (template first: $useTpl)."
   Write-Output (Remaining-Text $img); exit 0
 }
 
@@ -220,9 +246,9 @@ foreach ($m in $nums) {
   $cpid = [int]$Matches[1]
   $cp = Get-Process -Id $cpid -ErrorAction SilentlyContinue
   $procs += @{ pid = $cpid; start = $(if ($cp) { $cp.StartTime.ToFileTimeUtc() } else { 0 }) }
-  $img.runs = @($img.runs) + [pscustomobject]@{ round = $Round; variant = $m; pid = $cpid; started = (Get-Date).ToString('o'); png = $png; state = 'started' }
+  $img.runs = @($img.runs) + [pscustomobject]@{ round = $Round; variant = $m; pid = $cpid; started = (Get-Date).ToString('o'); png = $png; state = 'started'; painter = $use }
   $started += $tag
-  Write-Output "started $tag PID $cpid"
+  Write-Output "started $tag with $use PID $cpid"
 }
 Save-Ledger $led
 if ($procs.Count -eq 0) { Remove-Item -LiteralPath $LockPath -Force -ErrorAction SilentlyContinue; Write-Output 'REFUSED: no run could be started (see messages above).'; exit 13 }
