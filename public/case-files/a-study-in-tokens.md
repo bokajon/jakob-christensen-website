@@ -109,6 +109,17 @@ Only the rule on waiting in the background moved the way it intends and beyond c
 
 All the rules and hooks arrived within a few days, and the weeks differ in more than the rules: in the first comparison I ran 527 sessions before and 739 after, and the share of Sonnet in my main conversations rose from 60 % to 75 %. A before and after count cannot separate that from the rules.
 
+A before and after count also cannot rule out chance, so on 10 December I ran a controlled test. Sonnet 5.5 did four tasks from my game repository, each 6 times with no rules file and 6 times with a rules file that held the rules of this page and of [Case #003](https://jakobchristensen.com/case-files/finish-sessions-cleanly/). Hidden tests that the agent never saw decided whether a task was solved. 47 of the 48 runs were valid.
+
+| Rule | What I counted | Without rules | With rules | What it shows |
+|---|---|---|---|---|
+| Rule 1, long output out of the conversation | Runs that sent output to a log file at least once | 18 of 24 | 23 of 23 | The agent followed it more often, 4.2 times per run against 1.9. It did not use fewer tokens for it: 2.3 million per run against 2.1 million, and the interval includes zero. |
+| Rules 3 and 4, helpers | Runs that started a helper | 0 of 24 | 0 of 23 | No run started a helper, so the test says nothing about these two rules. |
+| All rules together | Cost per run | 0.74 dollars | 0.77 dollars | No difference could be shown. The interval of the difference runs from 0.06 dollars less to 0.14 dollars more. |
+| All rules together | Tasks solved | 20 of 24 | 18 of 23 | No difference. Three tasks were solved in every run, and on the hardest one both groups failed the same hidden test. |
+
+So the rules of this page cost nothing measurable in a session like this one, and they did not save anything measurable either. Rules 2 and 5 were not tested, because no task had a web page and every run worked alone.
+
 ## Check your own setup
 
 You can check your own session's cache usage in three ways, and all of them only read your own computer.
@@ -245,6 +256,7 @@ Claude Code can also send requests while you are away. The documentation lists t
 
 - My local Claude Code transcripts from 2026-10-07 to 2026-12-01 were read by the script measure-tokens.mjs (see Run it on your own logs): 2,202 sessions with 167,818 requests. I left out 515 more sessions (2,717 in all) with `--skip temp`, which drops every session whose project folder name contains the text temp. Those are my throwaway test folders, where I ran tests and automated checks, and 495 of the 515 fall in the week of 19 to 25 November. The exclusion changes one result, see Before and after comparison. Each token is counted at what it would cost through the paid API (the API list price per model), so every share is an estimate.
 - A before and after comparison around 26 November found a measurable effect for one rule, the one on waiting in the background, and none for the others (see Did the rules work?).
+- A controlled test with and without the rules on 10 December found no difference in cost or solved tasks (see Did the rules work?).
 - A single session can differ a lot from the whole. One long session made up an estimated 32 % of my usage in the 7 days before it ended, and helpers made 83 % of it, against 11.8 % across all sessions.
 
 ### Measurements
@@ -295,16 +307,17 @@ By token type: cache reads 47.1 %, cache writes 33.7 %, output 19.2 %, input 0.0
 - The five-request illustration at the top uses equal steps and is not measured.
 - Anthropic does not document how the subscription limit weighs each kind of token, so a share of usage here is not a share of a weekly limit.
 - These are the sessions of one person, with my kind of work, my projects and my settings.
-- The shares show where usage went, not what a rule would save, which would need the same work done twice, with and without a rule. The before and after comparison is the closest I came, and it cannot separate a rule from the other changes of those weeks.
+- The shares show where usage went, not what a rule would save, which would need the same work done twice, with and without a rule. The controlled test of 10 December did that for four tasks. The before and after comparison cannot separate a rule from the other changes of those weeks.
 - The one measured result, on waiting in the background, depends on which sessions are left out: it holds in both windows with `--skip temp` and in one of them without it. The exclusion is my choice and it moves this result, so treat it with caution.
 - The worktree rule was not measured. Whether helpers cost less than the same work without them was not measured either.
+- The controlled test ran one model on four tasks from one repository, 6 runs per task and group, in throwaway copies of the repository without a remote. Its intervals come from 10,000 resamples within each task. One run crashed before it finished and is left out. The rules file of the test also held the rules of Case #003, so a difference could not be pinned on a single rule.
 - The shares for tool results (14 %) and images (2 %) are less exact than the other shares, because their sizes are guessed from characters and pixels.
 - The count of requests that only slept covers only sleep commands, not other ways of waiting. A hook that blocks them was not tested.
 - The table of what resets the cache follows the Claude Code documentation of 6 December 2026. It was not measured, and Claude Code changes often.
 
 ### Changes to this page
 
-On 8 and 9 December I rebuilt every number on this page with the script measure-tokens.mjs, because the first calculation could not be repeated, which changed the counts of sessions and requests, several shares and the result for the short rule file, which no longer shows a fall. On 8 December I also added the chapter Did the rules work? and moved the rules on handoff, on waiting in the background and on a short rule file to the cases that measure them (Cases #005, #002 and #010).
+On 8 and 9 December I rebuilt every number on this page with the script measure-tokens.mjs, because the first calculation could not be repeated, which changed the counts of sessions and requests, several shares and the result for the short rule file, which no longer shows a fall. On 8 December I also added the chapter Did the rules work? and moved the rules on handoff, on waiting in the background and on a short rule file to the cases that measure them (Cases #005, #002 and #010). On 10 December I added the controlled test with and without the rules to the chapter Did the rules work?
 
 ## Sources
 
