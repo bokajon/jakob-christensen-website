@@ -23,109 +23,51 @@
     :root[data-theme="light"] { color-scheme: light; --bg: #fafaf9; --fg: #1c1917; --soft: #44403c; --muted: #78716c; --hair: rgba(28, 25, 23, 0.1); --accent: #915806; }
     * { box-sizing: border-box; }
     html { font-size: 110%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-    body { margin: 0; background: var(--bg); color: var(--fg); font-family: "Figtree", system-ui, sans-serif; line-height: 1.7; -webkit-font-smoothing: antialiased; }
-    main { max-width: 52rem; margin: 0 auto; padding: clamp(2.5rem, 9vw, 6rem) 1.5rem 4rem; }
-    .back { display: inline-flex; align-items: center; gap: 0.5em; margin-bottom: clamp(3rem, 9vw, 5.5rem); color: var(--muted); font-size: 0.82rem; letter-spacing: 0.01em; text-decoration: none; transition: color 0.2s ease; }
+    body { margin: 0; background: var(--bg); color: var(--soft); font-family: "Figtree", system-ui, sans-serif; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    main { max-width: 38rem; margin: 0 auto; padding: clamp(2.5rem, 9vw, 5rem) 1.5rem 3.5rem; }
+    .back { display: inline-block; margin-bottom: clamp(2.5rem, 8vw, 4.5rem); color: var(--muted); font-size: 0.82rem; text-decoration: none; transition: color 0.2s ease; }
     .back:hover, .back:focus-visible { color: var(--fg); text-decoration: none; }
-    header { padding-bottom: clamp(2.5rem, 7vw, 4rem); }
-    .eyebrow { display: flex; align-items: center; gap: 0.9rem; margin: 0 0 1.1rem; color: var(--muted); font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
-    .eyebrow::before { content: ""; width: 1.75rem; height: 1px; background: var(--accent); }
-    h1 { margin: 0; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: clamp(2.1rem, 6vw, 3.1rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1.05; text-wrap: balance; }
-    h1 .amp { color: var(--muted); font-weight: 300; }
-    section { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0 2.5rem; padding: 2.75rem 0 3rem; border-top: 1px solid var(--hair); }
-    .section-head { display: flex; flex-direction: column; gap: 0.5rem; }
-    .num { margin: 0; color: var(--accent); font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em; font-variant-numeric: tabular-nums; }
-    h2 { margin: 0; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 1.15rem; font-weight: 500; letter-spacing: -0.015em; line-height: 1.3; text-wrap: balance; }
-    .body { min-width: 0; }
-    .row { padding: 0 0 1.6rem; }
-    .row + .row { padding-top: 1.6rem; border-top: 1px solid var(--hair); }
-    .row > :first-child { margin: 0 0 0.4rem; color: var(--muted); font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.16em; line-height: 1.5; text-transform: uppercase; }
-    .row > :last-child { margin: 0; color: var(--soft); }
-    h3 { text-wrap: balance; }
-    dl { margin: 0; }
-    dd { margin: 0; text-wrap: wrap; }
-    dd.lead { color: var(--fg); font-size: 1.05rem; }
-    p { margin: 0 0 0.9rem; text-wrap: wrap; }
-    .row p:last-child { margin-bottom: 0; }
-    .notes { margin-top: 0.4rem; padding-top: 1.6rem; border-top: 1px solid var(--hair); color: var(--muted); font-size: 0.86rem; line-height: 1.7; }
-    .notes .fine { margin-top: 1.4rem; font-size: 0.78rem; letter-spacing: 0.01em; }
-    .glance { margin: 0 0 2rem; }
-    .glance + .row { padding-top: 1.6rem; border-top: 1px solid var(--hair); }
-    .glance p { margin: 0; color: var(--fg); font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: clamp(1.1rem, 2.6vw, 1.3rem); font-weight: 400; letter-spacing: -0.015em; line-height: 1.45; text-wrap: wrap; }
-    .glance strong { font-weight: inherit; }
+    h1, h2 { margin: 0; color: var(--fg); font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 500; text-wrap: balance; }
+    h1 { font-size: 0.95rem; letter-spacing: 0; color: var(--muted); }
+    .promise { margin: 0.9rem 0 0; color: var(--fg); font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: clamp(1.6rem, 4.6vw, 2.3rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.2; text-wrap: wrap; }
+    section { margin-top: clamp(3rem, 8vw, 4.5rem); }
+    h2 { margin-bottom: 1rem; font-size: 1.15rem; letter-spacing: -0.015em; }
+    p { margin: 0 0 1rem; text-wrap: wrap; }
+    b { color: var(--fg); font-weight: 600; }
+    .who { margin-bottom: 0.1rem; }
+    .small { color: var(--muted); font-size: 0.86rem; }
     a { color: var(--accent); text-decoration: none; }
     a:hover, a:focus-visible { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
-    footer { max-width: 52rem; margin: 0 auto; padding: 2rem 1.5rem 3.5rem; border-top: 1px solid var(--hair); color: var(--muted); font-size: 0.78rem; letter-spacing: 0.02em; text-align: center; }
+    footer { max-width: 38rem; margin: 0 auto; padding: 1.5rem 1.5rem 3rem; border-top: 1px solid var(--hair); color: var(--muted); font-size: 0.78rem; }
     footer a { color: inherit; }
     footer a:hover, footer a:focus-visible { color: var(--fg); text-decoration: none; }
-    @media (max-width: 46rem) {
-      section { grid-template-columns: minmax(0, 1fr); padding: 2.25rem 0 2.5rem; }
-      .section-head { flex-direction: row; align-items: baseline; gap: 0.9rem; margin-bottom: 1.6rem; }
-    }
     @media (prefers-reduced-motion: reduce) { .back { transition: none; } }
   </style>
 </head>
 <body>
   <main data-reader>
     <a class="back" href="/">&larr; jakobchristensen.com</a>
-    <header>
-      <p class="eyebrow">Legal</p>
-      <h1>Imprint <span class="amp">&amp;</span> Privacy</h1>
-    </header>
+    <h1>Imprint &amp; Privacy</h1>
+    <p class="promise">This website sets no cookies, uses no tracking and serves its fonts and scripts&nbsp;itself.</p>
 
     <section aria-labelledby="imprint">
-      <div class="section-head">
-        <p class="num" aria-hidden="true">01</p>
-        <h2 id="imprint">Imprint</h2>
-      </div>
-      <div class="body">
-      <dl>
-        <div class="row"><dt>Media owner &amp; publisher</dt><dd class="lead">Jakob Christensen, Oberalm,&nbsp;Austria</dd></div>
-        <div class="row"><dt>Contact</dt><dd><a href="mailto:jak.christensen@gmail.com">jak.christensen@gmail.com</a></dd></div>
-        <div class="row"><dt>Purpose</dt><dd>A personal, non-commercial website with free skills for coding agents, case studies and other tools and&nbsp;projects.</dd></div>
-      </dl>
-      <div class="notes">
-        <p>The content is made with a lot of care but comes without guarantee. External links lead to websites whose operators are responsible for their&nbsp;content.</p>
-        <p>Text and code were made with the help of AI. Jakob Christensen chose and reviewed all content and is responsible for&nbsp;it.</p>
-        <p class="fine">&copy; 2026 Jakob Christensen. Fonts under the SIL Open Font&nbsp;License.</p>
-      </div>
-      </div>
+      <h2 id="imprint">Imprint</h2>
+      <p class="who"><b>Jakob Christensen</b>, Oberalm, Austria</p>
+      <p><a href="mailto:jak.christensen@gmail.com">jak.christensen@gmail.com</a></p>
+      <p>A personal, non-commercial website with free skills for coding agents, case studies and other tools and&nbsp;projects.</p>
+      <p class="small">The content is made with a lot of care but comes without guarantee. External links lead to websites whose operators are responsible for their content. Text and code were made with the help of AI. Jakob Christensen chose and reviewed all content and is responsible for&nbsp;it.</p>
     </section>
 
     <section aria-labelledby="privacy">
-      <div class="section-head">
-        <p class="num" aria-hidden="true">02</p>
-        <h2 id="privacy">Privacy</h2>
-      </div>
-      <div class="body">
-      <div class="glance">
-        <p><strong>This website sets no cookies, uses no tracking and serves its fonts and scripts&nbsp;itself.</strong></p>
-      </div>
-
-      <div class="row">
-        <h3>Hosting</h3>
-        <p>Cloudflare, Inc. delivers the pages and protects them from attacks. For this it processes technical data such as your IP address (legal basis: legitimate interest, Art. 6(1)(f) GDPR). Cloudflare may process this data in the USA, based on the EU-U.S. Data Privacy&nbsp;Framework.</p>
-      </div>
-      <div class="row">
-        <h3>Videos on the homepage</h3>
-        <p>Preview images of the homepage clips load from YouTube. The player loads only when you click a clip, in the privacy-enhanced mode (youtube-nocookie.com). From then on Google processes data such as your IP address under its own privacy policy, possibly in the&nbsp;USA.</p>
-      </div>
-      <div class="row">
-        <h3>Stored in your browser</h3>
-        <p>Settings such as light or dark mode and progress in the apps stay in the local storage of your browser and never leave your device. Clearing your browser data removes&nbsp;them.</p>
-      </div>
-      <div class="row">
-        <h3>Email</h3>
-        <p>If you write to me, I use your address and message only to answer&nbsp;you.</p>
-      </div>
-      <div class="row">
-        <h3>Your rights</h3>
-        <p>You have the right to access, correct and delete your data, to restrict or object to its processing and to data portability. You can complain to the Austrian Data Protection Authority&nbsp;(<a href="https://www.dsb.gv.at">dsb.gv.at</a>).</p>
-      </div>
-      </div>
+      <h2 id="privacy">Privacy</h2>
+      <p><b>Hosting.</b> Cloudflare, Inc. delivers the pages and protects them from attacks. For this it processes technical data such as your IP address (legal basis: legitimate interest, Art. 6(1)(f) GDPR). Cloudflare may process this data in the USA, based on the EU-U.S. Data Privacy&nbsp;Framework.</p>
+      <p><b>Videos on the homepage.</b> Preview images of the homepage clips load from YouTube. The player loads only when you click a clip, in the privacy-enhanced mode (youtube-nocookie.com). From then on Google processes data such as your IP address under its own privacy policy, possibly in the&nbsp;USA.</p>
+      <p><b>Stored in your browser.</b> Settings such as light or dark mode and progress in the apps stay in the local storage of your browser and never leave your device. Clearing your browser data removes&nbsp;them.</p>
+      <p><b>Email.</b> If you write to me, I use your address and message only to answer&nbsp;you.</p>
+      <p><b>Your rights.</b> You have the right to access, correct and delete your data, to restrict or object to its processing and to data portability. You can complain to the Austrian Data Protection Authority&nbsp;(<a href="https://www.dsb.gv.at">dsb.gv.at</a>).</p>
     </section>
   </main>
-  <footer>&copy; 2026 <a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> &middot; <a href="/">jakobchristensen.com</a></footer>
+  <footer>&copy; 2026 <a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> &middot; Fonts under the SIL Open Font License &middot; <a href="/">jakobchristensen.com</a></footer>
 <script src="/mail-copy.js" defer></script>
 </body>
 </html>
