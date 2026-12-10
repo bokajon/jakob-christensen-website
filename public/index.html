@@ -372,10 +372,10 @@
     .video.zoom-bars iframe, .video.zoom-bars .cover { width: 150%; height: 150%; left: -25%; top: -25%; }
     /* Fever Dog has its title text (song, band, film, label) burned into the lower left: zoom in less so the whole text stays visible. */
     .video.zoom-out iframe, .video.zoom-out .cover { width: 115%; height: 115%; left: -7.5%; top: -7.5%; }
-    /* Previous / next clip: two arrows side by side, centred at the bottom edge of the window, invisible until the pointer is over them (or a button has keyboard focus). Hover row 50% wider than before (Jakob, 2026-12-10). */
+    /* Previous / next clip: two arrows side by side, centred at the bottom edge of the window, visible while the pointer is over the video or within 96 px of the arrow row (distance based, class near set in the script below), or a button has keyboard focus (Jakob, 2026-12-10). */
     .clip-nav { position: relative; z-index: 5; width: fit-content; margin: 0 auto; display: flex; gap: 0.25rem; padding: 0.5rem 2.25rem 0.75rem; }
     .clip-nav button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; opacity: 0; transition: opacity 0.2s ease, color 0.15s ease; }
-    .clip-nav:hover button, .clip-nav button:focus-visible { opacity: 1; }
+    .clip-nav.near button, .clip-nav button:focus-visible { opacity: 1; }
     .clip-nav button:hover { color: var(--accent); }
     .clip-nav svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     footer { margin-top: 3rem; font-size: 0.85rem; color: var(--muted); text-align: center; }
@@ -1479,6 +1479,18 @@
       <button type="button" id="clip-next" aria-label="Next clip" title="Next clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
   </main>
+<script>
+(function () {
+  var nav = document.querySelector(".clip-nav"), video = document.querySelector(".video");
+  if (!nav || !video) return;
+  var R = 96;
+  function gap(r, x, y) { var dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(r.top - y, 0, y - r.bottom); return Math.hypot(dx, dy); }
+  document.addEventListener("pointermove", function (e) {
+    nav.classList.toggle("near", gap(video.getBoundingClientRect(), e.clientX, e.clientY) === 0 || gap(nav.getBoundingClientRect(), e.clientX, e.clientY) <= R);
+  }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", function () { nav.classList.remove("near"); });
+})();
+</script>
 <script>
     (function () {
       var clips = ["Ix6WHKxFWNw", "16GmbZe_PYQ", "3OmeWkcd5z4", "Wu-d2TZHCY8", "WzY2pWrXB_0", "JIIJkZIzwuc", "lvIcvW1jkv0", "SzachGpb_9w", "_fxdDJYvVyE"];
