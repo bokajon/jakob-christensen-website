@@ -212,6 +212,11 @@ export function decoratePage(html, homeSrc, page) {
   return s;
 }
 
+// The homepage marks with <!--cb:head-slot--> and <!--cb:js-slot--> where the head and js blocks go. Its own styles and scripts
+// after those slots (rough touch, foldable dividers, 2026-12-09) live in the source, outside the generated blocks, and keep their
+// place in the cascade and the script order. Never write into a <!--cb:...--> block: the next run deletes it.
+const putBefore = (s, slot, fallback, text) => (s.includes(slot) ? s.replace(slot, () => text + slot) : s.replace(fallback, () => text + fallback));
+
 // Decorates the homepage (source of the side section). Returns the new text with LF line ends.
 export function decorateHome(html) {
   const pieces = readPieces(html);
@@ -235,8 +240,8 @@ export function decorateHome(html) {
   s = s.replace("@@ASIDE@@", () => asideB);
   s = s.replace("@@PIECE@@", () => classicSlot("piece", rawPiece)).replace("@@PIECE2@@", () => classicSlot("piece2", rawPiece2)).replace("@@PROJ@@", () => classicSlot("proj", rawProj));
   const hb = headBlock("\n");
-  s = s.replace("</head>", () => `${hb}\n</head>`);
+  s = putBefore(s, "<!--cb:head-slot-->", "</head>", `${hb}\n`);
   s = s.replace("<body>", () => `<body>${block("view", VIEW_BTN)}`);
-  s = s.replace("</body>", () => `${block("js", SIDE_JS)}\n</body>`);
+  s = putBefore(s, "<!--cb:js-slot-->", "</body>", `${block("js", SIDE_JS)}\n`);
   return s;
 }
