@@ -12,16 +12,16 @@ Each case ends in rules you can paste into your rules file, and some also end in
 
 ## The ten cases
 
-- [Case #001: A Study in Tokens](https://jakobchristensen.com/case-files/a-study-in-tokens/): Every session cost more than it should. Ten clues to where the tokens went.
-- [Case #002: A Scandal in Slow Motion](https://jakobchristensen.com/case-files/rules-for-faster-sessions/): Where the minutes go in a slow session, and how to get them back.
-- [Case #003: His Last Commit](https://jakobchristensen.com/case-files/finish-sessions-cleanly/): How to close the file on a session that never quite ends.
-- [Case #004: The Sign of the Many](https://jakobchristensen.com/case-files/keep-many-sessions-stable/): Every session leaves something running. Seven rules to clean up after them.
-- [Case #005: The Adventure of the Empty Context](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/): Hand over before the memory fades.
-- [Case #006: The Adventure of the Two Consultants](https://jakobchristensen.com/case-files/choose-the-smaller-model-first/): A second opinion costs more. Sometimes it is worth it.
-- [Case #007: The Adventure of the Blue Carbuncle](https://jakobchristensen.com/case-files/price-every-line-of-your-rules/): Every line of your rules has a price. Here is the receipt.
-- [Case #008: A Case of Identity](https://jakobchristensen.com/case-files/run-claude-code-and-codex-side-by-side/): Who gives the orders when three agents work the same case?
-- [Case #009: The Adventure of Silver Blaze](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/): Why an agent stops halfway, and what keeps it on the trail.
-- [Case #010: The Adventure of the Second Stain](https://jakobchristensen.com/case-files/write-corrections-down-once/): Write each correction down once, and keep the file thin.
+- [Case #001: A Study in Tokens](https://jakobchristensen.com/case-files/a-study-in-tokens/): 5 Rules + 5 Habits to reduce Agent Usage
+- [Case #002: A Scandal in Slow Motion](https://jakobchristensen.com/case-files/rules-for-faster-sessions/): 6 Rules + 3 Habits to speed up Sessions
+- [Case #003: His Last Commit](https://jakobchristensen.com/case-files/finish-sessions-cleanly/): 6 Rules + 3 Habits to finish Sessions cleanly
+- [Case #004: The Sign of the Many](https://jakobchristensen.com/case-files/keep-many-sessions-stable/): 7 Rules to keep parallel Sessions stable
+- [Case #005: The Adventure of the Empty Context](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/): Start a fresh chat before context gets long
+- [Case #006: The Adventure of the Two Consultants](https://jakobchristensen.com/case-files/choose-the-smaller-model-first/): 2 Rules + 2 Habits to pick the right model
+- [Case #007: The Adventure of the Blue Carbuncle](https://jakobchristensen.com/case-files/price-every-line-of-your-rules/): 4 Rules + 2 Habits to price your rules
+- [Case #008: A Case of Identity](https://jakobchristensen.com/case-files/run-claude-code-and-codex-side-by-side/): Run three agents with one in charge
+- [Case #009: The Adventure of Silver Blaze](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/): 4 Rules + 3 Habits against stopping early
+- [Case #010: The Adventure of the Second Stain](https://jakobchristensen.com/case-files/write-corrections-down-once/): 7 Rules + 5 Habits to write corrections once
 
 ## Rules that come back
 
