@@ -361,7 +361,7 @@ html { scroll-behavior: smooth; }
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/strays/">/strays</a>, <a href="/skills/am-i-done/">/am-i-done</a>, <a href="/skills/stamped/">/stamped</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/lanes/">/lanes</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/tidy-sessions/">/tidy-sessions</a>, <a href="/skills/attic/">/attic</a></p>
 
     <p class="lede">Archiving a chat does not mean its work has landed.</p>
-    <p class="lede">I learned this from an <span class="term" data-term="agent">agent</span> that told me its work was merged and then deleted its <span class="term" data-term="worktree">worktree</span>. The check was still running, and the <span class="term" data-term="commit">commit</span> it had reported did not exist. The branch was still there, so nothing was lost. After that I counted what else was lying around in my repositories.</p>
+    <p class="lede">I learned this from an <span class="term" data-term="agent">agent</span> that told me its work was merged and then deleted its <span class="term" data-term="worktree">worktree</span>. The check was still running, and the <span class="term" data-term="commit">commit</span> it had reported did not exist. The branch was still there, so nothing was lost. Then I counted what else was lying around.</p>
     <p class="lede">By landed I mean merged into the project's default branch (usually main), the branch that everything else builds on. If your team reviews <span class="term" data-term="pull-request">pull requests</span>, the agent can finish its part while the work still waits for approval. Until then the work sits on a side branch, and closing the chat is the easiest way to forget it.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Done means committed, merged, pushed and nothing waiting.<small>An agent that says "done" after the first one leaves the rest for you to find later.</small></p>
 
@@ -474,7 +474,7 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Write down what you put off</h3>
           <p class="r">Write every step you put off into the project's existing to-do or handoff file in the repository, in the same turn, without duplicates. If the project has none, ask where to put it. Do not edit files during read-only tasks.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>A step that exists only in a chat is out of sight once the chat is closed. A file in the repository is still there when the next session starts.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>A step that exists only in a chat is out of sight once it is closed. A file in the repository is still there when the next session starts.</p></div></div>
       </li>
     </ol>
 
@@ -624,14 +624,14 @@ html { scroll-behavior: smooth; }
       <h3>Method and limitations</h3>
       <ul class="open">
         <li>No <code>git fetch</code> was run, so "on no remote" is relative to the remote state at my last fetch. Some of the 45 commits may already be pushed.</li>
-        <li>On 2026-12-01, 79 of the 112 commits were in one repository I deliberately do not push. I did not check again which of today's 45 are in that repository, and I did not check why the count fell from 112 to 45.</li>
+        <li>On 2026-12-01, 79 of the 112 commits were in one repository I deliberately do not push. I did not check which of today's 45 are in it, or why the count fell from 112 to 45.</li>
         <li>A branch counts as unmerged against the local default branch only. A branch landed by squash or cherry-pick can still show as unmerged.</li>
         <li>The 68 branches and 146 worktrees include work in progress. They show how much is open at once, not how much was forgotten.</li>
         <li>Other sessions of mine were running during the snapshot, so the counts move by a few from hour to hour. The worktree I made for this measurement is not counted.</li>
         <li>The age of a worktree with uncommitted changes is the newest modified time of a changed file. A file's time changes when it is saved, copied or checked out, so it can look newer than the work it holds. A worktree whose only changes are deleted files has no such time and is left out of that row.</li>
         <li>A session counts as "done" when "Fertig." or "Done." stands as its own paragraph in its last message. That is my own closing word, not something Claude Code records.</li>
         <li>A session's branches are found from the <code>git worktree add -b</code>, <code>git switch -c</code> and <code>git checkout -b</code> commands in its transcript. This is a loose match, and a branch whose name a command builds from a variable is not found (4 such names stay unknown). I delete a branch after it is merged, so most branches were gone. The result says nothing about how many sessions ended unfinished.</li>
-        <li>I counted the sessions and branches again on 2026-12-07 with the same rules and got 1,050 closing sessions and 349 with a branch, one fewer each than on 2026-12-01. The re-run did not find the one session that showed a branch as unmerged although its change was in the default branch. All session numbers above are from the re-run.</li>
+        <li>I counted again on 2026-12-07 with the same rules and got 1,050 closing sessions and 349 with a branch, one fewer each than on 2026-12-01. The re-run did not find the one session that showed a branch as unmerged although its change was in the default branch. All session numbers above are from the re-run.</li>
         <li>To tell merged from not merged for branches that are gone, I looked for traces in 20 repositories, six of them not among the 14 above, because many of these sessions worked in one of those six. The traces, in this order: a merge commit on the default branch made after the session began that names the branch (as the merged branch or as the branch the default branch was merged into), a commit hash that the transcript shows for the branch and that is in the default branch, a <code>git branch -d</code> that the transcript shows succeeding, and an OK line of my merge script that names the branch. Only 1 branch was decided by a commit hash.</li>
         <li>The merge commit and the OK line are matched by branch name and date only, so a reused name can pair with the wrong trace.</li>
         <li><code>git branch -d</code> compares the branch with its upstream, or with the checked-out branch when there is none, so a success does not prove a merge into the default branch. 117 sessions rest on it alone for at least one branch.</li>

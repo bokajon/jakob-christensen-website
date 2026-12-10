@@ -12,7 +12,7 @@ Agents say "done" while work is still unmerged, unpushed or waiting: in my repos
 
 Archiving a chat does not mean its work has landed.
 
-I learned this from an agent that told me its work was merged and then deleted its work folder. The check was still running, and the commit it had reported did not exist. The branch was still there, so nothing was lost. After that I counted what else was lying around in my repositories.
+I learned this from an agent that told me its work was merged and then deleted its work folder. The check was still running, and the commit it had reported did not exist. The branch was still there, so nothing was lost. Then I counted what else was lying around.
 
 By landed I mean merged into the project's default branch (usually main), the branch that everything else builds on. If your team reviews pull requests, the agent can finish its part while the work still waits for approval. Until then the work sits on a side branch, and closing the chat is the easiest way to forget it.
 
@@ -90,7 +90,7 @@ Paste these rules into the file your agent reads at the start of every session: 
 
 6. **Write down what you put off.** Write every step you put off into the project's existing to-do or handoff file in the repository, in the same turn, without duplicates. If the project has none, ask where to put it. Do not edit files during read-only tasks.
 
-   Why: A step that exists only in a chat is out of sight once the chat is closed. A file in the repository is still there when the next session starts.
+   Why: A step that exists only in a chat is out of sight once it is closed. A file in the repository is still there when the next session starts.
 
 ## What these rules cost
 
@@ -224,14 +224,14 @@ The counts are a snapshot of 2026-12-07, taken read-only. The 2026-12-01 counts 
 ### Method and limitations
 
 - No `git fetch` was run, so "on no remote" is relative to the remote state at my last fetch. Some of the 45 commits may already be pushed.
-- On 2026-12-01, 79 of the 112 commits were in one repository I deliberately do not push. I did not check again which of today's 45 are in that repository, and I did not check why the count fell from 112 to 45.
+- On 2026-12-01, 79 of the 112 commits were in one repository I deliberately do not push. I did not check which of today's 45 are in it, or why the count fell from 112 to 45.
 - A branch counts as unmerged against the local default branch only. A branch landed by squash or cherry-pick can still show as unmerged.
 - The 68 branches and 146 worktrees include work in progress. They show how much is open at once, not how much was forgotten.
 - Other sessions of mine were running during the snapshot, so the counts move by a few from hour to hour. The worktree I made for this measurement is not counted.
 - The age of a worktree with uncommitted changes is the newest modified time of a changed file. A file's time changes when it is saved, copied or checked out, so it can look newer than the work it holds. A worktree whose only changes are deleted files has no such time and is left out of that row.
 - A session counts as "done" when "Fertig." or "Done." stands as its own paragraph in its last message. That is my own closing word, not something Claude Code records.
 - A session's branches are found from the `git worktree add -b`, `git switch -c` and `git checkout -b` commands in its transcript. This is a loose match, and a branch whose name a command builds from a variable is not found (4 such names stay unknown). I delete a branch after it is merged, so most branches were gone. The result says nothing about how many sessions ended unfinished.
-- I counted the sessions and branches again on 2026-12-07 with the same rules and got 1,050 closing sessions and 349 with a branch, one fewer each than on 2026-12-01. The re-run did not find the one session that showed a branch as unmerged although its change was in the default branch. All session numbers above are from the re-run.
+- I counted again on 2026-12-07 with the same rules and got 1,050 closing sessions and 349 with a branch, one fewer each than on 2026-12-01. The re-run did not find the one session that showed a branch as unmerged although its change was in the default branch. All session numbers above are from the re-run.
 - To tell merged from not merged for branches that are gone, I looked for traces in 20 repositories, six of them not among the 14 above, because many of these sessions worked in one of those six. The traces, in this order: a merge commit on the default branch made after the session began that names the branch (as the merged branch or as the branch the default branch was merged into), a commit hash that the transcript shows for the branch and that is in the default branch, a `git branch -d` that the transcript shows succeeding, and an OK line of my merge script that names the branch. Only 1 branch was decided by a commit hash.
 - The merge commit and the OK line are matched by branch name and date only, so a reused name can pair with the wrong trace.
 - `git branch -d` compares the branch with its upstream, or with the checked-out branch when there is none, so a success does not prove a merge into the default branch. 117 sessions rest on it alone for at least one branch.
