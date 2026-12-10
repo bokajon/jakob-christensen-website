@@ -128,7 +128,7 @@
       text-wrap: balance;
     }
     header p { margin: 0.7rem 0 0; color: var(--muted); }
-    /* Subtitle: every letter sits up to 0.2 px off and turns up to 3 degrees, a hand-set look. The plain text stays for screen readers and copying. */
+    /* Subtitle: every letter sits up to 0.06 px off and turns up to 3 degrees, a hand-set look, drawn anew on every page load by the script at the end of the body. The plain text stays for screen readers and copying. */
     header .subtitle { position: relative; }
     header .subtitle .jitter span { display: inline-block; }
     header .subtitle .jitter-text { position: absolute; inset: 0; color: transparent; white-space: nowrap; }
@@ -150,7 +150,7 @@
       padding: var(--pad);
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 1rem;
+      border-radius: var(--r, 1rem);
       box-shadow: var(--rest);
       color: inherit;
       text-decoration: none;
@@ -320,7 +320,7 @@
     .group-cases > .group-head:hover .f-sheet, .group-cases > .group-head:focus-visible .f-sheet, .group-cases[open]:not(.is-closing) > .group-head .f-sheet { transform: translateY(-4.4px); }
     .group-cases > .group-head:hover .f-front, .group-cases > .group-head:focus-visible .f-front, .group-cases[open]:not(.is-closing) > .group-head .f-front { transform: skewX(-8deg) scaleY(.78); }
     .group-cases > .group-head:hover .group-icon, .group-cases > .group-head:focus-visible .group-icon, .group-cases[open]:not(.is-closing) > .group-head .group-icon { transform: rotate(-6deg) scale(1.08); }
-    .group-cases .group-count { --stamp: var(--cases-hue); display: inline-block; padding: 0.18rem 0.55rem; border: 2px solid var(--stamp); border-radius: 4px; color: var(--stamp); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; transform: rotate(-4deg); }
+    .group-cases .group-count { --stamp: var(--cases-hue); display: inline-block; padding: 0.18rem 0.55rem; border: 2px solid var(--stamp); border-radius: 4px; color: var(--stamp); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; transform: rotate(var(--tilt, -4deg)); }
     /* Jakob, 2026-12-10: frame and text of the stamp are in the Cases colour again ("10 files + border doch wieder farbig"). Jakob, 2026-12-09: the stamp was grey, frame and text in the same grey (petrol frame with grey text and grey frame with petrol text were both tried the same day and dropped), in a plain box frame. An index card with a tab on the left (outlined, then solid) was tried the same day and dropped. */
     /* Case rows (Jakob, 2026-12-07, hover of mockup 01): a dark rounded surface with shadow, gold title, the row glides 4px. */
     .group-cases .skills li { position: relative; border-radius: 0.9rem; transition: transform 250ms ease, box-shadow 250ms ease, background-color 250ms ease; }
@@ -662,9 +662,12 @@
   :root[data-view="classic"] .group-cases .group-count { position: relative; border-color: transparent; }
   :root[data-view="classic"] .group-cases .group-count::before { content: ""; position: absolute; inset: -2px; background-color: var(--stamp); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M2.2 1.7 C 30 0.9, 66 2.3, 97.8 1.3 C 98.9 10, 98.2 20, 98.7 28.3 C 70 29.2, 34 28.1, 1.5 28.8 C 0.9 20, 1.8 10, 2.2 1.7 Z' stroke='%23000' stroke-width='2' stroke-linejoin='round' fill='none' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M2.2 1.7 C 30 0.9, 66 2.3, 97.8 1.3 C 98.9 10, 98.2 20, 98.7 28.3 C 70 29.2, 34 28.1, 1.5 28.8 C 0.9 20, 1.8 10, 2.2 1.7 Z' stroke='%23000' stroke-width='2' stroke-linejoin='round' fill='none' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; pointer-events: none; }
   /* "Coming soon" labels sit a little crooked, a different angle on each project card (Jakob, 2026-12-10, idea 4: rotation only, colour and size unchanged). */
-  #p-little-lights-an-alpine-retreat .coming { transform: rotate(-2.2deg); }
-  #p-tinkerlodge .coming { transform: rotate(1.6deg); }
-  /* Hand-set feel (Jakob, 2026-12-09): the group icons are turned 1-5 degrees, a fixed value per icon so nothing jumps between visits (letter offset removed 2026-12-09, looked blurry). `rotate` adds to the hover `transform` of the Cases icon instead of replacing it. */
+  #p-little-lights-an-alpine-retreat .coming { transform: rotate(var(--tilt, -2.2deg)); }
+  #p-tinkerlodge .coming { transform: rotate(var(--tilt, 1.6deg)); }
+  /* Hand-cut corners (Jakob, 2026-12-10, idea 1 "Ungleiche Ecken"): every corner of a card has a slightly different radius. --rr comes from the script at the end of the body, the values here are the fallback without script. */
+  :root[data-view="classic"] .card { --r: var(--rr, 1.17rem 0.75rem 1.08rem 0.67rem / 0.75rem 1.17rem 0.67rem 1.08rem); }
+  :root[data-view="classic"] .pgrid .card { --r: var(--rr, 1.1rem 0.7rem 1.2rem 0.6rem / 0.7rem 1.1rem 0.6rem 1.2rem); }
+  /* Hand-set feel (Jakob, 2026-12-09): the group icons are turned 1-5 degrees, a new value on every page load (Jakob, 2026-12-10: every random value gets a new seed on reload), the values below are the fallback without script (letter offset removed 2026-12-09, looked blurry). `rotate` adds to the hover `transform` of the Cases icon instead of replacing it. */
   /* Divider rows fold the rows below them (2026-12-09). The script at the end of the body makes each divider a button. The sign sits outside the label's flow, so the label stays where it was. */
   .group-divider[role="button"] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .group-divider[role="button"]:focus { outline: none; }
@@ -680,12 +683,12 @@
   :root .group-divider[aria-expanded="false"] { margin-bottom: 0.2rem; }
   :root .group-divider.gd-after-fold { margin-top: 0.19rem; }
   @media (prefers-reduced-motion: reduce) { .group-divider[role="button"], .group-divider[role="button"] span, .group-divider .gd-sign { transition: none; } }
-  :root[data-view="classic"] .kits .group-icon { rotate: -3deg; }
-  :root[data-view="classic"] #g-handlers .group-icon { rotate: 2deg; }
-  :root[data-view="classic"] #g-fixers .group-icon { rotate: -4.5deg; }
-  :root[data-view="classic"] #g-cleaners .group-icon { rotate: 1.5deg; }
-  :root[data-view="classic"] #g-detectives .group-icon { rotate: -2deg; }
-  :root[data-view="classic"] .group-cases .group-icon { rotate: 3.5deg; }
+  :root[data-view="classic"] .kits .group-icon { rotate: var(--tilt, -3deg); }
+  :root[data-view="classic"] #g-handlers .group-icon { rotate: var(--tilt, 2deg); }
+  :root[data-view="classic"] #g-fixers .group-icon { rotate: var(--tilt, -4.5deg); }
+  :root[data-view="classic"] #g-cleaners .group-icon { rotate: var(--tilt, 1.5deg); }
+  :root[data-view="classic"] #g-detectives .group-icon { rotate: var(--tilt, -2deg); }
+  :root[data-view="classic"] .group-cases .group-icon { rotate: var(--tilt, 3.5deg); }
 </style>
 </head>
 <body><!--cb:view:start--><button class="view-toggle" type="button" aria-label="Classic view" title="Classic view" data-tip="Classic view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M14.5 4.5v15M7 9h4M7 12.5h4"/></svg></button>
@@ -2102,6 +2105,21 @@
     if (a && a.hash.length > 1) reveal(document.getElementById(decodeURIComponent(a.hash.slice(1))));
   }, true);
   window.addEventListener("hashchange", function () { if (location.hash.length > 1) reveal(document.getElementById(decodeURIComponent(location.hash.slice(1)))); });
+})();
+</script>
+<script>
+/* Every random value on the page gets a new seed on every load (Jakob, 2026-12-10): card corners, the Coming soon tilt, the Cases stamp and icon tilt, the subtitle letters. The values in the markup and CSS are only the fallback without script. */
+(function () {
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function sign() { return Math.random() < 0.5 ? -1 : 1; }
+  function rem(a, b) { return rnd(a, b).toFixed(2) + "rem"; }
+  function corners() { var h = [], v = []; for (var i = 0; i < 4; i++) { h.push(rem(0.6, 1.2)); v.push(rem(0.6, 1.2)); } return h.join(" ") + " / " + v.join(" "); }
+  document.querySelectorAll(".card").forEach(function (c) { c.style.setProperty("--rr", corners()); });
+  var s = sign();
+  document.querySelectorAll(".is-soon .coming").forEach(function (c) { c.style.setProperty("--tilt", (s * rnd(1.2, 2.6)).toFixed(1) + "deg"); s = -s; });
+  document.querySelectorAll(".group-cases .group-count").forEach(function (c) { c.style.setProperty("--tilt", (-rnd(2.5, 5.5)).toFixed(1) + "deg"); });
+  document.querySelectorAll(".group-icon").forEach(function (c) { c.style.setProperty("--tilt", (sign() * rnd(1, 5)).toFixed(1) + "deg"); });
+  document.querySelectorAll(".subtitle .jitter span").forEach(function (c) { c.style.transform = "translate(" + rnd(-0.06, 0.06).toFixed(2) + "px," + rnd(-0.06, 0.06).toFixed(2) + "px) rotate(" + rnd(-3, 3).toFixed(2) + "deg)"; });
 })();
 </script>
 <script src="/case-files/terms.js" defer></script>
