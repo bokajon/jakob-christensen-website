@@ -22,9 +22,9 @@ Real conversations look the same, only longer: the median request carried 141k t
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
-Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session, and Claude Code reads AGENTS.md only when there is no CLAUDE.md. Paste the rules into the file your agent reads, or download them.
+Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session. Claude Code reads AGENTS.md only when there is no CLAUDE.md. Paste the rules into the file your agent reads, or download them.
 
-Each rule is a sentence in the file, and where Claude Code can do the same through a setting, the rule names it. Anthropic's best-practices page says a rule that must hold every time belongs in a hook, a script that Claude Code runs itself, because CLAUDE.md holds guidelines the agent may decide not to apply. Only rule 3 has such a hook behind it on my machine (see Did the rules work?). I left the other four as plain sentences, because each one leaves room for judgement.
+Anthropic's best-practices page says a rule that must hold every time belongs in a hook, a script that Claude Code runs itself, because CLAUDE.md holds guidelines the agent may decide not to apply. Only rule 3 has such a hook behind it on my machine. The other four stay plain sentences, because each leaves room for judgement.
 
 1. **Keep long output out of the conversation.** Write long output to a log file and read only the relevant lines, not the whole file.
 
@@ -120,7 +120,7 @@ A before and after count also cannot rule out chance, so on 10 December I ran a 
 | All rules together | Cost per run | 0.74 dollars | 0.77 dollars | No difference could be shown. The interval of the difference runs from 0.06 dollars less to 0.14 dollars more. |
 | All rules together | Tasks solved | 20 of 24 | 18 of 23 | No difference. Three tasks were solved in every run, and on the hardest one both groups failed the same hidden test. |
 
-So in a session like this one the rules neither cost nor saved anything measurable. Rules 2 and 5 were not tested, because no task had a web page and every run worked alone.
+So in a session like this one the rules neither cost nor saved anything measurable. Rules 2 and 5 were not tested: no task had a web page and every run worked alone.
 
 ## Check your own setup
 
@@ -134,7 +134,7 @@ Type `/usage` in Claude Code and look under Session for the line Prompt cache (m
 Prompt cache (main):   14 requests · 91% of input tokens from cache · 2 misses (last 6m 10s ago, 310.2k tokens re-cached) · 1 expected rebuild (compaction or tool-result clearing) · warm (1h TTL, last activity 40s ago)
 ```
 
-Here 91 % of the input came from the cache. A miss is a request that had to write into the cache again what it already held. An expected rebuild is a miss after a compaction or the clearing of old tool results, so it is no surprise. In my main conversations about 98 % of the input came from the cache, and still 33.7 % of my usage went to cache writes, because writes cost far more per token than reads. A low share with many misses is the sign to read the table What resets the cache, and what uses usage in the background below.
+Here 91 % of the input came from the cache. A miss is a request that had to write again what the cache already held. An expected rebuild is a miss after a compaction or the clearing of old tool results. In my main conversations about 98 % of the input came from the cache, and still 33.7 % of my usage went to cache writes, because writes cost far more per token than reads. A low share with many misses is the sign to read the table What resets the cache, and what uses usage in the background below.
 
 ### 2. Let your agent add it up
 
@@ -144,7 +144,7 @@ If /usage has no such line, or you want the sums yourself, give your agent this 
 Look at this session's transcript file (the newest .jsonl file for this project under .claude/projects in my home folder, and if several sessions run, ask me which). The file can repeat the same request several times, so count each request once (by its message id). For those requests add up three token sums: tokens read from the cache, tokens written to the cache, and tokens sent uncached. Then calculate the share of input that came from the cache as cache reads divided by the sum of all three, and count how many requests were sent more than one hour after the one before. Show the three sums, the share and the count in a small table. Read only the numbers, and do not show me any conversation text.
 ```
 
-Keep the sentence about repeated requests, because without it the agent can count the same request twice. My test run on a short session is under Claims checked.
+Keep the sentence about repeated requests, or the agent can count a request twice. My test run is under Claims checked.
 
 ### 3. Show the cache in the status line
 
@@ -184,13 +184,13 @@ The script [measure-tokens.mjs](https://jakobchristensen.com/case-files/a-study-
 node measure-tokens.mjs --from 2026-10-07 --to 2026-12-01
 ```
 
-It prints the numbers of the table under How the numbers were measured. A long window takes a few minutes. Every usage figure is an estimate at API list prices, so read the shares and not the dollar amounts. Claude Code removes old session files after a while, so the first days of a long window may be thin. Folders where you only ran tests can be left out with `--skip` and a part of their folder name. My numbers come from this script run with `--skip temp`, because my test folders contain temp. Without it the script finds 2,717 sessions instead of 2,202, and the rule on waiting in the background loses its result in the shorter window. So decide the exclusion before you look at the result, and say which one you used.
+It prints the numbers of the table under How the numbers were measured. A long window takes a few minutes. Every usage figure is an estimate at API list prices, so read the shares, not the dollar amounts. Claude Code removes old session files after a while, so the first days of a long window may be thin. Folders where you only ran tests can be left out with `--skip` and a part of their folder name. My numbers use `--skip temp`, because my test folders contain temp. Without it the script finds 2,717 sessions instead of 2,202, and the rule on waiting in the background loses its result in the shorter window. So decide the exclusion before you look at the result, and say which one you used.
 
-To see whether a change of yours moved a number, add `--compare` with the day of the change, the days before and the days after, for example `--compare 2026-11-26:7:7`. It then prints the numbers of the table under Did the rules work?, such as the share of requests with a context above 150k, each with a 95 % interval. As on this page, a difference counts only when that interval excludes zero, and even then other changes in the same days can be the cause.
+To see whether a change of yours moved a number, add `--compare` with the day of the change, the days before and the days after, for example `--compare 2026-11-26:7:7`. It then prints the numbers of the table under Did the rules work?, each with a 95 % interval. As on this page, a difference counts only when that interval excludes zero, and other changes in the same days can still be the cause.
 
 ## Claims checked
 
-Four statements that sound plausible, each checked against the documentation or my own measurements.
+Five statements that sound plausible, each checked against the documentation or my own measurements.
 
 | Claim | Documented or measured |
 | --- | --- |
@@ -214,7 +214,7 @@ I tested the script with the sample data from the documentation, not inside a ru
 
 ## What resets the cache, and what uses usage in the background
 
-Checked against the Claude Code documentation on 2026-12-06. Claude Code changes often, so this table can be out of date. A reset means the next request has to process some or all of its context again, at the higher write price.
+Checked against the Claude Code documentation on 2026-12-06, so it can be out of date. A reset means the next request has to process some or all of its context again, at the higher write price.
 
 | What you do | Cache | Why |
 | --- | --- | --- |
@@ -297,11 +297,11 @@ By token type: cache reads 47.1 %, cache writes 33.7 %, output 19.2 %, input 0.0
 ### Before and after comparison
 
 - Windows: for the rules of 26 November, a short one (19 to 25 November against 27 November to 3 December) and a long one (12 to 25 November against 27 November to 6 December). For the trim of 29 November, 22 to 28 November against 30 November to 6 December and 15 to 28 November against 30 November to 7 December. The day of the change is left out.
-- Same transcripts and filters as the rest of this page. The difference between before and after comes with a 95 % interval from 300 resamples of whole sessions. I wrote down on 8 December, before the run, that a rule counts as measured only when the number moves in the intended direction and the interval of the difference excludes zero. Only the rule on waiting in the background met it, in both windows. On 8 December the longer window of the short rule file still looked like a fall (86k to 82k). I ran everything again on 9 December, when the last days of those windows were complete, and it shows no difference (86k to 86k). I assume the later transcripts caused that, but I did not check it.
+- Same transcripts and filters as the rest of this page. The difference between before and after comes with a 95 % interval from 300 resamples of whole sessions. I wrote down on 8 December, before the run, that a rule counts as measured only when the number moves in the intended direction and the interval of the difference excludes zero. Only the rule on waiting in the background met it, in both windows. On 8 December the longer window of the short rule file still looked like a fall (86k to 82k). I ran everything again on 9 December, when the last days of those windows were complete, and it shows no difference (86k to 86k). I assume the later transcripts caused that, but did not check it.
 - The exclusion matters. Without any exclusion the script counts 1,022 sessions before and 740 after in the shorter window around 26 November, against 527 and 739 with it. The share of requests that only slept in the foreground then goes from 1.47 % to 1.01 %, and the interval of the difference (-0.87 to 0.02 points) includes zero, so the shorter window no longer shows the effect. The longer window still does (1.59 % to 1.02 %, interval -0.90 to -0.20). Usage per session then differs in three of four windows and usage per request in one, four of eight comparisons in all against one with the exclusion, because the many short test sessions of the week before 26 November lower the average before. A run with `--skip scratch` leaves out only 43 sessions and gives nearly the same picture as no exclusion. The other numbers of the table barely move without the exclusion (share of requests above 150k: 15.2 % before and 31.4 % after in the shorter window around 26 November).
-- The usage figures here are relative, so only their ratio carries meaning. In the short window the helper share is small and varies a lot between weeks, which is why a fall from 20 % to 6 % can still sit inside the interval.
+- The helper share is small and varies a lot between weeks, which is why a fall from 20 % to 6 % can still sit inside the interval.
 - Other changes in those weeks: sessions rose from 527 to 739, the Sonnet share of main-conversation requests from 60 % to 75 % and the Opus share fell from 33 % to 24 %. The rules and hooks came within the same days, so one rule cannot be told from another.
-- Count check: I checked an earlier version of this analysis for 30 November against a second script. It matched on requests (0.2 % apart) and sessions, but not on shell calls (549 against 2,117), and I never found out why. The numbers on this page come from the new script, and I did not repeat the second count, so the numbers for the background-command rule are still not confirmed by an independent count.
+- Count check: I checked an earlier version of this analysis for 30 November against a second script. It matched on requests (0.2 % apart) and sessions, but not on shell calls (549 against 2,117), and I never found out why. The numbers on this page come from the new script, and I did not repeat the second count, so the background-command result has no independent confirmation.
 
 ### Method and limitations
 
@@ -311,11 +311,11 @@ By token type: cache reads 47.1 %, cache writes 33.7 %, output 19.2 %, input 0.0
 - These are the sessions of one person, with my kind of work, my projects and my settings.
 - The shares show where usage went, not what a rule would save, which would need the same work done twice, with and without a rule. The controlled test of 10 December did that for four tasks. The before and after comparison cannot separate a rule from the other changes of those weeks.
 - The one measured result, on waiting in the background, depends on which sessions are left out: it holds in both windows with `--skip temp` and in one of them without it. The exclusion is my choice and it moves this result, so treat it with caution.
-- The worktree rule was not measured. Whether helpers cost less than the same work without them was not measured either.
+- The worktree rule was not measured, and neither was whether helpers cost less than the same work without them.
 - The controlled test ran one model on four tasks from one repository, 6 runs per task and group, in throwaway copies of the repository without a remote. Its intervals come from 10,000 resamples within each task. One run crashed before it finished and is left out. The rules file of the test also held the rules of Case #003, so a difference could not be pinned on a single rule.
-- The shares for tool results (14 %) and images (2 %) are less exact than the other shares, because their sizes are guessed from characters and pixels.
+- The shares for tool results (14 %) and images (2 %) are less exact, because their sizes are guessed from characters and pixels.
 - The count of requests that only slept covers only sleep commands, not other ways of waiting. A hook that blocks them was not tested.
-- The table of what resets the cache follows the Claude Code documentation of 6 December 2026. It was not measured, and Claude Code changes often.
+- The table of what resets the cache follows the Claude Code documentation of 6 December 2026 and was not measured.
 
 ### Changes to this page
 

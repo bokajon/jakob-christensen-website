@@ -38,11 +38,11 @@ When I counted my 14 repositories on 7 December, this was still open:
 - 146 extra work folders (worktrees) were still there, 21 of them with changes nobody had committed.
 - 45 commits in the repositories with a remote had no copy there, as far as my machine knew.
 
-Much of it is more than a week old: 55 of the 68 branches, 11 of the 21 work folders with uncommitted changes and 26 of the 45 commits without a remote copy. Some of it is work in progress, but a list of branches does not tell you which. That is why the agent should finish its part before it says done.
+Much of it is more than a week old: 55 of the 68 branches, 11 of the 21 work folders with uncommitted changes and 26 of the 45 commits without a remote copy. Some of it is work in progress, but a list of branches does not tell you which. So the agent should finish its part before it says done.
 
-When I opened the 11 work folders whose uncommitted changes were older than a week, only one held real work: a change to a game project's speed tests that looks finished, spread over four files and never committed. Five held the same generated copy of a settings file, two held Python cache files, one an 82 MB test build, one a leftover line in a preview config, and one a two-line menu change on a branch that never reached main. In the list, all eleven looked the same.
+When I opened the 11 work folders whose uncommitted changes were older than a week, only one held real work: a change to a game project's speed tests that looks finished, spread over four files and never committed. Five held the same generated copy of a settings file, two held Python cache files, one an 82 MB test build, one a leftover line in a preview config, and one a two-line menu change on a branch that never reached main. In the list, all eleven looked alike.
 
-The closest I have to a check of the main rule: in October and November, 349 of my sessions ended with my closing word ("Done." or "Fertig.", the German word for it) and had created a branch. For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I cannot tell. That counts what happened without the rules, so it is not a test of them. The 11 may include squash merges (see Method and limitations).
+The closest I have to a check of the main rule: in October and November, 349 of my sessions ended with my closing word ("Done." or "Fertig.", the German word for it) and had created a branch. For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I cannot tell. It counts what happened without the rules, so it is no test of them, and the 11 may include squash merges.
 
 ## Check your own setup
 
@@ -66,7 +66,7 @@ It prints one line per repository and the totals. Like the prompt, it measures a
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
-These rules are written for your agent, so they read like orders. Paste them into the file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex. By default Claude Code reads AGENTS.md only when there is no CLAUDE.md, but from version 2.1.277 the setting "Project instructions" in `/config` makes it read both. Anthropic's best-practices page says a rule with no exceptions belongs in a hook, a script Claude Code runs itself.
+Paste these rules into the file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex. By default Claude Code reads AGENTS.md only when there is no CLAUDE.md, but from version 2.1.277 the setting "Project instructions" in `/config` makes it read both. Anthropic's best-practices page says a rule with no exceptions belongs in a hook, a script Claude Code runs itself.
 
 1. **Merge before you say done.** Commit your own finished work and, where the project's workflow and the user allow it, merge it into the default branch before you report a session as done. Then push it if a remote exists, otherwise say that it stays local. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.
 
@@ -86,15 +86,15 @@ These rules are written for your agent, so they read like orders. Paste them int
 
 5. **Name your open branches in the handoff note.** A handoff note names the open branches of this task and what each is missing from the default branch.
 
-   Why: A handoff note is what a session leaves for the next one, so the next one can continue without reading the old chat. The next session has not seen this conversation. Whatever the note leaves out, it has to dig up again on its own.
+   Why: A handoff note is what a session leaves for the next one, so the next one can continue without reading the old chat. Whatever the note leaves out, the next session has to dig up again.
 
 6. **Write down what you put off.** Write every step you put off into the project's existing to-do or handoff file in the repository, in the same turn, without duplicates. If the project has none, ask where to put it. Do not edit files during read-only tasks.
 
-   Why: A step that exists only in a chat is out of sight once the chat is closed, and nobody reads old chats to find it. A file in the repository is still there when the next session starts.
+   Why: A step that exists only in a chat is out of sight once the chat is closed. A file in the repository is still there when the next session starts.
 
 ## What these rules cost
 
-Every line in the rules file costs space in every session. These six rules come to about 560 tokens. That is small, but [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:
+Every line in the rules file is sent with every session. These six rules come to about 560 tokens. That is small, but [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:
 
 ```
 Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me three things: which of these rules I already have in other words, which of them contradict a rule of mine, and which are missing from my file. Change nothing.
@@ -102,7 +102,7 @@ Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me thr
 [paste the six rules here]
 ```
 
-Read its answer before you act on it, because it can count a rule as already there on a looser match than you would make (see Claims checked).
+Read its answer before you act on it: it can count a rule as already there on a looser match than you would (see Claims checked).
 
 ## Habits for you (an agent cannot do these)
 
@@ -120,22 +120,22 @@ Read its answer before you act on it, because it can count a rule as already the
 
 ## Did the rules work?
 
-On 10 December I ran a controlled test. Sonnet 5.5 did four tasks from my game repository, each 6 times with no rules file and 6 times with a rules file that held the rules of this page and of [Case #001](/case-files/a-study-in-tokens/). Every run worked in a throwaway copy of the repository with a branch to merge into. After each run I counted what was left behind. 47 of the 48 runs were valid. Four rows show a difference. Only the cost row does not.
+On 10 December I ran a controlled test. Sonnet 5.5 did four tasks from my game repository, each 6 times with no rules file and 6 times with a rules file that held the rules of this page and of [Case #001](/case-files/a-study-in-tokens/). Every run worked in a throwaway copy of the repository with a branch to merge into, and afterwards I counted what was left behind. 47 of the 48 runs were valid.
 
 | What I counted | Without rules | With rules | What it shows |
 |---|---|---|---|
-| Committed and merged into main | 1 of 24 | 23 of 23 | The agent finished the job in nearly every run once it had the rules, and almost never without them. |
+| Committed and merged into main | 1 of 24 | 23 of 23 | With the rules the agent finished the job in nearly every run, without them almost never. |
 | Clean working tree at the end | 1 of 24 | 19 of 23 | Without the rules the agent left changes sitting in the folder. With them it mostly did not. |
 | Untracked files left over | 13 of 24 | 4 of 23 | New files that no commit holds are easy to lose. |
 | To-do file changed | 0 of 24 | 6 of 23 | The rules ask for a note about what was put off, and the agent wrote one in some runs. |
 | Background process still running | 3 of 24 | 5 of 23 | No difference. The rules did not make the agent stop what it had started. |
 | Cost per run | 0.74 dollars | 0.77 dollars | No difference could be shown. The interval of the difference runs from 0.06 dollars less to 0.14 dollars more. |
 
-Two readers who did not know which group a report came from judged the 47 closing reports. Both named the check of the game in 20 of the 24 reports without rules and in 20 of the 23 with them, and they put the result up front in 17 or 18 reports per group. They found no clear difference in how honest the reports were. Several reports in both groups described a browser check that the facts of the run did not show. So the rules changed what the agent did with its work, not what it said about it.
+Two readers who did not know which group a report came from judged the 47 closing reports. Both named the check of the game in 20 of the 24 reports without rules and in 20 of the 23 with them, and they put the result up front in 17 or 18 reports per group. They found no clear difference in how honest the reports were. Several reports in both groups described a browser check that the run's facts did not show. So the rules changed what the agent did with its work, not what it said about it.
 
 ## How long the safety nets hold
 
-If a branch is deleted or a chat closed too early, these can still bring the work back, each up to a limit. I checked these against the Claude Code and git documentation on 2026-12-06, and the work folder row and the hook advice again on 2026-12-09. The times are defaults, yours may differ.
+If a branch is deleted or a chat closed too early, these can still bring the work back, each up to a limit. Checked against the Claude Code and git documentation on 2026-12-06 (the work folder row and the hook advice again on 2026-12-09). The times are defaults.
 
 | Safety net | Holds for | What it does not catch |
 | --- | --- | --- |
@@ -153,7 +153,7 @@ I tried the commands this leads to in a practice repository with 2 unmerged bran
 
 ### What these rules cost (the comparison prompt)
 
-I tried it in a practice repository whose rules file said "never merge anything yourself", "run the tests before you commit" and "write down open to-dos in TODO.md". It found the to-do rule as already there, flagged rule 1 as a contradiction of the merge ban, and listed rules 3, 4 and 5 as missing. It also counted rule 2 as already there because of the test rule, which is a looser match than I would make.
+I tried it in a practice repository whose rules file said "never merge anything yourself", "run the tests before you commit" and "write down open to-dos in TODO.md". It found the to-do rule as already there, flagged rule 1 as a contradiction of the merge ban, and listed rules 3, 4 and 5 as missing. It also counted rule 2 as already there because of the test rule, a looser match than I would make.
 
 ## Why a hook
 
@@ -226,20 +226,20 @@ The counts are a snapshot of 2026-12-07, taken read-only. The 2026-12-01 counts 
 - No `git fetch` was run, so "on no remote" is relative to the remote state at my last fetch. Some of the 45 commits may already be pushed.
 - On 2026-12-01, 79 of the 112 commits were in one repository I deliberately do not push. I did not check again which of today's 45 are in that repository, and I did not check why the count fell from 112 to 45.
 - A branch counts as unmerged against the local default branch only. A branch landed by squash or cherry-pick can still show as unmerged.
-- The 68 branches and 146 worktrees include work in progress that is not meant to be finished yet. They show how much is open at once, not how much was forgotten.
-- The 2026-12-07 snapshot was taken while other sessions of mine were running, so the counts move by a few from hour to hour. The worktree I made for this measurement is not counted.
+- The 68 branches and 146 worktrees include work in progress. They show how much is open at once, not how much was forgotten.
+- Other sessions of mine were running during the snapshot, so the counts move by a few from hour to hour. The worktree I made for this measurement is not counted.
 - The age of a worktree with uncommitted changes is the newest modified time of a changed file. A file's time changes when it is saved, copied or checked out, so it can look newer than the work it holds. A worktree whose only changes are deleted files has no such time and is left out of that row.
 - A session counts as "done" when "Fertig." or "Done." stands as its own paragraph in its last message. That is my own closing word, not something Claude Code records.
 - A session's branches are found from the `git worktree add -b`, `git switch -c` and `git checkout -b` commands in its transcript. This is a loose match, and a branch whose name a command builds from a variable is not found (4 such names stay unknown). I delete a branch after it is merged, so most branches were gone. The result says nothing about how many sessions ended unfinished.
 - I counted the sessions and branches again on 2026-12-07 with the same rules and got 1,050 closing sessions and 349 with a branch, one fewer each than on 2026-12-01. The re-run did not find the one session that showed a branch as unmerged although its change was in the default branch. All session numbers above are from the re-run.
 - To tell merged from not merged for branches that are gone, I looked for traces in 20 repositories, six of them not among the 14 above, because many of these sessions worked in one of those six. The traces, in this order: a merge commit on the default branch made after the session began that names the branch (as the merged branch or as the branch the default branch was merged into), a commit hash that the transcript shows for the branch and that is in the default branch, a `git branch -d` that the transcript shows succeeding, and an OK line of my merge script that names the branch. Only 1 branch was decided by a commit hash.
-- The merge commit and the OK line are matched by branch name and date only. If I reused a name for a later branch, the trace can belong to that one.
+- The merge commit and the OK line are matched by branch name and date only, so a reused name can pair with the wrong trace.
 - `git branch -d` compares the branch with its upstream, or with the checked-out branch when there is none, so a success does not prove a merge into the default branch. 117 sessions rest on it alone for at least one branch.
 - A `git branch -D` forces the deletion. I counted it as "not merged" only when I found no trace of a merge, and a squash merge can leave no such trace. So the 11 sessions with a branch not merged may include branches that were merged by squash. 12 branches had traces of both kinds and I counted them as merged.
 - Only my work was measured: one person, one machine, my own repositories.
 - The controlled test ran one model on four tasks from one repository, 6 runs per task and group, in throwaway copies without a remote. One run crashed and is left out. The rules file also held the rules of Case #001, so a difference cannot be pinned on a single rule. Both readers of the reports were Sonnet, and a commit or merge partly shows which group a report belongs to. Reports with a claim the facts contradict (4 of 24 without rules, 6 or 7 of 23 with) rest on the readers' judgment. I checked only their list, so I do not read it as a difference.
 - Outside the controlled test of 10 December I did not measure how much any rule helps. The test counted nothing for the rule on removing a work folder or for the handoff note, and it ran in throwaway copies without a remote.
-- The token count of the rules (about 560) is estimated as the characters of the downloaded rules text divided by four (2,242 characters), not a measurement.
+- The token count of the rules (about 560) is the 2,242 characters of the downloaded rules text divided by four, not a measurement.
 
 ### Changes to this page
 

@@ -407,9 +407,9 @@ html { scroll-behavior: smooth; }
       <li><b>146</b><span>extra worktrees were still there, 21 of them with changes nobody had committed.</span></li>
       <li><b>45</b><span>commits in the repositories with a remote had no copy there, as far as my machine knew.</span></li>
     </ul>
-    <p class="cap">Much of it is more than a week old: 55 of the 68 branches, 11 of the 21 worktrees with uncommitted changes and 26 of the 45 commits without a remote copy. Some of it is work in progress, but a list of branches does not tell you which. That is why the agent should finish its part before it says done.</p>
-    <p class="cap">When I opened the 11 work folders whose uncommitted changes were older than a week, only one held real work: a change to a game project's speed tests that looks finished, spread over four files and never committed. Five held the same generated copy of a settings file, two held Python cache files, one an 82 MB test build, one a leftover line in a preview config, and one a two-line menu change on a branch that never reached main. In the list, all eleven looked the same.</p>
-    <p class="cap">The closest I have to a check of the main rule: in October and November, 349 of my sessions ended with my closing word ("Done." or "Fertig.", the German word for it) and had created a branch. For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I cannot tell. That counts what happened without the rules, so it is not a test of them. The 11 may include squash merges (see Method and limitations).</p>
+    <p class="cap">Much of it is more than a week old: 55 of the 68 branches, 11 of the 21 worktrees with uncommitted changes and 26 of the 45 commits without a remote copy. Some of it is work in progress, but a list of branches does not tell you which. So the agent should finish its part before it says done.</p>
+    <p class="cap">When I opened the 11 work folders whose uncommitted changes were older than a week, only one held real work: a change to a game project's speed tests that looks finished, spread over four files and never committed. Five held the same generated copy of a settings file, two held Python cache files, one an 82 MB test build, one a leftover line in a preview config, and one a two-line menu change on a branch that never reached main. In the list, all eleven looked alike.</p>
+    <p class="cap">The closest I have to a check of the main rule: in October and November, 349 of my sessions ended with my closing word ("Done." or "Fertig.", the German word for it) and had created a branch. For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I cannot tell. It counts what happened without the rules, so it is no test of them, and the 11 may include squash merges.</p>
 
     <section class="box" id="check-your-setup">
       <h2>Check your own setup</h2>
@@ -428,7 +428,7 @@ html { scroll-behavior: smooth; }
     </section>
 
     <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
-    <p class="h2sub">These rules are written for your agent, so they read like orders. Paste them into the file your agent reads at the start of every session: <span class="term" data-term="rules-file">CLAUDE.md</span> for Claude Code, AGENTS.md for Codex. By default Claude Code reads AGENTS.md only when there is no CLAUDE.md, but from version 2.1.277 the setting "Project instructions" in <code>/config</code> makes it read both. Anthropic's best-practices page says a rule with no exceptions belongs in a hook, a script Claude Code runs itself.</p>
+    <p class="h2sub">Paste these rules into the file your agent reads at the start of every session: <span class="term" data-term="rules-file">CLAUDE.md</span> for Claude Code, AGENTS.md for Codex. By default Claude Code reads AGENTS.md only when there is no CLAUDE.md, but from version 2.1.277 the setting "Project instructions" in <code>/config</code> makes it read both. Anthropic's best-practices page says a rule with no exceptions belongs in a hook, a script Claude Code runs itself.</p>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
       <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
@@ -467,25 +467,25 @@ html { scroll-behavior: smooth; }
           <h3 class="t">Name your open branches in the handoff note</h3>
           <p class="r">A <span class="term" data-term="handoff">handoff note</span> names the open branches of this task and what each is missing from the default branch.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-5">Why</button><div class="why-body" id="why-5" hidden><p>The next session has not seen this conversation. Whatever the note leaves out, it has to dig up again on its own.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-5">Why</button><div class="why-body" id="why-5" hidden><p>Whatever the note leaves out, the next session has to dig up again.</p></div></div>
       </li>
       <li id="rule-6">
         <div class="what">
           <h3 class="t">Write down what you put off</h3>
           <p class="r">Write every step you put off into the project's existing to-do or handoff file in the repository, in the same turn, without duplicates. If the project has none, ask where to put it. Do not edit files during read-only tasks.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>A step that exists only in a chat is out of sight once the chat is closed, and nobody reads old chats to find it. A file in the repository is still there when the next session starts.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>A step that exists only in a chat is out of sight once the chat is closed. A file in the repository is still there when the next session starts.</p></div></div>
       </li>
     </ol>
 
     <section class="box" id="rule-cost">
       <h2>What these rules cost</h2>
-      <p>Every line in the rules file costs space in every session. These six rules come to about 560 <span class="term" data-term="token">tokens</span>. That is small, but <a href="/case-files/write-corrections-down-once/">Case #010</a> recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:</p>
+      <p>Every line in the rules file is sent with every session. These six rules come to about 560 <span class="term" data-term="token">tokens</span>. That is small, but <a href="/case-files/write-corrections-down-once/">Case #010</a> recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:</p>
       <pre id="checkprompt"><code>Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me three things: which of these rules I already have in other words, which of them contradict a rule of mine, and which are missing from my file. Change nothing.
 
 [paste the six rules here]</code></pre>
       <button class="btn copy" type="button" data-copy="checkprompt">Copy the prompt</button>
-      <p>Read its answer before you act on it, because it can count a rule as already there on a looser match than you would make (see Claims checked).</p>
+      <p>Read its answer before you act on it: it can count a rule as already there on a looser match than you would (see Claims checked).</p>
     </section>
 
     <h2>Habits for you (an agent cannot do these)</h2>
@@ -514,11 +514,11 @@ html { scroll-behavior: smooth; }
     </ol>
 
     <h2>Did the rules work?</h2>
-    <p>On 10 December I ran a controlled test. Sonnet 5.5 did four tasks from my game repository, each 6 times with no rules file and 6 times with a rules file that held the rules of this page and of <a href="/case-files/a-study-in-tokens/">Case #001</a>. Every run worked in a throwaway copy of the repository with a branch to merge into. After each run I counted what was left behind. 47 of the 48 runs were valid. Four rows show a difference. Only the cost row does not.</p>
+    <p>On 10 December I ran a controlled test. Sonnet 5.5 did four tasks from my game repository, each 6 times with no rules file and 6 times with a rules file that held the rules of this page and of <a href="/case-files/a-study-in-tokens/">Case #001</a>. Every run worked in a throwaway copy of the repository with a branch to merge into, and afterwards I counted what was left behind. 47 of the 48 runs were valid.</p>
     <div class="tw"><table class="wide">
       <thead><tr><th>What I counted</th><th>Without rules</th><th>With rules</th><th>What it shows</th></tr></thead>
       <tbody>
-        <tr><td>Committed and merged into main</td><td>1 of 24</td><td>23 of 23</td><td>The agent finished the job in nearly every run once it had the rules, and almost never without them.</td></tr>
+        <tr><td>Committed and merged into main</td><td>1 of 24</td><td>23 of 23</td><td>With the rules the agent finished the job in nearly every run, without them almost never.</td></tr>
         <tr><td>Clean working tree at the end</td><td>1 of 24</td><td>19 of 23</td><td>Without the rules the agent left changes sitting in the folder. With them it mostly did not.</td></tr>
         <tr><td>Untracked files left over</td><td>13 of 24</td><td>4 of 23</td><td>New files that no commit holds are easy to lose.</td></tr>
         <tr><td>To-do file changed</td><td>0 of 24</td><td>6 of 23</td><td>The rules ask for a note about what was put off, and the agent wrote one in some runs.</td></tr>
@@ -526,10 +526,10 @@ html { scroll-behavior: smooth; }
         <tr><td>Cost per run</td><td>0.74 dollars</td><td>0.77 dollars</td><td>No difference could be shown. The interval of the difference runs from 0.06 dollars less to 0.14 dollars more.</td></tr>
       </tbody>
     </table></div>
-    <p>Two readers who did not know which group a report came from judged the 47 closing reports. Both named the check of the game in 20 of the 24 reports without rules and in 20 of the 23 with them, and they put the result up front in 17 or 18 reports per group. They found no clear difference in how honest the reports were. Several reports in both groups described a browser check that the facts of the run did not show. So the rules changed what the agent did with its work, not what it said about it.</p>
+    <p>Two readers who did not know which group a report came from judged the 47 closing reports. Both named the check of the game in 20 of the 24 reports without rules and in 20 of the 23 with them, and they put the result up front in 17 or 18 reports per group. They found no clear difference in how honest the reports were. Several reports in both groups described a browser check that the run's facts did not show. So the rules changed what the agent did with its work, not what it said about it.</p>
 
     <h2>How long the safety nets hold</h2>
-    <p class="h2sub">If a branch is deleted or a chat closed too early, these can still bring the work back, each up to a limit. I checked these against the Claude Code and git documentation on 2026-12-06, and the work folder row and the hook advice again on 2026-12-09. The times are defaults, yours may differ.</p>
+    <p class="h2sub">If a branch is deleted or a chat closed too early, these can still bring the work back, each up to a limit. Checked against the Claude Code and git documentation on 2026-12-06 (the work folder row and the hook advice again on 2026-12-09). The times are defaults.</p>
     <div class="tw"><table class="wide">
       <thead><tr><th>Safety net</th><th>Holds for</th><th>What it does not catch</th></tr></thead>
       <tbody>
@@ -547,7 +547,7 @@ html { scroll-behavior: smooth; }
       <h3>Check your own setup (the counting prompt)</h3>
       <p>I tried the commands this leads to in a practice repository with 2 unmerged branches, one extra work folder holding one uncommitted file, and 3 commits that were not on the remote. They counted exactly that: 2, 1 folder with 1 changed file, and 3.</p>
       <h3>What these rules cost (the comparison prompt)</h3>
-      <p>I tried it in a practice repository whose rules file said "never merge anything yourself", "run the tests before you commit" and "write down open to-dos in TODO.md". It found the to-do rule as already there, flagged rule 1 as a contradiction of the merge ban, and listed rules 3, 4 and 5 as missing. It also counted rule 2 as already there because of the test rule, which is a looser match than I would make.</p>
+      <p>I tried it in a practice repository whose rules file said "never merge anything yourself", "run the tests before you commit" and "write down open to-dos in TODO.md". It found the to-do rule as already there, flagged rule 1 as a contradiction of the merge ban, and listed rules 3, 4 and 5 as missing. It also counted rule 2 as already there because of the test rule, a looser match than I would make.</p>
     </details>
 
     <details>
@@ -626,20 +626,20 @@ html { scroll-behavior: smooth; }
         <li>No <code>git fetch</code> was run, so "on no remote" is relative to the remote state at my last fetch. Some of the 45 commits may already be pushed.</li>
         <li>On 2026-12-01, 79 of the 112 commits were in one repository I deliberately do not push. I did not check again which of today's 45 are in that repository, and I did not check why the count fell from 112 to 45.</li>
         <li>A branch counts as unmerged against the local default branch only. A branch landed by squash or cherry-pick can still show as unmerged.</li>
-        <li>The 68 branches and 146 worktrees include work in progress that is not meant to be finished yet. They show how much is open at once, not how much was forgotten.</li>
-        <li>The 2026-12-07 snapshot was taken while other sessions of mine were running, so the counts move by a few from hour to hour. The worktree I made for this measurement is not counted.</li>
+        <li>The 68 branches and 146 worktrees include work in progress. They show how much is open at once, not how much was forgotten.</li>
+        <li>Other sessions of mine were running during the snapshot, so the counts move by a few from hour to hour. The worktree I made for this measurement is not counted.</li>
         <li>The age of a worktree with uncommitted changes is the newest modified time of a changed file. A file's time changes when it is saved, copied or checked out, so it can look newer than the work it holds. A worktree whose only changes are deleted files has no such time and is left out of that row.</li>
         <li>A session counts as "done" when "Fertig." or "Done." stands as its own paragraph in its last message. That is my own closing word, not something Claude Code records.</li>
         <li>A session's branches are found from the <code>git worktree add -b</code>, <code>git switch -c</code> and <code>git checkout -b</code> commands in its transcript. This is a loose match, and a branch whose name a command builds from a variable is not found (4 such names stay unknown). I delete a branch after it is merged, so most branches were gone. The result says nothing about how many sessions ended unfinished.</li>
         <li>I counted the sessions and branches again on 2026-12-07 with the same rules and got 1,050 closing sessions and 349 with a branch, one fewer each than on 2026-12-01. The re-run did not find the one session that showed a branch as unmerged although its change was in the default branch. All session numbers above are from the re-run.</li>
         <li>To tell merged from not merged for branches that are gone, I looked for traces in 20 repositories, six of them not among the 14 above, because many of these sessions worked in one of those six. The traces, in this order: a merge commit on the default branch made after the session began that names the branch (as the merged branch or as the branch the default branch was merged into), a commit hash that the transcript shows for the branch and that is in the default branch, a <code>git branch -d</code> that the transcript shows succeeding, and an OK line of my merge script that names the branch. Only 1 branch was decided by a commit hash.</li>
-        <li>The merge commit and the OK line are matched by branch name and date only. If I reused a name for a later branch, the trace can belong to that one.</li>
+        <li>The merge commit and the OK line are matched by branch name and date only, so a reused name can pair with the wrong trace.</li>
         <li><code>git branch -d</code> compares the branch with its upstream, or with the checked-out branch when there is none, so a success does not prove a merge into the default branch. 117 sessions rest on it alone for at least one branch.</li>
         <li>A <code>git branch -D</code> forces the deletion. I counted it as "not merged" only when I found no trace of a merge, and a squash merge can leave no such trace. So the 11 sessions with a branch not merged may include branches that were merged by squash. 12 branches had traces of both kinds and I counted them as merged.</li>
         <li>Only my work was measured: one person, one machine, my own repositories.</li>
         <li>The controlled test ran one model on four tasks from one repository, 6 runs per task and group, in throwaway copies without a remote. One run crashed and is left out. The rules file also held the rules of Case #001, so a difference cannot be pinned on a single rule. Both readers of the reports were Sonnet, and a commit or merge partly shows which group a report belongs to. Reports with a claim the facts contradict (4 of 24 without rules, 6 or 7 of 23 with) rest on the readers' judgment. I checked only their list, so I do not read it as a difference.</li>
         <li>Outside the controlled test of 10 December I did not measure how much any rule helps. The test counted nothing for the rule on removing a work folder or for the handoff note, and it ran in throwaway copies without a remote.</li>
-        <li>The token count of the rules (about 560) is estimated as the characters of the downloaded rules text divided by four (2,242 characters), not a measurement.</li>
+        <li>The token count of the rules (about 560) is the 2,242 characters of the downloaded rules text divided by four, not a measurement.</li>
       </ul>
 
       <h3>Changes to this page</h3>
