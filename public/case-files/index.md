@@ -6,9 +6,9 @@ My setup: one person on Windows 10, working alone, with no review by anyone else
 
 Compiled on 8 December 2026 from the ten cases below.
 
-I wondered which of my habits and rules for coding agents actually help, so I measured them. The Case Files are ten case studies with Claude Code and Codex. All numbers are mine, from one person on Windows.
+Rules for coding agents are easy to write and hard to check. So I measured which of my own rules and habits for Claude Code and Codex actually help, and turned what I found into ten cases you can learn from and copy.
 
-Each case ends in rules you can paste into the file your agent reads at the start of every session, the rules file, and sometimes in habits for you. Under every rule a Why line says what I counted or why I think it works, so you can judge whether it fits your setup. The chapter How the numbers were measured at the end of a case says how I counted, for example in [Case #005](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/), where two small models labelled 6,284 of my messages as a correction or not.
+Each case ends in rules you can paste into your rules file, and some also end in habits for you. Under every rule a Why line says what I counted or why I think it works, so you can decide whether it fits your setup. At the end of each case, the chapter How the numbers were measured shows how I counted. In [Case #005](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/), for example, two small models sorted 6,284 of my messages into corrections and everything else.
 
 ## The ten cases
 
