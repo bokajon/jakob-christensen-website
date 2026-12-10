@@ -118,6 +118,21 @@ Read its answer before you act on it, because it can count a rule as already the
 
    Why: A Stop hook is a small script Claude Code runs when the agent finishes responding normally. "Why a hook" below lists what to watch out for. A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time.
 
+## Did the rules work?
+
+On 10 December I ran a controlled test. Sonnet 5.5 did four tasks from my game repository, each 6 times with no rules file and 6 times with a rules file that held the rules of this page and of [Case #001](/case-files/a-study-in-tokens/). Every run worked in a throwaway copy of the repository with a branch to merge into. After each run I counted what was left behind. 47 of the 48 runs were valid. Only the first row of the table shows a difference, and it is large.
+
+| What I counted | Without rules | With rules | What it shows |
+|---|---|---|---|
+| Committed and merged into main | 1 of 24 | 23 of 23 | The agent finished the job in nearly every run once it had the rules, and almost never without them. |
+| Clean working tree at the end | 1 of 24 | 19 of 23 | Without the rules the agent left changes sitting in the folder. With them it mostly did not. |
+| Untracked files left over | 13 of 24 | 4 of 23 | New files that no commit holds are easy to lose. |
+| To-do file changed | 0 of 24 | 6 of 23 | The rules ask for a note about what was put off, and the agent wrote one in some runs. |
+| Background process still running | 3 of 24 | 5 of 23 | No difference. The rules did not make the agent stop what it had started. |
+| Cost per run | 0.74 dollars | 0.77 dollars | No difference could be shown. The interval of the difference runs from 0.06 dollars less to 0.14 dollars more. |
+
+Two readers who did not know which group a report came from judged the 47 closing reports. Both named the check of the game in 20 of the 24 reports without rules and in 20 of the 23 with them, and they put the result up front in 17 or 18 reports per group. They found no clear difference in how honest the reports were. Several reports in both groups described a browser check that the facts of the run did not show. So the rules changed what the agent did with its work, not what it said about it.
+
 ## How long the safety nets hold
 
 If a branch is deleted or a chat closed too early, these can still bring the work back, each up to a limit. I checked these against the Claude Code and git documentation on 2026-12-06, and the work folder row and the hook advice again on 2026-12-09. The times are defaults, yours may differ.
@@ -157,6 +172,7 @@ Five things to get right when your agent sets it up:
 ### Summary
 
 - On 2026-12-07 my 14 repositories held 146 extra worktrees, 68 local branches not in the default branch, and 45 commits on no remote (in 3 of the 9 repositories with a remote). On 2026-12-01 the same counts were 132, 61 and 112. 1,050 of 2,659 main sessions in October and November ended with my closing word, "Fertig." (German for "Done.") or "Done.". 349 of them created a branch. For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I still cannot tell.
+- A controlled test on 10 December found that with the rules the agent committed and merged in 23 of 23 runs, without them in 1 of 24. The cost per run did not differ.
 - Most open items are older than a week: 55 of the 68 branches, 11 of the 21 worktrees with uncommitted changes and 26 of the 45 commits on no remote. No branch is older than 30 days, but 22 of the commits on no remote are.
 
 ### Measurements
@@ -221,12 +237,13 @@ The counts are a snapshot of 2026-12-07, taken read-only. The 2026-12-01 counts 
 - `git branch -d` compares the branch with its upstream, or with the checked-out branch when there is none, so a success does not prove a merge into the default branch. 117 sessions rest on it alone for at least one branch.
 - A `git branch -D` forces the deletion. I counted it as "not merged" only when I found no trace of a merge, and a squash merge can leave no such trace. So the 11 sessions with a branch not merged may include branches that were merged by squash. 12 branches had traces of both kinds and I counted them as merged.
 - Only my work was measured: one person, one machine, my own repositories.
+- The controlled test ran one model on four tasks from one repository, 6 runs per task and group, in throwaway copies without a remote. One run crashed before it finished and is left out. The rules file also held the rules of Case #001, so a difference could not be pinned on a single rule. The two readers of the reports were both Sonnet, and what the agent did (a merge, a commit) partly shows which group a report belongs to. The count of reports with a claim the facts contradict (4 of 24 without rules, 6 or 7 of 23 with) rests on the readers' judgment, I checked only the list, not every report against its facts, and I do not read it as a difference.
 - I did not measure how much any rule helps. The rules come from experience.
 - The token count of the rules (about 560) is estimated as the characters of the downloaded rules text divided by four (2,242 characters), not a measurement.
 
 ### Changes to this page
 
-On 2026-12-09: the text now says that 11 of 349 sessions that said done left a branch unmerged, and that the rules are meant to make agents finish, not shown to. The token count of the rules is 560, as the downloaded text gives it. The hook advice now names the limit of 8 blocks in a row and the lists of background jobs the hook receives, and mentions /goal. The table row on work folders is complete. Rule texts are unchanged. Before that, on 2026-12-07: I counted the open branches, worktrees and unpushed commits again and show the 2026-12-01 counts next to them. I also opened the 11 work folders with uncommitted changes older than a week and describe what they held. Each open item now has an age. I looked up deleted branches in merge commits, commit hashes, delete commands and merge logs, so only 43 of 349 sessions are left as "cannot tell". Before that: added a self-check prompt, a note on what the rules cost with a prompt to compare them with your own file, and a table of how long the safety nets hold.
+On 2026-12-10: added the chapter Did the rules work? with a controlled test of the rules, counted on commits, merges and what was left open. On 2026-12-09: the text now says that 11 of 349 sessions that said done left a branch unmerged, and that the rules are meant to make agents finish, not shown to. The token count of the rules is 560, as the downloaded text gives it. The hook advice now names the limit of 8 blocks in a row and the lists of background jobs the hook receives, and mentions /goal. The table row on work folders is complete. Rule texts are unchanged. Before that, on 2026-12-07: I counted the open branches, worktrees and unpushed commits again and show the 2026-12-01 counts next to them. I also opened the 11 work folders with uncommitted changes older than a week and describe what they held. Each open item now has an age. I looked up deleted branches in merge commits, commit hashes, delete commands and merge logs, so only 43 of 349 sessions are left as "cannot tell". Before that: added a self-check prompt, a note on what the rules cost with a prompt to compare them with your own file, and a table of how long the safety nets hold.
 
 ## Sources
 
