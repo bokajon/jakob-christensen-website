@@ -213,4 +213,7 @@
   document.addEventListener("click", function () { cancel(); truncate(0); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && stack.length) { cancel(); truncate(stack.length - 1); } });
   window.addEventListener("resize", function () { cancel(); truncate(0); });
+  /* the Case File pages scroll in their own box (tools/case_nav.mjs): a card is placed in viewport coordinates, so it goes away when the box scrolls */
+  var scrollBox = document.querySelector(".tb-scroll");
+  if (scrollBox) scrollBox.addEventListener("scroll", function () { cancel(); truncate(0); }, { passive: true });
 })();

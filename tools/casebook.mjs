@@ -193,16 +193,19 @@ export function kitCss(homeSrc) {
     .join("\n");
 }
 
-const headBlock = (extraCss) => block("head", `\n${HEAD_JS}<style id="sk">${extraCss}${CB_CSS}</style><script>if(window.__classic)document.getElementById("sk").media="not all"</script>${VIEW_CSS}\n`);
+// Case Files and their introduction have no view switch since 2026-12-10 (Jakob: the Sherlock/Classic toggle is parked, the code stays): they always render Classic.
+const CLASSIC_ONLY_JS = '<script>window.__classic=true;document.documentElement.setAttribute("data-view","classic")</script>';
+const headBlock = (extraCss, classicOnly) => block("head", `\n${classicOnly ? CLASSIC_ONLY_JS : HEAD_JS}<style id="sk">${extraCss}${CB_CSS}</style><script>if(window.__classic)document.getElementById("sk").media="not all"</script>${VIEW_CSS}\n`);
 
 // Decorates a skill page or Case File (the page's own <main> plus footer inside .layout-nav). page = { skill?, caseSlug? }
 export function decoratePage(html, homeSrc, page) {
   let s = undecorate(html);
   const pieces = readPieces(homeSrc);
   // skill pages and Case Files have no header: leave room above the page for the view switch
-  const hb = headBlock(kitCss(homeSrc) + "\n  .shell { padding-top: 3.4rem; }\n  .view-toggle { right: 1rem; }\n");
+  const classicOnly = !page.skill;
+  const hb = headBlock(kitCss(homeSrc) + (classicOnly ? "\n" : "\n  .shell { padding-top: 3.4rem; }\n  .view-toggle { right: 1rem; }\n"), classicOnly);
   s = s.replace("</head>", () => `${hb}\n</head>`);
-  s = s.replace("<body>", () => `<body>${block("view", VIEW_BTN)}`);
+  if (!classicOnly) s = s.replace("<body>", () => `<body>${block("view", VIEW_BTN)}`);
   s = s.replace("<main>", () => '<main class="page-card">');
   const e = s.indexOf("</main>") + "</main>".length;
   const aside = asideHtml(pieces, page);

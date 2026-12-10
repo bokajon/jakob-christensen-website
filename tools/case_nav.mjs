@@ -1,0 +1,130 @@
+// Navigation of the Case File pages and the Case Files introduction (Jakob, 2026-12-10): no topbar, a sidebar on the right with
+// logo, name, mail icon, the three site links and the case list, a thin reading progress line at the very top, and the page
+// scrolling in its own box so the scrollbar sits right of the text and left of the sidebar.
+// Mockup it comes from: .scratch/case-topbar/topbar.js (variant 43) and .scratch/site-nav/. Used by tools/apply_site_nav.mjs.
+// Skill pages keep tools/site_nav.mjs only.
+
+export const CASES = [
+  ["001", "a-study-in-tokens", "Cut token usage"],
+  ["002", "rules-for-faster-sessions", "Speed up slow sessions"],
+  ["003", "finish-sessions-cleanly", "End sessions without losing work"],
+  ["004", "keep-many-sessions-stable", "Run parallel sessions safely"],
+  ["005", "the-adventure-of-the-empty-context", "Start fresh before context fills"],
+  ["006", "choose-the-smaller-model-first", "Pick the cheapest model"],
+  ["007", "price-every-line-of-your-rules", "Price each rule line"],
+  ["008", "run-claude-code-and-codex-side-by-side", "Run three agents together"],
+  ["009", "keep-an-agent-from-stopping-too-early", "Keep the agent working"],
+  ["010", "write-corrections-down-once", "Correct the agent only once"],
+];
+const ADDR = "jak.christensen@gmail.com";
+// Skills and Projects have no pages of their own yet: they link to the homepage sections
+const SITE = [["Skills", "/#g-handlers"], ["Cases", "/case-files/"], ["Projects", "/#projects"]];
+const MAIL_ICON = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5"/></svg>';
+
+// slug = the current case, null on the introduction
+export function caseNavHtml(slug) {
+  const ci = CASES.findIndex((c) => c[1] === slug);
+  const items = CASES.map((c, i) => `<li><a href="/case-files/${c[1]}/"${i === ci ? ' aria-current="page"' : ""} title="Case #${c[0]}"><span class="cs-lab">${c[2].replace(/ (\S+)$/, "&nbsp;$1")}</span><span class="cs-no">${c[0]}</span></a></li>`).join("");
+  const bar = ci < 0 ? "<span>Introduction</span>" : `<span><span class="cs-no">${CASES[ci][0]}</span>&nbsp; ${CASES[ci][2]}</span>`;
+  const who = `<div class="cs-who"><a class="tb-home" href="/" title="jakobchristensen.com"><img src="/icon-192.png" alt="" width="21" height="21"><span class="tb-name">Jakob Christensen</span></a><button class="tb-ic" type="button" data-act="mail" aria-label="Copy email address ${ADDR}" data-tb-tip="${ADDR}">${MAIL_ICON}</button></div>`;
+  const row = `<nav class="cs-site" aria-label="Site">${SITE.map(([t, h]) => `<a href="${h}"${t === "Cases" ? ' class="is-on"' : ""}>${t}</a>`).join("")}</nav>`;
+  return `<div class="pg-prog" aria-hidden="true"><span></span></div>
+  <aside class="cs-side" aria-label="Case Files and site">${who}${row}<button class="cs-toggle" type="button" aria-expanded="false" aria-label="All cases" title="All cases">${bar}<span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body"><a class="cs-intro" href="/case-files/"${ci < 0 ? ' aria-current="page"' : ""}>Introduction</a><ol>${items}</ol></div></aside>
+  <div class="tb-scroll">`;
+}
+
+export const caseNavCss = ` /* case navigation (tools/case_nav.mjs) */
+:root { --tb-h: 3px; --sb-w: 15.5rem; }
+html { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
+body > .view-toggle { display: none !important; }
+.shell { max-width: none; margin: 0; padding: 0 0.75rem 0 1rem; }
+.layout-nav { grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 13rem))); }
+.layout-nav > * { grid-column: 2; }
+.pg-prog { position: fixed; top: 0; left: 0; right: 0; height: var(--tb-h); z-index: 50; pointer-events: none; }
+.pg-prog span { display: block; height: 100%; background: var(--accent); opacity: 0.8; transform-origin: 0 50%; transform: scaleX(0); }
+.tb-ic { position: relative; display: inline-grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 0.5rem; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; transition: color 0.15s ease, background-color 0.15s ease; }
+.tb-ic:hover, .tb-ic:focus-visible { color: var(--fg); background: var(--hover); }
+.tb-ic::after { content: attr(data-tb-tip); position: absolute; top: calc(100% + 0.4rem); right: 0; white-space: nowrap; font-size: 0.75rem; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 0.4rem; padding: 0.2rem 0.5rem; opacity: 0; pointer-events: none; transition: opacity 0.15s ease; z-index: 5; }
+.tb-ic:hover::after, .tb-ic:focus-visible::after, .tb-ic.is-tip::after { opacity: 1; }
+.tb-ic.is-tip { color: var(--accent); }
+.cs-side { font-size: 0.86rem; line-height: 1.35; }
+.cs-side a { color: var(--muted); text-decoration: none; transition: color 0.15s ease; }
+.cs-side a:hover, .cs-side a:focus-visible { color: var(--fg); }
+.cs-side a[aria-current="page"], .cs-side a.is-on { color: var(--accent); }
+.cs-who { display: flex; align-items: center; gap: 0.35rem; margin: 0 0 0.6rem 0.6rem; }
+.cs-who .tb-home { display: flex; align-items: center; gap: 0.5rem; color: var(--fg); font-weight: 600; font-size: 0.9rem; letter-spacing: 0.01em; white-space: nowrap; }
+.cs-who .tb-home img { width: 1.3rem; height: 1.3rem; border-radius: 0.35rem; display: block; }
+.cs-who .tb-home:hover .tb-name { color: var(--accent); }
+.cs-who .tb-name { transition: color 0.15s ease; }
+.cs-site { display: flex; gap: 1rem; margin: 0 0 1.5rem 0.6rem; }
+.cs-site a { padding: 0.1rem 0; }
+.cs-intro { display: block; margin: 0 0 0.9rem 1.9rem; padding-left: 0.75rem; border-left: 2px solid transparent; }
+.cs-intro[aria-current="page"] { border-left-color: var(--accent); }
+.cs-side ol { list-style: none; margin: 0; padding: 0 0 0 1.9rem; }
+.cs-side li a { position: relative; display: block; padding: 0.32rem 0 0.32rem 0.75rem; border-left: 2px solid var(--border); }
+.cs-side li a[aria-current="page"] { border-left-color: var(--accent); }
+.cs-no { font-family: var(--f-names); font-size: 0.74rem; opacity: 0.75; }
+.cs-side li .cs-no { position: absolute; right: calc(100% + 0.55rem); top: 0.45rem; opacity: 0.5; }
+.cs-side li a[aria-current="page"] .cs-no { opacity: 0.9; }
+.cs-toggle { display: none; }
+.cs-body { overflow: hidden; }
+@keyframes group-in { from { opacity: 0; transform: translateY(-4px); } }
+/* wide: the page scrolls in its own box, so its scrollbar sits right of the text and left of the sidebar */
+@media not all and (max-width: 60rem) {
+  html, body { height: 100%; overflow: hidden; }
+  .tb-scroll { position: fixed; top: var(--tb-h); left: 0; bottom: 0; right: var(--sb-w); overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
+  .cs-side { position: fixed; top: var(--tb-h); right: 0; bottom: 0; width: var(--sb-w); box-sizing: border-box; overflow-y: auto; padding: 1.6rem 1rem 1.5rem 0.9rem; scrollbar-width: none; }
+  .cs-side::-webkit-scrollbar { display: none; }
+}
+/* narrow: name and site links stay on top, the case list is a closed bar that glides open */
+@media (max-width: 60rem) {
+  .layout-nav { grid-template-columns: minmax(0, 1fr); }
+  .layout-nav > * { grid-column: 1; }
+  .cs-side { padding: 1rem 1rem 0; }
+  .cs-who, .cs-site { margin-left: 0; }
+  .cs-toggle { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 0.8rem; font: inherit; color: var(--fg); background: var(--hover); border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.6rem 0.9rem; cursor: pointer; text-align: left; }
+  .cs-toggle .cs-chev { transition: transform 0.25s ease; color: var(--muted); }
+  .cs-side.is-open .cs-toggle .cs-chev { transform: rotate(180deg); }
+  .cs-body { padding: 0.8rem 0.3rem 0; }
+  .cs-side:not(.is-open) .cs-body { display: none; }
+  .cs-side.is-open .cs-body > * { animation: group-in 0.25s ease; }
+  .layout-nav > main { padding-top: 0.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .cs-side *, .tb-scroll { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }`;
+
+export const caseNavJs = `<script>
+(function () {
+  var ADDR = "${ADDR}", side = document.querySelector(".cs-side"), box = document.querySelector(".tb-scroll"), line = document.querySelector(".pg-prog span");
+  var narrow = window.matchMedia("(max-width: 60rem)"), calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  // the mail icon copies the address and says so, without clipboard access it opens the mail program
+  document.querySelectorAll('[data-act="mail"]').forEach(function (b) {
+    b.addEventListener("click", function () {
+      var tip = b.dataset.tbTip;
+      function done() { b.dataset.tbTip = "Email copied"; b.classList.add("is-tip"); setTimeout(function () { b.dataset.tbTip = tip; b.classList.remove("is-tip"); }, 1600); }
+      if (!navigator.clipboard) { location.href = "mailto:" + ADDR; return; }
+      navigator.clipboard.writeText(ADDR).then(done, function () { location.href = "mailto:" + ADDR; });
+    });
+  });
+  // narrow screens: the case list opens with a height glide, 250 ms ease
+  var btn = side.querySelector(".cs-toggle"), list = side.querySelector(".cs-body");
+  btn.addEventListener("click", function () {
+    var open = !side.classList.contains("is-open");
+    btn.setAttribute("aria-expanded", String(open));
+    if (calm.matches) { side.classList.toggle("is-open", open); return; }
+    var from = list.offsetHeight;
+    side.classList.add("is-open");
+    var to = open ? list.scrollHeight : 0;
+    list.style.height = from + "px"; list.style.transition = "height 0.25s ease"; list.offsetHeight; list.style.height = to + "px";
+    setTimeout(function () { list.style.height = ""; list.style.transition = ""; if (!open) side.classList.remove("is-open"); }, 260);
+  });
+  // reading progress: wide screens scroll the box, narrow ones the window
+  function onScroll() {
+    var s = narrow.matches ? document.scrollingElement : box, max = s.scrollHeight - s.clientHeight;
+    line.style.transform = "scaleX(" + (max > 0 ? Math.min(1, s.scrollTop / max) : 0) + ")";
+  }
+  box.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+})();
+</script>`;
