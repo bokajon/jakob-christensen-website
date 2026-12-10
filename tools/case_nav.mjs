@@ -69,13 +69,14 @@ body > .view-toggle { display: none !important; }
 .cs-toggle { display: none; }
 .cs-body { overflow: hidden; }
 @keyframes group-in { from { opacity: 0; transform: translateY(-4px); } }
-/* wide: the page scrolls in its own box, so its scrollbar sits right of the text and left of the sidebar */
+/* wide: the page scrolls in its own box, so its scrollbar sits left of the sidebar */
 @media not all and (max-width: 60rem) {
   html, body { height: 100%; overflow: hidden; }
-  /* the block (text column, scrollbar, sidebar) sits in the middle of wide screens: --off is the empty space right of the sidebar, equal to the space left of the text */
-  :root { --off: max(0px, calc((100vw - 74.75rem - 10px) / 2 - 1rem)); }
-  .tb-scroll { position: fixed; top: var(--tb-h); left: 0; bottom: 0; right: calc(var(--off) + var(--sb-w)); overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
-  .cs-side { position: fixed; top: var(--tb-h); right: var(--off); bottom: 0; width: var(--sb-w); box-sizing: border-box; overflow-y: auto; padding: 1.6rem 1rem 1.5rem 0.9rem; scrollbar-width: none; }
+  /* the text column sits in the middle of the browser window (Jakob, 2026-12-11), the sidebar stays at the right edge, the scrollbar sits next to the sidebar. Where the window is too narrow to centre the text, it moves left just enough to keep clear of the scrollbar. */
+  :root { --gap: 1.5rem; --col: min(57rem, calc(100vw - var(--sb-w) - var(--gap) - 4rem)); --lft: max(0px, calc(min(calc((100vw - var(--col)) / 2), calc(100vw - var(--sb-w) - var(--gap) - var(--col) - 2rem)) - 1rem)); }
+  .layout-nav { grid-template-columns: var(--lft) var(--col) minmax(0, 1fr); }
+  .tb-scroll { position: fixed; top: var(--tb-h); left: 0; bottom: 0; right: calc(var(--sb-w) + var(--gap)); overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
+  .cs-side { position: fixed; top: var(--tb-h); right: 0; bottom: 0; width: var(--sb-w); box-sizing: border-box; overflow-y: auto; padding: 1.6rem 1rem 1.5rem 0.9rem; scrollbar-width: none; }
   .cs-side::-webkit-scrollbar { display: none; }
 }
 /* narrow: name and site links stay on top, the case list is a closed bar that glides open */
