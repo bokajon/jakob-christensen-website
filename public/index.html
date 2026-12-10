@@ -266,6 +266,7 @@
     .fav-tip { position: fixed; z-index: 50; pointer-events: none; padding: 0.3rem 0.55rem; border-radius: 0.4rem; border: 1px solid var(--border-strong); background: var(--surface); color: var(--fg); font-size: 0.77rem; line-height: 1.3; white-space: nowrap; opacity: 0; transition: opacity 0.12s; }
     .fav-tip.is-on { opacity: 1; }
     .skills details.skill-off { opacity: 0.4; pointer-events: none; cursor: default; user-select: none; /* WIP skill greyed out and not clickable, out of Hire all and Toolkits (Jakob, 2026-12-09) */ }
+    .skills details.skill-off .download, .skills details.skill-off .skill-open { visibility: hidden; /* no ZIP/MD pill and no page button on a greyed-out row, the column keeps its width so the summary stays in line (Jakob, 2026-12-10) */ }
     .skills h4 .wip { font-family: var(--f-body, inherit); font-weight: 400; font-size: 0.9rem; color: var(--muted); /* WIP note right after the skill name (Jakob, 2026-12-07) */ }
     .skill-sum { flex-basis: 100%; margin-left: 0; font-size: 0.9rem; line-height: 1.45; color: var(--muted); }
     @media (min-width: 40rem) {
