@@ -197,7 +197,7 @@ html { scroll-behavior: smooth; }
 html { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
 body > .view-toggle { display: none !important; }
 .shell { max-width: none; margin: 0; padding: 0 0.75rem 0 1rem; }
-.layout-nav { grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 13rem))); }
+.layout-nav { grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 2rem))); }
 .layout-nav > * { grid-column: 2; }
 .pg-prog { position: fixed; top: 0; left: 0; right: 0; height: var(--tb-h); z-index: 50; pointer-events: none; }
 .pg-prog span { display: block; height: 100%; background: var(--accent); opacity: 0.8; transform-origin: 0 50%; transform: scaleX(0); }
@@ -231,8 +231,10 @@ body > .view-toggle { display: none !important; }
 /* wide: the page scrolls in its own box, so its scrollbar sits right of the text and left of the sidebar */
 @media not all and (max-width: 60rem) {
   html, body { height: 100%; overflow: hidden; }
-  .tb-scroll { position: fixed; top: var(--tb-h); left: 0; bottom: 0; right: var(--sb-w); overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
-  .cs-side { position: fixed; top: var(--tb-h); right: 0; bottom: 0; width: var(--sb-w); box-sizing: border-box; overflow-y: auto; padding: 1.6rem 1rem 1.5rem 0.9rem; scrollbar-width: none; }
+  /* the block (text column, scrollbar, sidebar) sits in the middle of wide screens: --off is the empty space right of the sidebar, equal to the space left of the text */
+  :root { --off: max(0px, calc((100vw - 72.25rem - 10px) / 2 - 1rem)); }
+  .tb-scroll { position: fixed; top: var(--tb-h); left: 0; bottom: 0; right: calc(var(--off) + var(--sb-w)); overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
+  .cs-side { position: fixed; top: var(--tb-h); right: var(--off); bottom: 0; width: var(--sb-w); box-sizing: border-box; overflow-y: auto; padding: 1.6rem 1rem 1.5rem 0.9rem; scrollbar-width: none; }
   .cs-side::-webkit-scrollbar { display: none; }
 }
 /* narrow: name and site links stay on top, the case list is a closed bar that glides open */
@@ -863,8 +865,16 @@ body > .view-toggle { display: none !important; }
     b.addEventListener("click", function () {
       var tip = b.dataset.tbTip;
       function done() { b.dataset.tbTip = "Email copied"; b.classList.add("is-tip"); setTimeout(function () { b.dataset.tbTip = tip; b.classList.remove("is-tip"); }, 1600); }
-      if (!navigator.clipboard) { location.href = "mailto:" + ADDR; return; }
-      navigator.clipboard.writeText(ADDR).then(done, function () { location.href = "mailto:" + ADDR; });
+      function legacy() {
+        var t = document.createElement("textarea"), ok = false;
+        t.value = ADDR; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+        document.body.appendChild(t); t.select();
+        try { ok = document.execCommand("copy"); } catch (e) {}
+        t.remove(); b.focus();
+        if (ok) done(); else location.href = "mailto:" + ADDR;
+      }
+      if (!navigator.clipboard) { legacy(); return; }
+      navigator.clipboard.writeText(ADDR).then(done, legacy);
     });
   });
   // narrow screens: the case list opens with a height glide, 250 ms ease
