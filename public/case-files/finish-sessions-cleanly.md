@@ -6,7 +6,7 @@ My setup: one person on Windows 10, working alone, with no review by anyone else
 
 Measured on 7 December 2026, over the sessions of October and November, in Claude Code.
 
-Agents say "done" while work is still unmerged, unpushed or waiting: in my repositories I counted 68 branches not merged into main. These 6 rules and 3 habits are meant to make your agent finish everything before it says it is done. I did not measure whether they work.
+Agents say "done" while work is still unmerged, unpushed or waiting: in my repositories I counted 68 branches not merged into main. These 6 rules and 3 habits are meant to make your agent finish everything before it says it is done. On 10 December I tested them in a controlled run: with the rules the agent committed and merged in 23 of 23 runs, without them in 1 of 24 (see Did the rules work?).
 
 **Relevant skills:** [/strays](https://jakobchristensen.com/skills/strays/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/stamped](https://jakobchristensen.com/skills/stamped/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/lanes](https://jakobchristensen.com/skills/lanes/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/), [/attic](https://jakobchristensen.com/skills/attic/)
 
@@ -238,7 +238,7 @@ The counts are a snapshot of 2026-12-07, taken read-only. The 2026-12-01 counts 
 - A `git branch -D` forces the deletion. I counted it as "not merged" only when I found no trace of a merge, and a squash merge can leave no such trace. So the 11 sessions with a branch not merged may include branches that were merged by squash. 12 branches had traces of both kinds and I counted them as merged.
 - Only my work was measured: one person, one machine, my own repositories.
 - The controlled test ran one model on four tasks from one repository, 6 runs per task and group, in throwaway copies without a remote. One run crashed before it finished and is left out. The rules file also held the rules of Case #001, so a difference could not be pinned on a single rule. The two readers of the reports were both Sonnet, and what the agent did (a merge, a commit) partly shows which group a report belongs to. The count of reports with a claim the facts contradict (4 of 24 without rules, 6 or 7 of 23 with) rests on the readers' judgment, I checked only the list, not every report against its facts, and I do not read it as a difference.
-- I did not measure how much any rule helps. The rules come from experience.
+- Outside the controlled test of 10 December I did not measure how much any rule helps. The test counted nothing for the rule on removing a work folder or for the handoff note, and it ran in throwaway copies without a remote.
 - The token count of the rules (about 560) is estimated as the characters of the downloaded rules text divided by four (2,242 characters), not a measurement.
 
 ### Changes to this page

@@ -6,7 +6,7 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured 7 October to 1 December 2026 with Opus, Sonnet, Haiku and Fable in Claude Code.
 
-My usage limit ran out faster than I expected, so I measured where it went. The main driver is the conversation itself: every request sends the whole conversation to the model again, so each request costs more the longer a session runs. These 5 rules for your agent and 6 habits for you are meant to make the limit last longer. For one of the rules I also measured whether it changed anything.
+My usage limit ran out faster than I expected, so I measured where it went. The main driver is the conversation itself: every request sends the whole conversation to the model again, so each request costs more the longer a session runs. These 5 rules for your agent and 5 habits for you are meant to make the limit last longer. I compared the weeks before and after some of them and ran a controlled test of the rules: it found no difference in cost or in solved tasks.
 
 **Relevant skills:** [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/lanes](https://jakobchristensen.com/skills/lanes/), [/measure-ui](https://jakobchristensen.com/skills/measure-ui/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/), [/blindfold](https://jakobchristensen.com/skills/blindfold/)
 
@@ -29,6 +29,8 @@ Each rule is a sentence in the file, and where Claude Code can do the same throu
 1. **Keep long output out of the conversation.** Write long output to a log file and read only the relevant lines, not the whole file.
 
    Why: Whatever the agent reads is sent again with every later request.
+
+   In a controlled test the agent followed this rule more often but did not use fewer tokens (see Did the rules work?).
 
 2. **Measure layouts, don't screenshot them.** When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.
 
@@ -96,7 +98,7 @@ Keeping always-loaded rule files short, and how to do it without losing a rule, 
 
 ## Did the rules work?
 
-A reader pointed out that this page shows where my usage went, but not whether a rule fixes it. So I compared the weeks before and after 26 November, when I switched on the handoff rule (hand off at about 120k) and the two hooks behind the helper-model rule and the rule on waiting in the background, and after 29 November, when I trimmed my rule file. For the other rules and habits I measured only the problem they address, not their effect.
+A reader pointed out that this page shows where my usage went, but not whether a rule fixes it. So I compared the weeks before and after 26 November, when I switched on the handoff rule (hand off at about 120k) and the two hooks behind the helper-model rule and the rule on waiting in the background, and after 29 November, when I trimmed my rule file. For the habits I measured only the problem they address, not their effect.
 
 Only the rule on waiting in the background moved the way it intends and beyond chance in both windows, so I count it as measured, with one caveat: this holds only with my throwaway test folders left out (see How the numbers were measured). With them included, only the longer window holds. The short rule file moved the intended way in neither window, so I do not count it. Usage per session and per request showed no difference in seven of the eight comparisons. Per request it rose by about a tenth in the longer window around 26 November, with an interval that only just excludes zero.
 
@@ -317,7 +319,7 @@ By token type: cache reads 47.1 %, cache writes 33.7 %, output 19.2 %, input 0.0
 
 ### Changes to this page
 
-On 8 and 9 December I rebuilt every number on this page with the script measure-tokens.mjs, because the first calculation could not be repeated, which changed the counts of sessions and requests, several shares and the result for the short rule file, which no longer shows a fall. On 8 December I also added the chapter Did the rules work? and moved the rules on handoff, on waiting in the background and on a short rule file to the cases that measure them (Cases #005, #002 and #010). On 10 December I added the controlled test with and without the rules to the chapter Did the rules work?
+On 8 and 9 December I rebuilt every number on this page with the script measure-tokens.mjs, because the first calculation could not be repeated, which changed the counts of sessions and requests, several shares and the result for the short rule file, which no longer shows a fall. On 8 December I also added the chapter Did the rules work? and moved the rules on handoff, on waiting in the background and on a short rule file to the cases that measure them (Cases #005, #002 and #010). On 10 December I added the controlled test with and without the rules to the chapter Did the rules work? The opening now says 5 habits, as the page has, not 6, and mentions the test.
 
 ## Sources
 
