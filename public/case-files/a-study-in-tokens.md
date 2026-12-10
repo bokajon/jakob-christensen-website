@@ -98,9 +98,9 @@ Keeping always-loaded rule files short, and how to do it without losing a rule, 
 
 ## Did the rules work?
 
-A reader pointed out that this page shows where my usage went, but not whether a rule fixes it. So I compared the weeks before and after 26 November, when I switched on the handoff rule (hand off at about 120k) and the two hooks behind the helper-model rule and the rule on waiting in the background, and after 29 November, when I trimmed my rule file. For the habits I measured only the problem they address, not their effect.
+This page shows where my usage went, not whether a rule fixes it. So I compared the weeks before and after 26 November, when I switched on the handoff rule (hand off at about 120k) and the two hooks behind the helper-model rule and the rule on waiting in the background, and after 29 November, when I trimmed my rule file. For the habits I measured only the problem they address, not their effect.
 
-Only the rule on waiting in the background moved the way it intends and beyond chance in both windows, so I count it as measured, with one caveat: this holds only with my throwaway test folders left out (see How the numbers were measured). With them included, only the longer window holds. The short rule file moved the intended way in neither window, so I do not count it. Usage per session and per request showed no difference in seven of the eight comparisons. Per request it rose by about a tenth in the longer window around 26 November, with an interval that only just excludes zero.
+Only the rule on waiting in the background moved the way it intends and beyond chance in both windows, and only with my throwaway test folders left out (see How the numbers were measured). With them included, only the longer window holds. The short rule file moved the intended way in neither window, so I do not count it. Usage per session and per request showed no difference in seven of the eight comparisons. Per request it rose by about a tenth in the longer window around 26 November, with an interval that only just excludes zero.
 
 | Rule or habit | What I counted | Before | After | What it shows |
 | --- | --- | --- | --- | --- |
@@ -120,7 +120,7 @@ A before and after count also cannot rule out chance, so on 10 December I ran a 
 | All rules together | Cost per run | 0.74 dollars | 0.77 dollars | No difference could be shown. The interval of the difference runs from 0.06 dollars less to 0.14 dollars more. |
 | All rules together | Tasks solved | 20 of 24 | 18 of 23 | No difference. Three tasks were solved in every run, and on the hardest one both groups failed the same hidden test. |
 
-So the rules of this page cost nothing measurable in a session like this one, and they did not save anything measurable either. Rules 2 and 5 were not tested, because no task had a web page and every run worked alone.
+So in a session like this one the rules neither cost nor saved anything measurable. Rules 2 and 5 were not tested, because no task had a web page and every run worked alone.
 
 ## Check your own setup
 

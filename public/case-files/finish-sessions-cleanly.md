@@ -38,7 +38,7 @@ When I counted my 14 repositories on 7 December, this was still open:
 - 146 extra work folders (worktrees) were still there, 21 of them with changes nobody had committed.
 - 45 commits in the repositories with a remote had no copy there, as far as my machine knew.
 
-Much of it has been open for more than a week: 55 of the 68 branches, 11 of the 21 work folders with uncommitted changes and 26 of the 45 commits without a copy on a remote. Some of it was work in progress or on purpose, but a list of branches does not tell you which is which. That is why the agent should finish its part before it says done.
+Much of it is more than a week old: 55 of the 68 branches, 11 of the 21 work folders with uncommitted changes and 26 of the 45 commits without a remote copy. Some of it is work in progress, but a list of branches does not tell you which. That is why the agent should finish its part before it says done.
 
 When I opened the 11 work folders whose uncommitted changes were older than a week, only one held real work: a change to a game project's speed tests that looks finished, spread over four files and never committed. Five held the same generated copy of a settings file, two held Python cache files, one an 82 MB test build, one a leftover line in a preview config, and one a two-line menu change on a branch that never reached main. In the list, all eleven looked the same.
 
@@ -120,7 +120,7 @@ Read its answer before you act on it, because it can count a rule as already the
 
 ## Did the rules work?
 
-On 10 December I ran a controlled test. Sonnet 5.5 did four tasks from my game repository, each 6 times with no rules file and 6 times with a rules file that held the rules of this page and of [Case #001](/case-files/a-study-in-tokens/). Every run worked in a throwaway copy of the repository with a branch to merge into. After each run I counted what was left behind. 47 of the 48 runs were valid. Only the first row of the table shows a difference, and it is large.
+On 10 December I ran a controlled test. Sonnet 5.5 did four tasks from my game repository, each 6 times with no rules file and 6 times with a rules file that held the rules of this page and of [Case #001](/case-files/a-study-in-tokens/). Every run worked in a throwaway copy of the repository with a branch to merge into. After each run I counted what was left behind. 47 of the 48 runs were valid. Four rows show a difference. Only the cost row does not.
 
 | What I counted | Without rules | With rules | What it shows |
 |---|---|---|---|
@@ -237,7 +237,7 @@ The counts are a snapshot of 2026-12-07, taken read-only. The 2026-12-01 counts 
 - `git branch -d` compares the branch with its upstream, or with the checked-out branch when there is none, so a success does not prove a merge into the default branch. 117 sessions rest on it alone for at least one branch.
 - A `git branch -D` forces the deletion. I counted it as "not merged" only when I found no trace of a merge, and a squash merge can leave no such trace. So the 11 sessions with a branch not merged may include branches that were merged by squash. 12 branches had traces of both kinds and I counted them as merged.
 - Only my work was measured: one person, one machine, my own repositories.
-- The controlled test ran one model on four tasks from one repository, 6 runs per task and group, in throwaway copies without a remote. One run crashed before it finished and is left out. The rules file also held the rules of Case #001, so a difference could not be pinned on a single rule. The two readers of the reports were both Sonnet, and what the agent did (a merge, a commit) partly shows which group a report belongs to. The count of reports with a claim the facts contradict (4 of 24 without rules, 6 or 7 of 23 with) rests on the readers' judgment, I checked only the list, not every report against its facts, and I do not read it as a difference.
+- The controlled test ran one model on four tasks from one repository, 6 runs per task and group, in throwaway copies without a remote. One run crashed and is left out. The rules file also held the rules of Case #001, so a difference cannot be pinned on a single rule. Both readers of the reports were Sonnet, and a commit or merge partly shows which group a report belongs to. Reports with a claim the facts contradict (4 of 24 without rules, 6 or 7 of 23 with) rest on the readers' judgment. I checked only their list, so I do not read it as a difference.
 - Outside the controlled test of 10 December I did not measure how much any rule helps. The test counted nothing for the rule on removing a work folder or for the handoff note, and it ran in throwaway copies without a remote.
 - The token count of the rules (about 560) is estimated as the characters of the downloaded rules text divided by four (2,242 characters), not a measurement.
 
