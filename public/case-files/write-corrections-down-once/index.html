@@ -856,7 +856,10 @@ html { scroll-behavior: smooth; }
   </script>
 <script>/* Smooth open/close for every <details>: subtle height ease, skipped when the visitor prefers reduced motion. */
 (function () {
-  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.addEventListener("toggle", function (e) { var d = e.target; if (d.tagName !== "DETAILS" || !d.open || d.classList.contains("terms")) return; Array.prototype.forEach.call(d.parentNode.children, function (o) { if (o !== d && o.tagName === "DETAILS" && !o.classList.contains("terms")) o.open = false; }); }, true);
+    return;
+  }
   var MS = 220;
   document.addEventListener("click", function (e) {
     var s = e.target.closest && e.target.closest("summary");
@@ -866,6 +869,11 @@ html { scroll-behavior: smooth; }
     var d = s.parentNode;
     if (!d.animate) return;
     e.preventDefault();
+    if (d._closing ? true : !d.open) {
+      Array.prototype.forEach.call(d.parentNode.children, function (o) {
+        if (o !== d && o.tagName === "DETAILS" && !o.classList.contains("terms") && (o.open && !o._closing)) { var os = o.querySelector("summary"); if (os) os.click(); }
+      });
+    }
     var start = d.getBoundingClientRect().height;
     var opening = d._closing ? true : !d.open;
     if (d._anim) { d._anim.cancel(); d._anim = null; }
