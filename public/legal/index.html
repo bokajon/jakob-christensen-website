@@ -13,8 +13,8 @@
   <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>
-    // The light or dark choice of the homepage applies here too, before the first paint.
-    try { if (localStorage.getItem("home-theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}
+    // Always dark for now: the light switch returns with the accessibility features.
+    try { localStorage.removeItem("home-theme"); } catch (e) {}
   </script>
   <style>
     @font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2"); }
