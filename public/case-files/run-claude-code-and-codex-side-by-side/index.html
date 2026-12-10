@@ -51,6 +51,14 @@
     .tldr { font-size: 1rem; line-height: 1.5; margin: 0 0 1rem; }
     .skills { font-size: .875rem; margin: 0 0 1.75rem; }
     .byline { color:var(--muted); font-size: .875rem; margin:0 0 .25rem; } .stamp { color:var(--muted); font-size: .875rem; margin:0 0 1.25rem; } .byline .sep { margin:0 .5rem; }
+    .meta-row { display:flex; justify-content:space-between; align-items:baseline; gap:.25rem 1rem; flex-wrap:wrap; margin:0 0 1.25rem; color:var(--muted); font-size:.875rem; }
+    .meta-row a { color:inherit; text-decoration:none; }
+    .meta-more { font:inherit; color:var(--muted); background:none; border:0; padding:0; cursor:pointer; display:inline-flex; gap:.4rem; align-items:center; transition:color .15s ease; }
+    .meta-more:hover, .meta-more:focus-visible { color:var(--fg); }
+    .meta-more .chev { display:inline-block; font-size:.7rem; transition:transform .25s ease; } .meta-more[aria-expanded="true"] .chev { transform:rotate(180deg); }
+    .meta-body { overflow:hidden; margin:-.75rem 0 1.25rem; } .meta-body[hidden] { display:none; }
+    .meta-body p { margin:.5rem 0 0; padding-left:.8rem; border-left:2px solid var(--border); color:var(--muted); font-size:.875rem; }
+    @media (prefers-reduced-motion: reduce) { .meta-more .chev { transition:none; } }
     .crumb a, .crumb a.cases { color:var(--muted); } .crumb a:hover, .crumb a:focus-visible { color:var(--accent); }
     .casenav { margin-left:.9rem; font-family:var(--mono); font-size: .875rem; white-space:nowrap; } .casenav a, .casenav span { margin-right:.55rem; } .casenav a { color:var(--muted); } .casenav a:hover, .casenav a:focus-visible { color:var(--accent); } .casenav span { color:var(--fg); } .casenav .casename { font-family:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .875rem; font-style:italic; color:var(--soft); margin-left:-.1rem; }
     @media (max-width: 40rem) { .casenav { display:inline-flex; flex-wrap:wrap; } .casenav .casename { order:9; flex-basis:100%; margin:.15rem 0 0; } }
@@ -350,8 +358,8 @@ html { scroll-behavior: smooth; }
   <main class="page-card">
     <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><a href="/case-files/a-study-in-tokens/" title="Case #001: A Study in Tokens">#001</a><a href="/case-files/rules-for-faster-sessions/" title="Case #002: A Scandal in Slow Motion">#002</a><a href="/case-files/finish-sessions-cleanly/" title="Case #003: His Last Commit">#003</a><a href="/case-files/keep-many-sessions-stable/" title="Case #004: The Sign of the Many">#004</a><a href="/case-files/the-adventure-of-the-empty-context/" title="Case #005: The Adventure of the Empty Context">#005</a><a href="/case-files/choose-the-smaller-model-first/" title="Case #006: The Adventure of the Two Consultants">#006</a><a href="/case-files/price-every-line-of-your-rules/" title="Case #007: The Adventure of the Blue Carbuncle">#007</a><span aria-current="page">#008</span><span class="casename">A Case of Identity</span><a href="/case-files/keep-an-agent-from-stopping-too-early/" title="Case #009: The Adventure of Silver Blaze">#009</a><a href="/case-files/write-corrections-down-once/" title="Case #010: The Adventure of the Second Stain">#010</a></span></span></p>
     <h1>Run three agents with one in charge</h1>
-    <p class="byline"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a><span class="sep" aria-hidden="true">·</span><time datetime="2026-12-09">2026-12-09</time><span class="sep" aria-hidden="true">·</span><span class="term" data-term="my-setup">One person, Windows 10</span></p>
-    <p class="stamp">Measured 6 November to 9 December 2026 in the files of Claude Code, Codex and Antigravity, with their documentation read on 9 December</p>
+    <div class="meta-row"><span class="meta-by"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a>, <time datetime="2026-12-09">2026-12-09</time></span><button class="meta-more" type="button" aria-expanded="false" aria-controls="meta-body"><span>How this was measured</span><span class="chev" aria-hidden="true">&#9662;</span></button></div>
+    <div class="meta-body" id="meta-body" hidden><p><span class="term" data-term="my-setup">One person, Windows 10</span></p><p>Measured 6 November to 9 December 2026 in the files of Claude Code, Codex and Antigravity, with their documentation read on 9 December</p></div>
     <p class="tldr">Several coding <span class="term" data-term="agent">agents</span> on one machine get in each other's way, and the numbers you read from their files mislead you about who did what. In my setup Claude Code, Codex (OpenAI's coding agent, not the ChatGPT chat app) and Antigravity (Google's coding agent, which runs Gemini models) work side by side: Claude Code leads, and Codex and Antigravity mostly run headless, which means a command starts them and nobody types into them. From 6 November to 3 December I started 177 Codex sessions myself and Claude started 59 headless ones. From 4 to 9 December it was 5 sessions by me against 211 headless runs, 192 of them on 8 December, one day after I built launchers, so I do not yet know whether that stays normal. If you add a second or third agent, count the way this page does. These 3 rules for your agents and 4 habits for you are what I would set up first.</p>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/cheap-agents/">/cheap-agents</a></p>
 
@@ -851,6 +859,22 @@ html { scroll-behavior: smooth; }
       if (open) all.forEach(function (o) { if (o !== w) toggle(o, false); });
       toggle(w, open);
     });
+  });
+})();
+</script>
+<script>/* How this was measured: one fold under the title, height glides 250 ms ease, reduced motion switches it off. */
+(function () {
+  var b = document.querySelector(".meta-more"), w = document.querySelector(".meta-body"); if (!b || !w) return;
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  b.addEventListener("click", function () {
+    var open = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", String(open));
+    if (w._glide) { var old = w._glide; w._glide = null; old.cancel(); }
+    var from = open ? 0 : w.offsetHeight; if (open) w.hidden = false;
+    var to = open ? w.scrollHeight : 0;
+    if (reduce) { w.hidden = !open; return; }
+    var a = w._glide = w.animate({ height: [from + "px", to + "px"] }, { duration: 250, easing: "ease" });
+    var done = function () { if (w._glide !== a) return; w._glide = null; w.hidden = !open; };
+    a.onfinish = a.oncancel = done; setTimeout(function () { done(); a.cancel(); }, 320);
   });
 })();
 </script>
