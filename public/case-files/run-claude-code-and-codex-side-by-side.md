@@ -58,13 +58,13 @@ Every line in a rule file is read on every request. The three rules above are 1,
 
    Why: In Codex a turn with an image uses the allowance about 3-5 times faster, so it pays to keep that work in one place. Because the styles differ, I name each texture style after the agent that painted it.
 
-   Git cannot tell the makers apart: 556 of the 1,876 commits in my game repository carry no co-author line, and I cannot tell which are mine and which are Codex or Antigravity work that Claude committed. A rule that every agent names itself in its commit message left not one such co-author line from Codex or Antigravity in 2,785 commits, so I dropped it.
+   Git cannot tell the makers apart. A rule that every agent names itself in its commit message left not one co-author line from Codex or Antigravity in 2,785 commits, so I dropped it.
 
 2. **Keep one rules file that all three read.** Keep your rules in AGENTS.md and let CLAUDE.md pull it in with an import line. Check the size against the smallest limit, which is Antigravity's 24,000 bytes per file. In Claude Code, the setting Project instructions in `/config` set to `claude-md-and-agents-md` makes it read both files.
 
    Why: Claude Code reads AGENTS.md on its own only when no CLAUDE.md exists in the folder or above it (from version 2.1.277), so with a CLAUDE.md it needs an import line or the setting. Codex stops adding rule files after 32 KiB in total. Antigravity cuts every rule file at 24,000 bytes and shares a 20,000-token budget between all active rules, and above that it replaces the largest files with a pointer.
 
-   Keep the one shared file below the smallest of these limits. A note in the file says to change both together, so they stay identical only as long as I copy every change by hand. [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) shows how to keep that shared file short and write each correction into it only once.
+   Keep the one shared file below the smallest of these limits. [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) shows how to keep that shared file short and write each correction into it only once.
 
 3. **Write down which rules only a hook enforces.** List the rules that depend on a hook, so you know that the other agents see only text for them.
 
@@ -83,7 +83,7 @@ Every line in a rule file is read on every request. The three rules above are 1,
 | "Claude Code does not read AGENTS.md." | Wrong, with a condition. Claude Code reads AGENTS.md directly from version 2.1.277, but only when there is no CLAUDE.md or CLAUDE.local.md in the folder or above it, and a CLAUDE.md can import AGENTS.md. The setting Project instructions in `/config` can make it read both files (its documentation, read on 2026-12-09). |
 | "Codex has no hooks and no MCP support." | Wrong on hooks and out of date on MCP. Its documentation lists 14 hook events, supports Windows and describes MCP servers. My own setup has 2 hook entries and several MCP servers, which counts my configuration and is no limit of Codex. |
 | "Gemini CLI is Google's coding agent." | Out of date for private users. Google stopped serving them with Gemini CLI on 2026-06-18, and its successor is the Antigravity command line tool `agy` (Google's announcement of 2026-05-19). |
-| "Antigravity reads AGENTS.md." | Yes according to its documentation, up to 24,000 bytes per file and a 20,000-token budget for all active rules together, also GEMINI.md. I did not test it on my machine. |
+| "Antigravity reads AGENTS.md." | Yes. Its documentation says so, with up to 24,000 bytes per file and a 20,000-token budget for all active rules together, also GEMINI.md. I tested it on 11 December 2026 with `agy` 1.5.27: in an empty folder, `agy -p` was asked for the capital of France, and with an AGENTS.md saying to begin every answer with KIWI-7 the answer began with KIWI-7, while the same line in a CLAUDE.md changed nothing. One run each, so it shows that the file is read and not how reliably. Codex 0.174.0 (alpha) did the same in the same test. |
 | "Headless runs started by another agent are free." | Wrong for Codex, whose Claude Code plugin states that usage counts toward Codex limits, and for `claude -p`, which draws from subscription limits on the help page of 2026-10-30. For `agy -p` the plans page does not say. |
 | "Codex is cheaper." | I cannot check it. The limits use different units, no vendor states a cost per task, and I have not measured one. One outside benchmark with two runs per agent calculated 0.14-0.17 dollars at list price for Codex against 0.28-0.30 for Claude Code on one small task. |
 | "One AGENTS.md is enough for all three." | Partly. The text carries over, but the limits differ and hooks do not carry over, so the rules that depend on them stay text in the other agents. |
@@ -101,7 +101,7 @@ Each of these traps inflated my first numbers.
 
 ### Summary
 
-- I read the files that Claude Code, Codex and Antigravity keep on my machine, read-only, with small scripts, and counted sessions, runs, commands, images, hooks and commits. The Codex files cover 2026-11-06 to 2026-12-09, the Antigravity files 2026-11-26 to 2026-12-09, and the Claude Code launch counts 2026-11-01 to 2026-12-09. Nothing from the documentation was run.
+- I read the files that Claude Code, Codex and Antigravity keep on my machine, read-only, with small scripts, and counted sessions, runs, commands, images, hooks and commits. The Codex files cover 2026-11-06 to 2026-12-09, the Antigravity files 2026-11-26 to 2026-12-09, and the Claude Code launch counts 2026-11-01 to 2026-12-09. Nothing from the documentation was run, except one marker test on 11 December (see Claims checked).
 - The numbers under each rule show the problem, not whether the rule fixed it.
 - Hooks are counted as commands (25 in 14 entries), because the entry count depends on how matchers are grouped.
 ### Measurements
