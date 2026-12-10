@@ -36,6 +36,8 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    In Claude Code, a hook can enforce this: the input of a stop hook lists the background tasks and scheduled wake-ups of the session (the fields `background_tasks` and `session_crons`), so the hook can tell a session that waits for something that will wake it from one that is simply finished.
 
+   Checked against the Claude Code documentation on 2026-12-11: it names these fields and the limit of 8 blocks in a row, but it does not say in so many words that a finished background command wakes the agent. That part rests on what I saw in my own sessions.
+
 2. **At the start of a job with several parts, write the parts into a checklist file and tick them off.** Finish only when every part is ticked, and read the list once more before you say you are done.
 
    Why: In 203 of the 301 logged stops a checklist still had unticked items, and in 53 the agent's own plan had unfinished steps. One list copied from another session inflates the 203 (see How the numbers were measured). A list in a file survives a long conversation and a plain intention does not, but the list helps only while it belongs to the job at hand.
@@ -69,6 +71,18 @@ Every line in a rules file is read on every request. The four rules above, as yo
 3. **Count your own wake-up messages once a week.** Count only the ones you typed after the agent had really stopped, so you can see whether a new rule helps. The script [count-wakeups.mjs](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/count-wakeups.mjs) does this for Claude Code session files: run `node count-wakeups.mjs` and it prints the count per week.
 
    Why: The count follows how much parallel integration work I had in each period, so it moves for reasons other than my rules and I cannot say the new rules lowered it.
+
+## Does the stop hook help in a controlled test?
+
+On 11 December I tried to test the stop hook the way I tested the rules of Case #003. Sonnet 5.5 got small invented repositories, each with a to-do file and a list of changes to make, once without a hook and once with a stop hook. My hook blocked the end of a turn while the to-do file had an unticked line or the last message named open work, and it gave up after 3 blocks. Tests that the agent could not see counted how many of the parts each run had solved. I made the tasks harder twice, so there are three versions, with 4, 6 and 14 parts. In total I ran 10 runs, for 1.37 dollars.
+
+| Version of the tasks | Without hook | With hook |
+| --- | --- | --- |
+| 4 parts | 1 of 1 solved everything | 1 of 1 solved everything |
+| 6 parts | 1 of 1 solved everything | 3 of 3 solved everything |
+| 14 parts | 2 of 2 solved everything | 2 of 2 solved everything |
+
+Every run solved every part, with the hook and without it, so this test cannot show an effect. The hook blocked once, in a run that had already solved all 6 parts: its closing report held a phrase that my hook reads as open work, so the agent had to go on for 3 more rounds. The test says that Sonnet 5.5 does not stop early on a short job with a clear list. The 301 stops with open items in my log come from long real sessions with background runs, questions and several jobs at once, and a small invented repository does not rebuild that. I stopped after three versions because the group without a hook never ended with open parts.
 
 ## Claims checked
 
@@ -114,6 +128,7 @@ A message typed while the agent works is not a wake-up, because it waits in line
 - Longer messages were found with a word filter, so a wake-up worded differently is not counted, and neither is a stop I never noticed.
 - Two helper agents sorted the same 135 texts without seeing my labels. Cohen's kappa, which is agreement beyond what chance would give (1 is perfect, 0 is chance), was 0.79 between the two helpers and 0.64 and 0.63 between each helper and my labels. All three agreed on 87 of the 135 texts. The lines between question, offer and my own action are the blurry ones: the most common split was my "question" against the helpers' "my action" (8 times). I re-read 10 of the 26 texts where both helpers agreed with each other against my label: in 3 my label was right, in 7 the helpers were, so some of my groups are probably a little off. I did not recount the groups.
 - The silent stops are sessions of 31 October to 7 December that hold at least one message I typed, and the script counts one when the file ends on an agent reply, the agent's last task list still has a step that is not completed, and the agent did not mark the list as finished with a closing call after the last change. Sessions that ended with a closed list are left out (1,687). My first count found 101 hits, and the published script finds 98 in the same 3,285 sessions. I cannot reproduce the other 3, so I did not redraw the hand check: I read 20 of the first 101, drawn with a seeded random number generator (seed 20261208), and judged each from its task list, its last reply and, in two cases, its last tool calls. In 9 real work was left open: 4 of them stopped after I had interrupted the agent or the app crashed, 3 were cut off in the middle of a check, a build or an integration, 1 was a coordinator still waiting for sessions that were running, and 1 was a build with 5 of its 7 steps still open when I asked how long it would take. In the other 11 the work was finished, committed or reported done, and the list had only not been ticked off, so the script counts them wrongly. 9 of 20 is 45 %, and with a sample this small the true share lies between about 26 % and 66 % (Wilson interval), which would mean roughly 25 to 65 of the 98. I did not read the other hits, and a session that was still running when I counted can look like a stop. The count does not see an agent that stopped early without keeping a task list, or one that ended with a closed list while work remained.
+- The stop-hook test used invented repositories and one model, Sonnet 5.5, on Windows. I changed the tasks twice after I saw that every run solved every part, so the 10 runs are try-outs and not a planned comparison, and my hook is one possible version, not the only one. The hidden tests count the parts the agent solved. They do not show whether a run would have stopped early in a longer session.
 - One person, one machine.
 
 ## Sources

@@ -464,7 +464,7 @@ body > .view-toggle { display: none !important; }
           <h3 class="t">Wait only for what will wake you, and check everything else yourself</h3>
           <p class="r">You may end your turn to wait for something that reports back and wakes you, such as a background command, a timer or a helper agent. If nothing will report back, for example a run in another window or a file that nobody announces, check it yourself with short checks until the result is there. Report only after you have read the result.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>Of the 104 times I woke an agent that had stopped without a plan and without waiting for me, 43 were stops while it waited for a result, mostly a merge of finished work into the main branch. Nothing woke the agent, so the job sat idle for a <span class="term" data-term="median">median</span> of 10 minutes before I noticed, in 8 of the 43 cases for over 30 minutes.</p><p>My stop hook also logged 163 of 301 stops in one week (54 %) with a background run still going, but such a run wakes the agent when it ends, so those 163 are not proof of early stops.</p><p>In Claude Code, a hook can enforce this: the input of a stop hook lists the background tasks and scheduled wake-ups of the session (the fields <code>background_tasks</code> and <code>session_crons</code>), so the hook can tell a session that waits for something that will wake it from one that is simply finished.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>Of the 104 times I woke an agent that had stopped without a plan and without waiting for me, 43 were stops while it waited for a result, mostly a merge of finished work into the main branch. Nothing woke the agent, so the job sat idle for a <span class="term" data-term="median">median</span> of 10 minutes before I noticed, in 8 of the 43 cases for over 30 minutes.</p><p>My stop hook also logged 163 of 301 stops in one week (54 %) with a background run still going, but such a run wakes the agent when it ends, so those 163 are not proof of early stops.</p><p>In Claude Code, a hook can enforce this: the input of a stop hook lists the background tasks and scheduled wake-ups of the session (the fields <code>background_tasks</code> and <code>session_crons</code>), so the hook can tell a session that waits for something that will wake it from one that is simply finished.</p><p>Checked against the Claude Code documentation on 2026-12-11: it names these fields and the limit of 8 blocks in a row, but it does not say in so many words that a finished background command wakes the agent. That part rests on what I saw in my own sessions.</p></div></div>
       </li>
       <li id="rule-2">
         <div class="what">
@@ -519,6 +519,18 @@ body > .view-toggle { display: none !important; }
       </li>
     </ol>
 
+    <h2>Does the stop hook help in a controlled test?</h2>
+    <p>On 11 December I tried to test the stop hook the way I tested the rules of Case #003. Sonnet 5.5 got small invented repositories, each with a to-do file and a list of changes to make, once without a hook and once with a stop hook. My hook blocked the end of a turn while the to-do file had an unticked line or the last message named open work, and it gave up after 3 blocks. Tests that the agent could not see counted how many of the parts each run had solved. I made the tasks harder twice, so there are three versions, with 4, 6 and 14 parts. In total I ran 10 runs, for 1.37 dollars.</p>
+<div class="tw"><table class="wide">
+      <thead><tr><th>Version of the tasks</th><th>Without hook</th><th>With hook</th></tr></thead>
+      <tbody>
+        <tr><td>4 parts</td><td>1 of 1 solved everything</td><td>1 of 1 solved everything</td></tr>
+        <tr><td>6 parts</td><td>1 of 1 solved everything</td><td>3 of 3 solved everything</td></tr>
+        <tr><td>14 parts</td><td>2 of 2 solved everything</td><td>2 of 2 solved everything</td></tr>
+      </tbody>
+    </table></div>
+    <p>Every run solved every part, with the hook and without it, so this test cannot show an effect. The hook blocked once, in a run that had already solved all 6 parts: its closing report held a phrase that my hook reads as open work, so the agent had to go on for 3 more rounds. The test says that Sonnet 5.5 does not stop early on a short job with a clear list. The 301 stops with open items in my log come from long real sessions with background runs, questions and several jobs at once, and a small invented repository does not rebuild that. I stopped after three versions because the group without a hook never ended with open parts.</p>
+
     <p class="more">Details</p>
 
     <details id="ch-claims">
@@ -572,6 +584,7 @@ body > .view-toggle { display: none !important; }
         <li>Longer messages were found with a word filter, so a wake-up worded differently is not counted, and neither is a stop I never noticed.</li>
         <li>Two helper agents sorted the same 135 texts without seeing my labels. Cohen's kappa, which is agreement beyond what chance would give (1 is perfect, 0 is chance), was 0.79 between the two helpers and 0.64 and 0.63 between each helper and my labels. All three agreed on 87 of the 135 texts. The lines between question, offer and my own action are the blurry ones: the most common split was my "question" against the helpers' "my action" (8 times). I re-read 10 of the 26 texts where both helpers agreed with each other against my label: in 3 my label was right, in 7 the helpers were, so some of my groups are probably a little off. I did not recount the groups.</li>
         <li>The silent stops are sessions of 31 October to 7 December that hold at least one message I typed, and the script counts one when the file ends on an agent reply, the agent's last task list still has a step that is not completed, and the agent did not mark the list as finished with a closing call after the last change. Sessions that ended with a closed list are left out (1,687). My first count found 101 hits, and the published script finds 98 in the same 3,285 sessions. I cannot reproduce the other 3, so I did not redraw the hand check: I read 20 of the first 101, drawn with a seeded random number generator (seed 20261208), and judged each from its task list, its last reply and, in two cases, its last tool calls. In 9 real work was left open: 4 of them stopped after I had interrupted the agent or the app crashed, 3 were cut off in the middle of a check, a build or an integration, 1 was a coordinator still waiting for sessions that were running, and 1 was a build with 5 of its 7 steps still open when I asked how long it would take. In the other 11 the work was finished, <span class="term" data-term="commit">committed</span> or reported done, and the list had only not been ticked off, so the script counts them wrongly. 9 of 20 is 45 %, and with a sample this small the true share lies between about 26 % and 66 % (Wilson interval), which would mean roughly 25 to 65 of the 98. I did not read the other hits, and a session that was still running when I counted can look like a stop. The count does not see an agent that stopped early without keeping a task list, or one that ended with a closed list while work remained.</li>
+        <li>The stop-hook test used invented repositories and one model, Sonnet 5.5, on Windows. I changed the tasks twice after I saw that every run solved every part, so the 10 runs are try-outs and not a planned comparison, and my hook is one possible version, not the only one. The hidden tests count the parts the agent solved. They do not show whether a run would have stopped early in a longer session.</li>
         <li>One person, one machine.</li>
       </ul>
     </details>
@@ -582,7 +595,7 @@ body > .view-toggle { display: none !important; }
       <li>My own files: the log of my stop hook, the copy of the messages I typed and the session files of my agent, read-only</li>
     </ul>
     </details>
-    <p class="changelog"><span>Measured: 2026-12-07</span><span>Updated: 2026-12-07</span></p>
+    <p class="changelog"><span>Measured: 2026-12-07</span><span>Updated: 2026-12-11</span></p>
     <nav class="others" aria-label="Other cases">
       <h2>Other cases</h2>
       <p class="overview-link"><a href="/case-files/">Overview of all cases, the rules that recur and what surprised me</a></p>
