@@ -500,8 +500,8 @@
   .card-main { margin-bottom: 0; padding-bottom: calc(28px + 10px); }
   footer { margin-top: 2rem; }
   /* Layout: the content card sits in the middle of the page. */
-  /* Card width: 75% of min(57rem, 100% - 26rem), 579 px at 1280 (Jakob, 2026-12-10: "agent skills 25% smaller", was 772 px). */
-  .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(42.75rem, calc((100% - 26rem) * 0.75))) minmax(0, 1fr); align-items: start; }
+  /* Card width: min(62rem, 100% - 18rem) (Jakob, 2026-12-10: the 25% narrower card made every skill two lines, wider is better; the longest skill description needs 490 px of column room). */
+  .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(62rem, calc(100% - 18rem))) minmax(0, 1fr); align-items: start; }
   .layout-nav > * { min-width: 0; }
   .layout-nav > * { grid-column: 2; }
   /* Projects: a 3-column grid below the Skills card. */
