@@ -658,7 +658,7 @@
   :root[data-view="classic"] .group:nth-of-type(even) .group-head::before { -webkit-mask-image: var(--wob-b); mask-image: var(--wob-b); }
   :root[data-view="classic"] .group-divider::before, :root[data-view="classic"] .group-divider::after { height: 4px; border-top: 0; background-color: var(--border-strong); -webkit-mask: var(--wob-c) center / 100% 100% no-repeat; mask: var(--wob-c) center / 100% 100% no-repeat; }
   :root[data-view="classic"] .group-divider::after { -webkit-mask-image: var(--wob-d); mask-image: var(--wob-d); }
-  :root[data-view="classic"] body::after { content: ""; position: fixed; inset: 0; z-index: 30; pointer-events: none; opacity: 0.1794; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.76' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); filter: invert(1) grayscale(1); }
+  /* No grain over the page: the background is as dark as on the case and skill pages (Jakob, 2026-12-11). */
   :root[data-view="classic"][data-theme="light"] body::after { opacity: 0.1308; filter: grayscale(1); }
   /* The hover box of a case row carries its own grain on top of the page grain, which reads weaker on the lighter box (Jakob, 2026-12-09: "diese wirken sehr clean"). */
   :root[data-view="classic"] .group-cases .skills li:hover, :root[data-view="classic"] .group-cases .skills li:focus-within { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.76' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.1308 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), #2a2a2a; }
@@ -1698,9 +1698,11 @@
 (function () {
   var a = document.querySelector("footer .mail-copy"), note = document.querySelector("footer .mail-copied"), timer;
   if (!a) return;
+  var anchor = a;
   function done() {
     note.textContent = "Email copied";
-    var r = a.getBoundingClientRect(), half = note.offsetWidth / 2 || 40;
+    var r = anchor.getBoundingClientRect(), half = note.offsetWidth / 2 || 40;
+    anchor = a;
     note.style.position = "fixed";
     note.style.margin = "0";
     note.style.transform = "translateY(-100%)";
@@ -1726,6 +1728,17 @@
     ta.remove();
     if (ok) done(); else openMail();
   });
+  /* A click on the header (name and tagline) copies the address too, like the name in the footer. */
+  var head = document.querySelector("header");
+  if (head) {
+    head.style.cursor = "copy";
+    head.addEventListener("click", function (e) {
+      if (e.target.closest("a, button")) return;
+      if (window.getSelection && String(window.getSelection())) return;
+      anchor = e.target.closest("h1, .subtitle") || head;
+      a.click();
+    });
+  }
 })();
 </script>
 <script>
