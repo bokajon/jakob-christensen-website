@@ -100,7 +100,7 @@ const CASES = [
   { no: "002", title: "The Dawdling Session", slug: "rules-for-faster-sessions", sum: "6 Rules + 3 Habits to speed up Agent Sessions", skills: [] },
   { no: "003", title: "The Unfinished Business", slug: "finish-sessions-cleanly", sum: "6 Rules + 3 Habits to finish Agent Sessions cleanly", skills: ["strays", "am-i-done", "stamped", "tidy-worktrees", "lanes", "fresh", "tidy-sessions", "attic"] },
   { no: "004", title: "The Crowded Desk", slug: "keep-many-sessions-stable", sum: "7 Rules to keep parallel Agent Sessions stable", skills: ["lanes", "tidy-worktrees", "am-i-done"] },
-  { no: "005", title: "The Forgetful Partner", slug: "the-adventure-of-the-empty-context", sum: "2 Rules to hand off to a fresh chat before the context gets long", skills: ["fresh"] },
+  { no: "005", title: "The Forgetful Intern", slug: "the-adventure-of-the-empty-context", sum: "2 Rules to hand off to a fresh chat before the context gets long", skills: ["fresh"] },
 { no: "006", title: "The Second Opinion", slug: "choose-the-smaller-model-first", sum: "2 Rules + 2 Habits to choose between the bigger and the smaller model", skills: ["cheap-agents"] },
 { no: "007", title: "The Expensive Sentence", slug: "price-every-line-of-your-rules", sum: "4 Rules + 2 Habits to price every line of your rules and hooks", skills: [] },
 { no: "008", title: "The Three Detectives", slug: "run-claude-code-and-codex-side-by-side", sum: "3 Rules + 4 Habits to run three coding agents with one in charge", skills: ["lanes", "cheap-agents"] },
