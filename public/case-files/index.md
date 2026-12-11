@@ -57,7 +57,7 @@ In four cases the numbers did not match what a rule, a hook or a popular claim p
 
 ## Measure it yourself
 
-For these cases a script of mine produced a number that the case quotes, and it runs on your own Claude Code session files or repositories. Each one only reads and changes nothing. The page of the case says how to start it.
+For these cases a script of mine produced a number that the case quotes, and it runs on your own Claude Code session files or repositories. Each one reads but never changes anything. The page of the case says how to start it.
 
 - [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/#run-on-your-logs): measure-tokens.mjs: requests, context size, where the usage went and a before and after check
 - [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/#run-on-your-logs): measure-session-time.mjs: agent time, your reply time and command times

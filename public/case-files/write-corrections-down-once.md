@@ -137,7 +137,7 @@ I tested more questions about why the file grows and whether it matters: its rul
 
 ## Run it on your own logs
 
-The script [count-rule-file-edits.mjs](https://jakobchristensen.com/case-files/write-corrections-down-once/count-rule-file-edits.mjs) counts how often an agent wrote or edited one file in your own Claude Code session files, for example your global rules file, and on which days. It counts every Edit, MultiEdit and Write call on that file once, and it only reads and changes nothing. Edits you made by hand or with a script are not seen, and neither are sessions whose files are already deleted. Give it the path of the file, and start it with Node 18 or later:
+The script [count-rule-file-edits.mjs](https://jakobchristensen.com/case-files/write-corrections-down-once/count-rule-file-edits.mjs) counts how often an agent wrote or edited one file in your own Claude Code session files, for example your global rules file, and on which days. It counts every Edit, MultiEdit and Write call on that file once, and it reads but never changes anything. Edits you made by hand or with a script are not seen, and neither are sessions whose files are already deleted. Give it the path of the file, and start it with Node 18 or later:
 
 ```
 node count-rule-file-edits.mjs <path to your rules file>

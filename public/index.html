@@ -265,8 +265,9 @@
     .fav-tip { position: fixed; z-index: 50; pointer-events: none; padding: 0.3rem 0.55rem; border-radius: 0.4rem; border: 1px solid var(--border-strong); background: var(--surface); color: var(--fg); font-size: 0.77rem; line-height: 1.3; white-space: nowrap; opacity: 0; transition: opacity 0.12s; }
     .fav-tip.is-on { opacity: 1; }
     .skills details.skill-off { opacity: 0.4; pointer-events: none; cursor: default; user-select: none; /* WIP skill greyed out and not clickable, out of Hire all and Toolkits (Jakob, 2026-12-09) */ }
-    .skills details.skill-off .download, .skills details.skill-off .skill-open { visibility: hidden; /* no ZIP/MD pill and no page button on a greyed-out row, the column keeps its width so the summary stays in line (Jakob, 2026-12-10) */ }
-    .skills h4 .wip { font-family: var(--f-body, inherit); font-weight: 400; font-size: 0.9rem; color: var(--muted); /* WIP note right after the skill name (Jakob, 2026-12-07) */ }
+    .skills details.skill-off .skill-open { visibility: hidden; /* no ZIP/MD pill and no page button on a greyed-out row, the column keeps its width so the summary stays in line (Jakob, 2026-12-10) */ }
+    .skill-head .wip { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.07em; color: var(--muted); line-height: 1; /* WIP sits in the ZIP/MD column instead of after the name, tooltip "Work in Progress" (Jakob, 2026-12-11) */ }
+    .skills details.skill-off .download { display: none; }
     .skill-sum { flex-basis: 100%; margin-left: 0; font-size: 0.9rem; line-height: 1.45; color: var(--muted); }
     @media (min-width: 40rem) {
       .skill-head { display: grid; grid-template-columns: 12.25rem 5.5rem minmax(0, 1fr); gap: 0; align-items: baseline; padding-block: 0.675rem; }
@@ -274,6 +275,7 @@
       .skill-sum { margin-left: 0; }
       /* The negative margin keeps the pill out of the row height, so it centres on the text. */
       .skill-head .download { align-self: center; justify-self: start; margin-block: -0.5rem; }
+      .skill-head .wip { grid-column: 2; justify-self: start; padding-left: 0.5rem; /* text starts where the pill icon starts */ }
     }
     /* Hover-only icon button right after the skill name that opens the skill's own page (Jakob, 2026-12-08, moved next to the name 2026-12-09). The name column is 1rem wider for it, so even the longest names keep 7 px of air before its hover circle and 15 px before the ZIP/MD pill (Jakob, 2026-12-09: "damit der hover kreis nicht direkt an den skillnamen overlappt"). */
     .skill-open { display: none; }
@@ -889,7 +891,8 @@
             <li>
               <details id="s-unrobot" class="skill-off" aria-disabled="true" inert>
               <summary class="skill-head">
-                <h4><span class="fav fav-dot fav-off" role="img" aria-label="for any coding agent" title="for any coding agent"></span>/unrobot <span class="wip">(WIP)</span></h4>
+                <h4><span class="fav fav-dot fav-off" role="img" aria-label="for any coding agent" title="for any coding agent"></span>/unrobot</h4>
+                <span class="wip" title="Work in Progress">WIP</span>
                 <a class="download" href="agent-skills/unrobot.zip" tabindex="-1" download="unrobot.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">Makes a text read as if a person wrote it</span>
               </summary>
@@ -990,7 +993,8 @@
             <li>
               <details id="s-sweep" class="skill-off" aria-disabled="true" inert>
               <summary class="skill-head">
-                <h4><span class="fav fav-dot fav-off" role="img" aria-label="for any coding agent" title="for any coding agent"></span>/sweep <span class="wip">(WIP)</span></h4>
+                <h4><span class="fav fav-dot fav-off" role="img" aria-label="for any coding agent" title="for any coding agent"></span>/sweep</h4>
+                <span class="wip" title="Work in Progress">WIP</span>
                 <a class="download" href="agent-skills/sweep.zip" tabindex="-1" download="sweep.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">Frees disk space on Windows drives, deletes only what you approve</span>
               </summary>
@@ -1017,7 +1021,7 @@
                 <span class="skill-sum">After a break, shows where your work stands in one report</span>
               </summary>
               <p class="skill-desc"><strong>Coming back from a pause, you would have to dig through chats, to-do lists and git repositories to see what is open. <code>/morning-paper</code> reads them for you and lists waiting sessions, open to-do items, git work only on your machine, scheduled tasks and token usage.</strong></p>
-              <p class="skill-desc">It only reads and changes nothing. Add news and hours, as in <code>/morning-paper news 10</code>, to also see what happened in that time, by project. After a crash, <code>/morning-paper crash</code> lists the interrupted sessions with their git state and resumes them only after you choose.</p>
+              <p class="skill-desc">It reads your sessions but never changes anything. Add news and hours, as in <code>/morning-paper news 10</code>, to also see what happened in that time, by project. After a crash, <code>/morning-paper crash</code> lists the interrupted sessions with their git state and resumes them only after you choose.</p>
               <p class="skill-desc">Reading your sessions costs a good number of tokens, so use it after a break, not all day. Windows only, with git and PowerShell. Start it <span class="nw">with <code>/morning-paper</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/morning-paper/" aria-label="Open the page for /morning-paper">Full Skill Page →</a></p>
               </details>
@@ -1768,7 +1772,7 @@
     });
     if (!legend.children.length) legend.remove();
   });
-  var favs = Array.prototype.slice.call(document.querySelectorAll('.skills h4 .fav[title], .fav-legend .fav'));
+  var favs = Array.prototype.slice.call(document.querySelectorAll('.skills h4 .fav[title], .fav-legend .fav, .skill-head .wip[title]'));
   if (!favs.length) return;
   favs.forEach(function (f) {
     var t = f.getAttribute('title') || f.parentNode.textContent;
@@ -1860,7 +1864,7 @@
     m.addEventListener("click", function () {
       var name = "/" + m.dataset.skill;
       var origin = m;
-      var h = [].find.call(document.querySelectorAll("ul.skills h4"), function (x) { return x.textContent.replace("(WIP)", "").trim() === name; });
+      var h = [].find.call(document.querySelectorAll("ul.skills h4"), function (x) { return x.textContent.trim() === name; });
       if (!h) return;
       var d = h.closest("details"), g = d.parentElement.closest("details.group");
       // Use the page's own summary handlers, so the other group and skill close with the same animation, then glide to the skill once the layout has settled.
@@ -1960,7 +1964,7 @@
     if (t.classList.contains("kit-member")) {
       panel = t.closest(".kit-panel");
       var name = "/" + t.dataset.skill;
-      var h = [].find.call(document.querySelectorAll("ul.skills h4"), function (x) { return x.textContent.replace("(WIP)", "").trim() === name; });
+      var h = [].find.call(document.querySelectorAll("ul.skills h4"), function (x) { return x.textContent.trim() === name; });
       var g = h && h.closest("details") && h.closest("details").parentElement.closest("details.group");
       if (g && g.id) roles = [g.id.replace(/^g-/, "")];
     } else {

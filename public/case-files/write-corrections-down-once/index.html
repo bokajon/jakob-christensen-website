@@ -638,7 +638,7 @@ body > .view-toggle { display: none !important; }
 
     <section class="box" id="run-on-your-logs">
       <h2>Run it on your own logs</h2>
-      <p>The script <a href="count-rule-file-edits.mjs" style="white-space:nowrap">count-rule-file-edits.mjs</a> counts how often an agent wrote or edited one file in your own Claude Code session files, for example your global rules file, and on which days. It counts every Edit, MultiEdit and Write call on that file once, and it only reads and changes nothing. Edits you made by hand or with a script are not seen, and neither are sessions whose files are already deleted. Give it the path of the file, and start it with Node 18 or later:</p>
+      <p>The script <a href="count-rule-file-edits.mjs" style="white-space:nowrap">count-rule-file-edits.mjs</a> counts how often an agent wrote or edited one file in your own Claude Code session files, for example your global rules file, and on which days. It counts every Edit, MultiEdit and Write call on that file once, and it reads but never changes anything. Edits you made by hand or with a script are not seen, and neither are sessions whose files are already deleted. Give it the path of the file, and start it with Node 18 or later:</p>
 <pre id="run-edits"><code>node count-rule-file-edits.mjs &lt;path to your rules file&gt;</code></pre>
       <button class="btn copy" type="button" data-copy="run-edits">Copy the command</button>
       <p>It prints the total, the number of session files, the first and last day and a count per month. Add <code>--until 2026-12-07</code> to stop at the end of a day, and <code>--list</code> for one line per edit. The count shows how often the file was touched, not how much each edit added, so read it next to the size of the file.</p>
