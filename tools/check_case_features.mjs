@@ -22,5 +22,13 @@ for (const e of fs.readdirSync(dir, { withFileTypes: true }).filter(e => e.isDir
     if (n !== titles.length) bad.push(e.name + '.md: ' + n + ' evidence lines for ' + titles.length + ' rules');
   }
 }
+// Why: Jakob, 2026-12-11: the sidebar table of contents showed "5  kill  for almo t" because a template string ate the backslash of /\s+/, and a stray "`,};" in the CSS dropped the .sm-wrap gap.
+{
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
+  for (const f of walk(path.join(root, 'public'))) {
+    if (/\.replace\(\/s[+*]\//.test(fs.readFileSync(f, 'utf8'))) bad.push(path.relative(root, f) + ': JS regex /s+/ lost its backslash');
+  }
+  if (/^`,\s*\n\};/m.test(fs.readFileSync(path.join(dir, 'index.html'), 'utf8'))) bad.push('case-files/index.html: stray "`,};" inside a style block');
+}
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
 console.log('case features ok');
