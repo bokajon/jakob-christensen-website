@@ -2,7 +2,7 @@
 // Why: everything under public/ goes live, also another session's uncommitted file.
 // Usage: node tools/deploy.mjs [--dry]   (--dry runs only the clean check and the version lookup)
 import { execFileSync, spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, linkSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -31,7 +31,19 @@ if (pages.status !== 0) {
 
 // Folders git ignores (public/art, public/little-lights, public/tinkerlodge) exist only in the main
 // checkout. A deploy without them takes them off the live site (2026-11-25, and 2026-12-07 with 519
-// files read instead of 14278), so a worktree deploy copies them in from the main checkout first.
+// files read instead of 14278), so a worktree deploy brings them in from the main checkout first.
+// They come in as hard links, never as copies. Why: a copy put 2.3 GB into every worktree, and about
+// 30 deploys in 3 hours filled drive D: on 2026-12-11. A hard link is the same file, it costs no space,
+// and wrangler reads it like any other file. Worktrees and the main checkout are both on D:.
+function linkTree(from, to) {
+  mkdirSync(to, { recursive: true });
+  for (const e of readdirSync(from, { withFileTypes: true })) {
+    const a = join(from, e.name);
+    const b = join(to, e.name);
+    if (e.isDirectory()) linkTree(a, b);
+    else if (e.isFile() && !existsSync(b)) linkSync(a, b);
+  }
+}
 const main = execFileSync('git', ['worktree', 'list', '--porcelain'], { cwd: root, encoding: 'utf8' })
   .split(/\r?\n/).find((l) => l.startsWith('worktree '))?.slice(9);
 if (main && resolve(main) !== root) {
@@ -39,8 +51,8 @@ if (main && resolve(main) !== root) {
     { cwd: main, encoding: 'utf8' }).split(/\r?\n/).filter((l) => l.endsWith('/'));
   for (const dir of ignored) {
     if (existsSync(join(root, dir))) continue;
-    console.log('Copying ignored folder from the main checkout: ' + dir);
-    if (!dry) cpSync(join(main, dir), join(root, dir), { recursive: true });
+    console.log('Hard-linking ignored folder from the main checkout: ' + dir);
+    if (!dry) linkTree(join(main, dir), join(root, dir));
   }
 }
 
