@@ -276,6 +276,19 @@ main details:not(.terms) tr:last-child td { border-bottom: 0; }
 .ev-pill[data-tip]:hover::after,.ev-pill[data-tip]:focus-visible::after{opacity:1}
 @media (prefers-reduced-motion:reduce){.ev-pill[data-tip]::after{transition:none}}
 </style>
+<style id="kit-box">
+.kit-box{margin:2.2rem 0 1.5rem;border:1px solid var(--border-strong);border-left:3px solid var(--learn);border-radius:12px;padding:1.1rem 1.3rem;background:rgba(255,255,255,.02)}
+.kit-box h2{margin:0 0 .4rem}
+.kit-lead{margin:0 0 1rem;color:var(--muted)}
+.kit-steps{list-style:none;counter-reset:kit;margin:0 0 1.1rem;padding:0;display:grid;gap:.7rem}
+.kit-steps li{counter-increment:kit;position:relative;padding-left:2.4rem}
+.kit-steps li::before{content:counter(kit);position:absolute;left:0;top:.05rem;width:1.7rem;height:1.7rem;border-radius:50%;border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:600;font-size:.9rem}
+.kit-steps b{display:block}
+.kit-has{margin:0 0 1.1rem;padding:.7rem .9rem;border-radius:8px;background:rgba(123,142,198,.08)}
+.kit-has h3{margin:0 0 .4rem;font-size:1rem;color:var(--learn)}
+.kit-has ul{margin:0;padding-left:1.2rem}
+.kit-dl{margin:0 0 .9rem}
+.kit-send{margin:0}</style>
 <!--site-nav-css:start-->
   <style>
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
@@ -546,19 +559,6 @@ body > .view-toggle { display: none !important; }
   @media (prefers-reduced-motion: reduce) { .view-toggle::after { transition: none; } }
 </style>
 <!--cb:head:end-->
-<style id="kit-box">
-.kit-box{margin:2.2rem 0 1.5rem;border:1px solid var(--border-strong);border-left:3px solid var(--learn);border-radius:12px;padding:1.1rem 1.3rem;background:rgba(255,255,255,.02)}
-.kit-box h2{margin:0 0 .4rem}
-.kit-lead{margin:0 0 1rem;color:var(--muted)}
-.kit-steps{list-style:none;counter-reset:kit;margin:0 0 1.1rem;padding:0;display:grid;gap:.7rem}
-.kit-steps li{counter-increment:kit;position:relative;padding-left:2.4rem}
-.kit-steps li::before{content:counter(kit);position:absolute;left:0;top:.05rem;width:1.7rem;height:1.7rem;border-radius:50%;border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:600;font-size:.9rem}
-.kit-steps b{display:block}
-.kit-has{margin:0 0 1.1rem;padding:.7rem .9rem;border-radius:8px;background:rgba(123,142,198,.08)}
-.kit-has h3{margin:0 0 .4rem;font-size:1rem;color:var(--learn)}
-.kit-has ul{margin:0;padding-left:1.2rem}
-.kit-dl{margin:0 0 .9rem}
-.kit-send{margin:0}</style>
 </head>
 <body>
   <!--site-nav:start--><div class="pg-prog" aria-hidden="true"><span></span></div>
