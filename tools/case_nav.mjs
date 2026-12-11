@@ -61,7 +61,7 @@ export const SITE = [["Skills", "/skills/"], ["Cases", "/case-files/"], ["Projec
 // tooltips of the site links and the home link (Jakob, 2026-12-11)
 const SITE_TIPS = { Skills: "Free skills for coding agents, sorted by job into crews and bundled into toolkits.", Cases: "Case studies from my own work with coding agents: what went wrong, the numbers, and the rules that fixed it.", Projects: "Things I make: games, tools and guides." };
 export const tipEsc = (t) => String(t || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-const MAIL_ICON = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5"/></svg>';
+const MAIL_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5"/></svg>';
 
 // slug = the current case, null on the introduction
 export function caseNavHtml(slug) {
@@ -77,9 +77,14 @@ export function caseNavHtml(slug) {
 // screens, body = the list under the two rows (empty: no list and no bar, Projects page, Jakob 2026-12-11), progress = the reading line (Case articles only, Jakob 2026-12-11).
 // Opens <div class="tb-scroll">: the caller closes it after the footer.
 export function navHtml({ on, label, bar, body, progress, toggle }) {
-  const who = `<div class="cs-who"><a class="tb-home" href="/" data-tip="Home page"><img src="${LOGO}" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a><button class="tb-ic" type="button" data-act="mail" aria-label="Copy email address ${ADDR}" data-tb-tip="${ADDR}">${MAIL_ICON}</button></div>`;
+  const who = `<div class="cs-who"><a class="tb-home" href="/" data-tip="Home page"><img src="${LOGO}" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a></div>`;
+  // "Contact me" under the site links, as wide as name and links: the mail icon next to the name looked like an orphan (Jakob, 2026-12-11).
+  // Below, not between name and links: Jakob compared both on real pages and chose below (2026-12-11).
+  // A click copies the address (mailto was always annoying to him), then a small card offers "Open mail app" for those who want mailto (Jakob, 2026-12-11).
+  // The href stays mailto, so right-click "Copy email address", middle or Ctrl click and pages without JS open the mail program.
+  const contact = `<div class="cs-mail"><a class="cs-contact" href="mailto:${ADDR}" data-act="mail" aria-label="Contact me: copy email address ${ADDR}" data-tb-tip="${ADDR}">${MAIL_ICON}<span>Contact me</span></a><div class="cs-copied" role="status" aria-live="polite"><span>Email copied</span><a href="mailto:${ADDR}">Open mail app</a></div></div>`;
   const row = `<nav class="cs-site" aria-label="Site">${SITE.map(([t, h]) => `<a href="${h}"${t === on ? ' class="is-on"' : ""} data-tip="${tipEsc(SITE_TIPS[t])}">${t}</a>`).join("")}</nav>`;
-  return `${progress ? '<div class="pg-prog" aria-hidden="true"><span></span></div>\n  ' : ""}<aside class="cs-side" aria-label="${label}"><div class="cs-top">${who}${row}</div>${body ? `<button class="cs-toggle" type="button" aria-expanded="false" aria-label="${toggle}" title="${toggle}">${bar}<span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body">${body}</div>` : ""}</aside>
+  return `${progress ? '<div class="pg-prog" aria-hidden="true"><span></span></div>\n  ' : ""}<aside class="cs-side" aria-label="${label}"><div class="cs-top">${who}${row}${contact}</div>${body ? `<button class="cs-toggle" type="button" aria-expanded="false" aria-label="${toggle}" title="${toggle}">${bar}<span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body">${body}</div>` : ""}</aside>
   <div class="tb-scroll">`;
 }
 
@@ -99,16 +104,28 @@ body > .view-toggle { display: none !important; }
 .tb-ic::after { content: attr(data-tb-tip); position: absolute; top: calc(100% + 0.4rem); right: 0; white-space: nowrap; font-size: 0.75rem; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 0.4rem; padding: 0.2rem 0.5rem; opacity: 0; pointer-events: none; transition: opacity 0.15s ease; z-index: 5; }
 .tb-ic:hover::after, .tb-ic:focus-visible::after, .tb-ic.is-tip::after { opacity: 1; }
 .tb-ic.is-tip { color: var(--accent); }
-.cs-who .tb-ic svg { transform: translateY(0.75px); opacity: 0.55; transition: opacity 0.15s ease; } /* half way between centred (looked too high) and on the baseline (looked too low), Jakob 2026-12-11. Dimmed so it reads quieter, full on hover (Jakob, 2026-12-11) */
-.cs-who .tb-ic:hover svg, .cs-who .tb-ic:focus-visible svg, .cs-who .tb-ic.is-tip svg { opacity: 1; }
 .cs-side { font-size: 1rem; line-height: 1.35; }
 .cs-side a { color: var(--muted); text-decoration: none; transition: color 0.15s ease; }
 .cs-side a:hover, .cs-side a:focus-visible { color: var(--fg); }
 .cs-side a[aria-current="page"], .cs-side a.is-on { color: var(--accent); }
-/* logo + name and the three site links are exactly the same width (Jakob, 2026-12-11): the wrapper is as wide as the wider of the two, the links spread over it, the mail icon hangs outside so it does not count */
+/* logo + name and the three site links are exactly the same width (Jakob, 2026-12-11): the wrapper is as wide as the wider of the two, the links spread over it, "Contact me" below spans the same width */
 .cs-top { display: grid; width: max-content; margin: 0 0 1.5rem 0.6rem; }
 .cs-who { display: flex; align-items: center; margin: 0 0 0.6rem; position: relative; }
-.cs-who .tb-ic { position: absolute; left: calc(100% + 0.35rem); top: 50%; transform: translateY(-50%); }
+.cs-side a.cs-contact { position: relative; display: flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.35rem 0.6rem; border: 1px solid var(--border); border-radius: 0.5rem; font-size: 0.88rem; color: var(--muted); transition: color 0.15s ease, border-color 0.15s ease; }
+.cs-side a.cs-contact:hover, .cs-side a.cs-contact:focus-visible { color: var(--accent); border-color: var(--accent); }
+.cs-contact svg { flex: none; transform: translateY(0.5px); }
+.cs-top.is-copied a.cs-contact { color: var(--accent); border-color: var(--accent); }
+.cs-contact::after { content: attr(data-tb-tip); position: absolute; top: calc(100% + 0.4rem); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 0.75rem; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 0.4rem; padding: 0.2rem 0.5rem; opacity: 0; pointer-events: none; transition: opacity 0.15s ease; z-index: 5; }
+.cs-contact:hover::after, .cs-contact:focus-visible::after { opacity: 1; }
+.cs-mail { position: relative; margin: 0.85rem 0 0; }
+.cs-top.is-copied .cs-contact::after { opacity: 0; }
+/* after a click: the card under the button stays about 4 s, longer while the mouse or focus is on it */
+.cs-copied span { user-select: all; }
+.cs-copied span, .cs-copied a { display: block; } /* two lines: "Email copied", then "Open mail app" (Jakob, 2026-12-11) */
+.cs-copied { position: absolute; top: calc(100% + 0.4rem); left: 50%; transform: translate(-50%, -3px); white-space: nowrap; text-align: center; line-height: 1.5; font-size: 0.8rem; color: var(--soft, var(--fg)); background: #262321; border: 1px solid #3d3936; border-radius: 0.5rem; box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.5); padding: 0.3rem 0.65rem; z-index: 6; visibility: hidden; opacity: 0; transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s linear 0.15s; }
+.cs-top.is-copied .cs-copied { visibility: visible; opacity: 1; transform: translate(-50%, 0); transition-delay: 0s; }
+.cs-side .cs-copied a { color: var(--accent); }
+.cs-side .cs-copied a:hover, .cs-side .cs-copied a:focus-visible { color: var(--fg); }
 .cs-who .tb-home { display: flex; align-items: center; gap: 0.5rem; color: var(--fg); font-weight: 600; font-size: 1.05rem; letter-spacing: 0.01em; white-space: nowrap; }
 .cs-who .tb-home img { width: 1.6rem; height: 1.6rem; border-radius: 0.35rem; display: block; filter: grayscale(1); transition: filter 0.15s ease; }
 .cs-who .tb-home:hover img, .cs-who .tb-home:focus-visible img { filter: none; } /* hover shows the original logo colours (Jakob, 2026-12-11) */
@@ -165,21 +182,30 @@ export const caseNavJs = `<script>
 (function () {
   var ADDR = "${ADDR}", side = document.querySelector(".cs-side"), box = document.querySelector(".tb-scroll"), line = document.querySelector(".pg-prog span");
   var narrow = window.matchMedia("(max-width: 60rem)"), calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-  // the mail icon copies the address and says so, without clipboard access it opens the mail program
+  // "Contact me" copies the address, then a card says so and offers "Open mail app". Ctrl, Shift or Cmd click behave like a normal mailto link.
+  // Without clipboard access the card shows the address to select by hand instead of "Email copied".
   document.querySelectorAll('[data-act="mail"]').forEach(function (b) {
-    b.addEventListener("click", function () {
-      var tip = b.dataset.tbTip;
-      function done() { b.dataset.tbTip = "Email copied"; b.classList.add("is-tip"); setTimeout(function () { b.dataset.tbTip = tip; b.classList.remove("is-tip"); }, 1600); }
+    var top = b.closest(".cs-top"), card = top && top.querySelector(".cs-copied"), timer = 0;
+    function hide() { if (card && (card.matches(":hover") || card.contains(document.activeElement))) { timer = setTimeout(hide, 800); return; } top && top.classList.remove("is-copied"); }
+    if (card) {
+      card.addEventListener("mouseleave", function () { clearTimeout(timer); timer = setTimeout(hide, 1200); });
+      card.addEventListener("focusout", function () { clearTimeout(timer); timer = setTimeout(hide, 1200); });
+    }
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && top) { clearTimeout(timer); top.classList.remove("is-copied"); } });
+    b.addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      function done(ok) { if (!top) return; var t = card && card.firstElementChild; if (t) t.textContent = ok === false ? ADDR : "Email copied"; top.classList.add("is-copied"); clearTimeout(timer); timer = setTimeout(hide, 4000); }
       function legacy() {
         var t = document.createElement("textarea"), ok = false;
         t.value = ADDR; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;top:0;left:0;opacity:0";
         document.body.appendChild(t); t.select();
         try { ok = document.execCommand("copy"); } catch (e) {}
         t.remove(); b.focus();
-        if (ok) done(); else location.href = "mailto:" + ADDR;
+        done(ok);
       }
       if (!navigator.clipboard) { legacy(); return; }
-      navigator.clipboard.writeText(ADDR).then(done, legacy);
+      navigator.clipboard.writeText(ADDR).then(function () { done(true); }, legacy);
     });
   });
   // narrow screens: the case list opens with a height glide, 250 ms ease
