@@ -62,7 +62,7 @@ export function skillsMain(data) {
   const kits = data.kits.map((k, i) => `<section data-n="${k.id === "3d" ? "3D" : i + 1}" id="kit-${k.id}"><h3>${esc(k.name)}</h3><p>${esc(k.when)}</p><p class="id-members">${k.members.map((m) => `<a href="/skills/${m}/">/${m}</a>`).join(" · ")}</p>${k.zip ? `<a class="pj-go" href="${abs(k.zip)}" download>Toolkit ZIP · ${k.members.length}</a>` : ""}</section>`).join("");
   return `<header class="sn-head"><h1>Skills</h1><p>Small tools for coding agents, each one grown out of my own workflow. Take what fits.</p></header>
     <div class="id-tl">${crews}</div>
-    <h2 id="toolkits">Toolkits: skills bundled for one job</h2>
+    <h2 id="toolkits">Toolkits: one set for each stage of work</h2>
     <div class="id-tl">${kits}</div>`;
 }
 export function projectsMain(data) {
