@@ -1096,12 +1096,24 @@ w.addEventListener("click", function (e) {
   }
   // wide screens: the mouse wheel scrolls the page box from anywhere in the window, also over the sidebar, the top bar and the empty margins (Jakob, 2026-12-11). The sidebar keeps the wheel only while its own list can still scroll that way.
   function canScroll(el, dy) { return el.scrollHeight > el.clientHeight + 1 && (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1); }
+  // Every wheel step adds to one shared target that a frame loop eases towards. A smooth scrollBy per step restarted the glide each time and lost the rest of the last one, so ten quick steps moved 103 px instead of 1000 px (Jakob, 2026-12-11).
+  var goal = null, frame = 0;
+  function glideStep() {
+    var d = goal - box.scrollTop;
+    if (Math.abs(d) < 1) { box.scrollTo({ top: goal, behavior: "instant" }); goal = null; frame = 0; return; }
+    var was = box.scrollTop;
+    box.scrollTo({ top: was + d * 0.3, behavior: "instant" });
+    if (box.scrollTop === was) { box.scrollTo({ top: goal, behavior: "instant" }); goal = null; frame = 0; return; }
+    frame = requestAnimationFrame(glideStep);
+  }
   window.addEventListener("wheel", function (e) {
-    if (narrow.matches || e.ctrlKey || !e.deltaY || box.contains(e.target)) return;
-    if (side.contains(e.target) && canScroll(side, e.deltaY)) return;
-    var dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? box.clientHeight : 1);
+    if (narrow.matches || e.ctrlKey || !e.deltaY) return;
+    if (box.contains(e.target) || (side.contains(e.target) && canScroll(side, e.deltaY))) { goal = null; cancelAnimationFrame(frame); frame = 0; return; }
+    var dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? box.clientHeight : 1), max = box.scrollHeight - box.clientHeight;
     e.preventDefault();
-    box.scrollBy({ top: dy, behavior: calm.matches ? "auto" : "smooth" });
+    goal = Math.max(0, Math.min(max, (goal === null ? box.scrollTop : goal) + dy));
+    if (calm.matches) { box.scrollTo({ top: goal, behavior: "instant" }); goal = null; return; }
+    if (!frame) frame = requestAnimationFrame(glideStep);
   }, { passive: false });
   box.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("scroll", onScroll, { passive: true });
