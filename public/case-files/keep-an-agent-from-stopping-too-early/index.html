@@ -51,12 +51,16 @@
     .tldr { font-size: 1rem; line-height: 1.5; margin: 0 0 1rem; }
     .skills { font-size: .875rem; margin: 0 0 1.75rem; }
     .byline { color:var(--muted); font-size: .875rem; margin:0 0 .25rem; } .stamp { color:var(--muted); font-size: .875rem; margin:0 0 1.25rem; } .byline .sep { margin:0 .5rem; }
-    .meta-row { display:flex; justify-content:space-between; align-items:baseline; gap:.25rem 1rem; flex-wrap:wrap; margin:0 0 1.25rem; color:var(--muted); font-size:.875rem; }
+    .meta-row { display:flex; justify-content:flex-start; align-items:baseline; gap:.25rem .3rem; flex-wrap:wrap; margin:0 0 1.25rem; color:var(--muted); font-size:.875rem; }
     .meta-row a { color:inherit; text-decoration:none; }
     .meta-more { font:inherit; color:var(--muted); background:none; border:0; padding:0; cursor:pointer; transition:color .15s ease; }
     .meta-more:hover, .meta-more:focus-visible { color:var(--fg); }
-    .meta-body { overflow:hidden; margin:-.75rem 0 1.25rem; } .meta-body[hidden] { display:none; }
-    .meta-body p { margin:.5rem 0 0; padding-left:.8rem; border-left:2px solid var(--border); color:var(--muted); font-size:.875rem; }
+    /* one quiet block with a single line along its left edge, the facts first, the chapter links as a second group (Jakob, 2026-12-11: no bar per line) */
+    .meta-body { overflow:hidden; margin:-.6rem 0 1.4rem; padding:.15rem 0 .15rem .9rem; border-left:1px solid var(--border); } .meta-body[hidden] { display:none; }
+    .meta-body p { margin:.3rem 0 0; color:var(--muted); font-size:.875rem; line-height:1.45; }
+    .meta-body p:first-child { margin-top:0; }
+    .meta-body p:not(.meta-link) + .meta-link { margin-top:.75rem; }
+    .meta-body .meta-link { margin-top:.2rem; }
     .meta-body p a { color:inherit; text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:.2em; transition:color .15s ease; }
     .meta-body p a:hover, .meta-body p a:focus-visible { color:var(--fg); }
     .jump-trail { position:fixed; left:50%; bottom:1.25rem; z-index:30; display:flex; align-items:center; gap:.85rem; max-width:calc(100vw - 1.5rem); padding:.5rem .5rem .5rem 1rem; border:1px solid var(--border-strong, var(--border)); border-radius:999px; background:var(--surface, var(--bg)); color:var(--muted); font-size:.875rem; box-shadow:0 8px 24px -8px rgba(0,0,0,.6); opacity:0; transform:translate(-50%, .6rem); pointer-events:none; transition:opacity .25s ease, transform .25s ease; }
@@ -422,7 +426,7 @@ body > .view-toggle { display: none !important; }
   <main class="page-card">
     <p class="crumb"><span><a href="/">Jakob Christensen</a> / <a class="cases" href="/#cases">Cases</a><span class="casenav" aria-label="Cases"><a href="/case-files/a-study-in-tokens/" title="Case #001: A Study in Tokens">#001</a><a href="/case-files/rules-for-faster-sessions/" title="Case #002: A Scandal in Slow Motion">#002</a><a href="/case-files/finish-sessions-cleanly/" title="Case #003: His Last Commit">#003</a><a href="/case-files/keep-many-sessions-stable/" title="Case #004: The Sign of the Many">#004</a><a href="/case-files/the-adventure-of-the-empty-context/" title="Case #005: The Adventure of the Empty Context">#005</a><a href="/case-files/choose-the-smaller-model-first/" title="Case #006: The Adventure of the Two Consultants">#006</a><a href="/case-files/price-every-line-of-your-rules/" title="Case #007: The Adventure of the Blue Carbuncle">#007</a><a href="/case-files/run-claude-code-and-codex-side-by-side/" title="Case #008: A Case of Identity">#008</a><span aria-current="page">#009</span><span class="casename">The Adventure of Silver Blaze</span><a href="/case-files/write-corrections-down-once/" title="Case #010: The Adventure of the Second Stain">#010</a></span></span></p></p>
     <h1>4 Rules + 3 Habits against stopping early</h1>
-    <div class="meta-row"><span class="meta-by"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a>, <time datetime="2026-12-07">2026-12-07</time></span><button class="meta-more" type="button" aria-expanded="false" aria-controls="meta-body"><span>How this was measured</span></button></div>
+    <div class="meta-row"><span class="meta-by"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · <time datetime="2026-12-07">2026-12-07</time></span><span class="meta-dot" aria-hidden="true">·</span><button class="meta-more" type="button" aria-expanded="false" aria-controls="meta-body"><span>How this was measured</span></button></div>
     <div class="meta-body" id="meta-body" hidden><p><span class="term" data-term="my-setup">One person, Windows 10</span></p><p>Measured 31 October to 7 December 2026 in Claude Code</p><p class="meta-link"><a href="#ch-claims" data-ch>Claims checked</a></p><p class="meta-link"><a href="#ch-measured" data-ch>How the numbers were measured</a></p><p class="meta-link"><a href="#ch-sources" data-ch>Sources</a></p></div>
     <p class="tldr">My agents kept ending a job with work still left, and I kept typing a one-word message to get them going again. I counted how often that happened and what the agent had said just before, and these 4 rules for your agents and 3 habits for you are what I would set up first.</p>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/am-i-done/">/am-i-done</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/strays/">/strays</a></p>

@@ -10,12 +10,16 @@ const dir = path.join(root, 'public', 'case-files');
 const check = process.argv.includes('--check');
 // the method chapters a link is made for, in the order the page has them
 const CHAPTERS = [['Claims checked', 'ch-claims'], ['How the numbers were measured', 'ch-measured'], ['Sources', 'ch-sources']];
-const CSS = ` .meta-row { display:flex; justify-content:space-between; align-items:baseline; gap:.25rem 1rem; flex-wrap:wrap; margin:0 0 1.25rem; color:var(--muted); font-size:.875rem; }
+const CSS = ` .meta-row { display:flex; justify-content:flex-start; align-items:baseline; gap:.25rem .3rem; flex-wrap:wrap; margin:0 0 1.25rem; color:var(--muted); font-size:.875rem; }
     .meta-row a { color:inherit; text-decoration:none; }
     .meta-more { font:inherit; color:var(--muted); background:none; border:0; padding:0; cursor:pointer; transition:color .15s ease; }
     .meta-more:hover, .meta-more:focus-visible { color:var(--fg); }
-    .meta-body { overflow:hidden; margin:-.75rem 0 1.25rem; } .meta-body[hidden] { display:none; }
-    .meta-body p { margin:.5rem 0 0; padding-left:.8rem; border-left:2px solid var(--border); color:var(--muted); font-size:.875rem; }
+    /* one quiet block with a single line along its left edge, the facts first, the chapter links as a second group (Jakob, 2026-12-11: no bar per line) */
+    .meta-body { overflow:hidden; margin:-.6rem 0 1.4rem; padding:.15rem 0 .15rem .9rem; border-left:1px solid var(--border); } .meta-body[hidden] { display:none; }
+    .meta-body p { margin:.3rem 0 0; color:var(--muted); font-size:.875rem; line-height:1.45; }
+    .meta-body p:first-child { margin-top:0; }
+    .meta-body p:not(.meta-link) + .meta-link { margin-top:.75rem; }
+    .meta-body .meta-link { margin-top:.2rem; }
     .meta-body p a { color:inherit; text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:.2em; transition:color .15s ease; }
     .meta-body p a:hover, .meta-body p a:focus-visible { color:var(--fg); }
     .jump-trail { position:fixed; left:50%; bottom:1.25rem; z-index:30; display:flex; align-items:center; gap:.85rem; max-width:calc(100vw - 1.5rem); padding:.5rem .5rem .5rem 1rem; border:1px solid var(--border-strong, var(--border)); border-radius:999px; background:var(--surface, var(--bg)); color:var(--muted); font-size:.875rem; box-shadow:0 8px 24px -8px rgba(0,0,0,.6); opacity:0; transform:translate(-50%, .6rem); pointer-events:none; transition:opacity .25s ease, transform .25s ease; }
@@ -73,6 +77,9 @@ for (const d of fs.readdirSync(dir, { withFileTypes: true }).filter(e => e.isDir
   if (!s.includes('class="meta-row"')) { console.error('no meta-row: ' + d.name); bad++; continue; }
   // the arrow after the button text is gone
   s = s.replace('<span>How this was measured</span><span class="chev" aria-hidden="true">&#9662;</span>', '<span>How this was measured</span>');
+  // one line, left: name · date · How this was measured, with the Austrian middle dot (Jakob, 2026-12-11)
+  s = s.replace('</a>, <time', '</a> \u00b7 <time');
+  s = s.replace(/<\/time><\/span>(?!<span class="meta-dot")<button class="meta-more"/, '</time></span><span class="meta-dot" aria-hidden="true">\u00b7</span><button class="meta-more"');
   // CSS: from the first rule to the end marker (or, in the old state, to the last chevron rule)
   const cssRe = /\.meta-row \{[\s\S]*?(?:\/\*meta-end\*\/|\.meta-more \.chev \{ transition:none; \} \})/;
   if (!cssRe.test(s)) { console.error('css not found: ' + d.name); bad++; continue; }
