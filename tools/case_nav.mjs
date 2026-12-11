@@ -77,7 +77,7 @@ export function caseNavHtml(slug) {
 // screens, body = the list under the two rows (empty: no list and no bar, Projects page, Jakob 2026-12-11), progress = the reading line (Case articles only, Jakob 2026-12-11).
 // Opens <div class="tb-scroll">: the caller closes it after the footer.
 export function navHtml({ on, label, bar, body, progress, toggle }) {
-  const who = `<div class="cs-who"><a class="tb-home" href="/" data-tip="Home page: skills, cases and projects on one page."><img src="${LOGO}" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a><button class="tb-ic" type="button" data-act="mail" aria-label="Copy email address ${ADDR}" data-tb-tip="${ADDR}">${MAIL_ICON}</button></div>`;
+  const who = `<div class="cs-who"><a class="tb-home" href="/" data-tip="Home page"><img src="${LOGO}" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a><button class="tb-ic" type="button" data-act="mail" aria-label="Copy email address ${ADDR}" data-tb-tip="${ADDR}">${MAIL_ICON}</button></div>`;
   const row = `<nav class="cs-site" aria-label="Site">${SITE.map(([t, h]) => `<a href="${h}"${t === on ? ' class="is-on"' : ""} data-tip="${tipEsc(SITE_TIPS[t])}">${t}</a>`).join("")}</nav>`;
   return `${progress ? '<div class="pg-prog" aria-hidden="true"><span></span></div>\n  ' : ""}<aside class="cs-side" aria-label="${label}"><div class="cs-top">${who}${row}</div>${body ? `<button class="cs-toggle" type="button" aria-expanded="false" aria-label="${toggle}" title="${toggle}">${bar}<span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body">${body}</div>` : ""}</aside>
   <div class="tb-scroll">`;
@@ -127,8 +127,8 @@ body > .view-toggle { display: none !important; }
 .cs-side ol.cs-flat li a { padding: 0.2rem 0 0.2rem 0.75rem; }
 .cs-side .cs-n { font-size: 0.74rem; opacity: 0.55; margin-left: 0.35rem; }
 .cs-toggle { display: none; }
-/* sidebar tooltips: one card for every entry with data-tip, shown on hover or keyboard focus, same look as the term cards of the Case Files (Jakob, 2026-12-11) */
-.cs-tip { position: fixed; z-index: 60; left: 0; top: 0; width: max-content; max-width: 19rem; box-sizing: border-box; padding: 0.55rem 0.75rem; background: #262321; color: var(--soft, var(--fg)); border: 1px solid #3d3936; border-top: 2px solid var(--learn, #7b8ec6); border-radius: 0.5rem; box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.5); font-size: 0.88rem; font-weight: 400; line-height: 1.45; letter-spacing: 0; text-transform: none; text-align: left; text-wrap: wrap; pointer-events: none; visibility: hidden; opacity: 0; transition: opacity 0.15s ease, visibility 0s linear 0.15s; }
+/* sidebar tooltips: one plain, neutral card for every entry with data-tip, shown on hover or keyboard focus. Simpler than the term cards, no coloured edge (Jakob, 2026-12-11: "simpler halten und neutraler") */
+.cs-tip { position: fixed; z-index: 60; left: 0; top: 0; width: max-content; max-width: 17rem; box-sizing: border-box; padding: 0.35rem 0.6rem; background: #1f1d1c; color: var(--soft, var(--fg)); border: 1px solid var(--border, #3d3936); border-radius: 0.4rem; box-shadow: 0 0.25rem 0.8rem rgba(0, 0, 0, 0.35); font-size: 0.8rem; font-weight: 400; line-height: 1.4; letter-spacing: 0; text-transform: none; text-align: left; text-wrap: wrap; pointer-events: none; visibility: hidden; opacity: 0; transition: opacity 0.15s ease, visibility 0s linear 0.15s; }
 .cs-tip.show { visibility: visible; opacity: 1; transition-delay: 0s; }
 @media print { .cs-tip { display: none; } }
 .cs-body { overflow: hidden; }
@@ -194,7 +194,7 @@ export const caseNavJs = `<script>
     list.style.height = from + "px"; list.style.transition = "height 0.25s ease"; list.offsetHeight; list.style.height = to + "px";
     setTimeout(function () { list.style.height = ""; list.style.transition = ""; if (!open) side.classList.remove("is-open"); }, 260);
   });
-  // sidebar tooltips: wide screens show the card left of the sidebar, narrow ones below the entry. Hover waits 0.35 s, moving on to the next entry while a card shows switches at once.
+  // sidebar tooltips: the case list on wide screens shows the card left of the sidebar, the top row (name, site links) and narrow screens below the entry, so the card sits next to what it explains (Jakob, 2026-12-11: the home tooltip floated far left of the name). Hover waits 0.35 s, moving on to the next entry while a card shows switches at once.
   // getBoundingClientRect() gives screen pixels, style.left/top are page pixels: divide by the zoom of html (0.9).
   var tip = document.createElement("div"), tipFor = null, tipTimer = 0;
   tip.className = "cs-tip"; tip.id = "cs-tip"; tip.setAttribute("role", "tooltip"); document.body.appendChild(tip);
@@ -204,7 +204,7 @@ export const caseNavJs = `<script>
     if (tipFor && tipFor !== a) tipFor.removeAttribute("aria-describedby");
     tipFor = a; tip.textContent = a.getAttribute("data-tip"); a.setAttribute("aria-describedby", "cs-tip");
     var z = zoom(), r = a.getBoundingClientRect(), sr = side.getBoundingClientRect(), w = tip.offsetWidth * z, h = tip.offsetHeight * z, x, y;
-    if (!narrow.matches && sr.left - w - 12 > 4) { x = sr.left - w - 12; y = r.top + r.height / 2 - h / 2; }
+    if (!narrow.matches && !a.closest(".cs-top") && sr.left - w - 12 > 4) { x = sr.left - w - 12; y = r.top + r.height / 2 - h / 2; }
     else { x = Math.min(r.left, window.innerWidth - w - 8); y = r.bottom + 6; if (y + h > window.innerHeight - 4) y = r.top - h - 6; }
     y = Math.max(6, Math.min(y, window.innerHeight - h - 6)); x = Math.max(6, x);
     tip.style.left = (x / z) + "px"; tip.style.top = (y / z) + "px"; tip.classList.add("show");
