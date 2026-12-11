@@ -69,7 +69,7 @@ export function caseNavHtml(slug) {
 // screens, body = the list under the two rows (empty: no list and no bar, Projects page, Jakob 2026-12-11), progress = the reading line (Case articles only, Jakob 2026-12-11).
 // Opens <div class="tb-scroll">: the caller closes it after the footer.
 export function navHtml({ on, label, bar, body, progress, toggle }) {
-  const who = `<div class="cs-who"><a class="tb-home" href="/" title="jakobchristensen.com"><img src="/icon-192.png" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a><button class="tb-ic" type="button" data-act="mail" aria-label="Copy email address ${ADDR}" data-tb-tip="${ADDR}">${MAIL_ICON}</button></div>`;
+  const who = `<div class="cs-who"><a class="tb-home" href="/" title="jakobchristensen.com"><span class="tb-mark" aria-hidden="true">JC</span><span class="tb-name">Jakob Christensen</span></a><button class="tb-ic" type="button" data-act="mail" aria-label="Copy email address ${ADDR}" data-tb-tip="${ADDR}">${MAIL_ICON}</button></div>`;
   const row = `<nav class="cs-site" aria-label="Site">${SITE.map(([t, h]) => `<a href="${h}"${t === on ? ' class="is-on"' : ""}>${t}</a>`).join("")}</nav>`;
   return `${progress ? '<div class="pg-prog" aria-hidden="true"><span></span></div>\n  ' : ""}<aside class="cs-side" aria-label="${label}">${who}${row}${body ? `<button class="cs-toggle" type="button" aria-expanded="false" aria-label="${toggle}" title="${toggle}">${bar}<span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body">${body}</div>` : ""}</aside>
   <div class="tb-scroll">`;
@@ -97,7 +97,8 @@ body > .view-toggle { display: none !important; }
 .cs-side a[aria-current="page"], .cs-side a.is-on { color: var(--accent); }
 .cs-who { display: flex; align-items: center; gap: 0.35rem; margin: 0 0 0.6rem 0.6rem; }
 .cs-who .tb-home { display: flex; align-items: center; gap: 0.5rem; color: var(--fg); font-weight: 600; font-size: 1.05rem; letter-spacing: 0.01em; white-space: nowrap; }
-.cs-who .tb-home img { width: 1.6rem; height: 1.6rem; border-radius: 0.35rem; display: block; filter: grayscale(1); }
+.cs-who .tb-mark { display: inline-grid; place-items: center; box-sizing: border-box; min-width: 2.1rem; height: 1.75rem; padding: 0 0.4rem; border-radius: 0.4rem; background: #b9b6b2; color: #121110; font-family: "Plus Jakarta Sans", "Figtree", system-ui, sans-serif; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.02em; line-height: 1; transition: background-color 0.15s ease; } /* JC as text with room around it, grey at rest, gold on hover (Jakob, 2026-12-11) */
+.cs-who .tb-home:hover .tb-mark, .cs-who .tb-home:focus-visible .tb-mark { background: var(--accent); }
 .cs-who .tb-home:hover .tb-name { color: var(--accent); }
 .cs-who .tb-name { transition: color 0.15s ease; }
 .cs-site { display: flex; gap: 1.1rem; margin: 0 0 1.5rem 0.6rem; }
