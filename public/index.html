@@ -299,6 +299,13 @@
     .group-divider::before, .group-divider::after { content: ""; flex: 1; height: 0; border-top: 1px solid var(--border-strong); /* a border never rounds down to 0 device pixels at browser zoom, a 1px background can (Jakob, 2026-12-06: line missing at Reading) */ }
     .group-divider span { font-size: 0.66rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--accent); opacity: 0.85; }
     .group-divider + .kits, .group-divider + .group-cases .group-head, .group-divider + #g-handlers .group-head { border-top-color: transparent; }
+    /* Divider and icon colours next to the gold (Jakob, 2026-12-11): sage #8fb58c (A1 of 5 mockups) for Skill Bundles and the Toolkits icon, dove blue for the Reading divider like the Cases, old rose #cc8aa0 (A4) for the Projects divider. */
+    :root { --bundles-hue: #8fb58c; --projects-hue: #cc8aa0; }
+    .kits .group-icon { color: var(--bundles-hue); }
+    .kits-head:hover .skill-group { color: var(--bundles-hue); }
+    .group-divider:has(+ .kits) span { color: var(--bundles-hue); }
+    .group-divider:has(+ .group-cases) span { color: var(--cases-hue, #7b8ec6); }
+    .group-divider.pd span { color: var(--projects-hue); }
     .group-cases .skills h4 { white-space: normal; }
     @media (min-width: 40rem) {
       .group-cases .skill-head { grid-template-columns: minmax(0, 1fr); row-gap: 0.15rem; /* description sits on its own line under the title (Jakob, 2026-12-01) */ }
@@ -1185,7 +1192,7 @@
           <p class="skill-desc cases-intro">Case studies from my agent sessions: one problem each, and what solved it. <a class="cases-overview" href="case-files/">Overview of the Case Files</a></p>
           <ul class="skills">
             <li>
-              <a class="skill-head case-link" href="case-files/a-study-in-tokens/">
+              <a class="skill-head case-link" href="case-files/a-study-in-tokens/" data-skills="cheap-agents fresh lanes measure-ui">
                 <h4>Case #001: The Empty Wallet</h4>
                 <span class="skill-sum">5 Rules + 5 Habits to <b>reduce</b> Agent Usage</span>
               </a>
@@ -1197,25 +1204,25 @@
               </a>
             </li>
             <li>
-              <a class="skill-head case-link" href="case-files/finish-sessions-cleanly/">
+              <a class="skill-head case-link" href="case-files/finish-sessions-cleanly/" data-skills="strays am-i-done stamped tidy-worktrees lanes fresh tidy-sessions attic">
                 <h4>Case #003: The Unsigned Letter</h4>
                 <span class="skill-sum">6 Rules + 3 Habits to <b>finish</b> Agent Sessions cleanly</span>
               </a>
             </li>
             <li>
-              <a class="skill-head case-link" href="case-files/keep-many-sessions-stable/">
+              <a class="skill-head case-link" href="case-files/keep-many-sessions-stable/" data-skills="lanes tidy-worktrees am-i-done">
                 <h4>Case #004: The Overturned Chairs</h4>
                 <span class="skill-sum">7 Rules to keep parallel Agent Sessions <b>stable</b></span>
               </a>
             </li>
             <li>
-              <a class="skill-head case-link" href="case-files/the-adventure-of-the-empty-context/">
+              <a class="skill-head case-link" href="case-files/the-adventure-of-the-empty-context/" data-skills="fresh">
                 <h4>Case #005: The Overflowing Notebook</h4>
                 <span class="skill-sum">2 Rules to <b>hand off</b> to a fresh chat before the context gets long</span>
               </a>
             </li>
             <li>
-              <a class="skill-head case-link" href="case-files/choose-the-smaller-model-first/">
+              <a class="skill-head case-link" href="case-files/choose-the-smaller-model-first/" data-skills="cheap-agents">
                 <h4>Case #006: The Two Business Cards</h4>
                 <span class="skill-sum">2 Rules + 2 Habits to <b>choose between</b> the bigger and the smaller model</span>
               </a>
@@ -1227,19 +1234,19 @@
               </a>
             </li>
             <li>
-              <a class="skill-head case-link" href="case-files/run-claude-code-and-codex-side-by-side/">
+              <a class="skill-head case-link" href="case-files/run-claude-code-and-codex-side-by-side/" data-skills="lanes cheap-agents">
                 <h4>Case #008: The Three Hats</h4>
                 <span class="skill-sum">3 Rules + 4 Habits to run <b>three coding agents</b> with one in charge</span>
               </a>
             </li>
             <li>
-              <a class="skill-head case-link" href="case-files/keep-an-agent-from-stopping-too-early/">
+              <a class="skill-head case-link" href="case-files/keep-an-agent-from-stopping-too-early/" data-skills="am-i-done fresh strays">
                 <h4>Case #009: The Half-Eaten Dinner</h4>
                 <span class="skill-sum">4 Rules + 3 Habits to keep an agent from <b>stopping too early</b></span>
               </a>
             </li>
             <li>
-              <a class="skill-head case-link" href="case-files/write-corrections-down-once/">
+              <a class="skill-head case-link" href="case-files/write-corrections-down-once/" data-skills="now-and-then fresh nothing-lost">
                 <h4>Case #010: The Broken Record</h4>
                 <span class="skill-sum">7 Rules + 5 Habits to <b>stop repeating corrections</b> and keep your rules file short</span>
               </a>
@@ -1351,7 +1358,7 @@
           <h3 class="side-h" id="sh-cases">Cases</h3>
           <div class="side-cases" id="cases"><ul class="skills">
             <li>
-              <a class="skill-head case-link" href="case-files/a-study-in-tokens/">
+              <a class="skill-head case-link" href="case-files/a-study-in-tokens/" data-skills="cheap-agents fresh lanes measure-ui">
                 <h4><span class="case-no">Case #001</span> The Empty Wallet</h4>
                 <span class="skill-sum">5 Rules + 5 Habits to <b>reduce</b> Agent Usage</span>
               </a>
@@ -1363,25 +1370,25 @@
               </a>
             </li>
             <li>
-              <a class="skill-head case-link" href="case-files/finish-sessions-cleanly/">
+              <a class="skill-head case-link" href="case-files/finish-sessions-cleanly/" data-skills="strays am-i-done stamped tidy-worktrees lanes fresh tidy-sessions attic">
                 <h4><span class="case-no">Case #003</span> The Unsigned Letter</h4>
                 <span class="skill-sum">6 Rules + 3 Habits to <b>finish</b> Agent Sessions cleanly</span>
               </a>
             </li>
             <li>
-              <a class="skill-head case-link" href="case-files/keep-many-sessions-stable/">
+              <a class="skill-head case-link" href="case-files/keep-many-sessions-stable/" data-skills="lanes tidy-worktrees am-i-done">
                 <h4><span class="case-no">Case #004</span> The Overturned Chairs</h4>
                 <span class="skill-sum">7 Rules to keep parallel Agent Sessions <b>stable</b></span>
               </a>
             </li>
             <li>
-              <a class="skill-head case-link" href="case-files/the-adventure-of-the-empty-context/">
+              <a class="skill-head case-link" href="case-files/the-adventure-of-the-empty-context/" data-skills="fresh">
                 <h4><span class="case-no">Case #005</span> The Overflowing Notebook</h4>
                 <span class="skill-sum">2 Rules to <b>hand off</b> to a fresh chat before the context gets long</span>
               </a>
             </li>
             <li>
-              <a class="skill-head case-link" href="case-files/choose-the-smaller-model-first/">
+              <a class="skill-head case-link" href="case-files/choose-the-smaller-model-first/" data-skills="cheap-agents">
                 <h4><span class="case-no">Case #006</span> The Two Business Cards</h4>
                 <span class="skill-sum">2 Rules + 2 Habits to <b>choose between</b> the bigger and the smaller model</span>
               </a>
@@ -1393,19 +1400,19 @@
               </a>
             </li>
             <li>
-              <a class="skill-head case-link" href="case-files/run-claude-code-and-codex-side-by-side/">
+              <a class="skill-head case-link" href="case-files/run-claude-code-and-codex-side-by-side/" data-skills="lanes cheap-agents">
                 <h4><span class="case-no">Case #008</span> The Three Hats</h4>
                 <span class="skill-sum">3 Rules + 4 Habits to run <b>three coding agents</b> with one in charge</span>
               </a>
             </li>
             <li>
-              <a class="skill-head case-link" href="case-files/keep-an-agent-from-stopping-too-early/">
+              <a class="skill-head case-link" href="case-files/keep-an-agent-from-stopping-too-early/" data-skills="am-i-done fresh strays">
                 <h4><span class="case-no">Case #009</span> The Half-Eaten Dinner</h4>
                 <span class="skill-sum">4 Rules + 3 Habits to keep an agent from <b>stopping too early</b></span>
               </a>
             </li>
             <li>
-              <a class="skill-head case-link" href="case-files/write-corrections-down-once/">
+              <a class="skill-head case-link" href="case-files/write-corrections-down-once/" data-skills="now-and-then fresh nothing-lost">
                 <h4><span class="case-no">Case #010</span> The Broken Record</h4>
                 <span class="skill-sum">7 Rules + 5 Habits to <b>stop repeating corrections</b> and keep your rules file short</span>
               </a>
@@ -1944,7 +1951,7 @@
 </script>
 <script>
 (function () {
-  // Hover or focus on a Toolkit skill chip or stage: frame the role group heads (Handlers, Fixers ...) it belongs to and turn the role words in its panel gold.
+  // Hover or focus on a Case, or on a Toolkit skill chip or stage: frame the role group heads (Handlers, Fixers ...) it belongs to and turn the role words in its panel gold.
   var RX = /\b(Detective|Handler|Fixer|Cleaner)s?\b/g, lit = [];
   function role(w) { w = w.toLowerCase(); return w.slice(-1) === "s" ? w : w + "s"; }
   function wrap(p) {
@@ -1954,6 +1961,12 @@
   }
   function add(el, cls) { if (el) { el.classList.add(cls); lit.push([el, cls]); } }
   function clear() { lit.forEach(function (x) { x[0].classList.remove(x[1]); }); lit = []; }
+  function roleOf(skill) {
+    var name = "/" + skill;
+    var h = [].find.call(document.querySelectorAll("ul.skills h4"), function (x) { return x.textContent.trim() === name; });
+    var g = h && h.closest("details") && h.closest("details").parentElement.closest("details.group");
+    return g && g.id ? g.id.replace(/^g-/, "") : "";
+  }
   function mark(roles, panel) {
     roles.forEach(function (r) {
       add(document.querySelector("#g-" + r + " > summary .skill-group"), "role-frame");
@@ -1961,16 +1974,17 @@
     });
   }
   function onIn(e) {
-    var t = e.target.closest ? e.target.closest(".kit-member, .kit-step") : null;
+    var t = e.target.closest ? e.target.closest(".kit-member, .kit-step, .case-link[data-skills]") : null;
     clear();
     if (!t) return;
     var panel, roles = [];
-    if (t.classList.contains("kit-member")) {
+    if (t.classList.contains("case-link")) {
+      // A Case lists the skills it features (data-skills): frame the role group of each one.
+      t.dataset.skills.split(" ").forEach(function (s) { var r = roleOf(s); if (r && roles.indexOf(r) < 0) roles.push(r); });
+    } else if (t.classList.contains("kit-member")) {
       panel = t.closest(".kit-panel");
-      var name = "/" + t.dataset.skill;
-      var h = [].find.call(document.querySelectorAll("ul.skills h4"), function (x) { return x.textContent.trim() === name; });
-      var g = h && h.closest("details") && h.closest("details").parentElement.closest("details.group");
-      if (g && g.id) roles = [g.id.replace(/^g-/, "")];
+      var r0 = roleOf(t.dataset.skill);
+      if (r0) roles = [r0];
     } else {
       panel = document.getElementById("kit-" + t.dataset.kit);
       if (panel) { var c = panel.querySelector(".kit-crews"); if (c) { wrap(c); c.querySelectorAll(".role-word").forEach(function (w) { roles.push(w.dataset.role); }); } }
@@ -1980,7 +1994,7 @@
   }
   document.addEventListener("mouseover", onIn);
   document.addEventListener("focusin", onIn);
-  document.addEventListener("mouseout", function (e) { if (e.target.closest && e.target.closest(".kit-member, .kit-step")) clear(); });
+  document.addEventListener("mouseout", function (e) { if (e.target.closest && e.target.closest(".kit-member, .kit-step, .case-link[data-skills]")) clear(); });
   document.addEventListener("focusout", clear);
 })();
 </script>
