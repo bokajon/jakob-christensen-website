@@ -479,7 +479,7 @@ body > .view-toggle { display: none !important; }
     <p class="formula"><span class="label">Rule of thumb</span>Session time ≈ back-and-forths × (agent time + your reply time)<small>Commands run inside the agent time.</small></p>
     <p>The formula needs averages, not medians, because a few very long turns carry much of the time (the numbers are in the chapter on how the numbers were measured).</p>
 
-    <nav class="glance" aria-label="The agent rules and habits at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Test only what changed</a></li><li><a href="#rule-2">Long commands go to the background</a></li><li><a href="#rule-3">No go-ahead questions for routine steps</a></li><li><a href="#rule-4">Give new scripts a time limit</a></li><li><a href="#rule-5">Link node_modules into a new worktree</a></li><li><a href="#rule-6">Split parallel work by file</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Bundle decisions into one question</a></li><li><a href="#habit-2">Write a brief that needs no follow-up</a></li><li><a href="#habit-3">Batch small requests</a></li></ol></nav>
+    <nav class="glance" aria-label="The agent rules and habits at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Test only what changed</a></li><li><a href="#rule-2">Long commands go to the background</a></li><li><a href="#rule-3">No go-ahead questions for routine steps</a></li><li><a href="#rule-4">Give new scripts a time limit</a></li><li><a href="#rule-5">Link node_modules into a new worktree</a></li><li><a href="#rule-6">Split parallel work by file</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Answer decisions in one round</a></li><li><a href="#habit-2">Write a brief that needs no follow-up</a></li><li><a href="#habit-3">Send small changes together</a></li></ol></nav>
 
     <figure class="figbox">
       <p class="figt">Where the session time went</p>
@@ -545,7 +545,7 @@ body > .view-toggle { display: none !important; }
     <ol class="rules" id="habits">
       <li id="habit-1">
         <div class="what">
-          <h3 class="t">Bundle decisions into one question</h3>
+          <h3 class="t">Answer decisions in one round</h3>
           <p class="r">Have the agent put independent decisions into one question, and keep decisions apart when the answer to one changes the next.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/cold-case/">/cold-case</a> <span class="term" data-term="skill">skill</span> collects the open questions of all your sessions into one pass.</p>
         </div>
@@ -560,7 +560,7 @@ body > .view-toggle { display: none !important; }
       </li>
       <li id="habit-3">
         <div class="what">
-          <h3 class="t">Batch small requests</h3>
+          <h3 class="t">Send small changes together</h3>
           <p class="r">Collect related small requests and send them as one batch. The agent runs the related tests as it goes and the full check once, when the batch is ready to merge, not after every change.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-9">Why</button><div class="why-body" id="why-9" hidden><p>The full check runs everything, however small the change, so running it after every tiny change adds that wait every time.</p></div></div>

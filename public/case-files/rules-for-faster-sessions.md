@@ -56,7 +56,7 @@ Anthropic's best practices page says a line in this file is a request the agent 
 
 ## Habits for you (an agent cannot do these)
 
-1. **Bundle decisions into one question.** Have the agent put independent decisions into one question, and keep decisions apart when the answer to one changes the next.
+1. **Answer decisions in one round.** Have the agent put independent decisions into one question, and keep decisions apart when the answer to one changes the next.
 
    Why: My reply time was 41 % of all session time, so every question that can be avoided or bundled saves a wait.
 
@@ -66,7 +66,7 @@ Anthropic's best practices page says a line in this file is a request the agent 
 
    Why: Each follow-up question stops the agent until you have answered, so a brief that settles the open points up front saves those waits.
 
-3. **Batch small requests.** Collect related small requests and send them as one batch. The agent runs the related tests as it goes and the full check once, when the batch is ready to merge, not after every change.
+3. **Send small changes together.** Collect related small requests and send them as one batch. The agent runs the related tests as it goes and the full check once, when the batch is ready to merge, not after every change.
 
    Why: The full check runs everything, however small the change, so running it after every tiny change adds that wait every time.
 
