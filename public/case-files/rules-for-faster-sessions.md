@@ -12,7 +12,7 @@ Measured 1 October to 30 November 2026 in Claude Code.
 
 Every session is made of back-and-forths: you send a message, the agent works, and it replies.
 
-The formula: **Session time ≈ back-and-forths × (agent time + your reply time).** Commands run inside the agent time.
+Simplified formula: **Session time ≈ back-and-forths × (agent time + your reply time).** Commands run inside the agent time.
 
 The checks are the biggest block of agent time that I could name, but not most of it: calls of the full check took 14 % of the agent time (69 of 487 h), and the other test and lint calls another 7 %. A check runs the project's tests, its lint and its build. The agent often needs only the related tests, which cover the changed files. The related tests typically took 24 s, the full check 62 s.
 
