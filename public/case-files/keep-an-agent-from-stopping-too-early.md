@@ -6,7 +6,7 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured 31 October to 7 December 2026 in Claude Code, plus a stop-hook test on 11 December (10 runs, 1.37 dollars).
 
-My agents kept ending a job with work still left, and I kept typing a one-word message to get them going again. I counted how often that happened and what the agent had said just before. These 4 rules for your agents and 3 habits for you are what I would set up first. A first controlled test of the stop hook could not show an effect, because Sonnet solved every part in all 10 runs, with the hook and without it.
+**Short finding.** My agents kept ending a job with work still left, and I kept typing a one-word message to get them going again. I counted how often that happened and what the agent had said just before. These 4 rules for your agents and 3 habits for you are what I would set up first. A first controlled test of the stop hook could not show an effect, because Sonnet solved every part in all 10 runs, with the hook and without it.
 
 **Relevant skills:** [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/strays](https://jakobchristensen.com/skills/strays/)
 
@@ -14,7 +14,7 @@ An agent that stops too early costs me more than a slow one, because I find out 
 
 Rule of thumb: **An agent stops only when the job is done or the next decision is mine.** Everything else is a reason to keep working. The most common wrong stop is waiting for a result.
 
-### Why the agent stopped, the 135 times I had to wake it (31 October to 7 December)
+### Of the 104 unplanned stops among the 135 times I had to wake the agent, 43 came while it waited for a result (31 October to 7 December)
 
 - It ended its turn while waiting for a merge into the main branch, a helper or a long run: 43
 - It ended on a report that listed parts it had not built: 27

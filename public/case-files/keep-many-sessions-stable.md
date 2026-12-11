@@ -6,7 +6,7 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured 20 October to 29 November 2026 in Claude Code 2.1.309 and 2.1.330.
 
-My Claude app kept crashing whenever I ran many agent sessions side by side. The problem was not the sessions but the programs they left running. These 7 rules clean up those leftovers.
+**Short finding.** My Claude app kept crashing whenever I ran many agent sessions side by side. The problem was not the sessions but the programs they left running. After I stopped those leftovers on 13 November, Windows low-memory warnings fell from about 24 a day to about 2 a day. These 7 rules clean up those leftovers.
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/)
 

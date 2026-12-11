@@ -6,7 +6,7 @@ My setup: one person on Windows 10, with changes going straight onto the main br
 
 Measured October and November 2026 in Claude Code.
 
-My agent sessions felt slow, so I measured where the time went. The agent was working 59 % of the time and waiting for me to answer the other 41 %. These 6 rules and 3 habits shorten both.
+**Short finding.** My agent sessions felt slow, so I measured where the time went. The agent was working 59 % of the time and waiting for me to answer the other 41 %. These 6 rules and 3 habits shorten both.
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/cold-case](https://jakobchristensen.com/skills/cold-case/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/)
 
@@ -18,7 +18,7 @@ Rule of thumb: **Session time ≈ back-and-forths × (agent time + your reply ti
 
 The formula needs averages, not medians, because a few very long turns carry much of the time (numbers under How the numbers were measured).
 
-Where the session time went: the agent was working 59 % of it (487 h of 823 h) and waiting for my reply the other 41 %. This is from 2,018 of my own sessions. How this was measured is at the end of the page.
+The agent was working 59 % of the session time and waiting for my reply the other 41 %: the agent was working 59 % of it (487 h of 823 h) and waiting for my reply the other 41 %. This is from 2,018 of my own sessions. How this was measured is at the end of the page.
 
 The checks are the biggest block of agent time that I could name, but not most of it: calls of the full check took 14 % of the agent time (69 of 487 h), and the other test and lint calls another 7 %. A check runs the project's tests, its lint and its build. The agent often needs only the related tests, which cover the changed files. The related tests typically took 24 s, the full check 62 s.
 

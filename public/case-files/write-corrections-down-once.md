@@ -6,7 +6,7 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured 31 October to 7 December 2026 with Claude Sonnet 5 in Claude Code, file sizes up to 9 December 2026, plus a controlled test of the link rule and the link check on 10 December (80 runs).
 
-I gave my agents the same corrections again and again. Writing each one into my rules file made the file grow until I had trimmed it five times in eleven days, the last time by 86 percent. These 7 rules for your agents and 5 habits for you are what I would set up so that a correction is written down once, stays one short line, and the file stays short without losing a rule. On 10 December I tested two fixes for my missing-link corrections in 80 controlled runs: a one-line rule to link every file the agent names, and a check that stops a reply naming a file without a link (see Did the rule or the check work?).
+**Short finding.** I gave my agents the same corrections again and again. Writing each one into my rules file made the file grow until I had trimmed it five times in eleven days, the last time by 86 percent. These 7 rules for your agents and 5 habits for you are what I would set up so that a correction is written down once, stays one short line, and the file stays short without losing a rule. On 10 December I tested two fixes for my missing-link corrections in 80 controlled runs: a one-line rule to link every file the agent names, and a check that stops a reply naming a file without a link (see Did the rule or the check work?).
 
 **Relevant skills:** [/now-and-then](https://jakobchristensen.com/skills/now-and-then/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/nothing-lost](https://jakobchristensen.com/skills/nothing-lost/)
 
@@ -26,7 +26,7 @@ Rule of thumb: **Write a correction down the second time, as one short line.** K
 
 Counted in a local copy of the messages I typed, plus 1,548 messages that the copy had left out and that I recovered from the session logs. The link and line-break messages were read one by one, and the yes answers were found by their wording.
 
-### Replies in which the agent named a file without a link
+### Replies naming a file without a link fell from 25.6 % to 13.0 % once the rule and the check were in place
 
 - 10 to 26 November, before the rule and the check: 25.6% (1,931 of 7,557 replies)
 - 27 November to 7 December, with the rule as its own line and the check: 13.0% (845 of 6,520 replies)

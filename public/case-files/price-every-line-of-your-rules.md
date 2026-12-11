@@ -6,7 +6,7 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured 11 December 2026 with Claude Sonnet 5.5 in Claude Code, plus the logs of my own sessions up to 7 December. An earlier version of this page measured Sonnet 5 and is replaced.
 
-I never asked what my rules and hooks cost, so I ran the same five bug fixes from my game project at four start sizes, from no extra text to about 43,000 extra tokens. 79 of 80 runs were solved, and each thousand extra tokens cost about 0.55 cents per task. My hooks wrote 6.86 million characters into my sessions.
+**Short finding.** I never asked what my rules and hooks cost, so I ran the same five bug fixes from my game project at four start sizes, from no extra text to about 43,000 extra tokens. 79 of 80 runs were solved, and each thousand extra tokens cost about 0.55 cents per task. My hooks wrote 6.86 million characters into my sessions.
 
 I keep a global rules file of about 5,400 tokens and a set of hooks. Every line you always load is sent again with every request, so it costs something each time the agent works. A hook that prints text adds to that cost without appearing in any rules file.
 

@@ -1,0 +1,26 @@
+// Every case page carries the same features: the Short finding box, an evidence chip on every rule and habit (HTML and MD), the chip legend.
+// Why: Jakob, 2026-12-11: evidence chips and the short finding existed on one case only and were missing on the others.
+import fs from 'node:fs';
+import path from 'node:path';
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
+const dir = path.join(root, 'public', 'case-files');
+const bad = [];
+for (const e of fs.readdirSync(dir, { withFileTypes: true }).filter(e => e.isDirectory())) {
+  const f = path.join(dir, e.name, 'index.html'); if (!fs.existsSync(f)) continue;
+  const h = fs.readFileSync(f, 'utf8');
+  if (!/<aside class="sf-box"/.test(h)) bad.push(e.name + ': no Short finding box');
+  if (/class="tldr"/.test(h)) bad.push(e.name + ': old tldr paragraph still there');
+  const titles = h.match(/<h3 class="t">[\s\S]*?<\/h3>/g) || [];
+  const plain = titles.filter(t => !/class="ev-pill /.test(t));
+  if (plain.length) bad.push(e.name + ': ' + plain.length + ' rule titles without an evidence chip');
+  if (titles.length && !/id="ev-help"/.test(h)) bad.push(e.name + ': no chip legend');
+  const mf = path.join(dir, e.name + '.md');
+  if (fs.existsSync(mf)) {
+    const m = fs.readFileSync(mf, 'utf8');
+    if (!m.includes('**Short finding.**')) bad.push(e.name + '.md: no Short finding');
+    const n = (m.match(/\*Evidence: /g) || []).length;
+    if (n !== titles.length) bad.push(e.name + '.md: ' + n + ' evidence lines for ' + titles.length + ' rules');
+  }
+}
+if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
+console.log('case features ok');

@@ -527,6 +527,15 @@ body > .view-toggle { display: none !important; }
   @media (prefers-reduced-motion: reduce) { .view-toggle::after { transition: none; } }
 </style>
 <!--cb:head:end-->
+<style id="sf-box">
+.sf-box{margin:0 0 1.2rem;padding:.9rem 1.1rem 1rem;border:1px solid var(--border);border-left:3px solid var(--learn);border-radius:.6rem;background:var(--surface)}
+.sf-box .sf-h{margin:0 0 .4rem;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--learn)}
+.sf-box p{margin:0;font-size:1rem;line-height:1.5}
+.sf-box p + p{margin-top:.5rem}
+.sf-box .sf-ref{color:var(--muted);font-size:.92rem}
+.figbox .figt{font-size:1.05rem;line-height:1.35}
+.figbox .fig-note{margin:-.3rem 0 .7rem;font-size:.8rem;color:var(--muted)}
+</style>
 </head>
 <body>
   <!--site-nav:start--><div class="pg-prog" aria-hidden="true"><span></span></div>
@@ -538,7 +547,8 @@ body > .view-toggle { display: none !important; }
     <h1>4 Rules + 3 Habits against stopping early</h1>
     <div class="meta-row"><span class="meta-by"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · <time datetime="2026-12-11">2026-12-11</time></span><span class="meta-dot" aria-hidden="true">·</span><button class="meta-more" type="button" aria-expanded="false" aria-controls="meta-body"><span>How this was measured</span></button></div>
     <div class="meta-body" id="meta-body" hidden><p><span class="term" data-term="my-setup">One person, Windows 10</span></p><p>Measured 31 October to 7 December 2026 in Claude Code, plus a stop-hook test on 11 December (10 runs, 1.37 dollars)</p><p class="meta-link"><a href="#ch-claims" data-ch>Claims checked</a></p><p class="meta-link"><a href="#ch-measured" data-ch>How the numbers were measured</a></p><p class="meta-link"><a href="#ch-sources" data-ch>Sources</a></p></div>
-    <p class="tldr">My agents kept ending a job with work still left, and I kept typing a one-word message to get them going again. I counted how often that happened and what the agent had said just before. These 4 rules for your agents and 3 habits for you are what I would set up first. A first controlled test of the stop hook could not show an effect, because Sonnet solved every part in all 10 runs, with the hook and without it.</p>
+    <aside class="sf-box" aria-labelledby="sf-h"><p class="sf-h" id="sf-h">Short finding</p>
+    <p>My agents kept ending a job with work still left, and I kept typing a one-word message to get them going again. I counted how often that happened and what the agent had said just before. These 4 rules for your agents and 3 habits for you are what I would set up first. A first controlled test of the stop hook could not show an effect, because Sonnet solved every part in all 10 runs, with the hook and without it.</p></aside>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/am-i-done/">/am-i-done</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/strays/">/strays</a></p>
 
     <p class="lede">An agent that stops too early costs me more than a slow one, because I find out only when I look at the screen again. In about five weeks I had to wake an <span class="term" data-term="agent">agent</span> 135 times after it had really ended its turn: 84 times with a bare one-word "continue", 36 times with a short order like "done, continue" and 15 times with a longer message asking why it had stopped. Before I typed, the agent had sat finished for a median of 4.7 minutes.</p>
@@ -547,7 +557,7 @@ body > .view-toggle { display: none !important; }
     <nav class="glance" aria-label="The agent rules and habits at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Wait only for what will wake you, and check everything else yourself</a></li><li><a href="#rule-2">At the start of a job with several parts, write the parts into a checklist file and tick them off</a></li><li><a href="#rule-3">Do the routine next step instead of offering it</a></li><li><a href="#rule-4">End with the result and name what is still open and why</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Mark the stops you want</a></li><li><a href="#habit-2">Use a stop hook as a safety net, not as the cure</a></li><li><a href="#habit-3">Count your own wake-up messages once a week</a></li></ol></nav>
 
     <figure class="figbox">
-      <p class="figt">Why the agent stopped, the 135 times I had to wake it (31 October to 7 December)</p>
+      <p class="figt">Of the 104 unplanned stops among the 135 times I had to wake the agent, 43 came while it waited for a result (31 October to 7 December)</p>
       <div class="hb-row"><p class="hb-l">It ended its turn while waiting for a merge into the main branch, a <span class="term" data-term="helper-agent">helper</span> or a long run</p><div class="hb-t" style="--gs:20%" role="img" aria-label="It ended its turn while waiting for a merge into the main branch, a helper or a long run: 43"><span class="hb-bar" style="width:86%"><span style="width:100%"></span></span><b class="hb-v" style="left:86%">43</b></div></div>
       <div class="hb-row"><p class="hb-l">It ended on a report that listed parts it had not built</p><div class="hb-t" style="--gs:20%" role="img" aria-label="It ended on a report that listed parts it had not built: 27"><span class="hb-bar" style="width:54%"><span style="width:100%"></span></span><b class="hb-v" style="left:54%">27</b></div></div>
       <div class="hb-row"><p class="hb-l">It ended on a question or an offer</p><div class="hb-t" style="--gs:20%" role="img" aria-label="It ended on a question or an offer: 21"><span class="hb-bar" style="width:42%"><span style="width:100%"></span></span><b class="hb-v" style="left:42%">21</b></div></div>

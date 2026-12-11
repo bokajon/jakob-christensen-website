@@ -6,7 +6,7 @@ My setup: one person on Windows 10, working alone, with no review by anyone else
 
 Measured on 7 December 2026, over the sessions of October and November, in Claude Code, plus a controlled test on 10 December 2026 with Sonnet 5.5.
 
-Agents say "done" while work is still unmerged, unpushed or waiting: in my repositories I counted 68 branches not merged into main. These 6 rules and 3 habits are meant to make your agent finish everything before it says "done". In a controlled test on 10 December the agent committed and merged in 23 of 23 runs with the rules and in 1 of 24 without them (see Did the rules work?).
+**Short finding.** Agents say "done" while work is still unmerged, unpushed or waiting: in my repositories I counted 68 branches not merged into main. These 6 rules and 3 habits are meant to make your agent finish everything before it says "done". In a controlled test on 10 December the agent committed and merged in 23 of 23 runs with the rules and in 1 of 24 without them (see Did the rules work?).
 
 **Relevant skills:** [/strays](https://jakobchristensen.com/skills/strays/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/stamped](https://jakobchristensen.com/skills/stamped/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/lanes](https://jakobchristensen.com/skills/lanes/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/), [/attic](https://jakobchristensen.com/skills/attic/)
 

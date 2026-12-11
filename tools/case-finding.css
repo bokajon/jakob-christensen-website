@@ -1,0 +1,9 @@
+<style id="sf-box">
+.sf-box{margin:0 0 1.2rem;padding:.9rem 1.1rem 1rem;border:1px solid var(--border);border-left:3px solid var(--learn);border-radius:.6rem;background:var(--surface)}
+.sf-box .sf-h{margin:0 0 .4rem;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--learn)}
+.sf-box p{margin:0;font-size:1rem;line-height:1.5}
+.sf-box p + p{margin-top:.5rem}
+.sf-box .sf-ref{color:var(--muted);font-size:.92rem}
+.figbox .figt{font-size:1.05rem;line-height:1.35}
+.figbox .fig-note{margin:-.3rem 0 .7rem;font-size:.8rem;color:var(--muted)}
+</style>
