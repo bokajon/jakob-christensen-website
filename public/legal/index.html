@@ -29,7 +29,8 @@
     .back:hover, .back:focus-visible { color: var(--fg); text-decoration: none; }
     h1, h2 { margin: 0; color: var(--fg); font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 500; text-wrap: balance; }
     h1 { font-size: 0.95rem; letter-spacing: 0; color: var(--muted); }
-    .promise { margin: 0.9rem 0 0; color: var(--fg); font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: clamp(0.95rem, 2.6vw, 1.03rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.25; text-wrap: wrap; }
+    .short-label { margin: clamp(1.9rem, 5vw, 2.4rem) 0 0.45rem; color: var(--accent); font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
+    .promise { margin: 0; color: var(--fg); font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: clamp(0.95rem, 2.6vw, 1.03rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.25; text-wrap: wrap; }
     section { margin-top: clamp(2.25rem, 6vw, 2.75rem); }
     h2 { margin-bottom: 1rem; font-size: 1.15rem; letter-spacing: -0.015em; }
     p { margin: 0 0 0.8rem; text-wrap: wrap; }
@@ -50,6 +51,7 @@
   <main data-reader>
     <a class="back" href="/">&larr; jakobchristensen.com</a>
     <h1>Imprint &amp; Privacy</h1>
+    <h2 class="short-label">In short</h2>
     <p class="promise">This website sets no cookies, uses no tracking and serves its fonts and scripts&nbsp;itself.</p>
 
     <section aria-labelledby="imprint">
