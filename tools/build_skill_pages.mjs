@@ -232,7 +232,7 @@ ${sitePagesCss}
     <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
     ${nextSkillHtml(s)}
   </main>
-  <footer>&copy; 2026 <a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> &middot; <a href="/">jakobchristensen.com</a> &middot; <a href="/legal/">Imprint &amp; Privacy</a></footer>
+  <footer>&copy; 2026 <a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> &middot; <a href="/legal/">Imprint &amp; Privacy</a></footer>
   </div></div></div>
 ${pageText(s).some((l) => l.includes('class="term"')) ? '  <script src="/case-files/terms.js" defer></script>\n' : ""}  <script>
   (function () {
@@ -312,7 +312,7 @@ ${sitePagesCss}
   <main>
     ${main}
   </main>
-  <footer>&copy; 2026 <a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> &middot; <a href="/">jakobchristensen.com</a> &middot; <a href="/legal/">Imprint &amp; Privacy</a></footer>
+  <footer>&copy; 2026 <a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> &middot; <a href="/legal/">Imprint &amp; Privacy</a></footer>
   </div></div></div>
 <script src="/mail-copy.js" defer></script>
 ${caseNavJs}
