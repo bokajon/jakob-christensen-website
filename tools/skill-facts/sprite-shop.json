@@ -1,0 +1,18 @@
+[
+ [
+  "Reads",
+  "It reads your <code>.glb</code>, <code>.gltf</code> or <code>.fbx</code> model and, for a re-run of the pixel step, the raw passes of an earlier bake."
+ ],
+ [
+  "Writes",
+  "It writes sheets, single frames, animated WebP files, <code>atlas.json</code>, <code>palette.json</code> and <code>report.json</code> into a new folder."
+ ],
+ [
+  "Deletes",
+  "It deletes nothing. The scripts refuse to write into a folder that already has files in it."
+ ],
+ [
+  "Runs scripts",
+  "It runs <code>scripts/bake.py</code>, which starts Blender in the background and a Python pixel step."
+ ]
+]

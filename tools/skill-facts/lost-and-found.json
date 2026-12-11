@@ -1,0 +1,8 @@
+[
+["Reads","It reads the Claude Code session logs on this computer and uses only the messages you typed."],
+["Writes","It keeps a plain-text copy of those messages in a store folder, with obvious keys and passwords masked as <code>[REDACTED]</code>."],
+["Deletes","It deletes only on request. <code>forget</code> removes messages by id, session or project."],
+["Runs scripts","It runs <code>scripts/lostfound.py</code>, which uses only the Python standard library."],
+["Network","The script makes no network requests. Messages handed to a ranking subagent go to the model provider again."],
+["Asks first","It asks for consent before the first <code>collect</code>, and offers a daily schedule only after that."]
+]

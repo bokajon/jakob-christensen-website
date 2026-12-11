@@ -1,0 +1,8 @@
+[
+["Reads","It reads your single-mesh 3D model and a parts file you write."],
+["Writes","It writes new files only: the cut GLB, clips, preview images, and optional FBX and STL. The scripts refuse to overwrite an existing file."],
+["Deletes","It deletes nothing. The raw model and every earlier cut stay as they are."],
+["Runs scripts","It runs <code>scripts/chop.py</code> with Python, which starts Blender in the background with <code>--factory-startup</code>."],
+["Network","The scripts make no network requests. The optional viewer page loads three.js from a public CDN."],
+["Asks first","It stops after the parts sheet and asks whether the cuts are right before it builds the clips."]
+]

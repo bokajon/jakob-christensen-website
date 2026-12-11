@@ -1,0 +1,8 @@
+[
+["Reads","It reads <code>.claude/kiln.json</code>, your asset catalogue and the project rules the config names."],
+["Writes","It writes the sheet, the 3D files, the cut parts and a closing page into the folders from the config. It marks catalogue rows and makes one commit that stages named files only, in its own worktree."],
+["Deletes","It deletes nothing from your files and never overwrites one. It removes its own worktree only after the integration command succeeded."],
+["Runs scripts","It runs Python scripts, Blender and the Codex CLI."],
+["Network","It uploads the painted sheet to Tripo and downloads the finished model."],
+["Asks first","It asks nothing while it runs. Only on first use it asks for config values the project docs do not answer."]
+]

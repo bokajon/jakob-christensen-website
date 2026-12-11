@@ -1,0 +1,8 @@
+[
+["Reads","It reads your list files, git state of your projects and your coding sessions."],
+["Writes","It writes only its own settings file <code>.morning-paper.json</code> in your home folder, and only after you say yes."],
+["Deletes","It deletes nothing."],
+["Runs scripts","It runs <code>scripts/scan.ps1</code> with PowerShell to scan lists and git."],
+["Network","It fetches nothing from remotes. Remote state is reported as not checked."],
+["Asks first","It asks before saving settings. Crash mode sends a resume line to a session only after you choose it."]
+]

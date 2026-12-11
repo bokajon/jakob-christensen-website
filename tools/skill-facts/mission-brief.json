@@ -1,0 +1,7 @@
+[
+["Reads","It reads <code>QUEUE.md</code> and the project's instruction file."],
+["Writes","Adding a gig appends one dated line to <code>QUEUE.md</code> and commits only that file. Working the queue changes the files each gig needs, with one commit per finished line."],
+["Deletes","It removes a gig from the queue only when that gig is done. It never deletes a line that is not done."],
+["Runs scripts","It has no bundled scripts. When working the queue it runs the checks the project requires once for the whole package."],
+["Asks first","A gig that needs your taste or an irreversible step stays on the queue marked <code>needs you</code> and is not done."]
+]

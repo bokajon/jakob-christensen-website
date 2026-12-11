@@ -482,6 +482,72 @@ body > .view-toggle { display: none !important; }
   @media (prefers-reduced-motion: reduce) { .view-toggle::after { transition: none; } }
 </style>
 <!--cb:head:end-->
+<style id="mx-start-measured">
+.sh-grid{display:grid;gap:1.1rem;margin:1rem 0 2rem}
+.sh-card{padding:1.1rem 1.2rem 1.2rem;border:1px solid var(--border);border-radius:.6rem;background:var(--surface);min-width:0}
+.sh-card h3{margin:0 0 .3rem;font-size:1.15rem;line-height:1.4}
+.sh-why{margin:0 0 .8rem;color:var(--soft)}
+.sh-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .7rem;margin:.25rem 0}
+.sh-lab{flex:none;min-width:4.2rem;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--learn)}
+.sh-links a{font-family:var(--mono);font-weight:700;color:var(--accent);text-decoration:none}
+.sh-name{color:var(--muted);font-size:.875rem}
+.sh-rule{margin-top:.9rem}
+.sh-rule-bar{display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+.sh-rule pre{margin:.4rem 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8125rem;border-left:2px solid var(--learn)}
+.sh-copy{min-height:2rem}
+.sh-five a{color:var(--accent)}
+@media (max-width:40rem){.sh-lab{min-width:0;flex-basis:100%}.sh-card{padding:1rem}}
+
+
+.bm-table{width:100%;border-collapse:collapse;margin:1.5rem 0 0;font-size:.9rem;line-height:1.5}
+.bm-table th,.bm-table td{padding:.9rem .8rem .9rem 0;border-top:1px solid var(--border);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.bm-table thead th{border-top:0;padding-bottom:.5rem;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--learn)}
+.bm-table tbody th{font-weight:400}
+.bm-table td{color:var(--soft)}
+.bm-case{width:9rem}.bm-n{display:block;font-family:var(--mono);font-weight:700;color:var(--fg)}.bm-name{display:block;color:var(--muted);font-size:.8125rem}
+.bm-table td:nth-child(2){width:15%}.bm-table td:nth-child(3){width:21%}
+.bm-link{white-space:nowrap}.bm-link a{color:var(--accent);text-decoration:none;font-weight:600}
+@media (max-width:60rem){
+  .bm-table,.bm-table tbody,.bm-table tr,.bm-table th,.bm-table td{display:block;width:auto}
+  .bm-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .bm-table tr{margin:0 0 1rem;padding:.9rem 1rem 1rem;border:1px solid var(--border);border-radius:.6rem;background:var(--surface)}
+  .bm-table th,.bm-table td{padding:0;border:0}
+  .bm-table tbody th{margin-bottom:.6rem}
+  .bm-table td{margin-top:.55rem}
+  .bm-table td[data-label]::before{content:attr(data-label);display:block;font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--learn)}
+  .bm-case,.bm-table td:nth-child(2),.bm-table td:nth-child(3){width:auto}
+  .bm-link{white-space:normal}
+  .bm-table td.bm-link::before{content:none}
+}
+`,
+};
+
+.sm-wrap{display:grid;gap:1.6rem;margin:2.2rem 0}
+.sm-panel{border:1px solid var(--border-strong);border-radius:12px;padding:1.1rem 1.3rem;background:rgba(255,255,255,.02)}
+.sm-panel h2{margin:0 0 .3rem;font-size:1.4rem}
+.sm-sub{margin:0 0 .9rem;color:var(--muted)}
+.sm-scroll{overflow:auto;max-height:24rem;border:1px solid var(--border);border-radius:8px}
+.sm-tab{border-collapse:collapse;width:100%;font-size:.9rem}
+.sm-tab th,.sm-tab td{padding:.35rem .6rem;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
+.sm-tab thead th{position:sticky;top:0;background:#1c1a19;color:var(--muted);font-weight:600;z-index:1}
+.sm-tab tbody th a{color:var(--accent);text-decoration:none;font-weight:500}
+.sm-yes{color:var(--fg)}
+.sm-nt{color:var(--muted);opacity:.7}
+.sm-no{color:var(--fg);font-weight:600}
+.sm-note{margin:.7rem 0 0;font-size:.85rem;color:var(--muted)}
+.sm-rule{border-top:1px solid var(--border);padding:1rem 0 .2rem;display:grid;grid-template-columns:2.2rem minmax(0,1fr);column-gap:.8rem}
+.sm-rule::before{content:"01";font-weight:700;color:var(--accent);line-height:1.5rem}
+.sm-rule h3{margin:0 0 .4rem;font-size:1.1rem}
+.sm-rule p{margin:0;color:var(--soft)}
+.sm-team{grid-column:2;margin:.8rem 0 .8rem;padding:.6rem .9rem;border-radius:8px;border:1px solid var(--learn);background:rgba(123,142,198,.1);font-size:.95rem}
+.sm-team b{color:var(--learn);text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;margin-right:.5rem}
+.sm-ph{display:inline-block;border:1px dashed var(--learn);color:var(--learn);border-radius:6px;padding:0 .4rem;font-size:.8em}
+.sm-newhead{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.sm-rss{flex:none;display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--border-strong);border-radius:999px;padding:.25rem .8rem;font-size:.8rem;color:var(--muted);text-decoration:none}
+.sm-rss:hover,.sm-rss:focus-visible{color:var(--accent);border-color:var(--accent);background:rgba(218,174,70,.1)}
+.sm-new{list-style:none;margin:0;padding:0}
+.sm-new li{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.8rem;padding:.5rem 0;border-top:1px solid var(--border)}
+.sm-new time{color:var(--learn);font-variant-numeric:tabular-nums}</style>
 </head>
 <body>
   <!--site-nav:start--><div class="pg-prog" aria-hidden="true"><span></span></div>
@@ -496,6 +562,69 @@ body > .view-toggle { display: none !important; }
     <p class="lede">Rules for coding agents are easy to write and hard to check. So I measured which of my own rules and habits for Claude Code and Codex actually help, and turned what I found into ten cases you can learn from and copy.</p>
     <p>Each case ends in rules you can paste into your <span class="term" data-term="rules-file">rules file</span>, and some also end in habits for you. Under every rule a Why line says what I counted or why I think it works, so you can judge whether it fits your setup. Each case also has a chapter, How the numbers were measured, that shows how I counted. In <a href="/case-files/the-adventure-of-the-empty-context/">Case #005</a>, for example, two small models sorted 6,284 of my messages into corrections and everything else.</p>
 
+    <h2>Start here</h2>
+    <p class="h2sub">Pick the problem that sounds like yours. Each one leads to the case that measured it, a skill that does the work for you, and a rule you can paste into your rules file.</p>
+    <div class="sh-grid">
+      <article class="sh-card" id="sh-stops-early">
+        <h3>My agent stops too early</h3>
+        <p class="sh-why">It ends a job with work still left, and I have to type &quot;continue&quot; to get it going again.</p>
+        <p class="sh-links"><span class="sh-lab">Case</span><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a><span class="sh-name">The Half-Eaten Dinner</span></p>
+        <p class="sh-links"><span class="sh-lab">Skill</span><a href="/skills/am-i-done/">/am-i-done</a><span class="sh-name">Checks whether the whole task is finished before you close the chat</span></p>
+        <div class="sh-rule">
+          <div class="sh-rule-bar"><span class="sh-lab">Rule for your agent</span><button type="button" class="btn quiet sh-copy" data-target="sh-rule-stops-early">Copy</button></div>
+          <pre><code id="sh-rule-stops-early">Wait only for what will wake you, and check everything else yourself. You may end your turn to wait for something that reports back and wakes you, such as a background command, a timer or a helper agent. If nothing will report back, for example a run in another window or a file that nobody announces, check it yourself with short checks until the result is there. Report only after you have read the result.</code></pre>
+        </div>
+      </article>
+      <article class="sh-card" id="sh-usage-limit">
+        <h3>My usage limit runs out</h3>
+        <p class="sh-why">Every helper agent has its own context and costs on every request it makes.</p>
+        <p class="sh-links"><span class="sh-lab">Case</span><a href="/case-files/a-study-in-tokens/">Case #001</a><span class="sh-name">The Empty Wallet</span></p>
+        <p class="sh-links"><span class="sh-lab">Skill</span><a href="/skills/cheap-agents/">/cheap-agents</a><span class="sh-name">Decides if a helper agent is worth it, and which model is good enough</span></p>
+        <div class="sh-rule">
+          <div class="sh-rule-bar"><span class="sh-lab">Rule for your agent</span><button type="button" class="btn quiet sh-copy" data-target="sh-rule-usage-limit">Copy</button></div>
+          <pre><code id="sh-rule-usage-limit">When you start a helper agent, set its model explicitly and use the cheapest model that can do the job, escalating only when it cannot.</code></pre>
+        </div>
+      </article>
+      <article class="sh-card" id="sh-corrections">
+        <h3>I repeat the same corrections</h3>
+        <p class="sh-why">A correction I gave last week is gone in the next session, so I give it again.</p>
+        <p class="sh-links"><span class="sh-lab">Case</span><a href="/case-files/write-corrections-down-once/">Case #010</a><span class="sh-name">The Broken Record</span></p>
+        <p class="sh-links"><span class="sh-lab">Skill</span><a href="/skills/now-and-then/">/now-and-then</a><span class="sh-name">Remembers decisions and open points, so every session knows them</span></p>
+        <div class="sh-rule">
+          <div class="sh-rule-bar"><span class="sh-lab">Rule for your agent</span><button type="button" class="btn quiet sh-copy" data-target="sh-rule-corrections">Copy</button></div>
+          <pre><code id="sh-rule-corrections">When your human gives you the same correction a second time, write it into the rules file in that turn. Write it as one short line that says what you do and when.</code></pre>
+        </div>
+      </article>
+      <article class="sh-card" id="sh-parallel">
+        <h3>Parallel sessions overwrite each other</h3>
+        <p class="sh-why">Two sessions working in the same folder can overwrite each other's changes.</p>
+        <p class="sh-links"><span class="sh-lab">Case</span><a href="/case-files/a-study-in-tokens/">Case #001</a><span class="sh-name">The Empty Wallet</span></p>
+        <p class="sh-links"><span class="sh-lab">Skill</span><a href="/skills/lanes/">/lanes</a><span class="sh-name">Keeps agent sessions from overwriting each other's work in one repo</span></p>
+        <div class="sh-rule">
+          <div class="sh-rule-bar"><span class="sh-lab">Rule for your agent</span><button type="button" class="btn quiet sh-copy" data-target="sh-rule-parallel">Copy</button></div>
+          <pre><code id="sh-rule-parallel">If you run several sessions on one repository at the same time, give each its own worktree and branch, and merge one branch at a time into the main branch.</code></pre>
+        </div>
+      </article>
+      <article class="sh-card" id="sh-finished">
+        <h3>I never know when a session is really finished</h3>
+        <p class="sh-why">The agent says &quot;done&quot; while work is still unmerged, unpushed or waiting.</p>
+        <p class="sh-links"><span class="sh-lab">Case</span><a href="/case-files/finish-sessions-cleanly/">Case #003</a><span class="sh-name">The Unsigned Letter</span></p>
+        <p class="sh-links"><span class="sh-lab">Skill</span><a href="/skills/stamped/">/stamped</a><span class="sh-name">Puts a ✓ check mark on finished sessions in Claude Code Desktop</span></p>
+        <div class="sh-rule">
+          <div class="sh-rule-bar"><span class="sh-lab">Rule for your agent</span><button type="button" class="btn quiet sh-copy" data-target="sh-rule-finished">Copy</button></div>
+          <pre><code id="sh-rule-finished">Never report &quot;done&quot; while something is open. Before you report completion, check your task's required checks, open questions, uncommitted changes and unfinished background jobs, and do not change unrelated work to satisfy this.</code></pre>
+        </div>
+      </article>
+    </div>
+    <h2>5 skills for almost everyone</h2>
+    <p class="h2sub">If none of the problems above fits, these five help in most setups.</p>
+    <ul class="all sh-five">
+        <li><a href="/skills/fresh/">/fresh</a><span class="cs">This skill moves your work to a fresh agent session at a natural break, such as after a long conversation, a long pause, a change of topic or a finished task.</span></li>
+        <li><a href="/skills/lie-detector/">/lie-detector</a><span class="cs">This skill has the agent measure every claim about speed, size, share, ranking or unused code in your software, and mark what it could not measure as &quot;not checked&quot;.</span></li>
+        <li><a href="/skills/am-i-done/">/am-i-done</a><span class="cs">This skill goes through everything the chat set in motion and lists what is still open: requests you made that were never done, sessions that still run or wait for you, and work that is uncommitted, merged into the main branch or deployed.</span></li>
+        <li><a href="/skills/now-and-then/">/now-and-then</a><span class="cs">This skill writes down what you decide about a project in a dated log (DECISIONS.md) and keeps the current state and the open points in a short second file (STATE.md).</span></li>
+        <li><a href="/skills/cheap-agents/">/cheap-agents</a><span class="cs">This skill makes the agent decide first whether a helper is worth it at all, and then pick the cheapest model that still does the job well.</span></li>
+    </ul>
     <h2>The cases</h2>
     <ul class="all">
       <li><a href="/case-files/a-study-in-tokens/">Case #001: The Empty Wallet</a><span class="cs">5 Rules + 5 Habits to reduce Agent Usage</span></li>
@@ -577,6 +706,85 @@ body > .view-toggle { display: none !important; }
       </li>
     </ul>
 
+    <h2>What I believed vs. what I measured</h2>
+    <p class="h2sub">Before each case I held a belief about how coding agents behave. Here it stands next to what I measured, one row per case. Each result is quoted in short from its case, where the counting is explained.</p>
+    <table class="bm-table">
+      <thead>
+        <tr><th scope="col">Case</th><th scope="col">Belief</th><th scope="col">Test</th><th scope="col">Result</th><th scope="col">Link</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row" class="bm-case"><span class="bm-n">Case #001</span><span class="bm-name">The Empty Wallet</span></th>
+          <td data-label="Belief">My rules for the agent lower my usage.</td>
+          <td data-label="Test">I compared the weeks before and after I added them, and ran a controlled test of the rules.</td>
+          <td data-label="Result">Only the rule on running long commands in the background moved the way it should, and only with my throwaway test folders left out. The controlled test found no difference in cost or in solved tasks.</td>
+          <td data-label="Link" class="bm-link"><a href="/case-files/a-study-in-tokens/">Case #001</a></td>
+        </tr>
+        <tr>
+          <th scope="row" class="bm-case"><span class="bm-n">Case #002</span><span class="bm-name">The Stopwatch</span></th>
+          <td data-label="Belief">My agent sessions feel slow.</td>
+          <td data-label="Test">I measured where the time of my sessions went in October and November.</td>
+          <td data-label="Result">The agent was working 59 % of the time and waiting for my answer the other 41 %.</td>
+          <td data-label="Link" class="bm-link"><a href="/case-files/rules-for-faster-sessions/">Case #002</a></td>
+        </tr>
+        <tr>
+          <th scope="row" class="bm-case"><span class="bm-n">Case #003</span><span class="bm-name">The Unsigned Letter</span></th>
+          <td data-label="Belief">When an agent says &quot;done&quot;, its work is merged.</td>
+          <td data-label="Test">I counted the branches in my repositories that were not merged into main, and ran a controlled test with and without the rules.</td>
+          <td data-label="Result">68 branches were not merged. In the test the agent committed and merged in 23 of 23 runs with the rules and in 1 of 24 without them.</td>
+          <td data-label="Link" class="bm-link"><a href="/case-files/finish-sessions-cleanly/">Case #003</a></td>
+        </tr>
+        <tr>
+          <th scope="row" class="bm-case"><span class="bm-n">Case #004</span><span class="bm-name">The Overturned Chairs</span></th>
+          <td data-label="Belief">Running many sessions side by side crashes my Claude app.</td>
+          <td data-label="Test">I counted the Windows low-memory warnings before and after I cleaned up leftover programs, and compared the crashes with the warnings.</td>
+          <td data-label="Result">About 24 warnings a day before the cleanup and about 2 a day after it. 19 of 20 crash or hang events lay within 30 minutes of a warning, which is a match in time and no proof of cause.</td>
+          <td data-label="Link" class="bm-link"><a href="/case-files/keep-many-sessions-stable/">Case #004</a></td>
+        </tr>
+        <tr>
+          <th scope="row" class="bm-case"><span class="bm-n">Case #005</span><span class="bm-name">The Overflowing Notebook</span></th>
+          <td data-label="Belief">The agent gets worse as the context grows.</td>
+          <td data-label="Test">I sorted my own messages by the context size at that moment and counted corrections.</td>
+          <td data-label="Result">In real sessions the share of my messages that corrected the agent rose from 14.0 % below 110k tokens of context to 18.3 % above 150k tokens, then stayed flat.</td>
+          <td data-label="Link" class="bm-link"><a href="/case-files/the-adventure-of-the-empty-context/">Case #005</a></td>
+        </tr>
+        <tr>
+          <th scope="row" class="bm-case"><span class="bm-n">Case #006</span><span class="bm-name">The Two Business Cards</span></th>
+          <td data-label="Belief">The bigger model saves tokens because it needs fewer attempts.</td>
+          <td data-label="Test">I ran 22 real coding jobs on four setups, 240 runs first and 80 more on larger jobs.</td>
+          <td data-label="Result">Opus wrote more output per run than Sonnet (median 11,316 against 8,222 tokens) and sent more requests (median 17 against 11).</td>
+          <td data-label="Link" class="bm-link"><a href="/case-files/choose-the-smaller-model-first/">Case #006</a></td>
+        </tr>
+        <tr>
+          <th scope="row" class="bm-case"><span class="bm-n">Case #007</span><span class="bm-name">The Itemised Receipt</span></th>
+          <td data-label="Belief">Rules that the cache holds cost nothing.</td>
+          <td data-label="Test">I read the price list and ran five bug fixes at four start sizes, from no extra text to about 43,000 extra tokens.</td>
+          <td data-label="Result">They cost something. A cache read costs a twentieth of the input price on Sonnet 5.5, and each thousand extra tokens cost about 0.55 cents per task.</td>
+          <td data-label="Link" class="bm-link"><a href="/case-files/price-every-line-of-your-rules/">Case #007</a></td>
+        </tr>
+        <tr>
+          <th scope="row" class="bm-case"><span class="bm-n">Case #008</span><span class="bm-name">The Three Hats</span></th>
+          <td data-label="Belief">Claude Code does not read AGENTS.md.</td>
+          <td data-label="Test">I read the documentation of the agents on 9 December 2026.</td>
+          <td data-label="Result">Wrong, with a condition. From version 2.1.277 Claude Code reads AGENTS.md, but only when there is no CLAUDE.md.</td>
+          <td data-label="Link" class="bm-link"><a href="/case-files/run-claude-code-and-codex-side-by-side/">Case #008</a></td>
+        </tr>
+        <tr>
+          <th scope="row" class="bm-case"><span class="bm-n">Case #009</span><span class="bm-name">The Half-Eaten Dinner</span></th>
+          <td data-label="Belief">A hook that blocks the end of a turn fixes early stopping.</td>
+          <td data-label="Test">I read the log of my stop hook for a week and ran a controlled test of 10 runs.</td>
+          <td data-label="Result">The hook blocked a stop 331 times. In only 43 of the 175 cases where the agent kept working were the open items gone at its next stop. In the test every run solved every part, so it could not show an effect.</td>
+          <td data-label="Link" class="bm-link"><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a></td>
+        </tr>
+        <tr>
+          <th scope="row" class="bm-case"><span class="bm-n">Case #010</span><span class="bm-name">The Broken Record</span></th>
+          <td data-label="Belief">A rule in the rules file is enough to stop a repeated correction.</td>
+          <td data-label="Test">I ran a controlled test of 80 runs with a link rule, a link check, both, and neither.</td>
+          <td data-label="Result">The rule helps with the first reply but is not enough. In the last reply 9 of 20 runs were fully linked with the rule alone, 12 with the check alone and 15 with both.</td>
+          <td data-label="Link" class="bm-link"><a href="/case-files/write-corrections-down-once/">Case #010</a></td>
+        </tr>
+      </tbody>
+    </table>
     <h2>Check your own sessions</h2>
     <p class="h2sub">Four cases come with the script that produced their numbers. Run one on your own computer and you get the same numbers for your own work with Claude Code, so you can see whether that case's problem shows up for you too. Each script only reads your session logs or git repositories and changes nothing. The case page has the command to copy.</p>
     <ul class="all">
@@ -585,6 +793,106 @@ body > .view-toggle { display: none !important; }
       <li><a href="/case-files/finish-sessions-cleanly/#run-on-your-logs">Case #003</a><span class="cs">What did your agents leave behind? Extra worktrees, branches that were never merged and commits that were never pushed.</span></li>
       <li><a href="/case-files/write-corrections-down-once/#run-on-your-logs">Case #010</a><span class="cs">How often did an agent change your rules file, and on which days?</span></li>
     </ul>
+    <div class="sm-wrap">
+<section class="sm-panel" id="compat"><h2>Where the skills run</h2>
+<p class="sm-sub">What each skill page says about the agent and the system. Anything the page does not say is shown as not tested.</p>
+<div class="sm-scroll"><table class="sm-tab"><thead><tr><th>Skill</th><th>Claude Code CLI</th><th>Claude Code Desktop</th><th>Codex</th><th>Windows</th><th>macOS</th><th>Linux</th></tr></thead><tbody>
+<tr><th scope="row"><a href="/skills/mission-brief/">/mission-brief</a></th>
+<td><span class="sm-yes">marked yes</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">marked yes</span></td>
+<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
+<tr><th scope="row"><a href="/skills/cheap-agents/">/cheap-agents</a></th>
+<td><span class="sm-yes">marked yes</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">marked yes</span></td>
+<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
+<tr><th scope="row"><a href="/skills/lanes/">/lanes</a></th>
+<td><span class="sm-yes">marked yes</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">marked yes</span></td>
+<td><span class="sm-yes">needs Windows</span></td><td><span class="sm-no">no</span></td><td><span class="sm-no">no</span></td></tr>
+<tr><th scope="row"><a href="/skills/fresh/">/fresh</a></th>
+<td><span class="sm-yes">marked yes</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">marked yes</span></td>
+<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
+<tr><th scope="row"><a href="/skills/now-and-then/">/now-and-then</a></th>
+<td><span class="sm-yes">marked yes</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">marked yes</span></td>
+<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
+<tr><th scope="row"><a href="/skills/touch-grass/">/touch-grass</a></th>
+<td><span class="sm-yes">marked yes</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">marked yes</span></td>
+<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
+<tr><th scope="row"><a href="/skills/cold-case/">/cold-case</a></th>
+<td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">marked yes</span></td><td><span class="sm-nt">not tested</span></td>
+<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
+<tr><th scope="row"><a href="/skills/chop-shop/">/chop-shop</a></th>
+<td><span class="sm-yes">marked yes</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">marked yes</span></td>
+<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
+<tr><th scope="row"><a href="/skills/sprite-shop/">/sprite-shop</a></th>
+<td><span class="sm-yes">marked yes</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">marked yes</span></td>
+<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
+<tr><th scope="row"><a href="/skills/kiln/">/kiln</a></th>
+<td><span class="sm-yes">marked yes</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">marked yes</span></td>
+<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
+<tr><th scope="row"><a href="/skills/workaround/">/workaround</a></th>
+<td><span class="sm-yes">marked yes</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">marked yes</span></td>
+<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
+<tr><th scope="row"><a href="/skills/reroll/">/reroll</a></th>
+<td><span class="sm-yes">marked yes</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">marked yes</span></td>
+<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
+<tr><th scope="row"><a href="/skills/cleanup-crew/">/cleanup-crew</a></th>
+<td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">marked yes</span></td><td><span class="sm-nt">not tested</span></td>
+<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
+<tr><th scope="row"><a href="/skills/strays/">/strays</a></th>
+<td><span class="sm-yes">marked yes</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">marked yes</span></td>
+<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
+<tr><th scope="row"><a href="/skills/tidy-sessions/">/tidy-sessions</a></th>
+<td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">marked yes</span></td><td><span class="sm-nt">not tested</span></td>
+<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
+<tr><th scope="row"><a href="/skills/tidy-worktrees/">/tidy-worktrees</a></th>
+<td><span class="sm-yes">marked yes</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">marked yes</span></td>
+<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
+<tr><th scope="row"><a href="/skills/stamped/">/stamped</a></th>
+<td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">marked yes</span></td><td><span class="sm-nt">not tested</span></td>
+<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
+<tr><th scope="row"><a href="/skills/attic/">/attic</a></th>
+<td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">marked yes</span></td><td><span class="sm-nt">not tested</span></td>
+<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
+<tr><th scope="row"><a href="/skills/morning-paper/">/morning-paper</a></th>
+<td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">marked yes</span></td><td><span class="sm-nt">not tested</span></td>
+<td><span class="sm-yes">needs Windows</span></td><td><span class="sm-no">no</span></td><td><span class="sm-no">no</span></td></tr>
+<tr><th scope="row"><a href="/skills/lost-and-found/">/lost-and-found</a></th>
+<td><span class="sm-yes">marked yes</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td>
+<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
+<tr><th scope="row"><a href="/skills/fingerprints/">/fingerprints</a></th>
+<td><span class="sm-yes">marked yes</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">marked yes</span></td>
+<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
+<tr><th scope="row"><a href="/skills/nothing-lost/">/nothing-lost</a></th>
+<td><span class="sm-yes">marked yes</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">marked yes</span></td>
+<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
+<tr><th scope="row"><a href="/skills/lie-detector/">/lie-detector</a></th>
+<td><span class="sm-yes">marked yes</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">marked yes</span></td>
+<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
+<tr><th scope="row"><a href="/skills/blindfold/">/blindfold</a></th>
+<td><span class="sm-yes">marked yes</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">marked yes</span></td>
+<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
+<tr><th scope="row"><a href="/skills/measure-ui/">/measure-ui</a></th>
+<td><span class="sm-yes">marked yes</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">marked yes</span></td>
+<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
+<tr><th scope="row"><a href="/skills/media-review/">/media-review</a></th>
+<td><span class="sm-yes">marked yes</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">marked yes</span></td>
+<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
+<tr><th scope="row"><a href="/skills/am-i-done/">/am-i-done</a></th>
+<td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">marked yes</span></td><td><span class="sm-nt">not tested</span></td>
+<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
+</tbody></table></div>
+<p class="sm-note">Marked yes means the Skills page tags the skill for that agent. I use Windows 10 myself, so that is the only system I tested. A skill tagged for any coding agent counts for Claude Code and Codex, one tagged for Claude Code Desktop was not tested in the CLI or in Codex.</p></section>
+
+
+<section class="sm-panel" id="new-since"><div class="sm-newhead"><div><h2>New since</h2><p class="sm-sub">Changes you can see on this site.</p></div>
+</div>
+<ul class="sm-new">
+<li><time datetime="2026-12-11">2026-12-11</time><span>Case #005 now has a controlled test: the same four tasks with a fresh and with a full context, 72 runs on Sonnet 5.5.</span></li>
+<li><time datetime="2026-12-11">2026-12-11</time><span>The Case Files list starts with five common problems, each with the case that measured it, a skill and a rule to paste.</span></li>
+<li><time datetime="2026-12-11">2026-12-11</time><span>Every skill page has a fact sheet that says what the skill reads, writes and deletes.</span></li>
+<li><time datetime="2026-12-11">2026-12-11</time><span>Case #006 opens with a short finding box, and its chart titles state the result.</span></li>
+<li><time datetime="2026-12-11">2026-12-11</time><span>Skill pages got process diagrams, for example for /mission-brief, /morning-paper, /reroll, /workaround, /stamped, /sweep and /sprite-shop.</span></li>
+</ul></section>
+
+</div>
     <p class="changelog"><span>Updated: 2026-12-11</span></p>
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">
@@ -987,5 +1295,8 @@ body > .view-toggle { display: none !important; }
   });
 })();
 </script><!--cb:js:end-->
+<script>
+(function(){document.querySelectorAll('.sh-copy').forEach(function(b){b.addEventListener('click',function(){var el=document.getElementById(b.getAttribute('data-target'));if(!el)return;var t=el.textContent;function done(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1600);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){});}else{var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done();}catch(e){}s.removeAllRanges();}});});})();
+</script>
 </body>
 </html>

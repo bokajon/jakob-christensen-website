@@ -1,0 +1,8 @@
+[
+["Reads","It reads the running app, files and folder sizes, and the machine load before and after a measurement."],
+["Writes","It leaves no helper file in the repository. A command it repeats must not write outside a scratch folder."],
+["Deletes","It deletes nothing. It stops only processes it started itself, by their process id."],
+["Runs scripts","It has no bundled scripts. It runs measurement commands such as timing loops and load readings."],
+["Network","It never load-tests or repeats a command that calls a shared, remote or paid service."],
+["Asks first","It asks only when a series would take over 10 minutes and the user is present."]
+]

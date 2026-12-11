@@ -75,6 +75,13 @@
 .lb button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @keyframes lb-in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.lb{animation:none}}
+.fact-sheet{margin:1.4rem 0 1.6rem;border:1px solid var(--border);border-radius:.6rem;background:var(--surface);padding:.9rem 1.1rem 1rem}
+.fact-sheet h2{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fact-list{display:grid;grid-template-columns:minmax(7.5rem,10rem) minmax(0,1fr);gap:.45rem 1rem;margin:0;font-size:.92rem;line-height:1.45}
+.fact-list dt{color:#78736e;font-weight:600}
+.fact-list dd{margin:0;color:var(--fg)}
+.fact-list dd code{font-size:.85em}
+@media (max-width:30rem){.fact-list{grid-template-columns:1fr;gap:.1rem}.fact-list dd{margin-bottom:.5rem}}
 
     :root { --soft: #d3cfca; --learn: #7b8ec6; --hover: rgba(255, 255, 255, 0.045); } /* term tooltips (terms.js, shared with the Case Files), --hover for the sidebar */
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
@@ -422,16 +429,24 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <li><a href="/case-files/choose-the-smaller-model-first/">Case #006: The Two Business Cards</a></li>
       <li><a href="/case-files/run-claude-code-and-codex-side-by-side/">Case #008: The Three Hats</a></li>
     </ul></div>
-    <p>Agents can hand part of a job to a helper, a subagent that takes over that part and reports back. Each helper costs extra <span class="term" data-term="token">tokens</span>, and someone has to check whether its report is true, so a helper is only worth it when it saves more than it costs.</p>
-    <p><strong>This skill makes the agent decide first whether a helper is worth it at all, and then pick the cheapest model that still does the job well.</strong></p>
-    <figure class="shot"><img src="/skills/cheap-agents/workflow_r2_v3.png" width="2172" height="724" alt="Diagram of the cheap-agents flow: decide whether delegating is worth it, otherwise do it yourself. If so, pick role and model and ask whether the user's yes is needed because of a strong role, more than two helpers or no request for helpers. Ask and wait: a yes goes on to the brief, a no uses the middle role or does it yourself. Write the brief, start the helper, then if no report comes back or it failed check the real files first, read the files and the diff if edited, run the final command if there is one and report to the user." loading="lazy"><figcaption>The skill hands work to a helper only when that is cheaper or faster than doing it yourself, on the cheapest <span class="term" data-term="model">model</span> that can do it, and it asks first before it uses a helper on the strongest model, more than two helpers or any helper you did not ask for. What a helper reports counts as a claim until the real files have been checked. The picture leaves out the stop when the tool offers no helpers, the check whether another helper already works on the task, stating the count and cost, multi-stage jobs, the check whether a helper's branch started from an outdated base and what happens when the files contradict the report.</figcaption></figure>
-    <p>Before it starts a helper you did not ask for, more than two helpers, or a helper on the strongest model, the agent waits for your yes. It first tells you how many helpers it wants, which models they will use and a rough cost class (small, medium or large). When a helper reports back, the agent checks the report against the real files before relying on it.</p>
-    <p>Start it with <code>/cheap-agents</code>, or simply ask your agent to use helpers.</p>
     <p class="dl" id="download">
       <a class="btn" href="/agent-skills/cheap-agents/SKILL.md" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download SKILL.md</a>
       <a href="/agent-skills/cheap-agents/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/cheap-agents/skills/cheap-agents">GitHub Source</a>
     </p>
+    <p>Agents can hand part of a job to a helper, a subagent that takes over that part and reports back. Each helper costs extra <span class="term" data-term="token">tokens</span>, and someone has to check whether its report is true, so a helper is only worth it when it saves more than it costs.</p>
+    <p><strong>This skill makes the agent decide first whether a helper is worth it at all, and then pick the cheapest model that still does the job well.</strong></p>
+    <figure class="shot"><img src="/skills/cheap-agents/workflow_r2_v3.png" width="2172" height="724" alt="Diagram of the cheap-agents flow: decide whether delegating is worth it, otherwise do it yourself. If so, pick role and model and ask whether the user's yes is needed because of a strong role, more than two helpers or no request for helpers. Ask and wait: a yes goes on to the brief, a no uses the middle role or does it yourself. Write the brief, start the helper, then if no report comes back or it failed check the real files first, read the files and the diff if edited, run the final command if there is one and report to the user." loading="lazy"><figcaption>The skill hands work to a helper only when that is cheaper or faster than doing it yourself, on the cheapest <span class="term" data-term="model">model</span> that can do it, and it asks first before it uses a helper on the strongest model, more than two helpers or any helper you did not ask for. What a helper reports counts as a claim until the real files have been checked. The picture leaves out the stop when the tool offers no helpers, the check whether another helper already works on the task, stating the count and cost, multi-stage jobs, the check whether a helper's branch started from an outdated base and what happens when the files contradict the report.</figcaption></figure>
+    <p>Before it starts a helper you did not ask for, more than two helpers, or a helper on the strongest model, the agent waits for your yes. It first tells you how many helpers it wants, which models they will use and a rough cost class (small, medium or large). When a helper reports back, the agent checks the report against the real files before relying on it.</p>
+    <p>Start it with <code>/cheap-agents</code>, or simply ask your agent to use helpers.</p>
+    <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
+    <dl class="fact-list">
+      <dt>Reads</dt><dd>It reads the project, <code>git worktree list</code> and <code>git status</code> to see whether a helper already owns the task, and it reads the real files behind every helper report.</dd>
+      <dt>Writes</dt><dd>It writes the brief for each helper. Helpers may change only the files that brief names.</dd>
+      <dt>Deletes</dt><dd>It deletes nothing itself. It never lets a helper delete, commit, push or deploy unless you approved that in the conversation.</dd>
+      <dt>Runs scripts</dt><dd>If you have a <code>fremdlesen</code> script, it can use it as a read-only reader and checks the cited lines afterwards.</dd>
+      <dt>Asks first</dt><dd>It waits for your yes before it starts a helper in the strong role, more than two helpers, or any helper you did not ask for.</dd>
+    </dl></section>
     <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
     <p>When a task has independent parts, a long search or read, work that should run in parallel or in the background, or when the user asks for agents, sub-sessions or lower token or model cost.</p>
     <p>Not for small tasks that can be finished in a few tool calls.</p>

@@ -1,0 +1,14 @@
+[
+ [
+  "Reads",
+  "It reads your plan or task list, the git state and the system clock."
+ ],
+ [
+  "Writes",
+  "It writes a log file and a handoff file outside the repository. It commits finished steps locally."
+ ],
+ [
+  "Asks first",
+  "It asks nothing while you are away and decides with its own recommendation. At the end it asks each skipped decision as a question."
+ ]
+]

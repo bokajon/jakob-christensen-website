@@ -1,0 +1,7 @@
+[
+["Reads","It reads <code>git status</code>, the branch, the worktrees and the last commit, and on a resume the handoff file."],
+["Writes","It writes a handoff file without asking, in the folder your instructions name or else outside the repository, and never overwrites an existing one. It sets the session title and stamps <code>Picked up by:</code> in the handoff."],
+["Deletes","It deletes nothing. The only exception is an old <code>.hook-declined</code> file, and only if you ask for the hook by name after saying no."],
+["Runs scripts","After your yes it installs a hook script that runs on each prompt and adds a note when the context is large. It makes no network requests."],
+["Asks first","It asks once before it installs the hook into your user-level <code>settings.json</code>, and it makes a backup copy first."]
+]

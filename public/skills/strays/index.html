@@ -75,6 +75,13 @@
 .lb button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @keyframes lb-in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.lb{animation:none}}
+.fact-sheet{margin:1.4rem 0 1.6rem;border:1px solid var(--border);border-radius:.6rem;background:var(--surface);padding:.9rem 1.1rem 1rem}
+.fact-sheet h2{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fact-list{display:grid;grid-template-columns:minmax(7.5rem,10rem) minmax(0,1fr);gap:.45rem 1rem;margin:0;font-size:.92rem;line-height:1.45}
+.fact-list dt{color:#78736e;font-weight:600}
+.fact-list dd{margin:0;color:var(--fg)}
+.fact-list dd code{font-size:.85em}
+@media (max-width:30rem){.fact-list{grid-template-columns:1fr;gap:.1rem}.fact-list dd{margin-bottom:.5rem}}
 
     :root { --soft: #d3cfca; --learn: #7b8ec6; --hover: rgba(255, 255, 255, 0.045); } /* term tooltips (terms.js, shared with the Case Files), --hover for the sidebar */
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
@@ -421,17 +428,25 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <li><a href="/case-files/finish-sessions-cleanly/">Case #003: The Unsigned Letter</a></li>
       <li><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009: The Half-Eaten Dinner</a></li>
     </ul></div>
+    <p class="dl" id="download">
+      <a class="btn" href="/agent-skills/strays/SKILL.md" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download SKILL.md</a>
+      <a href="/agent-skills/strays/SKILL.md">Read SKILL.md</a>
+      <a href="https://github.com/bokajon/skills/tree/main/plugins/strays/skills/strays">GitHub Source</a>
+    </p>
     <p>Work you have <span class="term" data-term="commit">committed</span> but never pushed is easy to forget. If your computer fails, that work exists nowhere else.</p>
     <p><strong>This skill finds git commits that exist only on your computer, whether they sit on a side branch, on the wrong branch or in a worktree, and shows them in one table before anything is sent.</strong></p>
     <figure class="shot"><img src="/skills/strays/workflow_r5_v3a.png" width="2172" height="724" alt="Diagram, part A of the strays flow: count the remotes (none stops, several asks which), fetch without pruning and stop with the error if that fails, find the default branch (a failed lookup stops all pushes, no default asks you), sort every branch and show the overview table, then end if there is nothing to push or only a lookup was asked, otherwise skip or ask the push question, and continue in part B." loading="lazy"><figcaption>Part A: the skill first finds the remote and the default <span class="term" data-term="branch">branch</span>, shows one table of what is only on your computer and pushes nothing until you answer.</figcaption></figure>
     <figure class="shot"><img src="/skills/strays/workflow_r5_v3b.png" width="2172" height="724" alt="Diagram, part B of the strays flow: for each branch cleared for pushing read the remote tip, skip the branch and name it if the tip is not in your history, otherwise push by exact commit. A hook failure reports the error, another error goes on to the next entry, an auth or network error stops all pushes. If the default branch was cleared for pushing, look up the tips again, show the commits and push only when the tip is in your history, then verify, suggest a pull request when it is protected or stop on auth or network errors. A five-line report closes it." loading="lazy"><figcaption>Part B: every released commit goes up by its exact hash without force, and the default branch is only fast-forwarded, and only when you approved it. Left out on purpose: a remote you named in the request, the shortcut to push only that entry when there is just one, the choice per branch between next, all and stop, the report when a lookup fails, a failed default-branch push for any reason other than protection or auth, and the details of the five-line report.</figcaption></figure>
     <p>It pushes only after your OK and never by force. Branches that have also changed on the remote, and changes you have not committed, are left to you.</p>
     <p>Start it with <code>/strays</code>. If you add "push everything", it skips the question.</p>
-    <p class="dl" id="download">
-      <a class="btn" href="/agent-skills/strays/SKILL.md" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download SKILL.md</a>
-      <a href="/agent-skills/strays/SKILL.md">Read SKILL.md</a>
-      <a href="https://github.com/bokajon/skills/tree/main/plugins/strays/skills/strays">GitHub Source</a>
-    </p>
+    <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
+    <dl class="fact-list">
+      <dt>Reads</dt><dd>It reads your local branches, worktrees and the remote's branch list, and runs <code>git fetch</code> to update remote-tracking refs.</dd>
+      <dt>Writes</dt><dd>It writes nothing to your files. Its only change is the push of the branches you release.</dd>
+      <dt>Deletes</dt><dd>It deletes nothing. The fetch is run with <code>--no-prune</code>.</dd>
+      <dt>Network</dt><dd>It runs <code>git fetch</code> and <code>git ls-remote</code>, and <code>git push</code> only for branches you released. It never uses force.</dd>
+      <dt>Asks first</dt><dd>It shows an overview and pushes nothing until you release it. An explicit "push everything" in your request counts as the release.</dd>
+    </dl></section>
     <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
     <p>When the user asks to push their already committed work, to find unpushed commits or branches, or to check what is only local.</p>
     <p>Not for staging or committing changes, opening pull requests, merging or resolving diverged branches.</p>

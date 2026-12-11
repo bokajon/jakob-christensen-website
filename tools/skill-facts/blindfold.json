@@ -1,0 +1,8 @@
+[
+["Reads","It reads the cases, the solution lists and the saved answers of each version you want to compare."],
+["Writes","It writes a <code>blindfold/&lt;topic&gt;/</code> folder with the cases, runs, ratings and a README. The script writes anonymized copies into a blind folder and a separate key file."],
+["Deletes","It deletes nothing."],
+["Runs scripts","It runs <code>scripts/anonymize.mjs</code> with Node.js. The script refuses a non-empty blind folder and never overwrites an existing key file."],
+["Network","The script makes no network requests. The skill starts independent agent runs and may search the web for public cases only if you allowed it."],
+["Asks first","It names the setup and waits for your OK before it starts anything. Fixes to a corpus start only after you approve an exact list."]
+]

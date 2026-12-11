@@ -1,0 +1,8 @@
+[
+["Reads","It reads element sizes, positions and computed values from the page in a real browser."],
+["Writes","It changes no code under test and no data on the page. It never submits, saves, deletes or signs in."],
+["Deletes","It deletes nothing. It closes only browser tabs it opened itself."],
+["Runs scripts","It has no bundled scripts. If no dev server runs, it starts the project's local dev script in the background."],
+["Network","It loads the page from the local dev server and uses the deployed address only when the question is about the deployed state."],
+["Asks first","It asks if it cannot tell whether the project's dev script is safe to start."]
+]

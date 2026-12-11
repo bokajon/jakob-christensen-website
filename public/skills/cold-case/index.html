@@ -75,6 +75,13 @@
 .lb button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @keyframes lb-in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.lb{animation:none}}
+.fact-sheet{margin:1.4rem 0 1.6rem;border:1px solid var(--border);border-radius:.6rem;background:var(--surface);padding:.9rem 1.1rem 1rem}
+.fact-sheet h2{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fact-list{display:grid;grid-template-columns:minmax(7.5rem,10rem) minmax(0,1fr);gap:.45rem 1rem;margin:0;font-size:.92rem;line-height:1.45}
+.fact-list dt{color:#78736e;font-weight:600}
+.fact-list dd{margin:0;color:var(--fg)}
+.fact-list dd code{font-size:.85em}
+@media (max-width:30rem){.fact-list{grid-template-columns:1fr;gap:.1rem}.fact-list dd{margin-bottom:.5rem}}
 
     :root { --soft: #d3cfca; --learn: #7b8ec6; --hover: rgba(255, 255, 255, 0.045); } /* term tooltips (terms.js, shared with the Case Files), --hover for the sidebar */
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
@@ -416,16 +423,23 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <h1 id="top">/cold-case</h1>
     <p class="sum">Collects every question your sessions are waiting on into clickable boxes</p>
     <p class="byline"><span><b>Author</b><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a></span><span><b>Created</b><time datetime="2026-11-27">2026-11-27</time></span><span><b>Updated</b><time datetime="2026-12-08">2026-12-08</time></span></p>
-    <p>With many <span class="term" data-term="session">sessions</span> open, some of them stop and wait for an answer from you, and in a long sidebar you do not see which ones.</p>
-    <p><strong>This skill reads how each session ended, collects every question that a session is still waiting on and puts them into clickable boxes of up to four questions. Every question carries a link to its session.</strong></p>
-    <p>The recommended option comes first in every question, and answering "R" picks it. Your answers go back to the sessions they came from, and the skill never answers on your behalf. Questions that do not fit into a box, such as one that needs you to paste some text or a step that only you can do, go into the report instead.</p>
-    <figure class="shot"><img src="/skills/cold-case/workflow_r1_v1.png" width="2172" height="724" alt="Diagram of the cold-case flow: list recent open sessions, ask how many to read when more than 20 are left, read each ending, rewrite the questions with the recommended option first, ask one box at a time, then ask whether to deliver the answers, send them only to unchanged sessions, and end with a report." loading="lazy"><figcaption>Left out are the stop without the desktop app's session tools, the advice to leave the most expensive model, the list filters, the deeper read for start cards and unreadable sessions, while free-form input, steps only the user can take and open start cards skip the boxes and go into the report with their session link. The answer R takes every recommended option in the current box, each question also offers Already done, and a session that changed since the scan gets nothing and is reported as not sent. When no question waits, it goes straight to the report.</figcaption></figure>
-    <p>By default it reads only sessions that were active in the last 3 days and do not carry a ✓ check mark. It works only in the Claude desktop app (Code tab). Start it with <code>/cold-case</code>, or ask what is waiting on you.</p>
     <p class="dl" id="download">
       <a class="btn" href="/agent-skills/cold-case/SKILL.md" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download SKILL.md</a>
       <a href="/agent-skills/cold-case/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/cold-case/skills/cold-case">GitHub Source</a>
     </p>
+    <p>With many <span class="term" data-term="session">sessions</span> open, some of them stop and wait for an answer from you, and in a long sidebar you do not see which ones.</p>
+    <p><strong>This skill reads how each session ended, collects every question that a session is still waiting on and puts them into clickable boxes of up to four questions. Every question carries a link to its session.</strong></p>
+    <p>The recommended option comes first in every question, and answering "R" picks it. Your answers go back to the sessions they came from, and the skill never answers on your behalf. Questions that do not fit into a box, such as one that needs you to paste some text or a step that only you can do, go into the report instead.</p>
+    <figure class="shot"><img src="/skills/cold-case/workflow_r1_v1.png" width="2172" height="724" alt="Diagram of the cold-case flow: list recent open sessions, ask how many to read when more than 20 are left, read each ending, rewrite the questions with the recommended option first, ask one box at a time, then ask whether to deliver the answers, send them only to unchanged sessions, and end with a report." loading="lazy"><figcaption>Left out are the stop without the desktop app's session tools, the advice to leave the most expensive model, the list filters, the deeper read for start cards and unreadable sessions, while free-form input, steps only the user can take and open start cards skip the boxes and go into the report with their session link. The answer R takes every recommended option in the current box, each question also offers Already done, and a session that changed since the scan gets nothing and is reported as not sent. When no question waits, it goes straight to the report.</figcaption></figure>
+    <p>By default it reads only sessions that were active in the last 3 days and do not carry a ✓ check mark. It works only in the Claude desktop app (Code tab). Start it with <code>/cold-case</code>, or ask what is waiting on you.</p>
+    <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
+    <dl class="fact-list">
+      <dt>Reads</dt><dd>It reads the last events of your open, non-archived sessions without a check mark that were active in the last 3 days, plus every session marked as waiting.</dd>
+      <dt>Writes</dt><dd>It writes its findings to a file for the run. After you answer, it sends your exact decision to the matching session with <code>send_message</code>.</dd>
+      <dt>Deletes</dt><dd>It deletes nothing. It never archives or closes a session.</dd>
+      <dt>Asks first</dt><dd>It shows the answer boxes one at a time and warns before delivery that each session it messages wakes up and goes on working. It never answers for you.</dd>
+    </dl></section>
     <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
     <p>When the user asks for all open questions, an inbox of decisions, &quot;what is waiting on me, let me answer it now&quot;, pending approvals, open start cards for new sessions or blocked chats across many sessions. By default it reads only sessions without a check mark that were active in the last 3 days, and says what the run costs before it starts.</p>
     <p>Not for archiving or cleaning up sessions, not for judging whether a task is finished, and never for answering on the user's behalf.</p>

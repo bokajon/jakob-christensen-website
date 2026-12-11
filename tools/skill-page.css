@@ -50,3 +50,10 @@
 .lb button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @keyframes lb-in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.lb{animation:none}}
+.fact-sheet{margin:1.4rem 0 1.6rem;border:1px solid var(--border);border-radius:.6rem;background:var(--surface);padding:.9rem 1.1rem 1rem}
+.fact-sheet h2{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fact-list{display:grid;grid-template-columns:minmax(7.5rem,10rem) minmax(0,1fr);gap:.45rem 1rem;margin:0;font-size:.92rem;line-height:1.45}
+.fact-list dt{color:#78736e;font-weight:600}
+.fact-list dd{margin:0;color:var(--fg)}
+.fact-list dd code{font-size:.85em}
+@media (max-width:30rem){.fact-list{grid-template-columns:1fr;gap:.1rem}.fact-list dd{margin-bottom:.5rem}}

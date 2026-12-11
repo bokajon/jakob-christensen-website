@@ -6,7 +6,9 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured 5 to 11 December 2026 with Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5 in Claude Code.
 
-I use Opus for hard jobs and Sonnet for building, and I never checked whether that pays. So I ran 22 real coding jobs on four setups, 80 runs each: Sonnet High, Sonnet, Opus and Haiku. Sonnet High and Opus solved all 80 of their runs, Sonnet 76 and Haiku 73. Sonnet High also cost about half of what Opus cost, or less, per solved run: 0.59 dollars against 1.14 on the first 18 jobs, and 1.42 against 3.21 on the four larger jobs.
+**Short finding.** Across 320 runs on 22 real coding jobs, Opus and Sonnet with high effort solved every run, Sonnet solved 76 of 80 and Haiku 73 of 80. Sonnet with high effort cost about half of Opus per solved run or less, 0.59 dollars against 1.14 on the first 18 jobs and 1.42 against 3.21 on the four larger jobs.
+
+One belief did not hold up: the bigger model did not need fewer attempts to save tokens, because Opus wrote a median of 11,316 output tokens per run against 8,222 for Sonnet.
 
 **Relevant skills:** [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/)
 
@@ -18,7 +20,7 @@ Rule of thumb: **Start with the smaller model and move up only when a test fails
 
 ## What a finished job cost
 
-A finished job cost 0.19 dollars on Haiku and 1.14 on Opus in the first 18 jobs, and 0.63 and 3.21 on the four larger jobs of round 2. In every group the cost rose in the order Haiku, Sonnet, Sonnet with high effort, Opus. Each bar shows the total cost of the runs divided by the runs that passed, per setup and size of job, in dollars. All bars share one scale.
+A finished job cost six times as much on Opus as on Haiku in the first 18 jobs (1.14 dollars against 0.19), and the cost rose from Haiku to Sonnet to Sonnet with high effort to Opus in every group. Each bar shows the total cost of the runs divided by the runs that passed, per setup and size of job, in dollars. All bars share one scale.
 
 | Jobs | Haiku | Sonnet | Sonnet, high effort | Opus |
 | --- | --- | --- | --- | --- |

@@ -1,0 +1,7 @@
+[
+["Reads","It reads your last request from this chat, and <code>git status</code> to list files the rejected answer changed."],
+["Writes","It starts a new session with your request word for word. Without that tool it copies the prompt to the clipboard or prints it."],
+["Deletes","It deletes nothing and does not archive or close the old session."],
+["Runs scripts","It has no bundled scripts. On the copy route it runs the system clipboard command."],
+["Asks first","It asks only when your request cannot be understood without the assistant's text."]
+]

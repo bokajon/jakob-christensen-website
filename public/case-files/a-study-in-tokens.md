@@ -28,13 +28,13 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 Each rule is one sentence in the file, and where a Claude Code setting can do the same, the rule names it. Anthropic's best-practices page says a rule that must hold every time belongs in a hook, because the agent may decide not to apply a guideline in CLAUDE.md. Only rule 3 has such a hook behind it on my machine. The other four stay plain sentences, because each leaves room for judgement.
 
-1. **Keep long output out of the conversation.** Write long output to a log file and read only the relevant lines, not the whole file.
+1. **Keep long output out of the conversation.** *Evidence: Tested.* Write long output to a log file and read only the relevant lines, not the whole file.
 
    Why: Whatever the agent reads is sent again with every later request.
 
    In a controlled test the agent followed this rule more often but did not use fewer tokens (see Did the rules work?).
 
-2. **Measure layouts, don't screenshot them.** When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.
+2. **Measure layouts, don't screenshot them.** *Evidence: My preference.* When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.
 
    Why: A screenshot is large and stays in the conversation. Once too many pile up, Claude Code drops the oldest, and the next request processes the conversation anew from that point instead of reading it from the cache.
 
@@ -42,7 +42,7 @@ Each rule is one sentence in the file, and where a Claude Code setting can do th
 
    The [/measure-ui](https://jakobchristensen.com/skills/measure-ui/) skill takes these measurements for you.
 
-3. **Give helpers the cheapest model that works.** When you start a helper agent, set its model explicitly and use the cheapest model that can do the job, escalating only when it cannot. For example Haiku (small) for search and reading, Sonnet (mid-size) at medium effort for building from a clear brief, the largest model for design and coordination. Say the model and the number of helpers before starting them, because each helper has its own context. In Claude Code, the environment variable `CLAUDE_CODE_SUBAGENT_MODEL` (set it in your shell or under `env` in your settings file) sets the model a helper gets when nothing else names one.
+3. **Give helpers the cheapest model that works.** *Evidence: Observed.* When you start a helper agent, set its model explicitly and use the cheapest model that can do the job, escalating only when it cannot. For example Haiku (small) for search and reading, Sonnet (mid-size) at medium effort for building from a clear brief, the largest model for design and coordination. Say the model and the number of helpers before starting them, because each helper has its own context. In Claude Code, the environment variable `CLAUDE_CODE_SUBAGENT_MODEL` (set it in your shell or under `env` in your settings file) sets the model a helper gets when nothing else names one.
 
    Why: Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 11.9 % of my usage.
 
@@ -50,13 +50,13 @@ Each rule is one sentence in the file, and where a Claude Code setting can do th
 
    The [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/) skill decides whether a helper is worth starting and picks the cheapest model that does its job.
 
-4. **Search first, then call helpers.** Search yourself first. Start helpers only for what your search did not find, and have them report paths and line numbers.
+4. **Search first, then call helpers.** *Evidence: My preference.* Search yourself first. Start helpers only for what your search did not find, and have them report paths and line numbers.
 
    Why: Every helper adds requests of its own on top of the main conversation's.
 
    The controlled test did not cover this rule: no run started a helper (see Did the rules work?).
 
-5. **One worktree per parallel session.** If you run several sessions on one repository at the same time, give each its own worktree and branch, and merge one branch at a time into the main branch. In Claude Code, `claude --worktree <name>` starts a session in its own worktree.
+5. **One worktree per parallel session.** *Evidence: My preference.* If you run several sessions on one repository at the same time, give each its own worktree and branch, and merge one branch at a time into the main branch. In Claude Code, `claude --worktree <name>` starts a session in its own worktree.
 
    Why: Two sessions working in the same folder can overwrite each other's changes, and repairing that costs extra requests.
 
@@ -82,25 +82,25 @@ My test run in a scratch folder is under Claims checked. Claude Code also has `/
 
 *An agent cannot do these.*
 
-1. **One part, one session.** When a task has several separate parts, give each part its own fresh session.
+1. **One part, one session.** *Evidence: My preference.* When a task has several separate parts, give each part its own fresh session.
 
    Why: A new part rarely needs the old conversation, but in the same session every request carries it along.
 
-2. **After a long break, start fresh.** After a break of over an hour in a long conversation, start fresh from a handoff file. What counts as long is your call. I count growth since the start of the session: about 30k tokens of work on top of the roughly 90k tokens my sessions start with, so about 120k tokens in total (see [Case #005](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/)). Check /context in a fresh session first, because a session can already start with tens of thousands of tokens of rules, tools and instructions.
+2. **After a long break, start fresh.** *Evidence: Observed.* After a break of over an hour in a long conversation, start fresh from a handoff file. What counts as long is your call. I count growth since the start of the session: about 30k tokens of work on top of the roughly 90k tokens my sessions start with, so about 120k tokens in total (see [Case #005](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/)). Check /context in a fresh session first, because a session can already start with tens of thousands of tokens of rules, tools and instructions.
 
    Why: On a subscription the cache of the main conversation expires after one hour (while you use your plan's included usage), so after a longer pause the whole context is written again. Requests after a pause of an hour or more made up 4.9 % of usage.
 
    The [/fresh](https://jakobchristensen.com/skills/fresh/) skill also resumes work from a handoff file after a long pause.
 
-3. **Compact while the cache is still valid.** Compact at natural breaks while the cache is still valid, never right after a long pause. Use /rewind to drop a dead end and /clear for an empty conversation.
+3. **Compact while the cache is still valid.** *Evidence: Documented.* Compact at natural breaks while the cache is still valid, never right after a long pause. Use /rewind to drop a dead end and /clear for an empty conversation.
 
    Why: Compacting makes the agent read the whole conversation to summarise it, which is cheap while the cache is valid and expensive once it has expired.
 
-4. **Switch off unused MCP servers.** Turn off MCP servers you do not use.
+4. **Switch off unused MCP servers.** *Evidence: Documented.* Turn off MCP servers you do not use.
 
    Why: On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise the description of every tool goes out with each request.
 
-5. **Watch the cache hit rate.** Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only). The Claude Code setting `statusLine` can run a script that shows it live (see Check your own setup).
+5. **Watch the cache hit rate.** *Evidence: My preference.* Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only). The Claude Code setting `statusLine` can run a script that shows it live (see Check your own setup).
 
    Why: The cache hit rate is the share of the context read from the cache instead of written again. A low rate means you pay the higher write price too often.
 

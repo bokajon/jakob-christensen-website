@@ -1,0 +1,7 @@
+[
+["Reads","It reads every session in the sidebar and the git state of the repositories you name before it asks anything."],
+["Writes","It keeps a state file <code>cleanup-crew-state-&lt;date&gt;.md</code> in a scratch folder outside your repositories. It archives sessions and seals finished ones with a check mark."],
+["Deletes","It runs <code>git worktree prune</code> for prunable entries only after your yes. Other worktree removal is limited to worktrees whose session is archived or that have none. In show-only mode it deletes nothing."],
+["Network","It pushes only after one yes for all repositories. In show-only and away mode it pushes nothing."],
+["Asks first","It bundles its questions into one box of at most 4 questions after it has read everything."]
+]

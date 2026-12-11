@@ -1,0 +1,6 @@
+[
+["Reads","It reads this conversation, the events of related sessions, the git state of their branches and the project's open-items file."],
+["Writes","Only on a green result it marks this session completed. After your yes it adds a closing rule to your instruction file, and after your no it creates an empty <code>.rule-declined</code> file in its own folder."],
+["Deletes","It deletes nothing. It never archives or stops a session."],
+["Asks first","It asks once before it writes the closing rule into your instruction file."]
+]

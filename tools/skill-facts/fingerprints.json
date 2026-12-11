@@ -1,0 +1,8 @@
+[
+["Reads","It reads the working files of the folder you want to share. It never reads the git history. It also reads <code>git config</code> and your user and machine name to suggest private words."],
+["Writes","It writes your confirmed private words to a temp file outside the folder. It edits files only when you asked for fixes, and only the flagged text."],
+["Deletes","It deletes the temp word file after the last run. It asks before it deletes or renames any file in your folder."],
+["Runs scripts","It runs <code>scripts/fingerprints.py</code> with Python 3, which uses only the standard library."],
+["Network","The script makes no network requests. The skill opens the public links it finds to check them, and never opens localhost, IP or internal hosts."],
+["Asks first","It shows the private-word candidates and asks once for additions and strikes."]
+]

@@ -75,6 +75,13 @@
 .lb button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @keyframes lb-in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.lb{animation:none}}
+.fact-sheet{margin:1.4rem 0 1.6rem;border:1px solid var(--border);border-radius:.6rem;background:var(--surface);padding:.9rem 1.1rem 1rem}
+.fact-sheet h2{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fact-list{display:grid;grid-template-columns:minmax(7.5rem,10rem) minmax(0,1fr);gap:.45rem 1rem;margin:0;font-size:.92rem;line-height:1.45}
+.fact-list dt{color:#78736e;font-weight:600}
+.fact-list dd{margin:0;color:var(--fg)}
+.fact-list dd code{font-size:.85em}
+@media (max-width:30rem){.fact-list{grid-template-columns:1fr;gap:.1rem}.fact-list dd{margin-bottom:.5rem}}
 
     :root { --soft: #d3cfca; --learn: #7b8ec6; --hover: rgba(255, 255, 255, 0.045); } /* term tooltips (terms.js, shared with the Case Files), --hover for the sidebar */
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
@@ -421,16 +428,24 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <li><a href="/case-files/finish-sessions-cleanly/">Case #003: The Unsigned Letter</a></li>
       <li><a href="/case-files/keep-many-sessions-stable/">Case #004: The Overturned Chairs</a></li>
     </ul></div>
-    <p>Old worktrees and <span class="term" data-term="branch">branches</span> pile up, and it is hard to tell which are safe to delete.</p>
-    <p><strong>This skill removes a worktree or branch only when all its commits are already in the default branch and the worktree has no uncommitted changes. Everything else stays.</strong></p>
-    <p>It never <span class="term" data-term="push">pushes</span> and never forces a removal. It also leaves locked worktrees and the one you are working in alone. A worktree that holds local files git ignores, such as notes or a .env settings file, is kept too, because those files exist nowhere else. Ignored build and dependency folders do not count as local files.</p>
-    <figure class="shot"><img src="/skills/tidy-worktrees/workflow_r1_v1.png" width="2172" height="724" alt="Diagram of the tidy-worktrees flow: list worktrees and branches, find the default branch, then for each entry keep the main, current, locked or detached one with a reason, flag a gone folder for your attention, remove only a provably landed, clean worktree without force, keep the rest with a reason, then report." loading="lazy"><figcaption>Provably landed means own commits that all sit in the default branch, with no reflog commit outside it, no shallow history and no squash or merge doubt, and the clean check applies only to a branch that has a worktree. Left out are the default branch itself, which is never touched, a named scope, the dry run that stops before removing, a refused removal that is kept and reported, the question before any prune and the question when no default branch is found. Ignored dependency and build folders do not count against a clean worktree, and a branch whose deletion is refused is kept.</figcaption></figure>
-    <p>Start it with <code>/tidy-worktrees</code>. It then removes the safe ones without asking. If you want to see the list first, ask which worktrees it would remove. It needs git 2.31 or newer.</p>
     <p class="dl" id="download">
       <a class="btn" href="/agent-skills/tidy-worktrees/SKILL.md" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download SKILL.md</a>
       <a href="/agent-skills/tidy-worktrees/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/tidy-worktrees/skills/tidy-worktrees">GitHub Source</a>
     </p>
+    <p>Old worktrees and <span class="term" data-term="branch">branches</span> pile up, and it is hard to tell which are safe to delete.</p>
+    <p><strong>This skill removes a worktree or branch only when all its commits are already in the default branch and the worktree has no uncommitted changes. Everything else stays.</strong></p>
+    <p>It never <span class="term" data-term="push">pushes</span> and never forces a removal. It also leaves locked worktrees and the one you are working in alone. A worktree that holds local files git ignores, such as notes or a .env settings file, is kept too, because those files exist nowhere else. Ignored build and dependency folders do not count as local files.</p>
+    <figure class="shot"><img src="/skills/tidy-worktrees/workflow_r1_v1.png" width="2172" height="724" alt="Diagram of the tidy-worktrees flow: list worktrees and branches, find the default branch, then for each entry keep the main, current, locked or detached one with a reason, flag a gone folder for your attention, remove only a provably landed, clean worktree without force, keep the rest with a reason, then report." loading="lazy"><figcaption>Provably landed means own commits that all sit in the default branch, with no reflog commit outside it, no shallow history and no squash or merge doubt, and the clean check applies only to a branch that has a worktree. Left out are the default branch itself, which is never touched, a named scope, the dry run that stops before removing, a refused removal that is kept and reported, the question before any prune and the question when no default branch is found. Ignored dependency and build folders do not count against a clean worktree, and a branch whose deletion is refused is kept.</figcaption></figure>
+    <p>Start it with <code>/tidy-worktrees</code>. It then removes the safe ones without asking. If you want to see the list first, ask which worktrees it would remove. It needs git 2.31 or newer.</p>
+    <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
+    <dl class="fact-list">
+      <dt>Reads</dt><dd>It reads your worktree list, branches, reflogs and <code>git status</code> of each worktree.</dd>
+      <dt>Writes</dt><dd>It writes no files. It only changes git by removing what it deletes.</dd>
+      <dt>Deletes</dt><dd>It removes a worktree with <code>git worktree remove</code> and its branch with <code>git branch -d</code>, only when the work has landed in the default branch and the worktree is clean. It never forces and never touches remote branches.</dd>
+      <dt>Network</dt><dd>It makes no network requests. It runs no <code>git fetch</code> and no push.</dd>
+      <dt>Asks first</dt><dd>Your request to tidy up is the permission. It runs <code>git worktree prune</code> only after a yes.</dd>
+    </dl></section>
     <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
     <p>When the user asks to tidy up, clean up or remove old worktrees and branches in a git repository, or asks which ones would be removed. Needs only git and runs in any tool.</p>
     <p>Not for pushing unpushed work, not for the single worktree a session just finished with, not for remote branches and not for archiving sessions in an app.</p>

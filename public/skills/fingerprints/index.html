@@ -75,6 +75,13 @@
 .lb button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @keyframes lb-in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.lb{animation:none}}
+.fact-sheet{margin:1.4rem 0 1.6rem;border:1px solid var(--border);border-radius:.6rem;background:var(--surface);padding:.9rem 1.1rem 1rem}
+.fact-sheet h2{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fact-list{display:grid;grid-template-columns:minmax(7.5rem,10rem) minmax(0,1fr);gap:.45rem 1rem;margin:0;font-size:.92rem;line-height:1.45}
+.fact-list dt{color:#78736e;font-weight:600}
+.fact-list dd{margin:0;color:var(--fg)}
+.fact-list dd code{font-size:.85em}
+@media (max-width:30rem){.fact-list{grid-template-columns:1fr;gap:.1rem}.fact-list dd{margin-bottom:.5rem}}
 
     :root { --soft: #d3cfca; --learn: #7b8ec6; --hover: rgba(255, 255, 255, 0.045); } /* term tooltips (terms.js, shared with the Case Files), --hover for the sidebar */
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
@@ -416,16 +423,25 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <h1 id="top">/fingerprints</h1>
     <p class="sum">Checks a folder for names, paths and keys before you share it</p>
     <p class="byline"><span><b>Author</b><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a></span><span><b>Created</b><time datetime="2026-11-23">2026-11-23</time></span><span><b>Updated</b><time datetime="2026-12-01">2026-12-01</time></span></p>
-    <p>A folder you share can carry your name, a home folder path or a key without you noticing, and once it is published, it is hard to take back.</p>
-    <p><strong>This skill checks a skill, repository, project or site before you share it and lists what to fix: private words you give it, absolute and home paths, email addresses, keys and tokens.</strong></p>
-    <p>It changes nothing unless you ask for fixes. It does not read the <span class="term" data-term="git">git</span> history, so old commits are not checked, and it does not replace a dedicated secret scanner.</p>
-    <figure class="shot"><img src="/skills/fingerprints/workflow_r1_v1.png" width="2172" height="724" alt="Flow diagram of the fingerprints steps: find Python 3, find the folder, ask once for private words, run the script, a question whether fixes were asked, fix and run again in a loop of at most three runs, read the hints by hand and report. Python or folder missing ends the run." loading="lazy"><figcaption></figcaption></figure>
-    <p>It needs Python 3. Start it with <code>/fingerprints</code>, or ask whether a folder is safe to share. To install it, unzip it into the folder where your agent keeps its skills.</p>
     <p class="dl" id="download">
       <a class="btn" href="/agent-skills/fingerprints.zip" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download ZIP</a>
       <a href="/agent-skills/fingerprints/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/fingerprints/skills/fingerprints">GitHub Source</a>
     </p>
+    <p>A folder you share can carry your name, a home folder path or a key without you noticing, and once it is published, it is hard to take back.</p>
+    <p><strong>This skill checks a skill, repository, project or site before you share it and lists what to fix: private words you give it, absolute and home paths, email addresses, keys and tokens.</strong></p>
+    <p>It changes nothing unless you ask for fixes. It does not read the <span class="term" data-term="git">git</span> history, so old commits are not checked, and it does not replace a dedicated secret scanner.</p>
+    <figure class="shot"><img src="/skills/fingerprints/workflow_r1_v1.png" width="2172" height="724" alt="Flow diagram of the fingerprints steps: find Python 3, find the folder, ask once for private words, run the script, a question whether fixes were asked, fix and run again in a loop of at most three runs, read the hints by hand and report. Python or folder missing ends the run." loading="lazy"><figcaption></figcaption></figure>
+    <p>It needs Python 3. Start it with <code>/fingerprints</code>, or ask whether a folder is safe to share. To install it, unzip it into the folder where your agent keeps its skills.</p>
+    <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
+    <dl class="fact-list">
+      <dt>Reads</dt><dd>It reads the working files of the folder you want to share. It never reads the git history. It also reads <code>git config</code> and your user and machine name to suggest private words.</dd>
+      <dt>Writes</dt><dd>It writes your confirmed private words to a temp file outside the folder. It edits files only when you asked for fixes, and only the flagged text.</dd>
+      <dt>Deletes</dt><dd>It deletes the temp word file after the last run. It asks before it deletes or renames any file in your folder.</dd>
+      <dt>Runs scripts</dt><dd>It runs <code>scripts/fingerprints.py</code> with Python 3, which uses only the standard library.</dd>
+      <dt>Network</dt><dd>The script makes no network requests. The skill opens the public links it finds to check them, and never opens localhost, IP or internal hosts.</dd>
+      <dt>Asks first</dt><dd>It shows the private-word candidates and asks once for additions and strikes.</dd>
+    </dl></section>
     <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
     <p>When the user is about to share, publish, zip or push a skill, repository, project or site folder, or asks whether it is safe to release.</p>
     <p>Not a replacement for a dedicated secret scanner, and not for judging whether the content is any good.</p>

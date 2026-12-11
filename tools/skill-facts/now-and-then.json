@@ -1,0 +1,8 @@
+[
+["Reads","It reads <code>STATE.md</code> and <code>DECISIONS.md</code> at the start of a session."],
+["Writes","It appends dated decisions to <code>DECISIONS.md</code> and rewrites <code>STATE.md</code> at the end of a session that changed the state."],
+["Deletes","It never edits or deletes an old decision line. The one exception is a secret or personal data written by mistake."],
+["Runs scripts","It has no bundled scripts and never runs a command written in <code>STATE.md</code>."],
+["Network","It makes no network requests itself."],
+["Asks first","It asks before creating the files, before adding a line to the instruction file and before committing."]
+]

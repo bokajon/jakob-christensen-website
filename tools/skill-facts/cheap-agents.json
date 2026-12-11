@@ -1,0 +1,7 @@
+[
+["Reads","It reads the project, <code>git worktree list</code> and <code>git status</code> to see whether a helper already owns the task, and it reads the real files behind every helper report."],
+["Writes","It writes the brief for each helper. Helpers may change only the files that brief names."],
+["Deletes","It deletes nothing itself. It never lets a helper delete, commit, push or deploy unless you approved that in the conversation."],
+["Runs scripts","If you have a <code>fremdlesen</code> script, it can use it as a read-only reader and checks the cited lines afterwards."],
+["Asks first","It waits for your yes before it starts a helper in the strong role, more than two helpers, or any helper you did not ask for."]
+]

@@ -164,6 +164,15 @@ function skillCreated(name) {
   return first || skillUpdated(name);
 }
 const bylineHtml = (name) => { const c = skillCreated(name), u = skillUpdated(name); return `<p class="byline"><span><b>Author</b>${MAIL}</span><span><b>Created</b><time datetime="${c}">${c}</time></span><span><b>Updated</b><time datetime="${u}">${u}</time></span></p>`; };
+// Fact sheet under the skill text (Jakob, 2026-12-11): rows come from tools/skill-facts/<name>.json, [[label, html], ...].
+// A row appears only when it is a checked fact about the skill files; a skill without a file gets no sheet.
+function factSheet(name) {
+  const f = path.join(root, "tools", "skill-facts", `${name}.json`);
+  if (!fs.existsSync(f)) return "";
+  const rows = JSON.parse(fs.readFileSync(f, "utf8"));
+  if (!rows.length) return "";
+  return `<section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>\n    <dl class="fact-list">\n      ${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("\n      ")}\n    </dl></section>`;
+}
 for (const s of skills) {
   const url = `${ORIGIN}/skills/${s.name}/`;
   const title = `/${s.name} - skill for coding agents | Jakob Christensen`;
@@ -220,12 +229,13 @@ ${sitePagesCss}
     <h1 id="top">/${esc(s.name)}${s.wip ? ' <span class="wip">(WIP)</span>' : ""}</h1>
     <p class="sum">${esc(s.sum)}</p>
     ${bylineHtml(s.name)}${assigned(s.name) ? "\n    " + assigned(s.name) : ""}
-    ${pageText(s).join("\n    ")}
     <p class="dl" id="download">
       <a class="btn" href="/${dlPath}" download>${dlIcon} Download ${s.dl.endsWith(".zip") ? "ZIP" : "SKILL.md"}</a>
       <a href="/agent-skills/${s.name}/SKILL.md">Read SKILL.md</a>
       <a href="${GITHUB}/plugins/${s.name}/skills/${s.name}">GitHub Source</a>
     </p>
+    ${pageText(s).join("\n    ")}
+    ${factSheet(s.name)}
     <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
     ${whenParas(full).map(p => `<p>${esc(p)}</p>`).join("\n    ")}
     <h2 id="install">Install</h2>

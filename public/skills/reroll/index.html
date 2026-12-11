@@ -75,6 +75,13 @@
 .lb button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @keyframes lb-in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.lb{animation:none}}
+.fact-sheet{margin:1.4rem 0 1.6rem;border:1px solid var(--border);border-radius:.6rem;background:var(--surface);padding:.9rem 1.1rem 1rem}
+.fact-sheet h2{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fact-list{display:grid;grid-template-columns:minmax(7.5rem,10rem) minmax(0,1fr);gap:.45rem 1rem;margin:0;font-size:.92rem;line-height:1.45}
+.fact-list dt{color:#78736e;font-weight:600}
+.fact-list dd{margin:0;color:var(--fg)}
+.fact-list dd code{font-size:.85em}
+@media (max-width:30rem){.fact-list{grid-template-columns:1fr;gap:.1rem}.fact-list dd{margin-bottom:.5rem}}
 
     :root { --soft: #d3cfca; --learn: #7b8ec6; --hover: rgba(255, 255, 255, 0.045); } /* term tooltips (terms.js, shared with the Case Files), --hover for the sidebar */
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
@@ -416,16 +423,24 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <h1 id="top">/reroll</h1>
     <p class="sum">Asks again in a new chat that never saw the first answer</p>
     <p class="byline"><span><b>Author</b><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a></span><span><b>Created</b><time datetime="2026-11-23">2026-11-23</time></span><span><b>Updated</b><time datetime="2026-12-01">2026-12-01</time></span></p>
-    <p>If you ask again in the same chat, the new answer is shaped by the old one, so the second try tends to circle around the first.</p>
-    <p><strong>This skill hands your request, word for word, to a new session that has never seen the rejected answer.</strong></p>
-    <p><code>/reroll 2</code> or <code>/reroll 3</code> starts that many attempts at the same time, <code>/reroll different</code> asks for less obvious choices, and a <span class="term" data-term="model">model</span> name such as <code>/reroll sonnet</code> picks the model. A <span class="term" data-term="session">session</span> it starts for you uses the same model or a cheaper one, because the app never starts a stronger one. For a stronger model you paste the <span class="term" data-term="prompt">prompt</span> yourself.</p>
-    <figure class="shot"><img src="/skills/reroll/workflow_r1_v1.png" width="2172" height="724" alt="Diagram of the reroll flow: copy the user's words, ask once whether to add quoted assistant text, list answer files, build the prompt, then start blind sessions or copy the prompt, and reply." loading="lazy"><figcaption>One session starts unless the user typed 2 or 3, and the arguments for model, the word different and an extra note as well as the handling of earlier context, bare reactions such as yes, attachments and old footers are left out. A requested higher model or a failed start call also takes the copy route, and a message lost to compaction is recovered from the transcript or the user is asked to paste it.</figcaption></figure>
-    <p>Outside the Claude desktop app (Code tab), you paste the prompt into a new chat yourself. Start it with <code>/reroll</code>, or say "reroll" or "ask a fresh chat".</p>
     <p class="dl" id="download">
       <a class="btn" href="/agent-skills/reroll/SKILL.md" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download SKILL.md</a>
       <a href="/agent-skills/reroll/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/reroll/skills/reroll">GitHub Source</a>
     </p>
+    <p>If you ask again in the same chat, the new answer is shaped by the old one, so the second try tends to circle around the first.</p>
+    <p><strong>This skill hands your request, word for word, to a new session that has never seen the rejected answer.</strong></p>
+    <p><code>/reroll 2</code> or <code>/reroll 3</code> starts that many attempts at the same time, <code>/reroll different</code> asks for less obvious choices, and a <span class="term" data-term="model">model</span> name such as <code>/reroll sonnet</code> picks the model. A <span class="term" data-term="session">session</span> it starts for you uses the same model or a cheaper one, because the app never starts a stronger one. For a stronger model you paste the <span class="term" data-term="prompt">prompt</span> yourself.</p>
+    <figure class="shot"><img src="/skills/reroll/workflow_r1_v1.png" width="2172" height="724" alt="Diagram of the reroll flow: copy the user's words, ask once whether to add quoted assistant text, list answer files, build the prompt, then start blind sessions or copy the prompt, and reply." loading="lazy"><figcaption>One session starts unless the user typed 2 or 3, and the arguments for model, the word different and an extra note as well as the handling of earlier context, bare reactions such as yes, attachments and old footers are left out. A requested higher model or a failed start call also takes the copy route, and a message lost to compaction is recovered from the transcript or the user is asked to paste it.</figcaption></figure>
+    <p>Outside the Claude desktop app (Code tab), you paste the prompt into a new chat yourself. Start it with <code>/reroll</code>, or say "reroll" or "ask a fresh chat".</p>
+    <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
+    <dl class="fact-list">
+      <dt>Reads</dt><dd>It reads your last request from this chat, and <code>git status</code> to list files the rejected answer changed.</dd>
+      <dt>Writes</dt><dd>It starts a new session with your request word for word. Without that tool it copies the prompt to the clipboard or prints it.</dd>
+      <dt>Deletes</dt><dd>It deletes nothing and does not archive or close the old session.</dd>
+      <dt>Runs scripts</dt><dd>It has no bundled scripts. On the copy route it runs the system clipboard command.</dd>
+      <dt>Asks first</dt><dd>It asks only when your request cannot be understood without the assistant's text.</dd>
+    </dl></section>
     <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
     <p>When the user types /reroll, or when the user says &quot;reroll&quot;, &quot;ask a fresh chat&quot; or &quot;try again without seeing your answer&quot;, or wants an unanchored second attempt at an answer they disliked (ideas, brainstorm, tips, a plan).</p>
     <p>Not for fixing a factual error in the answer (just fix it) and not for continuing work.</p>

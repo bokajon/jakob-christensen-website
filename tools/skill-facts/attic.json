@@ -1,0 +1,6 @@
+[
+["Reads","It reads the session list and the system clock."],
+["Writes","It archives sessions whose title starts with a check mark and that have been idle for at least 20 minutes. It unpins a pinned session first if it has to."],
+["Deletes","It never deletes a session. It only archives the ticked ones."],
+["Asks first","It asks nothing. The check mark in the title counts as your decision."]
+]

@@ -1,0 +1,8 @@
+[
+["Reads","It reads the produced file and its metadata, and looks at images and extracted video frames."],
+["Writes","It never replaces an accepted asset. A new generation is kept under a different name."],
+["Deletes","It deletes nothing."],
+["Runs scripts","It runs <code>check_image.py</code> for images and <code>check_model.py</code> for 3D models. The model check starts Blender in the background."],
+["Network","If a result exists only as a link or in a web UI, it asks before downloading it."],
+["Asks first","It asks before any paid run, and before generating a person's voice or likeness."]
+]

@@ -75,6 +75,13 @@
 .lb button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @keyframes lb-in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.lb{animation:none}}
+.fact-sheet{margin:1.4rem 0 1.6rem;border:1px solid var(--border);border-radius:.6rem;background:var(--surface);padding:.9rem 1.1rem 1rem}
+.fact-sheet h2{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fact-list{display:grid;grid-template-columns:minmax(7.5rem,10rem) minmax(0,1fr);gap:.45rem 1rem;margin:0;font-size:.92rem;line-height:1.45}
+.fact-list dt{color:#78736e;font-weight:600}
+.fact-list dd{margin:0;color:var(--fg)}
+.fact-list dd code{font-size:.85em}
+@media (max-width:30rem){.fact-list{grid-template-columns:1fr;gap:.1rem}.fact-list dd{margin-bottom:.5rem}}
 
     :root { --soft: #d3cfca; --learn: #7b8ec6; --hover: rgba(255, 255, 255, 0.045); } /* term tooltips (terms.js, shared with the Case Files), --hover for the sidebar */
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
@@ -416,17 +423,23 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <h1 id="top">/touch-grass</h1>
     <p class="sum">Works through your plan alone while you are away, then reports back</p>
     <p class="byline"><span><b>Author</b><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a></span><span><b>Created</b><time datetime="2026-11-25">2026-11-25</time></span><span><b>Updated</b><time datetime="2026-12-06">2026-12-06</time></span></p>
+    <p class="dl" id="download">
+      <a class="btn" href="/agent-skills/touch-grass/SKILL.md" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download SKILL.md</a>
+      <a href="/agent-skills/touch-grass/SKILL.md">Read SKILL.md</a>
+      <a href="https://github.com/bokajon/skills/tree/main/plugins/touch-grass/skills/touch-grass">GitHub Source</a>
+    </p>
     <p>When you step away from the computer, an agent usually stops at its next question, and the <span class="term" data-term="session">session</span> waits for hours until you return.</p>
     <p><strong>This skill lets the agent work through your existing plan or task list alone, to the end. It answers each open question with its own recommendation, skips what only you can decide and finishes with a colour-coded report.</strong></p>
     <p>Every decision becomes its own small <span class="term" data-term="commit">commit</span>, with a log entry that says how to undo it. Outside git it logs which files it changed and how to undo that by hand. Some things always wait for you: deleting what has no backup, <span class="term" data-term="push">pushing</span>, publishing, spending money and signing in. Deploys wait as well, unless your project instructions allow them while you are away. When a step fails, the agent tries three different approaches before it reports the step as failed.</p>
     <figure class="shot"><img src="/skills/touch-grass/workflow_r2_v1.png" width="2172" height="724" alt="Diagram of the touch-grass loop: write a task list from your plan, stopping if there is none, start a log and note the repository, then for each step skip what only you can do and log it orange, otherwise do the step and decide questions alone, retry a failure with different approaches up to three times before logging it red, commit and merge locally, and after the last step run the full check and write a report sorted by colour." loading="lazy"><figcaption>When you step away, the agent writes a task list from your plan and works each step alone, skipping only what needs you and logging every real choice. A failing step gets three different tries, a project without git records paths instead of commits, and the steps that hand work to helpers or hand the job over to a fresh session are left out of the picture.</figcaption></figure>
     <p>The report sorts every decision by colour: orange needs you, red failed, yellow means other work builds on it, and green is easy to undo. Each line names its commit, so you can simply say "undo number 3".</p>
     <p>Start it with <code>/touch-grass</code>, or tell your agent that you are away for a while. Where your app offers the tools, it keeps the computer awake and sends you a notification at the end.</p>
-    <p class="dl" id="download">
-      <a class="btn" href="/agent-skills/touch-grass/SKILL.md" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download SKILL.md</a>
-      <a href="/agent-skills/touch-grass/SKILL.md">Read SKILL.md</a>
-      <a href="https://github.com/bokajon/skills/tree/main/plugins/touch-grass/skills/touch-grass">GitHub Source</a>
-    </p>
+    <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
+    <dl class="fact-list">
+      <dt>Reads</dt><dd>It reads your plan or task list, the git state and the system clock.</dd>
+      <dt>Writes</dt><dd>It writes a log file and a handoff file outside the repository. It commits finished steps locally.</dd>
+      <dt>Asks first</dt><dd>It asks nothing while you are away and decides with its own recommendation. At the end it asks each skipped decision as a question.</dd>
+    </dl></section>
     <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
     <p>When the user says they are away or unreachable (&quot;I'm away for a while&quot;, &quot;I'll be gone for a while&quot;, &quot;afk for a while&quot;, &quot;touch grass&quot;, &quot;gone fishing&quot;, &quot;finish this without me&quot;, &quot;work through the rest without me&quot;) or types /touch-grass.</p>
     <p>Not for brief pauses (&quot;brb&quot;, &quot;back in a minute&quot;), not for a single task the user is watching, and not when no plan or task list exists to work through.</p>

@@ -1,0 +1,8 @@
+[
+["Reads","It reads the old files from a git snapshot commit and the new files, line by line."],
+["Writes","It commits a snapshot of tracked files with uncommitted changes using <code>git commit --only</code>. After the check is OK it commits the rewritten files by name."],
+["Deletes","It deletes only its own temporary allow file, after the commit or when the rewrite is aborted."],
+["Runs scripts","It runs <code>scripts/loss_check.py</code>, which uses only the Python standard library and git."],
+["Network","The script makes no network requests."],
+["Asks first","It asks you to confirm every piece of text that is meant to be dropped."]
+]

@@ -10,6 +10,65 @@ Rules for coding agents are easy to write and hard to check. So I measured which
 
 Each case ends in rules you can paste into your rules file, and some also end in habits for you. Under every rule a Why line says what I counted or why I think it works, so you can judge whether it fits your setup. Each case also has a chapter, How the numbers were measured, that shows how I counted. In [Case #005](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/), for example, two small models sorted 6,284 of my messages into corrections and everything else.
 
+## Start here
+
+Pick the problem that sounds like yours. Each one leads to the case that measured it, a skill that does the work for you, and a rule you can paste into your rules file.
+
+### My agent stops too early
+
+It ends a job with work still left, and I have to type "continue" to get it going again.
+
+- Case: [Case #009](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/) - The Half-Eaten Dinner
+- Skill: [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) - Checks whether the whole task is finished before you close the chat
+
+Rule for your agent: Wait only for what will wake you, and check everything else yourself. You may end your turn to wait for something that reports back and wakes you, such as a background command, a timer or a helper agent. If nothing will report back, for example a run in another window or a file that nobody announces, check it yourself with short checks until the result is there. Report only after you have read the result.
+
+### My usage limit runs out
+
+Every helper agent has its own context and costs on every request it makes.
+
+- Case: [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/) - The Empty Wallet
+- Skill: [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/) - Decides if a helper agent is worth it, and which model is good enough
+
+Rule for your agent: When you start a helper agent, set its model explicitly and use the cheapest model that can do the job, escalating only when it cannot.
+
+### I repeat the same corrections
+
+A correction I gave last week is gone in the next session, so I give it again.
+
+- Case: [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) - The Broken Record
+- Skill: [/now-and-then](https://jakobchristensen.com/skills/now-and-then/) - Remembers decisions and open points, so every session knows them
+
+Rule for your agent: When your human gives you the same correction a second time, write it into the rules file in that turn. Write it as one short line that says what you do and when.
+
+### Parallel sessions overwrite each other
+
+Two sessions working in the same folder can overwrite each other's changes.
+
+- Case: [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/) - The Empty Wallet
+- Skill: [/lanes](https://jakobchristensen.com/skills/lanes/) - Keeps agent sessions from overwriting each other's work in one repo
+
+Rule for your agent: If you run several sessions on one repository at the same time, give each its own worktree and branch, and merge one branch at a time into the main branch.
+
+### I never know when a session is really finished
+
+The agent says "done" while work is still unmerged, unpushed or waiting.
+
+- Case: [Case #003](https://jakobchristensen.com/case-files/finish-sessions-cleanly/) - The Unsigned Letter
+- Skill: [/stamped](https://jakobchristensen.com/skills/stamped/) - Puts a ✓ check mark on finished sessions in Claude Code Desktop
+
+Rule for your agent: Never report "done" while something is open. Before you report completion, check your task's required checks, open questions, uncommitted changes and unfinished background jobs, and do not change unrelated work to satisfy this.
+
+## 5 skills for almost everyone
+
+If none of the problems above fits, these five help in most setups.
+
+- [/fresh](https://jakobchristensen.com/skills/fresh/) - This skill moves your work to a fresh agent session at a natural break, such as after a long conversation, a long pause, a change of topic or a finished task.
+- [/lie-detector](https://jakobchristensen.com/skills/lie-detector/) - This skill has the agent measure every claim about speed, size, share, ranking or unused code in your software, and mark what it could not measure as "not checked".
+- [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) - This skill goes through everything the chat set in motion and lists what is still open: requests you made that were never done, sessions that still run or wait for you, and work that is uncommitted, merged into the main branch or deployed.
+- [/now-and-then](https://jakobchristensen.com/skills/now-and-then/) - This skill writes down what you decide about a project in a dated log (DECISIONS.md) and keeps the current state and the open points in a short second file (STATE.md).
+- [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/) - This skill makes the agent decide first whether a helper is worth it at all, and then pick the cheapest model that still does the job well.
+
 ## The cases
 
 - [Case #001: The Empty Wallet](https://jakobchristensen.com/case-files/a-study-in-tokens/): 5 Rules + 5 Habits to reduce Agent Usage
@@ -54,6 +113,33 @@ In these four findings the numbers did not match what a rule, a hook or a popula
 
 4. **A stop hook settles few stops.** A stop hook blocks the agent from ending its turn while open items remain. In the week of 1 to 7 December mine blocked a stop 331 times. After a block the agent kept working 175 times (53 %) and tried to stop again at once 156 times. In only 43 of those 175 cases were the open items that caused the block gone by the agent's next stop. That is 13 % of all blocks, and even that is no proof that the work was done. In a controlled test on small invented jobs all 10 runs solved every part with the hook and without it, so that test could not show an effect. [Case #009](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/) says why the hook is a safety net, not the cure.
 
+
+## What I believed vs. what I measured
+
+Before each case I held a belief about how coding agents behave. Here it stands next to what I measured, one row per case. Each result is quoted in short from its case, where the counting is explained.
+
+| Case | Belief | Test | Result |
+| --- | --- | --- | --- |
+| [Case #001: The Empty Wallet](https://jakobchristensen.com/case-files/a-study-in-tokens/) | My rules for the agent lower my usage. | I compared the weeks before and after I added them, and ran a controlled test of the rules. | Only the rule on running long commands in the background moved the way it should, and only with my throwaway test folders left out. The controlled test found no difference in cost or in solved tasks. |
+| [Case #002: The Stopwatch](https://jakobchristensen.com/case-files/rules-for-faster-sessions/) | My agent sessions feel slow. | I measured where the time of my sessions went in October and November. | The agent was working 59 % of the time and waiting for my answer the other 41 %. |
+| [Case #003: The Unsigned Letter](https://jakobchristensen.com/case-files/finish-sessions-cleanly/) | When an agent says "done", its work is merged. | I counted the branches in my repositories that were not merged into main, and ran a controlled test with and without the rules. | 68 branches were not merged. In the test the agent committed and merged in 23 of 23 runs with the rules and in 1 of 24 without them. |
+| [Case #004: The Overturned Chairs](https://jakobchristensen.com/case-files/keep-many-sessions-stable/) | Running many sessions side by side crashes my Claude app. | I counted the Windows low-memory warnings before and after I cleaned up leftover programs, and compared the crashes with the warnings. | About 24 warnings a day before the cleanup and about 2 a day after it. 19 of 20 crash or hang events lay within 30 minutes of a warning, which is a match in time and no proof of cause. |
+| [Case #005: The Overflowing Notebook](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/) | The agent gets worse as the context grows. | I sorted my own messages by the context size at that moment and counted corrections. | In real sessions the share of my messages that corrected the agent rose from 14.0 % below 110k tokens of context to 18.3 % above 150k tokens, then stayed flat. |
+| [Case #006: The Two Business Cards](https://jakobchristensen.com/case-files/choose-the-smaller-model-first/) | The bigger model saves tokens because it needs fewer attempts. | I ran 22 real coding jobs on four setups, 240 runs first and 80 more on larger jobs. | Opus wrote more output per run than Sonnet (median 11,316 against 8,222 tokens) and sent more requests (median 17 against 11). |
+| [Case #007: The Itemised Receipt](https://jakobchristensen.com/case-files/price-every-line-of-your-rules/) | Rules that the cache holds cost nothing. | I read the price list and ran five bug fixes at four start sizes, from no extra text to about 43,000 extra tokens. | They cost something. A cache read costs a twentieth of the input price on Sonnet 5.5, and each thousand extra tokens cost about 0.55 cents per task. |
+| [Case #008: The Three Hats](https://jakobchristensen.com/case-files/run-claude-code-and-codex-side-by-side/) | Claude Code does not read AGENTS.md. | I read the documentation of the agents on 9 December 2026. | Wrong, with a condition. From version 2.1.277 Claude Code reads AGENTS.md, but only when there is no CLAUDE.md. |
+| [Case #009: The Half-Eaten Dinner](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/) | A hook that blocks the end of a turn fixes early stopping. | I read the log of my stop hook for a week and ran a controlled test of 10 runs. | The hook blocked a stop 331 times. In only 43 of the 175 cases where the agent kept working were the open items gone at its next stop. In the test every run solved every part, so it could not show an effect. |
+| [Case #010: The Broken Record](https://jakobchristensen.com/case-files/write-corrections-down-once/) | A rule in the rules file is enough to stop a repeated correction. | I ran a controlled test of 80 runs with a link rule, a link check, both, and neither. | The rule helps with the first reply but is not enough. In the last reply 9 of 20 runs were fully linked with the rule alone, 12 with the check alone and 15 with both. |
+
+## New since
+
+Changes you can see.
+
+- 2026-12-11: Case #005 now has a controlled test: the same four tasks with a fresh and with a full context, 72 runs on Sonnet 5.5.
+- 2026-12-11: The Case Files list starts with five common problems, each with the case that measured it, a skill and a rule to paste.
+- 2026-12-11: Every skill page has a fact sheet that says what the skill reads, writes and deletes.
+- 2026-12-11: Case #006 opens with a short finding box, and its chart titles state the result.
+- 2026-12-11: Skill pages got process diagrams, for example for /mission-brief, /morning-paper, /reroll, /workaround, /stamped, /sweep and /sprite-shop.
 
 ## Check your own sessions
 
