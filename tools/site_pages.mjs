@@ -39,7 +39,10 @@ export function readSiteData(home, skills) {
     soon: b.includes('class="coming"'),
   }));
   if (crews.length < 4 || !kits.length || !projects.length) throw new Error("site data: crews, toolkits or projects not found on the homepage");
-  return { crews, kits, projects, by };
+  // Mark of every skill (dot, square, star; gold = Jakob's favorite), taken from the homepage rows (Jakob, 2026-12-11).
+  const marks = {};
+  for (const m of home.matchAll(/<h4><span class="fav fav-(dot|square|diamond)( fav-off)?"[^>]*title="([^"]*)"><\/span>\/([a-z0-9-]+)/g)) marks[m[4]] = { kind: m[1], gold: !m[2], title: m[3] };
+  return { crews, kits, projects, by, marks };
 }
 
 // ---------- sidebar bodies ----------
@@ -56,12 +59,23 @@ export const skillsSideBody = (data) =>
 export const projectsSideBody = () => "";
 
 // ---------- page bodies ----------
-const skillRow = (s) => `<div class="id-sk"><b><a href="/skills/${s.name}/">/${s.name}</a></b><span>${esc(s.sum)}</span></div>`;
+const mark = (k) => (k ? `<span class="fav fav-${k.kind}${k.gold ? "" : " fav-off"}" role="img" aria-label="${esc(k.title)}" title="${esc(k.title)}"></span>` : "");
+const skillRow = (s, marks = {}) => `<div class="id-sk"><b>${mark(marks[s.name])}<a href="/skills/${s.name}/">/${s.name}</a></b><span>${esc(s.sum)}</span></div>`;
+// The homepage legend as a bar above the list, showing only the marks the list uses (Jakob, 2026-12-11: mockup D).
+const LEGEND_ROWS = [["dot", "for any coding agent"], ["square", "for Claude Code"], ["diamond", "for Claude Code Desktop"]];
+function legendBar(data) {
+  const all = {}, gold = {};
+  for (const c of data.crews) for (const s of c.skills) { const k = data.marks[s.name]; if (k) { all[k.kind] = true; if (k.gold) gold[k.kind] = true; } }
+  const rows = LEGEND_ROWS.filter(([k]) => all[k]).map(([k, t]) => `<span><span class="fav fav-${k} fav-off" aria-hidden="true"></span>${t}</span>`);
+  const golds = LEGEND_ROWS.filter(([k]) => gold[k]).map(([k]) => `<span class="fav fav-${k}" aria-hidden="true"></span>`).join("");
+  if (golds) rows.push(`<span>${golds}Jakob's favorites</span>`);
+  return rows.length ? `<p class="fav-legend">${rows.join("")}</p>` : "";
+}
 export function skillsMain(data) {
-  const crews = data.crews.map((c, i) => `<section data-n="${i + 1}" id="${c.id}"><h3>${esc(c.name)} <span class="muted">${c.skills.length} skills</span></h3>${c.skills.map(skillRow).join("")}${c.zip ? `<p class="id-zip"><a class="pj-go" href="${abs(c.zip)}" download>Hire all ${esc(c.name)} · ZIP</a></p>` : ""}</section>`).join("");
+  const crews = data.crews.map((c, i) => `<section data-n="${i + 1}" id="${c.id}"><h3>${esc(c.name)} <span class="muted">${c.skills.length} skills</span></h3>${c.skills.map((s) => skillRow(s, data.marks)).join("")}${c.zip ? `<p class="id-zip"><a class="pj-go" href="${abs(c.zip)}" download>Hire all ${esc(c.name)} · ZIP</a></p>` : ""}</section>`).join("");
   const kits = data.kits.map((k, i) => `<section data-n="${k.id === "3d" ? "3D" : i + 1}" id="kit-${k.id}"><h3>${esc(k.name)}</h3><p>${esc(k.when)}</p><p class="id-members">${k.members.map((m) => `<a href="/skills/${m}/">/${m}</a>`).join(" · ")}</p>${k.zip ? `<a class="pj-go" href="${abs(k.zip)}" download>Toolkit ZIP · ${k.members.length}</a>` : ""}</section>`).join("");
   return `<header class="sn-head"><h1>Skills</h1><p>Tools for coding agents, each one grown out of my own workflow. Take what fits and adjust it to your liking.</p></header>
-    <div class="id-tl">${crews}</div>
+    ${legendBar(data)}<div class="id-tl">${crews}</div>
     <h2 id="toolkits">Toolkits: one set for each stage of work</h2>
     <div class="id-tl">${kits}</div>`;
 }
@@ -93,6 +107,20 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
 .id-tl p { margin: 0 0 0.6rem; color: var(--muted); }
 .id-members a { color: var(--muted); text-decoration: none; font-family: var(--f-names); font-size: 0.9rem; } .id-members a:hover { color: var(--accent); }
 .id-zip { margin: 0.8rem 0 0 !important; }
+/* Marks and legend as on the homepage: dot = any agent, square = Claude Code, star = Claude Code Desktop, gold = Jakob's favorite (Jakob, 2026-12-11). */
+.fav { display: inline-block; width: 0.4125rem; height: 0.4125rem; vertical-align: middle; position: relative; top: -0.055em; background: var(--accent); }
+.fav-dot { border-radius: 50%; }
+.fav-square { border-radius: 0.07rem; }
+.fav-diamond { width: 0.75rem; height: 0.75rem; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+.fav-off { background: color-mix(in srgb, var(--muted) 60%, transparent); }
+.id-sk b .fav { margin: 0 0.45rem 0 0; }
+.id-sk b .fav-dot, .id-sk b .fav-square { margin: 0 calc(0.45rem + 0.16875rem) 0 0.16875rem; }
+.fav-legend { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.6rem; row-gap: 0.3rem; margin: -1.2rem 0 1.6rem; padding: 0.55rem 0.9rem; border: 1px solid var(--border); border-radius: 0.6rem; background: color-mix(in srgb, var(--surface) 60%, transparent); font-size: 0.77rem; line-height: 1.4; color: color-mix(in srgb, var(--muted) 75%, transparent); }
+.fav-legend > span { display: flex; align-items: center; }
+.fav-legend .fav { margin: 0 0.35rem 0 0; flex: none; top: 0; }
+.fav-legend .fav-dot, .fav-legend .fav-square { margin: 0 0.35rem 0 0.16875rem; }
+.fav-legend .fav-dot + .fav, .fav-legend .fav-square + .fav { margin-left: 0; }
+.fav-legend .fav-square + .fav-diamond { margin-left: -0.16875rem; margin-right: 0.51875rem; }
 .pj-go { display: inline-block; white-space: nowrap; border: 1px solid var(--border-strong); color: var(--muted); border-radius: 999px; padding: 0.3rem 0.9rem; font-size: 0.85rem; text-decoration: none; transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
 .pj-go:hover, .pj-go:focus-visible { color: var(--accent); border-color: var(--accent); background: rgba(218, 174, 70, 0.1); }
 .pj-list { list-style: none; margin: 0; padding: 0; }

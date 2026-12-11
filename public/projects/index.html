@@ -169,6 +169,20 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
 .id-tl p { margin: 0 0 0.6rem; color: var(--muted); }
 .id-members a { color: var(--muted); text-decoration: none; font-family: var(--f-names); font-size: 0.9rem; } .id-members a:hover { color: var(--accent); }
 .id-zip { margin: 0.8rem 0 0 !important; }
+/* Marks and legend as on the homepage: dot = any agent, square = Claude Code, star = Claude Code Desktop, gold = Jakob's favorite (Jakob, 2026-12-11). */
+.fav { display: inline-block; width: 0.4125rem; height: 0.4125rem; vertical-align: middle; position: relative; top: -0.055em; background: var(--accent); }
+.fav-dot { border-radius: 50%; }
+.fav-square { border-radius: 0.07rem; }
+.fav-diamond { width: 0.75rem; height: 0.75rem; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+.fav-off { background: color-mix(in srgb, var(--muted) 60%, transparent); }
+.id-sk b .fav { margin: 0 0.45rem 0 0; }
+.id-sk b .fav-dot, .id-sk b .fav-square { margin: 0 calc(0.45rem + 0.16875rem) 0 0.16875rem; }
+.fav-legend { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.6rem; row-gap: 0.3rem; margin: -1.2rem 0 1.6rem; padding: 0.55rem 0.9rem; border: 1px solid var(--border); border-radius: 0.6rem; background: color-mix(in srgb, var(--surface) 60%, transparent); font-size: 0.77rem; line-height: 1.4; color: color-mix(in srgb, var(--muted) 75%, transparent); }
+.fav-legend > span { display: flex; align-items: center; }
+.fav-legend .fav { margin: 0 0.35rem 0 0; flex: none; top: 0; }
+.fav-legend .fav-dot, .fav-legend .fav-square { margin: 0 0.35rem 0 0.16875rem; }
+.fav-legend .fav-dot + .fav, .fav-legend .fav-square + .fav { margin-left: 0; }
+.fav-legend .fav-square + .fav-diamond { margin-left: -0.16875rem; margin-right: 0.51875rem; }
 .pj-go { display: inline-block; white-space: nowrap; border: 1px solid var(--border-strong); color: var(--muted); border-radius: 999px; padding: 0.3rem 0.9rem; font-size: 0.85rem; text-decoration: none; transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
 .pj-go:hover, .pj-go:focus-visible { color: var(--accent); border-color: var(--accent); background: rgba(218, 174, 70, 0.1); }
 .pj-list { list-style: none; margin: 0; padding: 0; }
