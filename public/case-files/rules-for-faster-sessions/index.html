@@ -491,6 +491,26 @@ body > .view-toggle { display: none !important; }
   @media (prefers-reduced-motion: reduce) { .view-toggle::after { transition: none; } }
 </style>
 <!--cb:head:end-->
+<style id="ev-tags">
+.ev-pill{display:inline-block;padding:.12rem .55rem;border:1px solid color-mix(in srgb,var(--learn) 60%,transparent);border-radius:999px;font-size:.6875rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;line-height:1.3;color:var(--learn);background:color-mix(in srgb,var(--learn) 10%,transparent);white-space:nowrap}
+.ev-tested{background:color-mix(in srgb,var(--learn) 22%,transparent)}
+.ev-pref{border-style:dashed}
+.ev-legend{margin:.2rem 0 .8rem}
+.ev-help{display:inline-flex;align-items:center;gap:.5rem;min-height:2rem;padding:.2rem .7rem .2rem .35rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--learn);font:inherit;font-size:.875rem;cursor:pointer}
+.ev-help:hover,.ev-help:focus-visible,.ev-help[aria-expanded="true"]{border-color:var(--learn)}
+.ev-help:focus-visible{outline:2px solid var(--learn);outline-offset:2px}
+.ev-q{display:inline-grid;place-items:center;width:1.3rem;height:1.3rem;border-radius:50%;border:1px solid var(--learn);font-size:.75rem;font-weight:700}
+.ev-pop{margin:0 0 1rem;padding:.9rem 1.1rem;border:1px solid var(--border);border-left:3px solid var(--learn);border-radius:.6rem;background:var(--surface);max-width:none}
+.ev-pop[hidden]{display:none}
+.ev-pop dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.6rem 1rem;align-items:baseline}
+.ev-pop dt{margin:0}.ev-pop dd{margin:0;color:var(--soft);font-size:.9375rem}
+@media (max-width:40rem){.ev-pop dl{grid-template-columns:minmax(0,1fr);gap:.15rem}.ev-pop dd{margin-bottom:.6rem}}
+
+.rules h3.t .ev-pill{margin-left:.7rem;vertical-align:.12em;cursor:help;position:relative}
+.ev-pill[data-tip]::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + .4rem);z-index:5;width:max-content;max-width:min(18rem,80vw);padding:.5rem .7rem;border:1px solid var(--learn);border-radius:.5rem;background:#1c1a19;color:var(--soft);font-size:.8125rem;font-weight:400;letter-spacing:0;text-transform:none;line-height:1.4;white-space:normal;opacity:0;pointer-events:none;transition:opacity .15s}
+.ev-pill[data-tip]:hover::after,.ev-pill[data-tip]:focus-visible::after{opacity:1}
+@media (prefers-reduced-motion:reduce){.ev-pill[data-tip]::after{transition:none}}
+</style>
 </head>
 <body>
   <!--site-nav:start--><div class="pg-prog" aria-hidden="true"><span></span></div>
@@ -520,6 +540,15 @@ body > .view-toggle { display: none !important; }
     <p>The <span class="term" data-term="check">checks</span> are the biggest block of agent time that I could name, but not most of it: calls of the full check took 14 % of the agent time (69 of 487 h), and the other test and lint calls another 7 %. The agent often needs only the related tests, which cover the changed files. The related tests typically took 24 s, the full check 62 s.</p>
 
     <h2>Rules for your agent<span class="h2-note">Paste into CLAUDE.md or AGENTS.md.</span></h2>
+    <p class="ev-legend"><button type="button" class="ev-help" id="ev-help" aria-expanded="false" aria-controls="ev-pop"><span class="ev-q" aria-hidden="true">?</span> What do these labels mean?</button></p>
+    <div class="ev-pop" id="ev-pop" role="region" aria-label="What the evidence labels mean" hidden>
+      <dl>
+        <dt><span class="ev-pill ev-tested">Tested</span></dt><dd>I ran a controlled test that covers this rule. The result is on this page, whichever way it went.</dd>
+        <dt><span class="ev-pill ev-observed">Observed</span></dt><dd>I saw it in my own session logs, but no controlled test shows that the rule caused it.</dd>
+        <dt><span class="ev-pill ev-design">Documented</span></dt><dd>The official documentation or price list says so, and I did not measure it myself.</dd>
+        <dt><span class="ev-pill ev-pref">My preference</span></dt><dd>It is how I like to work, and I have no data that it pays off for you.</dd>
+      </dl>
+    </div>
     <p class="h2sub">Paste the rules into the file your agent reads at the start of every session: <span class="term" data-term="rules-file">CLAUDE.md</span> for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. You can also download them.</p>
     <p class="h2sub">Anthropic's best practices page says a line in this file is a request the agent usually follows, and that a rule without exceptions belongs in a hook instead. The same page says to delete a hook that only enforces a preference. All six rules below depend on judgment (which tests cover a change, which command counts as long, which step is routine), so I wrote them as plain lines. Rules 2, 4 and 5 end with a related Claude Code setting, but the setting does not replace the rule.</p>
     <p class="dl">
@@ -529,42 +558,42 @@ body > .view-toggle { display: none !important; }
     <ol class="rules" id="orders">
       <li id="rule-1">
         <div class="what">
-          <h3 class="t">Test only what changed</h3>
+          <h3 class="t"><span class="t-text">Test only what changed</span> <span class="ev-pill ev-observed" tabindex="0" data-tip="I saw it in my own session logs, but no controlled test shows that the rule caused it.">Observed</span></h3>
           <p class="r">Before a <span class="term" data-term="commit">commit</span>, run the smallest relevant check for the changed files (for example <code>vitest related --run &lt;files&gt;</code>). Run the full check before you merge or open a <span class="term" data-term="pull-request">pull request</span>, and again when related tests cannot be identified.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>The commit waits until the tests are done, so a shorter test run means a shorter wait.</p></div></div>
       </li>
       <li id="rule-2">
         <div class="what">
-          <h3 class="t">Long commands go to the background</h3>
+          <h3 class="t"><span class="t-text">Long commands go to the background</span> <span class="ev-pill ev-design" tabindex="0" data-tip="The official documentation or price list says so, and I did not measure it myself.">Documented</span></h3>
           <p class="r">Run any command that may take more than about two minutes in the background. While it runs, keep doing independent work, and end your reply only when nothing else is left to do. When the notification arrives, check the result before you report the work as done. Never wait in a loop. In Claude Code, a foreground command that reaches its timeout moves to the background by itself, and the environment variable <code>BASH_DEFAULT_TIMEOUT_MS</code> sets that timeout (default two minutes).</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>While the agent waits for a foreground command, it cannot move on.</p><p>Claude Code moves the command to the background only when the timeout hits (two minutes by default), so the rule saves those first two minutes and lets the agent choose what to do meanwhile. To follow a running command without polling, the agent can use the Monitor tool, which runs it in the background and sends each line of its output back.</p></div></div>
       </li>
       <li id="rule-3">
         <div class="what">
-          <h3 class="t">No go-ahead questions for routine steps</h3>
+          <h3 class="t"><span class="t-text">No go-ahead questions for routine steps</span> <span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data that it pays off for you.">My preference</span></h3>
           <p class="r">Do not ask for a go-ahead on routine steps (a commit of your own work where committing is allowed, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>Every question that blocks further work stops the session until I answer, even when the answer is a plain "yes".</p></div></div>
       </li>
       <li id="rule-4">
         <div class="what">
-          <h3 class="t">Give new scripts a time limit</h3>
+          <h3 class="t"><span class="t-text">Give new scripts a time limit</span> <span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data that it pays off for you.">My preference</span></h3>
           <p class="r">Give a new script that runs over a large folder tree a time limit built into the script or your tool's timeout setting, or run it in the background with progress lines and stop it if the lines stop coming. In Claude Code, the same environment variable <code>BASH_DEFAULT_TIMEOUT_MS</code> sets the timeout of a foreground command.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>I cannot know in advance how long a new script takes on a large folder tree. Without a time limit or progress lines, a hanging script looks just like a slow one.</p></div></div>
       </li>
       <li id="rule-5">
         <div class="what">
-          <h3 class="t">Link node_modules into a new worktree</h3>
+          <h3 class="t"><span class="t-text">Link node_modules into a new worktree</span> <span class="ev-pill ev-tested" tabindex="0" data-tip="I ran a controlled test that covers this rule. The result is on this page, whichever way it went.">Tested</span></h3>
           <p class="r">In an npm project without workspaces, create a <span class="term" data-term="worktree">worktree</span> by linking <code>node_modules</code> from the main checkout when the lockfile and the Node version match (on Windows a junction, which is a link to a folder). If they do not match, or the worktree needs different dependencies, remove the link first (<code>rmdir node_modules</code> removes only the link) and then run <code>npm ci</code> inside the new worktree. Never run <code>npm ci</code> through the link, because it empties the main checkout's <code>node_modules</code>. In Claude Code, the setting <code>worktree.symlinkDirectories</code> links the folders you list into every worktree that Claude Code creates. It does not check the lockfile or the Node version, and it does not apply to worktrees made by your own script.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-5">Why</button><div class="why-body" id="why-5" hidden><p>The two checks, the lockfile and the Node version, guard against using packages that do not fit the project. Because a link shares one folder, what npm does inside the worktree can reach the main checkout. I tested this on 2026-12-09 in a tiny throwaway project (Windows 10, npm 11): <code>npm install</code> replaced the link with the worktree's own folder and left the main checkout alone, but <code>npm ci</code> emptied the main checkout's <code>node_modules</code> before it installed into the worktree. After I had removed the link with <code>rmdir</code>, <code>npm ci</code> left the main checkout alone.</p><p class="eff"><b>Effect measured:</b> linking took 0.02 s, a copy 4.4 s and <code>npm ci</code> 8.6 s for the same worktree (<span class="term" data-term="median">median</span> of five runs, see How the numbers were measured).</p></div></div>
       </li>
       <li id="rule-6">
         <div class="what">
-          <h3 class="t">Split parallel work by file</h3>
+          <h3 class="t"><span class="t-text">Split parallel work by file</span> <span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data that it pays off for you.">My preference</span></h3>
           <p class="r">When several sessions work in one <span class="term" data-term="repository">repository</span>, stay inside the files your task names, so two <span class="term" data-term="branch">branches</span> never touch the same file.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>Two branches that change the same file can end in a merge conflict, which someone has to resolve before the work lands.</p></div></div>
@@ -575,7 +604,7 @@ body > .view-toggle { display: none !important; }
     <ol class="rules" id="habits">
       <li id="habit-1">
         <div class="what">
-          <h3 class="t">Answer decisions in one round</h3>
+          <h3 class="t"><span class="t-text">Answer decisions in one round</span> <span class="ev-pill ev-observed" tabindex="0" data-tip="I saw it in my own session logs, but no controlled test shows that the rule caused it.">Observed</span></h3>
           <p class="r">Have the agent put independent decisions into one question, and keep decisions apart when the answer to one changes the next.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/cold-case/">/cold-case</a> <span class="term" data-term="skill">skill</span> collects the open questions of all your sessions into one pass.</p>
         </div>
@@ -583,14 +612,14 @@ body > .view-toggle { display: none !important; }
       </li>
       <li id="habit-2">
         <div class="what">
-          <h3 class="t">Write a brief that needs no follow-up</h3>
+          <h3 class="t"><span class="t-text">Write a brief that needs no follow-up</span> <span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data that it pays off for you.">My preference</span></h3>
           <p class="r">Give the agent everything it needs to finish the task without asking you anything.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-8">Why</button><div class="why-body" id="why-8" hidden><p>Each follow-up question stops the agent until you answer, so every point you settle in the brief saves a wait.</p></div></div>
       </li>
       <li id="habit-3">
         <div class="what">
-          <h3 class="t">Send small changes together</h3>
+          <h3 class="t"><span class="t-text">Send small changes together</span> <span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data that it pays off for you.">My preference</span></h3>
           <p class="r">Collect related small requests and send them as one batch. The agent runs the related tests as it goes and the full check once, when the batch is ready to merge, not after every change.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-9">Why</button><div class="why-body" id="why-9" hidden><p>The full check takes the same time however small the change, so running it after every tiny change repeats that wait each time.</p></div></div>
@@ -1095,6 +1124,9 @@ w.addEventListener("click", function (e) {
 </script>
 <script src="/case-files/terms.js" defer></script>
 <script src="/mail-copy.js" defer></script>
+<script>
+(function(){var b=document.getElementById('ev-help'),p=document.getElementById('ev-pop');if(!b||!p)return;function set(o){b.setAttribute('aria-expanded',o?'true':'false');p.hidden=!o;}b.addEventListener('click',function(){set(p.hidden);});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){set(false);b.focus();}});})();
+</script>
 <!--site-nav-js:start-->
 <script>
 (function () {

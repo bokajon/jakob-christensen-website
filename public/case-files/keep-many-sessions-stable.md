@@ -33,31 +33,31 @@ The skills linked at the top are ready-made instruction files that the agent fol
 
 Paste the rules into the file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. You can also download them. Anthropic's best-practices page advises a hook for rules that can have no exceptions: a script that runs every time instead of relying on the agent to remember.
 
-1. **Stop your dev servers after the merge.** After a branch is merged, stop the dev servers that its worktree started, and no others. In Claude Code, a hook that runs after the merge command can stop those dev servers.
+1. **Stop your dev servers after the merge.** *Evidence: Observed.* After a branch is merged, stop the dev servers that its worktree started, and no others. In Claude Code, a hook that runs after the merge command can stop those dev servers.
 
    Why: A dev server is a node.exe process, and it keeps its memory until someone stops it, even after the branch it served is merged.
 
-2. **Clean up leftovers at the start.** At the start of a session, check running dev servers and headless browsers for paths that point to a worktree folder that no longer exists, and stop only those. In Claude Code, a hook can enforce this: it runs a script when a session starts that does the cleanup.
+2. **Clean up leftovers at the start.** *Evidence: Observed.* At the start of a session, check running dev servers and headless browsers for paths that point to a worktree folder that no longer exists, and stop only those. In Claude Code, a hook can enforce this: it runs a script when a session starts that does the cleanup.
 
    Why: A server whose folder is gone has nothing left to serve but still holds its memory, so stopping it disturbs no other session.
 
-3. **Give each dev server a fixed port.** Give each dev server its own fixed port per worktree and make it fail instead of moving to another one (in Vite: `strictPort`).
+3. **Give each dev server a fixed port.** *Evidence: Observed.* Give each dev server its own fixed port per worktree and make it fail instead of moving to another one (in Vite: `strictPort`).
 
    Why: Without a fixed port, a new server quietly starts on the next free port while the old one keeps running, and you may end up looking at the old page without noticing.
 
-4. **Keep other sessions' folders out of the watcher.** Keep the worktree folders of other sessions, and the `.claude` folder Claude Code keeps in your project, out of the dev server's file watcher (in Vite: `server.watch.ignored`).
+4. **Keep other sessions' folders out of the watcher.** *Evidence: Observed.* Keep the worktree folders of other sessions, and the `.claude` folder Claude Code keeps in your project, out of the dev server's file watcher (in Vite: `server.watch.ignored`).
 
    Why: The file watcher is the part of a dev server that notices changed files and reloads. Every other session's worktree is a full copy of the project, so the watcher follows far more files, none of which belong to the page the server shows.
 
-5. **Run tests in few, separate processes.** Run tests in separate processes (forks, Vitest's default) rather than threads, with only a few workers. Run tests that need no browser page (DOM) without a DOM environment. In Vitest, the setting `pool` chooses between forks and threads.
+5. **Run tests in few, separate processes.** *Evidence: Observed.* Run tests in separate processes (forks, Vitest's default) rather than threads, with only a few workers. Run tests that need no browser page (DOM) without a DOM environment. In Vitest, the setting `pool` chooses between forks and threads.
 
    Why: A test that never touches a page does not need a simulated one. Fewer workers means fewer processes holding memory at once.
 
-6. **One integration at a time.** Allow one integration (merging a finished branch into main after the full check) at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when that process no longer exists. The lock file does the enforcing, so the agent does not have to remember the rule.
+6. **One integration at a time.** *Evidence: Observed.* Allow one integration (merging a finished branch into main after the full check) at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when that process no longer exists. The lock file does the enforcing, so the agent does not have to remember the rule.
 
    Why: A full check starts many processes at once, so two checks at the same time need the memory of both.
 
-7. **Retry a red check once with one worker.** If a check fails under load, repeat it once with a single worker. If it fails again, the failure counts. If the retry passes, name the test in your merge report as a possible flaky test or concurrency bug.
+7. **Retry a red check once with one worker.** *Evidence: Observed.* If a check fails under load, repeat it once with a single worker. If it fails again, the failure counts. If the retry passes, name the test in your merge report as a possible flaky test or concurrency bug.
 
    Why: Under load a test can fail on timing alone, for example by hitting a time limit because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code.
 

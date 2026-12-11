@@ -490,6 +490,26 @@ body > .view-toggle { display: none !important; }
   @media (prefers-reduced-motion: reduce) { .view-toggle::after { transition: none; } }
 </style>
 <!--cb:head:end-->
+<style id="ev-tags">
+.ev-pill{display:inline-block;padding:.12rem .55rem;border:1px solid color-mix(in srgb,var(--learn) 60%,transparent);border-radius:999px;font-size:.6875rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;line-height:1.3;color:var(--learn);background:color-mix(in srgb,var(--learn) 10%,transparent);white-space:nowrap}
+.ev-tested{background:color-mix(in srgb,var(--learn) 22%,transparent)}
+.ev-pref{border-style:dashed}
+.ev-legend{margin:.2rem 0 .8rem}
+.ev-help{display:inline-flex;align-items:center;gap:.5rem;min-height:2rem;padding:.2rem .7rem .2rem .35rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--learn);font:inherit;font-size:.875rem;cursor:pointer}
+.ev-help:hover,.ev-help:focus-visible,.ev-help[aria-expanded="true"]{border-color:var(--learn)}
+.ev-help:focus-visible{outline:2px solid var(--learn);outline-offset:2px}
+.ev-q{display:inline-grid;place-items:center;width:1.3rem;height:1.3rem;border-radius:50%;border:1px solid var(--learn);font-size:.75rem;font-weight:700}
+.ev-pop{margin:0 0 1rem;padding:.9rem 1.1rem;border:1px solid var(--border);border-left:3px solid var(--learn);border-radius:.6rem;background:var(--surface);max-width:none}
+.ev-pop[hidden]{display:none}
+.ev-pop dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.6rem 1rem;align-items:baseline}
+.ev-pop dt{margin:0}.ev-pop dd{margin:0;color:var(--soft);font-size:.9375rem}
+@media (max-width:40rem){.ev-pop dl{grid-template-columns:minmax(0,1fr);gap:.15rem}.ev-pop dd{margin-bottom:.6rem}}
+
+.rules h3.t .ev-pill{margin-left:.7rem;vertical-align:.12em;cursor:help;position:relative}
+.ev-pill[data-tip]::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + .4rem);z-index:5;width:max-content;max-width:min(18rem,80vw);padding:.5rem .7rem;border:1px solid var(--learn);border-radius:.5rem;background:#1c1a19;color:var(--soft);font-size:.8125rem;font-weight:400;letter-spacing:0;text-transform:none;line-height:1.4;white-space:normal;opacity:0;pointer-events:none;transition:opacity .15s}
+.ev-pill[data-tip]:hover::after,.ev-pill[data-tip]:focus-visible::after{opacity:1}
+@media (prefers-reduced-motion:reduce){.ev-pill[data-tip]::after{transition:none}}
+</style>
 </head>
 <body>
   <!--site-nav:start--><div class="pg-prog" aria-hidden="true"><span></span></div>
@@ -560,6 +580,15 @@ body > .view-toggle { display: none !important; }
     </table></div>
 
     <h2>Rules for your agent<span class="h2-note">Paste into CLAUDE.md or AGENTS.md.</span></h2>
+    <p class="ev-legend"><button type="button" class="ev-help" id="ev-help" aria-expanded="false" aria-controls="ev-pop"><span class="ev-q" aria-hidden="true">?</span> What do these labels mean?</button></p>
+    <div class="ev-pop" id="ev-pop" role="region" aria-label="What the evidence labels mean" hidden>
+      <dl>
+        <dt><span class="ev-pill ev-tested">Tested</span></dt><dd>I ran a controlled test that covers this rule. The result is on this page, whichever way it went.</dd>
+        <dt><span class="ev-pill ev-observed">Observed</span></dt><dd>I saw it in my own session logs, but no controlled test shows that the rule caused it.</dd>
+        <dt><span class="ev-pill ev-design">Documented</span></dt><dd>The official documentation or price list says so, and I did not measure it myself.</dd>
+        <dt><span class="ev-pill ev-pref">My preference</span></dt><dd>It is how I like to work, and I have no data that it pays off for you.</dd>
+      </dl>
+    </div>
     <p class="h2sub">Paste the rules into the file your agent reads at the start of every session: <span class="term" data-term="rules-file">CLAUDE.md</span> for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. Rule 1 rests on my experiment. For rules 2 to 4 I measured no effect: the amounts of hook text and the Stop hook time come from my logs, the savings follow from the docs and from the price per token, and I did not test whether a line moved into a hook is obeyed more often. You can also download them.</p>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
@@ -568,28 +597,28 @@ body > .view-toggle { display: none !important; }
     <ol class="rules" id="orders">
       <li id="rule-1">
         <div class="what">
-          <h3 class="t">Name the cost and the real mistake before a line goes into the rules file</h3>
+          <h3 class="t"><span class="t-text">Name the cost and the real mistake before a line goes into the rules file</span> <span class="ev-pill ev-tested" tabindex="0" data-tip="I ran a controlled test that covers this rule. The result is on this page, whichever way it went.">Tested</span></h3>
           <p class="r">Before you add a line to CLAUDE.md or AGENTS.md, write down how many tokens it adds (characters divided by four) and the one real mistake it prevents. If you cannot name a mistake that happened, do not add the line.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>In my experiment, 80 runs with 11,101 to 42,940 extra start tokens cost 0.05 to 0.23 dollars more per task, about 0.55 cents per thousand tokens (interval 0.42 to 0.79). One small experiment gives only an order of magnitude. At that rate a line of 200 characters, about 50 tokens, costs about 0.03 cents per task, and my global rules file of about 5,400 tokens costs about 3 cents on every task.</p><p>79 of 80 runs were solved, so the extra text bought nothing measurable. It was unrelated documentation, not rules, so this says nothing about whether real rules help. Separate research (<a href="https://www.trychroma.com/research/context-rot">Chroma, context rot</a>) found that results fall as the input gets longer, on models up to mid 2025, so long text may cost quality as well as money. I did not measure that. <a href="/case-files/write-corrections-down-once/">Case #010</a> counts what my rules did.</p><p class="eff">The cost is measured. What a line buys is not, so this rule is a habit of asking, not a result.</p></div></div>
       </li>
       <li id="rule-2">
         <div class="what">
-          <h3 class="t">Turn a rule that must always hold and that a script can check into a hook</h3>
+          <h3 class="t"><span class="t-text">Turn a rule that must always hold and that a script can check into a hook</span> <span class="ev-pill ev-design" tabindex="0" data-tip="The official documentation or price list says so, and I did not measure it myself.">Documented</span></h3>
           <p class="r">If a rule has to hold every time and a script can check it, such as running the tests before a <span class="term" data-term="commit">commit</span>, let a hook do it and delete the line from the rules file. In Claude Code, a PreToolUse hook on the Bash tool can run the tests before a commit and block it with exit code 2 when they fail.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>The docs call CLAUDE.md context, not enforced configuration, and describe a hook as deterministic. A hook that checks something and prints nothing adds no text to the conversation, so by the docs the deleted line cost tokens on every task and the hook costs none.</p><p>A hook costs time instead: my Stop hook ran 19,481 times at an average of 0.28 seconds, 1.5 hours in total.</p></div></div>
       </li>
       <li id="rule-3">
         <div class="what">
-          <h3 class="t">Keep hook output short: silent when it passes, one sentence when it blocks</h3>
+          <h3 class="t"><span class="t-text">Keep hook output short: silent when it passes, one sentence when it blocks</span> <span class="ev-pill ev-design" tabindex="0" data-tip="The official documentation or price list says so, and I did not measure it myself.">Documented</span></h3>
           <p class="r">Let a hook print nothing on success. When it blocks, give one sentence that says what is wrong and what to do, because the agent reads that message and it adds to the context.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>Text a hook returns as additional context becomes context, capped at 10,000 characters per string. The message of a hook that blocks goes to the agent too, so it is paid for the same way.</p><p>In my logs, hooks returned 6.86 million characters of context over 1,908 sessions, about 1.71 million tokens. 5.38 million of them came from SessionStart hooks, about 1,285 tokens per session with such a hook. The Stop hook blocked 1,808 times, with messages of about 553 characters each.</p><p>I do not know how much of that text the agent used.</p></div></div>
       </li>
       <li id="rule-4">
         <div class="what">
-          <h3 class="t">Put text that only matters for some folders in a path rule, and rare procedures in a skill</h3>
+          <h3 class="t"><span class="t-text">Put text that only matters for some folders in a path rule, and rare procedures in a skill</span> <span class="ev-pill ev-design" tabindex="0" data-tip="The official documentation or price list says so, and I did not measure it myself.">Documented</span></h3>
           <p class="r">If a line only applies to one folder or file type, put it into a rules file that names those paths. If it describes a procedure you need rarely, make it a skill. Neither is then loaded on every task. In Claude Code, a rules file in the folder .claude/rules with a <code>paths:</code> list at its top loads only when matching files are used, and a skill is a folder with a SKILL.md file of which only the description is loaded at the start.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>By the docs, a rule with a path loads when matching files are used, and a skill loads its full text only when it is called. A called skill stays in the context for the rest of the session, so a long skill has a price too. After a <span class="term" data-term="compaction">compaction</span>, rules with paths load again only once matching files are used again.</p><p>I use path rules in my game project and skills for rare jobs, but I have not compared runs with and without them.</p></div></div>
@@ -605,14 +634,14 @@ body > .view-toggle { display: none !important; }
     <ol class="rules" id="habits">
       <li id="habit-1">
         <div class="what">
-          <h3 class="t">Read /context before your first prompt</h3>
+          <h3 class="t"><span class="t-text">Read /context before your first prompt</span> <span class="ev-pill ev-design" tabindex="0" data-tip="The official documentation or price list says so, and I did not measure it myself.">Documented</span></h3>
           <p class="r">Open a fresh session in your project and run <span class="term" data-term="slash-command">/context</span> before you type anything, to see what is already loaded.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-5">Why</button><div class="why-body" id="why-5" hidden><p>By the docs, the <span class="term" data-term="system-prompt">system prompt</span>, memory files, tool names, skill descriptions and your rules files are in the context before your first <span class="term" data-term="prompt">prompt</span>, and /context shows the real breakdown. The example table in the docs is marked illustrative, so your numbers will differ.</p><p>Across my 2,017 sessions, my global rules file had a median of 21,605 characters, about 5,400 tokens, before any project file was added.</p></div></div>
       </li>
       <li id="habit-2">
         <div class="what">
-          <h3 class="t">Count what your own hooks put into your sessions</h3>
+          <h3 class="t"><span class="t-text">Count what your own hooks put into your sessions</span> <span class="ev-pill ev-observed" tabindex="0" data-tip="I saw it in my own session logs, but no controlled test shows that the rule caused it.">Observed</span></h3>
           <p class="r">Look through your session logs once for the text your hooks added, split by hook event, and keep only the hooks whose text you can give a reason for.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>A hook written months ago keeps writing into every session, whether or not anyone still reads it. My count of the session files Claude Code keeps on my disk found 6.86 million characters of hook context and 1.01 million of blocking messages.</p><p>The chapter on how the numbers were measured describes the count.</p></div></div>
@@ -1059,6 +1088,9 @@ w.addEventListener("click", function (e) {
 </script>
 <script src="/case-files/terms.js" defer></script>
 <script src="/mail-copy.js" defer></script>
+<script>
+(function(){var b=document.getElementById('ev-help'),p=document.getElementById('ev-pop');if(!b||!p)return;function set(o){b.setAttribute('aria-expanded',o?'true':'false');p.hidden=!o;}b.addEventListener('click',function(){set(p.hidden);});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){set(false);b.focus();}});})();
+</script>
 <!--site-nav-js:start-->
 <script>
 (function () {

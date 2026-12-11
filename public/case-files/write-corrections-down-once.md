@@ -49,35 +49,35 @@ Sizes in kilobytes, taken from saved copies of the file and from the times an ag
 
 Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session. Paste the rules into the file your agent reads.
 
-1. **When your human gives you the same correction a second time, write it into the rules file in that turn.** Write it as one short line that says what you do and when. First search the file for a line that already covers the topic, and sharpen that line without making it longer if its trigger fits the moment.
+1. **When your human gives you the same correction a second time, write it into the rules file in that turn.** *Evidence: Observed.* Write it as one short line that says what you do and when. First search the file for a line that already covers the topic, and sharpen that line without making it longer if its trigger fits the moment.
 
    Why: I gave the correction about links eight times between 10 and 27 November, because the old rule never matched the moment (rule 3). The file also grew through lines I already had: the average rule line went from 289 to 485 characters in the month, while the number of lines went from 23 to 55. So an existing line is sharpened and no new one is added.
 
-2. **Do not turn every correction into a rule.** A correction stays out of the rules file when it is about one task or one file, when it is a taste that may change next week, or when an existing line already covers it, so you sharpen that line. A permission that applies every time is the exception and becomes a standing line at once (rule 5).
+2. **Do not turn every correction into a rule.** *Evidence: Observed.* A correction stays out of the rules file when it is about one task or one file, when it is a taste that may change next week, or when an existing line already covers it, so you sharpen that line. A permission that applies every time is the exception and becomes a standing line at once (rule 5).
 
    Why: Writing everything down more than tripled my global file in three weeks. Of the 85 edits that month, 79 made it longer, by 17.6 KB together. I did not count how many corrections this rule would have kept out, so it is the rule I would set, not one I tested.
 
-3. **Start every rule with the moment it applies.** Name the moment by what you do, for example "whenever you name a file", not by what you were told to do.
+3. **Start every rule with the moment it applies.** *Evidence: Tested.* Name the moment by what you do, for example "whenever you name a file", not by what you were told to do.
 
    Why: The old rule about links sat inside the longest line of my file and applied only when the agent was told to point me at something. A result list with a folder path and bare file names never matched, so the rule never fired. Its own line with the trigger "you name a file" fixed it.
 
    Effect measured: together with rule 4, the share of replies that named a file without a link fell from 25.6% to 13.0%. The line and the check arrived together, so those numbers cannot say how much of the drop is the trigger. In the controlled test the rule alone removed about three quarters of the missing links in the first reply (150 of 638 file names without a link against 489 of 489 with neither). Of 20 last replies, 9 were fully linked, against 0 of 20 with neither the rule nor the check.
 
-4. **Where a script can check the rule, add a check that runs when you finish.** A rule says what to do and a check notices when you did not, so give a rule a check whenever the break is visible in the text. In Claude Code, a hook can enforce this: a Stop hook runs a script when the agent finishes and can send the agent back to work, and Claude Code ends that loop itself after eight blocks in a row.
+4. **Where a script can check the rule, add a check that runs when you finish.** *Evidence: Tested.* A rule says what to do and a check notices when you did not, so give a rule a check whenever the break is visible in the text. In Claude Code, a hook can enforce this: a Stop hook runs a script when the agent finishes and can send the agent back to work, and Claude Code ends that loop itself after eight blocks in a row.
 
    Why: The link rule had nothing that enforced it, which is why I had to repeat it. Even with the check, the agent still forgot the link in about one reply in eight.
 
    Effect measured: replies that named a file without a link fell from 25.6% before the rule and the check to 13.0% with both. On single days the share of replies without a link was 7.1 to 11.9% from 30 November to 3 December, and back at 16.2 to 22.2% from 4 to 7 December. The check also stopped 669 replies that would have reached me without a link. The rule and the check arrived together, so these numbers do not show that the check alone caused the drop. In the controlled test the check alone cut the file names without a link in the last reply from 489 of 489 (no rule, no check) to 23 of 908 (3%), and 12 of 20 last replies were fully linked.
 
-5. **Look up a permission that was already given before you ask for it again.** Write a permission that applies every time as a standing one, name the exact action, and ask only for what it does not cover.
+5. **Look up a permission that was already given before you ask for it again.** *Evidence: Observed.* Write a permission that applies every time as a standing one, name the exact action, and ask only for what it does not cover.
 
    Why: Before 1 December my only message to an agent was a yes to push or deploy 36 times, in 33 sessions, 10 of them on one day. Messages I recovered from the session logs add at least 7 more, 6 before 1 December and 1 after. Each time I had already given the same answer in another session.
 
-6. **Keep a rule in the file as a short instruction and move its history to a second file.** Put the date, the incident and the reasoning into a detail file that you read only when you act on that rule, and leave one line with the instruction in the rules file. In Claude Code, name the detail file by its path and do not import it with `@path`, because an imported file loads together with the file that imports it.
+6. **Keep a rule in the file as a short instruction and move its history to a second file.** *Evidence: Observed.* Put the date, the incident and the reasoning into a detail file that you read only when you act on that rule, and leave one line with the instruction in the rules file. In Claude Code, name the detail file by its path and do not import it with `@path`, because an imported file loads together with the file that imports it.
 
    Why: Every trim kept the old wording in a second file, which grew from 98 KB on 3 December to 127 KB after the fourth trim on 7 December, while the rules file stayed between 26 and 30 KB until that trim. On 9 December the fifth trim moved the whole old text of the rules into that file as one section: it grew from 141 KB to 173 KB, more than the 21 KB the rules file lost. I did not check what else went in.
 
-7. **Write down the size at which you trim, back up the old text, and trim when the file crosses that size.** Pick a size in bytes for the rules file, check it at the end of a session that changed it, and trim at once when it is above that size. Before you trim, copy the whole file to a dated backup, move text word for word, and compare line by line before you finish. In Claude Code, a file over the recommended 200 lines gets a warning at startup and in `/status`, but that counts lines and not bytes, so the size you write down is still yours to check.
+7. **Write down the size at which you trim, back up the old text, and trim when the file crosses that size.** *Evidence: Observed.* Pick a size in bytes for the rules file, check it at the end of a session that changed it, and trim at once when it is above that size. Before you trim, copy the whole file to a dated backup, move text word for word, and compare line by line before you finish. In Claude Code, a file over the recommended 200 lines gets a warning at startup and in `/status`, but that counts lines and not bytes, so the size you write down is still yours to check.
 
    Why: After the first trim the file went from 21.5 KB to 26.5 KB in three days and to 29.7 KB in four. Each of my second, third and fourth trims started when the file was already above 27 KB, so a size written down in advance would have started each trim earlier. Two days after the fourth trim it stood at 24.5 KB again.
 
@@ -98,25 +98,25 @@ Claude Code has built-in versions of some parts of this loop. I read its documen
 
 *An agent cannot do these.*
 
-1. **Say a correction so that it fits in a rule.** Name the thing, the moment it applies and what should happen, for example "when you point me at a result, give me the link".
+1. **Say a correction so that it fits in a rule.** *Evidence: Observed.* Name the thing, the moment it applies and what should happen, for example "when you point me at a result, give me the link".
 
    Why: A correction like "remember this" has no moment in it, so neither the agent nor I can put it into a file. The corrections that held were those where I could write the moment and the action as one sentence.
 
-2. **When the same correction comes a second time, ask why the agent missed it.** Ask the agent to find where the rule is, what triggers it and why that did not fire, before you ask it to try harder.
+2. **When the same correction comes a second time, ask why the agent missed it.** *Evidence: Observed.* Ask the agent to find where the rule is, what triggers it and why that did not fire, before you ask it to try harder.
 
    Why: After my eighth message about links I asked exactly that, and the answer was a rule hidden in a long line with a narrow trigger. Seven messages asking the agent to remember it better had not worked.
 
-3. **Once a week, count your repeats and weigh the file.** Search your own messages for the words you use when you repeat yourself and list the corrections that appear three or more times. Run one command that prints the size of the rules file in bytes and its number of lines, and keep both results in a note with the date.
+3. **Once a week, count your repeats and weigh the file.** *Evidence: Observed.* Search your own messages for the words you use when you repeat yourself and list the corrections that appear three or more times. Run one command that prints the size of the rules file in bytes and its number of lines, and keep both results in a note with the date.
 
    Why: Check the tool you count with, not only the numbers. The copy of my messages showed three line-break corrections, and the real count was six, because the copy had dropped some of my messages (see the counting trap at the end of the page).
 
    My global file is not under version control, so I could rebuild its history only from four moments when an agent wrote the whole file and from my backups before trims, with no values for the days in between.
 
-4. **Put the rules file under version control.** Keep the file in a folder that git tracks, or copy it into one when you change it, so each change has a date and a size.
+4. **Put the rules file under version control.** *Evidence: Observed.* Keep the file in a folder that git tracks, or copy it into one when you change it, so each change has a date and a size.
 
    Why: The file for this website is tracked, and its 43 changes gave me an exact curve in minutes. For the global file the same question took a scan of about 3,000 transcripts.
 
-5. **When a second tool reads a copy of the file, keep the two texts identical and compare them after each change.** Run a diff of the file and its copy, or compare their hashes, and fix any difference at once unless you write down why a line differs.
+5. **When a second tool reads a copy of the file, keep the two texts identical and compare them after each change.** *Evidence: Observed.* Run a diff of the file and its copy, or compare their hashes, and fix any difference at once unless you write down why a line differs.
 
    Why: On 7 December my Codex copy was 25.7 KB against 23.5 KB for the Claude file. The diff showed nine changed lines: the copy still held lines that the Claude file had moved into hooks, and I found that only by measuring. After the reset on 9 December both files are 3,429 bytes, and a byte-for-byte comparison and their SHA-256 hashes confirm they are the same text. Two identical files cannot drift apart, so keeping them identical is cheaper than keeping a list of differences.
 

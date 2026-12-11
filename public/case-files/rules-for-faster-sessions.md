@@ -30,29 +30,29 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 Anthropic's best practices page says a line in this file is a request the agent usually follows, and that a rule without exceptions belongs in a hook instead. The same page says to delete a hook that only enforces a preference. All six rules below depend on judgment (which tests cover a change, which command counts as long, which step is routine), so I wrote them as plain lines. Rules 2, 4 and 5 end with a related Claude Code setting, but the setting does not replace the rule.
 
-1. **Test only what changed.** Before a commit, run the smallest relevant check for the changed files (for example `vitest related --run <files>`). Run the full check before you merge or open a pull request, and again when related tests cannot be identified.
+1. **Test only what changed.** *Evidence: Observed.* Before a commit, run the smallest relevant check for the changed files (for example `vitest related --run <files>`). Run the full check before you merge or open a pull request, and again when related tests cannot be identified.
 
    Why: The commit waits until the tests are done, so a shorter test run means a shorter wait.
 
-2. **Long commands go to the background.** Run any command that may take more than about two minutes in the background. While it runs, keep doing independent work, and end your reply only when nothing else is left to do. When the notification arrives, check the result before you report the work as done. Never wait in a loop. In Claude Code, a foreground command that reaches its timeout moves to the background by itself, and the environment variable `BASH_DEFAULT_TIMEOUT_MS` sets that timeout (default two minutes).
+2. **Long commands go to the background.** *Evidence: Documented.* Run any command that may take more than about two minutes in the background. While it runs, keep doing independent work, and end your reply only when nothing else is left to do. When the notification arrives, check the result before you report the work as done. Never wait in a loop. In Claude Code, a foreground command that reaches its timeout moves to the background by itself, and the environment variable `BASH_DEFAULT_TIMEOUT_MS` sets that timeout (default two minutes).
 
    Why: While the agent waits for a foreground command, it cannot move on. Claude Code moves the command to the background only when the timeout hits (two minutes by default), so the rule saves those first two minutes and lets the agent choose what to do meanwhile. To follow a running command without polling, the agent can use the Monitor tool, which runs it in the background and sends each line of its output back.
 
-3. **No go-ahead questions for routine steps.** Do not ask for a go-ahead on routine steps (a commit of your own work where committing is allowed, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.
+3. **No go-ahead questions for routine steps.** *Evidence: My preference.* Do not ask for a go-ahead on routine steps (a commit of your own work where committing is allowed, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.
 
    Why: Every question that blocks further work stops the session until I answer, even when the answer is a plain "yes".
 
-4. **Give new scripts a time limit.** Give a new script that runs over a large folder tree a time limit built into the script or your tool's timeout setting, or run it in the background with progress lines and stop it if the lines stop coming. In Claude Code, the same environment variable `BASH_DEFAULT_TIMEOUT_MS` sets the timeout of a foreground command.
+4. **Give new scripts a time limit.** *Evidence: My preference.* Give a new script that runs over a large folder tree a time limit built into the script or your tool's timeout setting, or run it in the background with progress lines and stop it if the lines stop coming. In Claude Code, the same environment variable `BASH_DEFAULT_TIMEOUT_MS` sets the timeout of a foreground command.
 
    Why: I cannot know in advance how long a new script takes on a large folder tree. Without a time limit or progress lines, a hanging script looks just like a slow one.
 
-5. **Link node_modules into a new worktree.** In an npm project without workspaces, create a worktree by linking `node_modules` from the main checkout when the lockfile and the Node version match (on Windows a junction, which is a link to a folder). If they do not match, or the worktree needs different dependencies, remove the link first (`rmdir node_modules` removes only the link) and then run `npm ci` inside the new worktree. Never run `npm ci` through the link, because it empties the main checkout's `node_modules`. In Claude Code, the setting `worktree.symlinkDirectories` links the folders you list into every worktree that Claude Code creates. It does not check the lockfile or the Node version, and it does not apply to worktrees made by your own script.
+5. **Link node_modules into a new worktree.** *Evidence: Tested.* In an npm project without workspaces, create a worktree by linking `node_modules` from the main checkout when the lockfile and the Node version match (on Windows a junction, which is a link to a folder). If they do not match, or the worktree needs different dependencies, remove the link first (`rmdir node_modules` removes only the link) and then run `npm ci` inside the new worktree. Never run `npm ci` through the link, because it empties the main checkout's `node_modules`. In Claude Code, the setting `worktree.symlinkDirectories` links the folders you list into every worktree that Claude Code creates. It does not check the lockfile or the Node version, and it does not apply to worktrees made by your own script.
 
    Why: The two checks, the lockfile and the Node version, guard against using packages that do not fit the project. Because a link shares one folder, what npm does inside the worktree can reach the main checkout. I tested this on 2026-12-09 in a tiny throwaway project (Windows 10, npm 11): `npm install` replaced the link with the worktree's own folder and left the main checkout alone, but `npm ci` emptied the main checkout's `node_modules` before it installed into the worktree. After I had removed the link with `rmdir`, `npm ci` left the main checkout alone.
 
    Effect measured: linking took 0.02 s, a copy 4.4 s and `npm ci` 8.6 s for the same worktree (median of five runs, see How the numbers were measured).
 
-6. **Split parallel work by file.** When several sessions work in one repository, stay inside the files your task names, so two branches never touch the same file.
+6. **Split parallel work by file.** *Evidence: My preference.* When several sessions work in one repository, stay inside the files your task names, so two branches never touch the same file.
 
    Why: Two branches that change the same file can end in a merge conflict, which someone has to resolve before the work lands.
 
@@ -60,17 +60,17 @@ Anthropic's best practices page says a line in this file is a request the agent 
 
 *An agent cannot do these.*
 
-1. **Answer decisions in one round.** Have the agent put independent decisions into one question, and keep decisions apart when the answer to one changes the next.
+1. **Answer decisions in one round.** *Evidence: Observed.* Have the agent put independent decisions into one question, and keep decisions apart when the answer to one changes the next.
 
    Why: My reply time was 41 % of all session time, so every question that can be avoided or bundled saves a wait.
 
    Or use the [/cold-case](https://jakobchristensen.com/skills/cold-case/) skill: it collects the open questions of all your sessions into one pass.
 
-2. **Write a brief that needs no follow-up.** Give the agent everything it needs to finish the task without asking you anything.
+2. **Write a brief that needs no follow-up.** *Evidence: My preference.* Give the agent everything it needs to finish the task without asking you anything.
 
    Why: Each follow-up question stops the agent until you answer, so every point you settle in the brief saves a wait.
 
-3. **Send small changes together.** Collect related small requests and send them as one batch. The agent runs the related tests as it goes and the full check once, when the batch is ready to merge, not after every change.
+3. **Send small changes together.** *Evidence: My preference.* Collect related small requests and send them as one batch. The agent runs the related tests as it goes and the full check once, when the batch is ready to merge, not after every change.
 
    Why: The full check takes the same time however small the change, so running it after every tiny change repeats that wait each time.
 

@@ -32,7 +32,7 @@ Counted by hand from what the agent had written just before my message. Of the 1
 
 Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session. Paste the rules into the file your agent reads.
 
-1. **Wait only for what will wake you, and check everything else yourself.** You may end your turn to wait for something that reports back and wakes you, such as a background command, a timer or a helper agent. If nothing will report back, for example a run in another window or a file that nobody announces, check it yourself with short checks until the result is there. Report only after you have read the result.
+1. **Wait only for what will wake you, and check everything else yourself.** *Evidence: Observed.* You may end your turn to wait for something that reports back and wakes you, such as a background command, a timer or a helper agent. If nothing will report back, for example a run in another window or a file that nobody announces, check it yourself with short checks until the result is there. Report only after you have read the result.
 
    Why: Of the 104 unplanned stops, 43 happened while the agent waited for a result, mostly a merge of finished work into the main branch. Nothing woke the agent, so the job sat idle for a median of 10 minutes before I noticed, and in 8 of the 43 cases for over 30 minutes. My stop hook, which runs each time the agent ends its turn, also logged 301 stops with open items in one week, and in 163 of them (54 %) a background run was still going. Such a run wakes the agent when it ends, so those 163 are not proof of early stops.
 
@@ -42,7 +42,7 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    Checked against the Claude Code documentation on 2026-12-11: it names these fields and the limit of 8 blocks in a row, but it does not say in so many words that a finished background command wakes the agent. That part rests on what I saw in my own sessions.
 
-2. **At the start of a job with several parts, write the parts into a checklist file and tick them off.** Finish only when every part is ticked, and read the list once more before you say you are done.
+2. **At the start of a job with several parts, write the parts into a checklist file and tick them off.** *Evidence: Observed.* Finish only when every part is ticked, and read the list once more before you say you are done.
 
    Why: Of the 301 stops with open items that my hook logged in one week, 203 had a checklist with unticked items, and in 53 the agent's own plan had unfinished steps. A list in a file survives a long conversation and a plain intention does not, but it helps only while it belongs to the job at hand. One list copied from another session inflates the 203 (see How the numbers were measured).
 
@@ -50,11 +50,11 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    The controlled test could not show whether this hook works, because every run solved every part even without one (see Does the stop hook help in a controlled test?).
 
-3. **Do the routine next step instead of offering it.** Ask only when the step is a matter of my taste, cannot be undone, or is not your work.
+3. **Do the routine next step instead of offering it.** *Evidence: Observed.* Ask only when the step is a matter of my taste, cannot be undone, or is not your work.
 
    Why: 21 of the 104 stops ended on a question or an offer, for example whether the agent should run the next check. When the step is routine, the question only makes me type a yes. The line between a question and an offer is blurry, so the 21 may be a little off.
 
-4. **End with the result and name what is still open and why.** Do not stop on a report that lists parts you could still build.
+4. **End with the result and name what is still open and why.** *Evidence: Observed.* Do not stop on a report that lists parts you could still build.
 
    Why: 27 of the 104 stops ended on a report with parts left unbuilt. A report that sounds finished makes me believe the job is done, so I find the open part late.
 
@@ -64,11 +64,11 @@ Every line in a rules file is read on every request. The four rules above, as do
 
 *An agent cannot do these.*
 
-1. **Mark the stops you want.** Where you want a human gate, write the rule so that the agent says in plain words that it is waiting for you, for example "say continue".
+1. **Mark the stops you want.** *Evidence: Observed.* Where you want a human gate, write the rule so that the agent says in plain words that it is waiting for you, for example "say continue".
 
    Why: 20 of my 135 wake-ups were planned stops. Without a marker I could not tell a planned gate from a stop that cost me time, so I had to read each one.
 
-2. **Use a stop hook as a safety net, not as the cure.** A hook that blocks the end of a turn while a checklist has open items catches the careless stops. Keep a cap on how often it may block, so that it cannot loop, and let it read what the agent just said.
+2. **Use a stop hook as a safety net, not as the cure.** *Evidence: Tested.* A hook that blocks the end of a turn while a checklist has open items catches the careless stops. Keep a cap on how often it may block, so that it cannot loop, and let it read what the agent just said.
 
    Why: Even with my hook, 301 stops with open items got through in one week, 43 of them after the hook had used up its blocks. A hook cannot decide whether the job is really done.
 
@@ -78,7 +78,7 @@ Every line in a rules file is read on every request. The four rules above, as do
 
    Effect in the controlled test: all 10 runs solved every part with the hook and without it, so no effect could be shown. The hook blocked once, wrongly, in a run that had already solved everything (see Does the stop hook help in a controlled test?).
 
-3. **Count your own wake-up messages once a week.** Count only the ones you typed after the agent had really stopped, so you can see whether a new rule helps. The script [count-wakeups.mjs](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/count-wakeups.mjs) does this for Claude Code session files: run `node count-wakeups.mjs` and it prints the count per week.
+3. **Count your own wake-up messages once a week.** *Evidence: My preference.* Count only the ones you typed after the agent had really stopped, so you can see whether a new rule helps. The script [count-wakeups.mjs](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/count-wakeups.mjs) does this for Claude Code session files: run `node count-wakeups.mjs` and it prints the count per week.
 
    Why: The count follows how much parallel work I had to merge into the main branch in each period, so it moves for reasons other than my rules and I cannot say the new rules lowered it.
 

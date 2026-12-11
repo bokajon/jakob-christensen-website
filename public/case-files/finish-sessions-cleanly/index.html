@@ -494,6 +494,26 @@ body > .view-toggle { display: none !important; }
   @media (prefers-reduced-motion: reduce) { .view-toggle::after { transition: none; } }
 </style>
 <!--cb:head:end-->
+<style id="ev-tags">
+.ev-pill{display:inline-block;padding:.12rem .55rem;border:1px solid color-mix(in srgb,var(--learn) 60%,transparent);border-radius:999px;font-size:.6875rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;line-height:1.3;color:var(--learn);background:color-mix(in srgb,var(--learn) 10%,transparent);white-space:nowrap}
+.ev-tested{background:color-mix(in srgb,var(--learn) 22%,transparent)}
+.ev-pref{border-style:dashed}
+.ev-legend{margin:.2rem 0 .8rem}
+.ev-help{display:inline-flex;align-items:center;gap:.5rem;min-height:2rem;padding:.2rem .7rem .2rem .35rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--learn);font:inherit;font-size:.875rem;cursor:pointer}
+.ev-help:hover,.ev-help:focus-visible,.ev-help[aria-expanded="true"]{border-color:var(--learn)}
+.ev-help:focus-visible{outline:2px solid var(--learn);outline-offset:2px}
+.ev-q{display:inline-grid;place-items:center;width:1.3rem;height:1.3rem;border-radius:50%;border:1px solid var(--learn);font-size:.75rem;font-weight:700}
+.ev-pop{margin:0 0 1rem;padding:.9rem 1.1rem;border:1px solid var(--border);border-left:3px solid var(--learn);border-radius:.6rem;background:var(--surface);max-width:none}
+.ev-pop[hidden]{display:none}
+.ev-pop dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.6rem 1rem;align-items:baseline}
+.ev-pop dt{margin:0}.ev-pop dd{margin:0;color:var(--soft);font-size:.9375rem}
+@media (max-width:40rem){.ev-pop dl{grid-template-columns:minmax(0,1fr);gap:.15rem}.ev-pop dd{margin-bottom:.6rem}}
+
+.rules h3.t .ev-pill{margin-left:.7rem;vertical-align:.12em;cursor:help;position:relative}
+.ev-pill[data-tip]::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + .4rem);z-index:5;width:max-content;max-width:min(18rem,80vw);padding:.5rem .7rem;border:1px solid var(--learn);border-radius:.5rem;background:#1c1a19;color:var(--soft);font-size:.8125rem;font-weight:400;letter-spacing:0;text-transform:none;line-height:1.4;white-space:normal;opacity:0;pointer-events:none;transition:opacity .15s}
+.ev-pill[data-tip]:hover::after,.ev-pill[data-tip]:focus-visible::after{opacity:1}
+@media (prefers-reduced-motion:reduce){.ev-pill[data-tip]::after{transition:none}}
+</style>
 </head>
 <body>
   <!--site-nav:start--><div class="pg-prog" aria-hidden="true"><span></span></div>
@@ -575,6 +595,15 @@ body > .view-toggle { display: none !important; }
     </section>
 
     <h2>Rules for your agent<span class="h2-note">Paste into CLAUDE.md or AGENTS.md.</span></h2>
+    <p class="ev-legend"><button type="button" class="ev-help" id="ev-help" aria-expanded="false" aria-controls="ev-pop"><span class="ev-q" aria-hidden="true">?</span> What do these labels mean?</button></p>
+    <div class="ev-pop" id="ev-pop" role="region" aria-label="What the evidence labels mean" hidden>
+      <dl>
+        <dt><span class="ev-pill ev-tested">Tested</span></dt><dd>I ran a controlled test that covers this rule. The result is on this page, whichever way it went.</dd>
+        <dt><span class="ev-pill ev-observed">Observed</span></dt><dd>I saw it in my own session logs, but no controlled test shows that the rule caused it.</dd>
+        <dt><span class="ev-pill ev-design">Documented</span></dt><dd>The official documentation or price list says so, and I did not measure it myself.</dd>
+        <dt><span class="ev-pill ev-pref">My preference</span></dt><dd>It is how I like to work, and I have no data that it pays off for you.</dd>
+      </dl>
+    </div>
     <p class="h2sub">Paste these rules into the file your agent reads at the start of every session: <span class="term" data-term="rules-file">CLAUDE.md</span> for Claude Code, AGENTS.md for Codex. By default Claude Code reads AGENTS.md only when there is no CLAUDE.md, but from version 2.1.277 the setting "Project instructions" in <code>/config</code> makes it read both. Anthropic's best-practices page says a rule with no exceptions belongs in a hook.</p>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
@@ -583,42 +612,42 @@ body > .view-toggle { display: none !important; }
     <ol class="rules" id="orders">
       <li id="rule-1">
         <div class="what">
-          <h3 class="t">Merge before you say done</h3>
+          <h3 class="t"><span class="t-text">Merge before you say done</span> <span class="ev-pill ev-tested" tabindex="0" data-tip="I ran a controlled test that covers this rule. The result is on this page, whichever way it went.">Tested</span></h3>
           <p class="r">Commit your own finished work and, where the project's workflow and the user allow it, merge it into the default branch before you report a session as done. Then push it if a remote exists, otherwise say that it stays local. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>Once the chat is closed, it is easy to forget which branch it was working on. An unmerged branch then looks the same whether it is still in progress or simply forgotten.</p><p class="eff"><b>Effect measured:</b> in the controlled test the agent committed and merged in 23 of 23 runs with the rules and in 1 of 24 without them. The rules file held all rules at once, so the test cannot pin this on this rule alone.</p></div></div>
       </li>
       <li id="rule-2">
         <div class="what">
-          <h3 class="t">Never say done while something is open</h3>
+          <h3 class="t"><span class="t-text">Never say done while something is open</span> <span class="ev-pill ev-tested" tabindex="0" data-tip="I ran a controlled test that covers this rule. The result is on this page, whichever way it went.">Tested</span></h3>
           <p class="r">Never report "done" while something is open. Before you report completion, check your task's required <span class="term" data-term="check">checks</span>, open questions, uncommitted changes and unfinished background jobs, and do not change unrelated work to satisfy this. A job counts as finished only when its exit status or task state confirms that it ended, and you check separately that it succeeded. If something is still open, end with what it waits for. In Claude Code, a hook can enforce this: a <code>Stop</code> hook that exits with code 2 sends the agent back to work with the script's message.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>"Done" reads like permission to close the chat. If something is still running at that moment, nobody is watching it anymore.</p><p class="eff"><b>Effect measured:</b> in the controlled test the working tree was clean at the end in 19 of 23 runs with the rules and in 1 of 24 without them. But a background process was still running in 5 of 23 runs with the rules and in 3 of 24 without them, so the rules did not make the agent stop what it had started.</p></div></div>
       </li>
       <li id="rule-3">
         <div class="what">
-          <h3 class="t">Check the branch before removing its worktree</h3>
+          <h3 class="t"><span class="t-text">Check the branch before removing its worktree</span> <span class="ev-pill ev-design" tabindex="0" data-tip="The official documentation or price list says so, and I did not measure it myself.">Documented</span></h3>
           <p class="r">Remove a worktree from outside its folder, and only after its branch is in the default branch and the folder holds no uncommitted work: <code>git merge-base --is-ancestor &lt;branch&gt; &lt;default&gt;</code> succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, <code>git merge-tree --write-tree &lt;default&gt; &lt;branch&gt;</code> exits with 0 and prints the same id as <code>git rev-parse &lt;default&gt;^{tree}</code>, which means merging the branch now would add nothing. If anything is unclear, keep the branch and the folder. Delete the branch with <code>git branch -d</code>, and use <code>-D</code> only after that second check. In Claude Code, a hook can enforce this: a script can run these checks before the agent removes the work folder.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>The second command is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged.</p><p>The work folder is the easiest place to finish a branch, because everything the agent worked on is still there. Once it is gone, you have to look the branch up again.</p></div></div>
       </li>
       <li id="rule-4">
         <div class="what">
-          <h3 class="t">Close with a report that can be checked</h3>
+          <h3 class="t"><span class="t-text">Close with a report that can be checked</span> <span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data that it pays off for you.">My preference</span></h3>
           <p class="r">End with a short report that can be checked: what is not pushed, what is not deployed (not live yet), and for each finished step the check or command you ran and what it showed, one line each. Leave out secrets.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>With a report like that you see what is left without scrolling through the whole chat, and you can rerun any command to check what the agent claims. Simon Willison makes the same point (see Sources): the job is to deliver code you have proven to work.</p></div></div>
       </li>
       <li id="rule-5">
         <div class="what">
-          <h3 class="t">Name your open branches in the handoff note</h3>
+          <h3 class="t"><span class="t-text">Name your open branches in the handoff note</span> <span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data that it pays off for you.">My preference</span></h3>
           <p class="r">A <span class="term" data-term="handoff">handoff note</span> names the open branches of this task and what each is missing from the default branch.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-5">Why</button><div class="why-body" id="why-5" hidden><p>Whatever the note leaves out, the next session has to dig up again.</p></div></div>
       </li>
       <li id="rule-6">
         <div class="what">
-          <h3 class="t">Write down what you put off</h3>
+          <h3 class="t"><span class="t-text">Write down what you put off</span> <span class="ev-pill ev-tested" tabindex="0" data-tip="I ran a controlled test that covers this rule. The result is on this page, whichever way it went.">Tested</span></h3>
           <p class="r">Write every step you put off into the project's existing to-do or handoff file in the repository, in the same turn, without duplicates. If the project has none, ask where to put it. Do not edit files during read-only tasks.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>A step that exists only in a chat is out of sight once it is closed. A file in the repository is still there when the next session starts.</p><p class="eff"><b>Effect measured:</b> in the controlled test the agent changed the to-do file in 6 of 23 runs with the rules and in none of 24 without them.</p></div></div>
@@ -639,21 +668,21 @@ body > .view-toggle { display: none !important; }
     <ol class="rules" id="habits">
       <li id="habit-1">
         <div class="what">
-          <h3 class="t">Ask before you close</h3>
+          <h3 class="t"><span class="t-text">Ask before you close</span> <span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data that it pays off for you.">My preference</span></h3>
           <p class="r">Before you close a chat, ask your agent whether anything is still open. I use <a href="/skills/am-i-done/">/am-i-done</a> for this.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-7">Why</button><div class="why-body" id="why-7" hidden><p>Closing a chat takes its open points out of sight, and asking before you close is cheaper than finding them later.</p></div></div>
       </li>
       <li id="habit-2">
         <div class="what">
-          <h3 class="t">Push regularly</h3>
+          <h3 class="t"><span class="t-text">Push regularly</span> <span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data that it pays off for you.">My preference</span></h3>
           <p class="r">Push your local commits regularly, for example with <a href="/skills/strays/">/strays</a>. It finds work that is only on your computer and pushes it safely.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-8">Why</button><div class="why-body" id="why-8" hidden><p>A commit that was never pushed or backed up can be lost if your machine fails.</p></div></div>
       </li>
       <li id="habit-3">
         <div class="what">
-          <h3 class="t">Let a hook catch a false "done"</h3>
+          <h3 class="t"><span class="t-text">Let a hook catch a false "done"</span> <span class="ev-pill ev-design" tabindex="0" data-tip="The official documentation or price list says so, and I did not measure it myself.">Documented</span></h3>
           <p class="r">In Claude Code, ask your agent to add a <span class="term" data-term="stop-hook">Stop hook</span> that sends the agent back when it says "done" while work is uncommitted or a job still runs. In other agents, ask whether they offer a similar hook. Without a script, you can type <code>/goal</code> with a condition such as "everything is committed, merged and pushed": after each answer a model checks the condition and sends the agent back to work until it holds. The /goal condition applies to the current session only.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-9">Why</button><div class="why-body" id="why-9" hidden><p>"Why a hook" below lists what to watch out for.</p><p>A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time.</p><p class="eff">The controlled test used no hook, so this habit was not tested.</p></div></div>
@@ -1187,6 +1216,9 @@ w.addEventListener("click", function (e) {
 </script>
 <script src="/case-files/terms.js" defer></script>
 <script src="/mail-copy.js" defer></script>
+<script>
+(function(){var b=document.getElementById('ev-help'),p=document.getElementById('ev-pop');if(!b||!p)return;function set(o){b.setAttribute('aria-expanded',o?'true':'false');p.hidden=!o;}b.addEventListener('click',function(){set(p.hidden);});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){set(false);b.focus();}});})();
+</script>
 <!--site-nav-js:start-->
 <script>
 (function () {

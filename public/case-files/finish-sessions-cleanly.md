@@ -70,31 +70,31 @@ It prints one line per repository and the totals. Like the prompt, it measures a
 
 Paste these rules into the file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex. By default Claude Code reads AGENTS.md only when there is no CLAUDE.md, but from version 2.1.277 the setting "Project instructions" in `/config` makes it read both. Anthropic's best-practices page says a rule with no exceptions belongs in a hook.
 
-1. **Merge before you say done.** Commit your own finished work and, where the project's workflow and the user allow it, merge it into the default branch before you report a session as done. Then push it if a remote exists, otherwise say that it stays local. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.
+1. **Merge before you say done.** *Evidence: Tested.* Commit your own finished work and, where the project's workflow and the user allow it, merge it into the default branch before you report a session as done. Then push it if a remote exists, otherwise say that it stays local. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.
 
    Why: Once the chat is closed, it is easy to forget which branch it was working on. An unmerged branch then looks the same whether it is still in progress or simply forgotten.
 
    Effect measured: in the controlled test the agent committed and merged in 23 of 23 runs with the rules and in 1 of 24 without them. The rules file held all rules at once, so the test cannot pin this on this rule alone.
 
-2. **Never say done while something is open.** Never report "done" while something is open. Before you report completion, check your task's required checks, open questions, uncommitted changes and unfinished background jobs, and do not change unrelated work to satisfy this. A job counts as finished only when its exit status or task state confirms that it ended, and you check separately that it succeeded. If something is still open, end with what it waits for. In Claude Code, a hook can enforce this: a `Stop` hook that exits with code 2 sends the agent back to work with the script's message.
+2. **Never say done while something is open.** *Evidence: Tested.* Never report "done" while something is open. Before you report completion, check your task's required checks, open questions, uncommitted changes and unfinished background jobs, and do not change unrelated work to satisfy this. A job counts as finished only when its exit status or task state confirms that it ended, and you check separately that it succeeded. If something is still open, end with what it waits for. In Claude Code, a hook can enforce this: a `Stop` hook that exits with code 2 sends the agent back to work with the script's message.
 
    Why: A check here means the project's tests, lint and build. "Done" reads like permission to close the chat. If something is still running at that moment, nobody is watching it anymore.
 
    Effect measured: in the controlled test the working tree was clean at the end in 19 of 23 runs with the rules and in 1 of 24 without them. But a background process was still running in 5 of 23 runs with the rules and in 3 of 24 without them, so the rules did not make the agent stop what it had started.
 
-3. **Check the branch before removing its worktree.** Remove a worktree from outside its folder, and only after its branch is in the default branch and the folder holds no uncommitted work: `git merge-base --is-ancestor <branch> <default>` succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, `git merge-tree --write-tree <default> <branch>` exits with 0 and prints the same id as `git rev-parse <default>^{tree}`, which means merging the branch now would add nothing. If anything is unclear, keep the branch and the folder. Delete the branch with `git branch -d`, and use `-D` only after that second check. In Claude Code, a hook can enforce this: a script can run these checks before the agent removes the work folder.
+3. **Check the branch before removing its worktree.** *Evidence: Documented.* Remove a worktree from outside its folder, and only after its branch is in the default branch and the folder holds no uncommitted work: `git merge-base --is-ancestor <branch> <default>` succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, `git merge-tree --write-tree <default> <branch>` exits with 0 and prints the same id as `git rev-parse <default>^{tree}`, which means merging the branch now would add nothing. If anything is unclear, keep the branch and the folder. Delete the branch with `git branch -d`, and use `-D` only after that second check. In Claude Code, a hook can enforce this: a script can run these checks before the agent removes the work folder.
 
    Why: The second command is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged. The work folder is the easiest place to finish a branch, because everything the agent worked on is still there. Once it is gone, you have to look the branch up again.
 
-4. **Close with a report that can be checked.** End with a short report that can be checked: what is not pushed, what is not deployed (not live yet), and for each finished step the check or command you ran and what it showed, one line each. Leave out secrets.
+4. **Close with a report that can be checked.** *Evidence: My preference.* End with a short report that can be checked: what is not pushed, what is not deployed (not live yet), and for each finished step the check or command you ran and what it showed, one line each. Leave out secrets.
 
    Why: With a report like that you see what is left without scrolling through the whole chat, and you can rerun any command to check what the agent claims. Simon Willison makes the same point (see Sources): the job is to deliver code you have proven to work.
 
-5. **Name your open branches in the handoff note.** A handoff note names the open branches of this task and what each is missing from the default branch.
+5. **Name your open branches in the handoff note.** *Evidence: My preference.* A handoff note names the open branches of this task and what each is missing from the default branch.
 
    Why: A handoff note is what a session leaves for the next one, so the next one can continue without reading the old chat. Whatever the note leaves out, the next session has to dig up again.
 
-6. **Write down what you put off.** Write every step you put off into the project's existing to-do or handoff file in the repository, in the same turn, without duplicates. If the project has none, ask where to put it. Do not edit files during read-only tasks.
+6. **Write down what you put off.** *Evidence: Tested.* Write every step you put off into the project's existing to-do or handoff file in the repository, in the same turn, without duplicates. If the project has none, ask where to put it. Do not edit files during read-only tasks.
 
    Why: A step that exists only in a chat is out of sight once it is closed. A file in the repository is still there when the next session starts.
 
@@ -116,15 +116,15 @@ Read its answer before you act on it: it can count a rule as already there on a 
 
 *An agent cannot do these.*
 
-1. **Ask before you close.** Before you close a chat, ask your agent whether anything is still open. I use [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) for this.
+1. **Ask before you close.** *Evidence: My preference.* Before you close a chat, ask your agent whether anything is still open. I use [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) for this.
 
    Why: Closing a chat takes its open points out of sight, and asking before you close is cheaper than finding them later.
 
-2. **Push regularly.** Push your local commits regularly, for example with [/strays](https://jakobchristensen.com/skills/strays/). It finds work that is only on your computer and pushes it safely.
+2. **Push regularly.** *Evidence: My preference.* Push your local commits regularly, for example with [/strays](https://jakobchristensen.com/skills/strays/). It finds work that is only on your computer and pushes it safely.
 
    Why: A commit that was never pushed or backed up can be lost if your machine fails.
 
-3. **Let a hook catch a false "done".** In Claude Code, ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs. In other agents, ask whether they offer a similar hook. Without a script, you can type `/goal` with a condition such as "everything is committed, merged and pushed": after each answer a model checks the condition and sends the agent back to work until it holds. The /goal condition applies to the current session only.
+3. **Let a hook catch a false "done".** *Evidence: Documented.* In Claude Code, ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs. In other agents, ask whether they offer a similar hook. Without a script, you can type `/goal` with a condition such as "everything is committed, merged and pushed": after each answer a model checks the condition and sends the agent back to work until it holds. The /goal condition applies to the current session only.
 
    Why: "Why a hook" below lists what to watch out for. A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time.
 
