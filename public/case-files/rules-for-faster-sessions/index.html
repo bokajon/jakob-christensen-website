@@ -251,7 +251,8 @@ body > .view-toggle { display: none !important; }
 .tb-ic::after { content: attr(data-tb-tip); position: absolute; top: calc(100% + 0.4rem); right: 0; white-space: nowrap; font-size: 0.75rem; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 0.4rem; padding: 0.2rem 0.5rem; opacity: 0; pointer-events: none; transition: opacity 0.15s ease; z-index: 5; }
 .tb-ic:hover::after, .tb-ic:focus-visible::after, .tb-ic.is-tip::after { opacity: 1; }
 .tb-ic.is-tip { color: var(--accent); }
-.cs-who .tb-ic svg { transform: translateY(1.5px); } /* envelope bottom sits on the name's baseline, centred it looked too high (Jakob, 2026-12-11) */
+.cs-who .tb-ic svg { transform: translateY(0.75px); opacity: 0.55; transition: opacity 0.15s ease; } /* half way between centred (looked too high) and on the baseline (looked too low), Jakob 2026-12-11. Dimmed so it reads quieter, full on hover (Jakob, 2026-12-11) */
+.cs-who .tb-ic:hover svg, .cs-who .tb-ic:focus-visible svg, .cs-who .tb-ic.is-tip svg { opacity: 1; }
 .cs-side { font-size: 1rem; line-height: 1.35; }
 .cs-side a { color: var(--muted); text-decoration: none; transition: color 0.15s ease; }
 .cs-side a:hover, .cs-side a:focus-visible { color: var(--fg); }
