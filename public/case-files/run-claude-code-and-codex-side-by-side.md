@@ -6,7 +6,7 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured 6 November to 9 December 2026 in the files of Claude Code, Codex and Antigravity, with their documentation read on 9 December and one marker test of AGENTS.md on 11 December.
 
-Several coding agents on one machine get in each other's way, and the numbers you read from their files mislead you about who did what. In my setup Claude Code, Codex (OpenAI's coding agent, not the ChatGPT chat app) and Antigravity (Google's coding agent, which runs Gemini models) work side by side: Claude Code leads, and Codex and Antigravity mostly run headless, which means a command starts them and nobody types into them. From 6 November to 3 December I started 177 Codex sessions myself and Claude started 59 headless ones. From 4 to 9 December it was 5 sessions by me against 211 headless runs, 192 of them on 8 December, one day after I built launchers (small scripts through which one agent starts another), so I do not yet know whether that stays normal. If you add a second or third agent, count the way this page does. These 3 rules for your agents and 4 habits for you are what I would set up first.
+Several coding agents on one machine get in each other's way, and the numbers you read from their files mislead you about who did what. In my setup Claude Code, Codex (OpenAI's coding agent, not the ChatGPT chat app) and Antigravity (Google's coding agent, which runs Gemini models) work side by side. Claude Code leads, and Codex and Antigravity mostly run headless. From 6 November to 3 December I started 177 Codex sessions myself and Claude started 59 headless ones. From 4 to 9 December it was 5 sessions by me against 211 headless runs, 192 of them on 8 December, a day after I built launchers (small scripts through which one agent starts another), so I do not yet know whether that is the new normal. If you add a second or third agent, count the way this page does. These 3 rules for your agents and 4 habits for you are what I would set up first.
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/)
 
@@ -16,7 +16,7 @@ Rule of thumb: **One agent leads, the others work as tools whose results it chec
 
 ## What each agent does for me
 
-These are differences I measured in my own folders, not a ranking. The windows differ: Codex since 6 November, Antigravity and commits since 26 November.
+These are differences I measured in my own folders, not a ranking. The time windows differ: Codex since 6 November, Antigravity and commits since 26 November.
 
 |  | Claude Code | Codex | Antigravity |
 | --- | --- | --- | --- |
@@ -30,67 +30,67 @@ These are differences I measured in my own folders, not a ranking. The windows d
 
 Claude Code reads CLAUDE.md, Codex reads AGENTS.md, and Antigravity reads AGENTS.md or GEMINI.md at the start of every session. Paste the rules into the file your agent reads.
 
-1. **Work in your own worktree on a branch with your own prefix.** Never work in the main checkout. Create a worktree for your task and a branch whose name starts with your own prefix, for example claude/<topic> or codex/<topic>, and never touch a branch with another agent's prefix. When one agent starts another, the starter first brings the helper's worktree up to date with the main branch and afterwards commits the helper's result itself. In Claude Code, `claude --worktree <name>` creates the worktree under `.claude/worktrees/` on a branch named `worktree-<name>`, so for a prefix of your own create the worktree with `git worktree add` instead.
+1. **Work in your own worktree on a branch with your own prefix.** Never work in the main checkout. Create a worktree for your task and a branch whose name starts with your own prefix, for example claude/<topic> or codex/<topic>. Never touch a branch with another agent's prefix. When one agent starts another, the starter first brings the helper's worktree up to date with the main branch and afterwards commits the helper's result itself. In Claude Code, `claude --worktree <name>` creates the worktree under `.claude/worktrees/` on a branch named `worktree-<name>`, so to get your own prefix create the worktree with `git worktree add` instead.
 
    Why: Git lets a branch be checked out in only one place, so agents sharing a folder get in each other's way. Among the 36 codex/ and 227 claude/ branches in my game repository I found no clash.
 
-   The part about the starter comes from 8 December, when a headless Codex run built nothing: its worktree was behind the main branch, its sandbox could not write git's own data for the worktree, and its approval requests were turned down at once. Since then my two launchers for code runs merge the main branch into the helper's branch right before the start, and the starting Claude session commits and integrates the result. Codex now documents `--approve-for-me` for `codex exec`, which sends approval requests to an automatic review under the workspace-write sandbox, and says that the older `--full-auto` is no longer supported. I did not test either.
+   The part about the starter comes from 8 December, when a headless Codex run built nothing: its worktree was behind the main branch, its sandbox could not write git's own data for the worktree and its approval requests were turned down at once. Since then my two code-run launchers merge the main branch into the helper's branch right before the start, and the starting Claude session commits and integrates the result. Codex now documents `--approve-for-me` for `codex exec`, which sends approval requests to an automatic review under the workspace-write sandbox, and says the older `--full-auto` is no longer supported. I tested neither.
 
-   Antigravity runs on purpose with the flag that approves every tool request, and its sandbox does not block git (tested on 8 December), so only this rule and a launcher warning on a changed branch protect it. The warning appears in none of my 8 launcher logs.
+   I run Antigravity on purpose with the flag that approves every tool request. Its sandbox does not block git (tested on 8 December), so only this rule and a launcher warning on a changed branch protect it. The warning appears in none of my 8 launcher logs.
 
 2. **Check the result file, not the return value.** Have every headless run write its answer into a named file, and let the agent that started it read that file. Never take a finished run, an exit code of 0 or an empty screen as proof that the work was done. In Codex, `codex exec -o <file>` (long form `--output-last-message`) writes the final message to a file and still prints it.
 
-   Why: Antigravity's documentation says that in headless mode an action that needs approval is turned down quietly: the run goes on, exits with 0 and leaves only a note in the error output. Two reports on its GitHub page describe exit 0 with empty output, or a hang on Windows, when another program starts it. Both were closed by September, but reports kept coming until late October, so closed does not mean fixed.
+   Why: Antigravity's documentation says that in headless mode an action that needs approval is turned down quietly: the run goes on, exits with 0 and leaves only a note in the error output. Two reports on its GitHub page describe exit 0 with empty output, or a hang on Windows, when another program starts it. Both were closed by September, but reports kept coming until late October, so a closed report does not mean fixed.
 
-   The Codex run of 8 December that built nothing (rule 1) is the same kind of failure, but I have not counted how often this happened in my own runs.
+   The Codex run of 8 December that built nothing (rule 1) is the same kind of failure, but I have not counted how often it happened in my own runs.
 
 3. **Give every headless run a budget, a lock, a time limit and its own output folder.** The launcher that one agent uses to start another must cap the number of runs, allow only one painting or editing run at a time, stop a run after a set time and send its output to a folder that no other run writes to.
 
-   Why: None of my five launchers has all four limits on its own. The one for skill images allows at most 7 runs per image and one painting session at a time but sets no time limit itself, and the one for art stops a run after 900 seconds and never overwrites a picture but has no budget or lock. The two for code runs have no time limit, budget or lock, and the Antigravity one sets its print timeout to 0 seconds, which means none.
+   Why: None of my five launchers sets all four limits itself. The one for skill images allows at most 7 runs per image and one painting session at a time but sets no time limit. The one for art stops a run after 900 seconds and never overwrites a picture but has no budget or lock. The two for code runs have no time limit, budget or lock, and the Antigravity one sets its print timeout to 0 seconds, which means none.
 
-   The volume is why it matters: on 8 December alone Claude started 192 headless Codex runs, and on 1 December Antigravity started 58 conversations in one burst and hit a quota error in 10 of its 71 log files.
+   It matters because of the volume: on 8 December alone Claude started 192 headless Codex runs, and on 1 December Antigravity started 58 conversations in one burst and hit a quota error in 10 of its 71 log files.
 
-   Headless runs also draw from your plan. The official Codex plugin for Claude Code hands a task to Codex with `/codex:rescue`, so you need no launcher for that route, and it says its usage counts toward Codex limits. I did not test it. Anthropic's help page says that `claude -p` draws from subscription limits, and Antigravity's plans page says nothing about it.
+   Headless runs also draw from your plan. The official Codex plugin for Claude Code hands a task to Codex with `/codex:rescue`, so that route needs no launcher, and the plugin says its usage counts toward Codex limits. I did not test it. Anthropic's help page says that `claude -p` draws from subscription limits, and Antigravity's plans page says nothing about it.
 
-Every line in a rule file is read on every request. The three rules above are 1,134 characters, which is about 284 tokens, and they go into all rule files.
+Every line in a rule file is read on every request. The three rules above are 1,134 characters, about 284 tokens, and they go into all rule files.
 
 ## Habits for you
 
 *An agent cannot do these.*
 
-1. **Give each agent its own job and note who made what.** Decide which jobs go to which agent and write it down. When results differ in style between the agents, note which agent made each one, because git will not tell you.
+1. **Give each agent its own job and note who made what.** Decide which jobs go to which agent and write it down. When the agents' results differ in style, note which agent made each one, because git will not tell you.
 
    Why: In Codex a turn with an image uses the allowance about 3-5 times faster than a turn without one, so it pays to keep that work in one place. Because the styles differ, I name each texture style after the agent that painted it.
 
-   Git cannot tell the makers apart. A rule that every agent names itself in its commit message left not one co-author line from Codex or Antigravity in 2,785 commits, so I dropped it.
+   Git cannot tell the makers apart. I had a rule that every agent names itself in its commit message, but it produced not one co-author line from Codex or Antigravity in 2,785 commits, so I dropped it.
 
-2. **Keep one rules file that all three read.** Keep your rules in AGENTS.md and let CLAUDE.md pull it in with an import line. Check the size against the smallest limit, which is Antigravity's 24,000 bytes per file. In Claude Code, the setting Project instructions in `/config` set to `claude-md-and-agents-md` makes it read both files.
+2. **Keep one rules file that all three read.** Keep your rules in AGENTS.md and let CLAUDE.md pull it in with an import line. Check the size against the smallest limit, Antigravity's 24,000 bytes per file. Alternatively, in Claude Code the setting Project instructions in `/config`, set to `claude-md-and-agents-md`, makes it read both files.
 
-   Why: Claude Code reads AGENTS.md on its own only when no CLAUDE.md exists in the folder or above it (from version 2.1.277), so with a CLAUDE.md it needs an import line or the setting. Codex stops adding rule files after 32 KiB in total. Antigravity cuts every rule file at 24,000 bytes and shares a 20,000-token budget between all active rules, and above that it replaces the largest files with a pointer. On 11 December a marker test showed that Antigravity and Codex both read an AGENTS.md: an empty folder, a rules file telling the agent to begin every answer with a made-up word, and both answers began with it (see Claims checked).
+   Why: Claude Code reads AGENTS.md on its own only when no CLAUDE.md exists in the folder or above it (from version 2.1.277), so with a CLAUDE.md it needs an import line or the setting. Codex stops adding rule files after 32 KiB in total. Antigravity cuts every rule file at 24,000 bytes and shares a 20,000-token budget between all active rules, above which it replaces the largest files with a pointer. On 11 December a marker test showed that Antigravity and Codex both read an AGENTS.md. In an empty folder, a rules file told the agent to begin every answer with a made-up word, and both answers began with it (see Claims checked).
 
-   Keep the one shared file below the smallest of these limits. [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) shows how to keep that shared file short and write each correction into it only once.
+   [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) shows how to keep that file short and write each correction into it only once.
 
-3. **Write down which rules only a hook enforces.** List the rules that depend on a hook, so you know that the other agents see only text for them.
+3. **Write down which rules only a hook enforces.** List the rules that depend on a hook, so you know the other agents see only text for them.
 
-   Why: A hook is a small script that runs at a fixed moment, for example before every shell command, and it enforces a rule even when the agent forgets it. My Claude Code settings hold 25 hook commands, my Codex settings 2, and Antigravity has none.
+   Why: A hook enforces a rule even when the agent forgets it. My Claude Code settings hold 25 hook commands, my Codex settings 2, and Antigravity has none.
 
    That is a gap in my setup, not a limit of the tools: Codex documents 14 hook events and Antigravity 6. Importing does not close the gap, because Antigravity's import from Claude Code skips hooks and Codex's converts only some.
 
 4. **Compare the cost per finished task, not per subscription.** Run the same task in each agent and note what it used up, with image turns and headless runs counted separately.
 
-   Why: The three limits are counted in different units: Claude Code in percent of a time window, Codex in credits and a range of messages per 5 hours for each model, Antigravity in a quota that refreshes every five hours plus weekly limits. In 137 of my Claude Code sessions a message of mine mentions Codex, for example on reaching its limit, and in 73 one mentions Antigravity or Gemini.
+   Why: The three limits are counted in different units, so they cannot be compared directly: Claude Code in percent of a time window, Codex in credits and a range of messages per 5 hours for each model, Antigravity in a quota that refreshes every five hours plus weekly limits. In 137 of my Claude Code sessions a message of mine mentions Codex (for example on reaching its limit), and in 73 sessions one mentions Antigravity or Gemini.
 
 ## Claims checked
 
 | Claim | What I found |
 | --- | --- |
 | "Claude Code does not read AGENTS.md." | Wrong, with a condition. Claude Code reads AGENTS.md directly from version 2.1.277, but only when there is no CLAUDE.md or CLAUDE.local.md in the folder or above it, and a CLAUDE.md can import AGENTS.md. The setting Project instructions in `/config` can make it read both files (its documentation, read on 2026-12-09). |
-| "Codex has no hooks and no MCP support." | Wrong on hooks and out of date on MCP. Its documentation lists 14 hook events, supports Windows and describes MCP servers. My own setup has 2 hook entries and several MCP servers, which counts my configuration and is no limit of Codex. |
+| "Codex has no hooks and no MCP support." | Wrong on hooks and out of date on MCP. Its documentation lists 14 hook events, supports Windows and describes MCP servers. My own setup has 2 hook entries and several MCP servers, but that describes my configuration, not a limit of Codex. |
 | "Gemini CLI is Google's coding agent." | Out of date for private users. Google stopped serving them with Gemini CLI on 2026-06-18, and its successor is the Antigravity command line tool `agy` (Google's announcement of 2026-05-19). |
-| "Antigravity reads AGENTS.md." | Yes. Its documentation says so, with up to 24,000 bytes per file and a 20,000-token budget for all active rules together, also GEMINI.md. I tested it on 11 December 2026 with `agy` 1.5.27: in an empty folder, `agy -p` was asked for the capital of France, and with an AGENTS.md saying to begin every answer with KIWI-7 the answer began with KIWI-7, while the same line in a CLAUDE.md changed nothing. One run each, so it shows that the file is read and not how reliably. Codex 0.174.0 (alpha) did the same in the same test. |
-| "Headless runs started by another agent are free." | Wrong for Codex, whose Claude Code plugin states that usage counts toward Codex limits, and for `claude -p`, which draws from subscription limits on the help page of 2026-10-30. For `agy -p` the plans page does not say. |
+| "Antigravity reads AGENTS.md." | Yes. Its documentation says so, with up to 24,000 bytes per file and a 20,000-token budget for all active rules together, and it reads GEMINI.md too. I tested it on 11 December 2026 with `agy` 1.5.27: in an empty folder, `agy -p` was asked for the capital of France, and with an AGENTS.md saying to begin every answer with KIWI-7 the answer began with KIWI-7, while the same line in a CLAUDE.md changed nothing. It was one run each, so it shows that the file is read, not how reliably. Codex 0.174.0 (alpha) did the same in the same test. |
+| "Headless runs started by another agent are free." | Wrong for Codex, whose Claude Code plugin states that usage counts toward Codex limits, and for `claude -p`, which draws from subscription limits according to the help page of 2026-10-30. For `agy -p` the plans page does not say. |
 | "Codex is cheaper." | I cannot check it. The limits use different units, no vendor states a cost per task, and I have not measured one. One outside benchmark with two runs per agent calculated 0.14-0.17 dollars at list price for Codex against 0.28-0.30 dollars for Claude Code on one small task. |
-| "One AGENTS.md is enough for all three." | Partly. The text carries over, but the limits differ and hooks do not carry over, so the rules that depend on them stay text in the other agents. |
+| "One AGENTS.md is enough for all three." | Partly. The text carries over, but the limits differ and hooks do not carry over, so rules that depend on a hook stay plain text for the other agents. |
 
 ## Four counting traps
 
@@ -129,13 +129,13 @@ Each of these traps inflated my first numbers.
 
 ### Method and limitations
 
-- That the headless runs were started by Claude is concluded from their working folders and first messages, which are briefs written by an agent, and from the launch calls in Claude Code's logs. The launch calls are a lower bound, because one call can start several runs.
+- I concluded that Claude started the headless runs from their working folders and first messages, which are briefs written by an agent, and from the launch calls in Claude Code's logs. The launch calls are a lower bound, because one call can start several runs.
 - My own use of Antigravity's desktop app, for example the 6 conversations of the evening of 8 December, and chats in the Gemini web app cannot be classified from the files.
-- I have used Antigravity since 26 November, and since 4 December it has run only 5 top-level conversations, so its numbers are thin and may age quickly. These 5 and the 6 of the evening of 8 December come from two different readings of its files. I did not check whether they overlap, so do not add them up.
+- I have used Antigravity since 26 November. Since 4 December it has run only 5 top-level conversations, so its numbers are thin and may age quickly. These 5 and the 6 of the evening of 8 December come from two different readings of its files. I did not check whether they overlap, so do not add them up.
 - Claude Code message counts come from a filter that leaves out system blocks and helper sessions, so they are approximate.
 - The job of each agent comes from first messages, tool calls and working folders, not from labelling each session. One person, one machine, two main projects.
 - Who wrote the 556 commits without a co-author line cannot be read from git. Branch counts include remote branches, and deleted branches are not visible.
-- Codex's sandbox on Windows 10 is documented as best effort and its newer sandbox needs Windows 11. The sandbox problems of 8 December are from the text of my own rule notes, not from a test.
+- Codex's sandbox on Windows 10 is documented as best effort and its newer sandbox needs Windows 11. I took the sandbox problems of 8 December from my own rule notes, not from a test.
 - Counts are a snapshot of 9 December. I did not read whether the run records of my launcher script for painting show runs that stopped on a quota error.
 - The marker test of 11 December ran each agent once, in an empty folder. It shows that AGENTS.md is read, not how reliably, and not whether the agent keeps to what it says over a long session.
 - Token use is not compared, and there is no measured cost per task for any of the three.
@@ -159,5 +159,5 @@ Each of these traps inflated my first numbers.
 - [Google Developers Blog: Transitioning Gemini CLI to Antigravity CLI](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/): Gemini CLI stops serving private users on 2026-06-18 (2026-05-19)
 - [antigravity-cli issue 76](https://github.com/google-antigravity/antigravity-cli/issues/76) and [issue 318](https://github.com/google-antigravity/antigravity-cli/issues/318): exit 0 with empty output or a hang on Windows (read 2026-12-09)
 - [openai/codex-plugin-cc](https://github.com/openai/codex-plugin-cc): the official Codex plugin for Claude Code with `/codex:rescue`, its README says usage counts toward Codex limits (read 2026-12-09)
-- [Digital Applied: headless agent cost per task](https://www.digitalapplied.com/blog/headless-agent-cost-per-task-benchmark): one small task, two runs per agent, calculated list prices, a blog post and not my measurement
-- [Pablo Stafforini, how I keep Claude Code and Codex in sync](https://stafforini.com/notes/how-i-keep-claude-code-and-codex-in-sync/): a personal setup that keeps a Claude Code and a Codex version of each instruction file, skill and hook script in one version-controlled folder and checks them for drift with a manifest and an audit script, a blog post and not a measurement
+- [Digital Applied: headless agent cost per task](https://www.digitalapplied.com/blog/headless-agent-cost-per-task-benchmark): one small task, two runs per agent, calculated list prices, a blog post, not my measurement
+- [Pablo Stafforini, how I keep Claude Code and Codex in sync](https://stafforini.com/notes/how-i-keep-claude-code-and-codex-in-sync/): a personal setup that keeps a Claude Code and a Codex version of each instruction file, skill and hook script in one version-controlled folder and checks them for drift with a manifest and an audit script, a blog post, not a measurement
