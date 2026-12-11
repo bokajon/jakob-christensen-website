@@ -647,7 +647,7 @@ dialog p { margin: 0 0 var(--at-s-4); color: var(--at-muted); }
     img.loading = 'lazy'; // fetched only when the tile is near the screen; the monogram shows until then
     img.addEventListener('load', function () { if (img.naturalWidth > 1) box.classList.add('ok'); });
     img.addEventListener('error', function () { /* silent: the monogram stays */ });
-    try { img.src = new URL(item.url).origin + '/favicon.ico'; } catch (e) { /* monogram stays */ }
+    try { img.src = new URL(item.url).origin + '/favicon_v2.ico'; } catch (e) { /* monogram stays */ }
     box.appendChild(img);
     return box;
   }

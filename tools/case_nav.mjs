@@ -5,8 +5,8 @@
 // Skill pages keep tools/site_nav.mjs only.
 
 import fs from "node:fs";
-// The sidebar logo is inlined as a 64 px WebP (about 1.7 KB) instead of /icon-192.png: the host serves images with max-age=0, so every page change asked the server again and the logo blinked (Jakob, 2026-12-11).
-const LOGO = "data:image/webp;base64," + fs.readFileSync(new URL("./logo-64.webp", import.meta.url)).toString("base64");
+// The sidebar logo is inlined as a 64 px WebP (about 1.7 KB) instead of /icon-192_v2.png: the host serves images with max-age=0, so every page change asked the server again and the logo blinked (Jakob, 2026-12-11).
+const LOGO = "data:image/webp;base64," + fs.readFileSync(new URL("./logo-64_v2.webp", import.meta.url)).toString("base64");
 
 // fifth field: the tooltip of the case in the sidebar, taken from the page's meta description (Jakob, 2026-12-11: every sidebar entry explains itself on hover)
 export const CASES = [
