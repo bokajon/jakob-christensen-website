@@ -327,7 +327,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
 <!--cb:head:end-->
 </head>
 <body>
-  <aside class="cs-side" aria-label="Projects"><div class="cs-who"><a class="tb-home" href="/" title="jakobchristensen.com"><img src="/icon-192.png" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a><button class="tb-ic" type="button" data-act="mail" aria-label="Copy email address jak.christensen@gmail.com" data-tb-tip="jak.christensen@gmail.com"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5"/></svg></button></div><nav class="cs-site" aria-label="Site"><a href="/skills/">Skills</a><a href="/case-files/">Cases</a><a href="/projects/" class="is-on">Projects</a></nav><button class="cs-toggle" type="button" aria-expanded="false" aria-label="Projects" title="Projects"><span>Projects</span><span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body"><p class="cs-h">Projects</p><ol class="cs-flat"><li><a href="#p-little-lights-an-alpine-retreat"><span class="cs-lab">Little Lights: An Alpine Retreat</span></a></li><li><a href="#p-tinkerlodge"><span class="cs-lab">TinkerLodge</span></a></li><li><a href="#p-niagara-workshop"><span class="cs-lab">Niagara Workshop</span></a></li><li><a href="#p-choir-critique-orchestrator"><span class="cs-lab">Choir  ·  Critique Orchestrator</span></a></li><li><a href="#p-students-on-the-loose"><span class="cs-lab">Students on the Loose</span></a></li><li><a href="#p-student-handbook"><span class="cs-lab">Student Handbook</span></a></li></ol></div></aside>
+  <aside class="cs-side" aria-label="Projects"><div class="cs-who"><a class="tb-home" href="/" title="jakobchristensen.com"><img src="/icon-192.png" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a><button class="tb-ic" type="button" data-act="mail" aria-label="Copy email address jak.christensen@gmail.com" data-tb-tip="jak.christensen@gmail.com"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5"/></svg></button></div><nav class="cs-site" aria-label="Site"><a href="/skills/">Skills</a><a href="/case-files/">Cases</a><a href="/projects/" class="is-on">Projects</a></nav></aside>
   <div class="tb-scroll"><div class="shell"><div class="layout-nav">
   <main class="page-card">
     <header class="sn-head"><h1>Projects</h1><p>Games, tools and guides I build next to the skills.</p></header>
@@ -526,7 +526,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
   });
   // narrow screens: the case list opens with a height glide, 250 ms ease
   var btn = side.querySelector(".cs-toggle"), list = side.querySelector(".cs-body");
-  btn.addEventListener("click", function () {
+  if (btn) btn.addEventListener("click", function () {
     var open = !side.classList.contains("is-open");
     btn.setAttribute("aria-expanded", String(open));
     if (calm.matches) { side.classList.toggle("is-open", open); return; }

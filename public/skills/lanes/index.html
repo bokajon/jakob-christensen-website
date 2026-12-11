@@ -607,7 +607,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
   });
   // narrow screens: the case list opens with a height glide, 250 ms ease
   var btn = side.querySelector(".cs-toggle"), list = side.querySelector(".cs-body");
-  btn.addEventListener("click", function () {
+  if (btn) btn.addEventListener("click", function () {
     var open = !side.classList.contains("is-open");
     btn.setAttribute("aria-expanded", String(open));
     if (calm.matches) { side.classList.toggle("is-open", open); return; }

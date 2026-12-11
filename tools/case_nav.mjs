@@ -66,12 +66,12 @@ export function caseNavHtml(slug) {
 }
 
 // The shared sidebar of every page with the new navigation. on = the current row-2 link, bar = what the closed bar shows on narrow
-// screens, body = the list under the two rows, progress = the reading line (Case articles only, Jakob 2026-12-11).
+// screens, body = the list under the two rows (empty: no list and no bar, Projects page, Jakob 2026-12-11), progress = the reading line (Case articles only, Jakob 2026-12-11).
 // Opens <div class="tb-scroll">: the caller closes it after the footer.
 export function navHtml({ on, label, bar, body, progress, toggle }) {
   const who = `<div class="cs-who"><a class="tb-home" href="/" title="jakobchristensen.com"><img src="/icon-192.png" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a><button class="tb-ic" type="button" data-act="mail" aria-label="Copy email address ${ADDR}" data-tb-tip="${ADDR}">${MAIL_ICON}</button></div>`;
   const row = `<nav class="cs-site" aria-label="Site">${SITE.map(([t, h]) => `<a href="${h}"${t === on ? ' class="is-on"' : ""}>${t}</a>`).join("")}</nav>`;
-  return `${progress ? '<div class="pg-prog" aria-hidden="true"><span></span></div>\n  ' : ""}<aside class="cs-side" aria-label="${label}">${who}${row}<button class="cs-toggle" type="button" aria-expanded="false" aria-label="${toggle}" title="${toggle}">${bar}<span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body">${body}</div></aside>
+  return `${progress ? '<div class="pg-prog" aria-hidden="true"><span></span></div>\n  ' : ""}<aside class="cs-side" aria-label="${label}">${who}${row}${body ? `<button class="cs-toggle" type="button" aria-expanded="false" aria-label="${toggle}" title="${toggle}">${bar}<span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body">${body}</div>` : ""}</aside>
   <div class="tb-scroll">`;
 }
 
@@ -164,7 +164,7 @@ export const caseNavJs = `<script>
   });
   // narrow screens: the case list opens with a height glide, 250 ms ease
   var btn = side.querySelector(".cs-toggle"), list = side.querySelector(".cs-body");
-  btn.addEventListener("click", function () {
+  if (btn) btn.addEventListener("click", function () {
     var open = !side.classList.contains("is-open");
     btn.setAttribute("aria-expanded", String(open));
     if (calm.matches) { side.classList.toggle("is-open", open); return; }

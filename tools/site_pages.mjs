@@ -52,7 +52,8 @@ export function skillSideBody(data, cur) {
 }
 export const skillsSideBody = (data) =>
   group("Skills", data.crews.map((c) => li("#" + c.id, esc(c.name), `<span class="cs-n">${c.skills.length}</span>`)).join("") + li("#toolkits", "Toolkits", `<span class="cs-n">${data.kits.length}</span>`));
-export const projectsSideBody = (data) => group("Projects", data.projects.map((p) => li("#" + p.id, esc(p.name))).join(""));
+// The Projects page fits on one screen, so its sidebar holds no list (Jakob, 2026-12-11).
+export const projectsSideBody = () => "";
 
 // ---------- page bodies ----------
 const skillRow = (s) => `<div class="id-sk"><b><a href="/skills/${s.name}/">/${s.name}</a></b><span>${esc(s.sum)}</span></div>`;
