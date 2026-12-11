@@ -1166,6 +1166,37 @@ body > .view-toggle { display: none !important; }
 <script>
 (function(){document.querySelectorAll('.sh-copy').forEach(function(b){b.addEventListener('click',function(){var el=document.getElementById(b.getAttribute('data-target'));if(!el)return;var t=el.textContent;function done(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1600);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){});}else{var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done();}catch(e){}s.removeAllRanges();}});});})();
 </script>
+<script>
+(function () {
+  // Start here: all cards closed at load, one open at a time, height glides 250 ms ease.
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var grid = document.querySelector(".sh-grid");
+  if (!grid) return;
+  function glide(el, change) {
+    var from = el.offsetHeight;
+    if (el._glide) el._glide.cancel();
+    change();
+    var to = el.offsetHeight;
+    if (calm || from === to) return;
+    el.style.overflow = "hidden";
+    var a = el._glide = el.animate({ height: [from + "px", to + "px"] }, { duration: 250, easing: "ease" });
+    a.onfinish = a.oncancel = function () { if (el._glide !== a) return; el._glide = null; el.style.overflow = ""; };
+  }
+  function set(card, open) {
+    card.querySelector(".sh-head").setAttribute("aria-expanded", open ? "true" : "false");
+    card.querySelector(".sh-body").hidden = !open;
+  }
+  grid.querySelectorAll(".sh-head").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var card = b.closest(".sh-card"), open = b.getAttribute("aria-expanded") === "true";
+      glide(grid, function () {
+        grid.querySelectorAll(".sh-card").forEach(function (c) { set(c, false); });
+        if (!open) set(card, true);
+      });
+    });
+  });
+})();
+</script>
 <!--site-nav-js:start-->
 <script>
 (function () {
