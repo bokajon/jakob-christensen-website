@@ -52,7 +52,7 @@ In four cases the numbers did not match what a rule, a hook or a popular claim p
 
 3. **The bigger model does not save tokens.** One claim says the bigger model saves tokens because it needs fewer attempts. In my 240 runs Opus wrote more output per run than Sonnet (median 11,316 against 8,222 tokens) and sent more requests (median 17 against 11). [Case #006](https://jakobchristensen.com/case-files/choose-the-smaller-model-first/) has the runs.
 
-4. **A stop hook settles few stops.** A stop hook blocks the agent from ending its turn while open items remain. In the week of 1 to 7 December mine blocked a stop 331 times. The agent kept working 175 times (53 %), stopped again at once 156 times and the hook did not meet the same open items again only 43 times, which is 13 % of the blocks and no proof that the work was done. [Case #009](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/) says why the hook is a safety net and not the cure.
+4. **A stop hook settles few stops.** A stop hook blocks the agent from ending its turn while open items remain. In the week of 1 to 7 December mine blocked a stop 331 times. The agent kept working 175 times (53 %), stopped again at once 156 times. The same open items were gone at the next stop in just 43 of the 175, which is 13 % of the blocks and no proof that the work was done. [Case #009](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/) says why the hook is a safety net and not the cure.
 
 
 ## Measure it yourself
