@@ -82,7 +82,7 @@ const blockB = `
             <p class="entry-more">The other 24 skills are sorted by role below.</p>
           </section>`;
 
-function build(block, name, title) {
+function build(block, name, title, extra = '') {
   let h = src;
   const install = h.match(/\n\s*<p class="install">[\s\S]*?<\/p>/)[0];
   h = h.replace(install, block);
@@ -91,10 +91,30 @@ function build(block, name, title) {
   h = h.replace(div, div + install);
   h = h.replace('<head>', '<head>\n<base href="/">');
   h = h.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
-  h = h.replace('</head>', css + '\n</head>');
+  h = h.replace('</head>', css + extra + '\n</head>');
   h = h.replace(/<\/body>(?![\s\S]*<\/body>)/, js + '\n</body>');
   writeFileSync(new URL(`.scratch/einstieg/${name}.html`, root), h);
   console.log('wrote', name);
 }
-build(blockA, 'startseite-problem-einstieg', 'Startseite Mockup A: Problem-Einstieg');
-build(blockB, 'startseite-drei-start-skills', 'Startseite Mockup B: Drei Start-Skills');
+// Compact variants (Jakob, 2026-12-11: A and B take too much room). Each takes about the room of the install line it replaces.
+const cssCompact = `
+<style>
+  .entry.compact { margin: .9rem 0 0; }
+  .entry-line { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .45rem; color: var(--muted); font-size: .95rem; }
+  .entry-line .lead { margin-right: .2rem; }
+  .entry-line a.chip { text-decoration: none; color: var(--fg); font-size: .85rem; padding: .15rem .65rem; border-radius: 999px; border: 1px solid var(--border-strong); white-space: nowrap; transition: color .25s ease, border-color .25s ease; }
+  .entry-line a.chip:hover { color: var(--accent); border-color: var(--accent); }
+  .entry-sentence { margin: .9rem 0 0; color: var(--muted); }
+  .entry-sentence a { text-decoration: none; color: var(--accent); font-family: var(--mono, ui-monospace, monospace); transition: color .25s ease; }
+  .entry-sentence a:hover { color: var(--fg); }
+</style>`;
+const blockC = `
+          <section class="entry compact" aria-label="Start with your problem">
+            <p class="entry-line"><span class="lead">Start with your problem:</span><a class="chip" href="#s-am-i-done" data-jump="s-am-i-done" data-name="/am-i-done" title="/am-i-done">Agent says done too early</a><a class="chip" href="#s-lanes" data-jump="s-lanes" data-name="/lanes" title="/lanes">Sessions collide</a><a class="chip" href="#s-fresh" data-jump="s-fresh" data-name="/fresh" title="/fresh">Sessions get expensive</a><a class="chip" href="#s-now-and-then" data-jump="s-now-and-then" data-name="/now-and-then" title="/now-and-then">Same correction again</a></p>
+          </section>`;
+const blockD = `
+          <p class="entry entry-sentence">New here? Start with <a href="#s-am-i-done" data-jump="s-am-i-done" data-name="/am-i-done">/am-i-done</a>, <a href="#s-fresh" data-jump="s-fresh" data-name="/fresh">/fresh</a> and <a href="#s-cheap-agents" data-jump="s-cheap-agents" data-name="/cheap-agents">/cheap-agents</a>.</p>`;
+build(blockC, 'startseite-problem-zeile', 'Startseite Mockup C: Problem-Zeile', cssCompact);
+build(blockD, 'startseite-start-satz', 'Startseite Mockup D: Start-Satz', cssCompact);
+// build(blockA, 'startseite-problem-einstieg', 'Startseite Mockup A: Problem-Einstieg');
+// build(blockB, 'startseite-drei-start-skills', 'Startseite Mockup B: Drei Start-Skills');
