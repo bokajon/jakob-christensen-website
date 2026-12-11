@@ -1,0 +1,8 @@
+{
+  "name": "toolbox",
+  "version": "1.0.0",
+  "type": "module",
+  "deps": {
+    "ansi-lite": "1.2.0"
+  }
+}
