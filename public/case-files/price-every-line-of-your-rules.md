@@ -97,7 +97,7 @@ Paste the rules into the file your agent reads at the start of every session: CL
 
 ### What these rules cost
 
-The four rules above are 1,201 characters as you download them, which is about 300 tokens (characters divided by four).
+The four rules above are 1,167 characters as you download them, which is about 290 tokens (characters divided by four).
 
 ## Habits for you
 

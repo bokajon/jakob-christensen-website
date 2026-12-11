@@ -83,7 +83,7 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    The fifth trim, on 9 December, is the strongest case for this rule so far. The global file went from 24,521 to 3,429 bytes, 86 percent less, against 26 percent less for the first trim and 16 percent less for the fourth. It now states its own budget of about 1,200 tokens in its first lines, and its 3,429 bytes are about 860 tokens at four bytes per token. Before I cut, I saved a copy of every file I changed, with a list of their hashes and a script that undoes everything. The old wording of every rule went word for word into the detail file, where all five trims left a copy (29.0 KB for the first), and a line-by-line check found no missing line in the global file. The reset is new, so I do not know whether the file stays small.
 
-What these rules cost: the seven rules above are 1,908 characters as downloaded, which is about 477 tokens by the rough rule of four characters per token. My own file cost 9,221 tokens at the start of each session before the fourth trim and 7,817 after it. I did not count the file after the fifth trim in tokens.
+What these rules cost: the seven rules above are 1,918 characters as downloaded, which is about 480 tokens by the rough rule of four characters per token. My own file cost 9,221 tokens at the start of each session before the fourth trim and 7,817 after it. I did not count the file after the fifth trim in tokens.
 
 ## What Claude Code already does for you
 

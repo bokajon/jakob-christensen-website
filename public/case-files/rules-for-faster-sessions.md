@@ -96,7 +96,7 @@ It prints the number of sessions, the median and the 90th percentile of both tim
 
 ## What these rules cost
 
-Every line in a rule file is read on every request, and Anthropic's best practices page says the file works best short. The six rules above are 2,163 characters in the downloaded file, which is about 540 tokens (characters divided by 4).
+Every line in a rule file is read on every request, and Anthropic's best practices page says the file works best short. The six rules above are 2,151 characters in the downloaded file, which is about 540 tokens (characters divided by 4).
 Rules of your own may overlap or disagree with these. Before you paste anything, give your agent this, followed by the downloaded rules:
 
 ```

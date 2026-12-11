@@ -37,7 +37,7 @@ Paste the rules into the file your agent reads at the start of every session: CL
 
    Why: A dev server is a node.exe process, and it keeps its memory until someone stops it, even after the branch it served is merged.
 
-2. **Clean up leftovers at the start.** At the start of a session, check running dev servers and headless browsers for paths that point to a worktree folder that no longer exists, and stop only those. In Claude Code, a hook can enforce this by running the cleanup script when a session starts.
+2. **Clean up leftovers at the start.** At the start of a session, check running dev servers and headless browsers for paths that point to a worktree folder that no longer exists, and stop only those. In Claude Code, a hook can enforce this: it runs a script when a session starts that does the cleanup.
 
    Why: A server whose folder is gone has nothing left to serve but still holds its memory, so stopping it disturbs no other session.
 
@@ -53,7 +53,7 @@ Paste the rules into the file your agent reads at the start of every session: CL
 
    Why: A test that never touches a page does not need a simulated one. Fewer workers means fewer processes holding memory at once.
 
-6. **One integration at a time.** Allow one integration (merging a finished branch into main after the full check) at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock once the process that wrote it no longer exists. The lock file does the enforcing, so the agent does not have to remember the rule.
+6. **One integration at a time.** Allow one integration (merging a finished branch into main after the full check) at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when that process no longer exists. The lock file does the enforcing, so the agent does not have to remember the rule.
 
    Why: A full check starts many processes at once, so two checks at the same time need the memory of both.
 
@@ -77,7 +77,7 @@ I tested this prompt on 2026-12-06 in a scratch project. The result is under Cla
 
 ## What these rules cost
 
-The seven agent rules above are 1,198 characters, about 300 tokens. Your agent reads them in every session and Anthropic advises keeping that file short, so the rules should replace lines you already have, not add to them. This prompt compares them with your file:
+The seven agent rules above are 1,195 characters, about 300 tokens. Your agent reads them in every session and Anthropic advises keeping that file short, so the rules should replace lines you already have, not add to them. This prompt compares them with your file:
 
 ```
 Compare my rules file (CLAUDE.md in this folder) with the rules in claude-code-stability-rules.md. For each rule in the second file, tell me whether my file already has it, contradicts it, or lacks it, and give the matching line of my file where there is one. Change nothing.
