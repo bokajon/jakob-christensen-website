@@ -25,14 +25,22 @@ Limits (refused with exit 10, nothing started):
   - round 1 at most 3 variants, rounds 2 and 3 at most 2 each, at most 7 runs per image in total;
     default without -Variants: 1 when a layout template exists (variants of a template are identical in content), else 3 in round 1 and 2 later
   - an image closed with a winner is never painted again
-  - one painting session at a time: lock file D:\Temp\skill-image-paint.lock (PIDs and start time); a lock whose
-    processes are all gone is taken over, a live one refuses (exit 11)
-A run that ended without a PNG because Codex refused for quota (usage limit) is marked "quota" and does not count.
-Painter (-Painter auto|codex|antigravity, default auto): auto paints with Codex unless Codex hit its usage limit within
-the last 5 hours (marker D:\Temp\skill-image-codex-quota.json, written when a Codex run is marked "quota" or with
--CodexOut), then with Antigravity (agy_run.ps1, own quota). A quota run is repainted with the same call: its variant
-number is free again and auto now picks Antigravity. -Status names the painter auto would pick.
-Exit: 0 started, 10 budget refusal, 11 lock held, 12 input missing, 13 runner failed to start.
+  - one slot per painter (Codex and Antigravity have separate quotas): lock files D:\Temp\skill-image-paint-codex.lock
+    and D:\Temp\skill-image-paint-antigravity.lock (PIDs and start time), so one Codex call and one Antigravity call
+    paint at the same time; a lock whose processes are all gone is taken over, a live one refuses (exit 11). The old
+    single lock D:\Temp\skill-image-paint.lock of older copies of this script still blocks the slot of the painter
+    its live processes belong to.
+A run that ended without a PNG because the painter refused for quota (usage limit) is marked "quota" and does not count.
+Painter (-Painter auto|codex|antigravity, default auto): auto takes the first painter, Codex before Antigravity, that
+is not out of quota and whose slot is free. A painter is out for 5 hours after one of its runs was marked "quota"
+(markers D:\Temp\skill-image-codex-quota.json and D:\Temp\skill-image-agy-quota.json) or after -CodexOut / -AgyOut.
+A quota run is repainted with the same call: its variant number is free again and auto picks the other painter.
+-Status names both slots and the painter auto would pick. queue.ps1 paints a list of skills through both slots.
+A PNG whose size is not the plan's Canvas (at most 1 % off) is marked "badsize": not counted, never copied, the file
+stays and the next run gets a new variant number. Antigravity is never used for a canvas outside its aspect ratios
+(1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9), so a 3:1 image always goes to Codex. No painted image is ever scaled or cropped.
+Exit: 0 started, 10 budget refusal, 11 slot held, 12 input missing, 13 runner failed to start, 14 both painters out
+(for this canvas), 15 the painter cannot paint this canvas.
 #>
 param(
   [Parameter(Mandatory)][string]$Name,
@@ -47,10 +55,13 @@ param(
   [string]$Reason = '',
   [switch]$ExtraRound,
   [string]$Winner = '',
-  [string]$LockPath = 'D:\Temp\skill-image-paint.lock',
+  [string]$LockDir = 'D:\Temp',
+  [string]$LegacyLock = 'D:\Temp\skill-image-paint.lock',
   [ValidateSet('auto', 'codex', 'antigravity')][string]$Painter = 'auto',
   [switch]$CodexOut,
+  [switch]$AgyOut,
   [string]$QuotaPath = 'D:\Temp\skill-image-codex-quota.json',
+  [string]$AgyQuotaPath = 'D:\Temp\skill-image-agy-quota.json',
   [int]$QuotaHours = 5
 )
 $ErrorActionPreference = 'Stop'
@@ -78,15 +89,31 @@ function Test-Alive($e) {
   if (-not $p) { return $false }
   try { return ([math]::Abs($p.StartTime.ToFileTimeUtc() - [int64]$e.start) -lt 30000000) } catch { return $true }
 }
-function Get-LockOwners {
-  if (-not (Test-Path -LiteralPath $LockPath)) { return $null }
-  try { $l = Get-Content -LiteralPath $LockPath -Raw | ConvertFrom-Json } catch { return @() }
-  return @($l)
+function Slot-Path($painter) { return (Join-Path $LockDir "skill-image-paint-$painter.lock") }
+function Read-Lock($path) {
+  if (-not (Test-Path -LiteralPath $path)) { return $null }
+  try { return (Get-Content -LiteralPath $path -Raw | ConvertFrom-Json) } catch { return $null }
 }
 function Lock-Alive($l) { foreach ($e in @($l.procs)) { if (Test-Alive $e) { return $true } } return $false }
-function Write-Lock($procs) {
-  $obj = [ordered]@{ name = $Name; image = $Image; round = $Round; started = (Get-Date).ToString('o'); procs = @($procs) }
-  ($obj | ConvertTo-Json -Depth 5) | Set-Content -LiteralPath $LockPath -Encoding UTF8
+function Proc-Painter($e) {
+  # a live process of the old single lock: agy is Antigravity, everything else Codex
+  $p = Get-Process -Id $e.pid -ErrorAction SilentlyContinue
+  if ($p -and $p.ProcessName -match '^agy') { return 'antigravity' } else { return 'codex' }
+}
+function Slot-Holder($painter) {
+  # the live lock that blocks this painter's slot, or $null when the slot is free
+  $l = Read-Lock (Slot-Path $painter)
+  if ($l -and $l.procs -and (Lock-Alive $l)) { return $l }
+  $old = Read-Lock $LegacyLock
+  if ($old -and $old.procs) {
+    foreach ($e in @($old.procs)) { if ((Test-Alive $e) -and (Proc-Painter $e) -eq $painter) { return $old } }
+  }
+  return $null
+}
+function Holder-Text($l) { return "skill $($l.name), image $($l.image), round $($l.round), since $($l.started)" }
+function Write-Lock($path, $painter, $procs) {
+  $obj = [ordered]@{ name = $Name; image = $Image; round = $Round; painter = $painter; started = (Get-Date).ToString('o'); procs = @($procs) }
+  ($obj | ConvertTo-Json -Depth 5) | Set-Content -LiteralPath $path -Encoding UTF8
 }
 function Self-Proc { $p = Get-Process -Id $PID; return @{ pid = $PID; start = $p.StartTime.ToFileTimeUtc() } }
 
@@ -102,33 +129,82 @@ function Get-Img($led) {
 }
 function Save-Ledger($led) { ($led | ConvertTo-Json -Depth 8) | Set-Content -LiteralPath $Ledger -Encoding UTF8 }
 
+function Get-Canvas {
+  # the canvas of this image from its plan ("2172 x 724" in section Canvas), default 2172 x 724
+  $pf = Join-Path $W $(if ($Image -eq 'main') { 'plan.md' } else { "plan_$Image.md" })
+  if (Test-Path -LiteralPath $pf) {
+    $t = Get-Content -LiteralPath $pf -Raw
+    if ($t -match '(?ms)^##\s+Canvas\s*$(.*?)(^##\s|\z)' -and $Matches[1] -match '(\d{3,5})\s*x\s*(\d{3,5})') { return @([int]$Matches[1], [int]$Matches[2]) }
+  }
+  return @(2172, 724)
+}
+function Png-Size($path) {
+  # width and height from the PNG header (bytes 16-23, big endian), $null when unreadable
+  try {
+    $fs = [System.IO.File]::Open($path, 'Open', 'Read', 'ReadWrite'); $b = New-Object byte[] 24
+    $n = $fs.Read($b, 0, 24); $fs.Close()
+    if ($n -lt 24 -or $b[1] -ne 0x50 -or $b[2] -ne 0x4E -or $b[3] -ne 0x47) { return $null }
+    $wd = ([int]$b[16] -shl 24) -bor ([int]$b[17] -shl 16) -bor ([int]$b[18] -shl 8) -bor [int]$b[19]
+    $ht = ([int]$b[20] -shl 24) -bor ([int]$b[21] -shl 16) -bor ([int]$b[22] -shl 8) -bor [int]$b[23]
+    return @($wd, $ht)
+  } catch { return $null }
+}
+function Size-Ok($size, $canvas) {
+  # the painted size must be the planned canvas: at most 1 % off in width and height (Codex paints 2172 x 724, once 2171)
+  if (-not $size) { return $false }
+  return ([math]::Abs($size[0] - $canvas[0]) -le [math]::Ceiling($canvas[0] * 0.01) -and [math]::Abs($size[1] - $canvas[1]) -le [math]::Ceiling($canvas[1] * 0.01))
+}
+# aspect ratios the Antigravity image tool can paint (its AspectRatio enum, asked 2026-12-11), no width or height parameter
+$AgyRatios = @(1.0, (2 / 3), (3 / 2), (3 / 4), (4 / 3), (9 / 16), (16 / 9))
+function Agy-Can($canvas) { $q = $canvas[0] / $canvas[1]; foreach ($x in $AgyRatios) { if ([math]::Abs($q - $x) / $x -lt 0.01) { return $true } } return $false }
+$Canvas = Get-Canvas
+
 function Sync-Runs($img) {
   foreach ($r in @($img.runs)) {
     if ($r.state -ne 'started') { continue }
-    if (Test-Path -LiteralPath $r.png) { $r.state = 'done'; continue }
     $alive = $false
     if ($r.pid) { $p = Get-Process -Id $r.pid -ErrorAction SilentlyContinue; if ($p) { $alive = $true } }
+    if (Test-Path -LiteralPath $r.png) {
+      $sz = Png-Size $r.png
+      if (-not $sz -and $alive) { continue }
+      if (Size-Ok $sz $Canvas) { $r.state = 'done'; continue }
+      # wrong size: marked badsize, not counted, never copied to a page; the file stays where it is
+      $r.state = 'badsize'
+      $got = if ($sz) { "$($sz[0]) x $($sz[1])" } else { 'unreadable' }
+      $r | Add-Member -NotePropertyName size -NotePropertyValue "$got, planned $($Canvas[0]) x $($Canvas[1])" -Force
+      continue
+    }
     if ($alive) { continue }
     $dir = Split-Path -Parent $r.png
     $txt = ''
-    foreach ($f in (Get-ChildItem -LiteralPath $dir -Filter 'codex-run-*' -ErrorAction SilentlyContinue)) { $txt += (Get-Content -LiteralPath $f.FullName -Raw -ErrorAction SilentlyContinue) }
+    $isAgy = ($r.PSObject.Properties.Name -contains 'painter') -and $r.painter -eq 'antigravity'
+    $filter = if ($isAgy) { 'agy-run-*' } else { 'codex-run-*' }
+    foreach ($f in (Get-ChildItem -LiteralPath $dir -Filter $filter -ErrorAction SilentlyContinue)) { $txt += (Get-Content -LiteralPath $f.FullName -Raw -ErrorAction SilentlyContinue) }
     if ($txt -match '(?i)usage limit|hit your .*limit|quota|rate.?limit|try again at|resource.?exhausted') {
       $r.state = 'quota'
-      if (-not ($r.PSObject.Properties.Name -contains 'painter') -or $r.painter -eq 'codex') { Set-CodexOut "run $($r.png)" }
+      if ($isAgy) { Set-Out $AgyQuotaPath "run $($r.png)" } else { Set-Out $QuotaPath "run $($r.png)" }
     } else { $r.state = 'nopng' }
   }
 }
-function Set-CodexOut($why) {
+function Set-Out($path, $why) {
   $o = [ordered]@{ at = (Get-Date).ToString('o'); why = $why }
-  New-Item -ItemType Directory -Force -Path (Split-Path -Parent $QuotaPath) | Out-Null
-  ($o | ConvertTo-Json) | Set-Content -LiteralPath $QuotaPath -Encoding UTF8
+  New-Item -ItemType Directory -Force -Path (Split-Path -Parent $path) | Out-Null
+  ($o | ConvertTo-Json) | Set-Content -LiteralPath $path -Encoding UTF8
 }
-function Codex-Out {
-  if (-not (Test-Path -LiteralPath $QuotaPath)) { return $false }
-  try { $q = Get-Content -LiteralPath $QuotaPath -Raw | ConvertFrom-Json; return (((Get-Date) - [datetime]$q.at).TotalHours -lt $QuotaHours) } catch { return $false }
+function Is-Out($path) {
+  if (-not (Test-Path -LiteralPath $path)) { return $false }
+  try { $q = Get-Content -LiteralPath $path -Raw | ConvertFrom-Json; return (((Get-Date) - [datetime]$q.at).TotalHours -lt $QuotaHours) } catch { return $false }
 }
-function Pick-Painter { if ($Painter -ne 'auto') { return $Painter } if (Codex-Out) { return 'antigravity' } return 'codex' }
-function Counted($img) { return @(@($img.runs) | Where-Object { $_.state -ne 'quota' }) }
+function Painter-Out($p) { if ($p -eq 'codex') { return (Is-Out $QuotaPath) } else { return (Is-Out $AgyQuotaPath) } }
+function Pick-Painter {
+  # explicit painter wins; auto: first painter not out of quota with a free slot, else the first not out (its slot refuses later)
+  if ($Painter -ne 'auto') { return $Painter }
+  $ok = @('codex', 'antigravity' | Where-Object { -not (Painter-Out $_) -and ($_ -ne 'antigravity' -or (Agy-Can $Canvas)) })
+  if ($ok.Count -eq 0) { return '' }
+  foreach ($p in $ok) { if (-not (Slot-Holder $p)) { return $p } }
+  return $ok[0]
+}
+function Counted($img) { return @(@($img.runs) | Where-Object { $_.state -ne 'quota' -and $_.state -ne 'badsize' }) }
 function Cap($round) { if ($round -eq 1) { return 3 } else { return 2 } }
 function Remaining-Text($img) {
   $used = (Counted $img).Count
@@ -141,15 +217,22 @@ $led = Load-Ledger
 $img = Get-Img $led
 Sync-Runs $img
 
-if ($CodexOut) { Set-CodexOut 'set by hand (-CodexOut)'; Write-Output "Codex marked out of quota for $QuotaHours h, auto paints with Antigravity."; exit 0 }
+if ($CodexOut) { Set-Out $QuotaPath 'set by hand (-CodexOut)'; Write-Output "Codex marked out of quota for $QuotaHours h, auto paints with Antigravity."; exit 0 }
+if ($AgyOut) { Set-Out $AgyQuotaPath 'set by hand (-AgyOut)'; Write-Output "Antigravity marked out of quota for $QuotaHours h, auto paints with Codex."; exit 0 }
 if ($Status) {
   Write-Output (Remaining-Text $img)
-  Write-Output "  painter auto would pick: $(Pick-Painter)"
+  $pp = Pick-Painter
+  Write-Output "  painter auto would pick: $(if ($pp) { $pp } else { 'none (out of quota, or Antigravity cannot paint this canvas)' })"
+  foreach ($p in 'codex', 'antigravity') {
+    $h = Slot-Holder $p
+    $st = if ($h) { "HELD by $(Holder-Text $h)" } else { 'free' }
+    $q = if (Painter-Out $p) { ', OUT of quota' } else { '' }
+    if ($p -eq 'antigravity' -and -not (Agy-Can $Canvas)) { $q += ", cannot paint the $($Canvas[0]) x $($Canvas[1]) canvas" }
+    Write-Output "  slot ${p}: $st$q"
+  }
   foreach ($r in @($img.runs)) { Write-Output ("  round {0} v{1} {2} {3}" -f $r.round, $r.variant, $r.state, $r.png) }
   if ($img.closed) { Write-Output "  CLOSED, winner: $($img.winner)" }
   if ($img.PSObject.Properties.Name -contains 'reopened') { foreach ($x in @($img.reopened)) { Write-Output "  reopened $($x.at): $($x.reason)" } }
-  $o = @(Get-LockOwners)
-  if ($o.Count -gt 0 -and $o[0].procs -and (Lock-Alive $o[0])) { Write-Output "  LOCK HELD: $($o[0].name) image $($o[0].image) round $($o[0].round) since $($o[0].started)" } else { Write-Output '  lock free' }
   Save-Ledger $led; exit 0
 }
 if ($Reopen) {
@@ -203,6 +286,8 @@ $tplFile = Find-Template
 $styleFile = Join-Path $Root '.claude\skills\skill-image\style-prompt.md'
 $refDir = Join-Path $Root 'docs\agents\skill-image-refs'
 $use = Pick-Painter
+if ($use -eq 'antigravity' -and -not (Agy-Can $Canvas)) { Refuse 15 "Antigravity cannot paint a $($Canvas[0]) x $($Canvas[1]) canvas: its image tool knows only the aspect ratios 1:1, 2:3, 3:2, 3:4, 4:3, 9:16 and 16:9 and no width or height. Paint with Codex." }
+if (-not $use) { Refuse 14 "no painter left for this image: Codex is out of quota and Antigravity is out of quota or cannot paint this canvas (markers $QuotaPath and $AgyQuotaPath). Stop painting and report the state and the command to resume." }
 $Runner = if ($use -eq 'antigravity') { $AgyRunner } else { $CodexRunner }
 foreach ($f in @($planFile, $styleFile, $Runner)) { if (-not (Test-Path -LiteralPath $f)) { Refuse 12 "missing input: $f" } }
 if ($Correction -and -not (Test-Path -LiteralPath $Correction)) { Refuse 12 "missing correction file: $Correction" }
@@ -213,32 +298,36 @@ if ($useTpl) { $inputs += $tplFile }
 $inputs += $refs
 
 # variant numbers: lowest numbers of this round that are not consumed
-$taken = @($counted | Where-Object { $_.round -eq $Round } | ForEach-Object { [int]$_.variant })
+# a badsize run keeps its number (its PNG stays), a quota run without PNG frees it
+$taken = @(@($counted) + @(@($img.runs) | Where-Object { $_.state -eq 'badsize' }) | Where-Object { $_.round -eq $Round } | ForEach-Object { [int]$_.variant })
 $nums = @(); $n = 1
 while ($nums.Count -lt $Variants) { if ($taken -notcontains $n) { $nums += $n }; $n++ }
 
+$holder = Slot-Holder $use
 if ($Check) {
-  Write-Output "CHECK ok: would paint image $Image round $Round variants $($nums -join ',') with $use, $($inputs.Count) input images (template first: $useTpl)."
+  $slot = if ($holder) { "slot $use HELD by $(Holder-Text $holder), a real call would be refused (exit 11)" } else { "slot $use free" }
+  Write-Output "CHECK ok: would paint image $Image round $Round variants $($nums -join ',') with $use, $($inputs.Count) input images (template first: $useTpl), $slot."
   Write-Output (Remaining-Text $img); exit 0
 }
 
-# ---- lock
-New-Item -ItemType Directory -Force -Path (Split-Path -Parent $LockPath) | Out-Null
+# ---- lock: one slot per painter
+$LockPath = Slot-Path $use
+New-Item -ItemType Directory -Force -Path $LockDir | Out-Null
+$busy = "the $use slot is painting right now ({0}). One $use call paints at a time because of its quota. Try again when its runs are finished, or paint with the other painter. Do not start a painter any other way."
+if ($holder) { Refuse 11 ($busy -f (Holder-Text $holder)) }
 $got = $false
 for ($try = 0; $try -lt 2 -and -not $got; $try++) {
   try {
     $fs = [System.IO.File]::Open($LockPath, [System.IO.FileMode]::CreateNew, [System.IO.FileAccess]::Write, [System.IO.FileShare]::None)
     $fs.Close(); $got = $true
   } catch {
-    $o = @(Get-LockOwners)
-    if ($o -and $o.Count -gt 0 -and $o[0].procs -and (Lock-Alive $o[0])) {
-      Refuse 11 "another session is painting right now (skill $($o[0].name), image $($o[0].image), round $($o[0].round), since $($o[0].started)). Only one session paints at a time because of the shared Codex quota. Try again when its runs are finished, do not start Codex any other way."
-    }
+    $l = Read-Lock $LockPath
+    if ($l -and $l.procs -and (Lock-Alive $l)) { Refuse 11 ($busy -f (Holder-Text $l)) }
     Remove-Item -LiteralPath $LockPath -Force -ErrorAction SilentlyContinue
   }
 }
-if (-not $got) { Refuse 11 'could not take the paint lock (another session took it at the same moment).' }
-Write-Lock @((Self-Proc))
+if (-not $got) { Refuse 11 "could not take the $use slot (another call took it at the same moment)." }
+Write-Lock $LockPath $use @((Self-Proc))
 
 # ---- prompts and runs
 $style = Get-Content -LiteralPath $styleFile -Raw
@@ -280,8 +369,8 @@ if ($extraOk -and $procs.Count -gt 0) {
 }
 Save-Ledger $led
 if ($procs.Count -eq 0) { Remove-Item -LiteralPath $LockPath -Force -ErrorAction SilentlyContinue; Write-Output 'REFUSED: no run could be started (see messages above).'; exit 13 }
-Write-Lock $procs
-Write-Output "painting image $Image round ${Round}: $($started -join ', ')"
+Write-Lock $LockPath $use $procs
+Write-Output "painting image $Image round ${Round} with ${use}: $($started -join ', ')"
 Write-Output (Remaining-Text $img)
-Write-Output "wait with ONE background loop until the PNGs exist or the codex processes are gone; the lock frees itself when they end."
+Write-Output "wait with ONE background loop until the PNGs exist or the painter processes are gone; the $use slot frees itself when they end."
 exit 0
