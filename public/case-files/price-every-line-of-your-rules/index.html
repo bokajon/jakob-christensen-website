@@ -94,11 +94,12 @@
     .legend { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .875rem; color: var(--soft); }
     .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: .15rem; margin-right: .4rem; vertical-align: -.05rem; border: 1px solid var(--border); }
     .sw.s0 { background: var(--bg); }
-    .tiles { list-style: none; display: grid; grid-template-columns: 1fr; gap: .75rem; margin: .75rem 0 0; padding: 0; }
-    @media (min-width: 40rem) { .tiles { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); } }
-    .tiles li { border: 1px solid var(--border); border-radius: .6rem; padding: .9rem 1rem 1rem; }
-    .tiles b { display: block; font-size: 2.2rem; line-height: 1.1; letter-spacing: -.02em; color: var(--learn); font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .tiles span { display: block; margin-top: .4rem; font-size: .875rem; color: var(--soft); }
+    .tiles { list-style: none; margin: 1rem 0 0; padding: 0 0 0 7.5rem; }
+    .tiles li { position: relative; margin: .9rem 0 0; }
+    .tiles li::before { content: ""; position: absolute; left: -.9rem; top: .35rem; bottom: .35rem; width: 1px; background: var(--learn); opacity: .6; }
+    .tiles b { position: absolute; right: calc(100% + 1.4rem); top: .05rem; font-size: 1.05rem; font-weight: 600; color: var(--learn); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .tiles span { display: block; color: var(--fg); }
+    @media (max-width: 560px) { .tiles { padding-left: .9rem; } .tiles b { position: static; display: block; } }
     .fixes { display: grid; grid-template-columns: 1fr; gap: .75rem; margin: 0; }
     @media (min-width: 40rem) { .fixes { grid-template-columns: 1fr 1fr; } }
     .fix { border: 1px solid var(--border); border-radius: .6rem; padding: .8rem 1rem .9rem; background: var(--bg); }
