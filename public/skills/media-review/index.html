@@ -671,7 +671,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     list.style.height = from + "px"; list.style.transition = "height 0.25s ease"; list.offsetHeight; list.style.height = to + "px";
     setTimeout(function () { list.style.height = ""; list.style.transition = ""; if (!open) side.classList.remove("is-open"); }, 260);
   });
-  // sidebar tooltips: the case list on wide screens shows the card left of the sidebar, the top row (name, site links) and narrow screens below the entry, so the card sits next to what it explains (Jakob, 2026-12-11: the home tooltip floated far left of the name). Hover waits 0.35 s, moving on to the next entry while a card shows switches at once.
+  // sidebar tooltips: the list on wide screens shows the card 8 px left of the entry (left of its number on Case pages, so the number stays visible), not at the sidebar edge 34 px away (Jakob, 2026-12-11: "nur ne spur zu weit entfernt"), the top row (name, site links) and narrow screens below the entry, so the card sits next to what it explains (Jakob, 2026-12-11: the home tooltip floated far left of the name). Hover waits 0.35 s, moving on to the next entry while a card shows switches at once.
   // getBoundingClientRect() gives screen pixels, style.left/top are page pixels: divide by the zoom of html (0.9).
   var tip = document.createElement("div"), tipFor = null, tipTimer = 0;
   tip.className = "cs-tip"; tip.id = "cs-tip"; tip.setAttribute("role", "tooltip"); document.body.appendChild(tip);
@@ -681,7 +681,8 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     if (tipFor && tipFor !== a) tipFor.removeAttribute("aria-describedby");
     tipFor = a; tip.textContent = a.getAttribute("data-tip"); a.setAttribute("aria-describedby", "cs-tip");
     var z = zoom(), r = a.getBoundingClientRect(), sr = side.getBoundingClientRect(), w = tip.offsetWidth * z, h = tip.offsetHeight * z, x, y;
-    if (!narrow.matches && !a.closest(".cs-top") && sr.left - w - 12 > 4) { x = sr.left - w - 12; y = r.top + r.height / 2 - h / 2; }
+    var no = a.querySelector(".cs-no"), edge = no ? Math.min(r.left, no.getBoundingClientRect().left) : r.left;
+    if (!narrow.matches && !a.closest(".cs-top") && edge - w - 8 > 4) { x = edge - w - 8; y = r.top + r.height / 2 - h / 2; }
     else { x = Math.min(r.left, window.innerWidth - w - 8); y = r.bottom + 6; if (y + h > window.innerHeight - 4) y = r.top - h - 6; }
     y = Math.max(6, Math.min(y, window.innerHeight - h - 6)); x = Math.max(6, x);
     tip.style.left = (x / z) + "px"; tip.style.top = (y / z) + "px"; tip.classList.add("show");
