@@ -566,6 +566,12 @@
   .start-line { margin: .9rem 0 0; color: var(--muted); } /* grey again like the intro, only the skill links gold (Jakob, 2026-12-12: tried white, back to grey) */
   .start-line a { text-decoration: none; color: var(--accent); font-family: var(--mono, ui-monospace, monospace); transition: color .25s ease; }
   .start-line a:hover, .start-line a:focus-visible { color: var(--fg); }
+  /* The way back after a jump is one quiet round arrow button right of the cards, no text pill (Jakob, 2026-12-12: "wenn dann nur einen subtilen pfeil-button ohne text", said before on another page). Tooltip and aria-label name where it leads. */
+  .kit-trail { left: var(--trail-x, auto); right: auto; padding: 0; border: 0; background: none; box-shadow: none; max-width: none; transform: translateY(.5rem); }
+  .kit-trail.is-on { transform: none; }
+  .kit-trail .where { display: none; }
+  .kit-trail button { width: 2.5rem; height: 2.5rem; padding: 0; gap: 0; justify-content: center; border: 1px solid var(--border-strong); background: var(--surface); color: var(--muted); }
+  .kit-trail button:hover, .kit-trail button:focus-visible { border-color: var(--accent-soft); background: var(--surface); color: var(--accent); }
 </style>
 <!--cb:head:start-->
 <script>window.__classic=true;document.documentElement.setAttribute("data-view","classic")</script><style id="sk">
@@ -1937,7 +1943,7 @@
   // After a jump from a Toolkits chip to a skill: say where we landed and offer the way back.
   var trail = document.createElement("div"), trailWatch = null;
   trail.className = "kit-trail"; trail.setAttribute("role", "status");
-  trail.innerHTML = '<span class="where"></span><button type="button">↑ Back to Toolkits</button>';
+  trail.innerHTML = '<span class="where"></span><button type="button" aria-label="Back to Toolkits" title="Back to Toolkits"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>';
   document.body.appendChild(trail);
   function hideTrail() { trail.classList.remove("is-on"); if (trailWatch) { trailWatch.disconnect(); trailWatch = null; } }
   function showTrail(g, name, origin) {
@@ -2213,7 +2219,7 @@
   var line = document.querySelector(".start-line"); if (!line) return;
   var trail = document.createElement("div");
   trail.className = "kit-trail start-trail"; trail.setAttribute("role", "status");
-  trail.innerHTML = '<span class="where">You are at <b></b></span><button type="button">\u2191 Back to the start</button>';
+  trail.innerHTML = '<span class="where">You are at <b></b></span><button type="button" aria-label="Back to the start" title="Back to the start"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>';
   document.body.appendChild(trail);
   trail.querySelector("button").onclick = function () {
     trail.classList.remove("is-on");
@@ -2230,6 +2236,19 @@
       trail.classList.add("is-on");
     });
   });
+})();
+</script>
+<script>
+(function () {
+  // Places the back arrow (.kit-trail) just right of the card column. getBoundingClientRect is in screen pixels, style lengths in page pixels: divide by the html zoom.
+  function place() {
+    var card = document.querySelector(".card-main"); if (!card) return;
+    var z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+    var r = card.getBoundingClientRect(), size = 40 * z, gap = 16 * z;
+    var x = r.right + gap + size + 8 <= window.innerWidth ? r.right + gap : window.innerWidth - size - gap;
+    document.documentElement.style.setProperty("--trail-x", (x / z) + "px");
+  }
+  place(); window.addEventListener("resize", place); window.addEventListener("load", place);
 })();
 </script>
 </body>
