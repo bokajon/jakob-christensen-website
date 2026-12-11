@@ -1336,36 +1336,6 @@ body > .view-toggle { display: none !important; }
     m.addEventListener("click", function () { location.href = "/skills/" + m.dataset.skill + "/"; });
   });
 })();
-(function () {
-  // Start here: all cards closed at load, one open at a time, height glides 250 ms ease.
-  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var grid = document.querySelector(".sh-grid");
-  if (!grid) return;
-  function glide(el, change) {
-    var from = el.offsetHeight;
-    if (el._glide) el._glide.cancel();
-    change();
-    var to = el.offsetHeight;
-    if (calm || from === to) return;
-    el.style.overflow = "hidden";
-    var a = el._glide = el.animate({ height: [from + "px", to + "px"] }, { duration: 250, easing: "ease" });
-    a.onfinish = a.oncancel = function () { if (el._glide !== a) return; el._glide = null; el.style.overflow = ""; };
-  }
-  function set(card, open) {
-    var b = card.querySelector(".sh-head"), body = card.querySelector(".sh-body");
-    b.setAttribute("aria-expanded", open ? "true" : "false");
-    body.hidden = !open;
-  }
-  grid.querySelectorAll(".sh-head").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var card = b.closest(".sh-card"), open = b.getAttribute("aria-expanded") === "true";
-      glide(grid, function () {
-        grid.querySelectorAll(".sh-card").forEach(function (c) { set(c, false); });
-        if (!open) set(card, true);
-      });
-    });
-  });
-})();
 </script><!--cb:js:end-->
 </body>
 </html>
