@@ -95,9 +95,8 @@
     .hb-l small { color: var(--muted); font-size: .8125rem; }
     .hb-t { position: relative; height: 1.3rem; background-image: repeating-linear-gradient(90deg, transparent 0 calc(var(--gs) - 1px), rgba(255,255,255,.05) calc(var(--gs) - 1px) var(--gs)); }
     .hb-bar { position: absolute; left: 0; top: .28rem; bottom: .28rem; display: flex; gap: 2px; }
-    .hb-bar span { height: 100%; background: var(--learn); opacity: .55; }
+    .hb-bar span { height: 100%; background: var(--learn); }
     .hb-bar span:last-child { border-radius: 0 .25rem .25rem 0; }
-    .hb-row.hb-hi .hb-bar span { opacity: 1; }
     .hb-bar span.hb-b { background: var(--soft); opacity: .8; }
     .hb-v { position: absolute; top: 50%; transform: translateY(-50%); margin-left: .5rem; font-size: .8125rem; font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
     .hb-axis { position: relative; height: 1.5rem; margin-top: .45rem; border-top: 1px solid var(--border); }
@@ -121,7 +120,7 @@
     .fix p { margin: 0 0 .4rem; font-size: .875rem; color: var(--soft); }
     .fix .ask { color: var(--fg); font-weight: 600; font-size: 1rem; }
     .fix .skill { color: var(--muted); font-size: .875rem; margin: .5rem 0 0; }
-    .chart{position:relative;margin:.8rem 0 .3rem;padding:1.4rem 0 0 0;border-bottom:1px solid var(--border)}.chart .bars{display:flex;align-items:flex-end;gap:2px;height:9rem;border-left:1px solid var(--border)}.chart .bars i{flex:1;background:var(--muted);opacity:.75;border-radius:2px 2px 0 0;min-width:2px}.chart .bars i.mark{background:var(--learn);opacity:1}.chart .ymax{position:absolute;top:.2rem;left:.3rem;font-size: .75rem;color:var(--muted)}.chart .vline{position:absolute;top:1.4rem;bottom:0;border-left:1px dashed var(--learn);opacity:.6}.chart .vlab{position:absolute;top:0;transform:translateX(.4rem);font-size: .75rem;color:var(--learn);white-space:nowrap}.xax{display:flex;justify-content:space-between;font-size: .75rem;color:var(--muted);margin:.3rem 0 0}@media(max-width:34rem){.chart .vlab{transform:translateX(-100%);margin-left:-.4rem}}
+    .chart{position:relative;margin:.8rem 0 .3rem;padding:1.4rem 0 0 0;border-bottom:1px solid var(--border)}.chart .bars{display:flex;align-items:flex-end;gap:2px;height:9rem;border-left:1px solid var(--border)}.chart .bars i{flex:1;background:var(--muted);opacity:.75;border-radius:2px 2px 0 0;min-width:2px}.chart .ymax{position:absolute;top:.2rem;left:.3rem;font-size: .75rem;color:var(--muted)}.chart .vline{position:absolute;top:1.4rem;bottom:0;border-left:1px dashed var(--learn);opacity:.6}.chart .vlab{position:absolute;top:0;transform:translateX(.4rem);font-size: .75rem;color:var(--learn);white-space:nowrap}.xax{display:flex;justify-content:space-between;font-size: .75rem;color:var(--muted);margin:.3rem 0 0}@media(max-width:34rem){.chart .vlab{transform:translateX(-100%);margin-left:-.4rem}}
 
     /* Rule cards: number, the rule, and its reason beside it (below it on narrow screens) */
     .rules { list-style: none; margin: 0; padding: 0; counter-reset: r; }
@@ -494,7 +493,7 @@ body > .view-toggle { display: none !important; }
 
     <figure class="figbox">
       <p class="figt">Why the agent stopped, the 135 times I had to wake it (31 October to 7 December)</p>
-      <div class="hb-row hb-hi"><p class="hb-l">It ended its turn while waiting for a merge into the main branch, a <span class="term" data-term="helper-agent">helper</span> or a long run</p><div class="hb-t" style="--gs:20%" role="img" aria-label="It ended its turn while waiting for a merge into the main branch, a helper or a long run: 43"><span class="hb-bar" style="width:86%"><span style="width:100%"></span></span><b class="hb-v" style="left:86%">43</b></div></div>
+      <div class="hb-row"><p class="hb-l">It ended its turn while waiting for a merge into the main branch, a <span class="term" data-term="helper-agent">helper</span> or a long run</p><div class="hb-t" style="--gs:20%" role="img" aria-label="It ended its turn while waiting for a merge into the main branch, a helper or a long run: 43"><span class="hb-bar" style="width:86%"><span style="width:100%"></span></span><b class="hb-v" style="left:86%">43</b></div></div>
       <div class="hb-row"><p class="hb-l">It ended on a report that listed parts it had not built</p><div class="hb-t" style="--gs:20%" role="img" aria-label="It ended on a report that listed parts it had not built: 27"><span class="hb-bar" style="width:54%"><span style="width:100%"></span></span><b class="hb-v" style="left:54%">27</b></div></div>
       <div class="hb-row"><p class="hb-l">It ended on a question or an offer</p><div class="hb-t" style="--gs:20%" role="img" aria-label="It ended on a question or an offer: 21"><span class="hb-bar" style="width:42%"><span style="width:100%"></span></span><b class="hb-v" style="left:42%">21</b></div></div>
       <div class="hb-row"><p class="hb-l">It had asked me to say continue, a planned stop</p><div class="hb-t" style="--gs:20%" role="img" aria-label="It had asked me to say continue, a planned stop: 20"><span class="hb-bar" style="width:40%"><span style="width:100%"></span></span><b class="hb-v" style="left:40%">20</b></div></div>
