@@ -10,7 +10,9 @@ Per skill W = <worktree>\temp\skill-image\<name>: plan_A.md (and plan_B.md) pain
 paints the single image. Each image needs its layout template (layout[_A].png or the highest layout[_A]_vN.png).
 Each image gets its next round: round 1 needs nothing more, round 2 or 3 needs W\correction_[A_]rR.md of the
 round R before it (step 6), else the image is skipped. All budget limits stay in paint.ps1.
-A variant whose painter hit its quota is painted again with the other painter. A slot held by another session
+A variant whose painter hit its quota, or that came back in the wrong size (paint.ps1 marks it badsize, it is never
+copied), is painted again with the other painter. Antigravity cannot paint a 3:1 canvas (paint.ps1 exit 15), so 3:1
+images go to Codex only and the Antigravity slot stays free for canvases it can paint. A slot held by another session
 is waited for. When both painters are out of quota the queue stops and the report names the command to resume.
 -Check: dry run, prints what each image would get (paint.ps1 -Check) and paints nothing.
 Report: W of each skill keeps its files, the summary goes to temp\skill-image\_queue\queue-<stamp>.md.
@@ -78,7 +80,7 @@ foreach ($n in $Names) {
   if ($imgs.Count -eq 0) { Note ([pscustomobject]@{ name = $n; image = '-'; round = 0; painter = '' }) 'skipped: no plan.md or plan_A.md' @(); continue }
   foreach ($i in $imgs) {
     $pre = if ($i -eq 'main') { '' } else { "${i}_" }
-    $job = [pscustomobject]@{ name = $n; image = $i; pre = $pre; w = $w; round = 0; correction = ''; painter = ''; tried = @(); procs = @(); tags = @(); t0 = $null; why = '' }
+    $job = [pscustomobject]@{ name = $n; image = $i; pre = $pre; w = $w; round = 0; correction = ''; painter = ''; tried = @(); cannot = @(); procs = @(); tags = @(); t0 = $null; why = '' }
     if (-not (Test-Path -LiteralPath (Find-Template $w $i))) { Note $job 'skipped: no layout template' @(); continue }
     $st = Run-Paint @('-Name', $n, '-Image', $i, '-Status')
     if ($st.out -match 'CLOSED, winner') { Note $job 'skipped: image closed' @(); continue }
@@ -124,6 +126,7 @@ if ($Check) {
     $p = $free[$k % $free.Count]; $k++
     $a = (Paint-Args $j $p) + '-Check'
     $r = Run-Paint $a
+    if ($r.code -eq 15) { Log "$($j.name) image $($j.image): $p cannot paint its canvas, shown with codex"; $r = Run-Paint ((Paint-Args $j 'codex') + '-Check') }
     Log "$($j.name) image $($j.image) round $($j.round): exit $($r.code) $($r.out -replace "`r?`n", ' / ')"
   }
   foreach ($r in $results) { Log "$($r.name) $($r.image): $($r.result)" }
@@ -152,11 +155,12 @@ while ($pending.Count -gt 0 -or $running.Count -gt 0) {
     }
     $running.Remove($p)
     $st = Run-Paint @('-Name', $j.name, '-Image', $j.image, '-Status')
-    $copied = @(); $quota = $false; $failed = @()
+    $copied = @(); $quota = $false; $bad = $false; $failed = @()
     foreach ($t in $j.tags) {
       $src = Join-Path (Join-Path $j.w $t) "$t.png"
       $v = if ($t -match '_v(\d+)$') { $Matches[1] } else { '0' }
-      if (Test-Path -LiteralPath $src) {
+      if ($st.out -match "(?m)^\s+round $($j.round) v$v badsize ") { $bad = $true; $failed += "$t (wrong size, marked badsize, not copied)" }
+      elseif (Test-Path -LiteralPath $src) {
         $dstDir = Join-Path $CopyTo $j.name; New-Item -ItemType Directory -Force -Path $dstDir | Out-Null
         $dst = Join-Path $dstDir "workflow_$t.png"
         if (Test-Path -LiteralPath $dst) { $failed += "$t (target exists, not copied)" } else { Copy-Item -LiteralPath $src -Destination $dst; $copied += "workflow_$t.png" }
@@ -164,8 +168,12 @@ while ($pending.Count -gt 0 -or $running.Count -gt 0) {
       else { $failed += "$t (no PNG, log in $(Join-Path $j.w $t))" }
     }
     if ($copied.Count -gt 0) { Log "$($j.name)/$($j.image) r$($j.round) by ${p}: $($copied -join ', ')" }
+    if ($bad -and -not $quota) {
+      Log "$($j.name)/$($j.image): $p painted the wrong size, the variant goes back into the queue for the other painter"
+      $j.cannot = @($j.cannot) + $p; $quota = $true
+    }
     if ($quota) {
-      Log "$($j.name)/$($j.image): $p hit its quota, the variant goes back into the queue for the other painter"
+      Log "$($j.name)/$($j.image): $p hit its quota or painted the wrong size, the variant goes back into the queue for the other painter"
       $j.tried = @($j.tried) + $p; $j.tags = @(); $j.procs = @()
       [void]$pending.Insert(0, $j)
       if ($copied.Count -gt 0) { Note $j "painted by $p (rest went back for quota)" $copied }
@@ -176,16 +184,21 @@ while ($pending.Count -gt 0 -or $running.Count -gt 0) {
   }
   # start new runs on free slots
   $outBoth = (Is-Out 'codex') -and (Is-Out 'antigravity')
+  if (-not $outBoth -and $running.Count -eq 0 -and $pending.Count -gt 0 -and (Is-Out 'codex')) {
+    # only Antigravity is left: stop when it cannot paint any pending image
+    if (@($pending | Where-Object { @($_.cannot) -notcontains 'antigravity' }).Count -eq 0) { $outBoth = $true }
+  }
   if ($outBoth -and $pending.Count -gt 0) {
-    $stop = "Codex and Antigravity are both out of quota. Resume later with the same command: powershell -NoProfile -ExecutionPolicy Bypass -File $PSCommandPath -Names $(($pending | ForEach-Object { $_.name } | Select-Object -Unique) -join ',')"
+    $stop = "No painter left for the pending images (out of quota, or Antigravity cannot paint their canvas). Resume later with the same command: powershell -NoProfile -ExecutionPolicy Bypass -File $PSCommandPath -Names $(($pending | ForEach-Object { $_.name } | Select-Object -Unique) -join ',')"
     foreach ($j in $pending) { Note $j 'not painted: both painters out of quota' @() }
     $pending.Clear()
   }
   foreach ($p in 'codex', 'antigravity') {
     if ($running.ContainsKey($p) -or $pending.Count -eq 0 -or (Is-Out $p)) { continue }
     $j = $null
-    foreach ($c in $pending) { if (@($c.tried) -notcontains $p) { $j = $c; break } }
-    if (-not $j) { foreach ($c in $pending) { $j = $c; break } }
+    foreach ($c in $pending) { if (@($c.tried) -notcontains $p -and @($c.cannot) -notcontains $p) { $j = $c; break } }
+    if (-not $j) { foreach ($c in $pending) { if (@($c.cannot) -notcontains $p) { $j = $c; break } } }
+    if (-not $j) { continue }
     $r = Run-Paint (Paint-Args $j $p)
     if ($r.code -eq 0) {
       $j.painter = $p; $j.t0 = Get-Date; $j.tags = @(); $j.procs = @()
@@ -198,6 +211,12 @@ while ($pending.Count -gt 0 -or $running.Count -gt 0) {
       Log "$($j.name)/$($j.image) r$($j.round) started with ${p}: $($j.tags -join ', ')"
     } elseif ($r.code -eq 11) {
       Log "slot $p held by another session, waiting"
+    } elseif ($r.code -eq 15) {
+      $j.cannot = @($j.cannot) + $p
+      Log "$($j.name)/$($j.image): $p cannot paint its canvas, it waits for the other painter"
+      if (@('codex', 'antigravity' | Where-Object { @($j.cannot) -notcontains $_ }).Count -eq 0) {
+        $pending.Remove($j); Note $j 'not painted: no painter can paint its canvas' @()
+      }
     } elseif ($r.code -eq 14) {
       Log "both painters out of quota"
     } else {

@@ -36,7 +36,11 @@ is not out of quota and whose slot is free. A painter is out for 5 hours after o
 (markers D:\Temp\skill-image-codex-quota.json and D:\Temp\skill-image-agy-quota.json) or after -CodexOut / -AgyOut.
 A quota run is repainted with the same call: its variant number is free again and auto picks the other painter.
 -Status names both slots and the painter auto would pick. queue.ps1 paints a list of skills through both slots.
-Exit: 0 started, 10 budget refusal, 11 slot held, 12 input missing, 13 runner failed to start, 14 both painters out.
+A PNG whose size is not the plan's Canvas (at most 1 % off) is marked "badsize": not counted, never copied, the file
+stays and the next run gets a new variant number. Antigravity is never used for a canvas outside its aspect ratios
+(1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9), so a 3:1 image always goes to Codex. No painted image is ever scaled or cropped.
+Exit: 0 started, 10 budget refusal, 11 slot held, 12 input missing, 13 runner failed to start, 14 both painters out
+(for this canvas), 15 the painter cannot paint this canvas.
 #>
 param(
   [Parameter(Mandatory)][string]$Name,
@@ -125,12 +129,51 @@ function Get-Img($led) {
 }
 function Save-Ledger($led) { ($led | ConvertTo-Json -Depth 8) | Set-Content -LiteralPath $Ledger -Encoding UTF8 }
 
+function Get-Canvas {
+  # the canvas of this image from its plan ("2172 x 724" in section Canvas), default 2172 x 724
+  $pf = Join-Path $W $(if ($Image -eq 'main') { 'plan.md' } else { "plan_$Image.md" })
+  if (Test-Path -LiteralPath $pf) {
+    $t = Get-Content -LiteralPath $pf -Raw
+    if ($t -match '(?ms)^##\s+Canvas\s*$(.*?)(^##\s|\z)' -and $Matches[1] -match '(\d{3,5})\s*x\s*(\d{3,5})') { return @([int]$Matches[1], [int]$Matches[2]) }
+  }
+  return @(2172, 724)
+}
+function Png-Size($path) {
+  # width and height from the PNG header (bytes 16-23, big endian), $null when unreadable
+  try {
+    $fs = [System.IO.File]::Open($path, 'Open', 'Read', 'ReadWrite'); $b = New-Object byte[] 24
+    $n = $fs.Read($b, 0, 24); $fs.Close()
+    if ($n -lt 24 -or $b[1] -ne 0x50 -or $b[2] -ne 0x4E -or $b[3] -ne 0x47) { return $null }
+    $wd = ([int]$b[16] -shl 24) -bor ([int]$b[17] -shl 16) -bor ([int]$b[18] -shl 8) -bor [int]$b[19]
+    $ht = ([int]$b[20] -shl 24) -bor ([int]$b[21] -shl 16) -bor ([int]$b[22] -shl 8) -bor [int]$b[23]
+    return @($wd, $ht)
+  } catch { return $null }
+}
+function Size-Ok($size, $canvas) {
+  # the painted size must be the planned canvas: at most 1 % off in width and height (Codex paints 2172 x 724, once 2171)
+  if (-not $size) { return $false }
+  return ([math]::Abs($size[0] - $canvas[0]) -le [math]::Ceiling($canvas[0] * 0.01) -and [math]::Abs($size[1] - $canvas[1]) -le [math]::Ceiling($canvas[1] * 0.01))
+}
+# aspect ratios the Antigravity image tool can paint (its AspectRatio enum, asked 2026-12-11), no width or height parameter
+$AgyRatios = @(1.0, (2 / 3), (3 / 2), (3 / 4), (4 / 3), (9 / 16), (16 / 9))
+function Agy-Can($canvas) { $q = $canvas[0] / $canvas[1]; foreach ($x in $AgyRatios) { if ([math]::Abs($q - $x) / $x -lt 0.01) { return $true } } return $false }
+$Canvas = Get-Canvas
+
 function Sync-Runs($img) {
   foreach ($r in @($img.runs)) {
     if ($r.state -ne 'started') { continue }
-    if (Test-Path -LiteralPath $r.png) { $r.state = 'done'; continue }
     $alive = $false
     if ($r.pid) { $p = Get-Process -Id $r.pid -ErrorAction SilentlyContinue; if ($p) { $alive = $true } }
+    if (Test-Path -LiteralPath $r.png) {
+      $sz = Png-Size $r.png
+      if (-not $sz -and $alive) { continue }
+      if (Size-Ok $sz $Canvas) { $r.state = 'done'; continue }
+      # wrong size: marked badsize, not counted, never copied to a page; the file stays where it is
+      $r.state = 'badsize'
+      $got = if ($sz) { "$($sz[0]) x $($sz[1])" } else { 'unreadable' }
+      $r | Add-Member -NotePropertyName size -NotePropertyValue "$got, planned $($Canvas[0]) x $($Canvas[1])" -Force
+      continue
+    }
     if ($alive) { continue }
     $dir = Split-Path -Parent $r.png
     $txt = ''
@@ -156,12 +199,12 @@ function Painter-Out($p) { if ($p -eq 'codex') { return (Is-Out $QuotaPath) } el
 function Pick-Painter {
   # explicit painter wins; auto: first painter not out of quota with a free slot, else the first not out (its slot refuses later)
   if ($Painter -ne 'auto') { return $Painter }
-  $ok = @('codex', 'antigravity' | Where-Object { -not (Painter-Out $_) })
+  $ok = @('codex', 'antigravity' | Where-Object { -not (Painter-Out $_) -and ($_ -ne 'antigravity' -or (Agy-Can $Canvas)) })
   if ($ok.Count -eq 0) { return '' }
   foreach ($p in $ok) { if (-not (Slot-Holder $p)) { return $p } }
   return $ok[0]
 }
-function Counted($img) { return @(@($img.runs) | Where-Object { $_.state -ne 'quota' }) }
+function Counted($img) { return @(@($img.runs) | Where-Object { $_.state -ne 'quota' -and $_.state -ne 'badsize' }) }
 function Cap($round) { if ($round -eq 1) { return 3 } else { return 2 } }
 function Remaining-Text($img) {
   $used = (Counted $img).Count
@@ -179,11 +222,12 @@ if ($AgyOut) { Set-Out $AgyQuotaPath 'set by hand (-AgyOut)'; Write-Output "Anti
 if ($Status) {
   Write-Output (Remaining-Text $img)
   $pp = Pick-Painter
-  Write-Output "  painter auto would pick: $(if ($pp) { $pp } else { 'none, both out of quota' })"
+  Write-Output "  painter auto would pick: $(if ($pp) { $pp } else { 'none (out of quota, or Antigravity cannot paint this canvas)' })"
   foreach ($p in 'codex', 'antigravity') {
     $h = Slot-Holder $p
     $st = if ($h) { "HELD by $(Holder-Text $h)" } else { 'free' }
     $q = if (Painter-Out $p) { ', OUT of quota' } else { '' }
+    if ($p -eq 'antigravity' -and -not (Agy-Can $Canvas)) { $q += ", cannot paint the $($Canvas[0]) x $($Canvas[1]) canvas" }
     Write-Output "  slot ${p}: $st$q"
   }
   foreach ($r in @($img.runs)) { Write-Output ("  round {0} v{1} {2} {3}" -f $r.round, $r.variant, $r.state, $r.png) }
@@ -242,7 +286,8 @@ $tplFile = Find-Template
 $styleFile = Join-Path $Root '.claude\skills\skill-image\style-prompt.md'
 $refDir = Join-Path $Root 'docs\agents\skill-image-refs'
 $use = Pick-Painter
-if (-not $use) { Refuse 14 "Codex and Antigravity are both out of quota (markers $QuotaPath and $AgyQuotaPath). Stop painting and report the state and the command to resume." }
+if ($use -eq 'antigravity' -and -not (Agy-Can $Canvas)) { Refuse 15 "Antigravity cannot paint a $($Canvas[0]) x $($Canvas[1]) canvas: its image tool knows only the aspect ratios 1:1, 2:3, 3:2, 3:4, 4:3, 9:16 and 16:9 and no width or height. Paint with Codex." }
+if (-not $use) { Refuse 14 "no painter left for this image: Codex is out of quota and Antigravity is out of quota or cannot paint this canvas (markers $QuotaPath and $AgyQuotaPath). Stop painting and report the state and the command to resume." }
 $Runner = if ($use -eq 'antigravity') { $AgyRunner } else { $CodexRunner }
 foreach ($f in @($planFile, $styleFile, $Runner)) { if (-not (Test-Path -LiteralPath $f)) { Refuse 12 "missing input: $f" } }
 if ($Correction -and -not (Test-Path -LiteralPath $Correction)) { Refuse 12 "missing correction file: $Correction" }
@@ -253,7 +298,8 @@ if ($useTpl) { $inputs += $tplFile }
 $inputs += $refs
 
 # variant numbers: lowest numbers of this round that are not consumed
-$taken = @($counted | Where-Object { $_.round -eq $Round } | ForEach-Object { [int]$_.variant })
+# a badsize run keeps its number (its PNG stays), a quota run without PNG frees it
+$taken = @(@($counted) + @(@($img.runs) | Where-Object { $_.state -eq 'badsize' }) | Where-Object { $_.round -eq $Round } | ForEach-Object { [int]$_.variant })
 $nums = @(); $n = 1
 while ($nums.Count -lt $Variants) { if ($taken -notcontains $n) { $nums += $n }; $n++ }
 
