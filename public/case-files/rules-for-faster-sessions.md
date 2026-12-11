@@ -106,16 +106,16 @@ I tested this prompt on 2026-12-06 in a scratch project. The result is under Cla
 
 | Claim | Measured |
 | --- | --- |
-| "A worktree with copied or linked `node_modules` is faster than `npm ci`." | Yes, and a link is faster still. Test of 2026-12-06, median of five runs: link 0.02 s, copy 4.4 s, `npm ci` 8.6 s. The transcript values (8 s for a new worktree, 11 s for `npm ci`) come from different calls. |
+| "A worktree with copied or linked `node_modules` is faster than `npm ci`." | Yes, and a link is faster still. Test of 2026-12-06, median of five runs: link 0.02 s, copy 4.4 s, `npm ci` 8.6 s. The medians in the command table below (8 s for creating a new worktree, 11 s for `npm ci`) come from different calls, so they are not a like-for-like comparison. |
 | "Running only the related tests is faster than the full check." | Typical times 24 s against 62 s. These are different changes, not the same change run both ways, so the gap is not a saving per change. |
 
 ### Check your own setup (the timing prompt)
 
-Tested on 2026-12-06 in a small throwaway project with Claude Code 2.1.268: it found the full check, ran only the one test file for the changed file, edited nothing, and reported about 10.0 s against 5.4 s.
+Tested on 2026-12-06 in a small throwaway project with Claude Code 2.1.268: it found the full check, ran only the one test file for the changed file, edited nothing, and reported about 10.0 s for the full check against 5.4 s for the related tests.
 
 ### What these rules cost (the comparison prompt)
 
-Tested on 2026-12-06 in a throwaway project whose file said "run the full test suite before every commit", "always ask me before you commit anything" and "run commands that take more than a few minutes in the background". It marked rules 1 and 3 as contradicting, rule 2 as already there, rules 4 to 6 as missing, and changed no file.
+Tested on 2026-12-06 in a throwaway project whose file said "run the full test suite before every commit", "always ask me before you commit anything" and "run commands that take more than a few minutes in the background". The agent marked rules 1 and 3 of this page as contradicting the file, rule 2 as already there, rules 4 to 6 as missing, and changed no file.
 
 ## How the numbers were measured
 

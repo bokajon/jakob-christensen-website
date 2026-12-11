@@ -20,9 +20,9 @@ Three kinds of program piled up. Dev servers serve your project on your own comp
 
 **Key numbers**
 
-Warnings fell from about 24 to 2 a day after the cleanup.
+Windows low-memory warnings fell from about 24 to 2 a day after the cleanup.
 
-- 24 → 2 warnings a day, before and after the cleanup. More sessions were active per day afterwards.
+- 24 → 2 Windows low-memory warnings a day, before and after the cleanup. More sessions were active per day afterwards.
 - 19 of 20 crashes or hangs of the Claude app came within 30 minutes of a warning.
 
 The skills linked at the top are ready-made instruction files that the agent follows when a task fits them.
@@ -59,7 +59,7 @@ Paste the rules into the file your agent reads at every start: CLAUDE.md for Cla
 
    Why: Under load a test can fail on timing alone, for example on a time limit because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code.
 
-Letting a small commit test only the files it touches, and running the full check only when you integrate, is measured in [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/). The full check is the project's whole run of tests, lint and build. It also matters here: a full test run on every commit starts test workers far more often than needed, and when several sessions commit at the same time those runs stack up. Integrating means merging a finished branch into main after the full check.
+Letting a small commit test only the files it touches, and running the full check only when you integrate, is measured in [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/). The full check is the project's whole run of tests, lint and build. Testing fewer files per commit also matters here: a full test run on every commit starts test workers far more often than needed, and when several sessions commit at the same time those runs stack up. Integrating means merging a finished branch into main after the full check.
 
 ## Check your own setup
 
@@ -94,7 +94,7 @@ Each row is something I claim on this page, next to what the logs showed.
 | "Windows warnings about low memory dropped on 13 November." | 208 warnings from 5 Nov to 13 Nov 19:37 (8.8 days, about 24 a day), and 34 from then to 29 Nov (15.7 days, about 2 a day). |
 | "I work less, so there is less to crash." | No. Active sessions per day: 39-98 from 5 to 13 Nov, 7-87 from 14 to 21 Nov, 85-295 from 22 to 29 Nov. |
 | "The crashes happen close to the warnings." | 19 of 20 crash or hang events of the Claude app (Windows events 1000 and 1002) lie within 30 minutes of a warning. Only 16.8 % of all minutes from 30 Oct to 29 Nov are that close to one. That is a match in time, not proof of cause. |
-| "Leftover dev servers and test workers were the main memory users." | Until 13 Nov 19:37, `node.exe` stood in the top three of 304 warnings 420 times (one warning can name several `node.exe` processes). Afterwards it did so 26 times in 34 warnings. The warning names programs, not whether they were leftovers. |
+| "Leftover dev servers and test workers were the main memory users." | Each warning names the three programs using the most memory. Until 13 Nov 19:37, `node.exe` was among those three 420 times across 304 warnings (one warning can name several `node.exe` processes). After that it was among them 26 times across 34 warnings. The warning names programs, not whether they were leftovers. |
 | "The cleanup freed the memory." | The session that ran it reported "10.9 GB commit free instead of 2.1 GB, 4 node processes instead of 42" (13 Nov, 19:37). Commit is the memory Windows has promised to programs, so "commit free" is how much it can still promise. The measurement was not repeated. |
 
 ### Check your own setup (the leftovers prompt)
@@ -103,7 +103,7 @@ I ran this prompt once in a scratch project before putting it here (6 December 2
 
 ### What the rules cost (the comparison prompt)
 
-I ran it once in a scratch project with Claude Sonnet 5.5, a rules file of three lines and the eight rules of the first version of this page. It found the line "Run the full test suite before every commit" in conflict with the small-commit rule, which Case #002 owns now, a partial match for the rules on dev servers after the merge and on fixed ports, and the five rules on leftovers, the watcher, test processes, the integration lock and the retry missing. The same prompt with Haiku returned only a list of the two file names, so use a larger model for this one.
+I ran it once in a scratch project with Claude Sonnet 5.5, a rules file of three lines and the eight rules of the first version of this page. It found the line "Run the full test suite before every commit" in conflict with the small-commit rule, which is now a rule in Case #002 and no longer on this page. It found a partial match for the rules on dev servers after the merge and on fixed ports. It found the five rules on leftovers, the watcher, test processes, the integration lock and the retry missing from my file. The same prompt with Haiku returned only a list of the two file names, so use a larger model for this one.
 
 ## Why crashes can happen while memory looks free
 
@@ -118,7 +118,7 @@ The pages I read do not say whether Claude Code stops detached programs on Windo
 ### Summary
 
 - Windows low-memory warnings fell from about 24 a day to about 2 a day on the evening of 13 November 2026, while more sessions were active per day.
-- The numbers under each rule show the problem, not whether the rule fixed it.
+- The numbers on this page show the problem, not whether the rules fixed it.
 
 ### Measurements
 
@@ -127,7 +127,7 @@ The pages I read do not say whether Claude Code stops detached programs on Windo
 | Windows warnings (event 2004) | 338 from 20 Oct to 29 Nov, 208 from 5 Nov to 13 Nov 19:37, 34 after 13 Nov 19:37 |
 | Active sessions per day | 39-98 from 5 to 13 Nov, 7-87 from 14 to 21 Nov, 85-295 from 22 to 29 Nov |
 | Claude app crash or hang events | 20 (events 1000 and 1002), 19 within 30 minutes of a warning |
-| `node.exe` in the top three of a warning | 420 times in 304 warnings up to 13 Nov 19:37, 26 times in 34 warnings after (one warning can name several `node.exe` processes) |
+| Times `node.exe` was among the three biggest memory users named in a warning | 420 times in 304 warnings up to 13 Nov 19:37, 26 times in 34 warnings after (one warning can name several `node.exe` processes) |
 | Machine | 31.9 GB RAM, 2 GB page file on C:, 32 GB on D: |
 
 ### What changed in the project
@@ -155,12 +155,12 @@ The counts are a snapshot of 2026-11-29. Session numbers come from local transcr
 ### Method and limitations
 
 - The cleanup was not repeated on a clean machine, so "the leftovers caused it" is the likely cause, not a proven one. The cleanup and the new rules landed on the same evening, so their effects cannot be separated.
-- Claude Code itself changed in the same weeks: version 2.1.309 in the crash events until 7 Nov, 2.1.330 now. The official changelog lists memory and crash fixes from 2.1.326 (16 Nov), which is after the drop. The entries for 2.1.300-2.1.322 and 2.1.324 were not read.
-- Later peaks came from other work: Unreal (17-18 Nov, up to 10.9 GB), Python scripts (26-27 Nov, up to 32 GB), Firefox and `claude.exe` itself (up to 4.9 GB).
+- Claude Code itself changed in the same weeks: version 2.1.309 in the crash events until 7 Nov, 2.1.330 after that. The official changelog lists memory and crash fixes from 2.1.326 (16 Nov), which is after the drop in warnings on 13 Nov. The entries for 2.1.300-2.1.322 and 2.1.324 were not read.
+- The other memory peaks came from other work: Unreal (17-18 Nov, up to 10.9 GB), Python scripts (26-27 Nov, up to 32 GB), Firefox and `claude.exe` itself (up to 4.9 GB).
 - The warning names the programs holding the most memory, not whether they were leftovers.
 - Only one setup was measured: one person, one Windows machine, one project at that time.
 - How much any single rule helps was not measured, because I introduced the rules on different days (dates in the table above). Running tests in forks instead of threads was not measured on its own either.
-- The first average (24 a day) covers 5 November to 13 November 19:37. The second (2 a day) covers the days after that up to 29 November.
+- The first average (24 warnings a day) covers 5 November to 13 November 19:37. The second (2 warnings a day) covers the days after that up to 29 November.
 
 ### Changes to this page
 

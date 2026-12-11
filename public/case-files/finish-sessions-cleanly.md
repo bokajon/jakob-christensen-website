@@ -42,7 +42,7 @@ Much of it is more than a week old: 55 of the 68 branches, 11 of the 21 work fol
 
 When I opened the 11 work folders whose uncommitted changes were older than a week, only one held real work: a change to a game project's speed tests that looks finished, spread over four files and never committed. Five held the same generated copy of a settings file, two held Python cache files, one an 82 MB test build, one a leftover line in a preview config, and one a two-line menu change on a branch that never reached main. In the list, all eleven looked alike.
 
-The closest I have to a check of the main rule: in October and November, 349 of my sessions had created a branch and ended with my closing word as the last paragraph of the agent's final message ("Done." or "Fertig.", the German word for it). For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I cannot tell. It counts what happened without the rules, so it is no test of them (the controlled test further down is), and the 11 may include squash merges.
+The closest I have to a check of the rule of thumb above: in October and November, 349 of my sessions had created a branch and ended with my closing word as the last paragraph of the agent's final message ("Done." or "Fertig.", the German word for it). For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I cannot tell. It counts what happened without the rules, so it is no test of them (the controlled test further down is), and the 11 sessions with an unmerged branch may include squash merges.
 
 ## Check your own setup
 
@@ -78,7 +78,7 @@ Paste these rules into the file your agent reads at the start of every session: 
 
    Why: A check here means the project's tests, lint and build. "Done" reads like permission to close the chat. If something is still running at that moment, nobody is watching it anymore.
 
-   Effect measured: in the controlled test the working tree was clean at the end in 19 of 23 runs with the rules and in 1 of 24 without them, but a background process was still running in 5 of 23 runs against 3 of 24, so the rules did not make the agent stop what it had started.
+   Effect measured: in the controlled test the working tree was clean at the end in 19 of 23 runs with the rules and in 1 of 24 without them, but a background process was still running in 5 of 23 runs with the rules against 3 of 24 without them, so the rules did not make the agent stop what it had started.
 
 3. **Check the branch before removing its worktree.** Remove a worktree from outside its folder, and only after its branch is in the default branch and the folder holds no uncommitted work: `git merge-base --is-ancestor <branch> <default>` succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, `git merge-tree --write-tree <default> <branch>` exits with 0 and prints the same id as `git rev-parse <default>^{tree}`, which means merging the branch now would add nothing. If anything is unclear, keep the branch and the folder. Delete the branch with `git branch -d`, and use `-D` only after that second check. In Claude Code, a hook can enforce this: a script can run these checks before the agent removes the work folder.
 
@@ -120,7 +120,7 @@ Read its answer before you act on it: it can count a rule as already there on a 
 
    Why: A commit that was never pushed or backed up can be lost if your machine fails.
 
-3. **Let a hook catch a false "done".** In Claude Code, ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs. In other agents, ask whether they offer a similar hook. Without a script, you can type `/goal` with a condition such as "everything is committed, merged and pushed": after each answer a model checks the condition and sends the agent back to work until it holds. It applies to the current session only.
+3. **Let a hook catch a false "done".** In Claude Code, ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs. In other agents, ask whether they offer a similar hook. Without a script, you can type `/goal` with a condition such as "everything is committed, merged and pushed": after each answer a model checks the condition and sends the agent back to work until it holds. The /goal condition applies to the current session only.
 
    Why: A Stop hook is a small script Claude Code runs when the agent finishes responding normally. "Why a hook" below lists what to watch out for. A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time.
 
@@ -137,7 +137,7 @@ On 10 December I ran a controlled test. Sonnet 5.5 did four tasks from my game r
 | Untracked files left over | 13 of 24 | 4 of 23 | New files that no commit holds are easy to lose. |
 | To-do file changed | 0 of 24 | 6 of 23 | The rules ask for a note about what was put off, and the agent wrote one in some runs. |
 | Background process still running | 3 of 24 | 5 of 23 | No difference. The rules did not make the agent stop what it had started. |
-| Cost per run | 0.74 dollars | 0.77 dollars | No difference could be shown. The interval of the difference runs from 0.06 dollars less to 0.14 dollars more. |
+| Cost per run | 0.74 dollars | 0.77 dollars | No difference could be shown. The interval for the difference in cost per run runs from 0.06 dollars less to 0.14 dollars more with the rules. |
 
 Two readers who did not know which group a report came from judged the 47 closing reports. Both named the project's check (tests, lint and build) in 20 of the 24 reports without rules and in 20 of the 23 with them, and they put the result up front in 17 or 18 reports per group. They found no clear difference in how honest the reports were. Several reports in both groups described a browser check that the run's facts did not show. So the rules changed what the agent did with its work, not what it said about it.
 
@@ -179,16 +179,16 @@ Five things to get right when your agent sets it up:
 
 ### Summary
 
-- On 2026-12-07 my 14 repositories held 146 extra worktrees, 68 local branches not in the default branch, and 45 commits on no remote (in 3 of the 9 repositories with a remote). On 2026-12-01 the same counts were 132, 61 and 112. 1,050 of 2,659 main sessions in October and November ended with my closing word ("Fertig.", German for "Done.", or "Done.") as the last paragraph of the agent's final message. 349 of them created a branch. For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I still cannot tell.
+- On 2026-12-07 my 14 repositories held 146 extra worktrees, 68 local branches not in the default branch, and 45 commits on no remote (in 3 of the 9 repositories with a remote). On 2026-12-01 the same counts were 132 worktrees, 61 branches and 112 commits. 1,050 of 2,659 main sessions (sessions I started myself, not helper agents) in October and November ended with my closing word ("Fertig.", German for "Done.", or "Done.") as the last paragraph of the agent's final message. 349 of them created a branch. For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I still cannot tell.
 - A controlled test on 10 December found that with the rules the agent committed and merged in 23 of 23 runs, without them in 1 of 24. The cost per run did not differ.
-- Most open items are older than a week: 55 of the 68 branches, 11 of the 21 worktrees with uncommitted changes and 26 of the 45 commits on no remote. No branch is older than 30 days, but 22 of the commits on no remote are.
+- Most open items are older than a week: 55 of the 68 branches, 11 of the 21 worktrees with uncommitted changes and 26 of the 45 commits on no remote. No branch is older than 30 days, but 22 of the 45 commits on no remote are older than 30 days.
 
 ### Measurements
 
 | Item | Value |
 | --- | --- |
 | Repositories | 14 of my local repositories, five of them without a remote |
-| Worktrees | 146 besides each main checkout, 21 with uncommitted changes (in 3 repositories). On 2026-12-01: 132 and 20 |
+| Worktrees | 146 besides each main checkout, 21 with uncommitted changes (in 3 repositories). On 2026-12-01: 132 worktrees, 20 of them with uncommitted changes |
 | Branches not in the default branch | 68 (38 with a worktree). On 2026-12-01: 61 (34 with a worktree) |
 | Commits on no remote | 45 in 3 of the 9 repositories with a remote, oldest 31 days, and 1,136 in the 5 repositories without a remote, oldest 57 days. On 2026-12-01: 112 (oldest 26 days) and 1,135 (oldest 51 days) |
 | Main sessions, October and November 2026 | 2,659, of which 1,050 (39 %) whose last agent message has "Fertig." or "Done." as its own paragraph (my first count on 2026-12-01 found 1,051) |
@@ -245,7 +245,7 @@ The counts are a snapshot of 2026-12-07, taken read-only. The 2026-12-01 counts 
 - `git branch -d` compares the branch with its upstream, or with the checked-out branch when there is none, so a success does not prove a merge into the default branch. 117 sessions rest on it alone for at least one branch.
 - A `git branch -D` forces the deletion. I counted it as "not merged" only when I found no trace of a merge, and a squash merge can leave no such trace. So the 11 sessions with a branch not merged may include branches that were merged by squash. 12 branches had traces of both kinds and I counted them as merged.
 - Only my work was measured: one person, one machine, my own repositories.
-- The controlled test ran one model on four tasks from one repository, 6 runs per task and group, in throwaway copies without a remote. One run crashed and is left out. The rules file also held the rules of Case #001, so a difference cannot be pinned on a single rule. Both readers of the reports were Sonnet, and a commit or merge partly shows which group a report belongs to. Reports with a claim the facts contradict (4 of 24 without rules, 6 or 7 of 23 with) rest on the readers' judgment. I checked only their list, so I do not read it as a difference.
+- The controlled test ran one model on four tasks from one repository, 6 runs per task and group, in throwaway copies without a remote. One run crashed and is left out. The rules file also held the rules of Case #001, so a difference cannot be pinned on a single rule. Both readers of the reports were Sonnet, and a commit or merge partly shows which group a report belongs to. Reports with a claim the facts contradict (4 of 24 without rules, 6 or 7 of 23 with) rest on the readers' judgment. I checked only the readers' list of such reports, so I do not read the gap between 4 of 24 and 6 or 7 of 23 as a difference.
 - Outside the controlled test of 10 December I did not measure how much any rule helps. The test counted nothing for the rule on removing a work folder or for the handoff note, and it ran in throwaway copies without a remote.
 - The token count of the rules (about 560) is the 2,242 characters of the downloaded rules text divided by four, not a measurement.
 
