@@ -4,6 +4,10 @@
 // Mockup it comes from: .scratch/case-topbar/topbar.js (variant 43) and .scratch/site-nav/. Used by tools/apply_site_nav.mjs.
 // Skill pages keep tools/site_nav.mjs only.
 
+import fs from "node:fs";
+// The sidebar logo is inlined as a 64 px WebP (about 1.7 KB) instead of /icon-192.png: the host serves images with max-age=0, so every page change asked the server again and the logo blinked (Jakob, 2026-12-11).
+const LOGO = "data:image/webp;base64," + fs.readFileSync(new URL("./logo-64.webp", import.meta.url)).toString("base64");
+
 export const CASES = [
   ["001", "a-study-in-tokens", "Cut token usage", "5 Rules + 5 Habits to reduce Agent Usage"],
   ["002", "rules-for-faster-sessions", "Speed up slow sessions", "6 Rules + 3 Habits to speed up Sessions"],
@@ -69,7 +73,7 @@ export function caseNavHtml(slug) {
 // screens, body = the list under the two rows (empty: no list and no bar, Projects page, Jakob 2026-12-11), progress = the reading line (Case articles only, Jakob 2026-12-11).
 // Opens <div class="tb-scroll">: the caller closes it after the footer.
 export function navHtml({ on, label, bar, body, progress, toggle }) {
-  const who = `<div class="cs-who"><a class="tb-home" href="/" title="jakobchristensen.com"><img src="/icon-192.png" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a><button class="tb-ic" type="button" data-act="mail" aria-label="Copy email address ${ADDR}" data-tb-tip="${ADDR}">${MAIL_ICON}</button></div>`;
+  const who = `<div class="cs-who"><a class="tb-home" href="/" title="jakobchristensen.com"><img src="${LOGO}" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a><button class="tb-ic" type="button" data-act="mail" aria-label="Copy email address ${ADDR}" data-tb-tip="${ADDR}">${MAIL_ICON}</button></div>`;
   const row = `<nav class="cs-site" aria-label="Site">${SITE.map(([t, h]) => `<a href="${h}"${t === on ? ' class="is-on"' : ""}>${t}</a>`).join("")}</nav>`;
   return `${progress ? '<div class="pg-prog" aria-hidden="true"><span></span></div>\n  ' : ""}<aside class="cs-side" aria-label="${label}"><div class="cs-top">${who}${row}</div>${body ? `<button class="cs-toggle" type="button" aria-expanded="false" aria-label="${toggle}" title="${toggle}">${bar}<span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body">${body}</div>` : ""}</aside>
   <div class="tb-scroll">`;
