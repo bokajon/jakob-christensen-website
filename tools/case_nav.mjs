@@ -11,14 +11,14 @@ const LOGO = "data:image/webp;base64," + fs.readFileSync(new URL("./logo-64.webp
 export const CASES = [
   ["001", "a-study-in-tokens", "Cut token usage", "5 Rules + 5 Habits to reduce Agent Usage"],
   ["002", "rules-for-faster-sessions", "Speed up slow sessions", "6 Rules + 3 Habits to speed up Sessions"],
-  ["003", "finish-sessions-cleanly", "End sessions without losing work", "6 Rules + 3 Habits to finish Sessions cleanly"],
-  ["004", "keep-many-sessions-stable", "Run parallel sessions safely", "7 Rules to keep parallel Sessions stable"],
-  ["005", "the-adventure-of-the-empty-context", "Start fresh before context fills", "2 Rules to hand off to a fresh chat before the context gets long"],
+  ["003", "finish-sessions-cleanly", "Finish sessions cleanly", "6 Rules + 3 Habits to finish Sessions cleanly"],
+  ["004", "keep-many-sessions-stable", "Keep parallel sessions stable", "7 Rules to keep parallel Sessions stable"],
+  ["005", "the-adventure-of-the-empty-context", "Start a fresh chat in time", "2 Rules to hand off to a fresh chat before the context gets long"],
   ["006", "choose-the-smaller-model-first", "Pick the cheapest model", "2 Rules + 2 Habits to choose between the bigger and the smaller model"],
-  ["007", "price-every-line-of-your-rules", "Price each rule line", "4 Rules + 2 Habits to price every line of your rules and hooks"],
+  ["007", "price-every-line-of-your-rules", "Know what each rule line costs", "4 Rules + 2 Habits to price every line of your rules and hooks"],
   ["008", "run-claude-code-and-codex-side-by-side", "Run three agents together", "3 Rules + 4 Habits to run three coding agents with one in charge"],
-  ["009", "keep-an-agent-from-stopping-too-early", "Keep the agent working", "4 Rules + 3 Habits to keep an agent from stopping too early"],
-  ["010", "write-corrections-down-once", "Write each correction down once", "7 Rules + 5 Habits to stop repeating corrections and keep your rules file short"],
+  ["009", "keep-an-agent-from-stopping-too-early", "Let the agent finish the job", "4 Rules + 3 Habits to keep an agent from stopping too early"],
+  ["010", "write-corrections-down-once", "Make corrections stick", "7 Rules + 5 Habits to stop repeating corrections and keep your rules file short"],
 ];
 // End of a Case File or skill page: one card for the next page, below it the previous page on the left and the overview on
 // the right. Replaced the full list of other cases and skills once the sidebar carried that list (Jakob, 2026-12-11).
