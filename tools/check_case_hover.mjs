@@ -15,6 +15,13 @@ for (const m of html.matchAll(/<a class="skill-head case-link" href="case-files\
   if (want[m[1]] === undefined) continue;
   if (got !== want[m[1]]) { bad++; console.error(`${m[1]}: data-skills "${got}" but CASES has "${want[m[1]]}"`); }
 }
+for (const [slug, skills] of Object.entries(want)) {
+  let page;
+  try { page = readFileSync(new URL(`public/case-files/${slug}/index.html`, root), "utf8"); } catch { bad++; console.error(`${slug}: no Case page`); continue; }
+  const line = (page.match(/<p class="skills">.*/) || [""])[0];
+  const onPage = [...line.matchAll(/\/skills\/([a-z0-9-]+)\//g)].map((x) => x[1]).sort().join(" ");
+  if (onPage !== skills) { bad++; console.error(`${slug}: CASES has "${skills}" but the page's Relevant skills are "${onPage}"`); }
+}
 if (!seen) { console.error("no case links found"); process.exit(1); }
 if (bad) process.exit(1);
 console.log(`check_case_hover: ${seen} case links match CASES`);
