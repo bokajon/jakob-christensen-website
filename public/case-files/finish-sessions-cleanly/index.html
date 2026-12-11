@@ -1206,6 +1206,15 @@ w.addEventListener("click", function (e) {
     var s = narrow.matches ? document.scrollingElement : box, max = s.scrollHeight - s.clientHeight;
     line.style.transform = "scaleX(" + (max > 0 ? Math.min(1, s.scrollTop / max) : 0) + ")";
   }
+  // wide screens: the mouse wheel scrolls the page box from anywhere in the window, also over the sidebar, the top bar and the empty margins (Jakob, 2026-12-11). The sidebar keeps the wheel only while its own list can still scroll that way.
+  function canScroll(el, dy) { return el.scrollHeight > el.clientHeight + 1 && (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1); }
+  window.addEventListener("wheel", function (e) {
+    if (narrow.matches || e.ctrlKey || !e.deltaY || box.contains(e.target)) return;
+    if (side.contains(e.target) && canScroll(side, e.deltaY)) return;
+    var dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? box.clientHeight : 1);
+    e.preventDefault();
+    box.scrollBy({ top: dy, behavior: calm.matches ? "auto" : "smooth" });
+  }, { passive: false });
   box.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
