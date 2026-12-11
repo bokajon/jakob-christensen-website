@@ -476,7 +476,7 @@ body > .view-toggle { display: none !important; }
       <li id="recurring-2">
         <div class="what">
           <h3 class="t">Run long commands in the background</h3>
-          <p class="r"><a href="/case-files/rules-for-faster-sessions/">Case #002</a> sets the rule out. <a href="/case-files/a-study-in-tokens/">Case #001</a> shows a second reason, because each time the agent checks whether a command is done, it sends a new request that carries the whole conversation. <a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a> adds the other half: the agent may wait only for what will wake it up, and must check everything else itself.</p>
+          <p class="r"><a href="/case-files/rules-for-faster-sessions/">Case #002</a> sets the rule out. <a href="/case-files/a-study-in-tokens/">Case #001</a> shows a second reason, because each time the agent checks whether a command is done, it sends a new request that carries the whole conversation. <a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a> adds the other half: the agent may end its turn to wait only for something that wakes it when it is done, such as a background command or a helper agent, and must check everything else itself, such as a run in another window.</p>
         </div>
       </li>
       <li id="recurring-3">
@@ -506,7 +506,7 @@ body > .view-toggle { display: none !important; }
       <li id="recurring-7">
         <div class="what">
           <h3 class="t">Do not ask for a go-ahead on a routine step</h3>
-          <p class="r"><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a> sets the rule out and counts that 21 of the 104 stops ended on a question or an offer. <a href="/case-files/rules-for-faster-sessions/">Case #002</a> has the same rule for routine steps such as a commit of your own work.</p>
+          <p class="r"><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a> sets the rule out. Of the 104 times I had to wake an agent that had stopped too early, 21 stops ended on a question or an offer. <a href="/case-files/rules-for-faster-sessions/">Case #002</a> has the same rule for routine steps such as a commit of your own work.</p>
         </div>
       </li>
     </ol>
@@ -516,11 +516,11 @@ body > .view-toggle { display: none !important; }
     <ul class="finds">
       <li>
         <h3>Quality does not clearly break at 150k tokens</h3>
-        <p>One blog reports a sharp drop in quality at about 150k tokens of context. In my messages the share that corrected the agent is flat up to about 130k and then climbs: 14.0 % below 110k, 16.3 % at 130-150k and 18.3 % above 150k. The bands are too wide to tell a sharp step at 150k from a steady slope, and above 200k the rate is 17.6 %. <a href="/case-files/the-adventure-of-the-empty-context/">Case #005</a> has the full count.</p>
+        <p>One blog reports a sharp drop in quality at about 150k tokens of context. The share of my messages that corrected the agent is flat up to about 130k and then climbs: 14.0 % below 110k, 16.3 % at 130-150k and 18.3 % above 150k. The bands are too wide to tell a sharp step at 150k from a steady slope, and above 200k the rate is 17.6 %. <a href="/case-files/the-adventure-of-the-empty-context/">Case #005</a> has the full count.</p>
       </li>
       <li>
         <h3>Most of my own rules showed no measurable effect</h3>
-        <p>I switched on the handoff rule to keep contexts short, and the share of requests with a context above 150k went from 17 % in the week before to 31 % in the week after, the opposite of the intent. Of the rules I compared, only the one on waiting in the background moved the way it intends, and only with my throwaway test folders left out. Usage per session and per request showed a difference in just one of eight comparisons. <a href="/case-files/a-study-in-tokens/">Case #001</a> shows the comparison and a controlled test that found no difference in cost or solved tasks. The exception is <a href="/case-files/finish-sessions-cleanly/">Case #003</a>: with its rules the agent committed and merged in 23 of 23 runs, without them in 1 of 24.</p>
+        <p>On 26 November I added a rule that tells the agent to hand off to a fresh session at about 120k tokens of context. It was meant to keep contexts short, yet the share of requests with a context above 150k went from 17 % in the week before to 31 % in the week after. I compared several rules this way, and only the rule to run long commands in the background instead of waiting for them moved the way it intends. Even that held only when I left out the folders where I ran throwaway tests. Usage per session and per request differed in just one of eight before and after comparisons. A controlled test then ran the same four tasks with and without my rules and found no difference in cost or solved tasks. <a href="/case-files/a-study-in-tokens/">Case #001</a> has both. The exception is <a href="/case-files/finish-sessions-cleanly/">Case #003</a>: with its rules the agent committed and merged in 23 of 23 runs, without them in 1 of 24.</p>
       </li>
       <li>
         <h3>The bigger model does not save tokens</h3>
