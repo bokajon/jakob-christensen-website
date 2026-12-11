@@ -6,7 +6,7 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured 5 to 11 December 2026 with Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5 in Claude Code.
 
-I use Opus for hard jobs and Sonnet for building, and I never checked whether that pays. So I ran 22 real coding jobs on four setups, 320 runs in all. Sonnet with the effort setting on high solved all 80 of its runs, Opus 79, Sonnet 76 and Haiku 72. Sonnet on high did it for about half the price or less: 0.59 dollars per finished job against 1.14 for Opus on the first 18 jobs, and 1.42 against 3.41 on four more jobs.
+I use Opus for hard jobs and Sonnet for building, and I never checked whether that pays. So I ran 22 real coding jobs on four setups, 80 runs each: Sonnet High, Sonnet, Opus and Haiku. Sonnet High solved all 80 of its runs, Opus 79, Sonnet 76 and Haiku 72. Sonnet High also cost half of what Opus cost or less: 0.59 dollars per solved run against 1.14 on the first 18 jobs, and 1.42 against 3.41 on the four larger jobs.
 
 **Relevant skills:** [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/)
 
@@ -99,7 +99,7 @@ The same calculation for a ladder with three steps shows how far the idea goes. 
 
 ## How I use the two models today
 
-Between 7 October and 1 December Opus carried 61 % of the usage of my main conversations and Sonnet 23 %, counted at API list prices. By number of sessions the picture is different: of my 2,201 main sessions 785 ran mostly on Opus (36 %), 1,173 on Sonnet (53 %), 215 on Haiku (10 %) and 27 on Fable, another Claude model (1 %), counted by the model that gave most of the answers. Of my 747 helper agent sessions 197 ran on Opus (26 %), 411 on Sonnet (55 %), 131 on Haiku (18 %) and 8 on Fable (1 %). Of the requests of my helper agents 27 % ran on Opus (interval 16 to 38 %), and one Opus helper request cost 2.5 times as much as a Sonnet helper request (interval 2.2 to 3.2 times), which fits twice the price per token plus more tokens per request. My real sessions mix too many kinds of work to tell from them which model was worth it, so I ran the controlled jobs.
+Between 7 October and 1 December Opus carried 61 % of the usage of my main conversations and Sonnet 23 %, counted at API list prices. By number of sessions the picture is different: of my 2,201 main sessions 785 ran mostly on Opus (36 %), 1,173 on Sonnet (53 %), 215 on Haiku (10 %) and 27 on Fable (1 %), counted by the model that gave most of the answers. Of my 747 helper agent sessions 197 ran on Opus (26 %), 411 on Sonnet (55 %), 131 on Haiku (18 %) and 8 on Fable (1 %). Of the requests of my helper agents 27 % ran on Opus (interval 16 to 38 %), and one Opus helper request cost 2.5 times as much as a Sonnet helper request (interval 2.2 to 3.2 times), which fits twice the price per token plus more tokens per request. My real sessions mix too many kinds of work to tell from them which model was worth it, so I ran the controlled jobs.
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
