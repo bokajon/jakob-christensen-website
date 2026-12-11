@@ -88,7 +88,7 @@ export function skillsMain(data) {
   const kits = data.kits.map((k, i) => `<section data-n="${k.id === "3d" ? "3D" : i + 1}" id="kit-${k.id}"><h3>${esc(k.name)}</h3><p>${esc(k.when)}</p><p class="id-members">${k.members.map((m) => `<a href="/skills/${m}/">/${m}</a>`).join(" · ")}</p>${k.zip ? `<a class="pj-go" href="${abs(k.zip)}" download>Toolkit ZIP · ${k.members.length}</a>` : ""}</section>`).join("");
   return `<header class="sn-head"><h1>Skills</h1><p>Tools for coding agents, each one grown out of my own workflow. Take what fits and adjust it to your liking.</p></header>
     ${legendBar(data)}<div class="id-tl">${crews}</div>
-    <h2 id="toolkits">Toolkits: one set for each stage of work</h2>
+    <header class="id-sec" id="toolkits"><h2>Toolkits</h2><p>One set for each stage of work.</p></header>
     <div class="id-tl">${kits}</div>`;
 }
 export function projectsMain(data) {
@@ -113,6 +113,10 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
 .id-sk span { color: var(--muted); }
 @media (max-width: 40rem) { .id-sk { flex-direction: column; gap: 0.1rem; } .id-sk b { min-width: 0; } }
 .id-tl { position: relative; margin-left: 0.5rem; border-left: 2px solid var(--border); padding-left: 1.6rem; }
+/* Toolkits: a real heading with a subheader, built like the page head at a smaller size (Jakob, 2026-12-11: "toolkits sollte überschrift sein"). */
+.id-sec { margin: 1.4rem 0 1.6rem; padding: 0 0 0.9rem; border-bottom: 1px solid var(--border); }
+.id-sec h2 { margin: 0; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.01em; }
+.id-sec p { margin: 0.45rem 0 0; color: var(--muted); font-size: 1.05rem; }
 .id-tl > section { position: relative; padding-bottom: 1.8rem; }
 .id-tl > section::before { content: attr(data-n); position: absolute; left: calc(-1.6rem - 0.95rem); top: 0; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--bg); border: 1px solid var(--border-strong); color: var(--muted); font-size: 0.75rem; display: grid; place-items: center; font-family: var(--f-names); }
 /* Crew sections show the homepage icon instead of a number (Jakob, 2026-12-11), centred where the circle was. Its extras stay hidden as on the homepage. */
