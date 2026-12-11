@@ -8,17 +8,18 @@ import fs from "node:fs";
 // The sidebar logo is inlined as a 64 px WebP (about 1.7 KB) instead of /icon-192.png: the host serves images with max-age=0, so every page change asked the server again and the logo blinked (Jakob, 2026-12-11).
 const LOGO = "data:image/webp;base64," + fs.readFileSync(new URL("./logo-64.webp", import.meta.url)).toString("base64");
 
+// fifth field: the tooltip of the case in the sidebar, taken from the page's meta description (Jakob, 2026-12-11: every sidebar entry explains itself on hover)
 export const CASES = [
-  ["001", "a-study-in-tokens", "Cut token usage", "5 Rules + 5 Habits to reduce Agent Usage"],
-  ["002", "rules-for-faster-sessions", "Speed up slow sessions", "6 Rules + 3 Habits to speed up Sessions"],
-  ["003", "finish-sessions-cleanly", "Finish sessions cleanly", "6 Rules + 3 Habits to finish Sessions cleanly"],
-  ["004", "keep-many-sessions-stable", "Keep parallel sessions stable", "7 Rules to keep parallel Sessions stable"],
-  ["005", "the-adventure-of-the-empty-context", "Start a fresh chat in time", "2 Rules to hand off to a fresh chat before the context gets long"],
-  ["006", "choose-the-smaller-model-first", "Pick the cheapest model", "2 Rules + 2 Habits to choose between the bigger and the smaller model"],
-  ["007", "price-every-line-of-your-rules", "Know what each rule line costs", "4 Rules + 2 Habits to price every line of your rules and hooks"],
-  ["008", "run-claude-code-and-codex-side-by-side", "Run three agents together", "3 Rules + 4 Habits to run three coding agents with one in charge"],
-  ["009", "keep-an-agent-from-stopping-too-early", "Let the agent finish the job", "4 Rules + 3 Habits to keep an agent from stopping too early"],
-  ["010", "write-corrections-down-once", "Make corrections stick", "7 Rules + 5 Habits to stop repeating corrections and keep your rules file short"],
+  ["001", "a-study-in-tokens", "Cut token usage", "5 Rules + 5 Habits to reduce Agent Usage", "Rules and habits from my own use of coding agents for using fewer tokens, each with its reason."],
+  ["002", "rules-for-faster-sessions", "Speed up slow sessions", "6 Rules + 3 Habits to speed up Sessions", "Where the time in my Claude Code sessions went, measured from 2,018 of my own sessions, and rules for faster sessions with AI agents."],
+  ["003", "finish-sessions-cleanly", "Finish sessions cleanly", "6 Rules + 3 Habits to finish Sessions cleanly", "When an agent session is really done: committed, merged into main, pushed, and nothing waiting. Rules for your agent, counted in my own repositories."],
+  ["004", "keep-many-sessions-stable", "Keep parallel sessions stable", "7 Rules to keep parallel Sessions stable", "Why Claude Code on Windows hardly crashes any more with many parallel sessions: leftover dev servers, test workers and browsers filled the commit limit."],
+  ["005", "the-adventure-of-the-empty-context", "Start a fresh chat in time", "2 Rules to hand off to a fresh chat before the context gets long", "How often I had to correct my agent at different context sizes, measured on 6,284 of my own messages, and two rules for when to hand off to a fresh chat."],
+  ["006", "choose-the-smaller-model-first", "Pick the cheapest model", "2 Rules + 2 Habits to choose between the bigger and the smaller model", "Twenty-two real coding jobs on Haiku, Sonnet, Sonnet with high effort and Opus, 320 runs: how many passed, what a finished job cost and how long it took."],
+  ["007", "price-every-line-of-your-rules", "Know what each rule line costs", "4 Rules + 2 Habits to price every line of your rules and hooks", "What extra rules text costs per task, measured in a small experiment, and what my own hooks wrote into my sessions."],
+  ["008", "run-claude-code-and-codex-side-by-side", "Run three agents together", "3 Rules + 4 Habits to run three coding agents with one in charge", "What Claude Code, Codex and Antigravity each do in my own data over several weeks, and why one of them leads and starts the others headless."],
+  ["009", "keep-an-agent-from-stopping-too-early", "Let the agent finish the job", "4 Rules + 3 Habits to keep an agent from stopping too early", "How often my coding agents ended a job with work still left, what they had said just before, and what I would set up first."],
+  ["010", "write-corrections-down-once", "Make corrections stick", "7 Rules + 5 Habits to stop repeating corrections and keep your rules file short", "Why I gave my agents the same correction again and again, and how a correction gets written down once while the rules file stays short."],
 ];
 // End of a Case File or skill page: one card for the next page, below it the previous page on the left and the overview on
 // the right. Replaced the full list of other cases and skills once the sidebar carried that list (Jakob, 2026-12-11).
@@ -57,14 +58,17 @@ export const nextCardCss = ` /* next card at the end of a page (nextCardHtml) */
 const ADDR = "jak.christensen@gmail.com";
 // the three site links of row 2 (Skills and Projects have their own pages since 2026-12-11)
 export const SITE = [["Skills", "/skills/"], ["Cases", "/case-files/"], ["Projects", "/projects/"]];
+// tooltips of the site links and the home link (Jakob, 2026-12-11)
+const SITE_TIPS = { Skills: "Free skills for coding agents, sorted by job into crews and bundled into toolkits.", Cases: "Case studies from my own work with coding agents: what went wrong, the numbers, and the rules that fixed it.", Projects: "Things I make: games, tools and guides." };
+export const tipEsc = (t) => String(t || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const MAIL_ICON = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5"/></svg>';
 
 // slug = the current case, null on the introduction
 export function caseNavHtml(slug) {
   const ci = CASES.findIndex((c) => c[1] === slug);
   // the introduction is case 000: the first row of the same list
-  const ALL = [["000", "", "Introduction"], ...CASES];
-  const items = ALL.map((c, i) => i === ci + 1 ? `<li><a href="/case-files/${c[1] ? c[1] + "/" : ""}" aria-current="page" title="${c[1] ? "Case #" + c[0] : "Introduction"}"><span class="cs-lab">${c[2].replace(/ (\S+)$/, "&nbsp;$1")}</span><span class="cs-no">${c[0]}</span></a></li>` : `<li><a href="/case-files/${c[1] ? c[1] + "/" : ""}" title="${c[1] ? "Case #" + c[0] : "Introduction"}"><span class="cs-lab">${c[2].replace(/ (\S+)$/, "&nbsp;$1")}</span><span class="cs-no">${c[0]}</span></a></li>`).join("");
+  const ALL = [["000", "", "Introduction", "", "Ten case studies from my work with Claude Code and Codex, the rules that come back across them and the findings that went against what I expected."], ...CASES];
+  const items = ALL.map((c, i) => i === ci + 1 ? `<li><a href="/case-files/${c[1] ? c[1] + "/" : ""}" aria-current="page" data-tip="${tipEsc(c[4])}"><span class="cs-lab">${c[2].replace(/ (\S+)$/, "&nbsp;$1")}</span><span class="cs-no">${c[0]}</span></a></li>` : `<li><a href="/case-files/${c[1] ? c[1] + "/" : ""}" data-tip="${tipEsc(c[4])}"><span class="cs-lab">${c[2].replace(/ (\S+)$/, "&nbsp;$1")}</span><span class="cs-no">${c[0]}</span></a></li>`).join("");
   const bar = ci < 0 ? `<span><span class="cs-no">000</span>&nbsp; Introduction</span>` : `<span><span class="cs-no">${CASES[ci][0]}</span>&nbsp; ${CASES[ci][2]}</span>`;
   return navHtml({ on: "Cases", label: "Case Files and site", bar, body: `<ol>${items}</ol>`, progress: true, toggle: "All cases" });
 }
@@ -73,8 +77,8 @@ export function caseNavHtml(slug) {
 // screens, body = the list under the two rows (empty: no list and no bar, Projects page, Jakob 2026-12-11), progress = the reading line (Case articles only, Jakob 2026-12-11).
 // Opens <div class="tb-scroll">: the caller closes it after the footer.
 export function navHtml({ on, label, bar, body, progress, toggle }) {
-  const who = `<div class="cs-who"><a class="tb-home" href="/" title="jakobchristensen.com"><img src="${LOGO}" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a><button class="tb-ic" type="button" data-act="mail" aria-label="Copy email address ${ADDR}" data-tb-tip="${ADDR}">${MAIL_ICON}</button></div>`;
-  const row = `<nav class="cs-site" aria-label="Site">${SITE.map(([t, h]) => `<a href="${h}"${t === on ? ' class="is-on"' : ""}>${t}</a>`).join("")}</nav>`;
+  const who = `<div class="cs-who"><a class="tb-home" href="/" data-tip="Home page: skills, cases and projects on one page."><img src="${LOGO}" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a><button class="tb-ic" type="button" data-act="mail" aria-label="Copy email address ${ADDR}" data-tb-tip="${ADDR}">${MAIL_ICON}</button></div>`;
+  const row = `<nav class="cs-site" aria-label="Site">${SITE.map(([t, h]) => `<a href="${h}"${t === on ? ' class="is-on"' : ""} data-tip="${tipEsc(SITE_TIPS[t])}">${t}</a>`).join("")}</nav>`;
   return `${progress ? '<div class="pg-prog" aria-hidden="true"><span></span></div>\n  ' : ""}<aside class="cs-side" aria-label="${label}"><div class="cs-top">${who}${row}</div>${body ? `<button class="cs-toggle" type="button" aria-expanded="false" aria-label="${toggle}" title="${toggle}">${bar}<span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body">${body}</div>` : ""}</aside>
   <div class="tb-scroll">`;
 }
@@ -123,6 +127,10 @@ body > .view-toggle { display: none !important; }
 .cs-side ol.cs-flat li a { padding: 0.2rem 0 0.2rem 0.75rem; }
 .cs-side .cs-n { font-size: 0.74rem; opacity: 0.55; margin-left: 0.35rem; }
 .cs-toggle { display: none; }
+/* sidebar tooltips: one card for every entry with data-tip, shown on hover or keyboard focus, same look as the term cards of the Case Files (Jakob, 2026-12-11) */
+.cs-tip { position: fixed; z-index: 60; left: 0; top: 0; width: max-content; max-width: 19rem; box-sizing: border-box; padding: 0.55rem 0.75rem; background: #262321; color: var(--soft, var(--fg)); border: 1px solid #3d3936; border-top: 2px solid var(--learn, #7b8ec6); border-radius: 0.5rem; box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.5); font-size: 0.88rem; font-weight: 400; line-height: 1.45; letter-spacing: 0; text-transform: none; text-align: left; text-wrap: wrap; pointer-events: none; visibility: hidden; opacity: 0; transition: opacity 0.15s ease, visibility 0s linear 0.15s; }
+.cs-tip.show { visibility: visible; opacity: 1; transition-delay: 0s; }
+@media print { .cs-tip { display: none; } }
 .cs-body { overflow: hidden; }
 @keyframes group-in { from { opacity: 0; transform: translateY(-4px); } }
 /* wide: the page scrolls in its own box, so its scrollbar sits left of the sidebar */
@@ -151,7 +159,7 @@ body > .view-toggle { display: none !important; }
   .cs-side.is-open .cs-body > * { animation: group-in 0.25s ease; }
   .layout-nav > main { padding-top: 0.5rem; }
 }
-@media (prefers-reduced-motion: reduce) { .cs-side *, .tb-scroll { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }`;
+@media (prefers-reduced-motion: reduce) { .cs-tip { transition: none; } .cs-side *, .tb-scroll { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }`;
 
 export const caseNavJs = `<script>
 (function () {
@@ -186,6 +194,32 @@ export const caseNavJs = `<script>
     list.style.height = from + "px"; list.style.transition = "height 0.25s ease"; list.offsetHeight; list.style.height = to + "px";
     setTimeout(function () { list.style.height = ""; list.style.transition = ""; if (!open) side.classList.remove("is-open"); }, 260);
   });
+  // sidebar tooltips: wide screens show the card left of the sidebar, narrow ones below the entry. Hover waits 0.35 s, moving on to the next entry while a card shows switches at once.
+  // getBoundingClientRect() gives screen pixels, style.left/top are page pixels: divide by the zoom of html (0.9).
+  var tip = document.createElement("div"), tipFor = null, tipTimer = 0;
+  tip.className = "cs-tip"; tip.id = "cs-tip"; tip.setAttribute("role", "tooltip"); document.body.appendChild(tip);
+  function zoom() { return parseFloat(getComputedStyle(document.documentElement).zoom) || 1; }
+  function showTip(a) {
+    clearTimeout(tipTimer);
+    if (tipFor && tipFor !== a) tipFor.removeAttribute("aria-describedby");
+    tipFor = a; tip.textContent = a.getAttribute("data-tip"); a.setAttribute("aria-describedby", "cs-tip");
+    var z = zoom(), r = a.getBoundingClientRect(), sr = side.getBoundingClientRect(), w = tip.offsetWidth * z, h = tip.offsetHeight * z, x, y;
+    if (!narrow.matches && sr.left - w - 12 > 4) { x = sr.left - w - 12; y = r.top + r.height / 2 - h / 2; }
+    else { x = Math.min(r.left, window.innerWidth - w - 8); y = r.bottom + 6; if (y + h > window.innerHeight - 4) y = r.top - h - 6; }
+    y = Math.max(6, Math.min(y, window.innerHeight - h - 6)); x = Math.max(6, x);
+    tip.style.left = (x / z) + "px"; tip.style.top = (y / z) + "px"; tip.classList.add("show");
+  }
+  function hideTip() { clearTimeout(tipTimer); tip.classList.remove("show"); if (tipFor) tipFor.removeAttribute("aria-describedby"); tipFor = null; }
+  var hover = window.matchMedia("(hover: hover)");
+  side.querySelectorAll("[data-tip]").forEach(function (a) {
+    a.addEventListener("mouseenter", function () { if (!hover.matches) return; clearTimeout(tipTimer); if (tip.classList.contains("show")) showTip(a); else tipTimer = setTimeout(function () { showTip(a); }, 350); });
+    a.addEventListener("mouseleave", hideTip);
+    a.addEventListener("focus", function () { if (a.matches(":focus-visible")) showTip(a); });
+    a.addEventListener("blur", hideTip);
+    a.addEventListener("click", hideTip);
+  });
+  side.addEventListener("scroll", hideTip, { passive: true });
+  window.addEventListener("keydown", function (e) { if (e.key === "Escape") hideTip(); });
   // reading progress: wide screens scroll the box, narrow ones the window
   function onScroll() {
     if (!line) return;

@@ -2,6 +2,7 @@
 // The sidebar frame and all its CSS come from tools/case_nav.mjs (shared, not copied). Used by tools/build_skill_pages.mjs.
 // Skills and Projects read like the article pages, not like the homepage: big left-aligned title with a line below, no cards.
 import { readPieces } from "./casebook.mjs";
+import { tipEsc } from "./case_nav.mjs";
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const unesc = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
@@ -46,15 +47,22 @@ export function readSiteData(home, skills) {
 }
 
 // ---------- sidebar bodies ----------
-const li = (href, label, extra = "", cur = false) => `<li><a href="${href}"${cur ? ' aria-current="page"' : ""}><span class="cs-lab">${label}</span>${extra}</a></li>`;
+const li = (href, label, extra = "", cur = false, tip = "") => `<li><a href="${href}"${cur ? ' aria-current="page"' : ""}${tip ? ` data-tip="${tipEsc(tip)}"` : ""}><span class="cs-lab">${label}</span>${extra}</a></li>`;
 const group = (title, items) => `<p class="cs-h">${title}</p><ol class="cs-flat">${items}</ol>`;
 
 // single skill page: every skill grouped by crew, the current one gold. No On this page group, skill pages are short (Jakob, 2026-12-11)
 export function skillSideBody(data, cur) {
-  return data.crews.map((c) => group(c.name, c.skills.map((s) => li(`/skills/${s.name}/`, "/" + s.name, "", s.name === cur)).join(""))).join("");
+  return data.crews.map((c) => group(c.name, c.skills.map((s) => li(`/skills/${s.name}/`, "/" + s.name, "", s.name === cur, s.sum)).join(""))).join("");
 }
+// tooltips of the crews in the sidebar of the Skills page (Jakob, 2026-12-11: every sidebar entry explains itself on hover)
+const CREW_TIPS = {
+  Handlers: "Skills that organise the work: batching small tasks, picking helpers and models, parallel sessions, hand-offs and open questions.",
+  Fixers: "Skills that make or repair a result: 3D models in moving parts, sprites, game props, another route when one is blocked, and a second answer from a fresh chat.",
+  Cleaners: "Skills that tidy up after the work: unpushed commits, finished sessions, merged worktrees and disk space.",
+  Detectives: "Skills that check and find: where your work stands, old ideas, private data before sharing, lost lines, claims, prompts, pages, media and whether a task is done.",
+};
 export const skillsSideBody = (data) =>
-  group("Skills", data.crews.map((c) => li("#" + c.id, esc(c.name), `<span class="cs-n">${c.skills.length}</span>`)).join("") + li("#toolkits", "Toolkits", `<span class="cs-n">${data.kits.length}</span>`));
+  group("Skills", data.crews.map((c) => li("#" + c.id, esc(c.name), `<span class="cs-n">${c.skills.length}</span>`, false, CREW_TIPS[c.name] || "")).join("") + li("#toolkits", "Toolkits", `<span class="cs-n">${data.kits.length}</span>`, false, "Sets of skills for one stage of work, each as one ZIP."));
 // The Projects page fits on one screen, so its sidebar holds no list (Jakob, 2026-12-11).
 export const projectsSideBody = () => "";
 
