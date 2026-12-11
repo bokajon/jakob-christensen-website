@@ -68,7 +68,7 @@ export function caseNavHtml(slug) {
   const ci = CASES.findIndex((c) => c[1] === slug);
   // the introduction is case 000: the first row of the same list
   const ALL = [["000", "", "Introduction", "", "Ten case studies from my work with Claude Code and Codex, the rules that come back across them and the findings that went against what I expected."], ...CASES];
-  const items = ALL.map((c, i) => i === ci + 1 ? `<li><a href="/case-files/${c[1] ? c[1] + "/" : ""}" aria-current="page" data-tip="${tipEsc(c[4])}"><span class="cs-lab">${c[2].replace(/ (\S+)$/, "&nbsp;$1")}</span><span class="cs-no">${c[0]}</span></a></li>` : `<li><a href="/case-files/${c[1] ? c[1] + "/" : ""}" data-tip="${tipEsc(c[4])}"><span class="cs-lab">${c[2].replace(/ (\S+)$/, "&nbsp;$1")}</span><span class="cs-no">${c[0]}</span></a></li>`).join("");
+  const items = ALL.map((c, i) => i === ci + 1 ? `<li><a href="/case-files/${c[1] ? c[1] + "/" : ""}" aria-current="page"><span class="cs-lab">${c[2].replace(/ (\S+)$/, "&nbsp;$1")}</span><span class="cs-no">${c[0]}</span></a></li>` : `<li><a href="/case-files/${c[1] ? c[1] + "/" : ""}"><span class="cs-lab">${c[2].replace(/ (\S+)$/, "&nbsp;$1")}</span><span class="cs-no">${c[0]}</span></a></li>`).join("");
   const bar = ci < 0 ? `<span><span class="cs-no">000</span>&nbsp; Introduction</span>` : `<span><span class="cs-no">${CASES[ci][0]}</span>&nbsp; ${CASES[ci][2]}</span>`;
   return navHtml({ on: "Cases", label: "Case Files and site", bar, body: `<ol>${items}</ol>`, progress: true, toggle: "All cases" });
 }
