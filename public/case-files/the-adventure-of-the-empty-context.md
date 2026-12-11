@@ -6,15 +6,15 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured on 7 December 2026 in Claude Code, with two Haiku 5.5 models labelling the messages.
 
-My agent seemed to make more mistakes late in long sessions, so I counted how often I had to correct it at different context sizes. Above about 150k tokens I corrected it more often (18 % of my messages against 14 % below 110k). The same holds inside single sessions, but the rise is small and later messages may also be harder.
+My agent seemed to get more things wrong late in long sessions, so I counted how often I had to correct it at different context sizes. Above about 150k tokens I corrected it more often (18 % of my messages against 14 % below 110k), and the same pattern shows up inside single sessions, but the rise is small and later messages may also be harder.
 
 **Relevant skills:** [/fresh](https://jakobchristensen.com/skills/fresh/)
 
-Every message you send makes the agent read the whole session again, so a long conversation is slower to run. Some blogs also say its quality gets worse, and I wanted to know whether my own sessions show that.
+Every message you send makes the agent read the whole session again, so a long conversation is slower to run. Some blogs also say it gets worse in quality, and I wanted to know whether my own sessions show that.
 
-I labelled 6,284 of my own messages as a correction or not, because a correction is the plainest sign that the agent's last step was wrong, and sorted them by the size of the context (everything in the session so far) at that step, counted in tokens.
+I labelled 6,284 of my own messages as a correction or not, because a correction is the plainest sign that the agent's last step was wrong. The context is everything the agent holds in mind at that moment, counted in tokens.
 
-Rule of thumb: **Hand off to a fresh chat at a natural break once the context has grown by about 30k tokens.** My sessions start at about 90k tokens, so that means handing off at about 120k tokens in total.
+Rule of thumb: **Hand off to a fresh chat at a natural break once the context has grown by about 30k tokens.** My sessions start at about 90k tokens, so that means handing off at about 120k tokens in total. Above 150k tokens I corrected the agent in 18 % of my messages, against 14 % below 110k.
 
 ## Rules for your agent
 
@@ -22,9 +22,9 @@ Rule of thumb: **Hand off to a fresh chat at a natural break once the context ha
 
 Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session, and Claude Code reads AGENTS.md only when there is no CLAUDE.md. Paste the rules into the file your agent reads.
 
-1. **Hand off at a natural break once the context has grown.** Note the context size at the start of the session. At a natural break, once the context has grown by about 30k tokens since then and the current request is done, write a handoff file with the goal, what is done, what is open and the exact paths, then start the next part in a new session. In Claude Code, the command `/context` shows the current size. The setting `autoCompactWindow` sets how full the context gets before Claude Code summarises it on its own, which is not a handoff.
+1. **Hand off at a natural break once the context has grown.** Note the context size at the start of the session. At a natural break, once the context has grown by about 30k tokens since then and the current request is done, write a handoff file with the goal, what is done, what is open and the exact paths, then start the next part in a new session. In Claude Code, the command `/context` shows the current size, and the setting `autoCompactWindow` sets how full the context gets before Claude Code summarises it on its own, which is not a handoff.
 
-   Why: Of the messages I sent above 150k tokens, 18 % corrected the agent, against 14 % of those below 110k (6,284 messages in all). The rise is small and later messages may belong to harder tasks, so it is a tendency, not a proven break. I measured the total size, not the growth, and my sessions already start at about 90k tokens, so 120k tokens in total means about 30k tokens of real work. I hand off at about 120k tokens in total for two reasons: it is a little before the correction rate rises at 150k, and every message makes the agent read the whole session again. I did not measure that this beats waiting until 150k.
+   Why: Across 6,284 of my messages, 18 % of those above 150k tokens corrected the agent, against 14 % of those below 110k. The rise is small and later messages may belong to harder tasks, so it is a tendency, not a proven break. I measured the total size, not the growth, and my sessions already start at about 90k tokens, so 120k means about 30k of real work. I hand off at about 120k tokens in total, a little before the correction rate rises above 150k tokens, and because every message makes the agent read the whole session again. I did not measure that this beats waiting until 150k.
 
 2. **Finish the current request first.** Do not hand off in the middle of a task. Finish the request, commit, and only then write the handoff.
 
@@ -32,20 +32,20 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 ## What these rules cost
 
-Every line in a rule file is read on every request. The two rules above come to 617 characters as you download them, roughly 154 tokens. The [/fresh](https://jakobchristensen.com/skills/fresh/) skill writes the handoff file in a fixed format.
+Every line in a rule file is read on every request. The two rules above, as you download them, are 617 characters, which is roughly 154 tokens. The [/fresh](https://jakobchristensen.com/skills/fresh/) skill writes that handoff file in a fixed way.
 
 ## Claims checked
 
 | Claim | Measured |
 | --- | --- |
-| "Quality drops sharply at about 150k tokens." One blog's observation with an older model. | Not clearly. The correction rate is flat up to about 130k (13.5-15.5 %), then rises to 19.0 % at 150-200k. The largest jump between neighbouring size groups, from 16.3 % to 19.0 %, is at 150k, but the groups are too wide to tell a sharp step from a steady slope, and above 200k the rate does not rise further. Within the same sessions, the rate was 11.6 % for messages below 110k and 17.3 % for messages above 150k. The rise is small, and I cannot tell whether the long context or the harder late tasks cause it. |
+| "Quality drops sharply at about 150k tokens." One blog's observation with an older model. | Not clearly. The correction rate is flat up to about 130k (13.5-15.5 %), then rises to 19.0 % at 150-200k, and the largest jump from one context size to the next, from 16.3 % to 19.0 %, is at 150k. The size groups in the table are too wide to tell a sharp step from a steady slope, and above 200k the rate does not rise further. Within the same sessions, the rate was 11.6 % for messages below 110k and 17.3 % for messages above 150k. The rise is small, and I cannot tell whether the long context or the harder late tasks cause it. |
 | "A fresh chat needs fewer corrections than a long one." | Not tested. I compared messages at different context sizes, not the same task fresh against long. |
 
 ## How the numbers were measured
 
 ### Summary
 
-- I labelled all 6,284 of my own messages that followed an agent step, from 593 Claude Code sessions in two projects (my game project with 4,971 messages and this website with 1,313), and sorted them into six context-size groups. A first round of 300 messages gave similar numbers, and this larger one replaces it.
+- I labelled all 6,284 of my own messages that followed an agent step, from 593 Claude Code sessions in two projects (my game project with 4,971 messages and this website with 1,313), and sorted them into six context sizes. A first round of 300 messages gave similar numbers, and this larger one replaces it.
 - The numbers show the problem, not whether the rule fixed it.
 
 ### Measurements
@@ -59,24 +59,24 @@ Every line in a rule file is read on every request. The two rules above come to 
 | 150-200k | 235 of 1,240 | 19.0 % | 16.9-21.2 % |
 | Above 200k | 165 of 940 | 17.6 % | 15.3-20.1 % |
 
-A message counts as a correction here only when both helpers labelled it one. If a label from one helper is enough, the rates for the same six context sizes, in the same order, are 20.2 %, 17.1 %, 18.4 %, 20.1 %, 22.8 % and 20.7 %. Pooled, the correction rate is 14.0 % below 110k (12.3-16.0 %) and 18.3 % above 150k (16.8-20.0 %), and these two intervals do not overlap.
+A message counts as a correction here only when both helpers labelled it one. If one helper is enough, the rates for the same six context sizes, in the same order, are 20.2 %, 17.1 %, 18.4 %, 20.1 %, 22.8 % and 20.7 %. Pooled, the correction rate is 14.0 % below 110k (12.3-16.0 %) and 18.3 % above 150k (16.8-20.0 %), and these two intervals do not overlap.
 
 ### Same session, early against late
 
-I also compared each session with itself, because sessions differ in how hard the work is. In the 207 sessions with messages both under 110k and above 150k, 80 of 691 early messages (below 110k) needed a correction (11.6 %, 95 % interval 9.4-14.2 %), against 212 of 1,222 late ones (above 150k, 17.3 %, 15.3-19.6 %). The late rate was higher in 75 sessions, lower in 45 and equal in 87. If early and late were alike, a split like 75 against 45 would come up by chance in less than one case in a hundred (sign test, p = 0.008). The odds of a correction were 1.54 times as high late as early (Mantel-Haenszel odds ratio). Per project, the rate rose from 12.9 % early to 17.4 % late in the game and from 16.5 % early to 25.9 % late on this website.
+I also compared each session with itself, because sessions differ in how hard the work is. In the 207 sessions with messages both under 110k and above 150k, early messages (below 110k) needed a correction in 80 of 691 cases (11.6 %, 95 % interval 9.4-14.2 %) and late ones (above 150k) in 212 of 1,222 (17.3 %, 15.3-19.6 %). The late rate was higher in 75 sessions, lower in 45 and equal in 87. If early and late were alike, a split like 75 against 45 would come up by chance in less than one case in a hundred (sign test, p = 0.008). The odds of a correction were 1.54 times as high late as early (Mantel-Haenszel odds ratio). Per project, the correction rate went from early to late from 12.9 % to 17.4 % in the game and from 16.5 % to 25.9 % on this website.
 
 ### Method and limitations
 
 - Two small models (Haiku) labelled every message blind: they saw the agent's last 400 characters and my message, not the context size, and chose "no correction" when unsure. They agreed on 96.3 % of the 6,284 messages. When the first 300 were labelled again, 280 got the same result. In that first round I read 8 of the corrections myself: 6 were clear and 2 borderline. The other labels are not checked by a person.
 - A correction means I corrected, complained about, or repeated a demand about the agent's previous step. Messages over 1,500 characters and automatic hook messages are left out.
 - Later messages often belong to harder tasks, which alone could raise the rate. The comparison inside one session removes the differences between sessions but not that one.
-- The intervals treat every message as independent, but messages from one session resemble each other, so the true intervals are wider. The same-session comparison does not need that assumption. Most sessions start at about 90k tokens, so only 362 messages (6 %) fall under 90k.
+- The intervals treat every message as independent, but messages from one session resemble each other, so the true intervals are wider. The comparison across sessions does not need that assumption. Most sessions start at about 90k tokens, so only 362 messages (6 %) fall under 90k.
 - Later in a session there is more the agent can get wrong or that I can repeat, and I may get more impatient myself. Both could raise the rate without the context size being the cause, and I did not separate them.
-- I did not record which model or window size each session used. Sessions above 200k tokens exist in the data, so those ran with a larger window. The Claude Code docs I read on 9 December 2026 say current models have a 1M window and compact on their own, by default near 400k, and call managing the context aggressively old advice, while still recommending `/clear` between tasks. This page asks whether the agent gets worse as the context grows, not whether you run out of space.
-- The data come from one person on one machine, in two projects.
+- I did not record which model or window size each session used. Sessions above 200k tokens exist in the data, so those ran with a larger window. The Claude Code docs I read on 9 December 2026 say current models have a 1M window and compact on their own, by default near 400k, and call managing the context aggressively old advice, while still recommending `/clear` between tasks. This page asks not whether you run out of space but whether the agent gets worse as the context grows.
+- One person, one machine, two projects.
 
 ## Sources
 
-- [Geoffrey Huntley, redlining](https://ghuntley.com/redlining/): saw a quality drop at about 147k-152k tokens with an older model, an observation and not a measurement
-- [Drew Breunig, Context Inertia](https://www.dbreunig.com/2026/10/14/context-inertia.html): long-running research loops that were allowed to forget did better, in research and not in a coding session
+- [Geoffrey Huntley, redlining](https://ghuntley.com/redlining/): observed a quality drop at about 147k-152k tokens with an older model, his observation and not a measurement
+- [Drew Breunig, Context Inertia](https://www.dbreunig.com/2026/10/14/context-inertia.html): long-running research loops that were allowed to forget did better, not a coding session
 - [Amp, 200k tokens is plenty](https://ampcode.com/200k-tokens-is-plenty): recommends short single-purpose threads
