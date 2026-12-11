@@ -55,12 +55,12 @@ In four cases the numbers did not match what a rule, a hook or a popular claim p
 4. **A stop hook settles few stops.** A stop hook blocks the agent from ending its turn while open items remain. In the week of 1 to 7 December mine blocked a stop 331 times. The agent kept working 175 times (53 %), stopped again at once 156 times. The same open items were gone at the next stop in just 43 of the 175, which is 13 % of the blocks and no proof that the work was done. In a controlled test on small invented jobs all 10 runs solved every part with the hook and without it, so that test could not show an effect. [Case #009](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/) says why the hook is a safety net and not the cure.
 
 
-## Measure it yourself
+## Check your own sessions
 
-For these cases a script of mine produced a number that the case quotes, and it runs on your own Claude Code session files or repositories. Each one reads but never changes anything. The page of the case says how to start it.
+Four cases come with the script that produced their numbers. Run one on your own computer and you get the same numbers for your own work with Claude Code, so you can see whether the problem of that case shows up for you too. Each script only reads your session logs or git repositories and changes nothing. The case page has the command to copy.
 
-- [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/#run-on-your-logs): measure-tokens.mjs: requests, context size, where the usage went and a before and after check
-- [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/#run-on-your-logs): measure-session-time.mjs: agent time, your reply time and command times
-- [Case #003](https://jakobchristensen.com/case-files/finish-sessions-cleanly/#run-on-your-logs): count-loose-ends.mjs: extra worktrees, unmerged branches and commits on no remote
-- [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/#run-on-your-logs): count-rule-file-edits.mjs: how often an agent edited your rules file, and on which days
+- [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/#run-on-your-logs): Where do your tokens go? Requests, context size, which models used them, and whether a rule you added changed anything.
+- [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/#run-on-your-logs): Where does the time go? How long the agent works, how long it waits for you, and which commands take longest.
+- [Case #003](https://jakobchristensen.com/case-files/finish-sessions-cleanly/#run-on-your-logs): What did your agents leave behind? Extra worktrees, branches never merged and commits that were never pushed.
+- [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/#run-on-your-logs): How often did an agent change your rules file, and on which days?
 
