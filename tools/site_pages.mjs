@@ -111,6 +111,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
 .id-sk { display: flex; gap: 0.8rem; align-items: baseline; padding: 0.38rem 0; border-top: 1px solid var(--border); }
 .id-sk b { font-weight: 500; font-family: var(--f-names); font-size: 0.9rem; min-width: 11rem; flex: none; }
 .id-sk b a { color: var(--fg); text-decoration: none; }
+@media (pointer: coarse) { .id-sk b a { display: inline-block; padding-block: 0.5rem; margin-block: -0.5rem; } } /* touch: finger-sized tap area on the skill names (mobile pass 2026-12-11) */
 .id-sk b a:hover, .id-sk b a:focus-visible { color: var(--accent); }
 .id-sk span { color: var(--muted); }
 @media (max-width: 40rem) { .id-sk { flex-direction: column; gap: 0.1rem; } .id-sk b { min-width: 0; } }

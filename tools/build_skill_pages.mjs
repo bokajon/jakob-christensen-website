@@ -265,6 +265,8 @@ ${pageText(s).some((l) => l.includes('class="term"')) ? '  <script src="/case-fi
       box.className = "lb"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", img.alt || "Image");
       var big = document.createElement("img"); big.src = img.currentSrc || img.src; big.alt = img.alt;
       var x = document.createElement("button"); x.type = "button"; x.setAttribute("aria-label", "Close image"); x.title = "Close (Esc)"; x.textContent = "×";
+      // narrow screens: a wide diagram keeps a readable height and scrolls sideways (mobile pass 2026-12-11)
+      if (matchMedia("(max-width: 40rem)").matches && img.naturalWidth > 1.6 * img.naturalHeight) { box.classList.add("is-wide"); big.style.setProperty("--nh", img.naturalHeight + "px"); }
       box.appendChild(big); box.appendChild(x);
       box.addEventListener("click", close);
       document.body.appendChild(box);

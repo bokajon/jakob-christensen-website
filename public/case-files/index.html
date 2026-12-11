@@ -219,6 +219,8 @@ main details:not(.terms) tr:last-child td { border-bottom: 0; }
 .jump-back:hover::after { opacity: 1; transition-delay: .5s; }
 .jump-back:focus-visible::after { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .jump-back, .jump-back::after { transition: none; } }
+/* touch: the Why toggle, "How this was measured" and the way-back arrow get a finger-sized tap area without moving the text (mobile pass 2026-12-11) */
+@media (pointer: coarse) { .rules .why .lab { padding-block: .65rem; margin-block: -.65rem; } .meta-more { padding-block: .6rem; margin-block: -.6rem; } .jump-back::before { content: ""; position: absolute; inset: -.4rem; } }
 </style>
 <style id="mx-start-measured">
 .sh-grid{display:grid;gap:1.1rem;margin:1rem 0 2rem}
@@ -269,7 +271,7 @@ main details:not(.terms) tr:last-child td { border-bottom: 0; }
   .bm-table td.bm-link::before{content:none}
 }
 
-.sm-wrap{display:grid;gap:1.6rem;margin:2.2rem 0}
+.sm-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:1.6rem;margin:2.2rem 0}
 .sm-panel{border:1px solid var(--border-strong);border-radius:12px;padding:1.1rem 1.3rem;background:rgba(255,255,255,.02)}
 .sm-panel h2{margin:0 0 .3rem;font-size:1.4rem}
 .sm-sub{margin:0 0 .9rem;color:var(--muted)}
@@ -278,6 +280,7 @@ main details:not(.terms) tr:last-child td { border-bottom: 0; }
 .sm-tab th,.sm-tab td{padding:.35rem .6rem;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
 .sm-tab thead th{position:sticky;top:0;background:#1c1a19;color:var(--muted);font-weight:600;z-index:1}
 .sm-tab tbody th a{color:var(--accent);text-decoration:none;font-weight:500}
+@media (pointer:coarse){.sm-tab tbody th a{display:inline-block;padding-block:.6rem;margin-block:-.6rem}} /* touch: finger-sized tap area on the skill links (mobile pass 2026-12-11) */
 .sm-yes{color:var(--fg)}
 .sm-nt{color:var(--muted);opacity:.7}
 .sm-no{color:var(--fg);font-weight:600}
@@ -404,6 +407,13 @@ body > .view-toggle { display: none !important; }
   .cs-side:not(.is-open) .cs-body { display: none; }
   .cs-side.is-open .cs-body > * { animation: group-in 0.25s ease; }
   .layout-nav > main { padding-top: 0.5rem; }
+}
+/* touch: the sidebar links, the name in the byline and the previous/next row get a finger-sized tap area, the rows of the folded sidebar list get taller, everything else stays in place (mobile pass 2026-12-11) */
+@media (pointer: coarse) {
+  .cs-who .tb-home, .cs-site a { padding-block: 0.6rem; margin-block: -0.6rem; }
+  a.mail-copy, .nc-row a { display: inline-block; padding-block: 0.6rem; margin-block: -0.6rem; }
+  .cs-side li a, .cs-side ol.cs-flat li a, .cs-side ol.cs-toc li a { padding-block: 0.5rem; }
+  .cs-side li .cs-no { top: 0.68rem; }
 }
 @media (prefers-reduced-motion: reduce) { .cs-tip { transition: none; } .cs-side *, .tb-scroll { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
   </style>
@@ -1288,11 +1298,24 @@ body > .view-toggle { display: none !important; }
       var x = heads[Array.prototype.indexOf.call(toc.querySelectorAll("a"), a)]; if (!x) return;
       e.preventDefault();
       var s = narrow.matches ? document.scrollingElement : box;
+      // narrow screens: the open case list closes first, so the content does not move after the jump (mobile pass 2026-12-11)
+      if (narrow.matches && side.classList.contains("is-open")) { side.classList.remove("is-open"); if (btn) btn.setAttribute("aria-expanded", "false"); }
       function go(smooth) {
-        var z = zoom(), top = x.el.getBoundingClientRect().top - (narrow.matches ? 0 : box.getBoundingClientRect().top);
+        // the window scrolls in screen pixels like getBoundingClientRect(), only the .tb-scroll box needs the division by the zoom: with it the jump landed about 1000 px too low on a phone (mobile pass 2026-12-11)
+        var z = narrow.matches ? 1 : zoom(), top = x.el.getBoundingClientRect().top - (narrow.matches ? 0 : box.getBoundingClientRect().top);
         s.scrollTo({ top: s.scrollTop + top / z - 20, behavior: smooth && !calm.matches ? "smooth" : "instant" });
       }
-      if (x.target.tagName === "DETAILS" && !x.target.open) { go(false); x.el.click(); } else go(true);
+      // a folded chapter opens at once, without the fold glide, and the jump follows: scrolling first stopped short near the page end, where the page was still too short (mobile pass 2026-12-11); the chapter links in the text do the same
+      if (x.target.tagName === "DETAILS" && !x.target.open) {
+        Array.prototype.forEach.call(x.target.parentNode.children, function (o) {
+          if (o.tagName !== "DETAILS" || o.classList.contains("terms")) return;
+          if (o._anim) { var an = o._anim; o._anim = null; an.cancel(); }
+          o._closing = false; o.classList.remove("is-closing"); o.style.overflow = ""; o.style.boxSizing = "";
+          if (o !== x.target && o.open) o.open = false;
+        });
+        x.target.open = true;
+      }
+      go(true);
       if (history.replaceState) history.replaceState(null, "", "#" + x.target.id);
     });
     var links = toc.querySelectorAll("a");

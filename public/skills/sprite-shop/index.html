@@ -27,7 +27,7 @@
     * { box-sizing: border-box; }
     body { margin:0; background:var(--bg); color:var(--fg); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.6; }
     main { max-width: 52rem; margin:0 auto; padding: 3rem 1rem 2rem; }
-    a { color: var(--accent); }
+    a { color: var(--accent); text-decoration: none; } /* no link is underlined, also not by the browser default (mobile pass 2026-12-11) */
     .crumb { color: var(--muted); font-size: .9rem; margin:0 0 1.5rem; }
     h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); margin:0 0 .25rem; letter-spacing:-.02em; }
     h1 .wip { font-size: .5em; font-weight: 400; letter-spacing: 0; color: var(--muted); }
@@ -75,6 +75,10 @@
 .lb button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @keyframes lb-in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.lb{animation:none}}
+/* narrow screens: a wide diagram opens at a readable height and scrolls sideways instead of shrinking to the screen width, where its text was too small to read (mobile pass 2026-12-11) */
+.lb.is-wide{overflow-x:auto;overflow-y:hidden;justify-content:flex-start;overscroll-behavior:contain}
+.lb.is-wide img{flex:none;max-width:none;max-height:none;width:auto;height:min(65vh,var(--nh,65vh))}
+.lb.is-wide button{position:fixed}
 .fact-sheet{margin:1.4rem 0 1.6rem;border:1px solid var(--border);border-radius:.6rem;background:var(--surface);padding:.9rem 1.1rem 1rem}
 .fact-sheet h2{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .fact-list{display:grid;grid-template-columns:minmax(7.5rem,10rem) minmax(0,1fr);gap:.45rem 1rem;margin:0;font-size:.92rem;line-height:1.45}
@@ -192,6 +196,13 @@ body > .view-toggle { display: none !important; }
   .cs-side.is-open .cs-body > * { animation: group-in 0.25s ease; }
   .layout-nav > main { padding-top: 0.5rem; }
 }
+/* touch: the sidebar links, the name in the byline and the previous/next row get a finger-sized tap area, the rows of the folded sidebar list get taller, everything else stays in place (mobile pass 2026-12-11) */
+@media (pointer: coarse) {
+  .cs-who .tb-home, .cs-site a { padding-block: 0.6rem; margin-block: -0.6rem; }
+  a.mail-copy, .nc-row a { display: inline-block; padding-block: 0.6rem; margin-block: -0.6rem; }
+  .cs-side li a, .cs-side ol.cs-flat li a, .cs-side ol.cs-toc li a { padding-block: 0.5rem; }
+  .cs-side li .cs-no { top: 0.68rem; }
+}
 @media (prefers-reduced-motion: reduce) { .cs-tip { transition: none; } .cs-side *, .tb-scroll { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
  /* next card at the end of a page (nextCardHtml) */
 .nextcase { margin: 3rem 0 0; }
@@ -219,6 +230,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
 .id-sk { display: flex; gap: 0.8rem; align-items: baseline; padding: 0.38rem 0; border-top: 1px solid var(--border); }
 .id-sk b { font-weight: 500; font-family: var(--f-names); font-size: 0.9rem; min-width: 11rem; flex: none; }
 .id-sk b a { color: var(--fg); text-decoration: none; }
+@media (pointer: coarse) { .id-sk b a { display: inline-block; padding-block: 0.5rem; margin-block: -0.5rem; } } /* touch: finger-sized tap area on the skill names (mobile pass 2026-12-11) */
 .id-sk b a:hover, .id-sk b a:focus-visible { color: var(--accent); }
 .id-sk span { color: var(--muted); }
 @media (max-width: 40rem) { .id-sk { flex-direction: column; gap: 0.1rem; } .id-sk b { min-width: 0; } }
@@ -662,6 +674,8 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       box.className = "lb"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", img.alt || "Image");
       var big = document.createElement("img"); big.src = img.currentSrc || img.src; big.alt = img.alt;
       var x = document.createElement("button"); x.type = "button"; x.setAttribute("aria-label", "Close image"); x.title = "Close (Esc)"; x.textContent = "×";
+      // narrow screens: a wide diagram keeps a readable height and scrolls sideways (mobile pass 2026-12-11)
+      if (matchMedia("(max-width: 40rem)").matches && img.naturalWidth > 1.6 * img.naturalHeight) { box.classList.add("is-wide"); big.style.setProperty("--nh", img.naturalHeight + "px"); }
       box.appendChild(big); box.appendChild(x);
       box.addEventListener("click", close);
       document.body.appendChild(box);
@@ -767,11 +781,24 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       var x = heads[Array.prototype.indexOf.call(toc.querySelectorAll("a"), a)]; if (!x) return;
       e.preventDefault();
       var s = narrow.matches ? document.scrollingElement : box;
+      // narrow screens: the open case list closes first, so the content does not move after the jump (mobile pass 2026-12-11)
+      if (narrow.matches && side.classList.contains("is-open")) { side.classList.remove("is-open"); if (btn) btn.setAttribute("aria-expanded", "false"); }
       function go(smooth) {
-        var z = zoom(), top = x.el.getBoundingClientRect().top - (narrow.matches ? 0 : box.getBoundingClientRect().top);
+        // the window scrolls in screen pixels like getBoundingClientRect(), only the .tb-scroll box needs the division by the zoom: with it the jump landed about 1000 px too low on a phone (mobile pass 2026-12-11)
+        var z = narrow.matches ? 1 : zoom(), top = x.el.getBoundingClientRect().top - (narrow.matches ? 0 : box.getBoundingClientRect().top);
         s.scrollTo({ top: s.scrollTop + top / z - 20, behavior: smooth && !calm.matches ? "smooth" : "instant" });
       }
-      if (x.target.tagName === "DETAILS" && !x.target.open) { go(false); x.el.click(); } else go(true);
+      // a folded chapter opens at once, without the fold glide, and the jump follows: scrolling first stopped short near the page end, where the page was still too short (mobile pass 2026-12-11); the chapter links in the text do the same
+      if (x.target.tagName === "DETAILS" && !x.target.open) {
+        Array.prototype.forEach.call(x.target.parentNode.children, function (o) {
+          if (o.tagName !== "DETAILS" || o.classList.contains("terms")) return;
+          if (o._anim) { var an = o._anim; o._anim = null; an.cancel(); }
+          o._closing = false; o.classList.remove("is-closing"); o.style.overflow = ""; o.style.boxSizing = "";
+          if (o !== x.target && o.open) o.open = false;
+        });
+        x.target.open = true;
+      }
+      go(true);
       if (history.replaceState) history.replaceState(null, "", "#" + x.target.id);
     });
     var links = toc.querySelectorAll("a");

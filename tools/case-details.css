@@ -30,4 +30,6 @@ main details:not(.terms) tr:last-child td { border-bottom: 0; }
 .jump-back:hover::after { opacity: 1; transition-delay: .5s; }
 .jump-back:focus-visible::after { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .jump-back, .jump-back::after { transition: none; } }
+/* touch: the Why toggle, "How this was measured" and the way-back arrow get a finger-sized tap area without moving the text (mobile pass 2026-12-11) */
+@media (pointer: coarse) { .rules .why .lab { padding-block: .65rem; margin-block: -.65rem; } .meta-more { padding-block: .6rem; margin-block: -.6rem; } .jump-back::before { content: ""; position: absolute; inset: -.4rem; } }
 </style>

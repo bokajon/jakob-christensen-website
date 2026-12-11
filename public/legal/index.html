@@ -43,6 +43,7 @@
     footer a:hover, footer a:focus-visible { color: var(--accent); text-decoration: none; }
     .mail-copy, .mail-copy:hover, .mail-copy:focus-visible { text-decoration: none; } .mail-copy { color: inherit; cursor: pointer; transition: color 0.15s ease; } .mail-copy:hover, .mail-copy:focus-visible { color: var(--accent); } /* in the page CSS so the name does not fade on load, never underlined (Jakob, 2026-12-11) */
     @media (prefers-reduced-motion: reduce) { .back { transition: none; } }
+    @media (pointer: coarse) { .back { padding-block: 0.7rem; margin-block: -0.7rem clamp(1.3rem, calc(6vw - 0.7rem), 1.8rem); } a.mail-copy { display: inline-block; padding-block: 0.6rem; margin-block: -0.6rem; } } /* touch: finger-sized tap area, same spacing below (mobile pass 2026-12-11) */
   </style>
 </head>
 <body>

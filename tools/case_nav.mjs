@@ -182,6 +182,13 @@ body > .view-toggle { display: none !important; }
   .cs-side.is-open .cs-body > * { animation: group-in 0.25s ease; }
   .layout-nav > main { padding-top: 0.5rem; }
 }
+/* touch: the sidebar links, the name in the byline and the previous/next row get a finger-sized tap area, the rows of the folded sidebar list get taller, everything else stays in place (mobile pass 2026-12-11) */
+@media (pointer: coarse) {
+  .cs-who .tb-home, .cs-site a { padding-block: 0.6rem; margin-block: -0.6rem; }
+  a.mail-copy, .nc-row a { display: inline-block; padding-block: 0.6rem; margin-block: -0.6rem; }
+  .cs-side li a, .cs-side ol.cs-flat li a, .cs-side ol.cs-toc li a { padding-block: 0.5rem; }
+  .cs-side li .cs-no { top: 0.68rem; }
+}
 @media (prefers-reduced-motion: reduce) { .cs-tip { transition: none; } .cs-side *, .tb-scroll { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }`;
 
 export const caseNavJs = `<script>
@@ -274,11 +281,24 @@ export const caseNavJs = `<script>
       var x = heads[Array.prototype.indexOf.call(toc.querySelectorAll("a"), a)]; if (!x) return;
       e.preventDefault();
       var s = narrow.matches ? document.scrollingElement : box;
+      // narrow screens: the open case list closes first, so the content does not move after the jump (mobile pass 2026-12-11)
+      if (narrow.matches && side.classList.contains("is-open")) { side.classList.remove("is-open"); if (btn) btn.setAttribute("aria-expanded", "false"); }
       function go(smooth) {
-        var z = zoom(), top = x.el.getBoundingClientRect().top - (narrow.matches ? 0 : box.getBoundingClientRect().top);
+        // the window scrolls in screen pixels like getBoundingClientRect(), only the .tb-scroll box needs the division by the zoom: with it the jump landed about 1000 px too low on a phone (mobile pass 2026-12-11)
+        var z = narrow.matches ? 1 : zoom(), top = x.el.getBoundingClientRect().top - (narrow.matches ? 0 : box.getBoundingClientRect().top);
         s.scrollTo({ top: s.scrollTop + top / z - 20, behavior: smooth && !calm.matches ? "smooth" : "instant" });
       }
-      if (x.target.tagName === "DETAILS" && !x.target.open) { go(false); x.el.click(); } else go(true);
+      // a folded chapter opens at once, without the fold glide, and the jump follows: scrolling first stopped short near the page end, where the page was still too short (mobile pass 2026-12-11); the chapter links in the text do the same
+      if (x.target.tagName === "DETAILS" && !x.target.open) {
+        Array.prototype.forEach.call(x.target.parentNode.children, function (o) {
+          if (o.tagName !== "DETAILS" || o.classList.contains("terms")) return;
+          if (o._anim) { var an = o._anim; o._anim = null; an.cancel(); }
+          o._closing = false; o.classList.remove("is-closing"); o.style.overflow = ""; o.style.boxSizing = "";
+          if (o !== x.target && o.open) o.open = false;
+        });
+        x.target.open = true;
+      }
+      go(true);
       if (history.replaceState) history.replaceState(null, "", "#" + x.target.id);
     });
     var links = toc.querySelectorAll("a");
