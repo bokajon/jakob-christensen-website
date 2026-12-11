@@ -611,7 +611,7 @@ body > .view-toggle { display: none !important; }
           <p class="r">If you run several sessions on one <span class="term" data-term="repository">repository</span> at the same time, give each its own <span class="term" data-term="worktree">worktree</span> and <span class="term" data-term="branch">branch</span>, and merge one branch at a time into the main branch. In Claude Code, <code>claude --worktree &lt;name&gt;</code> starts a session in its own worktree.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/lanes/">/lanes</a> skill gives each parallel session its own worktree and branch.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>Two sessions working in the same folder can overwrite each other's changes.</p><p class="eff">In a controlled test of 12 pairs of sessions, nothing was lost with or without the rule: both changes ended on the main branch in all 12 pairs and the tests passed there. Without the rule, 3 of 12 sessions made a worktree on their own, and 1 of 12 commits failed the tests because it held the other session's unfinished work.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>Two sessions working in the same folder could overwrite each other's changes. That is a precaution, because the test did not reproduce it. What the test did show is the reason to merge one branch at a time: 1 of 12 commits failed the tests because it held the other session's unfinished work.</p><p class="eff">In a controlled test of 12 pairs of sessions, nothing was lost with or without the rule: both changes ended on the main branch in all 12 pairs and the tests passed there. Without the rule, 3 of 12 sessions made a worktree on their own, and 1 of 12 commits failed the tests because it held the other session's unfinished work.</p></div></div>
       </li>
       <li id="rule-5">
         <div class="what">
@@ -660,7 +660,7 @@ body > .view-toggle { display: none !important; }
       <li id="habit-4">
         <div class="what">
           <h3 class="t"><span class="t-text">Switch off unused MCP servers</span> <span class="ev-pill ev-tested" tabindex="0" data-tip="I ran a controlled test that covers this rule. The result is on this page, whichever way it went.">Tested</span></h3>
-          <p class="r">Turn off <span class="term" data-term="mcp-server">MCP servers</span> you do not use.</p>
+          <p class="r">Turn off <span class="term" data-term="mcp-server">MCP servers</span> you do not use. It matters most with many servers or with tool search off.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-8">Why</button><div class="why-body" id="why-8" hidden><p>On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise the description of every tool goes out with each request.</p><p class="eff">In 30 runs with Haiku, tool search on, 3 unused servers added 408 tokens (2 %) to the first request and 8 added 4,408 tokens (25 %). With tool search off they added 9,514 and 31,719 tokens.</p></div></div>
       </li>

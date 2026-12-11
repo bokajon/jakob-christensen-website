@@ -57,7 +57,7 @@ Each rule is one sentence in the file, and where a Claude Code setting can do th
 
 4. **One worktree per parallel session.** *Evidence: Tested.* If you run several sessions on one repository at the same time, give each its own worktree and branch, and merge one branch at a time into the main branch. In Claude Code, `claude --worktree <name>` starts a session in its own worktree.
 
-   Why: Two sessions working in the same folder can overwrite each other's changes.
+   Why: Two sessions working in the same folder could overwrite each other's changes. That is a precaution, because the test did not reproduce it. What the test did show is the reason to merge one branch at a time: 1 of 12 commits failed the tests because it held the other session's unfinished work.
 
    In a controlled test of 12 pairs of sessions, nothing was lost with or without the rule: both changes ended on the main branch in all 12 pairs and the tests passed there. Without the rule, 3 of 12 sessions made a worktree on their own, and 1 of 12 commits failed the tests because it held the other session's unfinished work.
 
@@ -107,7 +107,7 @@ My test run in a scratch folder is under Claims checked. Claude Code also has `/
 
    In a controlled test with a context of about 99k tokens, compacting right after the last request cost 0.07 dollars (3 sessions) and compacting after the one-hour cache had expired cost 0.21 dollars (2 sessions). Together with the next request it was 0.12 against 0.27 dollars.
 
-4. **Switch off unused MCP servers.** *Evidence: Tested.* Turn off MCP servers you do not use.
+4. **Switch off unused MCP servers.** *Evidence: Tested.* Turn off MCP servers you do not use. It matters most with many servers or with tool search off.
 
    Why: On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise the description of every tool goes out with each request.
 

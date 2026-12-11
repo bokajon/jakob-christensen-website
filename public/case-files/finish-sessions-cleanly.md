@@ -126,7 +126,7 @@ Read its answer before you act on it: it can count a rule as already there on a 
 
 3. **Let a hook catch a false "done".** *Evidence: Documented.* In Claude Code, ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs. In other agents, ask whether they offer a similar hook. Without a script, you can type `/goal` with a condition such as "everything is committed, merged and pushed": after each answer a model checks the condition and sends the agent back to work until it holds. The /goal condition applies to the current session only.
 
-   Why: "Why a hook" below lists what to watch out for. A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time.
+   Why: "Why a hook" below lists what to watch out for. A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time. A hook fits states a script can check, such as unversioned files or a job that is still running. It is not a proof that the work is true. Case #009 explains why: [Keep an agent from stopping too early](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/).
 
 ## Did the rules work?
 
