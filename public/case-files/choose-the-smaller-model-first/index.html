@@ -260,7 +260,7 @@ main details:not(.terms) tr:last-child td { border-bottom: 0; }
 .ev-pill{display:inline-block;padding:.12rem .55rem;border:1px solid color-mix(in srgb,var(--learn) 60%,transparent);border-radius:999px;font-size:.6875rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;line-height:1.3;color:var(--learn);background:color-mix(in srgb,var(--learn) 10%,transparent);white-space:nowrap}
 .ev-tested{background:color-mix(in srgb,var(--learn) 22%,transparent)}
 .ev-pref{border-style:dashed}
-.ev-legend{margin:.2rem 0 .8rem}
+.rules-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:.4rem 1rem;margin:0 0 .8rem}.rules-head h2{margin-bottom:0}.ev-legend{margin:0}
 .ev-help{display:inline-flex;align-items:center;gap:.5rem;min-height:2rem;padding:.2rem .7rem .2rem .35rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--learn);font:inherit;font-size:.875rem;cursor:pointer}
 .ev-help:hover,.ev-help:focus-visible,.ev-help[aria-expanded="true"]{border-color:var(--learn)}
 .ev-help:focus-visible{outline:2px solid var(--learn);outline-offset:2px}
@@ -677,8 +677,8 @@ body > .view-toggle { display: none !important; }
       <p class="kit-dl"><a class="btn" href="/downloads/smaller-model-test-kit.zip" download title="Download the test kit as a ZIP file"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the test kit (ZIP)</a></p>
       <p class="kit-send">Ran it? Send me your result: <a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">jak.christensen@gmail.com</a></p>
     </section>
-    <h2>Rules for your agent<span class="h2-note">Paste into CLAUDE.md or AGENTS.md.</span></h2>
-    <p class="ev-legend"><button type="button" class="ev-help" id="ev-help" aria-expanded="false" aria-controls="ev-pop"><span class="ev-q" aria-hidden="true">?</span> What do these labels mean?</button></p>
+    <div class="rules-head"><h2>Rules for your agent<span class="h2-note">Paste into CLAUDE.md or AGENTS.md.</span></h2>
+    <p class="ev-legend"><button type="button" class="ev-help" id="ev-help" aria-expanded="false" aria-controls="ev-pop"><span class="ev-q" aria-hidden="true">?</span> What do these labels mean?</button></p></div>
     <div class="ev-pop" id="ev-pop" role="region" aria-label="What the evidence labels mean" hidden>
       <dl>
         <dt><span class="ev-pill ev-tested">Tested</span></dt><dd>I ran a controlled test that covers this rule. The result is on this page, whichever way it went.</dd>
