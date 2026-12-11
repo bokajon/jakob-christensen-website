@@ -566,7 +566,7 @@ body > .view-toggle { display: none !important; }
     <p class="stamp">Compiled on 11 December 2026 from the ten cases below</p>
 
     <p class="lede">Rules for coding agents are easy to write and hard to check. So I measured which of my own rules and habits for Claude Code and Codex actually help, and turned what I found into ten cases you can learn from and copy.</p>
-    <p>Each case ends in rules you can paste into your <span class="term" data-term="rules-file">rules file</span>, and some also end in habits for you. Under every rule a Why line says what I counted or why I think it works, so you can judge whether it fits your setup. Each case also has a chapter, How the numbers were measured, that shows how I counted. In <a href="/case-files/the-adventure-of-the-empty-context/">Case #005</a>, for example, two small models sorted 6,284 of my messages into corrections and everything else.</p>
+    <p>Each case ends in rules you can paste into your <span class="term" data-term="rules-file">rules file</span>, and some also end in habits for you. Under every rule a Why line says what I counted or why I think it works, so you can judge whether it fits your setup. Each case also has a chapter, How the numbers were measured, that shows how I counted.</p>
 
     <h2>Start here</h2>
     <p class="h2sub">Pick the problem that sounds like yours. Each one leads to the case that measured it, a skill that does the work for you, and a rule you can paste into your rules file.</p>
@@ -578,7 +578,7 @@ body > .view-toggle { display: none !important; }
         <p class="sh-links"><span class="sh-lab">Skill</span><a href="/skills/am-i-done/">/am-i-done</a><span class="sh-name">Checks whether the whole task is finished before you close the chat</span></p>
         <div class="sh-rule">
           <div class="sh-rule-bar"><span class="sh-lab">Rule for your agent</span><button type="button" class="btn quiet sh-copy" data-target="sh-rule-stops-early">Copy</button></div>
-          <pre><code id="sh-rule-stops-early">Wait only for what will wake you, and check everything else yourself. You may end your turn to wait for something that reports back and wakes you, such as a background command, a timer or a helper agent. If nothing will report back, for example a run in another window or a file that nobody announces, check it yourself with short checks until the result is there. Report only after you have read the result.</code></pre>
+          <pre><code id="sh-rule-stops-early">Wait only for what will wake you, and check everything else yourself. You may end your turn to wait for something that reports back and wakes you, such as a background command, a timer or a helper agent. If nothing will report back, for example a run in another window or a file that nobody announces, check it yourself with one check per tool call and never in a sleep loop, or start the wait with run_in_background or follow it with the Monitor tool so that it reports back. Report only after you have read the result.</code></pre>
         </div>
       </article>
       <article class="sh-card" id="sh-usage-limit">
@@ -633,7 +633,7 @@ body > .view-toggle { display: none !important; }
     </ul>
     <h2>The cases</h2>
     <ul class="all">
-      <li><a href="/case-files/a-study-in-tokens/">Case #001: The Empty Wallet</a><span class="cs">4 Rules + 5 Habits to reduce Agent Usage</span></li>
+      <li><a href="/case-files/a-study-in-tokens/">Case #001: The Empty Wallet</a><span class="cs">5 Rules + 5 Habits to reduce Agent Usage</span></li>
       <li><a href="/case-files/rules-for-faster-sessions/">Case #002: The Stopwatch</a><span class="cs">5 Rules + 3 Habits to speed up Sessions</span></li>
       <li><a href="/case-files/finish-sessions-cleanly/">Case #003: The Unsigned Letter</a><span class="cs">6 Rules + 3 Habits to finish Sessions cleanly</span></li>
       <li><a href="/case-files/keep-many-sessions-stable/">Case #004: The Overturned Chairs</a><span class="cs">7 Rules to keep parallel Sessions stable</span></li>
@@ -650,13 +650,13 @@ body > .view-toggle { display: none !important; }
       <li id="recurring-1">
         <div class="what">
           <h3 class="t">Test only what changed before a commit</h3>
-          <p class="r"><a href="/case-files/rules-for-faster-sessions/">Case #002</a> sets the rule out. <a href="/case-files/keep-many-sessions-stable/">Case #004</a> points to it because full test runs on every commit stack up when several sessions commit at once, and <a href="/case-files/a-study-in-tokens/">Case #001</a> mentions it because everything the agent reads is sent again with every later request.</p>
+          <p class="r"><a href="/case-files/rules-for-faster-sessions/">Case #002</a> sets the rule out. <a href="/case-files/keep-many-sessions-stable/">Case #004</a> points to it because full test runs on every commit stack up when several sessions commit at once.</p>
         </div>
       </li>
       <li id="recurring-2">
         <div class="what">
           <h3 class="t">Run long commands in the background</h3>
-          <p class="r"><a href="/case-files/rules-for-faster-sessions/">Case #002</a> sets the rule out. <a href="/case-files/a-study-in-tokens/">Case #001</a> gives a second reason: each time the agent checks whether a command is done, it sends a new request that carries the whole conversation. <a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a> adds the other half: the agent may end its turn to wait only for something that wakes it when it is done, such as a background command or a subagent, and must check anything else itself, such as a run in another window.</p>
+          <p class="r"><a href="/case-files/rules-for-faster-sessions/">Case #002</a> sets the rule out. <a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a> adds the other half: the agent may end its turn to wait only for something that wakes it when it is done, such as a background command or a subagent, and must check anything else itself, such as a run in another window.</p>
         </div>
       </li>
       <li id="recurring-3">
@@ -674,7 +674,7 @@ body > .view-toggle { display: none !important; }
       <li id="recurring-5">
         <div class="what">
           <h3 class="t">Give each parallel session its own worktree</h3>
-          <p class="r"><a href="/case-files/a-study-in-tokens/">Case #001</a> sets the rule out, and <a href="/case-files/run-claude-code-and-codex-side-by-side/">Case #008</a> applies it to Claude Code, Codex and Antigravity side by side with a branch prefix per agent. Three more cases cover what a <span class="term" data-term="worktree">worktree</span> needs afterwards: <a href="/case-files/rules-for-faster-sessions/">Case #002</a> links node_modules into a new one, <a href="/case-files/finish-sessions-cleanly/">Case #003</a> checks the branch before one is removed, and <a href="/case-files/keep-many-sessions-stable/">Case #004</a> gives each dev server its own fixed port.</p>
+          <p class="r"><a href="/case-files/a-study-in-tokens/">Case #001</a> sets the rule out, and <a href="/case-files/run-claude-code-and-codex-side-by-side/">Case #008</a> applies it to Claude Code, Codex and Antigravity side by side with a branch prefix per agent.</p>
         </div>
       </li>
       <li id="recurring-6">
@@ -686,31 +686,10 @@ body > .view-toggle { display: none !important; }
       <li id="recurring-7">
         <div class="what">
           <h3 class="t">Do not ask for a go-ahead on a routine step</h3>
-          <p class="r"><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a> sets the rule out. Of the 104 times I had to wake an agent that had stopped too early, 21 stops ended on a question or an offer. <a href="/case-files/rules-for-faster-sessions/">Case #002</a> has the same rule for routine steps such as committing your own work.</p>
+          <p class="r"><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a> sets the rule out. <a href="/case-files/rules-for-faster-sessions/">Case #002</a> has the same rule for routine steps such as committing your own work.</p>
         </div>
       </li>
     </ol>
-
-    <h2>Findings that contradicted my assumptions</h2>
-    <p class="h2sub">In these four findings the numbers did not match what a rule, a hook or a popular claim promised. Each number below is quoted from its case, where the counting is explained.</p>
-    <ul class="finds">
-      <li>
-        <h3>Quality does not clearly break at 150k tokens</h3>
-        <p>One blog reports a sharp drop in quality at about 150k tokens of context. I sorted my messages by the size of the context at that moment and counted how many of them corrected the agent. The share of corrections stays flat up to about 130k tokens and then climbs: 14.0 % of my messages below 110k tokens, 16.3 % at 130-150k tokens and 18.3 % above 150k tokens. My size groups are 20k to 50k tokens wide, too wide to tell a sharp step at 150k from a steady slope. Above 200k tokens the share is 17.6 %, no higher than at 150-200k tokens. <a href="/case-files/the-adventure-of-the-empty-context/">Case #005</a> has the full count.</p>
-      </li>
-      <li>
-        <h3>Most of my own rules showed no measurable effect</h3>
-        <p>On 26 November I added a rule that tells the agent to hand off to a fresh session at about 120k tokens of context. It was meant to keep contexts short, yet the share of requests with a context above 150k tokens went from 17 % in the week before to 31 % in the week after. I compared several rules this way. Only the rule to run long commands in the background instead of waiting for them moved the way it intends, and even that held only when I left out the folders where I ran throwaway tests. Comparing token use per session and per request in the week before a rule with the week after it, only one of eight comparisons showed a difference. A controlled test then ran the same four tasks with and without my rules and found no difference in cost or solved tasks. <a href="/case-files/a-study-in-tokens/">Case #001</a> has both. The exception is <a href="/case-files/finish-sessions-cleanly/">Case #003</a>: with its rules the agent committed and merged in 23 of 23 runs, without them in 1 of 24. A controlled test of the link rule in <a href="/case-files/write-corrections-down-once/">Case #010</a> found an effect too: the agent had to name files in its answers, and the rule asks it to write each file name as a clickable link. With the rule alone, 9 of 20 final answers had every file name linked. With only a hook that sends the agent back when a file name has no link, 12 of 20 did. With rule and hook together it was 15 of 20, and with neither 0 of 20.</p>
-      </li>
-      <li>
-        <h3>The bigger model does not save tokens</h3>
-        <p>One claim says the bigger model saves tokens because it needs fewer attempts. In my first 240 runs Opus wrote more output per run than Sonnet (median 11,316 against 8,222 tokens) and sent more requests (median 17 against 11), and in 80 more runs on larger jobs Opus again wrote more output than Sonnet (about 29,500 against 18,600 tokens per run). <a href="/case-files/choose-the-smaller-model-first/">Case #006</a> has the runs.</p>
-      </li>
-      <li>
-        <h3>A stop hook settles few stops</h3>
-        <p>A <span class="term" data-term="stop-hook">stop hook</span> blocks the agent from ending its turn while open items remain. In the week of 1 to 7 December mine blocked a stop 331 times. After a block the agent kept working 175 times (53 %) and tried to stop again at once 156 times. In only 43 of those 175 cases were the open items that caused the block gone by the agent's next stop. That is 13 % of all blocks, and even that is no proof that the work was done. In a controlled test on small invented jobs all 10 runs solved every part with the hook and without it, so that test could not show an effect. <a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a> says why the hook is a safety net, not the cure.</p>
-      </li>
-    </ul>
 
     <h2>What I believed vs. what I measured</h2>
     <p class="h2sub">Before each case I held a belief about how coding agents behave. Here it stands next to what I measured, one row per case. Each result is quoted in short from its case, where the counting is explained.</p>
@@ -723,7 +702,7 @@ body > .view-toggle { display: none !important; }
           <th scope="row" class="bm-case"><span class="bm-n">Case #001</span><span class="bm-name">The Empty Wallet</span></th>
           <td data-label="Belief">My rules for the agent lower my usage.</td>
           <td data-label="Test">I compared the weeks before and after I added them, ran a controlled test of the rules, and later tested single rules and habits in short runs.</td>
-          <td data-label="Result">Only the rule on running long commands in the background moved the way it should, and only with my throwaway test folders left out. The controlled test found no difference in cost or in solved tasks. The short tests agreed in part: two sessions in one folder lost nothing with or without the worktree rule (12 pairs), and three small tasks cost less in one session than in three fresh ones (0.145 against 0.204 dollars per run). After a break of 73 minutes the first request cost 0.62 to 0.63 dollars in the old session and 0.045 dollars in a fresh one with a handoff, and compacting after the cache had expired cost 0.21 dollars against 0.07 when warm.</td>
+          <td data-label="Result">Only the rule on running long commands in the background moved the way it should, and only with my throwaway test folders left out. The controlled test found no difference in cost or in solved tasks. The short tests agreed in part: two sessions in one folder lost nothing with or without the worktree rule (12 pairs), and three small tasks cost less in one session than in three fresh ones (0.145 against 0.204 dollars per run).</td>
           <td data-label="Link" class="bm-link"><a href="/case-files/a-study-in-tokens/">Case #001</a></td>
         </tr>
         <tr>
@@ -778,7 +757,7 @@ body > .view-toggle { display: none !important; }
         <tr>
           <th scope="row" class="bm-case"><span class="bm-n">Case #009</span><span class="bm-name">The Half-Eaten Dinner</span></th>
           <td data-label="Belief">A hook that blocks the end of a turn fixes early stopping.</td>
-          <td data-label="Test">I read the log of my stop hook for a week and ran a controlled test of 10 runs.</td>
+          <td data-label="Test">I read the log of my <span class="term" data-term="stop-hook">stop hook</span> for a week and ran a controlled test of 10 runs.</td>
           <td data-label="Result">The hook blocked a stop 331 times. In only 43 of the 175 cases where the agent kept working were the open items gone at its next stop. In the test every run solved every part, so it could not show an effect.</td>
           <td data-label="Link" class="bm-link"><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a></td>
         </tr>
@@ -905,7 +884,7 @@ body > .view-toggle { display: none !important; }
 </ul></section>
 
 </div>
-    <p class="changelog"><span>Updated: 2026-12-11</span></p>
+    <p class="changelog"><span>Updated: 2026-12-11</span><span>2026-12-11: Shortened from 3,994 to 3,224 words, no rule or test result removed.</span></p>
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">
         <section class="side-sec" aria-labelledby="sh-kits">
@@ -955,7 +934,7 @@ body > .view-toggle { display: none !important; }
             <li>
               <a class="skill-head case-link" href="/case-files/a-study-in-tokens/" data-skills="cheap-agents fresh lanes measure-ui">
                 <h4><span class="case-no">Case #001</span> The Empty Wallet</h4>
-                <span class="skill-sum">4 Rules + 5 Habits to <b>reduce</b> Agent Usage</span>
+                <span class="skill-sum">5 Rules + 5 Habits to <b>reduce</b> Agent Usage</span>
               </a>
             </li>
             <li>

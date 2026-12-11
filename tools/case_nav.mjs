@@ -10,7 +10,7 @@ const LOGO = "data:image/webp;base64," + fs.readFileSync(new URL("./logo-64_v2.w
 
 // fifth field: the tooltip of the case in the sidebar, taken from the page's meta description (Jakob, 2026-12-11: every sidebar entry explains itself on hover)
 export const CASES = [
-  ["001", "a-study-in-tokens", "Cut token usage", "4 Rules + 5 Habits to reduce Agent Usage", "Rules and habits from my own use of coding agents for using fewer tokens, each with its reason."],
+  ["001", "a-study-in-tokens", "Cut token usage", "5 Rules + 5 Habits to reduce Agent Usage", "Rules and habits from my own use of coding agents for using fewer tokens, each with its reason."],
   ["002", "rules-for-faster-sessions", "Speed up slow sessions", "5 Rules + 3 Habits to speed up Sessions", "Where the time in my Claude Code sessions went, measured from 2,018 of my own sessions, and rules for faster sessions with AI agents."],
   ["003", "finish-sessions-cleanly", "Finish sessions cleanly", "6 Rules + 3 Habits to finish Sessions cleanly", "When an agent session is really done: committed, merged into main, pushed, and nothing waiting. Rules for your agent, counted in my own repositories."],
   ["004", "keep-many-sessions-stable", "Keep parallel sessions stable", "7 Rules to keep parallel Sessions stable", "Why Claude Code on Windows hardly crashes any more with many parallel sessions: leftover dev servers, test workers and browsers filled the commit limit."],

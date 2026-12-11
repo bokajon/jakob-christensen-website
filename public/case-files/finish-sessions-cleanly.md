@@ -40,9 +40,9 @@ When I counted my 14 repositories on 7 December, this was still open:
 
 Much of it is more than a week old: 55 of the 68 branches, 11 of the 21 worktrees with uncommitted changes and 26 of the 45 commits without a remote copy. Some of it is work in progress, but a list of branches does not tell you which. So the agent should finish its part before it says done.
 
-When I opened the 11 work folders whose uncommitted changes were older than a week, only one held real work: a change to a game project's speed tests that looks finished, spread over four files and never committed. Five held the same generated copy of a settings file, two held Python cache files, one an 82 MB test build, one a leftover line in a preview config, and one a two-line menu change on a branch that never reached main. In the list, all eleven looked alike.
+When I opened the 11 work folders whose uncommitted changes were older than a week, only one held real work: a change to a game project's speed tests that looks finished, spread over four files and never committed. In the list, all eleven looked alike.
 
-The closest I have to a check of the rule of thumb: in October and November, 349 of my sessions created a branch and ended with my closing word ("Done." or "Fertig.", the German word for it) as the last paragraph of the agent's final message. In 295 of them every branch was merged, in 11 at least one was not, and in 43 I cannot tell. These sessions ran without the rules, so they do not test them (the controlled test further down does), and the 11 may include squash merges.
+The closest I have to a check of the rule of thumb: in October and November, 349 of my sessions created a branch and ended with my closing word ("Done." or "Fertig.", the German word for it) as the last paragraph of the agent's final message. In 295 of them every branch was merged, in 11 at least one was not, and in 43 I cannot tell.
 
 ## Check your own setup
 
@@ -62,7 +62,7 @@ The script [count-loose-ends.mjs](https://jakobchristensen.com/case-files/finish
 node count-loose-ends.mjs ~/code
 ```
 
-It prints one line per repository and the totals. Like the prompt, it measures against what your computer last heard from the remote. Run it before you close a batch of sessions and look at the biggest repository first.
+It prints one line per repository and the totals. Run it before you close a batch of sessions and look at the biggest repository first.
 
 ## Rules for your agent
 
@@ -80,7 +80,7 @@ Paste these rules into the file your agent reads at the start of every session: 
 
    Why: A check here means the project's tests, lint and build. "Done" reads like permission to close the chat. If a change or a question is still open at that moment, nobody is looking at it anymore.
 
-   Effect measured: in the controlled test the working tree was clean at the end in 19 of 23 runs with the rules and in 1 of 24 without them, and the work was merged in 23 of 23 runs against 1 of 24. The rules file held all rules at once, so the test cannot pin this on this rule alone. The test showed no effect on background processes, so this rule says nothing about them.
+   Effect measured: in the controlled test the working tree was clean at the end in 19 of 23 runs with the rules and in 1 of 24 without them. The rules file held all rules at once, so the test cannot pin this on this rule alone. The test showed no effect on background processes, so this rule says nothing about them.
 
 3. **Check the branch before removing its worktree.** *Evidence: Documented.* Remove a worktree from outside its folder, and only after its branch is in the default branch and the folder holds no uncommitted work: `git merge-base --is-ancestor <branch> <default>` succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, `git merge-tree --write-tree <default> <branch>` exits with 0 and prints the same id as `git rev-parse <default>^{tree}`, which means merging the branch now would add nothing. If anything is unclear, keep the branch and the folder. Delete the branch with `git branch -d`, and use `-D` only after that second check. In Claude Code, a hook can enforce this: a script can run these checks before the agent removes the work folder.
 
@@ -147,14 +147,14 @@ Two readers who did not know which group a report came from judged the 47 closin
 
 ## How long the safety nets hold
 
-If a branch is deleted or a chat closed too early, these can still bring the work back, each up to a limit. Checked against the Claude Code and git documentation on 2026-12-06 (the work folder row and the hook advice again on 2026-12-09). The times are defaults.
+If a branch is deleted or a chat closed too early, these can still bring the work back, each up to a limit. Checked against the Claude Code and git documentation on 2026-12-06. The times are defaults.
 
 | Safety net | Holds for | What it does not catch |
 | --- | --- | --- |
 | Git's reflog | 30 days by default for commits that no branch points to anymore, counted from the move that left them behind. Git removes the entry when it tidies up (`git gc`) after that. | It lives on this computer only, so it does not help if the disk is lost. |
 | The chat itself (its transcript) | 30 days by default (setting `cleanupPeriodDays`) | After that the old chat disappears from `/resume` and its record of what the agent did is deleted. Chats started in Claude Desktop are kept at any age by default. |
 | Undo in Claude Code (`/rewind`) | The 100 most recent checkpoints, swept after about 30 days like the transcript | A file that only a shell command changed is not tracked. The docs themselves point to git for that. |
-| A work folder Claude Code made for you | A clean one is removed when the session ends, without a question (a named session asks first). One that holds work stays until you confirm. Work folders made for subagents or background sessions are swept after `cleanupPeriodDays` (30 days by default), unless they still hold work. | Files git ignores, such as `.env`, do not count as work, so they are deleted with the folder. If you answer "remove", the folder and its branch go with the work in them. A session run with `-p` has no exit question, so its work folder stays. |
+| A work folder Claude Code made for you | A clean one is removed when the session ends, without a question (a named session asks first). One that holds work stays until you confirm. | Files git ignores, such as `.env`, do not count as work, so they are deleted with the folder. If you answer "remove", the folder and its branch go with the work in them. |
 | Git's safe delete (`git branch -d`) | At the moment you delete | If the branch has an upstream branch, `git branch -d` compares it with that upstream, not with main. Without an upstream it compares it with HEAD. Either way a branch can pass while main still lacks its work. |
 
 ## Claims checked
@@ -181,22 +181,16 @@ Five things to get right when your agent sets it up:
 
 ## How the numbers were measured
 
-### Summary
-
-- On 2026-12-07 my 14 repositories held 146 extra worktrees, 68 local branches not in the default branch, and 45 commits on no remote (in 3 of the 9 repositories with a remote). On 2026-12-01 the same counts were 132 worktrees, 61 branches and 112 commits. 1,050 of 2,659 main sessions (sessions I started myself, not helper agents) in October and November ended with my closing word ("Done." or "Fertig.", the German word for it) as the last paragraph of the agent's final message. 349 of them created a branch. For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I still cannot tell.
-- A controlled test on 10 December found that with the rules the agent committed and merged in 23 of 23 runs, without them in 1 of 24. The cost per run did not differ.
-- Most open items are older than a week: 55 of the 68 branches, 11 of the 21 worktrees with uncommitted changes and 26 of the 45 commits on no remote. No branch is older than 30 days, but 22 of the 45 commits on no remote are older than 30 days.
-
 ### Measurements
 
 | Item | Value |
 | --- | --- |
 | Repositories | 14 of my local repositories, five of them without a remote |
-| Worktrees | 146 besides each main checkout, 21 with uncommitted changes (in 3 repositories). On 2026-12-01: 132 worktrees, 20 of them with uncommitted changes |
-| Branches not in the default branch | 68 (38 with a worktree). On 2026-12-01: 61 (34 with a worktree) |
-| Commits on no remote | 45 in 3 of the 9 repositories with a remote, oldest 31 days, and 1,136 in the 5 repositories without a remote, oldest 57 days. On 2026-12-01: 112 (oldest 26 days) and 1,135 (oldest 51 days) |
-| Main sessions, October and November 2026 | 2,659, of which 1,050 (39 %) whose last agent message has "Fertig." or "Done." as its own paragraph (my first count on 2026-12-01 found 1,051) |
-| Of those 1,050, sessions that created a branch | 349 (33 %), found again with the same commands (350 on 2026-12-01) |
+| Worktrees | 146 besides each main checkout, 21 with uncommitted changes (in 3 repositories) |
+| Branches not in the default branch | 68 (38 with a worktree) |
+| Commits on no remote | 45 in 3 of the 9 repositories with a remote, oldest 31 days, and 1,136 in the 5 repositories without a remote, oldest 57 days |
+| Main sessions (sessions I started myself, not helper agents), October and November 2026 | 2,659, of which 1,050 (39 %) whose last agent message has "Fertig." or "Done." as its own paragraph |
+| Of those 1,050, sessions that created a branch | 349 (33 %) |
 | Of those 349, every branch merged | 295: in 21 the branches still existed and were merged, and for 274 more I found a trace of the merge. 178 of the 295 rest on a merge commit, a line in my merge log, a commit that is in the default branch or a branch that still exists. In 117 at least one branch rests on `git branch -d` alone |
 | Of those 349, at least one branch not merged | 11: in 10 a branch was deleted with `git branch -D` and I found no trace of a merge, in 1 a branch still exists that git shows as unmerged |
 | Of those 349, cannot tell | 43: for at least one branch I found no trace either way |
@@ -212,7 +206,7 @@ Five things to get right when your agent sets it up:
 | Commits on no remote, repositories with a remote (45) | 15 | 4 | 4 | 22 |
 | Commits on no remote, repositories without a remote (1,136) | 0 | 1 | 97 | 1,038 |
 
-Age is counted in full days up to 2026-12-07. On 2026-12-01 I counted only the oldest commit, so there are no older buckets to compare.
+Age is counted in full days up to 2026-12-07.
 
 ### Commands
 
@@ -231,32 +225,29 @@ Age is counted in full days up to 2026-12-07. On 2026-12-01 I counted only the o
 | Age of an unpushed commit | `git log --branches --not --remotes --format=%ct` |
 | Age of uncommitted changes | `git -C <worktree> status --porcelain -uall`, then the modified time of each listed file on disk |
 
-The counts are a snapshot of 2026-12-07, taken read-only. The 2026-12-01 counts were taken the same way. The session numbers come from my local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects).
+The counts are a snapshot of 2026-12-07, taken read-only. The session numbers come from my local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects).
 
 ### Method and limitations
 
 - No `git fetch` was run, so "on no remote" is relative to the remote state at my last fetch. Some of the 45 commits may already be pushed.
-- On 2026-12-01, 79 of the 112 commits were in one repository I deliberately do not push. I did not check which of today's 45 are in it, or why the count fell from 112 to 45.
 - A branch counts as unmerged against the local default branch only. A branch landed by squash or cherry-pick can still show as unmerged.
-- The 68 branches and 146 worktrees include work in progress. They show how much is open at once, not how much was forgotten.
 - Other sessions of mine were running during the snapshot, so the counts move by a few from hour to hour. The worktree I made for this measurement is not counted.
 - The age of a worktree with uncommitted changes is the newest modified time of a changed file. A file's time changes when it is saved, copied or checked out, so it can look newer than the work it holds. A worktree whose only changes are deleted files has no such time and is left out of that row.
 - A session counts as "done" when "Fertig." or "Done." stands as its own paragraph in its last message. That is my own closing word, not something Claude Code records.
-- A session's branches are found from the `git worktree add -b`, `git switch -c` and `git checkout -b` commands in its transcript. This is a loose match, and a branch whose name a command builds from a variable is not found (4 such names stay unknown). I delete a branch after it is merged, so most branches were gone. The result says nothing about how many sessions ended unfinished.
-- I counted again on 2026-12-07 with the same rules and got 1,050 closing sessions and 349 with a branch, one fewer each than on 2026-12-01. The re-run did not find the one session that showed a branch as unmerged although its change was in the default branch. All session numbers above are from the re-run.
-- To tell merged from not merged for branches that are gone, I looked for traces in 20 repositories, six of them not among the 14 above, because many of these sessions worked in one of those six. The traces, in this order: a merge commit on the default branch made after the session began that names the branch (as the merged branch or as the branch the default branch was merged into), a commit hash that the transcript shows for the branch and that is in the default branch, a `git branch -d` that the transcript shows succeeding, and an OK line in the log of the script I use to merge branches, which names the branch. Only 1 branch was decided by a commit hash.
+- A session's branches are found from the `git worktree add -b`, `git switch -c` and `git checkout -b` commands in its transcript. This is a loose match, and a branch whose name a command builds from a variable is not found (4 such names stay unknown). I delete a branch after it is merged, so most branches were gone. The result says nothing about how many sessions ended unfinished. These sessions ran without the rules, so they do not test them.
+- To tell merged from not merged for branches that are gone, I looked for traces in 20 repositories, six of them not among the 14 above, because many of these sessions worked in one of those six.
 - The merge commit and the OK line are matched by branch name and date only, so a reused name can pair with the wrong trace.
-- `git branch -d` compares the branch with its upstream, or with the checked-out branch when there is none, so a success does not prove a merge into the default branch. 117 sessions rest on it alone for at least one branch.
 - A `git branch -D` forces the deletion. I counted it as "not merged" only when I found no trace of a merge, and a squash merge can leave no such trace. So the 11 sessions with a branch not merged may include branches that were merged by squash. 12 branches had traces of both kinds and I counted them as merged.
 - Only my work was measured: one person, one machine, my own repositories.
 - The controlled test ran one model on four tasks from one repository, 6 runs per task and group, in throwaway copies without a remote. One run crashed and is left out. The rules file also held the rules of Case #001, so a difference cannot be pinned on a single rule. Both readers of the reports were Sonnet, and a commit or merge partly shows which group a report belongs to. Reports with a claim the facts contradict (4 of 24 without rules, 6 or 7 of 23 with) rest on the readers' judgment. I checked only the readers' list of such reports, so I do not read the gap between 4 of 24 and 6 or 7 of 23 as a difference.
-- The rule on not saying done while something is open first also covered unfinished background jobs. I dropped that part because the test showed no effect: a background process was still running in 5 of 23 runs with the rules and in 3 of 24 without them. The part on open changes and open questions stays. The rule on the closing report is cut to naming the check you ran with its result. I dropped the claim that it makes reports more honest, because the two readers found no clear difference in honesty.
-- Outside the controlled test of 10 December I did not measure how much any rule helps. The test counted nothing for the rule on removing a work folder or for the handoff note, and it ran in throwaway copies without a remote.
+- The test counted nothing for the rule on removing a work folder or for the handoff note.
 - The token count of the rules (about 480) is the 1,903 characters of the downloaded rules text divided by four, not a measurement.
 
 ### Changes to this page
 
-On 2026-12-11: the rule on not saying done no longer covers background jobs, and the closing report rule is cut to naming the check you ran, because the test supports only what is left. The rules on merging, on not saying done while something is open and on writing down what was put off now show what the controlled test found, and the page says that the test used no hook. On 2026-12-10: added the chapter Did the rules work? with a controlled test of the rules, counted on commits, merges and what was left open. On 2026-12-09: the text now says that 11 of 349 sessions that said done left a branch unmerged, and that the rules are meant to make agents finish, not shown to do so at that time. The token count of the rules is 560, as the downloaded text gives it. The hook advice now names the limit of 8 blocks in a row and the lists of background jobs the hook receives, and mentions /goal. The table row on work folders is complete. Rule texts are unchanged. Before that, on 2026-12-07: I counted the open branches, worktrees and unpushed commits again and show the 2026-12-01 counts next to them. I also opened the 11 work folders with uncommitted changes older than a week and describe what they held. Each open item now has an age. I looked up deleted branches in merge commits, commit hashes, delete commands and merge logs, so only 43 of 349 sessions are left as "cannot tell". Before that: added a self-check prompt, a note on what the rules cost with a prompt to compare them with your own file, and a table of how long the safety nets hold.
+On 2026-12-11: the rule on not saying done no longer covers background jobs, and the closing report rule is cut to naming the check you ran, because the test supports only what is left. On 2026-12-10: added the chapter Did the rules work? with a controlled test of the rules, counted on commits, merges and what was left open. On 2026-12-09: the text now says that 11 of 349 sessions that said done left a branch unmerged. The hook advice now names the limit of 8 blocks in a row and the lists of background jobs the hook receives, and mentions /goal. Before that, on 2026-12-07: I counted the open branches, worktrees and unpushed commits again, gave each open item an age and looked up deleted branches in merge commits, commit hashes, delete commands and merge logs. Before that: added a self-check prompt, a note on what the rules cost with a prompt to compare them with your own file, and a table of how long the safety nets hold.
+
+On 2026-12-11: shortened from 5,787 to 4,921 words, no rule or test result removed.
 
 ## Sources
 

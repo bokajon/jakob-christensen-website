@@ -35,7 +35,7 @@
 ## Cases
 
 - [Case Files overview](https://jakobchristensen.com/case-files/): all cases, the rules that come back across them and the findings that contradicted my assumptions
-- [Case #001: The Empty Wallet](https://jakobchristensen.com/case-files/a-study-in-tokens/): 4 Rules + 5 Habits to reduce Agent Usage
+- [Case #001: The Empty Wallet](https://jakobchristensen.com/case-files/a-study-in-tokens/): 5 Rules + 5 Habits to reduce Agent Usage
 - [Case #002: The Stopwatch](https://jakobchristensen.com/case-files/rules-for-faster-sessions/): 5 Rules + 3 Habits to speed up Agent Sessions
 - [Case #003: The Unsigned Letter](https://jakobchristensen.com/case-files/finish-sessions-cleanly/): 6 Rules + 3 Habits to finish Agent Sessions cleanly
 - [Case #004: The Overturned Chairs](https://jakobchristensen.com/case-files/keep-many-sessions-stable/): 7 Rules to keep parallel Agent Sessions stable

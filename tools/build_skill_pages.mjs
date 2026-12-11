@@ -96,7 +96,7 @@ function metaDesc(sum) {
 // Guides: hand-written pages under public/case-files/. Each names the skills assigned to it,
 // and those skill pages get a "Featured in" line.
 const CASES = [
-  { no: "001", title: "The Empty Wallet", slug: "a-study-in-tokens", sum: "4 Rules + 5 Habits to reduce Agent Usage", skills: ["cheap-agents", "fresh", "lanes", "measure-ui"] },
+  { no: "001", title: "The Empty Wallet", slug: "a-study-in-tokens", sum: "5 Rules + 5 Habits to reduce Agent Usage", skills: ["cheap-agents", "fresh", "lanes", "measure-ui"] },
   { no: "002", title: "The Stopwatch", slug: "rules-for-faster-sessions", sum: "5 Rules + 3 Habits to speed up Agent Sessions", skills: [] },
   { no: "003", title: "The Unsigned Letter", slug: "finish-sessions-cleanly", sum: "6 Rules + 3 Habits to finish Agent Sessions cleanly", skills: ["strays", "am-i-done", "stamped", "tidy-worktrees", "lanes", "fresh", "tidy-sessions", "attic"] },
   { no: "004", title: "The Overturned Chairs", slug: "keep-many-sessions-stable", sum: "7 Rules to keep parallel Agent Sessions stable", skills: ["lanes", "tidy-worktrees", "am-i-done"] },

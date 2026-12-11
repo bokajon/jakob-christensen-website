@@ -538,13 +538,12 @@ body > .view-toggle { display: none !important; }
     <p>My Claude app kept crashing whenever I ran many agent sessions side by side. The problem was most likely not the sessions but the programs they left running. After I stopped those leftovers on 13 November, Windows low-memory warnings fell from about 24 a day to about 2 a day. These 7 rules clean up those leftovers.</p></aside>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/am-i-done/">/am-i-done</a></p>
 
-    <p class="lede">With many <span class="term" data-term="agent">agent</span> <span class="term" data-term="session">sessions</span> open at once, each in its own <span class="term" data-term="worktree">worktree</span>, the Claude app on my Windows computer kept crashing.</p>
-    <p class="lede">On the evening of 13 November a session that cleaned up my computer found 42 <span class="term" data-term="node-exe">Node processes</span> before it started and 4 after it had stopped the leftovers.</p>
+    <p class="lede">On the evening of 13 November a <span class="term" data-term="session">session</span> that cleaned up my computer found 42 <span class="term" data-term="node-exe">Node processes</span> before it started and 4 after it had stopped the leftovers.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Crashes most likely came from what sessions left running, not from the sessions.<small>Dev servers, test workers and browsers that nobody stopped most likely filled up the computer's memory.</small></p>
 
     <nav class="glance" aria-label="The agent rules at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Stop your dev servers after the merge</a></li><li><a href="#rule-2">Clean up leftovers at the start</a></li><li><a href="#rule-3">Give each dev server a fixed port</a></li><li><a href="#rule-4">Keep other sessions' folders out of the watcher</a></li><li><a href="#rule-5">Run tests in few, separate processes</a></li><li><a href="#rule-6">One integration at a time</a></li><li><a href="#rule-7">Retry a red check once with one worker</a></li></ol></nav>
     <p>Three kinds of program piled up: <span class="term" data-term="dev-server">dev servers</span>, <span class="term" data-term="test-worker">test workers</span> and <span class="term" data-term="headless-browser">headless browsers</span>.</p>
-    <p>A second incident points the same way. On 11 December 2026, 194 python <code>http.server</code> processes held 26 GB of memory and the machine ran out of it. The remedy was one shared preview server for all worktrees, a finish script that removes finished worktrees, and a Windows task that runs every 2 hours (StorageGuard) and removes merged worktrees. I take these figures from the project's CLAUDE.md in my worktree and did not measure them again.</p>
+    <p>A second incident points the same way. On 11 December 2026, 194 python <code>http.server</code> processes held 26 GB of memory and the machine ran out of it. The remedy was one shared preview server for all <span class="term" data-term="worktree">worktrees</span>, a finish script that removes finished worktrees, and a Windows task that runs every 2 hours, removes merged worktrees and warns when more than 5 python servers are running. These figures come from my project's CLAUDE.md. I did not measure them myself, and I have not measured whether the remedy prevents a repeat.</p>
 
 
     <figure class="figbox" style="margin-top:1rem">
@@ -556,7 +555,6 @@ body > .view-toggle { display: none !important; }
       <li><b>24 → 2</b><span>Windows low-memory warnings a day, before and after the cleanup. More sessions were active per day afterwards.</span></li>
       <li><b>19 of 20</b><span>crashes or hangs of the Claude app came within 30 minutes of a warning.</span></li>
     </ul>
-    <p class="fine">The <span class="term" data-term="skill">skills</span> linked at the top are ready-made instruction files.</p>
 
     <h2>Rules for your agent<span class="h2-note">Paste into CLAUDE.md or AGENTS.md.</span></h2>
     <p class="ev-legend"><button type="button" class="ev-help" id="ev-help" aria-expanded="false" aria-controls="ev-pop"><span class="ev-q" aria-hidden="true">?</span> What do these labels mean?</button></p>
@@ -656,37 +654,28 @@ body > .view-toggle { display: none !important; }
         <tr><td>"I work less, so there is less to crash."</td><td>No. Active sessions per day: 39-98 from 5 to 13 Nov, 7-87 from 14 to 21 Nov, 85-295 from 22 to 29 Nov.</td></tr>
         <tr><td>"The crashes happen close to the warnings."</td><td>19 of 20 crash or hang events of the Claude app (Windows events 1000 and 1002) lie within 30 minutes of a warning. Only 16.8 % of all minutes from 30 Oct to 29 Nov are that close to one. That is a match in time, not proof of cause.</td></tr>
         <tr><td>"Leftover dev servers and test workers were the main memory users."</td><td>Each warning names the three programs using the most memory. Until 13 Nov 19:37, <code>node.exe</code> was among those three 420 times across 304 warnings (one warning can name several <code>node.exe</code> processes). After that it was among them 26 times across 34 warnings. The warning names programs, not whether they were leftovers.</td></tr>
-        <tr><td>"The cleanup freed the memory."</td><td>The session that ran it reported "10.9 GB commit free instead of 2.1 GB, 4 node processes instead of 42" (13 Nov, 19:37). Commit is the memory Windows has promised to programs, so "commit free" is how much it can still promise. The measurement was not repeated.</td></tr>
+        <tr><td>"The cleanup freed the memory."</td><td>The session that ran it reported "10.9 GB commit free instead of 2.1 GB, 4 node processes instead of 42" (13 Nov, 19:37).</td></tr>
       </tbody>
     </table></div>
     <h3>Check your own setup (the leftovers prompt)</h3>
-    <p>I ran this prompt once in a scratch project before putting it here (6 December 2026, Claude Code 2.1.268, Haiku). It reported 31 Node processes, and a count a few minutes later gave 32, so it was off by one, as processes come and go. It listed the four ports Node programs were using and found the dev server I had started on port 5199 as a test. It gave no start time for a few processes and said so. My first wording asked for each process's own folder and got "couldn't retrieve directory info", because Windows does not show it. That is why the prompt asks for the folder named in the command line.</p>
+    <p>I ran this prompt once in a scratch project before putting it here (6 December 2026, Claude Code 2.1.268, Haiku). It reported 31 Node processes, and a count a few minutes later gave 32, so it was off by one, as processes come and go. It listed the four ports Node programs were using and found the dev server I had started on port 5199 as a test. It gave no start time for a few processes and said so.</p>
     <h3>What the rules cost (the comparison prompt)</h3>
-    <p>I ran it once in a scratch project with Claude Sonnet 5.5, a rules file of three lines and the eight rules of the first version of this page. It found the line "Run the full test suite before every commit" in conflict with the small-commit rule, which is now a rule in Case #002 and no longer on this page. It found a partial match for the rules on dev servers after the merge and on fixed ports. It reported the five rules on leftovers, the watcher, test processes, the integration lock and the retry as missing from my file. The same prompt with Haiku returned only a list of the two file names, so use a larger model for this one.</p>
+    <p>I ran it once in a scratch project with Claude Sonnet 5.5, a rules file of three lines and the eight rules of the first version of this page. It found the line "Run the full test suite before every commit" in conflict with the small-commit rule. It found a partial match for the rules on dev servers after the merge and on fixed ports. It reported the five rules on leftovers, the watcher, test processes, the integration lock and the retry as missing from my file. The same prompt with Haiku returned only a list of the two file names.</p>
     </details>
 
     <details>
       <summary>Why crashes can happen while memory looks free</summary>
       <p>Windows is limited by the memory it has promised to programs (its commit charge), which cannot exceed the commit limit. The limit is the RAM plus the page file, space on disk that Windows uses as overflow. When a program asks for more memory than the limit allows, the request fails, even if Task Manager shows RAM that nobody is using. That fits what I saw, but I did not record the commit figures at the moment of a crash, so it is the likely mechanism, not a proven one. The warning (event 2004) means the commit charge has reached a critical level. I take this from a Microsoft blog post of 2008 about Windows Vista and Server 2008 and a Microsoft Learn page of 2010 about Windows Server 2008 R2, so check your own Windows version.</p>
       <p>Windows does not end a process's child processes when it ends the process, so a dev server can outlive the session that started it. Claude Code covers this only partly. On macOS and Linux it stops background shell commands when the operating system reports critical memory pressure and the session has been idle for 30 minutes (<code>CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1</code> turns it off, version 2.1.193 and later). It does not use that signal on Windows, so on my computer that setting does nothing.</p>
-      <p>The pages I read do not say whether Claude Code stops detached programs on Windows when it exits, so I treat it as not guaranteed. I did not look up what macOS and Linux do on their own beyond that setting.</p>
+      <p>The pages I read do not say whether Claude Code stops detached programs on Windows when it exits, so I treat it as not guaranteed.</p>
     </details>
 
     <details id="ch-measured">
       <summary>How the numbers were measured</summary>
 
-      <h3>Summary</h3>
-      <ul>
-        <li>Windows low-memory warnings fell from about 24 a day to about 2 after the cleanup on the evening of 13 November 2026, while more sessions were active per day. The chart at the top of the page shows every day.</li>
-        <li>The numbers on this page show the problem, not whether the rules fixed it.</li>
-      </ul>
-
-            <h3>Measurements</h3>
+      <h3>Measurements</h3>
       <div class="tw"><table><tbody>
           <tr><th scope="row">Windows warnings (event 2004)</th><td>338 from 20 Oct to 29 Nov, 208 from 5 Nov to 13 Nov 19:37, 34 after 13 Nov 19:37</td></tr>
-          <tr><th scope="row">Active sessions per day</th><td>39-98 from 5 to 13 Nov, 7-87 from 14 to 21 Nov, 85-295 from 22 to 29 Nov</td></tr>
-          <tr><th scope="row">Claude app crash or hang events</th><td>20 (events 1000 and 1002), 19 within 30 minutes of a warning</td></tr>
-          <tr><th scope="row">Times <code>node.exe</code> was among the three biggest memory users named in a warning</th><td>420 times in 304 warnings up to 13 Nov 19:37, 26 times in 34 warnings after (one warning can name several <code>node.exe</code> processes)</td></tr>
           <tr><th scope="row">Machine</th><td>31.9 GB RAM, 2 GB page file on C:, 32 GB on D:</td></tr>
         </tbody></table></div>
       <h3>What changed in the project</h3>
@@ -712,14 +701,13 @@ body > .view-toggle { display: none !important; }
         <li>The cleanup was not repeated on a clean machine, so "the leftovers caused it" is the likely cause, not a proven one. The cleanup and the new rules landed on the same evening, so their effects cannot be separated.</li>
         <li>Claude Code itself changed in the same weeks: version 2.1.309 in the crash events until 7 Nov, 2.1.330 after that. The official changelog lists memory and crash fixes from 2.1.326 (16 Nov), which is after the drop in warnings on 13 Nov. The entries for 2.1.300-2.1.322 and 2.1.324 were not read.</li>
         <li>The other memory peaks came from other work: Unreal (17-18 Nov, up to 10.9 GB), Python scripts (26-27 Nov, up to 32 GB), Firefox and <code>claude.exe</code> itself (up to 4.9 GB).</li>
-        <li>The warning names the programs holding the most memory, not whether they were leftovers.</li>
         <li>Only one setup was measured: one person, one Windows machine, one project at that time.</li>
-        <li>How much any single rule helps was not measured, because I introduced the rules on different days (dates in the table above). Running tests in forks instead of threads was not measured on its own either.</li>
-        <li>The first average (24 warnings a day) covers 5 November to 13 November 19:37. The second (2 warnings a day) covers the days after that up to 29 November.</li>
+        <li>How much any single rule helps was not measured, because I introduced the rules on different days (dates in the table above). Running tests in forks instead of threads was not measured on its own either. The numbers on this page show the problem, not whether the rules fixed it.</li>
       </ul>
 
       <h3>Changes to this page</h3>
-      <p>On 2026-12-11: removed three leftover sentences from the first version of this page, which had eight rules. Before that: a prompt to count your own leftovers, a label on each rule, the cost of the rules and a prompt to fit them to your file, the limits moved into the chapter on how the numbers were measured, a chapter on why memory looks free while allocations fail, and a chart title that states the finding. Rule text and numbers are unchanged.</p>
+      <p>On 2026-12-11: removed three leftover sentences from the first version of this page, which had eight rules. Rule text and numbers are unchanged.</p>
+      <p>On 2026-12-11: noted the memory incident of that day. Shortened from 3,055 to 2,733 words, no rule or test result removed.</p>
     </details>
 
     <details id="ch-sources">
@@ -786,7 +774,7 @@ body > .view-toggle { display: none !important; }
             <li>
               <a class="skill-head case-link" href="/case-files/a-study-in-tokens/" data-skills="cheap-agents fresh lanes measure-ui">
                 <h4><span class="case-no">Case #001</span> The Empty Wallet</h4>
-                <span class="skill-sum">4 Rules + 5 Habits to <b>reduce</b> Agent Usage</span>
+                <span class="skill-sum">5 Rules + 5 Habits to <b>reduce</b> Agent Usage</span>
               </a>
             </li>
             <li>

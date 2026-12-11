@@ -10,15 +10,13 @@ Measured 20 October to 29 November 2026 in Claude Code 2.1.309 and 2.1.330.
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/)
 
-With many agent sessions open at once, each in its own worktree, the Claude app on my Windows computer kept crashing.
-
 On the evening of 13 November a session that cleaned up my computer found 42 Node processes (JavaScript programs such as dev servers) before it started and 4 after it had stopped the leftovers.
 
 Rule of thumb: **Crashes most likely came from what sessions left running, not from the sessions.** Dev servers, test workers and browsers that nobody stopped most likely filled up the computer's memory.
 
 Three kinds of program piled up. Dev servers serve your project on your own computer while you work on it, for example Vite. Test workers each run part of a test suite. Headless browsers are browsers without a window that scripts start in the background.
 
-A second incident points the same way. On 11 December 2026, 194 python `http.server` processes held 26 GB of memory and the machine ran out of it. The remedy was one shared preview server for all worktrees, a finish script that removes finished worktrees, and a Windows task that runs every 2 hours (StorageGuard) and removes merged worktrees. I take these figures from the project's CLAUDE.md in my worktree and did not measure them again.
+A second incident points the same way. On 11 December 2026, 194 python `http.server` processes held 26 GB of memory and the machine ran out of it. The remedy was one shared preview server for all worktrees, a finish script that removes finished worktrees, and a Windows task that runs every 2 hours, removes merged worktrees and warns when more than 5 python servers are running. These figures come from my project's CLAUDE.md. I did not measure them myself, and I have not measured whether the remedy prevents a repeat.
 
 **Key numbers**
 
@@ -26,8 +24,6 @@ Windows low-memory warnings fell from about 24 to 2 a day after the cleanup.
 
 - 24 → 2 Windows low-memory warnings a day, before and after the cleanup. More sessions were active per day afterwards.
 - 19 of 20 crashes or hangs of the Claude app came within 30 minutes of a warning.
-
-The skills linked at the top are ready-made instruction files that the agent follows when a task fits them.
 
 ## Rules for your agent
 
@@ -99,15 +95,15 @@ Each row is something I claim on this page, next to what the logs showed.
 | "I work less, so there is less to crash." | No. Active sessions per day: 39-98 from 5 to 13 Nov, 7-87 from 14 to 21 Nov, 85-295 from 22 to 29 Nov. |
 | "The crashes happen close to the warnings." | 19 of 20 crash or hang events of the Claude app (Windows events 1000 and 1002) lie within 30 minutes of a warning. Only 16.8 % of all minutes from 30 Oct to 29 Nov are that close to one. That is a match in time, not proof of cause. |
 | "Leftover dev servers and test workers were the main memory users." | Each warning names the three programs using the most memory. Until 13 Nov 19:37, `node.exe` was among those three 420 times across 304 warnings (one warning can name several `node.exe` processes). After that it was among them 26 times across 34 warnings. The warning names programs, not whether they were leftovers. |
-| "The cleanup freed the memory." | The session that ran it reported "10.9 GB commit free instead of 2.1 GB, 4 node processes instead of 42" (13 Nov, 19:37). Commit is the memory Windows has promised to programs, so "commit free" is how much it can still promise. The measurement was not repeated. |
+| "The cleanup freed the memory." | The session that ran it reported "10.9 GB commit free instead of 2.1 GB, 4 node processes instead of 42" (13 Nov, 19:37). |
 
 ### Check your own setup (the leftovers prompt)
 
-I ran this prompt once in a scratch project before putting it here (6 December 2026, Claude Code 2.1.268, Haiku). It reported 31 Node processes, and a count a few minutes later gave 32, so it was off by one, as processes come and go. It listed the four ports Node programs were using and found the dev server I had started on port 5199 as a test. It gave no start time for a few processes and said so. My first wording asked for each process's own folder and got "couldn't retrieve directory info", because Windows does not show it. That is why the prompt asks for the folder named in the command line.
+I ran this prompt once in a scratch project before putting it here (6 December 2026, Claude Code 2.1.268, Haiku). It reported 31 Node processes, and a count a few minutes later gave 32, so it was off by one, as processes come and go. It listed the four ports Node programs were using and found the dev server I had started on port 5199 as a test. It gave no start time for a few processes and said so.
 
 ### What the rules cost (the comparison prompt)
 
-I ran it once in a scratch project with Claude Sonnet 5.5, a rules file of three lines and the eight rules of the first version of this page. It found the line "Run the full test suite before every commit" in conflict with the small-commit rule, which is now a rule in Case #002 and no longer on this page. It found a partial match for the rules on dev servers after the merge and on fixed ports. It reported the five rules on leftovers, the watcher, test processes, the integration lock and the retry as missing from my file. The same prompt with Haiku returned only a list of the two file names, so use a larger model for this one.
+I ran it once in a scratch project with Claude Sonnet 5.5, a rules file of three lines and the eight rules of the first version of this page. It found the line "Run the full test suite before every commit" in conflict with the small-commit rule. It found a partial match for the rules on dev servers after the merge and on fixed ports. It reported the five rules on leftovers, the watcher, test processes, the integration lock and the retry as missing from my file. The same prompt with Haiku returned only a list of the two file names.
 
 ## Why crashes can happen while memory looks free
 
@@ -115,23 +111,15 @@ Windows is limited by the memory it has promised to programs (its commit charge)
 
 Windows does not end a process's child processes when it ends the process, so a dev server can outlive the session that started it. Claude Code covers this only partly. On macOS and Linux it stops background shell commands when the operating system reports critical memory pressure and the session has been idle for 30 minutes (`CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1` turns it off, version 2.1.193 and later). It does not use that signal on Windows, so on my computer that setting does nothing.
 
-The pages I read do not say whether Claude Code stops detached programs on Windows when it exits, so I treat it as not guaranteed. I did not look up what macOS and Linux do on their own beyond that setting.
+The pages I read do not say whether Claude Code stops detached programs on Windows when it exits, so I treat it as not guaranteed.
 
 ## How the numbers were measured
-
-### Summary
-
-- Windows low-memory warnings fell from about 24 a day to about 2 after the cleanup on the evening of 13 November 2026, while more sessions were active per day.
-- The numbers on this page show the problem, not whether the rules fixed it.
 
 ### Measurements
 
 | Item | Value |
 | --- | --- |
 | Windows warnings (event 2004) | 338 from 20 Oct to 29 Nov, 208 from 5 Nov to 13 Nov 19:37, 34 after 13 Nov 19:37 |
-| Active sessions per day | 39-98 from 5 to 13 Nov, 7-87 from 14 to 21 Nov, 85-295 from 22 to 29 Nov |
-| Claude app crash or hang events | 20 (events 1000 and 1002), 19 within 30 minutes of a warning |
-| Times `node.exe` was among the three biggest memory users named in a warning | 420 times in 304 warnings up to 13 Nov 19:37, 26 times in 34 warnings after (one warning can name several `node.exe` processes) |
 | Machine | 31.9 GB RAM, 2 GB page file on C:, 32 GB on D: |
 
 ### What changed in the project
@@ -161,14 +149,14 @@ The counts are a snapshot of 2026-11-29. Session numbers come from local transcr
 - The cleanup was not repeated on a clean machine, so "the leftovers caused it" is the likely cause, not a proven one. The cleanup and the new rules landed on the same evening, so their effects cannot be separated.
 - Claude Code itself changed in the same weeks: version 2.1.309 in the crash events until 7 Nov, 2.1.330 after that. The official changelog lists memory and crash fixes from 2.1.326 (16 Nov), which is after the drop in warnings on 13 Nov. The entries for 2.1.300-2.1.322 and 2.1.324 were not read.
 - The other memory peaks came from other work: Unreal (17-18 Nov, up to 10.9 GB), Python scripts (26-27 Nov, up to 32 GB), Firefox and `claude.exe` itself (up to 4.9 GB).
-- The warning names the programs holding the most memory, not whether they were leftovers.
 - Only one setup was measured: one person, one Windows machine, one project at that time.
-- How much any single rule helps was not measured, because I introduced the rules on different days (dates in the table above). Running tests in forks instead of threads was not measured on its own either.
-- The first average (24 warnings a day) covers 5 November to 13 November 19:37. The second (2 warnings a day) covers the days after that up to 29 November.
+- How much any single rule helps was not measured, because I introduced the rules on different days (dates in the table above). Running tests in forks instead of threads was not measured on its own either. The numbers on this page show the problem, not whether the rules fixed it.
 
 ### Changes to this page
 
-On 2026-12-11: removed three leftover sentences from the first version of this page, which had eight rules. Before that: a prompt to count your own leftovers, a label on each rule, the cost of the rules and a prompt to fit them to your file, the limits moved into the chapter on how the numbers were measured, a chapter on why memory looks free while allocations fail, and a chart title that states the finding. Rule text and numbers are unchanged.
+On 2026-12-11: removed three leftover sentences from the first version of this page, which had eight rules. Rule text and numbers are unchanged.
+
+On 2026-12-11: noted the memory incident of that day. Shortened from 3,055 to 2,733 words, no rule or test result removed.
 
 ## Sources
 
