@@ -526,6 +526,26 @@ body > .view-toggle { display: none !important; }
   @media (prefers-reduced-motion: reduce) { .view-toggle::after { transition: none; } }
 </style>
 <!--cb:head:end-->
+<style id="ev-tags">
+.ev-pill{display:inline-block;padding:.12rem .55rem;border:1px solid color-mix(in srgb,var(--learn) 60%,transparent);border-radius:999px;font-size:.6875rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;line-height:1.3;color:var(--learn);background:color-mix(in srgb,var(--learn) 10%,transparent);white-space:nowrap}
+.ev-tested{background:color-mix(in srgb,var(--learn) 22%,transparent)}
+.ev-pref{border-style:dashed}
+.ev-legend{margin:.2rem 0 .8rem}
+.ev-help{display:inline-flex;align-items:center;gap:.5rem;min-height:2rem;padding:.2rem .7rem .2rem .35rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--learn);font:inherit;font-size:.875rem;cursor:pointer}
+.ev-help:hover,.ev-help:focus-visible,.ev-help[aria-expanded="true"]{border-color:var(--learn)}
+.ev-help:focus-visible{outline:2px solid var(--learn);outline-offset:2px}
+.ev-q{display:inline-grid;place-items:center;width:1.3rem;height:1.3rem;border-radius:50%;border:1px solid var(--learn);font-size:.75rem;font-weight:700}
+.ev-pop{margin:0 0 1rem;padding:.9rem 1.1rem;border:1px solid var(--border);border-left:3px solid var(--learn);border-radius:.6rem;background:var(--surface);max-width:none}
+.ev-pop[hidden]{display:none}
+.ev-pop dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.6rem 1rem;align-items:baseline}
+.ev-pop dt{margin:0}.ev-pop dd{margin:0;color:var(--soft);font-size:.9375rem}
+@media (max-width:40rem){.ev-pop dl{grid-template-columns:minmax(0,1fr);gap:.15rem}.ev-pop dd{margin-bottom:.6rem}}
+
+.rules h3.t .ev-pill{margin-left:.7rem;vertical-align:.12em;cursor:help;position:relative}
+.ev-pill[data-tip]::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + .4rem);z-index:5;width:max-content;max-width:min(18rem,80vw);padding:.5rem .7rem;border:1px solid var(--learn);border-radius:.5rem;background:#1c1a19;color:var(--soft);font-size:.8125rem;font-weight:400;letter-spacing:0;text-transform:none;line-height:1.4;white-space:normal;opacity:0;pointer-events:none;transition:opacity .15s}
+.ev-pill[data-tip]:hover::after,.ev-pill[data-tip]:focus-visible::after{opacity:1}
+@media (prefers-reduced-motion:reduce){.ev-pill[data-tip]::after{transition:none}}
+</style>
 </head>
 <body>
   <!--site-nav:start--><div class="pg-prog" aria-hidden="true"><span></span></div>
@@ -634,6 +654,15 @@ body > .view-toggle { display: none !important; }
     <p>Between 7 October and 11 December Opus accounted for 56 % of the usage of my main sessions and Sonnet for 27 %, counted at API list prices. By number of <span class="term" data-term="session">sessions</span> the picture is different: of my 3,290 main sessions 1,076 ran mostly on Opus (33 %), 1,874 on Sonnet (57 %), 293 on Haiku (9 %) and 47 on Fable (1 %), counted by the model that gave most of the answers. Of my 1,349 helper agent sessions 250 ran on Opus (19 %), 805 on Sonnet (60 %), 286 on Haiku (21 %) and 8 on Fable (1 %). 21 % of the requests of my <span class="term" data-term="helper-agent">helper agents</span> ran on Opus (interval 12 to 30 %). One Opus helper request cost 2.6 times as much as a Sonnet helper request (interval 2.4 to 3.0 times), which fits twice the price per token plus more tokens per request. My real sessions mix too many kinds of work to tell from them which model was worth it, so I ran the controlled jobs.</p>
 
     <h2>Rules for your agent<span class="h2-note">Paste into CLAUDE.md or AGENTS.md.</span></h2>
+    <p class="ev-legend"><button type="button" class="ev-help" id="ev-help" aria-expanded="false" aria-controls="ev-pop"><span class="ev-q" aria-hidden="true">?</span> What do these labels mean?</button></p>
+    <div class="ev-pop" id="ev-pop" role="region" aria-label="What the evidence labels mean" hidden>
+      <dl>
+        <dt><span class="ev-pill ev-tested">Tested</span></dt><dd>I ran a controlled test that covers this rule. The result is on this page, whichever way it went.</dd>
+        <dt><span class="ev-pill ev-observed">Observed</span></dt><dd>I saw it in my own session logs, but no controlled test shows that the rule caused it.</dd>
+        <dt><span class="ev-pill ev-design">Documented</span></dt><dd>The official documentation or price list says so, and I did not measure it myself.</dd>
+        <dt><span class="ev-pill ev-pref">My preference</span></dt><dd>It is how I like to work, and I have no data that it pays off for you.</dd>
+      </dl>
+    </div>
     <p class="h2sub">Paste the rules into the file your agent reads at the start of every session: <span class="term" data-term="rules-file">CLAUDE.md</span> for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. You can also download them.</p>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
@@ -642,14 +671,14 @@ body > .view-toggle { display: none !important; }
     <ol class="rules" id="orders">
       <li id="rule-1">
         <div class="what">
-          <h3 class="t">Give a helper agent the smaller model when a test decides whether it worked</h3>
+          <h3 class="t"><span class="t-text">Give a helper agent the smaller model when a test decides whether it worked</span> <span class="ev-pill ev-tested" tabindex="0" data-tip="I ran a controlled test that covers this rule. The result is on this page, whichever way it went.">Tested</span></h3>
           <p class="r">When you hand a job to a helper agent and the job has a clear brief and a test or check that says whether it worked, start the helper on the smaller model. In Claude Code, the <code>model</code> field in a subagent's definition sets its model, and the <code>effort</code> field its effort level.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>In my first 240 runs a finished job cost 2.3 times as much with Opus as with Sonnet (interval 2.0 to 2.7), and 3.1 times as much in the 80 runs of round 2.</p><p>On the five small jobs every model solved every run, so there Opus cost only 0.36 dollars more per run than Sonnet. Haiku was cheapest at 0.19 dollars per finished job in the first round and 0.63 in the second, but it failed all five runs of one job whose Python tests could not be run. Without that job it solved 53 of 55 runs in the first round and 20 of 20 in the second. I still use Haiku only where a failed test costs little.</p><p>Each job came from my own projects and had a test, so the rule fits jobs like these, not open questions where no test decides whether the result is right.</p><p class="eff"><b>Effect measured:</b> on the same jobs, briefs and hidden tests, only the model changed. Sonnet solved 76 of 80 runs at 0.63 dollars per finished job, Sonnet with high effort 80 of 80 at 0.80 and Opus 80 of 80 at 1.66.</p></div></div>
       </li>
       <li id="rule-2">
         <div class="what">
-          <h3 class="t">Rerun a job on the larger model after the smaller one failed its test</h3>
+          <h3 class="t"><span class="t-text">Rerun a job on the larger model after the smaller one failed its test</span> <span class="ev-pill ev-tested" tabindex="0" data-tip="I ran a controlled test that covers this rule. The result is on this page, whichever way it went.">Tested</span></h3>
           <p class="r">If the test still fails after the smaller model's attempt, start a new run of the same job on the larger model and tell it what the test showed. Do not switch models in the middle of a run.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>In the first round, 4 of the 60 Sonnet runs failed: three missed a single hidden test, and in one, Sonnet could not run Python. In round 2 Sonnet failed none of 20.</p><p>Starting every job on Sonnet and rerunning only the failures on Opus would have cost about 0.56 dollars per finished job instead of 1.14 (0.45 for the average Sonnet run, plus 4 in 60 for the share of Sonnet runs that failed, times 1.64 for the price of a rerun). I ran all four reruns on Opus, each with the failed tests' output in the brief and without the earlier code. All four passed their hidden tests, at 1.81, 3.00, 0.99 and 0.75 dollars.</p><p>Start a new run instead of switching in the middle, because in my real sessions the first request after a model switch wrote 71 % of the context to the <span class="term" data-term="cache">cache</span> again, against 1.5 % for other requests (see <a href="/case-files/a-study-in-tokens/">Case #001</a>).</p><p class="eff">The saving is calculated from the first 60 Sonnet runs, but the price of the reruns is measured, because I ran all four.</p></div></div>
@@ -665,14 +694,14 @@ body > .view-toggle { display: none !important; }
     <ol class="rules" id="habits">
       <li id="habit-1">
         <div class="what">
-          <h3 class="t">Compare models by what a finished job costs, not by the price per token</h3>
+          <h3 class="t"><span class="t-text">Compare models by what a finished job costs, not by the price per token</span> <span class="ev-pill ev-tested" tabindex="0" data-tip="I ran a controlled test that covers this rule. The result is on this page, whichever way it went.">Tested</span></h3>
           <p class="r">Before you change a default model, count what a finished job cost with each model, including the runs that failed.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>By the price list Opus 5.5 costs twice as much per token as Sonnet 5.5. In my runs a finished job cost 2.3 times as much on Opus, and per job an Opus run cost between 1.2 and 4.0 times a Sonnet run. On the four larger jobs of round 2 it was 3.1 times as much (3.21 against 1.05 dollars).</p><p>Opus also sent more requests (median 17 per run against 11 for Sonnet), so the token price explains only part of the difference.</p><p>Effort is a second dial. Claude Code offers five levels from low to max, and Sonnet 5.5 runs on medium unless you set another. On high effort Sonnet solved all 60 runs of the first round at 1.2 times its usual cost per finished job, and all 20 of the second at 1.36 times. That came to about half of what Opus cost in the first round and less than half in the second.</p></div></div>
       </li>
       <li id="habit-2">
         <div class="what">
-          <h3 class="t">Test a model on a few of your own old jobs before you trust a before and after</h3>
+          <h3 class="t"><span class="t-text">Test a model on a few of your own old jobs before you trust a before and after</span> <span class="ev-pill ev-tested" tabindex="0" data-tip="I ran a controlled test that covers this rule. The result is on this page, whichever way it went.">Tested</span></h3>
           <p class="r">To learn whether a model is worth its price for you, run a few finished jobs of your own on both models with the test hidden. Do not compare your sessions from before and after a change.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>Since 26 November a helper agent needs my permission to run on Opus. In my real sessions the share of helper requests that ran on Opus then fell from 20 % to 6 %, but the interval (minus 23 to plus 10 percentage points) includes zero, so I cannot say the rule did anything.</p><p>The 320 controlled runs (266.94 dollars at list price) showed the cost difference clearly (plus 0.54 to plus 0.84 dollars per run for Opus over the first 240 runs) and the difference in solved runs only faintly (0 to 21 percentage points more for Opus over the first 240 runs, and 80 of 80 against 76 of 80 for Sonnet over all 320).</p><p class="eff"><b>Effect measured:</b> the before and after of my real sessions could not tell the models apart, while the 320 controlled runs could for cost and only just for solved runs.</p></div></div>
@@ -1143,6 +1172,9 @@ w.addEventListener("click", function (e) {
 </script>
 <script src="/case-files/terms.js" defer></script>
 <script src="/mail-copy.js" defer></script>
+<script>
+(function(){var b=document.getElementById('ev-help'),p=document.getElementById('ev-pop');if(!b||!p)return;function set(o){b.setAttribute('aria-expanded',o?'true':'false');p.hidden=!o;}b.addEventListener('click',function(){set(p.hidden);});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){set(false);b.focus();}});})();
+</script>
 <!--site-nav-js:start-->
 <script>
 (function () {

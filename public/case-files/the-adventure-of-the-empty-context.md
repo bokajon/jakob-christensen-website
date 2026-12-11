@@ -22,11 +22,11 @@ Rule of thumb: **Hand off to a fresh chat at a natural break once the context ha
 
 Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session, and Claude Code reads AGENTS.md only when there is no CLAUDE.md. Paste the rules into the file your agent reads.
 
-1. **Hand off at a natural break once the context has grown.** Note the context size at the start of the session. At a natural break, once the context has grown by about 30k tokens since then and the current request is done, write a handoff file with the goal, what is done, what is open and the exact paths, then start the next part in a new session. In Claude Code, the command `/context` shows the current size, and the setting `autoCompactWindow` sets how full the context gets before Claude Code summarises it on its own, which is not a handoff.
+1. **Hand off at a natural break once the context has grown.** *Evidence: Tested.* Note the context size at the start of the session. At a natural break, once the context has grown by about 30k tokens since then and the current request is done, write a handoff file with the goal, what is done, what is open and the exact paths, then start the next part in a new session. In Claude Code, the command `/context` shows the current size, and the setting `autoCompactWindow` sets how full the context gets before Claude Code summarises it on its own, which is not a handoff.
 
    Why: Across 6,284 of my messages, 18 % of those above 150k tokens corrected the agent, against 14 % of those below 110k. The rise is small and later messages may belong to harder tasks, so it is a tendency, not a proven break. I measured the total size, not the growth, and my sessions already start at about 90k tokens, so 120k means about 30k of real work. I hand off at about 120k tokens in total, a little before the correction rate rises above 150k tokens, and because every message makes the agent read the whole session again. I did not measure that this beats waiting until 150k.
 
-2. **Finish the current request first.** Do not hand off in the middle of a task. Finish the request, commit, and only then write the handoff.
+2. **Finish the current request first.** *Evidence: My preference.* Do not hand off in the middle of a task. Finish the request, commit, and only then write the handoff.
 
    Why: A handoff file is easiest to write when nothing is half done, and the next session does not inherit a task that stopped in the middle. I did not measure handoffs in the middle of a task, so this rule rests on that reasoning, not on a number.
 

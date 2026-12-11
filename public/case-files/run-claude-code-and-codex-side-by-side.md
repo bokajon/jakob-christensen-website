@@ -30,7 +30,7 @@ These are differences I measured in my own folders, not a ranking. The time wind
 
 Claude Code reads CLAUDE.md, Codex reads AGENTS.md, and Antigravity reads AGENTS.md or GEMINI.md at the start of every session. Paste the rules into the file your agent reads.
 
-1. **Work in your own worktree on a branch with your own prefix.** Never work in the main checkout. Create a worktree for your task and a branch whose name starts with your own prefix, for example claude/<topic> or codex/<topic>. Never touch a branch with another agent's prefix. When one agent starts another, the starter first brings the helper's worktree up to date with the main branch and afterwards commits the helper's result itself. In Claude Code, `claude --worktree <name>` creates the worktree under `.claude/worktrees/` on a branch named `worktree-<name>`, so to get your own prefix create the worktree with `git worktree add` instead.
+1. **Work in your own worktree on a branch with your own prefix.** *Evidence: Observed.* Never work in the main checkout. Create a worktree for your task and a branch whose name starts with your own prefix, for example claude/<topic> or codex/<topic>. Never touch a branch with another agent's prefix. When one agent starts another, the starter first brings the helper's worktree up to date with the main branch and afterwards commits the helper's result itself. In Claude Code, `claude --worktree <name>` creates the worktree under `.claude/worktrees/` on a branch named `worktree-<name>`, so to get your own prefix create the worktree with `git worktree add` instead.
 
    Why: Git lets a branch be checked out in only one place, so agents sharing a folder get in each other's way. Among the 36 codex/ and 227 claude/ branches in my game repository I found no clash.
 
@@ -38,13 +38,13 @@ Claude Code reads CLAUDE.md, Codex reads AGENTS.md, and Antigravity reads AGENTS
 
    I run Antigravity on purpose with the flag that approves every tool request. Its sandbox does not block git (tested on 8 December), so only this rule and a launcher warning on a changed branch protect it. The warning appears in none of my 8 launcher logs.
 
-2. **Check the result file, not the return value.** Have every headless run write its answer into a named file, and let the agent that started it read that file. Never take a finished run, an exit code of 0 or an empty screen as proof that the work was done. In Codex, `codex exec -o <file>` (long form `--output-last-message`) writes the final message to a file and still prints it.
+2. **Check the result file, not the return value.** *Evidence: Documented.* Have every headless run write its answer into a named file, and let the agent that started it read that file. Never take a finished run, an exit code of 0 or an empty screen as proof that the work was done. In Codex, `codex exec -o <file>` (long form `--output-last-message`) writes the final message to a file and still prints it.
 
    Why: Antigravity's documentation says that in headless mode an action that needs approval is turned down quietly: the run goes on, exits with 0 and leaves only a note in the error output. Two reports on its GitHub page describe exit 0 with empty output, or a hang on Windows, when another program starts it. Both were closed by September, but reports kept coming until late October, so a closed report does not mean fixed.
 
    The Codex run of 8 December that built nothing (rule 1) is the same kind of failure, but I have not counted how often it happened in my own runs.
 
-3. **Give every headless run a budget, a lock, a time limit and its own output folder.** The launcher that one agent uses to start another must cap the number of runs, allow only one painting or editing run at a time, stop a run after a set time and send its output to a folder that no other run writes to.
+3. **Give every headless run a budget, a lock, a time limit and its own output folder.** *Evidence: Observed.* The launcher that one agent uses to start another must cap the number of runs, allow only one painting or editing run at a time, stop a run after a set time and send its output to a folder that no other run writes to.
 
    Why: None of my five launchers sets all four limits itself. The one for skill images allows at most 7 runs per image and one painting session at a time but sets no time limit. The one for art stops a run after 900 seconds and never overwrites a picture but has no budget or lock. The two for code runs have no time limit, budget or lock, and the Antigravity one sets its print timeout to 0 seconds, which means none.
 
@@ -58,25 +58,25 @@ Every line in a rule file is read on every request. The three rules above are 1,
 
 *An agent cannot do these.*
 
-1. **Give each agent its own job and note who made what.** Decide which jobs go to which agent and write it down. When the agents' results differ in style, note which agent made each one, because git will not tell you.
+1. **Give each agent its own job and note who made what.** *Evidence: Observed.* Decide which jobs go to which agent and write it down. When the agents' results differ in style, note which agent made each one, because git will not tell you.
 
    Why: In Codex a turn with an image uses the allowance about 3-5 times faster than a turn without one, so it pays to keep that work in one place. Because the styles differ, I name each texture style after the agent that painted it.
 
    Git cannot tell the makers apart. I had a rule that every agent names itself in its commit message, but it produced not one co-author line from Codex or Antigravity in 2,785 commits, so I dropped it.
 
-2. **Keep one rules file that all three read.** Keep your rules in AGENTS.md and let CLAUDE.md pull it in with an import line. Check the size against the smallest limit, Antigravity's 24,000 bytes per file. Alternatively, in Claude Code the setting Project instructions in `/config`, set to `claude-md-and-agents-md`, makes it read both files.
+2. **Keep one rules file that all three read.** *Evidence: Tested.* Keep your rules in AGENTS.md and let CLAUDE.md pull it in with an import line. Check the size against the smallest limit, Antigravity's 24,000 bytes per file. Alternatively, in Claude Code the setting Project instructions in `/config`, set to `claude-md-and-agents-md`, makes it read both files.
 
    Why: Claude Code reads AGENTS.md on its own only when no CLAUDE.md exists in the folder or above it (from version 2.1.277), so with a CLAUDE.md it needs an import line or the setting. Codex stops adding rule files after 32 KiB in total. Antigravity cuts every rule file at 24,000 bytes and shares a 20,000-token budget between all active rules, above which it replaces the largest files with a pointer. On 11 December a marker test showed that Antigravity and Codex both read an AGENTS.md. In an empty folder, a rules file told the agent to begin every answer with a made-up word, and both answers began with it (see Claims checked).
 
    [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) shows how to keep that file short and write each correction into it only once.
 
-3. **Write down which rules only a hook enforces.** List the rules that depend on a hook, so you know the other agents see only text for them.
+3. **Write down which rules only a hook enforces.** *Evidence: Observed.* List the rules that depend on a hook, so you know the other agents see only text for them.
 
    Why: A hook enforces a rule even when the agent forgets it. My Claude Code settings hold 25 hook commands, my Codex settings 2, and Antigravity has none.
 
    That is a gap in my setup, not a limit of the tools: Codex documents 14 hook events and Antigravity 6. Importing does not close the gap, because Antigravity's import from Claude Code skips hooks and Codex's converts only some.
 
-4. **Compare the cost per finished task, not per subscription.** Run the same task in each agent and note what it used up, with image turns and headless runs counted separately.
+4. **Compare the cost per finished task, not per subscription.** *Evidence: Documented.* Run the same task in each agent and note what it used up, with image turns and headless runs counted separately.
 
    Why: The three limits are counted in different units, so they cannot be compared directly: Claude Code in percent of a time window, Codex in credits and a range of messages per 5 hours for each model, Antigravity in a quota that refreshes every five hours plus weekly limits. In 137 of my Claude Code sessions a message of mine mentions Codex (for example on reaching its limit), and in 73 sessions one mentions Antigravity.
 

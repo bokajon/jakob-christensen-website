@@ -508,6 +508,26 @@ body > .view-toggle { display: none !important; }
   @media (prefers-reduced-motion: reduce) { .view-toggle::after { transition: none; } }
 </style>
 <!--cb:head:end-->
+<style id="ev-tags">
+.ev-pill{display:inline-block;padding:.12rem .55rem;border:1px solid color-mix(in srgb,var(--learn) 60%,transparent);border-radius:999px;font-size:.6875rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;line-height:1.3;color:var(--learn);background:color-mix(in srgb,var(--learn) 10%,transparent);white-space:nowrap}
+.ev-tested{background:color-mix(in srgb,var(--learn) 22%,transparent)}
+.ev-pref{border-style:dashed}
+.ev-legend{margin:.2rem 0 .8rem}
+.ev-help{display:inline-flex;align-items:center;gap:.5rem;min-height:2rem;padding:.2rem .7rem .2rem .35rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--learn);font:inherit;font-size:.875rem;cursor:pointer}
+.ev-help:hover,.ev-help:focus-visible,.ev-help[aria-expanded="true"]{border-color:var(--learn)}
+.ev-help:focus-visible{outline:2px solid var(--learn);outline-offset:2px}
+.ev-q{display:inline-grid;place-items:center;width:1.3rem;height:1.3rem;border-radius:50%;border:1px solid var(--learn);font-size:.75rem;font-weight:700}
+.ev-pop{margin:0 0 1rem;padding:.9rem 1.1rem;border:1px solid var(--border);border-left:3px solid var(--learn);border-radius:.6rem;background:var(--surface);max-width:none}
+.ev-pop[hidden]{display:none}
+.ev-pop dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.6rem 1rem;align-items:baseline}
+.ev-pop dt{margin:0}.ev-pop dd{margin:0;color:var(--soft);font-size:.9375rem}
+@media (max-width:40rem){.ev-pop dl{grid-template-columns:minmax(0,1fr);gap:.15rem}.ev-pop dd{margin-bottom:.6rem}}
+
+.rules h3.t .ev-pill{margin-left:.7rem;vertical-align:.12em;cursor:help;position:relative}
+.ev-pill[data-tip]::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + .4rem);z-index:5;width:max-content;max-width:min(18rem,80vw);padding:.5rem .7rem;border:1px solid var(--learn);border-radius:.5rem;background:#1c1a19;color:var(--soft);font-size:.8125rem;font-weight:400;letter-spacing:0;text-transform:none;line-height:1.4;white-space:normal;opacity:0;pointer-events:none;transition:opacity .15s}
+.ev-pill[data-tip]:hover::after,.ev-pill[data-tip]:focus-visible::after{opacity:1}
+@media (prefers-reduced-motion:reduce){.ev-pill[data-tip]::after{transition:none}}
+</style>
 </head>
 <body>
   <!--site-nav:start--><div class="pg-prog" aria-hidden="true"><span></span></div>
@@ -557,6 +577,15 @@ body > .view-toggle { display: none !important; }
     </figure>
 
     <h2>Rules for your agent<span class="h2-note">Paste into CLAUDE.md or AGENTS.md.</span></h2>
+    <p class="ev-legend"><button type="button" class="ev-help" id="ev-help" aria-expanded="false" aria-controls="ev-pop"><span class="ev-q" aria-hidden="true">?</span> What do these labels mean?</button></p>
+    <div class="ev-pop" id="ev-pop" role="region" aria-label="What the evidence labels mean" hidden>
+      <dl>
+        <dt><span class="ev-pill ev-tested">Tested</span></dt><dd>I ran a controlled test that covers this rule. The result is on this page, whichever way it went.</dd>
+        <dt><span class="ev-pill ev-observed">Observed</span></dt><dd>I saw it in my own session logs, but no controlled test shows that the rule caused it.</dd>
+        <dt><span class="ev-pill ev-design">Documented</span></dt><dd>The official documentation or price list says so, and I did not measure it myself.</dd>
+        <dt><span class="ev-pill ev-pref">My preference</span></dt><dd>It is how I like to work, and I have no data that it pays off for you.</dd>
+      </dl>
+    </div>
     <p class="h2sub">Paste the rules into the file your agent reads at the start of every <span class="term" data-term="session">session</span>: <span class="term" data-term="rules-file">CLAUDE.md</span> for Claude Code, AGENTS.md for Codex. You can also download them.</p>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
@@ -565,49 +594,49 @@ body > .view-toggle { display: none !important; }
     <ol class="rules" id="orders">
       <li id="rule-1">
         <div class="what">
-          <h3 class="t">When your human gives you the same correction a second time, write it into the rules file in that turn</h3>
+          <h3 class="t"><span class="t-text">When your human gives you the same correction a second time, write it into the rules file in that turn</span> <span class="ev-pill ev-observed" tabindex="0" data-tip="I saw it in my own session logs, but no controlled test shows that the rule caused it.">Observed</span></h3>
           <p class="r">Write it as one short line that says what you do and when. First search the file for a line that already covers the topic, and sharpen that line without making it longer if its trigger fits the moment.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>I gave the correction about links eight times between 10 and 27 November, because the old rule never matched the moment (rule 3). The file also grew through lines I already had: the average rule line went from 289 to 485 characters in the month, while the number of lines went from 23 to 55. So an existing line is sharpened and no new one is added.</p></div></div>
       </li>
       <li id="rule-2">
         <div class="what">
-          <h3 class="t">Do not turn every correction into a rule</h3>
+          <h3 class="t"><span class="t-text">Do not turn every correction into a rule</span> <span class="ev-pill ev-observed" tabindex="0" data-tip="I saw it in my own session logs, but no controlled test shows that the rule caused it.">Observed</span></h3>
           <p class="r">A correction stays out of the rules file when it is about one task or one file, when it is a taste that may change next week, or when an existing line already covers it, so you sharpen that line. A permission that applies every time is the exception and becomes a standing line at once (rule 5).</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>Writing everything down more than tripled my global file in three weeks. Of the 85 edits that month, 79 made it longer, by 17.6 KB together. I did not count how many corrections this rule would have kept out, so it is the rule I would set, not one I tested.</p></div></div>
       </li>
       <li id="rule-3">
         <div class="what">
-          <h3 class="t">Start every rule with the moment it applies</h3>
+          <h3 class="t"><span class="t-text">Start every rule with the moment it applies</span> <span class="ev-pill ev-tested" tabindex="0" data-tip="I ran a controlled test that covers this rule. The result is on this page, whichever way it went.">Tested</span></h3>
           <p class="r">Name the moment by what you do, for example "whenever you name a file", not by what you were told to do.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>The old rule about links sat inside the longest line of my file and applied only when the agent was told to point me at something. A result list with a folder path and bare file names never matched, so the rule never fired. Its own line with the trigger "you name a file" fixed it.</p><p class="eff"><b>Effect measured:</b> together with rule 4, the share of replies that named a file without a link fell from 25.6% to 13.0%. The line and the check arrived together, so those numbers cannot say how much of the drop is the trigger. In the controlled test the rule alone removed about three quarters of the missing links in the first reply (150 of 638 file names without a link against 489 of 489 with neither). Of 20 last replies, 9 were fully linked, against 0 of 20 with neither the rule nor the check.</p></div></div>
       </li>
       <li id="rule-4">
         <div class="what">
-          <h3 class="t">Where a script can check the rule, add a check that runs when you finish</h3>
+          <h3 class="t"><span class="t-text">Where a script can check the rule, add a check that runs when you finish</span> <span class="ev-pill ev-tested" tabindex="0" data-tip="I ran a controlled test that covers this rule. The result is on this page, whichever way it went.">Tested</span></h3>
           <p class="r">A rule says what to do and a check notices when you did not, so give a rule a check whenever the break is visible in the text. In Claude Code, a <span class="term" data-term="hook">hook</span> can enforce this: a <span class="term" data-term="stop-hook">Stop hook</span> runs a script when the agent finishes and can send the agent back to work, and Claude Code ends that loop itself after eight blocks in a row.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>The link rule had nothing that enforced it, which is why I had to repeat it. Even with the check, the agent still forgot the link in about one reply in eight.</p><p class="eff"><b>Effect measured:</b> replies that named a file without a link fell from 25.6% before the rule and the check to 13.0% with both. On single days the share of replies without a link was 7.1 to 11.9% from 30 November to 3 December, and back at 16.2 to 22.2% from 4 to 7 December. The check also stopped 669 replies that would have reached me without a link. The rule and the check arrived together, so these numbers do not show that the check alone caused the drop. In the controlled test the check alone cut the file names without a link in the last reply from 489 of 489 (no rule, no check) to 23 of 908 (3%), and 12 of 20 last replies were fully linked.</p></div></div>
       </li>
       <li id="rule-5">
         <div class="what">
-          <h3 class="t">Look up a permission that was already given before you ask for it again</h3>
+          <h3 class="t"><span class="t-text">Look up a permission that was already given before you ask for it again</span> <span class="ev-pill ev-observed" tabindex="0" data-tip="I saw it in my own session logs, but no controlled test shows that the rule caused it.">Observed</span></h3>
           <p class="r">Write a permission that applies every time as a standing one, name the exact action, and ask only for what it does not cover.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-5">Why</button><div class="why-body" id="why-5" hidden><p>Before 1 December my only message to an agent was a yes to push or deploy 36 times, in 33 sessions, 10 of them on one day. Messages I recovered from the session logs add at least 7 more, 6 before 1 December and 1 after. Each time I had already given the same answer in another session.</p></div></div>
       </li>
       <li id="rule-6">
         <div class="what">
-          <h3 class="t">Keep a rule in the file as a short instruction and move its history to a second file</h3>
+          <h3 class="t"><span class="t-text">Keep a rule in the file as a short instruction and move its history to a second file</span> <span class="ev-pill ev-observed" tabindex="0" data-tip="I saw it in my own session logs, but no controlled test shows that the rule caused it.">Observed</span></h3>
           <p class="r">Put the date, the incident and the reasoning into a detail file that you read only when you act on that rule, and leave one line with the instruction in the rules file. In Claude Code, name the detail file by its path and do not import it with <code>@path</code>, because an imported file loads together with the file that imports it.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>Every trim kept the old wording in a second file, which grew from 98 KB on 3 December to 127 KB after the fourth trim on 7 December, while the rules file stayed between 26 and 30 KB until that trim. On 9 December the fifth trim moved the whole old text of the rules into that file as one section: it grew from 141 KB to 173 KB, more than the 21 KB the rules file lost. I did not check what else went in.</p></div></div>
       </li>
       <li id="rule-7">
         <div class="what">
-          <h3 class="t">Write down the size at which you trim, back up the old text, and trim when the file crosses that size</h3>
+          <h3 class="t"><span class="t-text">Write down the size at which you trim, back up the old text, and trim when the file crosses that size</span> <span class="ev-pill ev-observed" tabindex="0" data-tip="I saw it in my own session logs, but no controlled test shows that the rule caused it.">Observed</span></h3>
           <p class="r">Pick a size in bytes for the rules file, check it at the end of a session that changed it, and trim at once when it is above that size. Before you trim, copy the whole file to a dated backup, move text word for word, and compare line by line before you finish. In Claude Code, a file over the recommended 200 lines gets a warning at startup and in <code>/status</code>, but that counts lines and not bytes, so the size you write down is still yours to check.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-7">Why</button><div class="why-body" id="why-7" hidden><p>After the first trim the file went from 21.5 KB to 26.5 KB in three days and to 29.7 KB in four. Each of my second, third and fourth trims started when the file was already above 27 KB, so a size written down in advance would have started each trim earlier. Two days after the fourth trim it stood at 24.5 KB again.</p><p>The fifth trim, on 9 December, is the strongest case for this rule so far. The global file went from 24,521 to 3,429 bytes, 86 percent less, against 26 percent less for the first trim and 16 percent less for the fourth. It now states its own budget of about 1,200 tokens in its first lines, and its 3,429 bytes are about 860 tokens at four bytes per token. Before I cut, I saved a copy of every file I changed, with a list of their hashes and a script that undoes everything. The old wording of every rule went word for word into the detail file, where all five trims left a copy (29.0 KB for the first), and a line-by-line check found no missing line in the global file. The reset is new, so I do not know whether the file stays small.</p></div></div>
@@ -634,35 +663,35 @@ body > .view-toggle { display: none !important; }
     <ol class="rules" id="habits">
       <li id="habit-1">
         <div class="what">
-          <h3 class="t">Say a correction so that it fits in a rule</h3>
+          <h3 class="t"><span class="t-text">Say a correction so that it fits in a rule</span> <span class="ev-pill ev-observed" tabindex="0" data-tip="I saw it in my own session logs, but no controlled test shows that the rule caused it.">Observed</span></h3>
           <p class="r">Name the thing, the moment it applies and what should happen, for example "when you point me at a result, give me the link".</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-8">Why</button><div class="why-body" id="why-8" hidden><p>A correction like "remember this" has no moment in it, so neither the agent nor I can put it into a file. The corrections that held were those where I could write the moment and the action as one sentence.</p></div></div>
       </li>
       <li id="habit-2">
         <div class="what">
-          <h3 class="t">When the same correction comes a second time, ask why the agent missed it</h3>
+          <h3 class="t"><span class="t-text">When the same correction comes a second time, ask why the agent missed it</span> <span class="ev-pill ev-observed" tabindex="0" data-tip="I saw it in my own session logs, but no controlled test shows that the rule caused it.">Observed</span></h3>
           <p class="r">Ask the agent to find where the rule is, what triggers it and why that did not fire, before you ask it to try harder.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-9">Why</button><div class="why-body" id="why-9" hidden><p>After my eighth message about links I asked exactly that, and the answer was a rule hidden in a long line with a narrow trigger. Seven messages asking the agent to remember it better had not worked.</p></div></div>
       </li>
       <li id="habit-3">
         <div class="what">
-          <h3 class="t">Once a week, count your repeats and weigh the file</h3>
+          <h3 class="t"><span class="t-text">Once a week, count your repeats and weigh the file</span> <span class="ev-pill ev-observed" tabindex="0" data-tip="I saw it in my own session logs, but no controlled test shows that the rule caused it.">Observed</span></h3>
           <p class="r">Search your own messages for the words you use when you repeat yourself and list the corrections that appear three or more times. Run one command that prints the size of the rules file in bytes and its number of lines, and keep both results in a note with the date.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-10">Why</button><div class="why-body" id="why-10" hidden><p>Check the tool you count with, not only the numbers. The copy of my messages showed three line-break corrections, and the real count was six, because the copy had dropped some of my messages (see the counting trap at the end of the page).</p><p>My global file is not under version control, so I could rebuild its history only from four moments when an agent wrote the whole file and from my backups before trims, with no values for the days in between.</p></div></div>
       </li>
       <li id="habit-4">
         <div class="what">
-          <h3 class="t">Put the rules file under version control</h3>
+          <h3 class="t"><span class="t-text">Put the rules file under version control</span> <span class="ev-pill ev-observed" tabindex="0" data-tip="I saw it in my own session logs, but no controlled test shows that the rule caused it.">Observed</span></h3>
           <p class="r">Keep the file in a folder that <span class="term" data-term="git">git</span> tracks, or copy it into one when you change it, so each change has a date and a size.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-11">Why</button><div class="why-body" id="why-11" hidden><p>The file for this website is tracked, and its 43 changes gave me an exact curve in minutes. For the global file the same question took a scan of about 3,000 <span class="term" data-term="transcript">transcripts</span>.</p></div></div>
       </li>
       <li id="habit-5">
         <div class="what">
-          <h3 class="t">When a second tool reads a copy of the file, keep the two texts identical and compare them after each change</h3>
+          <h3 class="t"><span class="t-text">When a second tool reads a copy of the file, keep the two texts identical and compare them after each change</span> <span class="ev-pill ev-observed" tabindex="0" data-tip="I saw it in my own session logs, but no controlled test shows that the rule caused it.">Observed</span></h3>
           <p class="r">Run a <span class="term" data-term="diff">diff</span> of the file and its copy, or compare their hashes, and fix any difference at once unless you write down why a line differs.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-12">Why</button><div class="why-body" id="why-12" hidden><p>On 7 December my Codex copy was 25.7 KB against 23.5 KB for the Claude file. The diff showed nine changed lines: the copy still held lines that the Claude file had moved into hooks, and I found that only by measuring. After the reset on 9 December both files are 3,429 bytes, and a byte-for-byte comparison and their SHA-256 hashes confirm they are the same text. Two identical files cannot drift apart, so keeping them identical is cheaper than keeping a list of differences.</p></div></div>
@@ -1189,6 +1218,9 @@ w.addEventListener("click", function (e) {
 </script>
 <script src="/case-files/terms.js" defer></script>
 <script src="/mail-copy.js" defer></script>
+<script>
+(function(){var b=document.getElementById('ev-help'),p=document.getElementById('ev-pop');if(!b||!p)return;function set(o){b.setAttribute('aria-expanded',o?'true':'false');p.hidden=!o;}b.addEventListener('click',function(){set(p.hidden);});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){set(false);b.focus();}});})();
+</script>
 <!--site-nav-js:start-->
 <script>
 (function () {
