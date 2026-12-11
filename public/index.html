@@ -277,7 +277,7 @@
       .skill-sum { margin-left: 0; }
       /* The negative margin keeps the pill out of the row height, so it centres on the text. */
       .skill-head .download { align-self: center; justify-self: start; margin-block: -0.5rem; }
-      .skill-head .wip { grid-column: 2; justify-self: start; padding-left: 0.5rem; /* text starts where the pill icon starts */ }
+      .skill-head .wip { grid-column: 2; justify-self: start; align-self: center; margin-block: -0.5rem; display: inline-flex; align-items: center; justify-content: center; width: 3.81rem; /* as wide as the ZIP/MD pill above (67 px, measured): WIP centred under it and centred on the row the same way (Jakob, 2026-12-11) */ }
     }
     /* Hover-only icon button right after the skill name that opens the skill's own page (Jakob, 2026-12-08, moved next to the name 2026-12-09). The name column is 1rem wider for it, so even the longest names keep 7 px of air before its hover circle and 15 px before the ZIP/MD pill (Jakob, 2026-12-09: "damit der hover kreis nicht direkt an den skillnamen overlappt"). */
     .skill-open { display: none; }
@@ -346,6 +346,7 @@
       .download { position: relative; padding: 0.55rem 0.85rem 0.55rem 0.72rem; }
       /* Invisible rim, so a finger hits the pill without it growing. */
       .download::after { content: ""; position: absolute; inset: -0.35rem; }
+      .skill-head .wip { width: 4.26rem; /* the touch pill is 0.45rem wider, WIP stays centred under it */ }
     }
     code { font-family: var(--f-mono); font-size: 0.9em; overflow-wrap: anywhere; }
     .skill-desc a { color: var(--accent); }
@@ -469,7 +470,7 @@
   :root header .subtitle { font-size: 1.25rem; }
   :root .skill-group, :root .list-label h2, :root .group-cases .skill-more { font-size: 1rem; }
   :root .skills h4, :root .skill-sum, :root .km-name, :root .crew-zip, :root footer { font-size: 0.875rem; }
-  :root .group-count, :root .fav-legend, :root .download .ext, :root .kit-crews, :root .link, :root .coming { font-size: 0.75rem; }
+  :root .group-count, :root .fav-legend, :root .download .ext, :root .skill-head .wip, :root .kit-crews, :root .link, :root .coming { font-size: 0.75rem; }
   .kit-member .crew-pill { margin: 0 0 0 0.5rem; }
   /* Hover a Toolkit skill or stage: the role words in "On this job" turn gold; the matching group heads get a frame (see .role-frame). */
   :root .role-hl { color: var(--accent); transition: color 0.15s; }
