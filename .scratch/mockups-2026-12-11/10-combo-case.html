@@ -1,0 +1,1309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2 Rules + 2 Habits to pick the right model | Jakob Christensen</title>
+  <meta name="description" content="Twenty-two real coding jobs on Haiku, Sonnet, Sonnet with high effort and Opus, 320 runs: how many passed, what a finished job cost and how long it took, and what I would set up first.">
+  <link rel="canonical" href="https://jakobchristensen.com/case-files/choose-the-smaller-model-first/">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#121110">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jakobchristensen.com/case-files/choose-the-smaller-model-first/">
+  <meta property="og:title" content="2 Rules + 2 Habits to pick the right model">
+  <meta property="og:description" content="Twenty-two real coding jobs on Haiku, Sonnet, Sonnet with high effort and Opus, 320 runs: how many passed, what a finished job cost and how long it took, and what I would set up first.">
+  <meta property="og:image" content="https://jakobchristensen.com/og/case-choose-the-smaller-model-first-cc20c5ba.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="2 Rules + 2 Habits to pick the right model">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://jakobchristensen.com/og/case-choose-the-smaller-model-first-cc20c5ba.png">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"2 Rules + 2 Habits to pick the right model","description":"Twenty-two real coding jobs on Haiku, Sonnet, Sonnet with high effort and Opus, 320 runs: how many passed, what a finished job cost and how long it took, and what I would set up first.","datePublished":"2026-12-08","dateModified":"2026-12-11","url":"https://jakobchristensen.com/case-files/choose-the-smaller-model-first/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <style>
+    :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --soft:#d3cfca; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --learn:#7b8ec6; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin:0; background:var(--bg); color:var(--fg); font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.6; }
+    main { max-width: 52rem; margin:0 auto; padding: 3rem 1rem 2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    .crumb { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: .875rem; margin:0 0 1.5rem; }
+    h1 { font-size: clamp(1.6rem, 6vw, 2rem); margin:0 0 .25rem; letter-spacing:0; word-spacing:.12em; } /* Plus Jakarta Sans has a narrow space, so the words of a bold title touched (Jakob, 2026-12-06) */
+    h2 { font-size: 1.4rem; margin: 3.25rem 0 .4rem; letter-spacing:-.01em; line-height: 1.3; }
+    h3 { font-size: 1rem; margin: 1.5rem 0 .25rem; }
+    p, li, td, th, figcaption { text-wrap: wrap; } h2, h3 { text-wrap: balance; } .formula, .formula small { text-wrap: wrap; } /* body text wraps greedily (Jakob, 2026-12-06): pretty and balance both end lines early, noOrphans() keeps the last two words together instead */ .nw { white-space: nowrap; }
+    code { font-family: var(--mono); font-size: .8rem; background: var(--surface); padding: .1rem .35rem; border-radius:.3rem; overflow-wrap: anywhere; }
+    pre { margin: 1rem 0; padding: .9rem 1rem; overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: .6rem; font-family: var(--mono); font-size: .8rem; line-height: 1.55; }
+    pre code { background: none; padding: 0; font-size: inherit; }
+    .lede { font-size: 1.2rem; line-height: 1.55; margin: 0 0 1.25rem; }
+    .h2sub { color: var(--muted); margin: 0 0 1rem; }
+    h2 .h2-note { display: block; margin-top: .15rem; font-family: var(--f-body, system-ui, sans-serif); font-size: .9rem; font-weight: 400; letter-spacing: 0; color: var(--muted); } /* subline of a section title above its rule line, instead of a bracket in the title (Jakob, 2026-12-11) */
+    .dl { display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; margin: 1rem 0 1.5rem; }
+    .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); color: var(--fg); font: inherit; text-decoration:none; cursor: pointer; }
+    .btn:hover, .btn:focus-visible { border-color: var(--accent); }
+    .dl .btn { color: var(--accent); }
+    .dl .btn.quiet { background:transparent; color:var(--muted); font-size: .875rem; padding:.35rem .7rem; }
+    .dl .btn.quiet:hover, .dl .btn.quiet:focus-visible { color:var(--fg); border-color:var(--muted); }
+    .open li + li { margin-top: .35rem; }
+    footer { max-width:52rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size: .875rem; text-align:center; }
+    .tldr { font-size: 1rem; line-height: 1.5; margin: 0 0 1rem; }
+    .skills { font-size: .875rem; margin: 0 0 1.75rem; }
+    .byline { color:var(--muted); font-size: .875rem; margin:0 0 .25rem; } .stamp { color:var(--muted); font-size: .875rem; margin:0 0 1.25rem; } .byline .sep { margin:0 .5rem; }
+    .meta-row { display:flex; justify-content:flex-start; align-items:baseline; gap:.25rem .3rem; flex-wrap:wrap; margin:0 0 1.25rem; color:var(--muted); font-size:.875rem; }
+    .meta-row a { color:inherit; text-decoration:none; }
+    .meta-more { font:inherit; color:var(--accent); background:none; border:0; padding:0; cursor:pointer; transition:color .15s ease; }
+    .meta-more:hover, .meta-more:focus-visible { color:var(--fg); } /* gold like every link (Jakob, 2026-12-11) */
+    /* one quiet block with a single line along its left edge, the facts first, the chapter links as a second group (Jakob, 2026-12-11: no bar per line) */
+    .meta-body { overflow:hidden; margin:-.6rem 0 1.4rem; padding:.15rem 0 .15rem .9rem; border-left:1px solid var(--border); } .meta-body[hidden] { display:none; }
+    .meta-body p { margin:.3rem 0 0; color:var(--muted); font-size:.875rem; line-height:1.45; }
+    .meta-body p:first-child { margin-top:0; }
+    .meta-body p:not(.meta-link) + .meta-link { margin-top:.75rem; }
+    .meta-body .meta-link { margin-top:.2rem; }
+    .meta-body p a { color:var(--accent); text-decoration:none; transition:color .15s ease; }
+    .meta-body p a:hover, .meta-body p a:focus-visible { color:var(--fg); }
+    /* the chapter a meta link jumped to lights up once, so the reader sees where they landed (Jakob, 2026-12-11) */
+    @keyframes ch-flash { 0%, 35% { background:color-mix(in srgb, var(--accent) 22%, transparent); } 100% { background:transparent; } }
+    details > summary.ch-flash { animation:ch-flash 1.6s ease-out; border-radius:4px; }
+    @media (prefers-reduced-motion: reduce) { details > summary.ch-flash { animation:none; background:color-mix(in srgb, var(--accent) 22%, transparent); } }
+    /* the way back after a jump is .jump-back in tools/case-details.css (Jakob, 2026-12-11: a quiet arrow, no pill) *//*meta-end*/
+    .crumb a, .crumb a.cases { color:var(--muted); } .crumb a:hover, .crumb a:focus-visible { color:var(--accent); }
+    .casenav { margin-left:.9rem; font-family:var(--mono); font-size: .875rem; } .casenav a, .casenav span { margin-right:.55rem; } .casenav a { color:var(--muted); } .casenav a:hover, .casenav a:focus-visible { color:var(--accent); } .casenav span { color:var(--fg); } .casenav .casename { font-family:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .875rem; font-style:italic; color:var(--soft); margin-left:-.1rem; }
+    @media (max-width: 40rem) { .casenav { display:inline-flex; flex-wrap:wrap; } .casenav .casename { order:9; flex-basis:100%; margin:.15rem 0 0; } }
+
+    /* Rule of thumb box */
+    .formula { margin: 1.25rem 0 1.5rem; padding: 1rem 1.1rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: .6rem; background: var(--surface); font-size: clamp(1.15rem, 4.5vw, 1.45rem); line-height: 1.35; color: var(--fg); font-weight: 600; }
+    .formula small { display: block; margin-top: .4rem; font-size: .875rem; font-weight: 400; color: var(--muted); }
+    .formula .label { display: block; margin-bottom: .35rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    /* the main sentence stays on one line when the column is wide enough (Jakob, 2026-12-01) and wraps when it is not, so it never runs past the box (2026-12-11); on this page the side sentence may take two lines (Jakob, 2026-12-08) */
+
+    /* Lead picture and number tiles */
+    .figbox { margin: 1.5rem 0 0; padding: 1.1rem 1.2rem 1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+    .figt { font-weight: 700; margin: 0 0 .7rem; }
+    .figt + .figs { margin-top: -.5rem; }
+    .figs { color: var(--muted); font-size: .875rem; margin: 0 0 .8rem; }
+    .cap, .fine { color: var(--muted); font-size: .875rem; margin: .7rem 0 0; }
+    .row { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: .7rem; font-size: .875rem; color: var(--muted); margin: .35rem 0; }
+    .track { display: flex; align-items: center; gap: .5rem; height: 1.1rem; min-width: 0; }
+    .track i { display: block; height: 100%; flex: none; }
+    .track .old { background: var(--muted); opacity: .5; border-radius: .2rem 0 0 .2rem; }
+    .track .new { background: var(--learn); border-radius: .2rem; }
+    .track .old + .new { border-radius: 0 .2rem .2rem 0; }
+    .track b { color: var(--fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .bar { display: flex; height: 1.6rem; border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; margin: .4rem 0 .5rem; }
+    .bar span { display: block; height: 100%; }
+    .s1 { background: var(--learn); } .s2 { background: var(--fg); } .s3 { background: #e3dfd9; } .bar span + span { border-left: 2px solid var(--bg); }
+    .figs { margin: -.3rem 0 .7rem; font-size: .875rem; color: var(--muted); }
+    .pj-grp { margin: 0 0 1.1rem; }
+    .pj-grp.pj-tot { margin: 1.3rem 0 1.3rem; padding-top: .9rem; border-top: 1px dashed var(--border); }
+    .pj-g { margin: 0 0 .35rem; font-size: .8125rem; font-weight: 700; color: var(--soft); }
+    .pj-g small { font-weight: 400; color: var(--muted); font-size: .8125rem; margin-left: .4rem; }
+    .pj-row { display: grid; grid-template-columns: 9.5rem minmax(0,1fr); gap: 0 .8rem; align-items: center; min-height: 1.55rem; }
+    .pj-l { margin: 0; font-size: .875rem; color: var(--soft); white-space: nowrap; }
+    .pj-t { position: relative; height: 1.55rem; background-image: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), rgba(255,255,255,.05) calc(25% - 1px) 25%); }
+    .pj-t span { position: absolute; left: 0; top: .32rem; bottom: .32rem; background: var(--learn); border-radius: 0 .25rem .25rem 0; }
+    .pj-v { position: absolute; top: 50%; transform: translateY(-50%); margin-left: .5rem; font-size: .8125rem; font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums; }
+    .pj-axis { display: grid; grid-template-columns: 9.5rem minmax(0,1fr); gap: 0 .8rem; }
+    .pj-axis div { position: relative; height: 1.1rem; border-top: 1px solid var(--border); }
+    .pj-axis i { position: absolute; top: .15rem; transform: translateX(-50%); font-style: normal; font-size: .75rem; color: var(--muted); font-family: var(--mono); white-space: nowrap; }
+    .pj-axis i:first-child { transform: none; }
+    .pj-axis i:last-child { transform: translateX(-100%); }
+    @media (max-width: 520px) { .pj-row, .pj-axis { grid-template-columns: minmax(0,1fr); } .pj-row { margin-top: .3rem; } .pj-axis > span { display: none; } }
+    .be-n { color: var(--learn); font-variant-numeric: tabular-nums; }
+    .th-row { margin: .9rem 0 0; }
+    .th-name { margin: 0 0 .35rem; }
+    .th-track { position: relative; height: 1.6rem; border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; background: color-mix(in srgb, var(--border) 55%, var(--surface)); }
+    .th-run { position: absolute; left: 0; top: 0; bottom: 0; background: var(--learn); }
+    .th-be { position: absolute; top: 0; bottom: 0; left: var(--be); border-left: 2px dashed var(--learn); }
+    .th-lab { display: flex; justify-content: space-between; gap: 1rem; font-size: .875rem; color: var(--muted); margin: .3rem 0 0; }
+    .legend { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .875rem; color: var(--soft); }
+    .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: .15rem; margin-right: .4rem; vertical-align: -.05rem; border: 1px solid var(--border); }
+    .sw.s0 { background: var(--bg); }
+    .tiles { list-style: none; margin: 1rem 0 0; padding: 0 0 0 7.5rem; }
+    .tiles li { position: relative; margin: .9rem 0 0; }
+    .tiles li::before { content: ""; position: absolute; left: -.9rem; top: .35rem; bottom: .35rem; width: 1px; background: var(--learn); opacity: .6; }
+    .tiles b { position: absolute; right: calc(100% + 1.4rem); top: .05rem; font-size: 1.05rem; font-weight: 600; color: var(--learn); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .tiles span { display: block; color: var(--fg); }
+    @media (max-width: 560px) { .tiles { padding-left: .9rem; } .tiles b { position: static; display: block; } }
+    .fixes { display: grid; grid-template-columns: 1fr; gap: .75rem; margin: 0; }
+    @media (min-width: 40rem) { .fixes { grid-template-columns: 1fr 1fr; } }
+    .fix { border: 1px solid var(--border); border-radius: .6rem; padding: .8rem 1rem .9rem; background: var(--bg); }
+    .fix h3 { margin: 0 0 .3rem; font-size: 1.15rem; text-wrap: wrap; }
+    .fix h3 .n { color: var(--accent); font-family: var(--mono); margin-right: .5rem; }
+    .fix p { margin: 0 0 .4rem; font-size: .875rem; color: var(--soft); }
+    .fix .ask { color: var(--fg); font-weight: 600; font-size: 1rem; }
+    .fix .skill { color: var(--muted); font-size: .875rem; margin: .5rem 0 0; }
+    .chart{position:relative;margin:.8rem 0 .3rem;padding:1.4rem 0 0 0;border-bottom:1px solid var(--border)}.chart .bars{display:flex;align-items:flex-end;gap:2px;height:9rem;border-left:1px solid var(--border)}.chart .bars i{flex:1;background:var(--muted);opacity:.75;border-radius:2px 2px 0 0;min-width:2px}.chart .ymax{position:absolute;top:.2rem;left:.3rem;font-size: .75rem;color:var(--muted)}.chart .vline{position:absolute;top:1.4rem;bottom:0;border-left:1px dashed var(--learn);opacity:.6}.chart .vlab{position:absolute;top:0;transform:translateX(.4rem);font-size: .75rem;color:var(--learn);white-space:nowrap}.xax{display:flex;justify-content:space-between;font-size: .75rem;color:var(--muted);margin:.3rem 0 0}@media(max-width:34rem){.chart .vlab{transform:translateX(-100%);margin-left:-.4rem}}
+
+    /* Rule cards: number, the rule, and its reason beside it (below it on narrow screens) */
+    .rules { list-style: none; margin: 0; padding: 0; counter-reset: r; }
+    .rules > li { counter-increment: r; display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: .8rem; padding: 1.5rem 0; border-top: 1px solid var(--border); }
+    .rules > li::before { content: counter(r, decimal-leading-zero); font-family: var(--mono); font-weight: 700; color: var(--accent); line-height: 1.5rem; padding-top: .05rem; }
+    .rules .what { grid-column: 2; min-width: 0; }
+    .rules .t { font-size: 1.15rem; line-height: 1.5rem; margin: 0 0 .45rem; text-wrap: wrap; }
+    .rules .r { margin: 0; color: var(--soft); }
+    .rules .tip { margin: .6rem 0 0; font-size: .875rem; color: var(--muted); } .rules .skill { margin: .6rem 0 0; color: var(--soft); }
+
+    /* Tables and collapsed chapters */
+    .tw { overflow-x: auto; margin: .6rem 0 1rem; }
+    table { border-collapse: collapse; width: 100%; font-size: .875rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: .4rem .6rem .4rem 0; text-align: left; vertical-align: top; }
+    thead th { color: var(--muted); font-weight: 600; }
+    tbody th { font-weight: 600; width: 11rem; padding-right: 1.2rem; }
+    .wide { min-width: 30rem; }
+    .notes li + li { margin-top: .5rem; }
+    .notes { font-size: .875rem; padding-left: 1.2rem; }
+    .fig { margin: 1rem 0 1.5rem; padding: 0; }
+    .fig h3 { margin-top: 1rem; }
+    .fig h4 { font-size: .875rem; margin: 1rem 0 .25rem; }
+    .more { margin: 3.25rem 0 0; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    /* Collapsed chapters form one list: a line above and below, one shared line between neighbours, no gaps. */
+    details:not(.terms) { margin: 1.5rem 0 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .more + details:not(.terms) { margin-top: .6rem; }
+    details:not(.terms) + details:not(.terms) { margin-top: 0; border-top: 0; }
+    details:not(.terms):has(+ .others) { border-bottom: 0; }
+    summary { cursor: pointer; font-weight: 600; font-size: 1.15rem; padding: .8rem 0; }
+    .terms { font-size:.875rem; border:1px solid var(--border); border-radius:.6rem; margin:.75rem 0 0; padding:0 1rem; } .terms summary { font-size: 1rem; padding:.6rem 0; } .tgrid { display:grid; grid-template-columns:1fr 1fr; gap:.6rem 1.5rem; margin:0 0 .9rem; } .tgrid dt { font-weight:600; } .tgrid dd { margin:0; opacity:.85; } @media(max-width:40rem){ .tgrid { grid-template-columns:1fr; } }
+    .others { margin:3rem 0 0; padding-top:0; } .others h2 { margin:0 0 .6rem; font-size: .75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); } .others ul { list-style:none; margin:0; padding:0; } .others li, .others .overview-link { display:block; margin:0; padding:.45rem 0; } .others a { font-family:var(--mono); font-weight:700; color:var(--fg); } .others a:hover, .others a:focus-visible { color:var(--accent); } .others .cs { display:block; margin-top:.15rem; color:var(--muted); font-size: .875rem; } /* every row: title line, subline below, the overview looks like a case row (Jakob, 2026-12-11) */
+    /* Touch: every link and button has a 44 px tap area; inline links grow without changing the line height. */
+    @media (pointer: coarse) {
+      .btn { min-height: 44px; }
+      .crumb a, .casenav a, .others a, footer a { display: inline-block; padding-block: .75rem; margin-block: -.75rem; }
+      .casenav a, .crumb a.cases { padding-inline: .5rem; margin-inline: -.5rem .05rem; }
+    }
+
+    /* Reader form pass 2026-12-06: fonts of the start page, shorter lines, rules list, number-first rule cards */
+    @font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "Figtree"; font-style: normal; font-weight: 300 900; font-display: swap; src: url("/fonts/figtree-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    h1, h2 { font-family: "Plus Jakarta Sans", "Figtree", system-ui, sans-serif; }
+    main > p:not(.crumb):not(.formula):not(.more):not(.dl), .rules .what, .rules .why, details > p, details > ul, details > ol { max-width: none; }
+    .glance { margin: 1.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+    .glance .gl { margin: 0 0 .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .glance .gl + ol { margin-top: 0; } .glance ol + .gl { margin-top: 1rem; }
+    .glance ol { list-style: none; margin: 0; padding: 0; counter-reset: g; column-gap: 2rem; }
+    @media (min-width: 40rem) { .glance ol { columns: 2; } }
+    .glance li { counter-increment: g; break-inside: avoid; padding: .2rem 0; line-height: 1.4; }
+    .glance li::before { content: counter(g, decimal-leading-zero); font-family: var(--mono); font-weight: 700; font-size: .875rem; color: var(--accent); margin-right: .6rem; }
+    .glance a { color: var(--fg); } .glance a:hover, .glance a:focus-visible { color: var(--accent); }
+    .rules .why { grid-column: 2; margin: .9rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--learn); font-size: .875rem; color: var(--muted); }
+    .rules .why p { margin: 0; }
+    .rules .why .lab { display: flex; align-items: baseline; gap: .5rem; width: 100%; margin: 0; padding: 0; border: 0; background: none; font: inherit; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-align: left; color: var(--learn); cursor: var(--cursor-pointer, pointer); }
+    .rules .why .lab::after { content: ""; flex: none; width: .4rem; height: .4rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.15rem) rotate(45deg); transition: transform 250ms ease; }
+    .rules .why .lab[aria-expanded="true"]::after { transform: translateY(.05rem) rotate(-135deg); }
+    .rules .why .lab[aria-expanded="true"] { margin-bottom: .2rem; }
+    .rules .why .lab:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+    .rules .why .why-body:not([hidden]) { animation: why-in 250ms ease; }
+    .rules .why.is-closing .why-body { animation: none; }
+    @keyframes why-in { from { opacity: 0; transform: translateY(-4px); } }
+    @media (prefers-reduced-motion: reduce) { .rules .why .why-body, .rules .why .lab::after { animation: none; transition: none; } }
+    .rules .why .eff { margin-top: .5rem; font-size: .8125rem; color: var(--learn); }
+    .box { margin: 2.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+    .box h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
+    .box p, .box ul { max-width: none; margin: .5rem 0 0; }
+    .box ul { padding-left: 1.2rem; } .box li + li { margin-top: .4rem; }
+    .box pre { white-space: pre-wrap; margin: .75rem 0 .25rem; font-size: .875rem; background: var(--bg); }
+    .box .fine { margin: .5rem 0 0; }
+    .changelog { margin: 3rem 0 0; font-size: .875rem; color: var(--muted); max-width: none; }
+    .changelog span + span::before { content: "·"; margin: 0 .6rem; }
+    @media (min-width: 52rem) {
+      .rules > li { grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: 1.1rem; }
+      .rules .what { grid-row: 1; }
+      .rules .why { grid-column: 2 / -1; grid-row: 2; }
+      .rules .what { grid-column: 2 / -1; }
+    }
+  </style>
+<style id="case-details">/* Details chapters (Jakob, 2026-12-11: "I can't tell headings from body text"): the chapter title is the only large line, a quiet chevron on the right replaces the triangle,
+   inside a chapter the subheadings stay in full colour while the text below them is smaller and one step softer, tables read as a calm grid. Source: tools/case-details.css, applied by tools/apply_case_details.mjs. */
+main details:not(.terms) > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; font-size: 1.1rem; transition: color .15s ease; }
+main details:not(.terms) > summary::-webkit-details-marker { display: none; }
+main details:not(.terms) > summary::after { content: ""; flex: none; width: .5rem; height: .5rem; margin-right: .35rem; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: translateY(-.15rem) rotate(45deg); transition: transform .25s ease, border-color .15s ease; }
+main details:not(.terms)[open]:not(.is-closing) > summary::after { transform: translateY(.1rem) rotate(-135deg); }
+main details:not(.terms) > summary:hover { color: var(--accent); }
+main details:not(.terms) > summary:hover::after, main details:not(.terms) > summary:focus-visible::after { border-color: var(--accent); }
+main details:not(.terms)[open] { padding-bottom: 1.75rem; }
+main details:not(.terms) > p, main details:not(.terms) > ul, main details:not(.terms) > ol, main details:not(.terms) li { font-size: .9375rem; line-height: 1.65; color: var(--soft); }
+main details:not(.terms) > summary + p { margin-top: 0; color: var(--muted); }
+main details:not(.terms) > h3, main details:not(.terms) > h4 { margin: 2.25rem 0 .45rem; font-size: 1rem; font-weight: 600; line-height: 1.4; color: var(--fg); text-wrap: balance; }
+main details:not(.terms) > h3::before, main details:not(.terms) > h4::before { content: ""; display: block; width: 1.5rem; height: 1px; margin: 0 0 1.1rem; background: var(--border-strong, var(--border)); }
+main details:not(.terms) > summary + h3, main details:not(.terms) > summary + h4 { margin-top: .25rem; }
+main details:not(.terms) > summary + h3::before, main details:not(.terms) > summary + h4::before { display: none; }
+main details:not(.terms) .tw { margin: 1rem 0 .5rem; }
+main details:not(.terms) table { font-size: .875rem; line-height: 1.55; }
+main details:not(.terms) th { padding-bottom: .55rem; font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+main details:not(.terms) td { padding-top: .65rem; padding-bottom: .65rem; color: var(--soft); }
+main details:not(.terms) td:first-child { color: var(--fg); font-weight: 500; padding-right: 1.25rem; }
+main details:not(.terms) tr:last-child td { border-bottom: 0; }
+@media (prefers-reduced-motion: reduce) { main details:not(.terms) > summary, main details:not(.terms) > summary::after { transition: none; } }
+/* the way back after a jump: one quiet round arrow right of the reading column's scrollbar, the tooltip names the place */
+.jump-back { position: fixed; bottom: 1.25rem; right: 1rem; z-index: 30; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); color: var(--muted); cursor: pointer; opacity: 0; transform: translateY(.4rem); pointer-events: none; transition: opacity .25s ease, transform .25s ease, color .15s ease, border-color .15s ease; }
+.jump-back.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.jump-back:hover, .jump-back:focus-visible { color: var(--accent); border-color: var(--accent); }
+.jump-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.jump-back svg { width: 1rem; height: 1rem; }
+.jump-back::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); right: 0; padding: .3rem .6rem; border: 1px solid var(--border-strong, var(--border)); border-radius: .5rem; background: var(--surface, var(--bg)); color: var(--fg); font: 500 .75rem/1.2 "Figtree", system-ui, sans-serif; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.jump-back:hover::after { opacity: 1; transition-delay: .5s; }
+.jump-back:focus-visible::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .jump-back, .jump-back::after { transition: none; } }
+</style>
+<!--site-nav-css:start-->
+  <style>
+ .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
+.layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 26rem))) minmax(0, 1fr); align-items: start; }
+.layout-nav > * { min-width: 0; grid-column: 2; }
+.layout-nav > main, .layout-nav > footer { max-width: none; margin-left: 0; margin-right: 0; }
+.layout-nav > footer { text-align: center; padding-left: 0; padding-right: 0; font-size: 0.875rem; }
+footer a { text-decoration: none; color: inherit; transition: color 0.15s ease; } /* grey like the footer text, never underlined, gold only on hover (Jakob, 2026-12-11) */
+footer a:hover, footer a:focus-visible { color: var(--accent); }
+.mail-copy, .mail-copy:hover, .mail-copy:focus-visible { text-decoration: none; } .mail-copy { color: inherit; cursor: pointer; transition: color 0.15s ease; } .mail-copy:hover, .mail-copy:focus-visible { color: var(--accent); } /* in the page CSS, not only in mail-copy.js: the name was gold until the script loaded and then faded to grey, which looked like a hover on every page load. Never underlined (Jakob, 2026-12-11) */
+:root { --border-strong: #423e3b; --f-names: ui-monospace, "Cascadia Mono", Consolas, monospace; --f-body: system-ui, -apple-system, "Segoe UI", sans-serif; }
+@media (max-width: 60rem) { .layout-nav { grid-template-columns: minmax(0, 1fr); } .layout-nav > * { grid-column: 1; } .layout-nav > main, .layout-nav > footer { padding-left: 0; padding-right: 0; } }
+@media (max-width: 30rem) { .shell { padding-inline: 0.75rem; } }
+html { scroll-behavior: smooth; zoom: 0.9; } /* whole site 10% smaller, text and icons alike (Jakob, 2026-12-11) */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+ /* case navigation (tools/case_nav.mjs) */
+:root { --tb-h: 3px; --sb-w: 18rem; }
+/* every jump to an anchor lands a little below the top edge, not glued to it (Jakob, 2026-12-11): wide screens scroll .tb-scroll, narrow ones the window */
+html, .tb-scroll { scroll-padding-top: 1.25rem; }
+html { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
+body > .view-toggle { display: none !important; }
+.shell { max-width: none; margin: 0; padding: 0 0.75rem 0 1rem; }
+.layout-nav { grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 2rem))); }
+.layout-nav > * { grid-column: 2; }
+.pg-prog { position: fixed; top: 0; left: 0; right: 0; height: var(--tb-h); z-index: 50; pointer-events: none; }
+.pg-prog span { display: block; height: 100%; background: var(--accent); opacity: 0.8; transform-origin: 0 50%; transform: scaleX(0); }
+.tb-ic { position: relative; display: inline-grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 0.5rem; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; transition: color 0.15s ease, background-color 0.15s ease; }
+.tb-ic:hover, .tb-ic:focus-visible { color: var(--fg); background: var(--hover); }
+.tb-ic::after { content: attr(data-tb-tip); position: absolute; top: calc(100% + 0.4rem); right: 0; white-space: nowrap; font-size: 0.75rem; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 0.4rem; padding: 0.2rem 0.5rem; opacity: 0; pointer-events: none; transition: opacity 0.15s ease; z-index: 5; }
+.tb-ic:hover::after, .tb-ic:focus-visible::after, .tb-ic.is-tip::after { opacity: 1; }
+.tb-ic.is-tip { color: var(--accent); }
+.cs-side { font-size: 1rem; line-height: 1.35; }
+.cs-side a { color: var(--muted); text-decoration: none; transition: color 0.15s ease; }
+.cs-side a:hover, .cs-side a:focus-visible { color: var(--fg); }
+.cs-side a[aria-current="page"], .cs-side a.is-on { color: var(--accent); }
+/* logo + name and the three site links are exactly the same width (Jakob, 2026-12-11): the wrapper is as wide as the wider of the two, the links spread over it, "Contact me" below spans the same width */
+.cs-top { display: grid; width: max-content; margin: 0 0 1.5rem 0.6rem; }
+.cs-who { display: flex; align-items: center; margin: 0 0 0.6rem; position: relative; }
+.cs-side a.cs-contact { position: relative; display: flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.35rem 0.6rem; border: 1px solid var(--border); border-radius: 0.5rem; font-size: 0.88rem; color: var(--muted); transition: color 0.15s ease, border-color 0.15s ease; }
+.cs-side a.cs-contact:hover, .cs-side a.cs-contact:focus-visible { color: var(--accent); border-color: var(--accent); }
+.cs-contact svg { flex: none; transform: translateY(0.5px); }
+.cs-top.is-copied a.cs-contact { color: var(--accent); border-color: var(--accent); }
+.cs-contact::after { content: attr(data-tb-tip); position: absolute; top: calc(100% + 0.4rem); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 0.75rem; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 0.4rem; padding: 0.2rem 0.5rem; opacity: 0; pointer-events: none; transition: opacity 0.15s ease; z-index: 5; }
+.cs-contact:hover::after, .cs-contact:focus-visible::after { opacity: 1; }
+.cs-mail { position: relative; margin: 0.85rem 0 0; }
+.cs-top.is-copied .cs-contact::after { opacity: 0; }
+/* after a click: the card under the button stays about 4 s, longer while the mouse or focus is on it */
+.cs-copied span { user-select: all; }
+.cs-copied span, .cs-copied a { display: block; } /* two lines: "Email copied", then "Open mail app" (Jakob, 2026-12-11) */
+.cs-copied { position: absolute; top: calc(100% + 0.4rem); left: 50%; transform: translate(-50%, -3px); white-space: nowrap; text-align: center; line-height: 1.5; font-size: 0.8rem; color: var(--soft, var(--fg)); background: #262321; border: 1px solid #3d3936; border-radius: 0.5rem; box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.5); padding: 0.3rem 0.65rem; z-index: 6; visibility: hidden; opacity: 0; transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s linear 0.15s; }
+.cs-top.is-copied .cs-copied { visibility: visible; opacity: 1; transform: translate(-50%, 0); transition-delay: 0s; }
+.cs-side .cs-copied a { color: var(--accent); }
+.cs-side .cs-copied a:hover, .cs-side .cs-copied a:focus-visible { color: var(--fg); }
+.cs-who .tb-home { display: flex; align-items: center; gap: 0.5rem; color: var(--fg); font-weight: 600; font-size: 1.05rem; letter-spacing: 0.01em; white-space: nowrap; }
+.cs-who .tb-home img { width: 1.6rem; height: 1.6rem; border-radius: 0.35rem; display: block; filter: grayscale(1); transition: filter 0.15s ease; }
+.cs-who .tb-home:hover img, .cs-who .tb-home:focus-visible img { filter: none; } /* hover shows the original logo colours (Jakob, 2026-12-11) */
+.cs-who .tb-home:hover .tb-name { color: var(--accent); }
+.cs-who .tb-name { color: var(--soft); transition: color 0.15s ease; position: relative; top: 0.04em; } /* top: the box was centred but the capitals sat 0.6 px above the logo centre (measured 2026-12-11), dimmed one step, full white read too bright (Jakob, 2026-12-11) */
+.cs-site { display: flex; justify-content: space-between; gap: 1.1rem; margin: 0; }
+.cs-site a { padding: 0.1rem 0; }
+.cs-side ol { list-style: none; margin: 0; padding: 0 0 0 1.9rem; }
+.cs-side li a { position: relative; display: block; padding: 0.32rem 0 0.32rem 0.75rem; border-left: 2px solid var(--border); }
+.cs-side li a[aria-current="page"] { border-left-color: var(--accent); }
+.cs-no { font-family: var(--f-names); font-size: 0.8rem; opacity: 0.75; }
+.cs-side li .cs-no { position: absolute; right: calc(100% + 0.55rem); top: 0.5rem; opacity: 0.5; }
+.cs-side li a[aria-current="page"] .cs-no { opacity: 0.9; }
+.cs-side .cs-h { margin: 1.3rem 0 0.4rem 0.6rem; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); opacity: 0.8; }
+.cs-side ol.cs-flat { padding-left: 0.6rem; }
+.cs-side ol.cs-flat li a { padding: 0.2rem 0 0.2rem 0.75rem; }
+.cs-side .cs-n { font-size: 0.74rem; opacity: 0.55; margin-left: 0.35rem; }
+.cs-toggle { display: none; }
+/* sidebar tooltips: one plain, neutral card for every entry with data-tip, shown on hover or keyboard focus. Simpler than the term cards, no coloured edge (Jakob, 2026-12-11: "simpler halten und neutraler") */
+.cs-tip { position: fixed; z-index: 60; left: 0; top: 0; width: max-content; max-width: 17rem; box-sizing: border-box; padding: 0.35rem 0.6rem; background: #1f1d1c; color: var(--soft, var(--fg)); border: 1px solid var(--border, #3d3936); border-radius: 0.4rem; box-shadow: 0 0.25rem 0.8rem rgba(0, 0, 0, 0.35); font-size: 0.8rem; font-weight: 400; line-height: 1.4; letter-spacing: 0; text-transform: none; text-align: left; text-wrap: wrap; pointer-events: none; visibility: hidden; opacity: 0; transition: opacity 0.15s ease, visibility 0s linear 0.15s; }
+.cs-tip.show { visibility: visible; opacity: 1; transition-delay: 0s; }
+@media print { .cs-tip { display: none; } }
+.cs-body { overflow: hidden; }
+@keyframes group-in { from { opacity: 0; transform: translateY(-4px); } }
+/* wide: the page scrolls in its own box, so its scrollbar sits left of the sidebar */
+@media not all and (max-width: 60rem) {
+  html, body { height: 100%; overflow: hidden; }
+  /* the text column sits in the middle of the browser window (Jakob, 2026-12-11), the sidebar follows the text at a fixed gap, the scrollbar sits next to the sidebar. Where the window is too narrow to centre the text, it moves left just enough to keep clear of the scrollbar. */
+  /* --vw: the window width in page pixels. html has zoom 0.9, and 100vw inside it stays the unzoomed width, so without the division the page box ran 10% too wide and its scrollbar sat on top of the sidebar links (Jakob, 2026-12-11). */
+  :root { --vw: calc(100vw / 0.9); --gap: 1.5rem; --col: min(57rem, calc(var(--vw) - var(--sb-w) - var(--gap) - 4rem)); --lft: max(0px, calc(min(calc((var(--vw) - var(--col)) / 2), calc(var(--vw) - var(--sb-w) - var(--gap) - var(--col) - 2rem)) - 1rem)); --sbl: min(calc(var(--lft) + 1rem + var(--col) + 2 * var(--gap)), calc(var(--vw) - var(--sb-w))); } /* --sbl: the sidebar follows the text at a fixed gap instead of sticking to the window edge (Jakob, 2026-12-11) */
+  .layout-nav { grid-template-columns: var(--lft) var(--col) minmax(0, 1fr); }
+  .tb-scroll { position: fixed; top: var(--tb-h); left: 0; bottom: 0; right: calc(var(--vw) - var(--sbl) + var(--gap) * 0.5); overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
+  .cs-side { position: fixed; top: var(--tb-h); left: var(--sbl); bottom: 0; width: var(--sb-w); box-sizing: border-box; overflow-y: auto; padding: 1.6rem 1rem 1.5rem 0.9rem; scrollbar-width: none; }
+  .cs-side::-webkit-scrollbar { display: none; }
+  .pg-prog { left: calc(var(--lft) + 1rem); right: calc(var(--vw) - var(--lft) - 1rem - var(--col)); } /* the reading line spans only the text column, not the empty margin left of it, the scrollbar or the sidebar (Jakob, 2026-12-11, twice) */
+}
+/* narrow: name and site links stay on top, the case list is a closed bar that glides open */
+@media (max-width: 60rem) {
+  .layout-nav { grid-template-columns: minmax(0, 1fr); }
+  .layout-nav > * { grid-column: 1; }
+  .cs-side { padding: 1rem 1rem 0; }
+  .cs-top { margin-left: 0; }
+  .cs-toggle { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 0.8rem; font: inherit; color: var(--fg); background: var(--hover); border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.6rem 0.9rem; cursor: pointer; text-align: left; }
+  .cs-toggle .cs-chev { transition: transform 0.25s ease; color: var(--muted); }
+  .cs-side.is-open .cs-toggle .cs-chev { transform: rotate(180deg); }
+  .cs-body { padding: 0.8rem 0.3rem 0; }
+  .cs-side:not(.is-open) .cs-body { display: none; }
+  .cs-side.is-open .cs-body > * { animation: group-in 0.25s ease; }
+  .layout-nav > main { padding-top: 0.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .cs-tip { transition: none; } .cs-side *, .tb-scroll { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+  </style>
+<!--site-nav-css:end-->
+<!--cb:head:start-->
+<script>window.__classic=true;document.documentElement.setAttribute("data-view","classic")</script><style id="sk">    @keyframes group-in { from { opacity: 0; transform: translateY(-4px); } }
+    .download { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.62rem 0.3rem 0.5rem; border: 1px solid transparent; border-radius: 999px; color: var(--muted); line-height: 1; text-decoration: none; transition: color 0.15s, border-color 0.15s, background-color 0.15s; }
+    .download svg { flex: none; width: 0.95rem; height: 0.95rem; }
+    .download .ext { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; }
+    .download:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .kits { margin: -0.6rem 0 0; padding: 1.445rem 0 0.605rem; border-top: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+  .kits-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0 1.1rem; }
+  .kits-head { cursor: pointer; -webkit-user-select: none; user-select: none; }
+  .kits-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+  .kits-head:hover .skill-group { color: var(--accent); }
+  .kits:not(.is-collapsed) .group-sign::before, .kits:not(.is-collapsed) .group-sign::after { transform: rotate(180deg); }
+  .kits.is-collapsed .kits-head { margin-bottom: 0; }
+  .kits.is-collapsed .kits-body { display: none; }
+  .kit-track { display: flex; flex-wrap: wrap; gap: 0.45rem 0; align-items: center; }
+  .kit-step { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.75rem 0.4rem 0.55rem; border: 1px solid var(--border-strong); border-radius: 999px; background: transparent; color: var(--fg); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: border-color 0.15s, color 0.15s, background-color 0.15s; }
+  .kit-step + .kit-step { margin-left: 1.35rem; position: relative; }
+  .kit-step + .kit-step::before { content: ""; position: absolute; left: -1.2rem; top: 50%; width: 1.05rem; height: 1px; background: var(--border-strong); }
+  .kit-icon svg { width: 1.15rem; height: 1.15rem; display: block; color: var(--accent); }
+  .kit-step:hover { border-color: var(--accent); color: var(--accent); }
+  .kit-step[aria-expanded="true"] { border-color: var(--accent); background: var(--accent-tint); color: var(--accent); }
+  @media (max-width: 40rem) { .kit-track { gap: 0.45rem; } .kit-step + .kit-step { margin-left: 0; } .kit-step + .kit-step::before { display: none; } }
+  .kit-panel { margin-top: 0.8rem; padding: 0.9rem 1rem 1rem; border: 1px solid var(--border); border-radius: 0.8rem; background: var(--hover); animation: group-in 0.25s ease; }
+  .kit-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+  .kit-intro { margin: 0 0 0.9rem; font-size: 0.95rem; color: var(--muted, #c3b296); text-wrap: wrap; }
+  .kit-when { margin: 0; flex: 1 1 18rem; font-size: 1rem; color: var(--fg); text-wrap: wrap; }
+  .kit-crews { margin: 0.35rem 0 0.7rem; font-size: 0.8rem; color: var(--muted); }
+  .kit-members { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+  .kit-member { display: inline-flex; align-items: baseline; gap: 0.5rem; padding: 0.3rem 0.65rem; border: 1px solid var(--border-strong); border-radius: 0.5rem; background: transparent; color: var(--fg); font: inherit; cursor: pointer; }
+  .kit-member:hover { border-color: var(--accent); }
+  .km-name { font-family: var(--f-names); font-size: 0.9rem; }
+  .download.pack-dl:hover, .download.pack-dl:focus-visible { color: var(--accent); border-color: var(--accent); background: var(--accent-tint); }
+  .kit-chip-flash { animation: chip-flash 1.4s ease; }
+  .kit-trail { position: fixed; left: 50%; bottom: 1.25rem; z-index: 30; display: flex; align-items: center; gap: .85rem; max-width: calc(100vw - 1.5rem); padding: .5rem .5rem .5rem 1rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface); color: var(--fg); box-shadow: var(--rest); font-size: .9rem; opacity: 0; transform: translate(-50%, .75rem); pointer-events: none; transition: opacity .35s ease, transform .35s ease; }
+  .kit-trail.is-on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .kit-trail .where { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kit-trail .where b { color: var(--fg); font-weight: 600; }
+  .kit-trail button { flex: none; display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .85rem; border: 1px solid var(--accent-soft); border-radius: 999px; background: var(--accent-tint); color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; transition: background .2s ease; }
+  .kit-trail button:hover, .kit-trail button:focus-visible { background: var(--accent-soft); color: var(--fg); outline: none; }
+  @media (prefers-reduced-motion: reduce) { .kit-trail, .skills details { transition: none; } .kit-chip-flash { animation: none; } }
+  .kit-member .crew-pill { margin: 0 0 0 0.5rem; }
+  :root .kit-track { counter-reset: kit; }
+  :root .kit-step { counter-increment: kit; gap: 0.5rem; padding: 0.25rem 0; border: 0; border-radius: 0.4rem; background: none; font-size: 0.875rem; }
+  :root .kit-icon svg { display: none; }
+  :root .kit-icon { display: inline-grid; place-items: center; flex: none; width: 1.45rem; height: 1.45rem; border: 1px solid var(--border-strong); border-radius: 50%; font-family: var(--f-names); font-size: 0.75rem; font-weight: 500; color: var(--muted); transition: color 0.15s, border-color 0.15s, background-color 0.15s; }
+  :root .kit-icon::before { content: counter(kit); }
+  :root .kit-step:hover .kit-icon { border-color: var(--accent); color: var(--accent); }
+  :root .kit-step[aria-expanded="true"] { background: none; }
+  :root .kit-step[aria-expanded="true"] .kit-icon { border-color: var(--accent); background: var(--accent); color: var(--surface); }
+  .kit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0; }
+  .kit-row .kit-track-extra { margin-left: 0.8rem; padding-left: 0.8rem; border-left: 1px solid var(--border-strong); }
+  .kit-row .kit-track-extra.is-wrapped { margin-left: 0; padding-left: 0; border-left: 0; }
+  :root .kit-track-extra .kit-icon::before { content: ""; width: 0.8rem; height: 0.8rem; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M12 3 20 7.5v9L12 21l-8-4.5v-9z'/%3E%3Cpath d='M4 7.5 12 12l8-4.5M12 12v9'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M12 3 20 7.5v9L12 21l-8-4.5v-9z'/%3E%3Cpath d='M4 7.5 12 12l8-4.5M12 12v9'/%3E%3C/svg%3E") center / contain no-repeat; } /* a cube instead of the text "3D" (Jakob, 2026-12-10) */
+/* Casebook view (Jakob, 2026-12-07: variant A). Source: tools/casebook.mjs reads this file. Applied only in the Sherlock view; the Classic view switches this style sheet off. */
+  /* ===== Mockup part 3: content 3/4, side section 1/4, no right navigation ===== */
+  :root { --frame: 83rem; }
+  .shell { max-width: 83rem; }
+  .layout-nav { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); column-gap: 1.5rem; align-items: start; }
+  .layout-nav > * { min-width: 0; }
+  .layout-nav > :not(.side) { grid-column: 1; }
+  .layout-nav > .side { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+  .layout-nav > main.page-card, .layout-nav > footer { max-width: none; margin-left: 0; margin-right: 0; }
+  @media (max-width: 60rem) {
+    .layout-nav { grid-template-columns: minmax(0, 1fr); }
+    .layout-nav > .side { grid-column: 1; grid-row: auto; margin-top: 1.5rem; }
+  }
+  .theme-toggle { display: none; }
+  .side { min-width: 0; }
+  .side .kits-head { display: none; }
+  .side .kits.is-collapsed .kits-body { display: block; }
+  .side .kit-track { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0.05rem; }
+  .side .kit-step { margin-left: 0 !important; width: 100%; justify-content: flex-start; text-align: left; font-size: inherit; color: inherit; font-family: inherit; }
+  .side .kit-step::before { display: none !important; }
+  .side .kit-panel { margin: 0.6rem 0 0.2rem; padding: 0.75rem 0.8rem 0.85rem; border-radius: 0.35rem; }
+  .side .kit-top { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; justify-content: flex-start; gap: 0.55rem; }
+  .side .kit-top > * { flex: none; min-height: 0; min-width: 0; max-width: 100%; }
+  .side .kit-when, .side .kit-crews { font-size: 0.85rem; line-height: 1.45; margin: 0; }
+  .side .kit-members { display: flex; flex-wrap: wrap; gap: 0.3rem; padding: 0; margin: 0.5rem 0 0; list-style: none; }
+  .side ul.skills { list-style: none; margin: 0; padding: 0; }
+  .side .case-link { display: block; padding: 0.45rem 0; text-decoration: none; color: inherit; }
+  .side .case-link h4 { margin: 0; font-size: 1rem; line-height: 1.25; font-weight: 400; font-family: inherit; letter-spacing: 0; color: inherit; overflow-wrap: anywhere; white-space: normal; }
+  .side .kits-body { border: 0; padding: 0; margin: 0; }
+  .side .case-no { display: block; font-size: 0.75rem; letter-spacing: 0.06em; margin-bottom: 0.1rem; }
+  .side .case-link .skill-sum { display: block; margin-top: 0.2rem; font-size: 0.82rem; line-height: 1.35; }
+  .side .pgrid { display: block; list-style: none; margin: 0; padding: 0; }
+  .side .pgrid li + li { margin-top: 0.1rem; }
+  .side .pgrid .card { display: block; background: none; border: 0; box-shadow: none; padding: 0.4rem 0; border-radius: 0; color: inherit; transform: none; }
+  .side .pgrid .card::before, .side .pgrid .card::after { display: none; }
+  .side .pgrid .desc { display: none; }
+  .side .pgrid .card-head { gap: 0.1rem; align-items: flex-start; }
+  .side .pgrid .card h2 { margin: 0; font-size: 1rem; line-height: 1.25; font-weight: 400; letter-spacing: 0; font-family: inherit; color: inherit; text-align: left; }
+  /* project address: left aligned, breaks only after a slash (the <wbr> in the markup), never inside a word */
+  .side .pgrid .card-head .link, .side .pgrid .card-head .coming { display: block; padding: 0; border: 0; background: none; font-size: 0.78rem; border-radius: 0; text-align: left; overflow-wrap: normal; word-break: normal; }
+  .side .pgrid .card-head .link::after { display: none; }
+  /* current entry */
+  .side .is-here, .side .kit-step[data-here] .kit-name { color: var(--accent); }
+  .side .kit-step[data-here] .kit-name::after { content: " \25CF"; font-size: 0.6em; vertical-align: 0.15em; }
+  .side .case-link.is-here h4::after { content: " \25CF"; font-size: 0.6em; vertical-align: 0.15em; }
+  .side .kit-member.is-here { border-color: var(--accent); color: var(--accent); }
+  /* whole site: the page card */
+  main.page-card { padding: 2.2rem 2.2rem 2.4rem; }
+  @media (max-width: 40rem) { main.page-card, .card-main { padding: 1.4rem 1.1rem; } }
+  main.page-card h1, main.page-card h2, main.page-card h3 { font-family: var(--f-display); }
+  main.page-card .crumb { font-family: var(--f-body); }
+  main.page-card code, main.page-card pre, .install-cmd { font-family: var(--f-mono); }
+  body { font-family: var(--f-body); }
+  :root:not([data-theme="light"]) {
+    --bg: #150f09; --surface: #261b11; --surface-2: #2b1f14; --fg: #eadfc8; --soft: #d9cdb4; --muted: #b3a183; --border: #3d2c1a; --border-strong: #5a4129;
+    --accent: #dcb569; --accent-soft: rgba(220, 181, 105, 0.5); --accent-tint: rgba(220, 181, 105, 0.1); --hover: rgba(255, 235, 200, 0.045);
+    --f-display: "IM Fell English SC", Georgia, serif; --f-body: "IM Fell English", Georgia, serif; --f-names: "IM Fell English", Georgia, serif; --f-mono: ui-monospace, "Cascadia Mono", Consolas, monospace; --mono: var(--f-mono);
+    --w-display: 400; --w-title: 400; --w-names: 400; --ls-display: 0.03em; --ls-title: 0.02em; --sub-style: italic; --sub-weight: 400;
+  }
+  :root:not([data-theme="light"]) body { background: radial-gradient(120% 60% at 50% -10%, rgba(255, 190, 100, 0.10), transparent 60%), radial-gradient(90% 60% at 100% 100%, rgba(0, 0, 0, 0.5), transparent 70%), #150f09; font-size: 1.06rem; }
+  header h1 { color: #e8c883; font-size: clamp(2.3rem, 7.5vw, 3.6rem); }
+  header .subtitle { color: #b9a47f; }
+  .card-main, main.page-card { background: radial-gradient(140% 40% at 50% -6%, rgba(255, 196, 110, 0.09), transparent 62%), linear-gradient(180deg, #251a10, #1d140b); border: 1px solid #4d331c; border-radius: 0.45rem;
+    box-shadow: inset 0 0 0 5px #1d140b, inset 0 0 0 6px rgba(218, 174, 70, 0.38), inset 0 0 0 9px #1d140b, inset 0 0 0 10px rgba(218, 174, 70, 0.16), 0 12px 28px -8px rgba(0, 0, 0, 0.7); }
+  .card-main { --pad: 2.2rem; }
+  main.page-card { padding: 2.6rem 2.6rem 2.6rem; }
+  .skill-group, .card.card-main h2 { color: #e0be78; }
+  main.page-card h1, main.page-card h2 { color: #e8c883; font-weight: 400; }
+  main.page-card h2 { border-bottom: 1px solid rgba(218, 174, 70, 0.25); padding-bottom: 0.2rem; }
+  .group-head, main.page-card .more-skills { border-top-color: rgba(218, 174, 70, 0.25); }
+  .install { font-family: var(--f-body); }
+  .btn, .copy-btn { border-color: #5a4129; }
+  /* side */
+  .side-a { padding: 1.5rem 1.2rem 1.4rem; border-radius: 0.45rem; color: #eadfc8; font-size: 1.02rem;
+    background: radial-gradient(140% 45% at 50% -8%, rgba(255, 196, 110, 0.13), transparent 62%), radial-gradient(90% 70% at 100% 100%, rgba(0, 0, 0, 0.35), transparent 70%), linear-gradient(180deg, #33231a, #261a10);
+    border: 1px solid #5a3a1e;
+    box-shadow: inset 0 0 0 5px #261a10, inset 0 0 0 6px rgba(218, 174, 70, 0.38), inset 0 0 0 9px #261a10, inset 0 0 0 10px rgba(218, 174, 70, 0.16), 0 12px 28px -8px rgba(0, 0, 0, 0.7); }
+  .side-a .side-sec + .side-sec { margin-top: 1rem; }
+  .side-a .side-sec + .side-sec::before { content: "\2766"; display: block; text-align: center; color: #b98f45; font-size: 1.1rem; margin-bottom: 0.7rem; }
+  .side-a .side-h { font-family: "IM Fell English SC", Georgia, serif; font-weight: 400; text-align: center; color: #dcb569; font-size: 1.3rem; letter-spacing: 0.05em; margin: 0 0 0.55rem; }
+  .side-a .kit-icon { border-color: #6b4d2c; color: #c9a466; font-family: "IM Fell English", Georgia, serif; font-size: 0.85rem; }
+  .side-a .kit-step:hover, .side-a .case-link:hover, .side-a a.card:hover h2 { color: #f0c873; }
+  .side-a .kit-step[aria-expanded="true"] { color: #f0c873; }
+  .side-a .kit-step[aria-expanded="true"] .kit-icon { background: #dcb569; border-color: #dcb569; color: #261a10; }
+  .side-a .kit-panel { background: rgba(0, 0, 0, 0.22); border-color: #4d331c; }
+  .side-a .kit-when, .side-a .kit-crews { color: #c3b296; font-style: italic; }
+  .side-a .case-no { color: #c39a55; font-family: "IM Fell English SC", Georgia, serif; font-size: 0.85rem; }
+  .side-a .skill-sum, .side-a .pgrid .link, .side-a .pgrid .coming { color: #ad9a7e; font-style: italic; font-size: 0.88rem; }
+  .side-a .kit-member { font-family: var(--f-body); }
+</style><script>if(window.__classic)document.getElementById("sk").media="not all"</script><style>
+  body { position: relative; }
+  .view-toggle { position: absolute; top: 0.9rem; right: 4rem; z-index: 20; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 1px solid transparent; border-radius: 999px; background: transparent; color: #a29d98; cursor: pointer; }
+  .view-toggle:hover, .view-toggle:focus-visible { color: #daae46; border-color: #423e3b; background: rgba(255, 255, 255, 0.045); }
+  .view-toggle:focus-visible { outline: 2px solid #daae46; outline-offset: 2px; }
+  .view-toggle svg { width: 1.15rem; height: 1.15rem; }
+  .view-toggle::after { content: attr(data-tip); position: absolute; top: calc(100% + 6px); right: 0; padding: 0.3rem 0.6rem; border: 1px solid #423e3b; border-radius: 0.5rem; background: #1c1a19; color: #f0eeec; font: 500 0.75rem/1.2 system-ui, sans-serif; letter-spacing: 0; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.15s; }
+  .view-toggle:hover::after, .view-toggle:focus-visible::after { opacity: 1; }
+  .view-toggle:hover::after { transition-delay: 0.5s; /* hover tooltips wait like native ones, keyboard focus shows at once (Jakob, 2026-12-10) */ }
+  @media (prefers-reduced-motion: reduce) { .view-toggle::after { transition: none; } }
+</style>
+<!--cb:head:end-->
+<meta name="robots" content="noindex">
+<style>.mock-banner{position:sticky;top:0;z-index:50;background:#1c1a19;border-bottom:1px solid #2e2b29;color:#a29d98;font:.8rem/1.4 system-ui,sans-serif;padding:.4rem 1rem;text-align:center}.mock-banner b{color:#7b8ec6}.mock-banner a{color:#daae46}
+/* p06-readability */
+
+.sf-box{margin:0 0 1.2rem;padding:.9rem 1.1rem 1rem;border:1px solid var(--border);border-left:3px solid var(--learn);border-radius:.6rem;background:var(--surface)}
+.sf-box .sf-h{margin:0 0 .4rem;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--learn)}
+.sf-box p{margin:0;font-size:1rem;line-height:1.5}
+.sf-box p + p{margin-top:.5rem}
+.sf-box .sf-ref{color:var(--muted);font-size:.92rem}
+.figbox .figt{font-size:1.05rem;line-height:1.35}
+.figbox .fig-note{margin:-.3rem 0 .7rem;font-size:.8rem;color:var(--muted)}
+
+/* p01-on-case-006 */
+
+.ev-row{margin:0 0 .5rem;line-height:1}
+.rules .t + .ev-row{margin-top:-.1rem}
+.ev-pill{display:inline-block;padding:.12rem .55rem;border:1px solid color-mix(in srgb,var(--learn) 60%,transparent);border-radius:999px;font-size:.6875rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;line-height:1.3;color:var(--learn);background:color-mix(in srgb,var(--learn) 10%,transparent);white-space:nowrap}
+.ev-tested{background:color-mix(in srgb,var(--learn) 22%,transparent)}
+.ev-pref{border-style:dashed}
+.ev-legend{margin:.2rem 0 .8rem}
+.ev-help{display:inline-flex;align-items:center;gap:.5rem;min-height:2rem;padding:.2rem .7rem .2rem .35rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--learn);font:inherit;font-size:.875rem;cursor:pointer}
+.ev-help:hover,.ev-help:focus-visible,.ev-help[aria-expanded="true"]{border-color:var(--learn)}
+.ev-help:focus-visible{outline:2px solid var(--learn);outline-offset:2px}
+.ev-q{display:inline-grid;place-items:center;width:1.3rem;height:1.3rem;border-radius:50%;border:1px solid var(--learn);font-size:.75rem;font-weight:700}
+.ev-pop{margin:0 0 1rem;padding:.9rem 1.1rem;border:1px solid var(--border);border-left:3px solid var(--learn);border-radius:.6rem;background:var(--surface);max-width:none}
+.ev-pop[hidden]{display:none}
+.ev-pop dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.6rem 1rem;align-items:baseline}
+.ev-pop dt{margin:0}.ev-pop dd{margin:0;color:var(--soft);font-size:.9375rem}
+@media (max-width:40rem){.ev-pop dl{grid-template-columns:minmax(0,1fr);gap:.15rem}.ev-pop dd{margin-bottom:.6rem}}
+</style>
+</head>
+<body><div class="mock-banner" role="note"><b>Mockup 10</b> Combination A: evidence labels + short finding + statement chart titles on Case #006. Not on the live site. <a href="./index.html">All mockups</a></div>
+  <!--site-nav:start--><div class="pg-prog" aria-hidden="true"><span></span></div>
+  <aside class="cs-side" aria-label="Case Files and site"><div class="cs-top"><div class="cs-who"><a class="tb-home" href="/"><img src="data:image/webp;base64,UklGRtwEAABXRUJQVlA4INAEAACQGgCdASpAAEAAPjEYiUOiIaETBTggAwS2AGKF+R5Xxn8eebK3j8CcviWLp0/E/a97s/8B7APtV9wD9IP7X1GvMB+zf7d+8V6FvQA/p/+F6wz0D/Ki/aD4Jf2q/Z/2hbm1ykvs5k0nvWcT/uesAeSz9V/2HcZ8VBxrReL+78tHzv/zP7v8A/8s/of/A7Bn7M+xH+yiuv4Q+2s/aAEcok3aKui893vHV9hSooyzUjtXfiEGmPArQ+db6LzynLVmhHoJig2jKTOeAz1OVhc6tJlMg5OuRpR0aebebWyAAAD+//40Fk0VLbjXO4HyfrUjD7dq/WrYIv5Nohxxhl1QSj9P/6+65XebfqnaTccLXPhOznVQe5M1u2RU1TCyc5eENWY4laKBcrwwDgfQxQmgkwJuvD7x1vlAsqwZge9o7Bu6GzGOm948sZSa41gF+lDHB8dbUAuURcBJHU7RUK8qmgB0VCaWOvc4PKM8loXPMRqM9C7JHSMM9+stemvlBfkQewkE8hnItzaPQUxEJp+7/hP738iv/6TMcJRoG8Ox7kQ3o/PT4ECbXA7nnm0WO1dl+3bEFf3ga/yO5fbkbAX36PP/5i6UoEV3GIxg46b/PK5jzKTiW/T/k39UEXBRPnYGJDpSlhJyUPSiRoE25TW2nBpswbG93czYgwW/4uIG8tPxmymJ9J1wgFyzJoxdjr/qLVMPe3trupD4YA178FZSH3CEya44Zk06tbZUcpoEYfkzm181AmXwM+8EGomUoXqLstDj7YzV3Tdsm54TTeXK/DyJ9nG18cv4NPfwamRh7lSioomHtBtkaUY0x7jLEeBneb7JASc59U/5G2INYbe/Zx44EPFK1rnf5aZct/HQzAggX2yRjnXWVkd27HjNlibu1iOROHowD0npwTkIBt5cH8wgSDPvaBWCuxPLKxK37HmAIzgyH8P+QkBhmdPFD1UwuoLUeUUM8WGOn+hiA1lcW8ZcGCR4CrKGM/DOPolR6w5xMjQmqsBlC959HiKb8w05V0t6QbErlJeDFCzD5+w5atz3mxW9O/SZtmbFAOjnFgzJnfwiG9bv//vWN6q6zQRjw077FH7Ql910mNpZ+NzrFLepKLdt0o0myswAuJYCajAuGMovKBdN3vrk3vG745uOGjlj1CpCZCF2pMToB6qHShzPTB4ab50sjWt+LGzfxVMCw2KOIEv2teOCgv3M6LF3EfjZ3+uyZNWQWJeW0eT4UI344FtNXpBWzlSv2yP/6mLf9pbFNWjlDyHQXQ8dt1WvO34dc30KrMdL4dfwdtkWv3V9YdpwMWmz/a5iLknEQzG+IsoSQDvkTk/1P4+QaOfStuvyPn0f7aLxCHAU6ATUVLkdLGi0/C6Lkmm7sG0JmNgVdTWvf9o5UVQi9azDjLBKOpmJ9cn1uUvU5ueid2MUhb05F2j5DEjt9P8Z/YYioVMu5oRzAO8rqX9Tz5OXb5H4m9rzZ1/DvGPmQAKTnHzTV/PS3wjfUOPEVOZpF2IvOnTQa8aIgf1qivOMJ1Pu8co5Rx+iHHS6my5CqbptA4L3pIhi8L5tjD1TnHIjxxa1y/eSpFjyEd+eMfhkXhISdWSycknE4xSDfRTR74Vxj/i1hx17LP6+xur6T7rlLG3hHJgAAA==" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a></div><nav class="cs-site" aria-label="Site"><a href="/skills/">Skills</a><a href="/case-files/" class="is-on">Cases</a><a href="/projects/">Projects</a></nav><div class="cs-mail"><a class="cs-contact" href="mailto:jak.christensen@gmail.com" data-act="mail" aria-label="Contact me: copy email address jak.christensen@gmail.com" data-tb-tip="jak.christensen@gmail.com"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span>Contact me</span></a><div class="cs-copied" role="status" aria-live="polite"><span>Email copied</span><a href="mailto:jak.christensen@gmail.com">Open mail app</a></div></div></div><button class="cs-toggle" type="button" aria-expanded="false" aria-label="All cases" title="All cases"><span><span class="cs-no">006</span>&nbsp; Pick the cheapest model</span><span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body"><ol><li><a href="/case-files/"><span class="cs-lab">Introduction</span><span class="cs-no">000</span></a></li><li><a href="/case-files/a-study-in-tokens/"><span class="cs-lab">Cut token&nbsp;usage</span><span class="cs-no">001</span></a></li><li><a href="/case-files/rules-for-faster-sessions/"><span class="cs-lab">Speed up slow&nbsp;sessions</span><span class="cs-no">002</span></a></li><li><a href="/case-files/finish-sessions-cleanly/"><span class="cs-lab">Finish sessions&nbsp;cleanly</span><span class="cs-no">003</span></a></li><li><a href="/case-files/keep-many-sessions-stable/"><span class="cs-lab">Keep parallel sessions&nbsp;stable</span><span class="cs-no">004</span></a></li><li><a href="/case-files/the-adventure-of-the-empty-context/"><span class="cs-lab">Start a fresh chat in&nbsp;time</span><span class="cs-no">005</span></a></li><li><a href="/case-files/choose-the-smaller-model-first/" aria-current="page"><span class="cs-lab">Pick the cheapest&nbsp;model</span><span class="cs-no">006</span></a></li><li><a href="/case-files/price-every-line-of-your-rules/"><span class="cs-lab">Price your rules and&nbsp;hooks</span><span class="cs-no">007</span></a></li><li><a href="/case-files/run-claude-code-and-codex-side-by-side/"><span class="cs-lab">Run three agents&nbsp;together</span><span class="cs-no">008</span></a></li><li><a href="/case-files/keep-an-agent-from-stopping-too-early/"><span class="cs-lab">Let the agent finish the&nbsp;job</span><span class="cs-no">009</span></a></li><li><a href="/case-files/write-corrections-down-once/"><span class="cs-lab">Make corrections&nbsp;stick</span><span class="cs-no">010</span></a></li></ol></div></aside>
+  <div class="tb-scroll"><div class="shell"><div class="layout-nav">
+  <!--site-nav:end-->
+  <main class="page-card">
+    <h1>2 Rules + 2 Habits to pick the right model</h1>
+    <div class="meta-row"><span class="meta-by"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · <time datetime="2026-12-11">2026-12-11</time></span><span class="meta-dot" aria-hidden="true">·</span><button class="meta-more" type="button" aria-expanded="false" aria-controls="meta-body"><span>How this was measured</span></button></div>
+    <div class="meta-body" id="meta-body" hidden><p><span class="term" data-term="my-setup">One person, Windows 10</span></p><p>Measured 5 to 11 December 2026 with Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5 in Claude Code</p><p class="meta-link"><a href="#ch-claims" data-ch>Claims checked</a></p><p class="meta-link"><a href="#ch-measured" data-ch>How the numbers were measured</a></p><p class="meta-link"><a href="#ch-sources" data-ch>Sources</a></p></div>
+    <aside class="sf-box" aria-labelledby="sf-h"><p class="sf-h" id="sf-h">Short finding</p>
+    <p>Across 320 runs on 22 real coding jobs, Opus and Sonnet with high effort solved every run, Sonnet solved 76 of 80 and Haiku 73 of 80. Sonnet with high effort cost about half of Opus per solved run or less, 0.59 dollars against 1.14 on the first 18 jobs and 1.42 against 3.21 on the four larger jobs.</p>
+    <p class="sf-ref">One belief did not hold up: the bigger model did not need fewer attempts to save tokens, because Opus wrote a median of 11,316 output tokens per run against 8,222 for Sonnet.</p></aside>
+    <p class="tldr">I use Opus for hard jobs and Sonnet for building, and I never checked whether that pays. So I ran 22 real coding jobs on four setups, 80 runs each: Sonnet High, Sonnet, Opus and Haiku. Sonnet High and Opus solved all 80 of their runs, Sonnet 76 and Haiku 73. Sonnet High also cost about half of what Opus cost, or less, per solved run: 0.59 dollars against 1.14 on the first 18 jobs, and 1.42 against 3.21 on the four larger jobs.</p>
+    <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/cheap-agents/">/cheap-agents</a></p>
+
+    <p class="lede">A <span class="term" data-term="model">model</span> that costs twice as much per <span class="term" data-term="token">token</span> is only worth it if it finishes more of my jobs or needs less work per job. I wanted to see whether either happens.</p>
+    <p>A first pilot with ten jobs and 40 runs had two weaknesses. It mixed two model generations, because the names <code>sonnet</code> and <code>opus</code> changed meaning halfway through. And 39 of the 40 runs passed, so no job could show a difference. This larger version fixes the model versions and compares four setups: Haiku, Sonnet, Sonnet with high <span class="term" data-term="effort">effort</span>, and Opus. The jobs are real changes from the history of my game project and of this website. Each has a test that decides whether the result is right, and the <span class="term" data-term="agent">agent</span> never saw it. Ten jobs ran twice per setup: five small ones (one function or one rule) and five where the brief describes a whole module or a change across several files. Eight further jobs are bugs that took me more than one try to fix, each run five times per setup, with a brief that says what goes wrong but not where. For every run I counted whether it passed, what it cost and how long it took. Opus failed none of these 18 jobs (the first 240 runs), so I added a second round: four larger jobs, five runs per setup each, 80 more runs.</p>
+    <p class="formula"><span class="label">Rule of thumb</span>Start with the smaller model and move up only when a test fails.<small>Across all 320 runs, Opus and Sonnet with high effort failed none, while Sonnet and Haiku together failed 11 of their 160. So a rerun on the larger model is rarely needed, and Sonnet with high effort did the same work as Opus for about half the price or less.</small></p>
+
+    <nav class="glance" aria-label="The agent rules and habits at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Give a helper agent the smaller model when a test decides whether it worked</a></li><li><a href="#rule-2">Rerun a job on the larger model after the smaller one failed its test</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Compare models by what a finished job costs, not by the price per token</a></li><li><a href="#habit-2">Test a model on a few of your own old jobs before you trust a before and after</a></li></ol></nav>
+
+    <figure class="figbox" id="per-job">
+      <p class="figt">A finished job cost six times as much on Opus as on Haiku in the first 18 jobs (1.14 dollars against 0.19), and the cost rose from Haiku to Sonnet to Sonnet with high effort to Opus in every group</p>
+      <p class="figs">Each bar shows the total cost of the runs divided by the runs that passed, per setup and size of job, in dollars. All bars share one scale.</p>
+      <p class="fig-note">No error bars: the page gives ranges only for differences and ratios between setups, not for each bar, so a range drawn on a bar would be invented. Those ranges are in the text below.</p>
+      <div class="pj-grp"><p class="pj-g">Jobs 1 to 5, the small jobs</p><div class="pj-row"><p class="pj-l">Haiku</p><div class="pj-t" role="img" aria-label="Jobs 1 to 5, the small jobs, Haiku: 0.10 dollars per finished job, 10 of 10 runs solved"><span style="width:2.5%"></span><b class="pj-v" style="left:2.5%">0.10</b></div></div><div class="pj-row"><p class="pj-l">Sonnet</p><div class="pj-t" role="img" aria-label="Jobs 1 to 5, the small jobs, Sonnet: 0.41 dollars per finished job, 10 of 10 runs solved"><span style="width:10.25%"></span><b class="pj-v" style="left:10.25%">0.41</b></div></div><div class="pj-row"><p class="pj-l">Sonnet, high effort</p><div class="pj-t" role="img" aria-label="Jobs 1 to 5, the small jobs, Sonnet, high effort: 0.44 dollars per finished job, 10 of 10 runs solved"><span style="width:11%"></span><b class="pj-v" style="left:11%">0.44</b></div></div><div class="pj-row"><p class="pj-l">Opus</p><div class="pj-t" role="img" aria-label="Jobs 1 to 5, the small jobs, Opus: 0.77 dollars per finished job, 10 of 10 runs solved"><span style="width:19.25%"></span><b class="pj-v" style="left:19.25%">0.77</b></div></div></div>
+      <div class="pj-grp"><p class="pj-g">Jobs 6 to 10, a module from a long brief<small>Haiku solved 8 of 10 runs, Sonnet 8 of 10</small></p><div class="pj-row"><p class="pj-l">Haiku</p><div class="pj-t" role="img" aria-label="Jobs 6 to 10, a module from a long brief, Haiku: 0.42 dollars per finished job, 8 of 10 runs solved"><span style="width:10.5%"></span><b class="pj-v" style="left:10.5%">0.42</b></div></div><div class="pj-row"><p class="pj-l">Sonnet</p><div class="pj-t" role="img" aria-label="Jobs 6 to 10, a module from a long brief, Sonnet: 0.80 dollars per finished job, 8 of 10 runs solved"><span style="width:20%"></span><b class="pj-v" style="left:20%">0.80</b></div></div><div class="pj-row"><p class="pj-l">Sonnet, high effort</p><div class="pj-t" role="img" aria-label="Jobs 6 to 10, a module from a long brief, Sonnet, high effort: 0.98 dollars per finished job, 10 of 10 runs solved"><span style="width:24.5%"></span><b class="pj-v" style="left:24.5%">0.98</b></div></div><div class="pj-row"><p class="pj-l">Opus</p><div class="pj-t" role="img" aria-label="Jobs 6 to 10, a module from a long brief, Opus: 1.61 dollars per finished job, 10 of 10 runs solved"><span style="width:40.25%"></span><b class="pj-v" style="left:40.25%">1.61</b></div></div></div>
+      <div class="pj-grp"><p class="pj-g">Jobs 11 to 18, bugs that took me more than one try<small>Haiku solved 35 of 40 runs, Sonnet 38 of 40</small></p><div class="pj-row"><p class="pj-l">Haiku</p><div class="pj-t" role="img" aria-label="Jobs 11 to 18, bugs that took me more than one try, Haiku: 0.16 dollars per finished job, 35 of 40 runs solved"><span style="width:4%"></span><b class="pj-v" style="left:4%">0.16</b></div></div><div class="pj-row"><p class="pj-l">Sonnet</p><div class="pj-t" role="img" aria-label="Jobs 11 to 18, bugs that took me more than one try, Sonnet: 0.44 dollars per finished job, 38 of 40 runs solved"><span style="width:11%"></span><b class="pj-v" style="left:11%">0.44</b></div></div><div class="pj-row"><p class="pj-l">Sonnet, high effort</p><div class="pj-t" role="img" aria-label="Jobs 11 to 18, bugs that took me more than one try, Sonnet, high effort: 0.54 dollars per finished job, 40 of 40 runs solved"><span style="width:13.5%"></span><b class="pj-v" style="left:13.5%">0.54</b></div></div><div class="pj-row"><p class="pj-l">Opus</p><div class="pj-t" role="img" aria-label="Jobs 11 to 18, bugs that took me more than one try, Opus: 1.11 dollars per finished job, 40 of 40 runs solved"><span style="width:27.75%"></span><b class="pj-v" style="left:27.75%">1.11</b></div></div></div>
+      <div class="pj-grp pj-tot"><p class="pj-g">All 18 jobs<small>Haiku solved 53 of 60 runs, Sonnet 56 of 60</small></p><div class="pj-row"><p class="pj-l">Haiku</p><div class="pj-t" role="img" aria-label="All 18 jobs, Haiku: 0.19 dollars per finished job, 53 of 60 runs solved"><span style="width:4.75%"></span><b class="pj-v" style="left:4.75%">0.19</b></div></div><div class="pj-row"><p class="pj-l">Sonnet</p><div class="pj-t" role="img" aria-label="All 18 jobs, Sonnet: 0.49 dollars per finished job, 56 of 60 runs solved"><span style="width:12.25%"></span><b class="pj-v" style="left:12.25%">0.49</b></div></div><div class="pj-row"><p class="pj-l">Sonnet, high effort</p><div class="pj-t" role="img" aria-label="All 18 jobs, Sonnet, high effort: 0.59 dollars per finished job, 60 of 60 runs solved"><span style="width:14.75%"></span><b class="pj-v" style="left:14.75%">0.59</b></div></div><div class="pj-row"><p class="pj-l">Opus</p><div class="pj-t" role="img" aria-label="All 18 jobs, Opus: 1.14 dollars per finished job, 60 of 60 runs solved"><span style="width:28.5%"></span><b class="pj-v" style="left:28.5%">1.14</b></div></div></div>
+      <div class="pj-grp"><p class="pj-g">Jobs 19 to 22, larger jobs from the second round<small>All four setups solved all 20 runs</small></p><div class="pj-row"><p class="pj-l">Haiku</p><div class="pj-t" role="img" aria-label="Jobs 19 to 22, larger jobs from the second round, Haiku: 0.63 dollars per finished job, 20 of 20 runs solved"><span style="width:15.75%"></span><b class="pj-v" style="left:15.75%">0.63</b></div></div><div class="pj-row"><p class="pj-l">Sonnet</p><div class="pj-t" role="img" aria-label="Jobs 19 to 22, larger jobs from the second round, Sonnet: 1.05 dollars per finished job, 20 of 20 runs solved"><span style="width:26.25%"></span><b class="pj-v" style="left:26.25%">1.05</b></div></div><div class="pj-row"><p class="pj-l">Sonnet, high effort</p><div class="pj-t" role="img" aria-label="Jobs 19 to 22, larger jobs from the second round, Sonnet, high effort: 1.42 dollars per finished job, 20 of 20 runs solved"><span style="width:35.5%"></span><b class="pj-v" style="left:35.5%">1.42</b></div></div><div class="pj-row"><p class="pj-l">Opus</p><div class="pj-t" role="img" aria-label="Jobs 19 to 22, larger jobs from the second round, Opus: 3.21 dollars per finished job, 20 of 20 runs solved"><span style="width:80.25%"></span><b class="pj-v" style="left:80.25%">3.21</b></div></div></div>
+      <div class="pj-grp pj-tot"><p class="pj-g">All 22 jobs<small>Haiku solved 73 of 80 runs, Sonnet 76 of 80, Opus 80 of 80</small></p><div class="pj-row"><p class="pj-l">Haiku</p><div class="pj-t" role="img" aria-label="All 22 jobs, Haiku: 0.31 dollars per finished job, 73 of 80 runs solved"><span style="width:7.75%"></span><b class="pj-v" style="left:7.75%">0.31</b></div></div><div class="pj-row"><p class="pj-l">Sonnet</p><div class="pj-t" role="img" aria-label="All 22 jobs, Sonnet: 0.63 dollars per finished job, 76 of 80 runs solved"><span style="width:15.75%"></span><b class="pj-v" style="left:15.75%">0.63</b></div></div><div class="pj-row"><p class="pj-l">Sonnet, high effort</p><div class="pj-t" role="img" aria-label="All 22 jobs, Sonnet, high effort: 0.80 dollars per finished job, 80 of 80 runs solved"><span style="width:20%"></span><b class="pj-v" style="left:20%">0.80</b></div></div><div class="pj-row"><p class="pj-l">Opus</p><div class="pj-t" role="img" aria-label="All 22 jobs, Opus: 1.66 dollars per finished job, 80 of 80 runs solved"><span style="width:41.5%"></span><b class="pj-v" style="left:41.5%">1.66</b></div></div></div>
+      <div class="pj-axis" aria-hidden="true"><span></span><div><i style="left:0">0</i><i style="left:25%">1</i><i style="left:50%">2</i><i style="left:75%">3</i><i style="left:100%">4</i></div></div>
+      <figcaption class="cap">The cost is the figure Claude Code reports for each run at <span class="term" data-term="api-list-price">API list prices</span>, failed runs included. How this was measured is at the end of the page.</figcaption>
+    </figure>
+
+    <h2>What the first 240 runs showed</h2>
+    <p>On the five small jobs all four setups solved every run, 10 of 10 each. Opus cost 0.36 dollars more per run than Sonnet (the <span class="term" data-term="confidence-interval">interval</span> of plausible values runs from plus 0.23 to plus 0.49 dollars) and Haiku 0.31 dollars less.</p>
+    <p>On the five module jobs Opus and Sonnet with high effort solved 10 of 10 runs, Sonnet and Haiku 8 of 10. All four missed runs were on the physics job (a barn frame that falls), where one of 18 hidden tests stayed red. Opus took 94 seconds longer per job than Sonnet on average (interval plus 53 to plus 142 seconds).</p>
+    <p>On the eight bug jobs Opus solved 40 of 40 runs, Sonnet with high effort 40 of 40, Sonnet 38 of 40 and Haiku 35 of 40. Haiku's five misses are all five runs of one job, the second review round of the checker tool of this website, where the agents could not run the Python tests at all (see the limits at the end). Haiku also wrote far more output per run than the others (<span class="term" data-term="median">median</span> 24,493 tokens against 8,472 for Sonnet). Sonnet missed one run each of the ground-foes bug (10 of 11 hidden tests green) and the frontmatter bug. In the frontmatter run it said it could not run Python and changed nothing.</p>
+    <div class="tw"><table class="wide">
+      <thead><tr><th>Jobs</th><th>Setup</th><th>Runs solved</th><th>Average cost of a run</th><th>Cost of a finished job</th><th>Median time of a run</th></tr></thead>
+      <tbody>
+        <tr><td>Five small jobs</td><td>Haiku</td><td>10 of 10</td><td>0.10 dollars</td><td>0.10 dollars</td><td>77 s</td></tr>
+        <tr><td>Five small jobs</td><td>Sonnet</td><td>10 of 10</td><td>0.41 dollars</td><td>0.41 dollars</td><td>39 s</td></tr>
+        <tr><td>Five small jobs</td><td>Sonnet, high effort</td><td>10 of 10</td><td>0.44 dollars</td><td>0.44 dollars</td><td>64 s</td></tr>
+        <tr><td>Five small jobs</td><td>Opus</td><td>10 of 10</td><td>0.77 dollars</td><td>0.77 dollars</td><td>67 s</td></tr>
+        <tr><td>Five module jobs</td><td>Haiku</td><td>8 of 10</td><td>0.33 dollars</td><td>0.42 dollars</td><td>354 s</td></tr>
+        <tr><td>Five module jobs</td><td>Sonnet</td><td>8 of 10</td><td>0.64 dollars</td><td>0.80 dollars</td><td>141 s</td></tr>
+        <tr><td>Five module jobs</td><td>Sonnet, high effort</td><td>10 of 10</td><td>0.98 dollars</td><td>0.98 dollars</td><td>282 s</td></tr>
+        <tr><td>Five module jobs</td><td>Opus</td><td>10 of 10</td><td>1.61 dollars</td><td>1.61 dollars</td><td>288 s</td></tr>
+        <tr><td>Eight bug jobs</td><td>Haiku</td><td>35 of 40</td><td>0.14 dollars</td><td>0.16 dollars</td><td>118 s</td></tr>
+        <tr><td>Eight bug jobs</td><td>Sonnet</td><td>38 of 40</td><td>0.42 dollars</td><td>0.44 dollars</td><td>77 s</td></tr>
+        <tr><td>Eight bug jobs</td><td>Sonnet, high effort</td><td>40 of 40</td><td>0.54 dollars</td><td>0.54 dollars</td><td>123 s</td></tr>
+        <tr><td>Eight bug jobs</td><td>Opus</td><td>40 of 40</td><td>1.11 dollars</td><td>1.11 dollars</td><td>150 s</td></tr>
+        <tr><td>All 18 jobs</td><td>Haiku</td><td>53 of 60</td><td>0.16 dollars</td><td>0.19 dollars</td><td>120 s</td></tr>
+        <tr><td>All 18 jobs</td><td>Sonnet</td><td>56 of 60</td><td>0.45 dollars</td><td>0.49 dollars</td><td>77 s</td></tr>
+        <tr><td>All 18 jobs</td><td>Sonnet, high effort</td><td>60 of 60</td><td>0.59 dollars</td><td>0.59 dollars</td><td>123 s</td></tr>
+        <tr><td>All 18 jobs</td><td>Opus</td><td>60 of 60</td><td>1.14 dollars</td><td>1.14 dollars</td><td>149 s</td></tr>
+      </tbody>
+    </table></div>
+    <p>Over all 18 jobs, with each job counted once, Opus cost 0.68 dollars more per run than Sonnet (interval plus 0.54 to plus 0.84 dollars) and solved 7.8 percentage points more of its runs (interval plus 0.0 to plus 21.1 percentage points). Sonnet with high effort cost 0.16 dollars more per run than Sonnet (interval plus 0.09 to plus 0.24 dollars) and solved 7.8 percentage points more of its runs (interval plus 0.0 to plus 20.0 percentage points). Haiku cost 0.29 dollars less per run than Sonnet (interval 0.27 to 0.33 less) and solved 3.3 percentage points fewer of its runs (interval minus 15.6 to plus 4.4 percentage points), so the true gap runs from a loss of 15.6 percentage points to a gain of 4.4 for Haiku. The solved-run intervals of Opus and Sonnet with high effort start at zero, so I cannot rule out that there is no difference. The cost differences are clear.</p>
+    <p>Per finished job Opus cost 2.3 times as much as Sonnet (interval 2.0 to 2.7), Sonnet with high effort 1.2 times (interval 1.1 to 1.4) and Haiku 0.38 times as much (interval 0.27 to 0.50). Opus was slower too: 49 seconds longer per job than Sonnet (interval plus 21 to plus 78 seconds). Haiku was 86 seconds slower per job than Sonnet (interval plus 46 to plus 127 seconds), because it needed more requests and more output.</p>
+    <h3>Where the runs failed</h3>
+    <p>Opus failed no run in the first 240. The 11 misses of the three smaller setups sit on four jobs: the physics job (job 10) cost both Haiku runs and both Sonnet runs, the checker review round (job 17) all five Haiku runs, and the ground foes (job 12) and the frontmatter colon (job 18) one Sonnet run each. Five of Haiku's seven misses are the checker review round, where the Python tests could not be run, so they say more about my test setup than about Haiku. Without that job Haiku solved 53 of 55 runs, and both misses are the physics job. High effort and Opus solved all four physics runs, but that is the only job where high effort made a difference, which is too thin to call it better than Sonnet in general. Round 2 below adds no failed run.</p>
+    <p>That Opus never failed in the first round also limits what the study can show. When a model already solves everything, its share of solved runs cannot rise, so these jobs cannot tell what the extra price of Opus buys on harder ones. The eight bug jobs were picked for their Opus cost in trial runs, not because any model failed them, so they are bigger jobs rather than harder ones. What the numbers support is that Sonnet solves jobs like these almost as often for less than half the price, not that Opus is never needed.</p>
+    <h3>How readable the passing changes were</h3>
+    <p>A passing test does not say whether the change is one a colleague would want to keep, so I had the passing changes read blind. Two readers scored 49 changes from 13 jobs (one per setup and job) from 1 to 5 on three counts: readability, how well the size of the change fits the task, and maintainability. The model names were removed and the order was shuffled for each job. The mean scores were Haiku 3.50 (interval 3.06 to 3.91), Sonnet 3.39 (interval 3.03 to 3.75), Sonnet, high effort 3.86 (interval 3.58 to 4.13), Opus 3.64 (interval 3.31 to 3.91). The intervals overlap, so no setup wrote changes that were clearly easier to keep. The changes also differ in size, averaging 180 changed lines for Haiku, 127 for Sonnet, 219 for Sonnet with high effort and 209 for Opus.</p>
+    <p>Treat this as weak evidence: both readers are Sonnet, and their rankings of the changes agreed only moderately (rank correlation from -0.5 to 1.0 on single jobs, where 1.0 means the same order and -1.0 the opposite order). The limits of the rating are listed at the end of the page.</p>
+    <h2>Round 2: four larger jobs, 80 more runs</h2>
+    <p>In the first round Opus failed no job, so the study could not show what its price buys. For the second round I ran Opus twice on each of eight further candidates from my game project (16 runs, 41.98 dollars, not counted below). Of the 16 runs, 14 passed the hidden tests. One candidate failed both runs only because its hidden test demanded a hit rate that the brief does not state, so I dropped it as unfair. From the other seven I took the four where Opus cost most per run. Their briefs name the folder and say what looks wrong or what I want, not which files to change. Each of the four jobs ran five times per setup, 80 runs for 125.96 dollars, checked by hidden tests as before.</p>
+    <p>All four setups solved all 20 of their runs, so no run of round 2 failed. The Haiku and Opus runs of job 19 (the fourth robot) are replacements. The first runs of both setups ended without a cost figure (Haiku crashed with exit code 3221226505, Opus ended with exit code 1 and no result report). The second runs failed because the dependencies of my test project were broken on my machine, so the agents could not start the tests (the Opus run tried to install them 18 times). I set all four runs aside and ran the two setups a third time with working dependencies. A finished job cost 0.63 dollars on Haiku, 1.05 on Sonnet, 1.42 on Sonnet with high effort and 3.21 on Opus, so a finished job on Sonnet with high effort cost 44 % of what it cost on Opus, against 52 % in the first round.</p>
+    <div class="tw"><table class="wide">
+      <thead><tr><th>Setup</th><th>Runs solved</th><th>Average cost of a run</th><th>Cost of a finished job</th><th>Median time of a run</th></tr></thead>
+      <tbody>
+        <tr><td>Haiku</td><td>20 of 20</td><td>0.63 dollars</td><td>0.63 dollars</td><td>405 s</td></tr>
+        <tr><td>Sonnet</td><td>20 of 20</td><td>1.05 dollars</td><td>1.05 dollars</td><td>203 s</td></tr>
+        <tr><td>Sonnet, high effort</td><td>20 of 20</td><td>1.42 dollars</td><td>1.42 dollars</td><td>296 s</td></tr>
+        <tr><td>Opus</td><td>20 of 20</td><td>3.21 dollars</td><td>3.21 dollars</td><td>417 s</td></tr>
+      </tbody>
+    </table></div>
+    <p>Taken together, the 22 jobs and 320 runs give Haiku 73 of 80 runs at 0.31 dollars per finished job, Sonnet 76 of 80 at 0.63, Sonnet with high effort 80 of 80 at 0.80 and Opus 80 of 80 at 1.66. Even on jobs picked for their Opus cost, with plain briefs, the three smaller setups solved all 60 of their round-2 runs and Opus all 20. That still cannot show what Opus buys on harder jobs, because the smaller setups failed no more often than Opus did. The table under How the numbers were measured lists the cost per job of every setup.</p>
+    <h2>When starting small stops paying</h2>
+    <p>Starting on Sonnet and rerunning on Opus only after a failed test stays cheaper than using Opus for everything until Sonnet fails more than about 42 % of runs. In my first 240 runs it failed 7 % (4 of 60). Haiku has even more room: starting on Haiku and rerunning on Sonnet after a failed test stays cheaper than Sonnet for everything until Haiku fails more than about 66 % of runs, and it failed 12 % (7 of 60). In round 2 the thresholds were higher because Opus cost more on those jobs: about 67 % for Sonnet first, 56 % for Sonnet with high effort first and 81 % for Haiku first with Opus after a failed test, against measured failure shares of 0 % for all three setups in round 2.</p>
+    <figure class="figbox" id="breakeven">
+      <p class="figt">In all five setups the smaller model failed 0 to 12 % of its runs, far below the 42 to 81 % at which the bigger model would have been cheaper</p>
+      <div class="th-row"><p class="th-name">Round 1: Haiku first, Sonnet after a failed test</p>
+      <div class="th-track" style="--be:66%" role="img" aria-label="Haiku first, Sonnet after a failed test: the smaller model failed 12 % of its runs, the bigger model is cheaper above about 66 %"><span class="th-run" style="width:12%"></span><span class="th-be"></span></div>
+      <p class="th-lab"><span>my runs: <b class="be-n">12 %</b> (7 of 60)</span><span>break-even: <b class="be-n">66 %</b></span></p></div>
+      <div class="th-row"><p class="th-name">Round 1: Sonnet first, Opus after a failed test</p>
+      <div class="th-track" style="--be:42%" role="img" aria-label="Sonnet first, Opus after a failed test: the smaller model failed 7 % of its runs, the bigger model is cheaper above about 42 %"><span class="th-run" style="width:7%"></span><span class="th-be"></span></div>
+      <p class="th-lab"><span>my runs: <b class="be-n">7 %</b> (4 of 60)</span><span>break-even: <b class="be-n">42 %</b></span></p></div>
+      <div class="th-row"><p class="th-name">Round 2: Sonnet first, Opus after a failed test</p>
+      <div class="th-track" style="--be:67%" role="img" aria-label="Round 2: Sonnet first, Opus after a failed test: the smaller model failed 0 % of its runs, the bigger model is cheaper above about 67 %"><span class="th-run" style="width:0%"></span><span class="th-be"></span></div>
+      <p class="th-lab"><span>my runs: <b class="be-n">0 %</b> (0 of 20)</span><span>break-even: <b class="be-n">67 %</b></span></p></div>
+      <div class="th-row"><p class="th-name">Round 2: Sonnet with high effort first, Opus after a failed test</p>
+      <div class="th-track" style="--be:56%" role="img" aria-label="Round 2: Sonnet with high effort first, Opus after a failed test: the smaller model failed 0 % of its runs, the bigger model is cheaper above about 56 %"><span class="th-run" style="width:0%"></span><span class="th-be"></span></div>
+      <p class="th-lab"><span>my runs: <b class="be-n">0 %</b> (0 of 20)</span><span>break-even: <b class="be-n">56 %</b></span></p></div>
+      <div class="th-row"><p class="th-name">Round 2: Haiku first, Opus after a failed test</p>
+      <div class="th-track" style="--be:81%" role="img" aria-label="Round 2: Haiku first, Opus after a failed test: the smaller model failed 0 % of its runs, the bigger model is cheaper above about 81 %"><span class="th-run" style="width:0%"></span><span class="th-be"></span></div>
+      <p class="th-lab"><span>my runs: <b class="be-n">0 %</b> (0 of 20)</span><span>break-even: <b class="be-n">81 %</b></span></p></div>
+      <figcaption class="cap">Each bar is the share of runs in which the smaller model failed its hidden test. The dashed line marks the share at which rerunning on the bigger model costs as much as using the bigger model for everything, and to the right of it the bigger model is cheaper. The calculation counts dollars only, not waiting time, and assumes that every rerun solves the job. The formulas are under How the numbers were measured.</figcaption>
+    </figure>
+
+    <p>The same calculation for a ladder with three steps shows how far the idea goes. Opus for everything costs 1.14 dollars per finished job, Sonnet first and Opus after a failed test 0.56, and Haiku first, then Sonnet, then Opus 0.27 dollars. That is 0.16 for the average Haiku run, plus 7 in 60 (the share of Haiku runs that failed) times 0.44 for the Sonnet run after it, plus 2 in 60 (the share of runs that Sonnet failed as well) times 1.64 for the Opus rerun after that. The ladder assumes that every rerun solves the job and counts no waiting time, and Haiku's runs were slower, so I treat it as an upper limit on the saving, not a promise.</p>
+    <h2>How I use the two models today</h2>
+    <p>Between 7 October and 11 December Opus accounted for 56 % of the usage of my main sessions and Sonnet for 27 %, counted at API list prices. By number of <span class="term" data-term="session">sessions</span> the picture is different: of my 3,290 main sessions 1,076 ran mostly on Opus (33 %), 1,874 on Sonnet (57 %), 293 on Haiku (9 %) and 47 on Fable (1 %), counted by the model that gave most of the answers. Of my 1,349 helper agent sessions 250 ran on Opus (19 %), 805 on Sonnet (60 %), 286 on Haiku (21 %) and 8 on Fable (1 %). 21 % of the requests of my <span class="term" data-term="helper-agent">helper agents</span> ran on Opus (interval 12 to 30 %). One Opus helper request cost 2.6 times as much as a Sonnet helper request (interval 2.4 to 3.0 times), which fits twice the price per token plus more tokens per request. My real sessions mix too many kinds of work to tell from them which model was worth it, so I ran the controlled jobs.</p>
+
+    <h2>Rules for your agent<span class="h2-note">Paste into CLAUDE.md or AGENTS.md.</span></h2>
+    <p class="ev-legend"><button type="button" class="ev-help" id="ev-help" aria-expanded="false" aria-controls="ev-pop"><span class="ev-q" aria-hidden="true">?</span> What do these labels mean?</button></p>
+    <div class="ev-pop" id="ev-pop" role="region" aria-label="What the evidence labels mean" hidden>
+      <dl>
+        <dt><span class="ev-pill ev-tested">Tested</span></dt><dd>I ran a controlled test that covers this rule, and the result is on this page.</dd>
+        <dt><span class="ev-pill ev-observed">Observed</span></dt><dd>I saw it in my own session logs, but no controlled test shows that the rule caused it.</dd>
+        <dt><span class="ev-pill ev-design">By design</span></dt><dd>It follows from how the tool or the price list works, as the documentation describes, and I did not measure it myself.</dd>
+        <dt><span class="ev-pill ev-pref">My preference</span></dt><dd>It is how I like to work, and I have no data that it pays off for you.</dd>
+      </dl>
+    </div>
+    <p class="h2sub">Paste the rules into the file your agent reads at the start of every session: <span class="term" data-term="rules-file">CLAUDE.md</span> for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. You can also download them.</p>
+    <p class="dl">
+      <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
+      <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
+    </p>
+    <ol class="rules" id="orders">
+      <li id="rule-1">
+        <div class="what">
+          <h3 class="t">Give a helper agent the smaller model when a test decides whether it worked</h3>
+ <p class="ev-row"><span class="ev-pill ev-tested">Tested</span></p>
+          <p class="r">When you hand a job to a helper agent and the job has a clear brief and a test or check that says whether it worked, start the helper on the smaller model. In Claude Code, the <code>model</code> field in a subagent's definition sets its model, and the <code>effort</code> field its effort level.</p>
+        </div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>In my first 240 runs a finished job cost 2.3 times as much with Opus as with Sonnet (interval 2.0 to 2.7), and 3.1 times as much in the 80 runs of round 2.</p><p>On the five small jobs every model solved every run, so there Opus cost only 0.36 dollars more per run than Sonnet. Haiku was cheapest at 0.19 dollars per finished job in the first round and 0.63 in the second, but it failed all five runs of one job whose Python tests could not be run. Without that job it solved 53 of 55 runs in the first round and 20 of 20 in the second. I still use Haiku only where a failed test costs little.</p><p>Each job came from my own projects and had a test, so the rule fits jobs like these, not open questions where no test decides whether the result is right.</p><p class="eff"><b>Effect measured:</b> on the same jobs, briefs and hidden tests, only the model changed. Sonnet solved 76 of 80 runs at 0.63 dollars per finished job, Sonnet with high effort 80 of 80 at 0.80 and Opus 80 of 80 at 1.66.</p></div></div>
+      </li>
+      <li id="rule-2">
+        <div class="what">
+          <h3 class="t">Rerun a job on the larger model after the smaller one failed its test</h3>
+ <p class="ev-row"><span class="ev-pill ev-tested">Tested</span></p>
+          <p class="r">If the test still fails after the smaller model's attempt, start a new run of the same job on the larger model and tell it what the test showed. Do not switch models in the middle of a run.</p>
+        </div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>In the first round, 4 of the 60 Sonnet runs failed: three missed a single hidden test, and in one, Sonnet could not run Python. In round 2 Sonnet failed none of 20.</p><p>Starting every job on Sonnet and rerunning only the failures on Opus would have cost about 0.56 dollars per finished job instead of 1.14 (0.45 for the average Sonnet run, plus 4 in 60 for the share of Sonnet runs that failed, times 1.64 for the price of a rerun). I ran all four reruns on Opus, each with the failed tests' output in the brief and without the earlier code. All four passed their hidden tests, at 1.81, 3.00, 0.99 and 0.75 dollars.</p><p>Start a new run instead of switching in the middle, because in my real sessions the first request after a model switch wrote 71 % of the context to the <span class="term" data-term="cache">cache</span> again, against 1.5 % for other requests (see <a href="/case-files/a-study-in-tokens/">Case #001</a>).</p><p class="eff">The saving is calculated from the first 60 Sonnet runs, but the price of the reruns is measured, because I ran all four.</p></div></div>
+      </li>
+    </ol>
+
+    <section class="box" id="rule-cost">
+      <h2>What these rules cost</h2>
+      <p>Every line in a rules file is read on every request. The two rules above come to 496 characters as downloaded, about 124 tokens.</p>
+    </section>
+
+    <h2>Habits for you<span class="h2-note">An agent cannot do these.</span></h2>
+    <ol class="rules" id="habits">
+      <li id="habit-1">
+        <div class="what">
+          <h3 class="t">Compare models by what a finished job costs, not by the price per token</h3>
+ <p class="ev-row"><span class="ev-pill ev-observed">Observed</span></p>
+          <p class="r">Before you change a default model, count what a finished job cost with each model, including the runs that failed.</p>
+        </div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>By the price list Opus 5.5 costs twice as much per token as Sonnet 5.5. In my runs a finished job cost 2.3 times as much on Opus, and per job an Opus run cost between 1.2 and 4.0 times a Sonnet run. On the four larger jobs of round 2 it was 3.1 times as much (3.21 against 1.05 dollars).</p><p>Opus also sent more requests (median 17 per run against 11 for Sonnet), so the token price explains only part of the difference.</p><p>Effort is a second dial. Claude Code offers five levels from low to max, and Sonnet 5.5 runs on medium unless you set another. On high effort Sonnet solved all 60 runs of the first round at 1.2 times its usual cost per finished job, and all 20 of the second at 1.36 times. That came to about half of what Opus cost in the first round and less than half in the second.</p></div></div>
+      </li>
+      <li id="habit-2">
+        <div class="what">
+          <h3 class="t">Test a model on a few of your own old jobs before you trust a before and after</h3>
+ <p class="ev-row"><span class="ev-pill ev-pref">My preference</span></p>
+          <p class="r">To learn whether a model is worth its price for you, run a few finished jobs of your own on both models with the test hidden. Do not compare your sessions from before and after a change.</p>
+        </div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>Since 26 November a helper agent needs my permission to run on Opus. In my real sessions the share of helper requests that ran on Opus then fell from 20 % to 6 %, but the interval (minus 23 to plus 10 percentage points) includes zero, so I cannot say the rule did anything.</p><p>The 320 controlled runs (266.94 dollars at list price) showed the cost difference clearly (plus 0.54 to plus 0.84 dollars per run for Opus over the first 240 runs) and the difference in solved runs only faintly (0 to 21 percentage points more for Opus over the first 240 runs, and 80 of 80 against 76 of 80 for Sonnet over all 320).</p><p class="eff"><b>Effect measured:</b> the before and after of my real sessions could not tell the models apart, while the 320 controlled runs could for cost and only just for solved runs.</p></div></div>
+      </li>
+    </ol>
+
+    <p class="more">Details</p>
+
+    <details id="ch-claims">
+      <summary>Claims checked</summary>
+    <p>I checked four statements about the bigger model, which I had read or heard, against the price list and my runs.</p>
+    <div class="tw"><table class="wide">
+      <thead><tr><th>Claim</th><th>Measured</th></tr></thead>
+      <tbody>
+        <tr><td>"Opus is always better for code."</td><td>Not what I found on these jobs. Opus solved 60 of 60 runs against 56 of 60 for Sonnet, and Sonnet solved every run on 15 of the 18 jobs. The interval of the difference in solved runs (plus 0.0 to plus 21.1 percentage points) starts at zero, so with 60 runs per setup I cannot call it a settled difference. In round 2 Opus and Sonnet both solved 20 of 20 runs.</td></tr>
+        <tr><td>"The bigger model saves tokens because it needs fewer attempts."</td><td>Not in my runs. Opus wrote more output per run than Sonnet (median 11,316 against 8,222 tokens) and sent more requests (median 17 against 11). In round 2 it was the same: Opus wrote a median of about 29,500 output tokens per run against 18,600 for Sonnet and sent a median of 34.5 requests against 22.5.</td></tr>
+        <tr><td>"Opus costs five times as much as Sonnet."</td><td>Out of date for the current pair. The price list shows twice as much for Opus 5.5 (4 against 2 dollars per million input tokens, 20 against 10 for output), and in my runs a finished job cost 2.3 times as much. Older generations had other ratios.</td></tr>
+        <tr><td>"Opus uses up the weekly limit about five times as fast."</td><td>I found no source for it. Anthropic's help page for the Pro and Max plans names no such factor, and I did not measure how much of my limit the runs used. The study did run into the weekly limit of its account on 8 December.</td></tr>
+      </tbody>
+    </table></div>
+    </details>
+
+    <details id="ch-measured">
+      <summary>How the numbers were measured</summary>
+
+      <h3>Summary</h3>
+      <ul>
+        <li>I ran 22 jobs on four setups: 80 runs on ten jobs from my game project (two per setup and job), 160 runs on eight bug jobs (five per setup and job) and 80 runs on four larger jobs from the game project (round 2, five per setup and job). I checked every run against hidden tests taken from my original change. The runs cost 266.94 dollars at list price, 140.98 for the first 240 and 125.96 for round 2.</li>
+        <li>Unless a rule says Effect measured, its numbers show the problem, not whether the rule fixed it.</li>
+        <li>The rerun of every failed Sonnet run on Opus, which the weekly limit of the account had stopped after 1 of 4 on 8 December, is done now: all four passed.</li>
+      </ul>
+
+      <h3>Measurements</h3>
+      <p>The worm, the sling, the ram, the lit oven, swarms and districts in jobs 4, 5, 13, 14 and 16 are things in my own game.</p>
+      <div class="tw"><table class="wide">
+        <thead><tr><th>Job</th><th>What it asks</th><th>Haiku (solved, cost per run)</th><th>Sonnet (solved, cost per run)</th><th>Sonnet, high effort (solved, cost per run)</th><th>Opus (solved, cost per run)</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>new small function</td><td>2 of 2, 0.02 dollars</td><td>2 of 2, 0.29 dollars</td><td>2 of 2, 0.28 dollars</td><td>2 of 2, 0.55 dollars</td></tr>
+          <tr><td>2</td><td>fix a support check</td><td>2 of 2, 0.33 dollars</td><td>2 of 2, 0.71 dollars</td><td>2 of 2, 0.73 dollars</td><td>2 of 2, 0.85 dollars</td></tr>
+          <tr><td>3</td><td>move a helper into the game code</td><td>2 of 2, 0.02 dollars</td><td>2 of 2, 0.27 dollars</td><td>2 of 2, 0.28 dollars</td><td>2 of 2, 0.64 dollars</td></tr>
+          <tr><td>4</td><td>rule change for the worm</td><td>2 of 2, 0.07 dollars</td><td>2 of 2, 0.36 dollars</td><td>2 of 2, 0.43 dollars</td><td>2 of 2, 0.94 dollars</td></tr>
+          <tr><td>5</td><td>extend a rule for the sling</td><td>2 of 2, 0.06 dollars</td><td>2 of 2, 0.39 dollars</td><td>2 of 2, 0.46 dollars</td><td>2 of 2, 0.84 dollars</td></tr>
+          <tr><td>6</td><td>new module: a run as a state machine</td><td>2 of 2, 0.02 dollars</td><td>2 of 2, 0.32 dollars</td><td>2 of 2, 0.41 dollars</td><td>2 of 2, 0.75 dollars</td></tr>
+          <tr><td>7</td><td>new module: a run log</td><td>2 of 2, 0.20 dollars</td><td>2 of 2, 0.43 dollars</td><td>2 of 2, 0.72 dollars</td><td>2 of 2, 1.19 dollars</td></tr>
+          <tr><td>8</td><td>new module: a player script</td><td>2 of 2, 0.42 dollars</td><td>2 of 2, 0.64 dollars</td><td>2 of 2, 1.35 dollars</td><td>2 of 2, 1.95 dollars</td></tr>
+          <tr><td>9</td><td>rules: residents with hit points</td><td>2 of 2, 0.39 dollars</td><td>2 of 2, 0.89 dollars</td><td>2 of 2, 1.16 dollars</td><td>2 of 2, 2.09 dollars</td></tr>
+          <tr><td>10</td><td>physics: a barn frame that falls</td><td>0 of 2, 0.63 dollars</td><td>0 of 2, 0.91 dollars</td><td>2 of 2, 1.26 dollars</td><td>2 of 2, 2.08 dollars</td></tr>
+          <tr><td>11</td><td>bug: a planned move ends on the wrong spot</td><td>5 of 5, 0.22 dollars</td><td>5 of 5, 0.50 dollars</td><td>5 of 5, 0.70 dollars</td><td>5 of 5, 1.20 dollars</td></tr>
+          <tr><td>12</td><td>bug: ground foes stand still</td><td>5 of 5, 0.28 dollars</td><td>4 of 5, 0.60 dollars</td><td>5 of 5, 0.68 dollars</td><td>5 of 5, 1.21 dollars</td></tr>
+          <tr><td>13</td><td>bug: the ram is always mounted when driving</td><td>5 of 5, 0.17 dollars</td><td>5 of 5, 0.52 dollars</td><td>5 of 5, 0.73 dollars</td><td>5 of 5, 1.58 dollars</td></tr>
+          <tr><td>14</td><td>bug: a lit oven draws every swarm</td><td>5 of 5, 0.03 dollars</td><td>5 of 5, 0.35 dollars</td><td>5 of 5, 0.37 dollars</td><td>5 of 5, 0.82 dollars</td></tr>
+          <tr><td>15</td><td>bug: shots to the right of a foe land too early</td><td>5 of 5, 0.29 dollars</td><td>5 of 5, 0.50 dollars</td><td>5 of 5, 0.58 dollars</td><td>5 of 5, 1.26 dollars</td></tr>
+          <tr><td>16</td><td>bug: the menu showcase shows too many districts</td><td>5 of 5, 0.03 dollars</td><td>5 of 5, 0.28 dollars</td><td>5 of 5, 0.33 dollars</td><td>5 of 5, 0.69 dollars</td></tr>
+          <tr><td>17</td><td>checker tool: second review round of fixes</td><td>0 of 5, 0.03 dollars</td><td>5 of 5, 0.25 dollars</td><td>5 of 5, 0.33 dollars</td><td>5 of 5, 0.80 dollars</td></tr>
+          <tr><td>18</td><td>checker tool: unquoted colon in frontmatter</td><td>5 of 5, 0.07 dollars</td><td>4 of 5, 0.34 dollars</td><td>5 of 5, 0.58 dollars</td><td>5 of 5, 1.35 dollars</td></tr>
+          <tr><td>19</td><td>a fourth robot threaded through 21 files</td><td>5 of 5, 0.90 dollars</td><td>5 of 5, 1.60 dollars</td><td>5 of 5, 2.20 dollars</td><td>5 of 5, 5.33 dollars</td></tr>
+          <tr><td>20</td><td>a second skill with turn timing rules</td><td>5 of 5, 0.42 dollars</td><td>5 of 5, 0.79 dollars</td><td>5 of 5, 1.17 dollars</td><td>5 of 5, 2.45 dollars</td></tr>
+          <tr><td>21</td><td>bug: sprites leave the picture and late shots are lost</td><td>5 of 5, 0.74 dollars</td><td>5 of 5, 1.03 dollars</td><td>5 of 5, 1.26 dollars</td><td>5 of 5, 2.88 dollars</td></tr>
+          <tr><td>22</td><td>rules: a lamp that stays out and shared rooms</td><td>5 of 5, 0.44 dollars</td><td>5 of 5, 0.76 dollars</td><td>5 of 5, 1.05 dollars</td><td>5 of 5, 2.16 dollars</td></tr>
+        </tbody>
+      </table></div>
+      <p>The cost figures are the average cost of the runs of a setup on a job.</p>
+
+      <h3>Method and limitations</h3>
+      <ul>
+        <li>Each run started in a fresh folder with the code as it was just before my original change, without the docs, art and Markdown files. Where a job needed images or sounds that the export leaves out, I added empty placeholder files so that the tests could load. One <span class="term" data-term="headless-run">headless run</span> of Claude Code (<code>claude -p</code>) got the brief and could read, edit and write files, search, run the test runner and the type checker, and look at the <span class="term" data-term="git">git</span> status and <span class="term" data-term="diff">diff</span>. It had no web access. My own settings, <span class="term" data-term="hook">hooks</span> and global rules file were switched off, and the hooks of the project were removed, so these runs show the models without my setup.</li>
+        <li>Every run of the first ten jobs, the six game-project bug jobs (11 to 16) and the four jobs of round 2 from my game project started with a rules file of project text that had nothing to do with the job, so that the start was about the size of my real sessions (median 75k tokens at the first request over all runs of the first round and of round 2). The two jobs from this website kept the rules file of the website <span class="term" data-term="repository">repository</span>.</li>
+        <li>A run counts as solved when all hidden tests of my original change pass (between 2 and 117 tests per job). The agent never saw them and wrote its own tests. I checked every job before the runs: the hidden test is red on the code before my change and green on the code after it.</li>
+        <li>The two website jobs run Python tests, and Python commands were not on the list of commands the agent could run, because the list was written for the game project. Every setup was equally affected, but only Haiku (all five runs of job 17) and one Sonnet run on job 18 failed because of it. I counted those runs as failures and did not filter them out afterwards.</li>
+        <li>The cost is the figure Claude Code reports for each run at API list prices, not what my subscription charges, and I did not measure how much of my weekly limit the runs used. The time includes waiting for the API and for the other runs, because three runs were active at once. I did not record the load of the machine.</li>
+        <li>The bug jobs had a limit of 80 turns and 60 minutes. The budget caps per run were 4 dollars for Haiku and Sonnet, 6 for Sonnet with high effort and 8 for Opus on the first ten jobs, and 6, 8, 10 and 12 dollars in the same order on the bug jobs and in round 2, which had the same limit of 80 turns and 60 minutes. In the first 240 runs 0 counted runs ended without a normal finish and the most expensive run cost 2.12 dollars. In round 2 no counted run ended without a normal finish and the most expensive run cost 6.10 dollars.</li>
+        <li>I fixed the model versions per run (Claude Haiku 5.5, Sonnet 5.5, Opus 5.5) and read the version Claude Code reported. Claude Code also sends small side requests to Haiku in every run, so Haiku appears as a second model in the report of the other setups. The set effort was high only for the setup called high effort, every other run used the default of its model.</li>
+        <li>I wrote the briefs from my original changes. The module jobs (6 to 9) are a brief that nearly sketches the code, so they test how well a model follows a long description more than how it solves an open problem. All jobs are changes that my own sessions had already solved, with Claude as co-author in the <span class="term" data-term="commit">commit</span> lines, which could favour Claude models.</li>
+        <li>To find jobs that can make Opus fail, I first ran two Opus runs on each of 15 candidate bugs. Opus solved 30 of 30, so no job showed the mixed result I had planned to select by. I took the eight candidates with the highest Opus cost in those trial runs instead (cost as a stand-in for hard), which means the bug jobs are selected for effort and not for failure. The trial runs cost 27.00 dollars and are not part of any number above.</li>
+        <li>Runs that failed for a reason outside the model do not count. Two runs of the first ten jobs stopped on a session limit and ran again, three runs of the bug jobs ran while the disk was full and ran again, and the cost of those partial runs is not in the table. One more run (Sonnet with high effort on the lit oven bug) lost its test result when the disk filled up, so I applied its saved change to a fresh copy of the code and ran the hidden tests again: it passed all 71. I count it as solved, so Sonnet with high effort stands at 60 of 60, and without this correction it would be 59 of 60 (39 of 40 on the bug jobs). Its original result line is kept and the rerun is listed in a separate file. All discarded runs are kept apart. In round 2 the agents ran their commands in PowerShell and not in Bash, because Claude Code offered only PowerShell on my machine from 10 December. The first 11 runs of round 2 had no shell at all, so the agents could not run tests. I threw them away (16.85 dollars, in no number) and ran them again. The Haiku and Opus runs of job 19 in round 2 had to be run three times: the first runs ended without a cost figure, and the replacements failed because the dependencies of my test project were broken (6.67 dollars, in no number). I set them aside and ran them again, and only the last two runs count.</li>
+        <li>With two runs per setup on each of the first ten jobs and five on each bug job, one failed run moves the solved share of the small jobs by 10 percentage points and of the bug jobs by 2.5 percentage points. The intervals come from drawing whole jobs again with replacement (1,000 draws, seed 7), because the runs of one job resemble each other. With 18 jobs they are wide. Round 2 has four jobs and no intervals, and its figures are plain averages.</li>
+        <li>The break-even of 42 % is a calculation from the first 60 Sonnet runs and the measured price of the reruns, not a measurement of Sonnet failing that often: (1.14 - 0.45) / 1.64 = 42 %. The four failed Sonnet runs sit on three jobs, and I reran each on Opus with the test output in the brief (passed at 1.81, 3.00, 0.99 and 0.75 dollars, where the average Opus run of those jobs cost 2.08, 2.08, 1.21 and 1.35). In round 2 the same formula gives 67 % for Sonnet, 56 % for Sonnet with high effort and 81 % for Haiku first with Opus after a failed test, with the average Opus run of that round (3.21 dollars) as the price of a rerun, which I did not measure there. For Haiku the same calculation reads 0.16 dollars (the average Haiku run) + the failure share times 0.44 dollars (the average Sonnet run on the two jobs Haiku failed) against 0.45 dollars for Sonnet only, equal at (0.45 - 0.16) / 0.44 = 66 %. No rerun on Sonnet was run, and Sonnet itself failed both runs of the barn frame job that Haiku missed, so this threshold is the more optimistic of the two. It counts dollars only. The failure share of 7 % is 4 runs in 60, so it is a rough figure.</li>
+        <li>The blind rating covers 49 of the passing changes (13 jobs: the five module jobs and eight of the bug jobs), not all 229 of the first round, and none of round 2. Per job and setup only the passing run with the lowest run number was rated, which I fixed before reading any rating. The two readers are Sonnet, so their taste is one family's taste. Their rankings of a job agreed with a mean rank correlation of 0.53 (1.0 would be the same order every time), and on the menu showcase bug and the checker review round they ranked the changes in opposite order. In a calibration check with known bad changes the readers passed 3 of 4 times, which met the bar of 3 of 4 that I set in advance. A first attempt that rated only three jobs before the weekly limit stopped it is not used.</li>
+        <li>The study covers one person, one machine, 20 jobs from one game project and two from one website, written in TypeScript and Python.</li>
+      </ul>
+    </details>
+
+    <details id="ch-sources">
+      <summary>Sources</summary>
+    <ul class="open">
+      <li><a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic, pricing</a>: the price per million tokens of Opus 5.5 and Sonnet 5.5, twice as much for Opus</li>
+      <li><a href="https://code.claude.com/docs/en/model-config">Claude Code, model configuration</a>: model aliases and defaults, no numbers on which model is better for what</li>
+      <li><a href="https://code.claude.com/docs/en/costs">Claude Code, costs</a>: costs grow with the context, and Opus as the default is named as a usual reason for high spending</li>
+      <li><a href="https://platform.claude.com/docs/en/build-with-claude/effort">Anthropic, effort</a>: effort as a second setting next to the model, read only as an overview</li>
+      <li><a href="https://support.claude.com/en/articles/11145838">Using Claude Code with your Pro or Max plan</a>: weekly and 5-hour limits, no factor between models</li>
+    </ul>
+    </details>
+    <p class="changelog"><span>Measured: 2026-12-05 to 2026-12-11</span><span>Updated: 2026-12-11</span></p>
+    <!--next-card:start--><!--next-card:end-->
+  </main><!--cb:aside:start-->
+      <aside class="side side-a" aria-label="Toolkits, cases and projects">
+        <section class="side-sec" aria-labelledby="sh-kits">
+          <h3 class="side-h" id="sh-kits">Toolkits</h3>
+          <div class="kits is-collapsed" id="bundles">
+            <div class="kits-head" id="bundles-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="kits-body"><h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="k-l" d="M4 7.5v9L12 21V12"/><path class="k-r" d="M20 7.5v9L12 21"/><path class="k-tape k-tape2" d="M16 9.75v3.5"/><path class="ex k-handle" d="M8.5 4.6C8.5 -.6 15.5 -.6 15.5 4.6"/><g class="ex k-lines"><path d="M-1 10h4M-2 13h5M0 16h3"/></g><path class="ex k-arrow" d="M12 -2v7M9.2 2.4L12 5.2l2.8-2.8"/><path class="ex k-label" d="M14.4 14.6l3.4-1.9v3.2l-3.4 1.9z"/><g class="ex k-rays"><path d="M12 -2.4v-2.2M6 -.6l-1.6-1.6M18 -.6l1.6-1.6"/></g><path class="ex k-rim" d="M4 7.5L12 3l8 4.5-8 4.5z"/><g class="k-lid"><path d="M4 7.5L12 3l8 4.5-8 4.5z"/><path class="k-tape k-tape1" d="M8 5.25l8 4.5"/></g><path class="ex k-item" d="M12 5.2l1.8 1.8-1.8 1.8L10.2 7z"/><g class="ex k-mini"><path d="M12 3.4l2.4 1.4v2.8L12 9 9.6 7.6V4.8z"/><path d="M9.6 4.8L12 6.2l2.4-1.4M12 6.2V9"/></g></svg><span class="group-text"><span>Toolkits</span></span></h3><span class="group-meta"><span class="group-sign" aria-hidden="true"></span></span></div>
+            <div class="kits-body" id="kits-body">
+            <p class="kit-intro">Six bundles: five follow the stages of a job with coding agents (start the day, keep agents working, check before you share, end a chat, tidy up) and one covers 3D models. Each is a single ZIP.</p>
+            <div class="kit-row"><div class="kit-track"><button class="kit-step" type="button" data-kit="opened" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Case Opened</span></button><button class="kit-step" type="button" data-kit="investigation" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Investigation</span></button><button class="kit-step" type="button" data-kit="evidence" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Evidence</span></button><button class="kit-step" type="button" data-kit="closed" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Case Closed</span></button><button class="kit-step" type="button" data-kit="storage" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Clear Desk</span></button></div><div class="kit-track kit-track-extra"><button class="kit-step" type="button" data-kit="3d" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">3D</span></button></div></div>
+            <div class="kit-panel" id="kit-opened" hidden>
+            <div class="kit-top"><p class="kit-when">Starting a work day: see where your projects stand and what your sessions are waiting on, recall what was decided, find a question you once typed, and queue small tasks.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-case-opened.zip" download="kit-case-opened.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 5</span></a></div>
+            <p class="kit-crews">On this job: 3 Handlers, 2 Detectives</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="mission-brief"><span class="km-name">/mission-brief</span></button></li><li><button type="button" class="kit-member" data-skill="now-and-then"><span class="km-name">/now-and-then</span></button></li><li><button type="button" class="kit-member" data-skill="cold-case"><span class="km-name">/cold-case</span></button></li><li><button type="button" class="kit-member" data-skill="morning-paper"><span class="km-name">/morning-paper</span></button></li><li><button type="button" class="kit-member" data-skill="lost-and-found"><span class="km-name">/lost-and-found</span></button></li></ul>
+          </div><div class="kit-panel" id="kit-investigation" hidden>
+            <div class="kit-top"><p class="kit-when">While agents are working: pick helper agents, keep parallel sessions apart, get around a blocker, retry an answer, or let agents run on their own while you are away.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-investigation.zip" download="kit-investigation.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 5</span></a></div>
+            <p class="kit-crews">On this job: 3 Handlers, 2 Fixers</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cheap-agents"><span class="km-name">/cheap-agents</span></button></li><li><button type="button" class="kit-member" data-skill="lanes"><span class="km-name">/lanes</span></button></li><li><button type="button" class="kit-member" data-skill="touch-grass"><span class="km-name">/touch-grass</span></button></li><li><button type="button" class="kit-member" data-skill="workaround"><span class="km-name">/workaround</span></button></li><li><button type="button" class="kit-member" data-skill="reroll"><span class="km-name">/reroll</span></button></li></ul>
+          </div><div class="kit-panel" id="kit-evidence" hidden>
+            <div class="kit-top"><p class="kit-when">Before you share: measure claims and layouts, check media, test prompt changes blind, catch lost or private content.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-evidence.zip" download="kit-evidence.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 6</span></a></div>
+            <p class="kit-crews">On this job: 6 Detectives</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="fingerprints"><span class="km-name">/fingerprints</span></button></li><li><button type="button" class="kit-member" data-skill="nothing-lost"><span class="km-name">/nothing-lost</span></button></li><li><button type="button" class="kit-member" data-skill="lie-detector"><span class="km-name">/lie-detector</span></button></li><li><button type="button" class="kit-member" data-skill="blindfold"><span class="km-name">/blindfold</span></button></li><li><button type="button" class="kit-member" data-skill="measure-ui"><span class="km-name">/measure-ui</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
+          </div><div class="kit-panel" id="kit-closed" hidden>
+            <div class="kit-top"><p class="kit-when">Ending a chat: check the task is really finished, push forgotten work, mark the chat as done, and hand over to a fresh session.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-case-closed.zip" download="kit-case-closed.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 4</span></a></div>
+            <p class="kit-crews">On this job: 1 Handler, 2 Cleaners, 1 Detective</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="fresh"><span class="km-name">/fresh</span></button></li><li><button type="button" class="kit-member" data-skill="strays"><span class="km-name">/strays</span></button></li><li><button type="button" class="kit-member" data-skill="stamped"><span class="km-name">/stamped</span></button></li><li><button type="button" class="kit-member" data-skill="am-i-done"><span class="km-name">/am-i-done</span></button></li></ul>
+          </div><div class="kit-panel" id="kit-storage" hidden>
+            <div class="kit-top"><p class="kit-when">When things pile up: archive finished chats and remove merged worktrees and branches.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-clear-desk.zip" download="kit-clear-desk.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 7</span></a></div>
+            <p class="kit-crews">On this job: 1 Cleaner</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cleanup-crew"><span class="km-name">/cleanup-crew</span><span class="crew-pill">6 skills in 1</span></button></li></ul>
+          </div><div class="kit-panel" id="kit-3d" hidden>
+            <div class="kit-top"><p class="kit-when">Making 3D models usable: build a batch of game props from one word, cut a generated model into parts that move, bake it into pixel sprites for a 2D game, and check the result before you spend more on it.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-3d.zip" download="kit-3d.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 4</span></a></div>
+            <p class="kit-crews">On this job: 3 Fixers, 1 Detective</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="chop-shop"><span class="km-name">/chop-shop</span></button></li><li><button type="button" class="kit-member" data-skill="sprite-shop"><span class="km-name">/sprite-shop</span></button></li><li><button type="button" class="kit-member" data-skill="kiln"><span class="km-name">/kiln</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
+          </div>
+          </div>
+          </div>
+        </section>
+        <section class="side-sec" aria-labelledby="sh-cases">
+          <h3 class="side-h" id="sh-cases">Cases</h3>
+          <div class="side-cases" id="cases"><ul class="skills">
+            <li>
+              <a class="skill-head case-link" href="/case-files/a-study-in-tokens/">
+                <h4><span class="case-no">Case #001</span> The Empty Wallet</h4>
+                <span class="skill-sum">5 Rules + 5 Habits to <b>reduce</b> Agent Usage</span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/rules-for-faster-sessions/">
+                <h4><span class="case-no">Case #002</span> The Stopwatch</h4>
+                <span class="skill-sum">6 Rules + 3 Habits to <b>speed up</b> Agent Sessions</span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/finish-sessions-cleanly/">
+                <h4><span class="case-no">Case #003</span> The Unsigned Letter</h4>
+                <span class="skill-sum">6 Rules + 3 Habits to <b>finish</b> Agent Sessions cleanly</span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/keep-many-sessions-stable/">
+                <h4><span class="case-no">Case #004</span> The Overturned Chairs</h4>
+                <span class="skill-sum">7 Rules to keep parallel Agent Sessions <b>stable</b></span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/the-adventure-of-the-empty-context/">
+                <h4><span class="case-no">Case #005</span> The Overflowing Notebook</h4>
+                <span class="skill-sum">2 Rules to <b>hand off</b> to a fresh chat before the context gets long</span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link is-here" aria-current="page" href="/case-files/choose-the-smaller-model-first/">
+                <h4><span class="case-no">Case #006</span> The Two Business Cards</h4>
+                <span class="skill-sum">2 Rules + 2 Habits to <b>choose between</b> the bigger and the smaller model</span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/price-every-line-of-your-rules/">
+                <h4><span class="case-no">Case #007</span> The Itemised Receipt</h4>
+                <span class="skill-sum">4 Rules + 2 Habits to <b>price every line</b> of your rules and hooks</span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/run-claude-code-and-codex-side-by-side/">
+                <h4><span class="case-no">Case #008</span> The Three Hats</h4>
+                <span class="skill-sum">3 Rules + 4 Habits to run <b>three coding agents</b> with one in charge</span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/keep-an-agent-from-stopping-too-early/">
+                <h4><span class="case-no">Case #009</span> The Half-Eaten Dinner</h4>
+                <span class="skill-sum">4 Rules + 3 Habits to keep an agent from <b>stopping too early</b></span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/write-corrections-down-once/">
+                <h4><span class="case-no">Case #010</span> The Broken Record</h4>
+                <span class="skill-sum">7 Rules + 5 Habits to <b>stop repeating corrections</b> and keep your rules file short</span>
+              </a>
+            </li>
+          </ul></div>
+        </section>
+        <section class="side-sec" aria-labelledby="sh-projects">
+          <h3 class="side-h" id="sh-projects">Projects</h3>
+          <div id="projects"><ul class="projects pgrid">
+      <li>
+        <div class="card is-soon" title="Lost lanterns against the mountain dark." id="p-little-lights-an-alpine-retreat" aria-disabled="true">
+          <div class="card-head">
+            <h2>Little Lights: An Alpine Retreat</h2>
+            <span class="coming">Coming soon</span>
+          </div>
+          <p class="desc">Lost lanterns against the mountain dark.</p>
+        </div>
+      </li>
+      <li>
+        <div class="card is-soon" title="Where the tinkering happens." id="p-tinkerlodge" aria-disabled="true">
+          <div class="card-head">
+            <h2>TinkerLodge</h2>
+            <span class="coming">Coming soon</span>
+          </div>
+          <p class="desc">Where the tinkering happens.</p>
+        </div>
+      </li>
+      <li>
+        <a class="card" title="Learn Unreal Engine's Niagara hands-on, one module at a time, right in your browser. Made for Realtime Art &amp; Visual Effects students at the Salzburg University of Applied Sciences (FH Salzburg)." id="p-niagara-workshop" href="/niagara-workshop/">
+          <div class="card-head">
+            <h2>Niagara Workshop</h2>
+            <span class="link">jakobchristensen.com/<wbr>niagara-workshop</span>
+          </div>
+          <p class="desc">Learn Unreal Engine's Niagara hands-on, one module at a time, right in your browser. Made for Realtime Art &amp; Visual Effects students at the Salzburg University of Applied Sciences (FH Salzburg).</p>
+        </a>
+      </li>
+      <li>
+        <a class="card" title="Feedback on a concept from many sides, through an AI like Claude or ChatGPT. Choir writes the prompts, and a persona plays each side." id="p-choir-critique-orchestrator" href="https://choirtool.com">
+          <div class="card-head">
+            <h2>Choir&nbsp;&nbsp;·&nbsp;&nbsp;Critique Orchestrator</h2>
+            <span class="link">choirtool.com</span>
+          </div>
+          <p class="desc">Feedback on a concept from many sides, through an AI like Claude or ChatGPT. Choir writes the prompts, and a persona plays each side.</p>
+        </a>
+      </li>
+      <li>
+        <a class="card" title="Small pixel students walk across the page and react to the objects you place on it. You make those objects with two built-in programs: Inca for 3D and Pict for 2D drawing." id="p-students-on-the-loose" href="/students-on-the-loose/">
+          <div class="card-head">
+            <h2>Students on the Loose</h2>
+            <span class="link">jakobchristensen.com/<wbr>students-on-the-loose</span>
+          </div>
+          <p class="desc">Small pixel students walk across the page and react to the objects you place on it. You make those objects with two built-in programs: <b>Inca</b> for 3D and <b>Pict</b> for 2D drawing.</p>
+        </a>
+      </li>
+      <li>
+        <a class="card" title="A guide for animation students at the Salzburg University of Applied Sciences (FH Salzburg) in Austria: equipment, software, student events, film festivals, jobs and discounts." id="p-student-handbook" href="https://studentbenefits.page">
+          <div class="card-head">
+            <h2>Student Handbook</h2>
+            <span class="link">studentbenefits.page</span>
+          </div>
+          <p class="desc">A guide for animation students at the Salzburg University of Applied Sciences (FH Salzburg) in Austria: equipment, software, student events, film festivals, jobs and discounts.</p>
+        </a>
+      </li>
+        </ul></div>
+        </section>
+      </aside><script>if(window.__classic)document.currentScript.previousElementSibling.remove()</script><!--cb:aside:end-->
+  <footer>&copy; 2026 <a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> &middot; <a href="/legal/">Imprint &amp; Privacy</a></footer>
+  <!--site-nav-end:start--></div></div></div><!--site-nav-end:end-->
+  <script>
+    (function () {
+      function rText(el) {
+        var c = el.cloneNode(true);
+        Array.prototype.forEach.call(c.querySelectorAll("code"), function (x) { x.textContent = "`" + x.textContent + "`"; });
+        return c.textContent.replace(/\u00a0/g, " ").trim();
+      }
+      function list(id) {
+        return Array.prototype.map.call(document.querySelectorAll("#" + id + " li"), function (li, i) { return (i + 1) + ". " + rText(li.querySelector(".r") || li); }).join("\n");
+      }
+      /* Firefox ignores text-wrap: wrap: keep the last two words of each text block together so no line holds a single word */
+      function noOrphans() {
+        var done = [];
+        Array.prototype.forEach.call(document.querySelectorAll("main li, main p, main td, main summary, main .r"), function (el) {
+          var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null;
+          while ((n = w.nextNode())) { if (n.nodeValue.trim() && !(n.parentNode.closest && n.parentNode.closest("pre"))) last = n; }
+          if (!last || done.indexOf(last) > -1) return; /* a text node sits inside several of the elements above: glue it once, or three or four words end up bound together */
+          done.push(last);
+          var v = last.nodeValue, t = v.replace(/\s+$/, ""), i = t.lastIndexOf(" ");
+          if (i > 0 && t.slice(0, i).trim()) last.nodeValue = t.slice(0, i) + "\u00a0" + t.slice(i + 1) + v.slice(t.length);
+        });
+      }
+      noOrphans();
+      function rulesText() { return "# Rules for choosing a model\n\n" + list("orders") + "\n"; }
+      var d = document.getElementById("dlrules");
+      document.getElementById("readrules").addEventListener("click", function (e) {
+        e.preventDefault();
+        window.open(URL.createObjectURL(new Blob([rulesText()], { type: "text/plain;charset=utf-8" })), "_blank");
+      });
+      d.addEventListener("click", function (e) {
+        e.preventDefault();
+        var text = rulesText();
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([text], { type: "text/markdown" }));
+        a.download = "claude-code-model-choice-rules.md";
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      });
+    })();
+  </script>
+<script>/* Smooth open/close for every <details>: one open at a time, height glides 250 ms ease. The clicked title stays where it is on screen while the sections above and below change height, so the reader never loses their place (Jakob, 2026-12-11). Reduced motion: the same, without the glide. */
+(function () {
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var MS = 250, box = document.querySelector(".tb-scroll"), narrow = matchMedia("(max-width: 60rem)");
+  function scroller() { return narrow.matches || !box ? document.scrollingElement : box; }
+  function isFold(o) { return o.tagName === "DETAILS" && !o.classList.contains("terms"); }
+  document.addEventListener("click", function (e) {
+    var s = e.target.closest && e.target.closest("summary");
+    if (!s || !s.parentNode || s.parentNode.tagName !== "DETAILS") return;
+    var inner = e.target.closest("a,button");
+    if (inner && inner !== s && s.contains(inner)) return;
+    var d = s.parentNode;
+    if (!d.animate) return;
+    e.preventDefault();
+    var opening = d._closing ? true : !d.open;
+    // the section itself plus, when it opens, every open neighbour that closes with it
+    var items = [{ el: d, open: opening }];
+    if (opening && isFold(d)) Array.prototype.forEach.call(d.parentNode.children, function (o) {
+      if (o !== d && isFold(o) && o.open) items.push({ el: o, open: false });
+    });
+    var sc = scroller(), win = sc === document.scrollingElement;
+    var host = win ? document.body : box;
+    // measure first (a glide still running counts at its current height), then stop it
+    items.forEach(function (it) { it.start = it.el.getBoundingClientRect().height; });
+    items.forEach(function (it) { if (it.el._anim) { var a = it.el._anim; it.el._anim = null; a.cancel(); } });
+    // a spacer at the end keeps the browser from clamping the scroll position while the page is shorter for a moment
+    var spacer = document.createElement("div"); spacer.setAttribute("aria-hidden", "true");
+    spacer.style.cssText = "height:" + Math.ceil(window.innerHeight + items.reduce(function (n, it) { return n + it.start; }, 0)) + "px;pointer-events:none";
+    host.appendChild(spacer);
+    var oldBehave = sc.style.scrollBehavior, oldAnchor = sc.style.overflowAnchor;
+    sc.style.scrollBehavior = "auto"; sc.style.overflowAnchor = "none";
+    var top0 = s.getBoundingClientRect().top, st0 = sc.scrollTop;
+    items.forEach(function (it) { it.el.open = it.open; it.el._closing = false; });
+    items.forEach(function (it) { it.end = it.el.getBoundingClientRect().height; });
+    var shift = s.getBoundingClientRect().top - top0;
+    var max = sc.scrollHeight - spacer.offsetHeight - sc.clientHeight;
+    var target = Math.max(0, Math.min(st0 + shift, Math.max(0, max)));
+    function finish(snap) {
+      if (spacer.parentNode) spacer.parentNode.removeChild(spacer);
+      if (snap) sc.scrollTop = target;
+      sc.style.scrollBehavior = oldBehave; sc.style.overflowAnchor = oldAnchor;
+    }
+    if (reduce) { finish(true); return; }
+    // closing sections stay open until their glide ends
+    items.forEach(function (it) { if (!it.open) { it.el.open = true; it.el._closing = true; } it.el.classList.toggle("is-closing", !it.open); });
+    var anims = items.map(function (it) {
+      var el = it.el;
+      el.style.overflow = "hidden"; el.style.boxSizing = "border-box";
+      var a = el._anim = el.animate({ height: [it.start + "px", it.end + "px"] }, { duration: MS, easing: "ease", fill: "forwards" });
+      return a;
+    });
+    var lead = anims[0], over = false;
+    function frame() {
+      if (over) return;
+      var p = lead.effect && lead.effect.getComputedTiming().progress;
+      if (p != null) sc.scrollTop = st0 + (target - st0) * p;
+      if (lead.playState === "running") requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    function done(ev) {
+      if (over) return; over = true;
+      var cut = ev && ev.type === "cancel"; /* a new click took over: it measures and scrolls from here */
+      items.forEach(function (it, i) {
+        var el = it.el;
+        if (el._anim !== anims[i]) return;
+        el._anim = null;
+        if (el._closing) el.open = false;
+        el._closing = false; el.classList.remove("is-closing"); el.style.overflow = ""; el.style.boxSizing = "";
+        anims[i].cancel();
+      });
+      finish(!cut);
+    }
+    lead.onfinish = done; lead.oncancel = done;
+    setTimeout(done, MS + 150); /* a background tab may not tick animations */
+  });
+})();
+</script>
+<script>/* Why blocks start collapsed: one opens at a time, height glides 250 ms ease, content fades in, reduced motion switches it off. */
+(function () {
+  var all = Array.prototype.slice.call(document.querySelectorAll(".rules .why"));
+  function toggle(w, open) {
+    var b = w.querySelector(".lab"), body = w.querySelector(".why-body");
+    if ((b.getAttribute("aria-expanded") === "true") === open) return;
+    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (w._glide) { var old = w._glide; w._glide = null; old.cancel(); }
+    var from = w.offsetHeight;
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+    w.classList.toggle("is-closing", !open);
+    body.hidden = !open;
+    var to = w.offsetHeight;
+    if (!open) body.hidden = false;
+    if (calm || !w.animate || from === to) { body.hidden = !open; w.classList.remove("is-closing"); return; }
+    w.style.overflow = "hidden";
+    var a = w._glide = w.animate({ height: [from + "px", to + "px"] }, { duration: 250, easing: "ease" });
+    function end() {
+      if (w._glide !== a) return;
+      w._glide = null; w.style.overflow = ""; w.classList.remove("is-closing"); body.hidden = !open;
+    }
+    a.onfinish = a.oncancel = end;
+    setTimeout(function () { if (w._glide === a) a.cancel(); }, 380); /* a background tab may not tick animations */
+  }
+  all.forEach(function (w) {
+    w.querySelector(".lab").addEventListener("click", function () {
+      var open = this.getAttribute("aria-expanded") !== "true";
+      if (open) all.forEach(function (o) { if (o !== w) toggle(o, false); });
+      toggle(w, open);
+    });
+  });
+})();
+</script>
+<script>/* How this was measured: one fold under the title, height glides 250 ms ease, reduced motion switches it off. Its chapter links open the chapter, scroll to it and offer the way back. */
+(function () {
+  var b = document.querySelector(".meta-more"), w = document.querySelector(".meta-body"); if (!b || !w) return;
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  b.addEventListener("click", function () {
+    var open = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", String(open));
+    if (w._glide) { var old = w._glide; w._glide = null; old.cancel(); }
+    var from = open ? 0 : w.offsetHeight; if (open) w.hidden = false;
+    var to = open ? w.scrollHeight : 0;
+    if (reduce) { w.hidden = !open; return; }
+    var a = w._glide = w.animate({ height: [from + "px", to + "px"] }, { duration: 250, easing: "ease" });
+    var done = function () { if (w._glide !== a) return; w._glide = null; w.hidden = !open; };
+    a.onfinish = a.oncancel = done; setTimeout(function () { done(); a.cancel(); }, 320);
+  });
+  // chapter links: the page scrolls in .tb-scroll on wide screens and in the window on narrow ones
+  var box = document.querySelector(".tb-scroll"), narrow = matchMedia("(max-width: 60rem)");
+  function scroller() { return narrow.matches || !box ? document.scrollingElement : box; }
+  var back = document.createElement("button"); back.type = "button"; back.className = "jump-back";
+back.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+document.body.appendChild(back);
+var origin = 0, watching = null;
+// the arrow sits right of the reading column's scrollbar on wide screens, bottom right on narrow ones
+function place() { if (narrow.matches || !box) { back.style.left = ""; back.style.right = ""; return; } back.style.right = "auto"; back.style.left = (box.getBoundingClientRect().right + 10) / (parseFloat(getComputedStyle(document.documentElement).zoom) || 1) + "px"; } /* zoom 0.9: rect in screen pixels, style in page pixels */
+function hide() { back.classList.remove("is-on"); if (watching) { scroller().removeEventListener("scroll", watching); window.removeEventListener("scroll", watching); watching = null; } }
+back.addEventListener("click", function () { var s = scroller(); hide(); back.blur(); s.scrollTo({ top: origin, behavior: reduce ? "auto" : "smooth" }); });
+window.addEventListener("resize", place);
+w.addEventListener("click", function (e) {
+    var a = e.target.closest("a[data-ch]"); if (!a) return;
+    var d = document.getElementById(a.getAttribute("href").slice(1)); if (!d) return;
+    e.preventDefault(); hide();
+    var s = scroller(); origin = s.scrollTop;
+    // open the chapter at once, without the fold glide: the glide moves the scroll position itself and fought the jump (Jakob, 2026-12-11)
+    if (!d.open) {
+      Array.prototype.forEach.call(d.parentNode.children, function (o) {
+        if (o.tagName !== "DETAILS" || o.classList.contains("terms")) return;
+        if (o._anim) { var an = o._anim; o._anim = null; an.cancel(); }
+        o._closing = false; o.classList.remove("is-closing"); o.style.overflow = ""; o.style.boxSizing = "";
+        if (o !== d && o.open) o.open = false;
+      });
+      d.open = true;
+    }
+    d.scrollIntoView({ block: "start", behavior: "instant" });
+    var tip = "Back to where you were"; back.dataset.tip = tip; back.setAttribute("aria-label", tip + " (you are in " + d.querySelector("summary").textContent.trim() + ")");
+    place(); back.classList.add("is-on");
+    var sum = d.querySelector("summary"); sum.classList.remove("ch-flash"); void sum.offsetWidth; sum.classList.add("ch-flash");
+    clearTimeout(sum._flash); sum._flash = setTimeout(function () { sum.classList.remove("ch-flash"); }, 1700);
+    setTimeout(function () {
+      watching = function () { if (Math.abs(scroller().scrollTop - origin) < 40) hide(); };
+      scroller().addEventListener("scroll", watching, { passive: true }); window.addEventListener("scroll", watching, { passive: true });
+    }, 300);
+  });
+})();
+</script>
+<script src="/case-files/terms.js" defer></script>
+<script src="/mail-copy.js" defer></script>
+<!--site-nav-js:start-->
+<script>
+(function () {
+  var ADDR = "jak.christensen@gmail.com", side = document.querySelector(".cs-side"), box = document.querySelector(".tb-scroll"), line = document.querySelector(".pg-prog span");
+  var narrow = window.matchMedia("(max-width: 60rem)"), calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  // "Contact me" copies the address, then a card says so and offers "Open mail app". Ctrl, Shift or Cmd click behave like a normal mailto link.
+  // Without clipboard access the card shows the address to select by hand instead of "Email copied".
+  document.querySelectorAll('[data-act="mail"]').forEach(function (b) {
+    var top = b.closest(".cs-top"), card = top && top.querySelector(".cs-copied"), timer = 0;
+    function hide() { if (card && (card.matches(":hover") || card.contains(document.activeElement))) { timer = setTimeout(hide, 800); return; } top && top.classList.remove("is-copied"); }
+    if (card) {
+      card.addEventListener("mouseleave", function () { clearTimeout(timer); timer = setTimeout(hide, 1200); });
+      card.addEventListener("focusout", function () { clearTimeout(timer); timer = setTimeout(hide, 1200); });
+    }
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && top) { clearTimeout(timer); top.classList.remove("is-copied"); } });
+    b.addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      function done(ok) { if (!top) return; var t = card && card.firstElementChild; if (t) t.textContent = ok === false ? ADDR : "Email copied"; top.classList.add("is-copied"); clearTimeout(timer); timer = setTimeout(hide, 4000); }
+      function legacy() {
+        var t = document.createElement("textarea"), ok = false;
+        t.value = ADDR; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+        document.body.appendChild(t); t.select();
+        try { ok = document.execCommand("copy"); } catch (e) {}
+        t.remove(); b.focus();
+        done(ok);
+      }
+      if (!navigator.clipboard) { legacy(); return; }
+      navigator.clipboard.writeText(ADDR).then(function () { done(true); }, legacy);
+    });
+  });
+  // narrow screens: the case list opens with a height glide, 250 ms ease
+  var btn = side.querySelector(".cs-toggle"), list = side.querySelector(".cs-body");
+  if (btn) btn.addEventListener("click", function () {
+    var open = !side.classList.contains("is-open");
+    btn.setAttribute("aria-expanded", String(open));
+    if (calm.matches) { side.classList.toggle("is-open", open); return; }
+    var from = list.offsetHeight;
+    side.classList.add("is-open");
+    var to = open ? list.scrollHeight : 0;
+    list.style.height = from + "px"; list.style.transition = "height 0.25s ease"; list.offsetHeight; list.style.height = to + "px";
+    setTimeout(function () { list.style.height = ""; list.style.transition = ""; if (!open) side.classList.remove("is-open"); }, 260);
+  });
+  // sidebar tooltips: the list on wide screens shows the card 8 px left of the entry (left of its number on Case pages, so the number stays visible), not at the sidebar edge 34 px away (Jakob, 2026-12-11: "nur ne spur zu weit entfernt"), and always 10 px clear of the page box scrollbar (Jakob, 2026-12-11: it overlapped the scrollbar), the top row (name, site links) and narrow screens below the entry, so the card sits next to what it explains (Jakob, 2026-12-11: the home tooltip floated far left of the name). Hover waits 0.35 s, moving on to the next entry while a card shows switches at once.
+  // getBoundingClientRect() gives screen pixels, style.left/top are page pixels: divide by the zoom of html (0.9).
+  var tip = document.createElement("div"), tipFor = null, tipTimer = 0;
+  tip.className = "cs-tip"; tip.id = "cs-tip"; tip.setAttribute("role", "tooltip"); document.body.appendChild(tip);
+  function zoom() { return parseFloat(getComputedStyle(document.documentElement).zoom) || 1; }
+  function showTip(a) {
+    clearTimeout(tipTimer);
+    if (tipFor && tipFor !== a) tipFor.removeAttribute("aria-describedby");
+    tipFor = a; tip.textContent = a.getAttribute("data-tip"); a.setAttribute("aria-describedby", "cs-tip");
+    var z = zoom(), r = a.getBoundingClientRect(), sr = side.getBoundingClientRect(), w = tip.offsetWidth * z, h = tip.offsetHeight * z, x, y;
+    var no = a.querySelector(".cs-no"), br = box.getBoundingClientRect(), edge = Math.min(no ? Math.min(r.left, no.getBoundingClientRect().left) : r.left, br.left + box.clientWidth * z - 2);
+    if (!narrow.matches && !a.closest(".cs-top") && edge - w - 8 > 4) { x = edge - w - 8; y = r.top + r.height / 2 - h / 2; }
+    else { x = Math.min(r.left, window.innerWidth - w - 8); y = r.bottom + 6; if (y + h > window.innerHeight - 4) y = r.top - h - 6; }
+    y = Math.max(6, Math.min(y, window.innerHeight - h - 6)); x = Math.max(6, x);
+    tip.style.left = (x / z) + "px"; tip.style.top = (y / z) + "px"; tip.classList.add("show");
+  }
+  function hideTip() { clearTimeout(tipTimer); tip.classList.remove("show"); if (tipFor) tipFor.removeAttribute("aria-describedby"); tipFor = null; }
+  var hover = window.matchMedia("(hover: hover)");
+  side.querySelectorAll("[data-tip]").forEach(function (a) {
+    a.addEventListener("mouseenter", function () { if (!hover.matches) return; clearTimeout(tipTimer); if (tip.classList.contains("show")) showTip(a); else tipTimer = setTimeout(function () { showTip(a); }, 350); });
+    a.addEventListener("mouseleave", hideTip);
+    a.addEventListener("focus", function () { if (a.matches(":focus-visible")) showTip(a); });
+    a.addEventListener("blur", hideTip);
+    a.addEventListener("click", hideTip);
+  });
+  side.addEventListener("scroll", hideTip, { passive: true });
+  window.addEventListener("keydown", function (e) { if (e.key === "Escape") hideTip(); });
+  // reading progress: wide screens scroll the box, narrow ones the window
+  function onScroll() {
+    if (!line) return;
+    var s = narrow.matches ? document.scrollingElement : box, max = s.scrollHeight - s.clientHeight;
+    line.style.transform = "scaleX(" + (max > 0 ? Math.min(1, s.scrollTop / max) : 0) + ")";
+  }
+  // wide screens: the mouse wheel scrolls the page box from anywhere in the window, also over the sidebar, the top bar and the empty margins (Jakob, 2026-12-11). The sidebar keeps the wheel only while its own list can still scroll that way.
+  function canScroll(el, dy) { return el.scrollHeight > el.clientHeight + 1 && (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1); }
+  // Every wheel step adds to one shared target that a frame loop eases towards. A smooth scrollBy per step restarted the glide each time and lost the rest of the last one, so ten quick steps moved 103 px instead of 1000 px (Jakob, 2026-12-11).
+  var goal = null, frame = 0;
+  function glideStep() {
+    var d = goal - box.scrollTop;
+    if (Math.abs(d) < 1) { box.scrollTo({ top: goal, behavior: "instant" }); goal = null; frame = 0; return; }
+    var was = box.scrollTop;
+    box.scrollTo({ top: was + d * 0.3, behavior: "instant" });
+    if (box.scrollTop === was) { box.scrollTo({ top: goal, behavior: "instant" }); goal = null; frame = 0; return; }
+    frame = requestAnimationFrame(glideStep);
+  }
+  window.addEventListener("wheel", function (e) {
+    if (narrow.matches || e.ctrlKey || !e.deltaY) return;
+    if (box.contains(e.target) || (side.contains(e.target) && canScroll(side, e.deltaY))) { goal = null; cancelAnimationFrame(frame); frame = 0; return; }
+    var dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? box.clientHeight : 1), max = box.scrollHeight - box.clientHeight;
+    e.preventDefault();
+    goal = Math.max(0, Math.min(max, (goal === null ? box.scrollTop : goal) + dy));
+    if (calm.matches) { box.scrollTo({ top: goal, behavior: "instant" }); goal = null; return; }
+    if (!frame) frame = requestAnimationFrame(glideStep);
+  }, { passive: false });
+  box.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+})();
+</script>
+<!--site-nav-js:end-->
+<!--cb:js:start--><script>
+(function () {
+  // Side section on the skill page and the Case File: the toolkit steps open one panel at a time (250 ms ease), nothing is open at load.
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function glide(el, change) {
+    var from = el.offsetHeight;
+    if (el._glide) el._glide.cancel();
+    change();
+    var to = el.offsetHeight;
+    if (calm || from === to) return;
+    el.style.overflow = "hidden";
+    var a = el._glide = el.animate({ height: [from + "px", to + "px"] }, { duration: 250, easing: "ease" });
+    a.onfinish = a.oncancel = function () { if (el._glide !== a) return; el._glide = null; el.style.overflow = ""; };
+  }
+  var steps = document.querySelectorAll(".kit-step"), body = document.getElementById("kits-body");
+  steps.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var open = b.getAttribute("aria-expanded") === "true";
+      glide(body, function () {
+        steps.forEach(function (s) { s.setAttribute("aria-expanded", "false"); });
+        document.querySelectorAll(".kit-panel").forEach(function (p) { p.hidden = true; });
+        if (!open) { b.setAttribute("aria-expanded", "true"); document.getElementById("kit-" + b.dataset.kit).hidden = false; }
+      });
+    });
+  });
+  // a skill chip opens that skill's page
+  document.querySelectorAll(".kit-member").forEach(function (m) {
+    m.addEventListener("click", function () { location.href = "/skills/" + m.dataset.skill + "/"; });
+  });
+})();
+</script><!--cb:js:end-->
+<script>
+(function(){var b=document.getElementById('ev-help'),p=document.getElementById('ev-pop');if(!b||!p)return;function set(o){b.setAttribute('aria-expanded',o?'true':'false');p.hidden=!o;}b.addEventListener('click',function(){set(p.hidden);});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){set(false);b.focus();}});})();
+</script>
+</body>
+</html>

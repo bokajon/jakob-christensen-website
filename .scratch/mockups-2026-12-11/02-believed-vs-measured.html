@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case Files: ten studies of working with coding agents | Jakob Christensen</title>
+  <meta name="description" content="Ten case studies from my work with Claude Code and Codex, the rules that come back across them and the findings that went against what I expected.">
+  <link rel="canonical" href="https://jakobchristensen.com/case-files/">
+  <link rel="alternate" type="text/markdown" href="https://jakobchristensen.com/case-files/index.md">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#121110">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jakobchristensen.com/case-files/">
+  <meta property="og:title" content="Case Files: ten studies of working with coding agents">
+  <meta property="og:description" content="Ten case studies from my work with Claude Code and Codex, the rules that come back across them and the findings that went against what I expected.">
+  <meta property="og:image" content="https://jakobchristensen.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jakob Christensen - Tools, Toys &amp; Tinkering">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://jakobchristensen.com/og.png">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Case Files","headline":"Case Files","description":"Ten case studies from my work with Claude Code and Codex, the rules that come back across them and the findings that went against what I expected.","datePublished":"2026-12-09","dateModified":"2026-12-09","url":"https://jakobchristensen.com/case-files/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <style>
+    :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --soft:#d3cfca; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --learn:#7b8ec6; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin:0; background:var(--bg); color:var(--fg); font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.6; }
+    main { max-width: 52rem; margin:0 auto; padding: 3rem 1rem 2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    .crumb { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: .875rem; margin:0 0 1.5rem; }
+    h1 { font-size: clamp(1.6rem, 6vw, 2rem); margin:0 0 .25rem; letter-spacing:0; word-spacing:.12em; } /* Plus Jakarta Sans has a narrow space, so the words of a bold title touched (Jakob, 2026-12-06) */
+    h2 { font-size: 1.4rem; margin: 3.25rem 0 .4rem; letter-spacing:-.01em; line-height: 1.3; }
+    h3 { font-size: 1rem; margin: 1.5rem 0 .25rem; }
+    p, li, td, th, figcaption { text-wrap: wrap; } h2, h3 { text-wrap: balance; } .formula, .formula small { text-wrap: wrap; } /* body text wraps greedily (Jakob, 2026-12-06): pretty and balance both end lines early, noOrphans() keeps the last two words together instead */ .nw { white-space: nowrap; }
+    code { font-family: var(--mono); font-size: .8rem; background: var(--surface); padding: .1rem .35rem; border-radius:.3rem; overflow-wrap: anywhere; }
+    pre { margin: 1rem 0; padding: .9rem 1rem; overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: .6rem; font-family: var(--mono); font-size: .8rem; line-height: 1.55; }
+    pre code { background: none; padding: 0; font-size: inherit; }
+    .lede { font-size: 1.2rem; line-height: 1.55; margin: 0 0 1.25rem; }
+    .h2sub { color: var(--muted); margin: 0 0 1rem; }
+    .dl { display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; margin: 1rem 0 1.5rem; }
+    .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); color: var(--fg); font: inherit; text-decoration:none; cursor: pointer; }
+    .btn:hover, .btn:focus-visible { border-color: var(--accent); }
+    .dl .btn { color: var(--accent); }
+    .dl .btn.quiet { background:transparent; color:var(--muted); font-size: .875rem; padding:.35rem .7rem; }
+    .dl .btn.quiet:hover, .dl .btn.quiet:focus-visible { color:var(--fg); border-color:var(--muted); }
+    .open li + li { margin-top: .35rem; }
+    footer { max-width:52rem; margin:0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size: .875rem; text-align:center; }
+    .tldr { font-size: 1rem; line-height: 1.5; margin: 0 0 1rem; }
+    .skills { font-size: .875rem; margin: 0 0 1.75rem; }
+    .byline { color:var(--muted); font-size: .875rem; margin:0 0 .25rem; } .stamp { color:var(--muted); font-size: .875rem; margin:0 0 1.25rem; } .byline .sep { margin:0 .5rem; }
+    .crumb a, .crumb a.cases { color:var(--muted); } .crumb a:hover, .crumb a:focus-visible { color:var(--accent); }
+    .casenav { margin-left:.9rem; font-family:var(--mono); font-size: .875rem; } .casenav a, .casenav span { margin-right:.55rem; } .casenav a { color:var(--muted); } .casenav a:hover, .casenav a:focus-visible { color:var(--accent); } .casenav span { color:var(--fg); } .casenav .casename { font-family:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .875rem; font-style:italic; color:var(--soft); margin-left:-.1rem; }
+    @media (max-width: 40rem) { .casenav { display:inline-flex; flex-wrap:wrap; } .casenav .casename { order:9; flex-basis:100%; margin:.15rem 0 0; } }
+
+    /* Rule of thumb box */
+    .formula { margin: 1.25rem 0 1.5rem; padding: 1rem 1.1rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: .6rem; background: var(--surface); font-size: clamp(1.15rem, 4.5vw, 1.45rem); line-height: 1.35; color: var(--fg); font-weight: 600; }
+    .formula small { display: block; margin-top: .4rem; font-size: .875rem; font-weight: 400; color: var(--muted); }
+    .formula .label { display: block; margin-bottom: .35rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    /* the main sentence stays on one line when the column is wide enough (Jakob, 2026-12-01) and wraps when it is not, so it never runs past the box (2026-12-11); the side sentence may take two lines (Jakob, 2026-12-09) */
+
+    /* Lead picture and number tiles */
+    .figbox { margin: 1.5rem 0 0; padding: 1.1rem 1.2rem 1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+    .figt { font-weight: 700; margin: 0 0 .7rem; }
+    .figt + .figs { margin-top: -.5rem; }
+    .figs { color: var(--muted); font-size: .875rem; margin: 0 0 .8rem; }
+    .cap, .fine { color: var(--muted); font-size: .875rem; margin: .7rem 0 0; }
+    .row { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: .7rem; font-size: .875rem; color: var(--muted); margin: .35rem 0; }
+    .track { display: flex; align-items: center; gap: .5rem; height: 1.1rem; min-width: 0; }
+    .track i { display: block; height: 100%; flex: none; }
+    .track .old { background: var(--muted); opacity: .5; border-radius: .2rem 0 0 .2rem; }
+    .track .new { background: var(--learn); border-radius: .2rem; }
+    .track .old + .new { border-radius: 0 .2rem .2rem 0; }
+    .track b { color: var(--fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .bar { display: flex; height: 1.6rem; border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; margin: .4rem 0 .5rem; }
+    .bar span { display: block; height: 100%; }
+    .s1 { background: var(--learn); } .s2 { background: var(--fg); } .s3 { background: #e3dfd9; } .bar span + span { border-left: 2px solid var(--bg); }
+    .legend { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .875rem; color: var(--soft); }
+    .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: .15rem; margin-right: .4rem; vertical-align: -.05rem; border: 1px solid var(--border); }
+    .sw.s0 { background: var(--bg); }
+    .tiles { list-style: none; display: grid; grid-template-columns: 1fr; gap: .75rem; margin: .75rem 0 0; padding: 0; }
+    @media (min-width: 40rem) { .tiles { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); } }
+    .tiles li { border: 1px solid var(--border); border-radius: .6rem; padding: .9rem 1rem 1rem; }
+    .tiles b { display: block; font-size: 2.2rem; line-height: 1.1; letter-spacing: -.02em; color: var(--learn); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .tiles span { display: block; margin-top: .4rem; font-size: .875rem; color: var(--soft); }
+    .fixes { display: grid; grid-template-columns: 1fr; gap: .75rem; margin: 0; }
+    @media (min-width: 40rem) { .fixes { grid-template-columns: 1fr 1fr; } }
+    .fix { border: 1px solid var(--border); border-radius: .6rem; padding: .8rem 1rem .9rem; background: var(--bg); }
+    .fix h3 { margin: 0 0 .3rem; font-size: 1.15rem; text-wrap: wrap; }
+    .fix h3 .n { color: var(--accent); font-family: var(--mono); margin-right: .5rem; }
+    .fix p { margin: 0 0 .4rem; font-size: .875rem; color: var(--soft); }
+    .fix .ask { color: var(--fg); font-weight: 600; font-size: 1rem; }
+    .fix .skill { color: var(--muted); font-size: .875rem; margin: .5rem 0 0; }
+    .chart{position:relative;margin:.8rem 0 .3rem;padding:1.4rem 0 0 0;border-bottom:1px solid var(--border)}.chart .bars{display:flex;align-items:flex-end;gap:2px;height:9rem;border-left:1px solid var(--border)}.chart .bars i{flex:1;background:var(--muted);opacity:.75;border-radius:2px 2px 0 0;min-width:2px}.chart .ymax{position:absolute;top:.2rem;left:.3rem;font-size: .75rem;color:var(--muted)}.chart .vline{position:absolute;top:1.4rem;bottom:0;border-left:1px dashed var(--learn);opacity:.6}.chart .vlab{position:absolute;top:0;transform:translateX(.4rem);font-size: .75rem;color:var(--learn);white-space:nowrap}.xax{display:flex;justify-content:space-between;font-size: .75rem;color:var(--muted);margin:.3rem 0 0}@media(max-width:34rem){.chart .vlab{transform:translateX(-100%);margin-left:-.4rem}}
+
+    /* Rule cards: number, the rule, and its reason beside it (below it on narrow screens) */
+    .rules { list-style: none; margin: 0; padding: 0; counter-reset: r; }
+    .rules > li { counter-increment: r; display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: .8rem; padding: 1.5rem 0; border-top: 1px solid var(--border); }
+    .rules > li::before { content: counter(r, decimal-leading-zero); font-family: var(--mono); font-weight: 700; color: var(--accent); line-height: 1.5rem; padding-top: .05rem; }
+    .rules .what { grid-column: 2; min-width: 0; }
+    .rules .t { font-size: 1.15rem; line-height: 1.5rem; margin: 0 0 .45rem; text-wrap: wrap; }
+    .rules .r { margin: 0; color: var(--soft); }
+    .rules .tip { margin: .6rem 0 0; font-size: .875rem; color: var(--muted); } .rules .skill { margin: .6rem 0 0; color: var(--soft); }
+
+    /* Tables and collapsed chapters */
+    .tw { overflow-x: auto; margin: .6rem 0 1rem; }
+    table { border-collapse: collapse; width: 100%; font-size: .875rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: .4rem .6rem .4rem 0; text-align: left; vertical-align: top; }
+    thead th { color: var(--muted); font-weight: 600; }
+    tbody th { font-weight: 600; width: 11rem; padding-right: 1.2rem; }
+    .wide { min-width: 30rem; }
+    .notes li + li { margin-top: .5rem; }
+    .notes { font-size: .875rem; padding-left: 1.2rem; }
+    .fig { margin: 1rem 0 1.5rem; padding: 0; }
+    .fig h3 { margin-top: 1rem; }
+    .fig h4 { font-size: .875rem; margin: 1rem 0 .25rem; }
+    .more { margin: 3.25rem 0 0; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    /* Collapsed chapters form one list: a line above and below, one shared line between neighbours, no gaps. */
+    details:not(.terms) { margin: 1.5rem 0 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .more + details:not(.terms) { margin-top: .6rem; }
+    details:not(.terms) + details:not(.terms) { margin-top: 0; border-top: 0; }
+    details:not(.terms):has(+ .others) { border-bottom: 0; }
+    summary { cursor: pointer; font-weight: 600; font-size: 1.15rem; padding: .8rem 0; }
+    .terms { font-size:.875rem; border:1px solid var(--border); border-radius:.6rem; margin:.75rem 0 0; padding:0 1rem; } .terms summary { font-size: 1rem; padding:.6rem 0; } .tgrid { display:grid; grid-template-columns:1fr 1fr; gap:.6rem 1.5rem; margin:0 0 .9rem; } .tgrid dt { font-weight:600; } .tgrid dd { margin:0; opacity:.85; } @media(max-width:40rem){ .tgrid { grid-template-columns:1fr; } }
+    .others { margin:3rem 0 0; padding-top:0; } .others h2 { margin:0 0 .6rem; font-size: .75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); } .others ul { list-style:none; margin:0; padding:0; } .others li { display:flex; flex-wrap:wrap; gap:.1rem 1.5rem; align-items:baseline; padding:.45rem 0; } .others a { font-family:var(--mono); font-weight:700; color:var(--fg); } .others a:hover, .others a:focus-visible { color:var(--accent); } .others .cs { color:var(--muted); font-size: .875rem; }
+    /* Touch: every link and button has a 44 px tap area; inline links grow without changing the line height. */
+    @media (pointer: coarse) {
+      .btn { min-height: 44px; }
+      .crumb a, .casenav a, .others a, footer a { display: inline-block; padding-block: .75rem; margin-block: -.75rem; }
+      .casenav a, .crumb a.cases { padding-inline: .5rem; margin-inline: -.5rem .05rem; }
+    }
+
+    /* Reader form pass 2026-12-06: fonts of the start page, shorter lines, rules list, number-first rule cards */
+    @font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "Figtree"; font-style: normal; font-weight: 300 900; font-display: swap; src: url("/fonts/figtree-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    h1, h2 { font-family: "Plus Jakarta Sans", "Figtree", system-ui, sans-serif; }
+    main > p:not(.crumb):not(.formula):not(.more):not(.dl), .rules .what, .rules .why, details > p, details > ul, details > ol { max-width: none; }
+    .glance { margin: 1.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+    .glance .gl { margin: 0 0 .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .glance .gl + ol { margin-top: 0; } .glance ol + .gl { margin-top: 1rem; }
+    .glance ol { list-style: none; margin: 0; padding: 0; counter-reset: g; column-gap: 2rem; }
+    @media (min-width: 40rem) { .glance ol { columns: 2; } }
+    .glance li { counter-increment: g; break-inside: avoid; padding: .2rem 0; line-height: 1.4; }
+    .glance li::before { content: counter(g, decimal-leading-zero); font-family: var(--mono); font-weight: 700; font-size: .875rem; color: var(--accent); margin-right: .6rem; }
+    .glance a { color: var(--fg); } .glance a:hover, .glance a:focus-visible { color: var(--accent); }
+    .rules .why { grid-column: 2; margin: .9rem 0 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--learn); font-size: .875rem; color: var(--muted); }
+    .rules .why p { margin: 0; }
+    .rules .why .lab { display: flex; align-items: baseline; gap: .5rem; width: 100%; margin: 0; padding: 0; border: 0; background: none; font: inherit; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-align: left; color: var(--learn); cursor: var(--cursor-pointer, pointer); }
+    .rules .why .lab::after { content: ""; flex: none; width: .4rem; height: .4rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.15rem) rotate(45deg); transition: transform 250ms ease; }
+    .rules .why .lab[aria-expanded="true"]::after { transform: translateY(.05rem) rotate(-135deg); }
+    .rules .why .lab[aria-expanded="true"] { margin-bottom: .2rem; }
+    .rules .why .lab:focus-visible { outline: 2px solid var(--learn); outline-offset: 2px; }
+    .rules .why .why-body:not([hidden]) { animation: why-in 250ms ease; }
+    .rules .why.is-closing .why-body { animation: none; }
+    @keyframes why-in { from { opacity: 0; transform: translateY(-4px); } }
+    @media (prefers-reduced-motion: reduce) { .rules .why .why-body, .rules .why .lab::after { animation: none; transition: none; } }
+    .rules .why .eff { margin-top: .5rem; font-size: .8125rem; color: var(--learn); }
+    .box { margin: 2.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+    .box h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
+    .box p, .box ul { max-width: none; margin: .5rem 0 0; }
+    .box ul { padding-left: 1.2rem; } .box li + li { margin-top: .4rem; }
+    .box pre { white-space: pre-wrap; margin: .75rem 0 .25rem; font-size: .875rem; background: var(--bg); }
+    .box .fine { margin: .5rem 0 0; }
+    .changelog { margin: 3rem 0 0; font-size: .875rem; color: var(--muted); max-width: none; }
+    .changelog span + span::before { content: "·"; margin: 0 .6rem; }
+    @media (min-width: 52rem) {
+      .rules > li { grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: 1.1rem; }
+      .rules .what { grid-row: 1; }
+      .rules .why { grid-column: 2 / -1; grid-row: 2; }
+      .rules .what { grid-column: 2 / -1; }
+    }
+  </style>
+  <style>
+    /* Overview page: recurring rules reuse .rules (without the Why line), findings are number cards, the list of cases follows .others */
+    .finds { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; gap: .75rem; }
+    .finds li { border: 1px solid var(--border); border-radius: .6rem; padding: .9rem 1rem 1rem; }
+    .finds h3 { margin: 0 0 .3rem; font-size: 1.15rem; text-wrap: wrap; }
+    .finds p { margin: 0; color: var(--soft); }
+    .all { list-style: none; margin: .6rem 0 0; padding: 0; }
+    .all li { display: flex; flex-direction: column; gap: .15rem; padding: .5rem 0; } /* title above, summary below on every case, so no entry breaks differently (Jakob, 2026-12-11) */
+    .all a { align-self: flex-start; }
+    .all a { font-family: var(--mono); font-weight: 700; color: var(--fg); }
+    .all a:hover, .all a:focus-visible { color: var(--accent); }
+    .all .cs { color: var(--muted); font-size: .875rem; }
+    @media (pointer: coarse) { .all a { display: inline-block; padding-block: .75rem; margin-block: -.75rem; } }
+  </style>
+<style id="case-details">/* Details chapters (Jakob, 2026-12-11: "I can't tell headings from body text"): the chapter title is the only large line, a quiet chevron on the right replaces the triangle,
+   inside a chapter the subheadings stay in full colour while the text below them is smaller and one step softer, tables read as a calm grid. Source: tools/case-details.css, applied by tools/apply_case_details.mjs. */
+main details:not(.terms) > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; font-size: 1.1rem; transition: color .15s ease; }
+main details:not(.terms) > summary::-webkit-details-marker { display: none; }
+main details:not(.terms) > summary::after { content: ""; flex: none; width: .5rem; height: .5rem; margin-right: .35rem; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: translateY(-.15rem) rotate(45deg); transition: transform .25s ease, border-color .15s ease; }
+main details:not(.terms)[open]:not(.is-closing) > summary::after { transform: translateY(.1rem) rotate(-135deg); }
+main details:not(.terms) > summary:hover { color: var(--accent); }
+main details:not(.terms) > summary:hover::after, main details:not(.terms) > summary:focus-visible::after { border-color: var(--accent); }
+main details:not(.terms)[open] { padding-bottom: 1.75rem; }
+main details:not(.terms) > p, main details:not(.terms) > ul, main details:not(.terms) > ol, main details:not(.terms) li { font-size: .9375rem; line-height: 1.65; color: var(--soft); }
+main details:not(.terms) > summary + p { margin-top: 0; color: var(--muted); }
+main details:not(.terms) > h3, main details:not(.terms) > h4 { margin: 2.25rem 0 .45rem; font-size: 1rem; font-weight: 600; line-height: 1.4; color: var(--fg); text-wrap: balance; }
+main details:not(.terms) > h3::before, main details:not(.terms) > h4::before { content: ""; display: block; width: 1.5rem; height: 1px; margin: 0 0 1.1rem; background: var(--border-strong, var(--border)); }
+main details:not(.terms) > summary + h3, main details:not(.terms) > summary + h4 { margin-top: .25rem; }
+main details:not(.terms) > summary + h3::before, main details:not(.terms) > summary + h4::before { display: none; }
+main details:not(.terms) .tw { margin: 1rem 0 .5rem; }
+main details:not(.terms) table { font-size: .875rem; line-height: 1.55; }
+main details:not(.terms) th { padding-bottom: .55rem; font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+main details:not(.terms) td { padding-top: .65rem; padding-bottom: .65rem; color: var(--soft); }
+main details:not(.terms) td:first-child { color: var(--fg); font-weight: 500; padding-right: 1.25rem; }
+main details:not(.terms) tr:last-child td { border-bottom: 0; }
+@media (prefers-reduced-motion: reduce) { main details:not(.terms) > summary, main details:not(.terms) > summary::after { transition: none; } }
+/* the way back after a jump: one quiet round arrow right of the reading column's scrollbar, the tooltip names the place */
+.jump-back { position: fixed; bottom: 1.25rem; right: 1rem; z-index: 30; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); color: var(--muted); cursor: pointer; opacity: 0; transform: translateY(.4rem); pointer-events: none; transition: opacity .25s ease, transform .25s ease, color .15s ease, border-color .15s ease; }
+.jump-back.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.jump-back:hover, .jump-back:focus-visible { color: var(--accent); border-color: var(--accent); }
+.jump-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.jump-back svg { width: 1rem; height: 1rem; }
+.jump-back::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); right: 0; padding: .3rem .6rem; border: 1px solid var(--border-strong, var(--border)); border-radius: .5rem; background: var(--surface, var(--bg)); color: var(--fg); font: 500 .75rem/1.2 "Figtree", system-ui, sans-serif; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.jump-back:hover::after { opacity: 1; transition-delay: .5s; }
+.jump-back:focus-visible::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .jump-back, .jump-back::after { transition: none; } }
+</style>
+<!--site-nav-css:start-->
+  <style>
+ .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
+.layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 26rem))) minmax(0, 1fr); align-items: start; }
+.layout-nav > * { min-width: 0; grid-column: 2; }
+.layout-nav > main, .layout-nav > footer { max-width: none; margin-left: 0; margin-right: 0; }
+.layout-nav > footer { text-align: center; padding-left: 0; padding-right: 0; font-size: 0.875rem; }
+footer a { text-decoration: none; color: inherit; transition: color 0.15s ease; } /* grey like the footer text, never underlined, gold only on hover (Jakob, 2026-12-11) */
+footer a:hover, footer a:focus-visible { color: var(--accent); }
+.mail-copy, .mail-copy:hover, .mail-copy:focus-visible { text-decoration: none; } .mail-copy { color: inherit; cursor: pointer; transition: color 0.15s ease; } .mail-copy:hover, .mail-copy:focus-visible { color: var(--accent); } /* in the page CSS, not only in mail-copy.js: the name was gold until the script loaded and then faded to grey, which looked like a hover on every page load. Never underlined (Jakob, 2026-12-11) */
+:root { --border-strong: #423e3b; --f-names: ui-monospace, "Cascadia Mono", Consolas, monospace; --f-body: system-ui, -apple-system, "Segoe UI", sans-serif; }
+@media (max-width: 60rem) { .layout-nav { grid-template-columns: minmax(0, 1fr); } .layout-nav > * { grid-column: 1; } .layout-nav > main, .layout-nav > footer { padding-left: 0; padding-right: 0; } }
+@media (max-width: 30rem) { .shell { padding-inline: 0.75rem; } }
+html { scroll-behavior: smooth; zoom: 0.9; } /* whole site 10% smaller, text and icons alike (Jakob, 2026-12-11) */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+ /* case navigation (tools/case_nav.mjs) */
+:root { --tb-h: 3px; --sb-w: 18rem; }
+/* every jump to an anchor lands a little below the top edge, not glued to it (Jakob, 2026-12-11): wide screens scroll .tb-scroll, narrow ones the window */
+html, .tb-scroll { scroll-padding-top: 1.25rem; }
+html { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
+body > .view-toggle { display: none !important; }
+.shell { max-width: none; margin: 0; padding: 0 0.75rem 0 1rem; }
+.layout-nav { grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 2rem))); }
+.layout-nav > * { grid-column: 2; }
+.pg-prog { position: fixed; top: 0; left: 0; right: 0; height: var(--tb-h); z-index: 50; pointer-events: none; }
+.pg-prog span { display: block; height: 100%; background: var(--accent); opacity: 0.8; transform-origin: 0 50%; transform: scaleX(0); }
+.tb-ic { position: relative; display: inline-grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 0.5rem; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; transition: color 0.15s ease, background-color 0.15s ease; }
+.tb-ic:hover, .tb-ic:focus-visible { color: var(--fg); background: var(--hover); }
+.tb-ic::after { content: attr(data-tb-tip); position: absolute; top: calc(100% + 0.4rem); right: 0; white-space: nowrap; font-size: 0.75rem; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 0.4rem; padding: 0.2rem 0.5rem; opacity: 0; pointer-events: none; transition: opacity 0.15s ease; z-index: 5; }
+.tb-ic:hover::after, .tb-ic:focus-visible::after, .tb-ic.is-tip::after { opacity: 1; }
+.tb-ic.is-tip { color: var(--accent); }
+.cs-side { font-size: 1rem; line-height: 1.35; }
+.cs-side a { color: var(--muted); text-decoration: none; transition: color 0.15s ease; }
+.cs-side a:hover, .cs-side a:focus-visible { color: var(--fg); }
+.cs-side a[aria-current="page"], .cs-side a.is-on { color: var(--accent); }
+/* logo + name and the three site links are exactly the same width (Jakob, 2026-12-11): the wrapper is as wide as the wider of the two, the links spread over it, "Contact me" below spans the same width */
+.cs-top { display: grid; width: max-content; margin: 0 0 1.5rem 0.6rem; }
+.cs-who { display: flex; align-items: center; margin: 0 0 0.6rem; position: relative; }
+.cs-side a.cs-contact { position: relative; display: flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.35rem 0.6rem; border: 1px solid var(--border); border-radius: 0.5rem; font-size: 0.88rem; color: var(--muted); transition: color 0.15s ease, border-color 0.15s ease; }
+.cs-side a.cs-contact:hover, .cs-side a.cs-contact:focus-visible { color: var(--accent); border-color: var(--accent); }
+.cs-contact svg { flex: none; transform: translateY(0.5px); }
+.cs-top.is-copied a.cs-contact { color: var(--accent); border-color: var(--accent); }
+.cs-contact::after { content: attr(data-tb-tip); position: absolute; top: calc(100% + 0.4rem); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 0.75rem; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 0.4rem; padding: 0.2rem 0.5rem; opacity: 0; pointer-events: none; transition: opacity 0.15s ease; z-index: 5; }
+.cs-contact:hover::after, .cs-contact:focus-visible::after { opacity: 1; }
+.cs-mail { position: relative; margin: 0.85rem 0 0; }
+.cs-top.is-copied .cs-contact::after { opacity: 0; }
+/* after a click: the card under the button stays about 4 s, longer while the mouse or focus is on it */
+.cs-copied span { user-select: all; }
+.cs-copied span, .cs-copied a { display: block; } /* two lines: "Email copied", then "Open mail app" (Jakob, 2026-12-11) */
+.cs-copied { position: absolute; top: calc(100% + 0.4rem); left: 50%; transform: translate(-50%, -3px); white-space: nowrap; text-align: center; line-height: 1.5; font-size: 0.8rem; color: var(--soft, var(--fg)); background: #262321; border: 1px solid #3d3936; border-radius: 0.5rem; box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.5); padding: 0.3rem 0.65rem; z-index: 6; visibility: hidden; opacity: 0; transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s linear 0.15s; }
+.cs-top.is-copied .cs-copied { visibility: visible; opacity: 1; transform: translate(-50%, 0); transition-delay: 0s; }
+.cs-side .cs-copied a { color: var(--accent); }
+.cs-side .cs-copied a:hover, .cs-side .cs-copied a:focus-visible { color: var(--fg); }
+.cs-who .tb-home { display: flex; align-items: center; gap: 0.5rem; color: var(--fg); font-weight: 600; font-size: 1.05rem; letter-spacing: 0.01em; white-space: nowrap; }
+.cs-who .tb-home img { width: 1.6rem; height: 1.6rem; border-radius: 0.35rem; display: block; filter: grayscale(1); transition: filter 0.15s ease; }
+.cs-who .tb-home:hover img, .cs-who .tb-home:focus-visible img { filter: none; } /* hover shows the original logo colours (Jakob, 2026-12-11) */
+.cs-who .tb-home:hover .tb-name { color: var(--accent); }
+.cs-who .tb-name { color: var(--soft); transition: color 0.15s ease; position: relative; top: 0.04em; } /* top: the box was centred but the capitals sat 0.6 px above the logo centre (measured 2026-12-11), dimmed one step, full white read too bright (Jakob, 2026-12-11) */
+.cs-site { display: flex; justify-content: space-between; gap: 1.1rem; margin: 0; }
+.cs-site a { padding: 0.1rem 0; }
+.cs-side ol { list-style: none; margin: 0; padding: 0 0 0 1.9rem; }
+.cs-side li a { position: relative; display: block; padding: 0.32rem 0 0.32rem 0.75rem; border-left: 2px solid var(--border); }
+.cs-side li a[aria-current="page"] { border-left-color: var(--accent); }
+.cs-no { font-family: var(--f-names); font-size: 0.8rem; opacity: 0.75; }
+.cs-side li .cs-no { position: absolute; right: calc(100% + 0.55rem); top: 0.5rem; opacity: 0.5; }
+.cs-side li a[aria-current="page"] .cs-no { opacity: 0.9; }
+.cs-side .cs-h { margin: 1.3rem 0 0.4rem 0.6rem; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); opacity: 0.8; }
+.cs-side ol.cs-flat { padding-left: 0.6rem; }
+.cs-side ol.cs-flat li a { padding: 0.2rem 0 0.2rem 0.75rem; }
+.cs-side .cs-n { font-size: 0.74rem; opacity: 0.55; margin-left: 0.35rem; }
+.cs-toggle { display: none; }
+/* sidebar tooltips: one plain, neutral card for every entry with data-tip, shown on hover or keyboard focus. Simpler than the term cards, no coloured edge (Jakob, 2026-12-11: "simpler halten und neutraler") */
+.cs-tip { position: fixed; z-index: 60; left: 0; top: 0; width: max-content; max-width: 17rem; box-sizing: border-box; padding: 0.35rem 0.6rem; background: #1f1d1c; color: var(--soft, var(--fg)); border: 1px solid var(--border, #3d3936); border-radius: 0.4rem; box-shadow: 0 0.25rem 0.8rem rgba(0, 0, 0, 0.35); font-size: 0.8rem; font-weight: 400; line-height: 1.4; letter-spacing: 0; text-transform: none; text-align: left; text-wrap: wrap; pointer-events: none; visibility: hidden; opacity: 0; transition: opacity 0.15s ease, visibility 0s linear 0.15s; }
+.cs-tip.show { visibility: visible; opacity: 1; transition-delay: 0s; }
+@media print { .cs-tip { display: none; } }
+.cs-body { overflow: hidden; }
+@keyframes group-in { from { opacity: 0; transform: translateY(-4px); } }
+/* wide: the page scrolls in its own box, so its scrollbar sits left of the sidebar */
+@media not all and (max-width: 60rem) {
+  html, body { height: 100%; overflow: hidden; }
+  /* the text column sits in the middle of the browser window (Jakob, 2026-12-11), the sidebar follows the text at a fixed gap, the scrollbar sits next to the sidebar. Where the window is too narrow to centre the text, it moves left just enough to keep clear of the scrollbar. */
+  /* --vw: the window width in page pixels. html has zoom 0.9, and 100vw inside it stays the unzoomed width, so without the division the page box ran 10% too wide and its scrollbar sat on top of the sidebar links (Jakob, 2026-12-11). */
+  :root { --vw: calc(100vw / 0.9); --gap: 1.5rem; --col: min(57rem, calc(var(--vw) - var(--sb-w) - var(--gap) - 4rem)); --lft: max(0px, calc(min(calc((var(--vw) - var(--col)) / 2), calc(var(--vw) - var(--sb-w) - var(--gap) - var(--col) - 2rem)) - 1rem)); --sbl: min(calc(var(--lft) + 1rem + var(--col) + 2 * var(--gap)), calc(var(--vw) - var(--sb-w))); } /* --sbl: the sidebar follows the text at a fixed gap instead of sticking to the window edge (Jakob, 2026-12-11) */
+  .layout-nav { grid-template-columns: var(--lft) var(--col) minmax(0, 1fr); }
+  .tb-scroll { position: fixed; top: var(--tb-h); left: 0; bottom: 0; right: calc(var(--vw) - var(--sbl) + var(--gap) * 0.5); overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
+  .cs-side { position: fixed; top: var(--tb-h); left: var(--sbl); bottom: 0; width: var(--sb-w); box-sizing: border-box; overflow-y: auto; padding: 1.6rem 1rem 1.5rem 0.9rem; scrollbar-width: none; }
+  .cs-side::-webkit-scrollbar { display: none; }
+  .pg-prog { left: calc(var(--lft) + 1rem); right: calc(var(--vw) - var(--lft) - 1rem - var(--col)); } /* the reading line spans only the text column, not the empty margin left of it, the scrollbar or the sidebar (Jakob, 2026-12-11, twice) */
+}
+/* narrow: name and site links stay on top, the case list is a closed bar that glides open */
+@media (max-width: 60rem) {
+  .layout-nav { grid-template-columns: minmax(0, 1fr); }
+  .layout-nav > * { grid-column: 1; }
+  .cs-side { padding: 1rem 1rem 0; }
+  .cs-top { margin-left: 0; }
+  .cs-toggle { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 0.8rem; font: inherit; color: var(--fg); background: var(--hover); border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.6rem 0.9rem; cursor: pointer; text-align: left; }
+  .cs-toggle .cs-chev { transition: transform 0.25s ease; color: var(--muted); }
+  .cs-side.is-open .cs-toggle .cs-chev { transform: rotate(180deg); }
+  .cs-body { padding: 0.8rem 0.3rem 0; }
+  .cs-side:not(.is-open) .cs-body { display: none; }
+  .cs-side.is-open .cs-body > * { animation: group-in 0.25s ease; }
+  .layout-nav > main { padding-top: 0.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .cs-tip { transition: none; } .cs-side *, .tb-scroll { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+  </style>
+<!--site-nav-css:end-->
+<!--cb:head:start-->
+<script>window.__classic=true;document.documentElement.setAttribute("data-view","classic")</script><style id="sk">    @keyframes group-in { from { opacity: 0; transform: translateY(-4px); } }
+    .download { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.62rem 0.3rem 0.5rem; border: 1px solid transparent; border-radius: 999px; color: var(--muted); line-height: 1; text-decoration: none; transition: color 0.15s, border-color 0.15s, background-color 0.15s; }
+    .download svg { flex: none; width: 0.95rem; height: 0.95rem; }
+    .download .ext { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; }
+    .download:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .kits { margin: -0.6rem 0 0; padding: 1.445rem 0 0.605rem; border-top: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+  .kits-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0 1.1rem; }
+  .kits-head { cursor: pointer; -webkit-user-select: none; user-select: none; }
+  .kits-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+  .kits-head:hover .skill-group { color: var(--accent); }
+  .kits:not(.is-collapsed) .group-sign::before, .kits:not(.is-collapsed) .group-sign::after { transform: rotate(180deg); }
+  .kits.is-collapsed .kits-head { margin-bottom: 0; }
+  .kits.is-collapsed .kits-body { display: none; }
+  .kit-track { display: flex; flex-wrap: wrap; gap: 0.45rem 0; align-items: center; }
+  .kit-step { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.75rem 0.4rem 0.55rem; border: 1px solid var(--border-strong); border-radius: 999px; background: transparent; color: var(--fg); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: border-color 0.15s, color 0.15s, background-color 0.15s; }
+  .kit-step + .kit-step { margin-left: 1.35rem; position: relative; }
+  .kit-step + .kit-step::before { content: ""; position: absolute; left: -1.2rem; top: 50%; width: 1.05rem; height: 1px; background: var(--border-strong); }
+  .kit-icon svg { width: 1.15rem; height: 1.15rem; display: block; color: var(--accent); }
+  .kit-step:hover { border-color: var(--accent); color: var(--accent); }
+  .kit-step[aria-expanded="true"] { border-color: var(--accent); background: var(--accent-tint); color: var(--accent); }
+  @media (max-width: 40rem) { .kit-track { gap: 0.45rem; } .kit-step + .kit-step { margin-left: 0; } .kit-step + .kit-step::before { display: none; } }
+  .kit-panel { margin-top: 0.8rem; padding: 0.9rem 1rem 1rem; border: 1px solid var(--border); border-radius: 0.8rem; background: var(--hover); animation: group-in 0.25s ease; }
+  .kit-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+  .kit-intro { margin: 0 0 0.9rem; font-size: 0.95rem; color: var(--muted, #c3b296); text-wrap: wrap; }
+  .kit-when { margin: 0; flex: 1 1 18rem; font-size: 1rem; color: var(--fg); text-wrap: wrap; }
+  .kit-crews { margin: 0.35rem 0 0.7rem; font-size: 0.8rem; color: var(--muted); }
+  .kit-members { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+  .kit-member { display: inline-flex; align-items: baseline; gap: 0.5rem; padding: 0.3rem 0.65rem; border: 1px solid var(--border-strong); border-radius: 0.5rem; background: transparent; color: var(--fg); font: inherit; cursor: pointer; }
+  .kit-member:hover { border-color: var(--accent); }
+  .km-name { font-family: var(--f-names); font-size: 0.9rem; }
+  .download.pack-dl:hover, .download.pack-dl:focus-visible { color: var(--accent); border-color: var(--accent); background: var(--accent-tint); }
+  .kit-chip-flash { animation: chip-flash 1.4s ease; }
+  .kit-trail { position: fixed; left: 50%; bottom: 1.25rem; z-index: 30; display: flex; align-items: center; gap: .85rem; max-width: calc(100vw - 1.5rem); padding: .5rem .5rem .5rem 1rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface); color: var(--fg); box-shadow: var(--rest); font-size: .9rem; opacity: 0; transform: translate(-50%, .75rem); pointer-events: none; transition: opacity .35s ease, transform .35s ease; }
+  .kit-trail.is-on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .kit-trail .where { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kit-trail .where b { color: var(--fg); font-weight: 600; }
+  .kit-trail button { flex: none; display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .85rem; border: 1px solid var(--accent-soft); border-radius: 999px; background: var(--accent-tint); color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; transition: background .2s ease; }
+  .kit-trail button:hover, .kit-trail button:focus-visible { background: var(--accent-soft); color: var(--fg); outline: none; }
+  @media (prefers-reduced-motion: reduce) { .kit-trail, .skills details { transition: none; } .kit-chip-flash { animation: none; } }
+  .kit-member .crew-pill { margin: 0 0 0 0.5rem; }
+  :root .kit-track { counter-reset: kit; }
+  :root .kit-step { counter-increment: kit; gap: 0.5rem; padding: 0.25rem 0; border: 0; border-radius: 0.4rem; background: none; font-size: 0.875rem; }
+  :root .kit-icon svg { display: none; }
+  :root .kit-icon { display: inline-grid; place-items: center; flex: none; width: 1.45rem; height: 1.45rem; border: 1px solid var(--border-strong); border-radius: 50%; font-family: var(--f-names); font-size: 0.75rem; font-weight: 500; color: var(--muted); transition: color 0.15s, border-color 0.15s, background-color 0.15s; }
+  :root .kit-icon::before { content: counter(kit); }
+  :root .kit-step:hover .kit-icon { border-color: var(--accent); color: var(--accent); }
+  :root .kit-step[aria-expanded="true"] { background: none; }
+  :root .kit-step[aria-expanded="true"] .kit-icon { border-color: var(--accent); background: var(--accent); color: var(--surface); }
+  .kit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0; }
+  .kit-row .kit-track-extra { margin-left: 0.8rem; padding-left: 0.8rem; border-left: 1px solid var(--border-strong); }
+  .kit-row .kit-track-extra.is-wrapped { margin-left: 0; padding-left: 0; border-left: 0; }
+  :root .kit-track-extra .kit-icon::before { content: ""; width: 0.8rem; height: 0.8rem; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M12 3 20 7.5v9L12 21l-8-4.5v-9z'/%3E%3Cpath d='M4 7.5 12 12l8-4.5M12 12v9'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M12 3 20 7.5v9L12 21l-8-4.5v-9z'/%3E%3Cpath d='M4 7.5 12 12l8-4.5M12 12v9'/%3E%3C/svg%3E") center / contain no-repeat; } /* a cube instead of the text "3D" (Jakob, 2026-12-10) */
+/* Casebook view (Jakob, 2026-12-07: variant A). Source: tools/casebook.mjs reads this file. Applied only in the Sherlock view; the Classic view switches this style sheet off. */
+  /* ===== Mockup part 3: content 3/4, side section 1/4, no right navigation ===== */
+  :root { --frame: 83rem; }
+  .shell { max-width: 83rem; }
+  .layout-nav { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); column-gap: 1.5rem; align-items: start; }
+  .layout-nav > * { min-width: 0; }
+  .layout-nav > :not(.side) { grid-column: 1; }
+  .layout-nav > .side { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+  .layout-nav > main.page-card, .layout-nav > footer { max-width: none; margin-left: 0; margin-right: 0; }
+  @media (max-width: 60rem) {
+    .layout-nav { grid-template-columns: minmax(0, 1fr); }
+    .layout-nav > .side { grid-column: 1; grid-row: auto; margin-top: 1.5rem; }
+  }
+  .theme-toggle { display: none; }
+  .side { min-width: 0; }
+  .side .kits-head { display: none; }
+  .side .kits.is-collapsed .kits-body { display: block; }
+  .side .kit-track { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0.05rem; }
+  .side .kit-step { margin-left: 0 !important; width: 100%; justify-content: flex-start; text-align: left; font-size: inherit; color: inherit; font-family: inherit; }
+  .side .kit-step::before { display: none !important; }
+  .side .kit-panel { margin: 0.6rem 0 0.2rem; padding: 0.75rem 0.8rem 0.85rem; border-radius: 0.35rem; }
+  .side .kit-top { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; justify-content: flex-start; gap: 0.55rem; }
+  .side .kit-top > * { flex: none; min-height: 0; min-width: 0; max-width: 100%; }
+  .side .kit-when, .side .kit-crews { font-size: 0.85rem; line-height: 1.45; margin: 0; }
+  .side .kit-members { display: flex; flex-wrap: wrap; gap: 0.3rem; padding: 0; margin: 0.5rem 0 0; list-style: none; }
+  .side ul.skills { list-style: none; margin: 0; padding: 0; }
+  .side .case-link { display: block; padding: 0.45rem 0; text-decoration: none; color: inherit; }
+  .side .case-link h4 { margin: 0; font-size: 1rem; line-height: 1.25; font-weight: 400; font-family: inherit; letter-spacing: 0; color: inherit; overflow-wrap: anywhere; white-space: normal; }
+  .side .kits-body { border: 0; padding: 0; margin: 0; }
+  .side .case-no { display: block; font-size: 0.75rem; letter-spacing: 0.06em; margin-bottom: 0.1rem; }
+  .side .case-link .skill-sum { display: block; margin-top: 0.2rem; font-size: 0.82rem; line-height: 1.35; }
+  .side .pgrid { display: block; list-style: none; margin: 0; padding: 0; }
+  .side .pgrid li + li { margin-top: 0.1rem; }
+  .side .pgrid .card { display: block; background: none; border: 0; box-shadow: none; padding: 0.4rem 0; border-radius: 0; color: inherit; transform: none; }
+  .side .pgrid .card::before, .side .pgrid .card::after { display: none; }
+  .side .pgrid .desc { display: none; }
+  .side .pgrid .card-head { gap: 0.1rem; align-items: flex-start; }
+  .side .pgrid .card h2 { margin: 0; font-size: 1rem; line-height: 1.25; font-weight: 400; letter-spacing: 0; font-family: inherit; color: inherit; text-align: left; }
+  /* project address: left aligned, breaks only after a slash (the <wbr> in the markup), never inside a word */
+  .side .pgrid .card-head .link, .side .pgrid .card-head .coming { display: block; padding: 0; border: 0; background: none; font-size: 0.78rem; border-radius: 0; text-align: left; overflow-wrap: normal; word-break: normal; }
+  .side .pgrid .card-head .link::after { display: none; }
+  /* current entry */
+  .side .is-here, .side .kit-step[data-here] .kit-name { color: var(--accent); }
+  .side .kit-step[data-here] .kit-name::after { content: " \25CF"; font-size: 0.6em; vertical-align: 0.15em; }
+  .side .case-link.is-here h4::after { content: " \25CF"; font-size: 0.6em; vertical-align: 0.15em; }
+  .side .kit-member.is-here { border-color: var(--accent); color: var(--accent); }
+  /* whole site: the page card */
+  main.page-card { padding: 2.2rem 2.2rem 2.4rem; }
+  @media (max-width: 40rem) { main.page-card, .card-main { padding: 1.4rem 1.1rem; } }
+  main.page-card h1, main.page-card h2, main.page-card h3 { font-family: var(--f-display); }
+  main.page-card .crumb { font-family: var(--f-body); }
+  main.page-card code, main.page-card pre, .install-cmd { font-family: var(--f-mono); }
+  body { font-family: var(--f-body); }
+  :root:not([data-theme="light"]) {
+    --bg: #150f09; --surface: #261b11; --surface-2: #2b1f14; --fg: #eadfc8; --soft: #d9cdb4; --muted: #b3a183; --border: #3d2c1a; --border-strong: #5a4129;
+    --accent: #dcb569; --accent-soft: rgba(220, 181, 105, 0.5); --accent-tint: rgba(220, 181, 105, 0.1); --hover: rgba(255, 235, 200, 0.045);
+    --f-display: "IM Fell English SC", Georgia, serif; --f-body: "IM Fell English", Georgia, serif; --f-names: "IM Fell English", Georgia, serif; --f-mono: ui-monospace, "Cascadia Mono", Consolas, monospace; --mono: var(--f-mono);
+    --w-display: 400; --w-title: 400; --w-names: 400; --ls-display: 0.03em; --ls-title: 0.02em; --sub-style: italic; --sub-weight: 400;
+  }
+  :root:not([data-theme="light"]) body { background: radial-gradient(120% 60% at 50% -10%, rgba(255, 190, 100, 0.10), transparent 60%), radial-gradient(90% 60% at 100% 100%, rgba(0, 0, 0, 0.5), transparent 70%), #150f09; font-size: 1.06rem; }
+  header h1 { color: #e8c883; font-size: clamp(2.3rem, 7.5vw, 3.6rem); }
+  header .subtitle { color: #b9a47f; }
+  .card-main, main.page-card { background: radial-gradient(140% 40% at 50% -6%, rgba(255, 196, 110, 0.09), transparent 62%), linear-gradient(180deg, #251a10, #1d140b); border: 1px solid #4d331c; border-radius: 0.45rem;
+    box-shadow: inset 0 0 0 5px #1d140b, inset 0 0 0 6px rgba(218, 174, 70, 0.38), inset 0 0 0 9px #1d140b, inset 0 0 0 10px rgba(218, 174, 70, 0.16), 0 12px 28px -8px rgba(0, 0, 0, 0.7); }
+  .card-main { --pad: 2.2rem; }
+  main.page-card { padding: 2.6rem 2.6rem 2.6rem; }
+  .skill-group, .card.card-main h2 { color: #e0be78; }
+  main.page-card h1, main.page-card h2 { color: #e8c883; font-weight: 400; }
+  main.page-card h2 { border-bottom: 1px solid rgba(218, 174, 70, 0.25); padding-bottom: 0.2rem; }
+  .group-head, main.page-card .more-skills { border-top-color: rgba(218, 174, 70, 0.25); }
+  .install { font-family: var(--f-body); }
+  .btn, .copy-btn { border-color: #5a4129; }
+  /* side */
+  .side-a { padding: 1.5rem 1.2rem 1.4rem; border-radius: 0.45rem; color: #eadfc8; font-size: 1.02rem;
+    background: radial-gradient(140% 45% at 50% -8%, rgba(255, 196, 110, 0.13), transparent 62%), radial-gradient(90% 70% at 100% 100%, rgba(0, 0, 0, 0.35), transparent 70%), linear-gradient(180deg, #33231a, #261a10);
+    border: 1px solid #5a3a1e;
+    box-shadow: inset 0 0 0 5px #261a10, inset 0 0 0 6px rgba(218, 174, 70, 0.38), inset 0 0 0 9px #261a10, inset 0 0 0 10px rgba(218, 174, 70, 0.16), 0 12px 28px -8px rgba(0, 0, 0, 0.7); }
+  .side-a .side-sec + .side-sec { margin-top: 1rem; }
+  .side-a .side-sec + .side-sec::before { content: "\2766"; display: block; text-align: center; color: #b98f45; font-size: 1.1rem; margin-bottom: 0.7rem; }
+  .side-a .side-h { font-family: "IM Fell English SC", Georgia, serif; font-weight: 400; text-align: center; color: #dcb569; font-size: 1.3rem; letter-spacing: 0.05em; margin: 0 0 0.55rem; }
+  .side-a .kit-icon { border-color: #6b4d2c; color: #c9a466; font-family: "IM Fell English", Georgia, serif; font-size: 0.85rem; }
+  .side-a .kit-step:hover, .side-a .case-link:hover, .side-a a.card:hover h2 { color: #f0c873; }
+  .side-a .kit-step[aria-expanded="true"] { color: #f0c873; }
+  .side-a .kit-step[aria-expanded="true"] .kit-icon { background: #dcb569; border-color: #dcb569; color: #261a10; }
+  .side-a .kit-panel { background: rgba(0, 0, 0, 0.22); border-color: #4d331c; }
+  .side-a .kit-when, .side-a .kit-crews { color: #c3b296; font-style: italic; }
+  .side-a .case-no { color: #c39a55; font-family: "IM Fell English SC", Georgia, serif; font-size: 0.85rem; }
+  .side-a .skill-sum, .side-a .pgrid .link, .side-a .pgrid .coming { color: #ad9a7e; font-style: italic; font-size: 0.88rem; }
+  .side-a .kit-member { font-family: var(--f-body); }
+</style><script>if(window.__classic)document.getElementById("sk").media="not all"</script><style>
+  body { position: relative; }
+  .view-toggle { position: absolute; top: 0.9rem; right: 4rem; z-index: 20; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 1px solid transparent; border-radius: 999px; background: transparent; color: #a29d98; cursor: pointer; }
+  .view-toggle:hover, .view-toggle:focus-visible { color: #daae46; border-color: #423e3b; background: rgba(255, 255, 255, 0.045); }
+  .view-toggle:focus-visible { outline: 2px solid #daae46; outline-offset: 2px; }
+  .view-toggle svg { width: 1.15rem; height: 1.15rem; }
+  .view-toggle::after { content: attr(data-tip); position: absolute; top: calc(100% + 6px); right: 0; padding: 0.3rem 0.6rem; border: 1px solid #423e3b; border-radius: 0.5rem; background: #1c1a19; color: #f0eeec; font: 500 0.75rem/1.2 system-ui, sans-serif; letter-spacing: 0; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.15s; }
+  .view-toggle:hover::after, .view-toggle:focus-visible::after { opacity: 1; }
+  .view-toggle:hover::after { transition-delay: 0.5s; /* hover tooltips wait like native ones, keyboard focus shows at once (Jakob, 2026-12-10) */ }
+  @media (prefers-reduced-motion: reduce) { .view-toggle::after { transition: none; } }
+</style>
+<!--cb:head:end-->
+<meta name="robots" content="noindex">
+<style>.mock-banner{position:sticky;top:0;z-index:50;background:#1c1a19;border-bottom:1px solid #2e2b29;color:#a29d98;font:.8rem/1.4 system-ui,sans-serif;padding:.4rem 1rem;text-align:center}.mock-banner b{color:#7b8ec6}.mock-banner a{color:#daae46}
+/* p02-believed-vs-measured */
+
+.bm-table{width:100%;border-collapse:collapse;margin:1.5rem 0 0;font-size:.9rem;line-height:1.5}
+.bm-table th,.bm-table td{padding:.9rem .8rem .9rem 0;border-top:1px solid var(--border);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.bm-table thead th{border-top:0;padding-bottom:.5rem;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--learn)}
+.bm-table tbody th{font-weight:400}
+.bm-table td{color:var(--soft)}
+.bm-case{width:9rem}.bm-n{display:block;font-family:var(--mono);font-weight:700;color:var(--fg)}.bm-name{display:block;color:var(--muted);font-size:.8125rem}
+.bm-table td:nth-child(2){width:15%}.bm-table td:nth-child(3){width:21%}
+.bm-link{white-space:nowrap}.bm-link a{color:var(--accent);text-decoration:none;font-weight:600}
+@media (max-width:60rem){
+  .bm-table,.bm-table tbody,.bm-table tr,.bm-table th,.bm-table td{display:block;width:auto}
+  .bm-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .bm-table tr{margin:0 0 1rem;padding:.9rem 1rem 1rem;border:1px solid var(--border);border-radius:.6rem;background:var(--surface)}
+  .bm-table th,.bm-table td{padding:0;border:0}
+  .bm-table tbody th{margin-bottom:.6rem}
+  .bm-table td{margin-top:.55rem}
+  .bm-table td[data-label]::before{content:attr(data-label);display:block;font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--learn)}
+  .bm-case,.bm-table td:nth-child(2),.bm-table td:nth-child(3){width:auto}
+  .bm-link{white-space:normal}
+  .bm-table td.bm-link::before{content:none}
+}
+</style>
+</head>
+<body><div class="mock-banner" role="note"><b>Mockup 02</b> What I believed vs. what I measured. Not on the live site. <a href="./index.html">All mockups</a></div>
+  <!--site-nav:start--><div class="pg-prog" aria-hidden="true"><span></span></div>
+  <aside class="cs-side" aria-label="Case Files and site"><div class="cs-top"><div class="cs-who"><a class="tb-home" href="/"><img src="data:image/webp;base64,UklGRtwEAABXRUJQVlA4INAEAACQGgCdASpAAEAAPjEYiUOiIaETBTggAwS2AGKF+R5Xxn8eebK3j8CcviWLp0/E/a97s/8B7APtV9wD9IP7X1GvMB+zf7d+8V6FvQA/p/+F6wz0D/Ki/aD4Jf2q/Z/2hbm1ykvs5k0nvWcT/uesAeSz9V/2HcZ8VBxrReL+78tHzv/zP7v8A/8s/of/A7Bn7M+xH+yiuv4Q+2s/aAEcok3aKui893vHV9hSooyzUjtXfiEGmPArQ+db6LzynLVmhHoJig2jKTOeAz1OVhc6tJlMg5OuRpR0aebebWyAAAD+//40Fk0VLbjXO4HyfrUjD7dq/WrYIv5Nohxxhl1QSj9P/6+65XebfqnaTccLXPhOznVQe5M1u2RU1TCyc5eENWY4laKBcrwwDgfQxQmgkwJuvD7x1vlAsqwZge9o7Bu6GzGOm948sZSa41gF+lDHB8dbUAuURcBJHU7RUK8qmgB0VCaWOvc4PKM8loXPMRqM9C7JHSMM9+stemvlBfkQewkE8hnItzaPQUxEJp+7/hP738iv/6TMcJRoG8Ox7kQ3o/PT4ECbXA7nnm0WO1dl+3bEFf3ga/yO5fbkbAX36PP/5i6UoEV3GIxg46b/PK5jzKTiW/T/k39UEXBRPnYGJDpSlhJyUPSiRoE25TW2nBpswbG93czYgwW/4uIG8tPxmymJ9J1wgFyzJoxdjr/qLVMPe3trupD4YA178FZSH3CEya44Zk06tbZUcpoEYfkzm181AmXwM+8EGomUoXqLstDj7YzV3Tdsm54TTeXK/DyJ9nG18cv4NPfwamRh7lSioomHtBtkaUY0x7jLEeBneb7JASc59U/5G2INYbe/Zx44EPFK1rnf5aZct/HQzAggX2yRjnXWVkd27HjNlibu1iOROHowD0npwTkIBt5cH8wgSDPvaBWCuxPLKxK37HmAIzgyH8P+QkBhmdPFD1UwuoLUeUUM8WGOn+hiA1lcW8ZcGCR4CrKGM/DOPolR6w5xMjQmqsBlC959HiKb8w05V0t6QbErlJeDFCzD5+w5atz3mxW9O/SZtmbFAOjnFgzJnfwiG9bv//vWN6q6zQRjw077FH7Ql910mNpZ+NzrFLepKLdt0o0myswAuJYCajAuGMovKBdN3vrk3vG745uOGjlj1CpCZCF2pMToB6qHShzPTB4ab50sjWt+LGzfxVMCw2KOIEv2teOCgv3M6LF3EfjZ3+uyZNWQWJeW0eT4UI344FtNXpBWzlSv2yP/6mLf9pbFNWjlDyHQXQ8dt1WvO34dc30KrMdL4dfwdtkWv3V9YdpwMWmz/a5iLknEQzG+IsoSQDvkTk/1P4+QaOfStuvyPn0f7aLxCHAU6ATUVLkdLGi0/C6Lkmm7sG0JmNgVdTWvf9o5UVQi9azDjLBKOpmJ9cn1uUvU5ueid2MUhb05F2j5DEjt9P8Z/YYioVMu5oRzAO8rqX9Tz5OXb5H4m9rzZ1/DvGPmQAKTnHzTV/PS3wjfUOPEVOZpF2IvOnTQa8aIgf1qivOMJ1Pu8co5Rx+iHHS6my5CqbptA4L3pIhi8L5tjD1TnHIjxxa1y/eSpFjyEd+eMfhkXhISdWSycknE4xSDfRTR74Vxj/i1hx17LP6+xur6T7rlLG3hHJgAAA==" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a></div><nav class="cs-site" aria-label="Site"><a href="/skills/">Skills</a><a href="/case-files/" class="is-on">Cases</a><a href="/projects/">Projects</a></nav><div class="cs-mail"><a class="cs-contact" href="mailto:jak.christensen@gmail.com" data-act="mail" aria-label="Contact me: copy email address jak.christensen@gmail.com" data-tb-tip="jak.christensen@gmail.com"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span>Contact me</span></a><div class="cs-copied" role="status" aria-live="polite"><span>Email copied</span><a href="mailto:jak.christensen@gmail.com">Open mail app</a></div></div></div><button class="cs-toggle" type="button" aria-expanded="false" aria-label="All cases" title="All cases"><span><span class="cs-no">000</span>&nbsp; Introduction</span><span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body"><ol><li><a href="/case-files/" aria-current="page"><span class="cs-lab">Introduction</span><span class="cs-no">000</span></a></li><li><a href="/case-files/a-study-in-tokens/"><span class="cs-lab">Cut token&nbsp;usage</span><span class="cs-no">001</span></a></li><li><a href="/case-files/rules-for-faster-sessions/"><span class="cs-lab">Speed up slow&nbsp;sessions</span><span class="cs-no">002</span></a></li><li><a href="/case-files/finish-sessions-cleanly/"><span class="cs-lab">Finish sessions&nbsp;cleanly</span><span class="cs-no">003</span></a></li><li><a href="/case-files/keep-many-sessions-stable/"><span class="cs-lab">Keep parallel sessions&nbsp;stable</span><span class="cs-no">004</span></a></li><li><a href="/case-files/the-adventure-of-the-empty-context/"><span class="cs-lab">Start a fresh chat in&nbsp;time</span><span class="cs-no">005</span></a></li><li><a href="/case-files/choose-the-smaller-model-first/"><span class="cs-lab">Pick the cheapest&nbsp;model</span><span class="cs-no">006</span></a></li><li><a href="/case-files/price-every-line-of-your-rules/"><span class="cs-lab">Price your rules and&nbsp;hooks</span><span class="cs-no">007</span></a></li><li><a href="/case-files/run-claude-code-and-codex-side-by-side/"><span class="cs-lab">Run three agents&nbsp;together</span><span class="cs-no">008</span></a></li><li><a href="/case-files/keep-an-agent-from-stopping-too-early/"><span class="cs-lab">Let the agent finish the&nbsp;job</span><span class="cs-no">009</span></a></li><li><a href="/case-files/write-corrections-down-once/"><span class="cs-lab">Make corrections&nbsp;stick</span><span class="cs-no">010</span></a></li></ol></div></aside>
+  <div class="tb-scroll"><div class="shell"><div class="layout-nav">
+  <!--site-nav:end-->
+  <main class="page-card">
+    <h1>What I believed vs. what I measured</h1>
+    <p class="lede">Before each case I held a belief about how coding agents behave. This page puts the belief next to what I measured, one row per case, so you can see where I was right and where I was not.</p>
+    <p>Each result is quoted in short from its case, where the counting is explained. Where a case could not settle the question, the result says so.</p>
+    <table class="bm-table">
+      <thead>
+        <tr><th scope="col">Case</th><th scope="col">Belief</th><th scope="col">Test</th><th scope="col">Result</th><th scope="col">Link</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row" class="bm-case"><span class="bm-n">Case #001</span><span class="bm-name">The Empty Wallet</span></th>
+          <td data-label="Belief">My rules for the agent lower my usage.</td>
+          <td data-label="Test">I compared the weeks before and after I added them, and ran a controlled test of the rules.</td>
+          <td data-label="Result">Only the rule on running long commands in the background moved the way it should, and only with my throwaway test folders left out. The controlled test found no difference in cost or in solved tasks.</td>
+          <td data-label="Link" class="bm-link"><a href="/case-files/a-study-in-tokens/">Case #001</a></td>
+        </tr>
+        <tr>
+          <th scope="row" class="bm-case"><span class="bm-n">Case #002</span><span class="bm-name">The Stopwatch</span></th>
+          <td data-label="Belief">My agent sessions feel slow.</td>
+          <td data-label="Test">I measured where the time of my sessions went in October and November.</td>
+          <td data-label="Result">The agent was working 59 % of the time and waiting for my answer the other 41 %.</td>
+          <td data-label="Link" class="bm-link"><a href="/case-files/rules-for-faster-sessions/">Case #002</a></td>
+        </tr>
+        <tr>
+          <th scope="row" class="bm-case"><span class="bm-n">Case #003</span><span class="bm-name">The Unsigned Letter</span></th>
+          <td data-label="Belief">When an agent says &quot;done&quot;, its work is merged.</td>
+          <td data-label="Test">I counted the branches in my repositories that were not merged into main, and ran a controlled test with and without the rules.</td>
+          <td data-label="Result">68 branches were not merged. In the test the agent committed and merged in 23 of 23 runs with the rules and in 1 of 24 without them.</td>
+          <td data-label="Link" class="bm-link"><a href="/case-files/finish-sessions-cleanly/">Case #003</a></td>
+        </tr>
+        <tr>
+          <th scope="row" class="bm-case"><span class="bm-n">Case #004</span><span class="bm-name">The Overturned Chairs</span></th>
+          <td data-label="Belief">Running many sessions side by side crashes my Claude app.</td>
+          <td data-label="Test">I counted the Windows low-memory warnings before and after I cleaned up leftover programs, and compared the crashes with the warnings.</td>
+          <td data-label="Result">About 24 warnings a day before the cleanup and about 2 a day after it. 19 of 20 crash or hang events lay within 30 minutes of a warning, which is a match in time and no proof of cause.</td>
+          <td data-label="Link" class="bm-link"><a href="/case-files/keep-many-sessions-stable/">Case #004</a></td>
+        </tr>
+        <tr>
+          <th scope="row" class="bm-case"><span class="bm-n">Case #005</span><span class="bm-name">The Overflowing Notebook</span></th>
+          <td data-label="Belief">The agent gets worse as the context grows.</td>
+          <td data-label="Test">I sorted my own messages by the context size at that moment and counted corrections.</td>
+          <td data-label="Result">No loss up to 148k tokens in the test; in real sessions from 150k about a quarter more corrections, then flat up to 600k</td>
+          <td data-label="Link" class="bm-link"><a href="/case-files/the-adventure-of-the-empty-context/">Case #005</a></td>
+        </tr>
+        <tr>
+          <th scope="row" class="bm-case"><span class="bm-n">Case #006</span><span class="bm-name">The Two Business Cards</span></th>
+          <td data-label="Belief">The bigger model saves tokens because it needs fewer attempts.</td>
+          <td data-label="Test">I ran 22 real coding jobs on four setups, 240 runs first and 80 more on larger jobs.</td>
+          <td data-label="Result">Opus wrote more output per run than Sonnet (median 11,316 against 8,222 tokens) and sent more requests (median 17 against 11).</td>
+          <td data-label="Link" class="bm-link"><a href="/case-files/choose-the-smaller-model-first/">Case #006</a></td>
+        </tr>
+        <tr>
+          <th scope="row" class="bm-case"><span class="bm-n">Case #007</span><span class="bm-name">The Itemised Receipt</span></th>
+          <td data-label="Belief">Rules that the cache holds cost nothing.</td>
+          <td data-label="Test">I read the price list and ran five bug fixes at four start sizes, from no extra text to about 43,000 extra tokens.</td>
+          <td data-label="Result">They cost something. A cache read costs a twentieth of the input price on Sonnet 5.5, and each thousand extra tokens cost about 0.55 cents per task.</td>
+          <td data-label="Link" class="bm-link"><a href="/case-files/price-every-line-of-your-rules/">Case #007</a></td>
+        </tr>
+        <tr>
+          <th scope="row" class="bm-case"><span class="bm-n">Case #008</span><span class="bm-name">The Three Hats</span></th>
+          <td data-label="Belief">Claude Code does not read AGENTS.md.</td>
+          <td data-label="Test">I read the documentation of the agents on 9 December 2026.</td>
+          <td data-label="Result">Wrong, with a condition. From version 2.1.277 Claude Code reads AGENTS.md, but only when there is no CLAUDE.md.</td>
+          <td data-label="Link" class="bm-link"><a href="/case-files/run-claude-code-and-codex-side-by-side/">Case #008</a></td>
+        </tr>
+        <tr>
+          <th scope="row" class="bm-case"><span class="bm-n">Case #009</span><span class="bm-name">The Half-Eaten Dinner</span></th>
+          <td data-label="Belief">A hook that blocks the end of a turn fixes early stopping.</td>
+          <td data-label="Test">I read the log of my stop hook for a week and ran a controlled test of 10 runs.</td>
+          <td data-label="Result">The hook blocked a stop 331 times. In only 43 of the 175 cases where the agent kept working were the open items gone at its next stop. In the test every run solved every part, so it could not show an effect.</td>
+          <td data-label="Link" class="bm-link"><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a></td>
+        </tr>
+        <tr>
+          <th scope="row" class="bm-case"><span class="bm-n">Case #010</span><span class="bm-name">The Broken Record</span></th>
+          <td data-label="Belief">A rule in the rules file is enough to stop a repeated correction.</td>
+          <td data-label="Test">I ran a controlled test of 80 runs with a link rule, a link check, both, and neither.</td>
+          <td data-label="Result">The rule helps with the first reply but is not enough. In the last reply 9 of 20 runs were fully linked with the rule alone, 12 with the check alone and 15 with both.</td>
+          <td data-label="Link" class="bm-link"><a href="/case-files/write-corrections-down-once/">Case #010</a></td>
+        </tr>
+      </tbody>
+    </table>
+    <h2>Rules that come back</h2>
+    <p class="h2sub">Seven rules show up in more than one case. Each entry names the case that sets the rule out and the cases that use or mention it.</p>
+    <ol class="rules" id="recurring">
+      <li id="recurring-1">
+        <div class="what">
+          <h3 class="t">Test only what changed before a commit</h3>
+          <p class="r"><a href="/case-files/rules-for-faster-sessions/">Case #002</a> sets the rule out. <a href="/case-files/keep-many-sessions-stable/">Case #004</a> points to it because full test runs on every commit stack up when several sessions commit at once, and <a href="/case-files/a-study-in-tokens/">Case #001</a> mentions it because everything the agent reads is sent again with every later request.</p>
+        </div>
+      </li>
+      <li id="recurring-2">
+        <div class="what">
+          <h3 class="t">Run long commands in the background</h3>
+          <p class="r"><a href="/case-files/rules-for-faster-sessions/">Case #002</a> sets the rule out. <a href="/case-files/a-study-in-tokens/">Case #001</a> gives a second reason: each time the agent checks whether a command is done, it sends a new request that carries the whole conversation. <a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a> adds the other half: the agent may end its turn to wait only for something that wakes it when it is done, such as a background command or a subagent, and must check anything else itself, such as a run in another window.</p>
+        </div>
+      </li>
+      <li id="recurring-3">
+        <div class="what">
+          <h3 class="t">Hand off to a fresh session at a natural break once the context is large</h3>
+          <p class="r"><a href="/case-files/the-adventure-of-the-empty-context/">Case #005</a> sets the rule out, and <a href="/case-files/a-study-in-tokens/">Case #001</a> links to it and adds the habit of starting fresh from a <span class="term" data-term="handoff">handoff file</span> after a long break.</p>
+        </div>
+      </li>
+      <li id="recurring-4">
+        <div class="what">
+          <h3 class="t">Keep the rules file short</h3>
+          <p class="r"><a href="/case-files/write-corrections-down-once/">Case #010</a> sets the rule out. <a href="/case-files/a-study-in-tokens/">Case #001</a> links to it because every line goes out with every request, <a href="/case-files/finish-sessions-cleanly/">Case #003</a> because six pasted rules cost space in every session, and <a href="/case-files/run-claude-code-and-codex-side-by-side/">Case #008</a> because Codex stops reading rules files after 32 KiB in total.</p>
+        </div>
+      </li>
+      <li id="recurring-5">
+        <div class="what">
+          <h3 class="t">Give each parallel session its own worktree</h3>
+          <p class="r"><a href="/case-files/a-study-in-tokens/">Case #001</a> sets the rule out, and <a href="/case-files/run-claude-code-and-codex-side-by-side/">Case #008</a> applies it to Claude Code, Codex and Antigravity side by side with a branch prefix per agent. Three more cases cover what a <span class="term" data-term="worktree">worktree</span> needs afterwards: <a href="/case-files/rules-for-faster-sessions/">Case #002</a> links node_modules into a new one, <a href="/case-files/finish-sessions-cleanly/">Case #003</a> checks the branch before one is removed, and <a href="/case-files/keep-many-sessions-stable/">Case #004</a> gives each dev server its own fixed port.</p>
+        </div>
+      </li>
+      <li id="recurring-6">
+        <div class="what">
+          <h3 class="t">Never report done while something is open</h3>
+          <p class="r"><a href="/case-files/finish-sessions-cleanly/">Case #003</a> sets the rule out. <a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a> asks for the same in two other forms: a checklist file that the agent ticks off, and a closing report that names what is still open and why.</p>
+        </div>
+      </li>
+      <li id="recurring-7">
+        <div class="what">
+          <h3 class="t">Do not ask for a go-ahead on a routine step</h3>
+          <p class="r"><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a> sets the rule out. Of the 104 times I had to wake an agent that had stopped too early, 21 stops ended on a question or an offer. <a href="/case-files/rules-for-faster-sessions/">Case #002</a> has the same rule for routine steps such as committing your own work.</p>
+        </div>
+      </li>
+    </ol>
+
+    <h2>Findings that contradicted my assumptions</h2>
+    <p class="h2sub">In these four findings the numbers did not match what a rule, a hook or a popular claim promised. Each number below is quoted from its case, where the counting is explained.</p>
+    <ul class="finds">
+      <li>
+        <h3>Quality does not clearly break at 150k tokens</h3>
+        <p>One blog reports a sharp drop in quality at about 150k tokens of context. I sorted my messages by the size of the context at that moment and counted how many of them corrected the agent. The share of corrections stays flat up to about 130k tokens and then climbs: 14.0 % of my messages below 110k tokens, 16.3 % at 130-150k tokens and 18.3 % above 150k tokens. My size groups are 20k to 50k tokens wide, too wide to tell a sharp step at 150k from a steady slope. Above 200k tokens the share is 17.6 %, no higher than at 150-200k tokens. <a href="/case-files/the-adventure-of-the-empty-context/">Case #005</a> has the full count.</p>
+      </li>
+      <li>
+        <h3>Most of my own rules showed no measurable effect</h3>
+        <p>On 26 November I added a rule that tells the agent to hand off to a fresh session at about 120k tokens of context. It was meant to keep contexts short, yet the share of requests with a context above 150k tokens went from 17 % in the week before to 31 % in the week after. I compared several rules this way. Only the rule to run long commands in the background instead of waiting for them moved the way it intends, and even that held only when I left out the folders where I ran throwaway tests. Comparing token use per session and per request in the week before a rule with the week after it, only one of eight comparisons showed a difference. A controlled test then ran the same four tasks with and without my rules and found no difference in cost or solved tasks. <a href="/case-files/a-study-in-tokens/">Case #001</a> has both. The exception is <a href="/case-files/finish-sessions-cleanly/">Case #003</a>: with its rules the agent committed and merged in 23 of 23 runs, without them in 1 of 24. A controlled test of the link rule in <a href="/case-files/write-corrections-down-once/">Case #010</a> found an effect too: the agent had to name files in its answers, and the rule asks it to write each file name as a clickable link. With the rule alone, 9 of 20 final answers had every file name linked. With only a hook that sends the agent back when a file name has no link, 12 of 20 did. With rule and hook together it was 15 of 20, and with neither 0 of 20.</p>
+      </li>
+      <li>
+        <h3>The bigger model does not save tokens</h3>
+        <p>One claim says the bigger model saves tokens because it needs fewer attempts. In my first 240 runs Opus wrote more output per run than Sonnet (median 11,316 against 8,222 tokens) and sent more requests (median 17 against 11), and in 80 more runs on larger jobs Opus again wrote more output than Sonnet (about 29,500 against 18,600 tokens per run). <a href="/case-files/choose-the-smaller-model-first/">Case #006</a> has the runs.</p>
+      </li>
+      <li>
+        <h3>A stop hook settles few stops</h3>
+        <p>A <span class="term" data-term="stop-hook">stop hook</span> blocks the agent from ending its turn while open items remain. In the week of 1 to 7 December mine blocked a stop 331 times. After a block the agent kept working 175 times (53 %) and tried to stop again at once 156 times. In only 43 of those 175 cases were the open items that caused the block gone by the agent's next stop. That is 13 % of all blocks, and even that is no proof that the work was done. In a controlled test on small invented jobs all 10 runs solved every part with the hook and without it, so that test could not show an effect. <a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a> says why the hook is a safety net, not the cure.</p>
+      </li>
+    </ul>
+
+    <h2>Check your own sessions</h2>
+    <p class="h2sub">Four cases come with the script that produced their numbers. Run one on your own computer and you get the same numbers for your own work with Claude Code, so you can see whether that case's problem shows up for you too. Each script only reads your session logs or git repositories and changes nothing. The case page has the command to copy.</p>
+    <ul class="all">
+      <li><a href="/case-files/a-study-in-tokens/#run-on-your-logs">Case #001</a><span class="cs">Where do your tokens go? Requests, context size, which models used them, and whether a rule you added changed anything.</span></li>
+      <li><a href="/case-files/rules-for-faster-sessions/#run-on-your-logs">Case #002</a><span class="cs">Where does the time go? How long the agent works, how long it waits for you, and which commands take longest.</span></li>
+      <li><a href="/case-files/finish-sessions-cleanly/#run-on-your-logs">Case #003</a><span class="cs">What did your agents leave behind? Extra worktrees, branches that were never merged and commits that were never pushed.</span></li>
+      <li><a href="/case-files/write-corrections-down-once/#run-on-your-logs">Case #010</a><span class="cs">How often did an agent change your rules file, and on which days?</span></li>
+    </ul>
+
+    <p class="changelog"><span>Updated: 2026-12-11</span></p>
+  </main><!--cb:aside:start-->
+      <aside class="side side-a" aria-label="Toolkits, cases and projects">
+        <section class="side-sec" aria-labelledby="sh-kits">
+          <h3 class="side-h" id="sh-kits">Toolkits</h3>
+          <div class="kits is-collapsed" id="bundles">
+            <div class="kits-head" id="bundles-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="kits-body"><h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="k-l" d="M4 7.5v9L12 21V12"/><path class="k-r" d="M20 7.5v9L12 21"/><path class="k-tape k-tape2" d="M16 9.75v3.5"/><path class="ex k-handle" d="M8.5 4.6C8.5 -.6 15.5 -.6 15.5 4.6"/><g class="ex k-lines"><path d="M-1 10h4M-2 13h5M0 16h3"/></g><path class="ex k-arrow" d="M12 -2v7M9.2 2.4L12 5.2l2.8-2.8"/><path class="ex k-label" d="M14.4 14.6l3.4-1.9v3.2l-3.4 1.9z"/><g class="ex k-rays"><path d="M12 -2.4v-2.2M6 -.6l-1.6-1.6M18 -.6l1.6-1.6"/></g><path class="ex k-rim" d="M4 7.5L12 3l8 4.5-8 4.5z"/><g class="k-lid"><path d="M4 7.5L12 3l8 4.5-8 4.5z"/><path class="k-tape k-tape1" d="M8 5.25l8 4.5"/></g><path class="ex k-item" d="M12 5.2l1.8 1.8-1.8 1.8L10.2 7z"/><g class="ex k-mini"><path d="M12 3.4l2.4 1.4v2.8L12 9 9.6 7.6V4.8z"/><path d="M9.6 4.8L12 6.2l2.4-1.4M12 6.2V9"/></g></svg><span class="group-text"><span>Toolkits</span></span></h3><span class="group-meta"><span class="group-sign" aria-hidden="true"></span></span></div>
+            <div class="kits-body" id="kits-body">
+            <p class="kit-intro">Six bundles: five follow the stages of a job with coding agents (start the day, keep agents working, check before you share, end a chat, tidy up) and one covers 3D models. Each is a single ZIP.</p>
+            <div class="kit-row"><div class="kit-track"><button class="kit-step" type="button" data-kit="opened" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Case Opened</span></button><button class="kit-step" type="button" data-kit="investigation" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Investigation</span></button><button class="kit-step" type="button" data-kit="evidence" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Evidence</span></button><button class="kit-step" type="button" data-kit="closed" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Case Closed</span></button><button class="kit-step" type="button" data-kit="storage" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Clear Desk</span></button></div><div class="kit-track kit-track-extra"><button class="kit-step" type="button" data-kit="3d" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">3D</span></button></div></div>
+            <div class="kit-panel" id="kit-opened" hidden>
+            <div class="kit-top"><p class="kit-when">Starting a work day: see where your projects stand and what your sessions are waiting on, recall what was decided, find a question you once typed, and queue small tasks.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-case-opened.zip" download="kit-case-opened.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 5</span></a></div>
+            <p class="kit-crews">On this job: 3 Handlers, 2 Detectives</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="mission-brief"><span class="km-name">/mission-brief</span></button></li><li><button type="button" class="kit-member" data-skill="now-and-then"><span class="km-name">/now-and-then</span></button></li><li><button type="button" class="kit-member" data-skill="cold-case"><span class="km-name">/cold-case</span></button></li><li><button type="button" class="kit-member" data-skill="morning-paper"><span class="km-name">/morning-paper</span></button></li><li><button type="button" class="kit-member" data-skill="lost-and-found"><span class="km-name">/lost-and-found</span></button></li></ul>
+          </div><div class="kit-panel" id="kit-investigation" hidden>
+            <div class="kit-top"><p class="kit-when">While agents are working: pick helper agents, keep parallel sessions apart, get around a blocker, retry an answer, or let agents run on their own while you are away.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-investigation.zip" download="kit-investigation.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 5</span></a></div>
+            <p class="kit-crews">On this job: 3 Handlers, 2 Fixers</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cheap-agents"><span class="km-name">/cheap-agents</span></button></li><li><button type="button" class="kit-member" data-skill="lanes"><span class="km-name">/lanes</span></button></li><li><button type="button" class="kit-member" data-skill="touch-grass"><span class="km-name">/touch-grass</span></button></li><li><button type="button" class="kit-member" data-skill="workaround"><span class="km-name">/workaround</span></button></li><li><button type="button" class="kit-member" data-skill="reroll"><span class="km-name">/reroll</span></button></li></ul>
+          </div><div class="kit-panel" id="kit-evidence" hidden>
+            <div class="kit-top"><p class="kit-when">Before you share: measure claims and layouts, check media, test prompt changes blind, catch lost or private content.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-evidence.zip" download="kit-evidence.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 6</span></a></div>
+            <p class="kit-crews">On this job: 6 Detectives</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="fingerprints"><span class="km-name">/fingerprints</span></button></li><li><button type="button" class="kit-member" data-skill="nothing-lost"><span class="km-name">/nothing-lost</span></button></li><li><button type="button" class="kit-member" data-skill="lie-detector"><span class="km-name">/lie-detector</span></button></li><li><button type="button" class="kit-member" data-skill="blindfold"><span class="km-name">/blindfold</span></button></li><li><button type="button" class="kit-member" data-skill="measure-ui"><span class="km-name">/measure-ui</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
+          </div><div class="kit-panel" id="kit-closed" hidden>
+            <div class="kit-top"><p class="kit-when">Ending a chat: check the task is really finished, push forgotten work, mark the chat as done, and hand over to a fresh session.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-case-closed.zip" download="kit-case-closed.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 4</span></a></div>
+            <p class="kit-crews">On this job: 1 Handler, 2 Cleaners, 1 Detective</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="fresh"><span class="km-name">/fresh</span></button></li><li><button type="button" class="kit-member" data-skill="strays"><span class="km-name">/strays</span></button></li><li><button type="button" class="kit-member" data-skill="stamped"><span class="km-name">/stamped</span></button></li><li><button type="button" class="kit-member" data-skill="am-i-done"><span class="km-name">/am-i-done</span></button></li></ul>
+          </div><div class="kit-panel" id="kit-storage" hidden>
+            <div class="kit-top"><p class="kit-when">When things pile up: archive finished chats and remove merged worktrees and branches.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-clear-desk.zip" download="kit-clear-desk.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 7</span></a></div>
+            <p class="kit-crews">On this job: 1 Cleaner</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cleanup-crew"><span class="km-name">/cleanup-crew</span><span class="crew-pill">6 skills in 1</span></button></li></ul>
+          </div><div class="kit-panel" id="kit-3d" hidden>
+            <div class="kit-top"><p class="kit-when">Making 3D models usable: build a batch of game props from one word, cut a generated model into parts that move, bake it into pixel sprites for a 2D game, and check the result before you spend more on it.</p>
+            <a class="download pack-dl" href="/agent-skills/kit-3d.zip" download="kit-3d.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 4</span></a></div>
+            <p class="kit-crews">On this job: 3 Fixers, 1 Detective</p>
+            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="chop-shop"><span class="km-name">/chop-shop</span></button></li><li><button type="button" class="kit-member" data-skill="sprite-shop"><span class="km-name">/sprite-shop</span></button></li><li><button type="button" class="kit-member" data-skill="kiln"><span class="km-name">/kiln</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
+          </div>
+          </div>
+          </div>
+        </section>
+        <section class="side-sec" aria-labelledby="sh-cases">
+          <h3 class="side-h" id="sh-cases">Cases</h3>
+          <div class="side-cases" id="cases"><ul class="skills">
+            <li>
+              <a class="skill-head case-link" href="/case-files/a-study-in-tokens/">
+                <h4><span class="case-no">Case #001</span> The Empty Wallet</h4>
+                <span class="skill-sum">5 Rules + 5 Habits to <b>reduce</b> Agent Usage</span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/rules-for-faster-sessions/">
+                <h4><span class="case-no">Case #002</span> The Stopwatch</h4>
+                <span class="skill-sum">6 Rules + 3 Habits to <b>speed up</b> Agent Sessions</span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/finish-sessions-cleanly/">
+                <h4><span class="case-no">Case #003</span> The Unsigned Letter</h4>
+                <span class="skill-sum">6 Rules + 3 Habits to <b>finish</b> Agent Sessions cleanly</span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/keep-many-sessions-stable/">
+                <h4><span class="case-no">Case #004</span> The Overturned Chairs</h4>
+                <span class="skill-sum">7 Rules to keep parallel Agent Sessions <b>stable</b></span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/the-adventure-of-the-empty-context/">
+                <h4><span class="case-no">Case #005</span> The Overflowing Notebook</h4>
+                <span class="skill-sum">2 Rules to <b>hand off</b> to a fresh chat before the context gets long</span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/choose-the-smaller-model-first/">
+                <h4><span class="case-no">Case #006</span> The Two Business Cards</h4>
+                <span class="skill-sum">2 Rules + 2 Habits to <b>choose between</b> the bigger and the smaller model</span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/price-every-line-of-your-rules/">
+                <h4><span class="case-no">Case #007</span> The Itemised Receipt</h4>
+                <span class="skill-sum">4 Rules + 2 Habits to <b>price every line</b> of your rules and hooks</span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/run-claude-code-and-codex-side-by-side/">
+                <h4><span class="case-no">Case #008</span> The Three Hats</h4>
+                <span class="skill-sum">3 Rules + 4 Habits to run <b>three coding agents</b> with one in charge</span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/keep-an-agent-from-stopping-too-early/">
+                <h4><span class="case-no">Case #009</span> The Half-Eaten Dinner</h4>
+                <span class="skill-sum">4 Rules + 3 Habits to keep an agent from <b>stopping too early</b></span>
+              </a>
+            </li>
+            <li>
+              <a class="skill-head case-link" href="/case-files/write-corrections-down-once/">
+                <h4><span class="case-no">Case #010</span> The Broken Record</h4>
+                <span class="skill-sum">7 Rules + 5 Habits to <b>stop repeating corrections</b> and keep your rules file short</span>
+              </a>
+            </li>
+          </ul></div>
+        </section>
+        <section class="side-sec" aria-labelledby="sh-projects">
+          <h3 class="side-h" id="sh-projects">Projects</h3>
+          <div id="projects"><ul class="projects pgrid">
+      <li>
+        <div class="card is-soon" title="Lost lanterns against the mountain dark." id="p-little-lights-an-alpine-retreat" aria-disabled="true">
+          <div class="card-head">
+            <h2>Little Lights: An Alpine Retreat</h2>
+            <span class="coming">Coming soon</span>
+          </div>
+          <p class="desc">Lost lanterns against the mountain dark.</p>
+        </div>
+      </li>
+      <li>
+        <div class="card is-soon" title="Where the tinkering happens." id="p-tinkerlodge" aria-disabled="true">
+          <div class="card-head">
+            <h2>TinkerLodge</h2>
+            <span class="coming">Coming soon</span>
+          </div>
+          <p class="desc">Where the tinkering happens.</p>
+        </div>
+      </li>
+      <li>
+        <a class="card" title="Learn Unreal Engine's Niagara hands-on, one module at a time, right in your browser. Made for Realtime Art &amp; Visual Effects students at the Salzburg University of Applied Sciences (FH Salzburg)." id="p-niagara-workshop" href="/niagara-workshop/">
+          <div class="card-head">
+            <h2>Niagara Workshop</h2>
+            <span class="link">jakobchristensen.com/<wbr>niagara-workshop</span>
+          </div>
+          <p class="desc">Learn Unreal Engine's Niagara hands-on, one module at a time, right in your browser. Made for Realtime Art &amp; Visual Effects students at the Salzburg University of Applied Sciences (FH Salzburg).</p>
+        </a>
+      </li>
+      <li>
+        <a class="card" title="Feedback on a concept from many sides, through an AI like Claude or ChatGPT. Choir writes the prompts, and a persona plays each side." id="p-choir-critique-orchestrator" href="https://choirtool.com">
+          <div class="card-head">
+            <h2>Choir&nbsp;&nbsp;·&nbsp;&nbsp;Critique Orchestrator</h2>
+            <span class="link">choirtool.com</span>
+          </div>
+          <p class="desc">Feedback on a concept from many sides, through an AI like Claude or ChatGPT. Choir writes the prompts, and a persona plays each side.</p>
+        </a>
+      </li>
+      <li>
+        <a class="card" title="Small pixel students walk across the page and react to the objects you place on it. You make those objects with two built-in programs: Inca for 3D and Pict for 2D drawing." id="p-students-on-the-loose" href="/students-on-the-loose/">
+          <div class="card-head">
+            <h2>Students on the Loose</h2>
+            <span class="link">jakobchristensen.com/<wbr>students-on-the-loose</span>
+          </div>
+          <p class="desc">Small pixel students walk across the page and react to the objects you place on it. You make those objects with two built-in programs: <b>Inca</b> for 3D and <b>Pict</b> for 2D drawing.</p>
+        </a>
+      </li>
+      <li>
+        <a class="card" title="A guide for animation students at the Salzburg University of Applied Sciences (FH Salzburg) in Austria: equipment, software, student events, film festivals, jobs and discounts." id="p-student-handbook" href="https://studentbenefits.page">
+          <div class="card-head">
+            <h2>Student Handbook</h2>
+            <span class="link">studentbenefits.page</span>
+          </div>
+          <p class="desc">A guide for animation students at the Salzburg University of Applied Sciences (FH Salzburg) in Austria: equipment, software, student events, film festivals, jobs and discounts.</p>
+        </a>
+      </li>
+        </ul></div>
+        </section>
+      </aside><script>if(window.__classic)document.currentScript.previousElementSibling.remove()</script><!--cb:aside:end-->
+  <footer>&copy; 2026 <a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> &middot; <a href="/legal/">Imprint &amp; Privacy</a></footer>
+  <!--site-nav-end:start--></div></div></div><!--site-nav-end:end-->
+  <script>
+    (function () {
+      /* Firefox ignores text-wrap: wrap: keep the last two words of each text block together so no line holds a single word */
+      function noOrphans() {
+        var done = [];
+        Array.prototype.forEach.call(document.querySelectorAll("main li, main p, main td, main summary, main .r"), function (el) {
+          var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null;
+          while ((n = w.nextNode())) { if (n.nodeValue.trim() && !(n.parentNode.closest && n.parentNode.closest("pre"))) last = n; }
+          if (!last || done.indexOf(last) > -1) return; /* a text node sits inside several of the elements above: glue it once, or three or four words end up bound together */
+          done.push(last);
+          var v = last.nodeValue, t = v.replace(/\s+$/, ""), i = t.lastIndexOf(" ");
+          if (i > 0 && t.slice(0, i).trim()) last.nodeValue = t.slice(0, i) + "\u00a0" + t.slice(i + 1) + v.slice(t.length);
+        });
+      }
+      noOrphans();
+    })();
+  </script>
+<script>/* Smooth open/close for every <details>: one open at a time, height glides 250 ms ease. The clicked title stays where it is on screen while the sections above and below change height, so the reader never loses their place (Jakob, 2026-12-11). Reduced motion: the same, without the glide. */
+(function () {
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var MS = 250, box = document.querySelector(".tb-scroll"), narrow = matchMedia("(max-width: 60rem)");
+  function scroller() { return narrow.matches || !box ? document.scrollingElement : box; }
+  function isFold(o) { return o.tagName === "DETAILS" && !o.classList.contains("terms"); }
+  document.addEventListener("click", function (e) {
+    var s = e.target.closest && e.target.closest("summary");
+    if (!s || !s.parentNode || s.parentNode.tagName !== "DETAILS") return;
+    var inner = e.target.closest("a,button");
+    if (inner && inner !== s && s.contains(inner)) return;
+    var d = s.parentNode;
+    if (!d.animate) return;
+    e.preventDefault();
+    var opening = d._closing ? true : !d.open;
+    // the section itself plus, when it opens, every open neighbour that closes with it
+    var items = [{ el: d, open: opening }];
+    if (opening && isFold(d)) Array.prototype.forEach.call(d.parentNode.children, function (o) {
+      if (o !== d && isFold(o) && o.open) items.push({ el: o, open: false });
+    });
+    var sc = scroller(), win = sc === document.scrollingElement;
+    var host = win ? document.body : box;
+    // measure first (a glide still running counts at its current height), then stop it
+    items.forEach(function (it) { it.start = it.el.getBoundingClientRect().height; });
+    items.forEach(function (it) { if (it.el._anim) { var a = it.el._anim; it.el._anim = null; a.cancel(); } });
+    // a spacer at the end keeps the browser from clamping the scroll position while the page is shorter for a moment
+    var spacer = document.createElement("div"); spacer.setAttribute("aria-hidden", "true");
+    spacer.style.cssText = "height:" + Math.ceil(window.innerHeight + items.reduce(function (n, it) { return n + it.start; }, 0)) + "px;pointer-events:none";
+    host.appendChild(spacer);
+    var oldBehave = sc.style.scrollBehavior, oldAnchor = sc.style.overflowAnchor;
+    sc.style.scrollBehavior = "auto"; sc.style.overflowAnchor = "none";
+    var top0 = s.getBoundingClientRect().top, st0 = sc.scrollTop;
+    items.forEach(function (it) { it.el.open = it.open; it.el._closing = false; });
+    items.forEach(function (it) { it.end = it.el.getBoundingClientRect().height; });
+    var shift = s.getBoundingClientRect().top - top0;
+    var max = sc.scrollHeight - spacer.offsetHeight - sc.clientHeight;
+    var target = Math.max(0, Math.min(st0 + shift, Math.max(0, max)));
+    function finish(snap) {
+      if (spacer.parentNode) spacer.parentNode.removeChild(spacer);
+      if (snap) sc.scrollTop = target;
+      sc.style.scrollBehavior = oldBehave; sc.style.overflowAnchor = oldAnchor;
+    }
+    if (reduce) { finish(true); return; }
+    // closing sections stay open until their glide ends
+    items.forEach(function (it) { if (!it.open) { it.el.open = true; it.el._closing = true; } it.el.classList.toggle("is-closing", !it.open); });
+    var anims = items.map(function (it) {
+      var el = it.el;
+      el.style.overflow = "hidden"; el.style.boxSizing = "border-box";
+      var a = el._anim = el.animate({ height: [it.start + "px", it.end + "px"] }, { duration: MS, easing: "ease", fill: "forwards" });
+      return a;
+    });
+    var lead = anims[0], over = false;
+    function frame() {
+      if (over) return;
+      var p = lead.effect && lead.effect.getComputedTiming().progress;
+      if (p != null) sc.scrollTop = st0 + (target - st0) * p;
+      if (lead.playState === "running") requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    function done(ev) {
+      if (over) return; over = true;
+      var cut = ev && ev.type === "cancel"; /* a new click took over: it measures and scrolls from here */
+      items.forEach(function (it, i) {
+        var el = it.el;
+        if (el._anim !== anims[i]) return;
+        el._anim = null;
+        if (el._closing) el.open = false;
+        el._closing = false; el.classList.remove("is-closing"); el.style.overflow = ""; el.style.boxSizing = "";
+        anims[i].cancel();
+      });
+      finish(!cut);
+    }
+    lead.onfinish = done; lead.oncancel = done;
+    setTimeout(done, MS + 150); /* a background tab may not tick animations */
+  });
+})();
+</script>
+<script src="/case-files/terms.js" defer></script>
+<script src="/mail-copy.js" defer></script>
+<!--site-nav-js:start-->
+<script>
+(function () {
+  var ADDR = "jak.christensen@gmail.com", side = document.querySelector(".cs-side"), box = document.querySelector(".tb-scroll"), line = document.querySelector(".pg-prog span");
+  var narrow = window.matchMedia("(max-width: 60rem)"), calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  // "Contact me" copies the address, then a card says so and offers "Open mail app". Ctrl, Shift or Cmd click behave like a normal mailto link.
+  // Without clipboard access the card shows the address to select by hand instead of "Email copied".
+  document.querySelectorAll('[data-act="mail"]').forEach(function (b) {
+    var top = b.closest(".cs-top"), card = top && top.querySelector(".cs-copied"), timer = 0;
+    function hide() { if (card && (card.matches(":hover") || card.contains(document.activeElement))) { timer = setTimeout(hide, 800); return; } top && top.classList.remove("is-copied"); }
+    if (card) {
+      card.addEventListener("mouseleave", function () { clearTimeout(timer); timer = setTimeout(hide, 1200); });
+      card.addEventListener("focusout", function () { clearTimeout(timer); timer = setTimeout(hide, 1200); });
+    }
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && top) { clearTimeout(timer); top.classList.remove("is-copied"); } });
+    b.addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      function done(ok) { if (!top) return; var t = card && card.firstElementChild; if (t) t.textContent = ok === false ? ADDR : "Email copied"; top.classList.add("is-copied"); clearTimeout(timer); timer = setTimeout(hide, 4000); }
+      function legacy() {
+        var t = document.createElement("textarea"), ok = false;
+        t.value = ADDR; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+        document.body.appendChild(t); t.select();
+        try { ok = document.execCommand("copy"); } catch (e) {}
+        t.remove(); b.focus();
+        done(ok);
+      }
+      if (!navigator.clipboard) { legacy(); return; }
+      navigator.clipboard.writeText(ADDR).then(function () { done(true); }, legacy);
+    });
+  });
+  // narrow screens: the case list opens with a height glide, 250 ms ease
+  var btn = side.querySelector(".cs-toggle"), list = side.querySelector(".cs-body");
+  if (btn) btn.addEventListener("click", function () {
+    var open = !side.classList.contains("is-open");
+    btn.setAttribute("aria-expanded", String(open));
+    if (calm.matches) { side.classList.toggle("is-open", open); return; }
+    var from = list.offsetHeight;
+    side.classList.add("is-open");
+    var to = open ? list.scrollHeight : 0;
+    list.style.height = from + "px"; list.style.transition = "height 0.25s ease"; list.offsetHeight; list.style.height = to + "px";
+    setTimeout(function () { list.style.height = ""; list.style.transition = ""; if (!open) side.classList.remove("is-open"); }, 260);
+  });
+  // sidebar tooltips: the list on wide screens shows the card 8 px left of the entry (left of its number on Case pages, so the number stays visible), not at the sidebar edge 34 px away (Jakob, 2026-12-11: "nur ne spur zu weit entfernt"), and always 10 px clear of the page box scrollbar (Jakob, 2026-12-11: it overlapped the scrollbar), the top row (name, site links) and narrow screens below the entry, so the card sits next to what it explains (Jakob, 2026-12-11: the home tooltip floated far left of the name). Hover waits 0.35 s, moving on to the next entry while a card shows switches at once.
+  // getBoundingClientRect() gives screen pixels, style.left/top are page pixels: divide by the zoom of html (0.9).
+  var tip = document.createElement("div"), tipFor = null, tipTimer = 0;
+  tip.className = "cs-tip"; tip.id = "cs-tip"; tip.setAttribute("role", "tooltip"); document.body.appendChild(tip);
+  function zoom() { return parseFloat(getComputedStyle(document.documentElement).zoom) || 1; }
+  function showTip(a) {
+    clearTimeout(tipTimer);
+    if (tipFor && tipFor !== a) tipFor.removeAttribute("aria-describedby");
+    tipFor = a; tip.textContent = a.getAttribute("data-tip"); a.setAttribute("aria-describedby", "cs-tip");
+    var z = zoom(), r = a.getBoundingClientRect(), sr = side.getBoundingClientRect(), w = tip.offsetWidth * z, h = tip.offsetHeight * z, x, y;
+    var no = a.querySelector(".cs-no"), br = box.getBoundingClientRect(), edge = Math.min(no ? Math.min(r.left, no.getBoundingClientRect().left) : r.left, br.left + box.clientWidth * z - 2);
+    if (!narrow.matches && !a.closest(".cs-top") && edge - w - 8 > 4) { x = edge - w - 8; y = r.top + r.height / 2 - h / 2; }
+    else { x = Math.min(r.left, window.innerWidth - w - 8); y = r.bottom + 6; if (y + h > window.innerHeight - 4) y = r.top - h - 6; }
+    y = Math.max(6, Math.min(y, window.innerHeight - h - 6)); x = Math.max(6, x);
+    tip.style.left = (x / z) + "px"; tip.style.top = (y / z) + "px"; tip.classList.add("show");
+  }
+  function hideTip() { clearTimeout(tipTimer); tip.classList.remove("show"); if (tipFor) tipFor.removeAttribute("aria-describedby"); tipFor = null; }
+  var hover = window.matchMedia("(hover: hover)");
+  side.querySelectorAll("[data-tip]").forEach(function (a) {
+    a.addEventListener("mouseenter", function () { if (!hover.matches) return; clearTimeout(tipTimer); if (tip.classList.contains("show")) showTip(a); else tipTimer = setTimeout(function () { showTip(a); }, 350); });
+    a.addEventListener("mouseleave", hideTip);
+    a.addEventListener("focus", function () { if (a.matches(":focus-visible")) showTip(a); });
+    a.addEventListener("blur", hideTip);
+    a.addEventListener("click", hideTip);
+  });
+  side.addEventListener("scroll", hideTip, { passive: true });
+  window.addEventListener("keydown", function (e) { if (e.key === "Escape") hideTip(); });
+  // reading progress: wide screens scroll the box, narrow ones the window
+  function onScroll() {
+    if (!line) return;
+    var s = narrow.matches ? document.scrollingElement : box, max = s.scrollHeight - s.clientHeight;
+    line.style.transform = "scaleX(" + (max > 0 ? Math.min(1, s.scrollTop / max) : 0) + ")";
+  }
+  // wide screens: the mouse wheel scrolls the page box from anywhere in the window, also over the sidebar, the top bar and the empty margins (Jakob, 2026-12-11). The sidebar keeps the wheel only while its own list can still scroll that way.
+  function canScroll(el, dy) { return el.scrollHeight > el.clientHeight + 1 && (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1); }
+  // Every wheel step adds to one shared target that a frame loop eases towards. A smooth scrollBy per step restarted the glide each time and lost the rest of the last one, so ten quick steps moved 103 px instead of 1000 px (Jakob, 2026-12-11).
+  var goal = null, frame = 0;
+  function glideStep() {
+    var d = goal - box.scrollTop;
+    if (Math.abs(d) < 1) { box.scrollTo({ top: goal, behavior: "instant" }); goal = null; frame = 0; return; }
+    var was = box.scrollTop;
+    box.scrollTo({ top: was + d * 0.3, behavior: "instant" });
+    if (box.scrollTop === was) { box.scrollTo({ top: goal, behavior: "instant" }); goal = null; frame = 0; return; }
+    frame = requestAnimationFrame(glideStep);
+  }
+  window.addEventListener("wheel", function (e) {
+    if (narrow.matches || e.ctrlKey || !e.deltaY) return;
+    if (box.contains(e.target) || (side.contains(e.target) && canScroll(side, e.deltaY))) { goal = null; cancelAnimationFrame(frame); frame = 0; return; }
+    var dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? box.clientHeight : 1), max = box.scrollHeight - box.clientHeight;
+    e.preventDefault();
+    goal = Math.max(0, Math.min(max, (goal === null ? box.scrollTop : goal) + dy));
+    if (calm.matches) { box.scrollTo({ top: goal, behavior: "instant" }); goal = null; return; }
+    if (!frame) frame = requestAnimationFrame(glideStep);
+  }, { passive: false });
+  box.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+})();
+</script>
+<!--site-nav-js:end-->
+<!--cb:js:start--><script>
+(function () {
+  // Side section on the skill page and the Case File: the toolkit steps open one panel at a time (250 ms ease), nothing is open at load.
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function glide(el, change) {
+    var from = el.offsetHeight;
+    if (el._glide) el._glide.cancel();
+    change();
+    var to = el.offsetHeight;
+    if (calm || from === to) return;
+    el.style.overflow = "hidden";
+    var a = el._glide = el.animate({ height: [from + "px", to + "px"] }, { duration: 250, easing: "ease" });
+    a.onfinish = a.oncancel = function () { if (el._glide !== a) return; el._glide = null; el.style.overflow = ""; };
+  }
+  var steps = document.querySelectorAll(".kit-step"), body = document.getElementById("kits-body");
+  steps.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var open = b.getAttribute("aria-expanded") === "true";
+      glide(body, function () {
+        steps.forEach(function (s) { s.setAttribute("aria-expanded", "false"); });
+        document.querySelectorAll(".kit-panel").forEach(function (p) { p.hidden = true; });
+        if (!open) { b.setAttribute("aria-expanded", "true"); document.getElementById("kit-" + b.dataset.kit).hidden = false; }
+      });
+    });
+  });
+  // a skill chip opens that skill's page
+  document.querySelectorAll(".kit-member").forEach(function (m) {
+    m.addEventListener("click", function () { location.href = "/skills/" + m.dataset.skill + "/"; });
+  });
+})();
+</script><!--cb:js:end-->
+</body>
+</html>
