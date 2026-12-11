@@ -35,6 +35,9 @@
     .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
     .sum:has(+ .byline) { margin-bottom:.35rem; }
     .byline { color: var(--muted); font-size:.875rem; margin:0 0 1.5rem; }
+    .changelog { margin: 3rem 0 0; font-size: .875rem; color: var(--muted); max-width: none; }
+    .changelog span + span::before { content: "·"; margin: 0 .6rem; }
+    .changelog + .nextcase { margin-top: 1.25rem; }
     .case { margin: -0.75rem 0 1.5rem; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
     .case p, .case ul { margin: 0; }
     .case ul { list-style: none; padding: 0; margin-top: .35rem; }
@@ -77,6 +80,7 @@
 .layout-nav > footer { text-align: center; padding-left: 0; padding-right: 0; font-size: 0.875rem; }
 footer a { text-decoration: none; color: inherit; transition: color 0.15s ease; } /* grey like the footer text, never underlined, gold only on hover (Jakob, 2026-12-11) */
 footer a:hover, footer a:focus-visible { color: var(--accent); }
+.mail-copy, .mail-copy:hover, .mail-copy:focus-visible { text-decoration: none; } .mail-copy { color: inherit; cursor: pointer; transition: color 0.15s ease; } .mail-copy:hover, .mail-copy:focus-visible { color: var(--accent); } /* in the page CSS, not only in mail-copy.js: the name was gold until the script loaded and then faded to grey, which looked like a hover on every page load. Never underlined (Jakob, 2026-12-11) */
 :root { --border-strong: #423e3b; --f-names: ui-monospace, "Cascadia Mono", Consolas, monospace; --f-body: system-ui, -apple-system, "Segoe UI", sans-serif; }
 @media (max-width: 60rem) { .layout-nav { grid-template-columns: minmax(0, 1fr); } .layout-nav > * { grid-column: 1; } .layout-nav > main, .layout-nav > footer { padding-left: 0; padding-right: 0; } }
 @media (max-width: 30rem) { .shell { padding-inline: 0.75rem; } }
@@ -363,7 +367,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
   <main class="page-card">
     <h1 id="top">/touch-grass</h1>
     <p class="sum">Works through your plan alone while you are away, then reports back</p>
-    <p class="byline"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · <time datetime="2026-12-06">2026-12-06</time></p>
+    <p class="byline"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · <time datetime="2026-11-25">2026-11-25</time></p>
     <p>When you step away from the computer, an agent usually stops at its next question, and the <span class="term" data-term="session">session</span> then waits for hours until you come back.</p>
     <p><strong>This skill lets the agent work through your existing plan or task list alone, to the end. It answers each open question with its own recommendation, skips what only you can decide and finishes with a colour-coded report.</strong></p>
     <p>Every decision becomes its own small <span class="term" data-term="commit">commit</span>, with a log entry that says how to undo it. Outside git it logs which files it changed and how to undo that by hand. Some things always wait for you: deleting what has no backup, <span class="term" data-term="push">pushing</span>, publishing, spending money and signing in. Deploys wait as well, unless your project instructions allow them while you are away. When a step fails, the agent tries three different approaches before it reports the step as failed.</p>
@@ -380,6 +384,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <p>Not for brief pauses (&quot;brb&quot;, &quot;back in a minute&quot;), not for a single task the user is watching, and not when no plan or task list exists to work through.</p>
     <h2 id="install">Install</h2>
     <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
+    <p class="changelog"><span>Updated: <time datetime="2026-12-06">2026-12-06</time></span></p>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/now-and-then/" title="Remembers decisions and open points, so every session knows them">&larr; /now-and-then</a><a href="/skills/cold-case/" title="Collects every question your sessions are waiting on into clickable boxes">/cold-case &rarr;</a></p></nav>
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">

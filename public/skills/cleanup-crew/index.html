@@ -35,6 +35,9 @@
     .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
     .sum:has(+ .byline) { margin-bottom:.35rem; }
     .byline { color: var(--muted); font-size:.875rem; margin:0 0 1.5rem; }
+    .changelog { margin: 3rem 0 0; font-size: .875rem; color: var(--muted); max-width: none; }
+    .changelog span + span::before { content: "·"; margin: 0 .6rem; }
+    .changelog + .nextcase { margin-top: 1.25rem; }
     .case { margin: -0.75rem 0 1.5rem; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
     .case p, .case ul { margin: 0; }
     .case ul { list-style: none; padding: 0; margin-top: .35rem; }
@@ -77,6 +80,7 @@
 .layout-nav > footer { text-align: center; padding-left: 0; padding-right: 0; font-size: 0.875rem; }
 footer a { text-decoration: none; color: inherit; transition: color 0.15s ease; } /* grey like the footer text, never underlined, gold only on hover (Jakob, 2026-12-11) */
 footer a:hover, footer a:focus-visible { color: var(--accent); }
+.mail-copy, .mail-copy:hover, .mail-copy:focus-visible { text-decoration: none; } .mail-copy { color: inherit; cursor: pointer; transition: color 0.15s ease; } .mail-copy:hover, .mail-copy:focus-visible { color: var(--accent); } /* in the page CSS, not only in mail-copy.js: the name was gold until the script loaded and then faded to grey, which looked like a hover on every page load. Never underlined (Jakob, 2026-12-11) */
 :root { --border-strong: #423e3b; --f-names: ui-monospace, "Cascadia Mono", Consolas, monospace; --f-body: system-ui, -apple-system, "Segoe UI", sans-serif; }
 @media (max-width: 60rem) { .layout-nav { grid-template-columns: minmax(0, 1fr); } .layout-nav > * { grid-column: 1; } .layout-nav > main, .layout-nav > footer { padding-left: 0; padding-right: 0; } }
 @media (max-width: 30rem) { .shell { padding-inline: 0.75rem; } }
@@ -363,7 +367,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
   <main class="page-card">
     <h1 id="top">/cleanup-crew</h1>
     <p class="sum">Tidies up after agent work, asking all questions at once</p>
-    <p class="byline"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · <time datetime="2026-12-06">2026-12-06</time></p>
+    <p class="byline"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · <time datetime="2026-11-29">2026-11-29</time></p>
     <p>Agent work leaves a mess behind: <span class="term" data-term="commit">commits</span> you forgot to send anywhere, old chats in the sidebar, <span class="term" data-term="branch">branches</span> nobody needs any more. Cleaning that up means running several small skills one after another and answering their questions one by one.</p>
     <p><strong>This skill runs six clean-up skills in one fixed order. It pushes forgotten commits, archives finished sessions, removes merged branches and collects your sessions' open questions, and it asks you everything in one round.</strong></p>
     <figure class="shot"><img src="/skills/cleanup-crew/workflow_r4_v3a.png" width="2172" height="724" alt="Diagram, part A of the cleanup-crew flow: state the mode (normal, show only or away), name the model and the number of sessions, and ask for Sonnet first if the model is the expensive one. Then strays lists all repos. In away or show-only mode the push question is skipped and commits stay landed locally, otherwise the push question is asked once and a yes runs the pushes for all repos, a no leaves them landed locally. Then attic shortens the reading list, tidy-sessions archives the settled sessions, tidy-worktrees skips any live session, and the flow continues in part B." loading="lazy"><figcaption>The crew states the mode, names the <span class="term" data-term="model">model</span> and the number of <span class="term" data-term="session">sessions</span> and asks for Sonnet first if the model is the most expensive one. It then lists the repos and asks the <span class="term" data-term="push">push</span> question once, only in a normal run, before it lets /attic (the skill that archives sessions marked with a ✓) shorten the list of sessions the later steps have to read, archives settled sessions and tidies the <span class="term" data-term="worktree">worktrees</span> of archived sessions. In show-only mode every step is a dry run that changes nothing, a state file records each step, a missing single skill is skipped with one line in the report, and with more than 15 sessions at most two readers are used. Left out on purpose: the exclusion list for repos, the commit counts in the push question and the rule that attic reads no events.</figcaption></figure>
@@ -382,6 +386,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <p>Not a replacement for the single skills and not for one clean-up alone.</p>
     <h2 id="install">Install</h2>
     <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
+    <p class="changelog"><span>Updated: <time datetime="2026-12-06">2026-12-06</time></span></p>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/reroll/" title="Asks again in a new chat that never saw the first answer">&larr; /reroll</a><a href="/skills/strays/" title="Finds commits you never pushed, and pushes them after your OK">/strays &rarr;</a></p></nav>
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">
