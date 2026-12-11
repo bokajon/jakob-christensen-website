@@ -137,12 +137,13 @@ body > .view-toggle { display: none !important; }
   html, body { height: 100%; overflow: hidden; }
   /* the text column sits in the middle of the browser window (Jakob, 2026-12-11), the sidebar follows the text at a fixed gap, the scrollbar sits next to the sidebar. Where the window is too narrow to centre the text, it moves left just enough to keep clear of the scrollbar. */
   /* --vw: the window width in page pixels. html has zoom 0.9, and 100vw inside it stays the unzoomed width, so without the division the page box ran 10% too wide and its scrollbar sat on top of the sidebar links (Jakob, 2026-12-11). */
-  :root { --vw: calc(100vw / 0.9); --gap: 1.5rem; --col: min(57rem, calc(var(--vw) - var(--sb-w) - var(--gap) - 4rem)); --lft: max(0px, calc(min(calc((var(--vw) - var(--col)) / 2), calc(var(--vw) - var(--sb-w) - var(--gap) - var(--col) - 2rem)) - 1rem)); --sbl: min(calc(var(--lft) + 1rem + var(--col) + 2 * var(--gap)), calc(var(--vw) - var(--sb-w))); } /* --sbl: the sidebar follows the text at a fixed gap instead of sticking to the window edge (Jakob, 2026-12-11) */
-  .layout-nav { grid-template-columns: var(--lft) var(--col) minmax(0, 1fr); }
-  .tb-scroll { position: fixed; top: var(--tb-h); left: 0; bottom: 0; right: calc(var(--vw) - var(--sbl) + var(--gap) * 0.5); overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
+  :root { --vw: calc(100vw / 0.9); --gap: 1.5rem; --col: min(57rem, calc(var(--vw) - var(--sb-w) - var(--gap) - 4rem)); --lft: max(0px, calc(min(calc((var(--vw) - var(--col)) / 2), calc(var(--vw) - var(--sb-w) - var(--gap) - var(--col) - 2rem)) - 1rem)); --sbl: min(calc(var(--lft) + 1rem + var(--col) + 2 * var(--gap)), calc(var(--vw) - var(--sb-w))); --bxl: max(0px, calc(var(--lft) + 1rem - var(--gap))); } /* --bxl: the page box starts just left of the text, so its scrollbar sits left of the article (Jakob, 2026-12-11, a try). --sbl: the sidebar follows the text at a fixed gap instead of sticking to the window edge (Jakob, 2026-12-11) */
+  .layout-nav { grid-template-columns: max(0px, calc(var(--lft) + 1rem - var(--bxl) - 1rem - 11px)) var(--col) minmax(0, 1fr); }
+  .tb-scroll { position: fixed; top: var(--tb-h); left: var(--bxl); direction: rtl; bottom: 0; right: calc(var(--vw) - var(--sbl) + var(--gap) * 0.5); overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
+  .tb-scroll > * { direction: ltr; } /* rtl only moves the scrollbar to the left edge, the content stays ltr */
   .cs-side { position: fixed; top: var(--tb-h); left: var(--sbl); bottom: 0; width: var(--sb-w); box-sizing: border-box; overflow-y: auto; padding: 1.6rem 1rem 1.5rem 0.9rem; scrollbar-width: none; }
   .cs-side::-webkit-scrollbar { display: none; }
-  .pg-prog { right: calc(var(--vw) - var(--sbl) + var(--gap) * 0.5); } /* the reading line spans only the page box up to its scrollbar, not the sidebar (Jakob, 2026-12-11) */
+  .pg-prog { left: var(--bxl); right: calc(var(--vw) - var(--sbl) + var(--gap) * 0.5); } /* the reading line spans only the page box up to its scrollbar, not the sidebar (Jakob, 2026-12-11) */
 }
 /* narrow: name and site links stay on top, the case list is a closed bar that glides open */
 @media (max-width: 60rem) {
@@ -647,6 +648,11 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     var s = narrow.matches ? document.scrollingElement : box, max = s.scrollHeight - s.clientHeight;
     line.style.transform = "scaleX(" + (max > 0 ? Math.min(1, s.scrollTop / max) : 0) + ")";
   }
+  // wide screens: the strip left of the page box has no scroller of its own, a wheel there scrolls the page box
+  document.addEventListener("wheel", function (e) {
+    if (narrow.matches || box.contains(e.target) || side.contains(e.target)) return;
+    box.scrollBy({ top: e.deltaY * (e.deltaMode === 1 ? 16 : 1), behavior: "auto" });
+  }, { passive: true });
   box.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
