@@ -86,7 +86,7 @@
     }
     * { box-sizing: border-box; }
     /* Whole page is 10% larger (Jakob, 2026-12-07), the title h1 compensates. */
-    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; font-size: 110%; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; font-size: 110%; zoom: 0.9; } /* whole site 10% smaller, text and icons alike (Jakob, 2026-12-11) */
     /* No link on the site is underlined (Jakob, 2026-11-28). */
     a { text-decoration: none; }
     body {
@@ -368,7 +368,7 @@
     .video .cover[hidden] { display: none; }
     /* Transparent layer over the player: the player is a foreign iframe that swallows clicks, so this catches a click (play/pause) and a double click (full screen). */
     .video .hit { position: absolute; inset: 0; cursor: pointer; }
-    .video:fullscreen { max-width: none; width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0; margin: 0; background: #000; }
+    .video:fullscreen { zoom: 1.1112; max-width: none; width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0; margin: 0; background: #000; }
     /* Clip with a red channel banner baked into the top left: zoom in a bit further so it stays cropped out. */
     .video.zoom iframe, .video.zoom .cover { width: 145%; height: 145%; left: -22.5%; top: -27.5%; }
     /* Clip with black bars baked in: zoom in further, centred, so the bars stay cropped out. */

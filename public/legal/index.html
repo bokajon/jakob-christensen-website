@@ -22,7 +22,7 @@
     :root { color-scheme: dark; --bg: #141414; --fg: #f0eeec; --soft: #cfcac5; --muted: #8f8a85; --hair: rgba(240, 238, 236, 0.09); --accent: #daae46; }
     :root[data-theme="light"] { color-scheme: light; --bg: #fafaf9; --fg: #1c1917; --soft: #44403c; --muted: #78716c; --hair: rgba(28, 25, 23, 0.1); --accent: #915806; }
     * { box-sizing: border-box; }
-    html { font-size: 110%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    html { font-size: 110%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; zoom: 0.9; } /* whole site 10% smaller (Jakob, 2026-12-11) */
     body { margin: 0; background: var(--bg); color: var(--soft); font-family: "Figtree", system-ui, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
     main { max-width: 42rem; margin: 0 auto; padding: clamp(2rem, 6vw, 2.5rem) 1.5rem 2rem; }
     .back { display: inline-block; margin-bottom: clamp(2rem, 6vw, 2.5rem); color: var(--muted); font-size: 0.82rem; text-decoration: none; transition: color 0.2s ease; }
