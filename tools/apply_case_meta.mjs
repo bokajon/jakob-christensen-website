@@ -1,6 +1,6 @@
 // Case pages: author and date on one line, "How this was measured" folded on the same line at the right (Jakob, 2026-12-10, variant 2 of the case-meta mockups).
 // The fold holds the setup line, the stamp line and (2026-12-11) one link per method chapter the page has (Claims checked, How the numbers were measured, Sources),
-// each opening that chapter with the usual glide and offering a way back. No arrow after the button text: the hover colour is the only cue (Jakob, 2026-12-11).
+// each opening that chapter at once (no glide, it fought the jump), jumping there, lighting its title up once and offering a way back. No arrow after the button text: the hover colour is the only cue (Jakob, 2026-12-11).
 // The one-off conversion of the old byline/stamp paragraphs is in git history (commit before 2026-12-11). Idempotent: CSS, script, links and chapter ids are rebuilt on every run.
 // Usage: node tools/apply_case_meta.mjs [--check]
 import fs from 'node:fs';
@@ -22,6 +22,10 @@ const CSS = ` .meta-row { display:flex; justify-content:flex-start; align-items:
     .meta-body .meta-link { margin-top:.2rem; }
     .meta-body p a { color:var(--accent); text-decoration:none; transition:color .15s ease; }
     .meta-body p a:hover, .meta-body p a:focus-visible { color:var(--fg); }
+    /* the chapter a meta link jumped to lights up once, so the reader sees where they landed (Jakob, 2026-12-11) */
+    @keyframes ch-flash { 0%, 35% { background:color-mix(in srgb, var(--accent) 22%, transparent); } 100% { background:transparent; } }
+    details > summary.ch-flash { animation:ch-flash 1.6s ease-out; border-radius:4px; }
+    @media (prefers-reduced-motion: reduce) { details > summary.ch-flash { animation:none; background:color-mix(in srgb, var(--accent) 22%, transparent); } }
     /* the way back after a jump is .jump-back in tools/case-details.css (Jakob, 2026-12-11: a quiet arrow, no pill) *//*meta-end*/`;
 const JS = `<script>/* How this was measured: one fold under the title, height glides 250 ms ease, reduced motion switches it off. Its chapter links open the chapter, scroll to it and offer the way back. */
 (function () {
@@ -54,16 +58,25 @@ w.addEventListener("click", function (e) {
     var d = document.getElementById(a.getAttribute("href").slice(1)); if (!d) return;
     e.preventDefault(); hide();
     var s = scroller(); origin = s.scrollTop;
-    if (!d.open) d.querySelector("summary").click();
+    // open the chapter at once, without the fold glide: the glide moves the scroll position itself and fought the jump (Jakob, 2026-12-11)
+    if (!d.open) {
+      Array.prototype.forEach.call(d.parentNode.children, function (o) {
+        if (o.tagName !== "DETAILS" || o.classList.contains("terms")) return;
+        if (o._anim) { var an = o._anim; o._anim = null; an.cancel(); }
+        o._closing = false; o.classList.remove("is-closing"); o.style.overflow = ""; o.style.boxSizing = "";
+        if (o !== d && o.open) o.open = false;
+      });
+      d.open = true;
+    }
+    d.scrollIntoView({ block: "start", behavior: "instant" });
+    var tip = "Back to where you were"; back.dataset.tip = tip; back.setAttribute("aria-label", tip + " (you are in " + d.querySelector("summary").textContent.trim() + ")");
+    place(); back.classList.add("is-on");
+    var sum = d.querySelector("summary"); sum.classList.remove("ch-flash"); void sum.offsetWidth; sum.classList.add("ch-flash");
+    clearTimeout(sum._flash); sum._flash = setTimeout(function () { sum.classList.remove("ch-flash"); }, 1700);
     setTimeout(function () {
-      d.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
-      var tip = "Back to where you were"; back.dataset.tip = tip; back.setAttribute("aria-label", tip + " (you are in " + d.querySelector("summary").textContent.trim() + ")");
-      place(); back.classList.add("is-on");
-      setTimeout(function () {
-        watching = function () { if (Math.abs(scroller().scrollTop - origin) < 40) hide(); };
-        scroller().addEventListener("scroll", watching, { passive: true }); window.addEventListener("scroll", watching, { passive: true });
-      }, 900);
-    }, reduce ? 0 : 260);
+      watching = function () { if (Math.abs(scroller().scrollTop - origin) < 40) hide(); };
+      scroller().addEventListener("scroll", watching, { passive: true }); window.addEventListener("scroll", watching, { passive: true });
+    }, 300);
   });
 })();
 </script>

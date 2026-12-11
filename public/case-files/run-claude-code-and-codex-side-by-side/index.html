@@ -63,6 +63,10 @@
     .meta-body .meta-link { margin-top:.2rem; }
     .meta-body p a { color:var(--accent); text-decoration:none; transition:color .15s ease; }
     .meta-body p a:hover, .meta-body p a:focus-visible { color:var(--fg); }
+    /* the chapter a meta link jumped to lights up once, so the reader sees where they landed (Jakob, 2026-12-11) */
+    @keyframes ch-flash { 0%, 35% { background:color-mix(in srgb, var(--accent) 22%, transparent); } 100% { background:transparent; } }
+    details > summary.ch-flash { animation:ch-flash 1.6s ease-out; border-radius:4px; }
+    @media (prefers-reduced-motion: reduce) { details > summary.ch-flash { animation:none; background:color-mix(in srgb, var(--accent) 22%, transparent); } }
     /* the way back after a jump is .jump-back in tools/case-details.css (Jakob, 2026-12-11: a quiet arrow, no pill) *//*meta-end*/
     .crumb a, .crumb a.cases { color:var(--muted); } .crumb a:hover, .crumb a:focus-visible { color:var(--accent); }
     .casenav { margin-left:.9rem; font-family:var(--mono); font-size: .875rem; } .casenav a, .casenav span { margin-right:.55rem; } .casenav a { color:var(--muted); } .casenav a:hover, .casenav a:focus-visible { color:var(--accent); } .casenav span { color:var(--fg); } .casenav .casename { font-family:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .875rem; font-style:italic; color:var(--soft); margin-left:-.1rem; }
@@ -1014,16 +1018,25 @@ w.addEventListener("click", function (e) {
     var d = document.getElementById(a.getAttribute("href").slice(1)); if (!d) return;
     e.preventDefault(); hide();
     var s = scroller(); origin = s.scrollTop;
-    if (!d.open) d.querySelector("summary").click();
+    // open the chapter at once, without the fold glide: the glide moves the scroll position itself and fought the jump (Jakob, 2026-12-11)
+    if (!d.open) {
+      Array.prototype.forEach.call(d.parentNode.children, function (o) {
+        if (o.tagName !== "DETAILS" || o.classList.contains("terms")) return;
+        if (o._anim) { var an = o._anim; o._anim = null; an.cancel(); }
+        o._closing = false; o.classList.remove("is-closing"); o.style.overflow = ""; o.style.boxSizing = "";
+        if (o !== d && o.open) o.open = false;
+      });
+      d.open = true;
+    }
+    d.scrollIntoView({ block: "start", behavior: "instant" });
+    var tip = "Back to where you were"; back.dataset.tip = tip; back.setAttribute("aria-label", tip + " (you are in " + d.querySelector("summary").textContent.trim() + ")");
+    place(); back.classList.add("is-on");
+    var sum = d.querySelector("summary"); sum.classList.remove("ch-flash"); void sum.offsetWidth; sum.classList.add("ch-flash");
+    clearTimeout(sum._flash); sum._flash = setTimeout(function () { sum.classList.remove("ch-flash"); }, 1700);
     setTimeout(function () {
-      d.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
-      var tip = "Back to where you were"; back.dataset.tip = tip; back.setAttribute("aria-label", tip + " (you are in " + d.querySelector("summary").textContent.trim() + ")");
-      place(); back.classList.add("is-on");
-      setTimeout(function () {
-        watching = function () { if (Math.abs(scroller().scrollTop - origin) < 40) hide(); };
-        scroller().addEventListener("scroll", watching, { passive: true }); window.addEventListener("scroll", watching, { passive: true });
-      }, 900);
-    }, reduce ? 0 : 260);
+      watching = function () { if (Math.abs(scroller().scrollTop - origin) < 40) hide(); };
+      scroller().addEventListener("scroll", watching, { passive: true }); window.addEventListener("scroll", watching, { passive: true });
+    }, 300);
   });
 })();
 </script>
