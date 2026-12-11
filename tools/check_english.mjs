@@ -42,6 +42,8 @@ const PATTERNS = [
     'fronted "Whether X, I did not check" is German word order', 'I did not check whether X'],
   [/\bhelps on the\b/gi, '"helps on" is German "hilft bei"', 'helps with'],
   [/\b(?:informations|advices|feedbacks|softwares|equipments)\b/gi, 'uncountable noun in the plural', 'information, advice'],
+  [/\b(?:\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten) points\b(?! (?:to|of|on|in|for)\b)/gi,
+    'bare "N points" leaves the reader asking points of what (Jakob, 2026-12-11)', 'from 14 % to 18 %, or 4 percentage points'],
   [/\b(?:on the end of|in the internet|explain me|how it looks like|make a photo)\b/gi, 'German phrase', 'at the end of, on the internet, explain to me, what it looks like, take a photo'],
 ];
 
