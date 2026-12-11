@@ -137,8 +137,8 @@ function nextSkillHtml(s) {
   return `<nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row">${prev}${next}</p></nav>`;
 }
 // byline under the summary, like on the Case Files: name copies the mail address, date = when the original skill was made
-// (Jakob, 2026-12-11). The last change of the published SKILL.md goes into an "Updated" line at the end, above the previous
-// and next links, like the changelog line of the Case Files.
+// (Jakob, 2026-12-11). The byline reads "Jakob Christensen · Created: <date> · Updated: <date>", the update date being the last
+// change of the published SKILL.md; there is no Updated line at the end of the page any more (Jakob, 2026-12-11).
 const MAIL = '<a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a>';
 // Creation dates: the earliest of the first commit of the skill in this repo (public/agent-skills/<name> or skill-drafts/<name>)
 // and the birth date of its original folder in ~/.claude/skills, read once on 2026-12-11 and frozen here so the build does not
@@ -163,8 +163,7 @@ function skillCreated(name) {
   const first = git(["log", "--format=%cs", "--", `public/agent-skills/${name}`, `skill-drafts/${name}`]).split("\n").filter(Boolean).pop();
   return first || skillUpdated(name);
 }
-const bylineHtml = (name) => { const d = skillCreated(name); return `<p class="byline">${MAIL} · <time datetime="${d}">${d}</time></p>`; };
-const updatedHtml = (name) => { const d = skillUpdated(name); return `<p class="changelog"><span>Updated: <time datetime="${d}">${d}</time></span></p>`; };
+const bylineHtml = (name) => { const c = skillCreated(name), u = skillUpdated(name); return `<p class="byline">${MAIL} · Created: <time datetime="${c}">${c}</time> · Updated: <time datetime="${u}">${u}</time></p>`; };
 for (const s of skills) {
   const url = `${ORIGIN}/skills/${s.name}/`;
   const title = `/${s.name} - skill for coding agents | Jakob Christensen`;
@@ -231,7 +230,6 @@ ${sitePagesCss}
     ${whenParas(full).map(p => `<p>${esc(p)}</p>`).join("\n    ")}
     <h2 id="install">Install</h2>
     <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
-    ${updatedHtml(s.name)}
     ${nextSkillHtml(s)}
   </main>
   <footer>&copy; 2026 <a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> &middot; <a href="/">jakobchristensen.com</a> &middot; <a href="/legal/">Imprint &amp; Privacy</a></footer>

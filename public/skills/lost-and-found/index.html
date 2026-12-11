@@ -385,7 +385,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
   <main class="page-card">
     <h1 id="top">/lost-and-found</h1>
     <p class="sum">Finds the questions and ideas you once typed into a chat</p>
-    <p class="byline"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · <time datetime="2026-12-07">2026-12-07</time></p>
+    <p class="byline"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · Created: <time datetime="2026-12-07">2026-12-07</time> · Updated: <time datetime="2026-12-07">2026-12-07</time></p>
     <p>You remember asking a good question in some Claude Code chat a few weeks ago, but not which chat. The app's own search is weak on short messages, so it often finds nothing, and the chat logs themselves get deleted after a retention period.</p>
     <p><strong>This skill keeps a local copy of the messages you typed in your chats, and nothing the agent wrote, so you can search it by word, project and period and get back the message with its date and session.</strong></p>
     <p>On the first run it asks once before it copies anything, because every message you typed is stored in plain text on your computer until you delete it. Obvious keys and passwords are replaced by a marker in the copy, but a pattern list cannot catch everything. Messages longer than 1,500 characters are skipped, since those are almost always orders or handovers. Later runs only read the logs that changed, so they take seconds.</p>
@@ -401,7 +401,6 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <p>Not for restoring a whole deleted chat, not for assistant answers, not for searching the project or its files, and not for questions that sessions asked the user.</p>
     <h2 id="install">Install</h2>
     <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
-    <p class="changelog"><span>Updated: <time datetime="2026-12-07">2026-12-07</time></span></p>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/morning-paper/" title="After a break, shows where your work stands in one report">&larr; /morning-paper</a><a href="/skills/fingerprints/" title="Checks a folder for names, paths and keys before you share it">/fingerprints &rarr;</a></p></nav>
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">

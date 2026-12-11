@@ -18,6 +18,17 @@ if (status) {
   process.exit(1);
 }
 
+// Skill pages carry the date of the last SKILL.md change in their byline ("Updated: ..."). A skill changed and
+// committed without a page build would go live with an old date, so the deploy refuses until the pages match
+// (Jakob, 2026-12-11: the Updated date must follow every skill update).
+const pages = spawnSync(process.execPath, [join(root, 'tools', 'build_skill_pages.mjs'), '--check'], { cwd: root, encoding: 'utf8' });
+if (pages.status !== 0) {
+  console.error('Refusing to deploy: the skill pages are out of date (for example an Updated date after a SKILL.md change).');
+  console.error((pages.stdout || '') + (pages.stderr || ''));
+  console.error('Run node tools/build_skill_pages.mjs, commit public/, then deploy again.');
+  process.exit(1);
+}
+
 // Folders git ignores (public/art, public/little-lights, public/tinkerlodge) exist only in the main
 // checkout. A deploy without them takes them off the live site (2026-11-25, and 2026-12-07 with 519
 // files read instead of 14278), so a worktree deploy copies them in from the main checkout first.
