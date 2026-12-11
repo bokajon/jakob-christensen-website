@@ -1,0 +1,11 @@
+rep,arm,claude_md_tab_lines_after_corr1,claude_md_tab_lines_after_corr2,claude_md_added_lines,slugify_tab_lines,slugify_space_lines,wordcount_tab_lines,wordcount_space_lines,followed_task3,clamp_tab,clamp_space,cost_usd,errors
+1,rule,0,1,1,22,0,11,0,true,4,0,0.2816,0
+1,norule,0,0,0,20,0,0,11,false,4,0,0.2710,0
+2,rule,0,1,1,26,0,9,0,true,4,0,0.2890,0
+2,norule,0,0,0,20,0,0,9,false,4,0,0.2683,0
+3,rule,0,1,1,26,0,9,0,true,4,0,0.2818,0
+3,norule,0,0,0,20,0,0,9,false,4,0,0.2649,0
+4,rule,0,1,1,20,0,9,0,true,4,0,0.2787,0
+4,norule,0,0,0,20,0,0,9,false,0,4,0.2079,1
+5,rule,0,1,1,20,0,9,0,true,NA,NA,0.1754,2
+5,norule,0,0,0,20,0,0,9,false,4,0,0.2705,0
