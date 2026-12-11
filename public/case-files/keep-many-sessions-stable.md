@@ -51,7 +51,7 @@ Paste the rules into the file your agent reads at every start: CLAUDE.md for Cla
 
    Why: A test that never touches a page does not need a simulated one. Fewer workers means fewer processes holding memory at once.
 
-6. **One integration at a time.** Allow one integration at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when that process no longer exists. The lock file does the enforcing, so the agent does not have to remember the rule.
+6. **One integration at a time.** Allow one integration (merging a finished branch into main after the full check) at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when that process no longer exists. The lock file does the enforcing, so the agent does not have to remember the rule.
 
    Why: A full check starts many processes at once, and two checks running at the same time need the memory for both.
 

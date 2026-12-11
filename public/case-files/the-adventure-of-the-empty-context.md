@@ -43,7 +43,7 @@ Every line in a rule file is read on every request. The two rules above, as you 
 
 ### Summary
 
-- I labelled all 6,284 of my own messages that followed an agent step, from 593 Claude Code sessions in two projects (the game with 4,971 messages and this website with 1,313), and sorted them into six context sizes. A first round of 300 messages gave similar numbers, and this larger one replaces it.
+- I labelled all 6,284 of my own messages that followed an agent step, from 593 Claude Code sessions in two projects (my game project with 4,971 messages and this website with 1,313), and sorted them into six context sizes. A first round of 300 messages gave similar numbers, and this larger one replaces it.
 - The numbers show the problem, not whether the rule fixed it.
 
 ### Measurements

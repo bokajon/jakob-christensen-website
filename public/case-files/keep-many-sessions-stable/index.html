@@ -519,7 +519,7 @@ body > .view-toggle { display: none !important; }
       <li id="rule-6">
         <div class="what">
           <h3 class="t">One integration at a time</h3>
-          <p class="r">Allow one integration at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when that process no longer exists. The lock file does the enforcing, so the agent does not have to remember the rule.</p>
+          <p class="r">Allow one integration (merging a finished branch into main after the full check) at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when that process no longer exists. The lock file does the enforcing, so the agent does not have to remember the rule.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>A full check starts many processes at once, and two checks running at the same time need the memory for both.</p></div></div>
       </li>
