@@ -602,7 +602,7 @@ body > .view-toggle { display: none !important; }
 
     <section class="box" id="rule-cost">
       <h2>What these rules cost</h2>
-      <p>Every line in a rule file is read on every request. The three rules above are 1,134 characters, about 284 <span class="term" data-term="token">tokens</span>, and they go into all rule files.</p>
+      <p>Every line in a rule file is read on every request. The three rules above are 1,200 characters, about 300 <span class="term" data-term="token">tokens</span>, and they go into all rule files.</p>
     </section>
 
     <h2>Habits for you<span class="h2-note">An agent cannot do these.</span></h2>
@@ -610,9 +610,9 @@ body > .view-toggle { display: none !important; }
       <li id="habit-1">
         <div class="what">
           <h3 class="t"><span class="t-text">Give each agent its own job and note who made what</span> <span class="ev-pill ev-observed" tabindex="0" data-tip="I saw it in my own session logs, but no controlled test shows that the rule caused it.">Observed</span></h3>
-          <p class="r">Decide which jobs go to which agent and write it down. When the agents' results differ in style, note which agent made each one, because git will not tell you.</p>
+          <p class="r">Decide which jobs go to which agent and write it down. When the agents' results differ in style, put the agent's name into the name of each result or style, because git will not tell you who made it.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>In Codex a turn with an image uses the allowance about 3-5 times faster than a turn without one, so it pays to keep that work in one place. Because the styles differ, I name each texture style after the agent that painted it.</p><p>Git cannot tell the makers apart. I had a rule that every agent names itself in its commit message, but it produced not one co-author line from Codex or Antigravity in 2,785 commits, so I dropped it.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>In Codex a turn with an image uses the allowance about 3-5 times faster than a turn without one, so it pays to keep that work in one place. Because the styles differ, I name each texture style after the agent that painted it.</p><p>Git cannot tell the makers apart, and a commit line did not fix that: in 2,785 commits not one co-author line from Codex or Antigravity appeared, so a name in the file or style is the only mark I rely on.</p></div></div>
       </li>
       <li id="habit-2">
         <div class="what">
@@ -786,7 +786,7 @@ body > .view-toggle { display: none !important; }
             <li>
               <a class="skill-head case-link" href="/case-files/a-study-in-tokens/" data-skills="cheap-agents fresh lanes measure-ui">
                 <h4><span class="case-no">Case #001</span> The Empty Wallet</h4>
-                <span class="skill-sum">5 Rules + 5 Habits to <b>reduce</b> Agent Usage</span>
+                <span class="skill-sum">4 Rules + 5 Habits to <b>reduce</b> Agent Usage</span>
               </a>
             </li>
             <li>
@@ -834,7 +834,7 @@ body > .view-toggle { display: none !important; }
             <li>
               <a class="skill-head case-link" href="/case-files/keep-an-agent-from-stopping-too-early/" data-skills="am-i-done fresh strays">
                 <h4><span class="case-no">Case #009</span> The Half-Eaten Dinner</h4>
-                <span class="skill-sum">4 Rules + 3 Habits to keep an agent from <b>stopping too early</b></span>
+                <span class="skill-sum">4 Rules + 2 Habits to keep an agent from <b>stopping too early</b></span>
               </a>
             </li>
             <li>

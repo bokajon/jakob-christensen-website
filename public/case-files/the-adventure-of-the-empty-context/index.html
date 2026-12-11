@@ -547,12 +547,12 @@ body > .view-toggle { display: none !important; }
     <div class="meta-row"><span class="meta-by"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · <time datetime="2026-12-07">2026-12-07</time></span><span class="meta-dot" aria-hidden="true">·</span><button class="meta-more" type="button" aria-expanded="false" aria-controls="meta-body"><span>How this was measured</span></button></div>
     <div class="meta-body" id="meta-body" hidden><p><span class="term" data-term="my-setup">One person, Windows 10</span></p><p>Measured on 7 December 2026 in Claude Code, with two Haiku 5.5 models labelling the messages. The controlled test ran on 11 December 2026 with Sonnet 5.5.</p><p class="meta-link"><a href="#ch-claims" data-ch>Claims checked</a></p><p class="meta-link"><a href="#ch-measured" data-ch>How the numbers were measured</a></p><p class="meta-link"><a href="#ch-sources" data-ch>Sources</a></p></div>
     <aside class="sf-box" aria-labelledby="sf-h"><p class="sf-h" id="sf-h">Short finding</p>
-    <p>My <span class="term" data-term="agent">agent</span> seemed to get more things wrong late in long sessions, so I counted how often I had to correct it at different context sizes. Above about 150k tokens I corrected it more often (18 % of my messages against 14 % below 110k), and the same pattern shows up inside single sessions, but the rise is small and later messages may also be harder. A controlled test of the same four tasks with a fresh and with a full context found no drop in quality, only a higher price per task.</p></aside>
+    <p>My <span class="term" data-term="agent">agent</span> seemed to get more things wrong late in long sessions, so I counted how often I had to correct it at different context sizes. Above about 150k tokens I corrected it more often (18 % of my messages against 14 % below 110k), and the same pattern shows up inside single sessions, but the rise is small and later messages may also be harder. A controlled test of the same four tasks with a fresh and with a full context found no drop in quality, only a higher price per task (0.74 dollars more at 148k tokens). So the hand-off rule rests on cost, not on quality.</p></aside>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/fresh/">/fresh</a></p>
 
     <p class="lede">Every message you send makes the agent read the whole <span class="term" data-term="session">session</span> again, so a long conversation is slower to run. Some blogs also say its quality drops, and I wanted to know whether my own sessions show that.</p>
     <p>I labelled 6,284 of my own messages as a correction or not, because a correction is the plainest sign that the agent's last step was wrong. The context is everything the agent holds in mind at that moment, counted in <span class="term" data-term="token">tokens</span>.</p>
-    <p class="formula"><span class="label">Rule of thumb</span>Hand off to a fresh chat at a natural break once the context has grown by about 30k tokens.<small>My sessions start at about 90k tokens, so that means handing off at about 120k tokens in total. In a controlled test a full context did not make the agent worse, but it made the same task almost three times as expensive (1.14 dollars against 0.40 at 148k tokens).</small></p>
+    <p class="formula"><span class="label">Rule of thumb</span>Hand off to a fresh chat at a natural break once the context has grown by about 30k tokens.<small>My sessions start at about 90k tokens, so that means handing off at about 120k tokens in total. The reason is cost only: in a controlled test a full context did not make the agent worse, but each task call cost 0.74 dollars more (1.14 dollars against 0.40 at 148k tokens).</small></p>
 
     <nav class="glance" aria-label="The agent rules at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Hand off at a natural break once the context has grown</a></li><li><a href="#rule-2">Finish the current request first</a></li></ol></nav>
 
@@ -603,7 +603,7 @@ body > .view-toggle { display: none !important; }
           <h3 class="t"><span class="t-text">Hand off at a natural break once the context has grown</span> <span class="ev-pill ev-tested" tabindex="0" data-tip="I ran a controlled test that covers this rule. The result is on this page, whichever way it went.">Tested</span></h3>
           <p class="r">Note the context size at the start of the session. At a natural break, once the context has grown by about 30k tokens since then and the current request is done, write a handoff file with the goal, what is done, what is open and the exact paths, then start the next part in a new session. In Claude Code, the command <code>/context</code> shows the current size, and the setting <code>autoCompactWindow</code> sets how full the context gets before Claude Code summarises it on its own, which is not a handoff.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>Across 6,284 of my messages, 18 % of those above 150k tokens corrected the agent, against 14 % of those below 110k. The rise is small and later messages may belong to harder tasks, so it is a tendency, not a proven break.</p><p>I measured the total size, not the growth, and my sessions already start at about 90k tokens, so 120k means about 30k of real work.</p><p>I hand off at about 120k tokens in total, a little before the correction rate rises at 150k tokens. I did not measure that this beats waiting until 150k.</p><p>In a controlled test of the same four tasks, a context of 148k tokens left the share of solved tasks unchanged, and each task cost 0.74 dollars more than from a fresh start. So the firmer reason for the rule is that every message reads the whole session again.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>Every message makes the agent read the whole session again, so a full context costs more. In a controlled test of the same four tasks, a context of 148k tokens solved as many tasks as a fresh start, but each task call cost 0.74 dollars more (1.14 dollars against 0.40).</p><p>My sessions already start at about 90k tokens, so 120k in total means about 30k of real work. I did not measure that this beats waiting longer, and I no longer claim that the agent gets worse.</p></div></div>
       </li>
       <li id="rule-2">
         <div class="what">
@@ -669,6 +669,7 @@ body > .view-toggle { display: none !important; }
         <li>The controlled test: Sonnet 5.5 only, four tasks from one game repository, 6 runs per task and way, so 24 per way, and only tasks that the model solves in some but not all runs can show a difference. Two of the four tasks were solved in every run. The intervals come from a bootstrap over runs, split by task.</li>
         <li>The full context was built by letting the agent read and summarise 4-30 KB source files that had nothing to do with the task. That is realistic in size but not the same as a long working session with dead ends, corrections and old decisions. It tests the size, not the mess.</li>
         <li>Context sizes are the measured start context of the task, not the size during the run. The 16 runs of a first trial with 2 runs per task for the fresh start and the 148k way count as runs 1 and 2 of those cells. Runs that failed for reasons of my machine (a full disk, a crash of the test program) were removed and repeated: 2 of the 16 trial runs and 5 of the study runs. An even earlier attempt was thrown away entirely because the test program was not installed, and the test runs use their own installation of the packages from the lock file.</li>
+        <li>The first version of the hand-off rule also gave a quality reason, the rise in corrections above 150k tokens. The controlled test found no drop in solved tasks at 148k tokens, so I dropped that reason. The rule stays, with the cost of 0.74 dollars more per task as its only reason.</li>
         <li>One person, one machine, two projects.</li>
       </ul>
     </details>
@@ -732,7 +733,7 @@ body > .view-toggle { display: none !important; }
             <li>
               <a class="skill-head case-link" href="/case-files/a-study-in-tokens/" data-skills="cheap-agents fresh lanes measure-ui">
                 <h4><span class="case-no">Case #001</span> The Empty Wallet</h4>
-                <span class="skill-sum">5 Rules + 5 Habits to <b>reduce</b> Agent Usage</span>
+                <span class="skill-sum">4 Rules + 5 Habits to <b>reduce</b> Agent Usage</span>
               </a>
             </li>
             <li>
@@ -780,7 +781,7 @@ body > .view-toggle { display: none !important; }
             <li>
               <a class="skill-head case-link" href="/case-files/keep-an-agent-from-stopping-too-early/" data-skills="am-i-done fresh strays">
                 <h4><span class="case-no">Case #009</span> The Half-Eaten Dinner</h4>
-                <span class="skill-sum">4 Rules + 3 Habits to keep an agent from <b>stopping too early</b></span>
+                <span class="skill-sum">4 Rules + 2 Habits to keep an agent from <b>stopping too early</b></span>
               </a>
             </li>
             <li>

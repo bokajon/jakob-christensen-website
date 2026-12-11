@@ -3,25 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>5 Rules + 5 Habits to reduce Agent Usage | Jakob Christensen</title>
+  <title>4 Rules + 5 Habits to reduce Agent Usage | Jakob Christensen</title>
   <meta name="description" content="Rules and habits from my own use of coding agents for using fewer tokens, each with its reason.">
   <link rel="canonical" href="https://jakobchristensen.com/case-files/a-study-in-tokens/">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121110">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://jakobchristensen.com/case-files/a-study-in-tokens/">
-  <meta property="og:title" content="5 Rules + 5 Habits to reduce Agent Usage">
+  <meta property="og:title" content="4 Rules + 5 Habits to reduce Agent Usage">
   <meta property="og:description" content="Rules and habits for using less of your agent usage limit, each with its reason.">
   <meta property="og:image" content="https://jakobchristensen.com/og/case-a-study-in-tokens-cbb0e084.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="5 Rules + 5 Habits to reduce Agent Usage">
+  <meta property="og:image:alt" content="4 Rules + 5 Habits to reduce Agent Usage">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://jakobchristensen.com/og/case-a-study-in-tokens-cbb0e084.png">
   <link rel="icon" href="/favicon_v2.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192_v2.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon_v2.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"5 Rules + 5 Habits to reduce Agent Usage","description":"Rules and habits for using less of your agent usage limit, each with its reason.","datePublished":"2026-11-27","dateModified":"2026-12-08","url":"https://jakobchristensen.com/case-files/a-study-in-tokens/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"4 Rules + 5 Habits to reduce Agent Usage","description":"Rules and habits for using less of your agent usage limit, each with its reason.","datePublished":"2026-11-27","dateModified":"2026-12-08","url":"https://jakobchristensen.com/case-files/a-study-in-tokens/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --soft:#d3cfca; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --learn:#7b8ec6; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     * { box-sizing: border-box; }
@@ -538,17 +538,17 @@ body > .view-toggle { display: none !important; }
   <div class="tb-scroll"><div class="shell"><div class="layout-nav">
   <!--site-nav:end-->
   <main class="page-card">
-    <h1>5 Rules + 5 Habits to reduce Agent Usage</h1>
+    <h1>4 Rules + 5 Habits to reduce Agent Usage</h1>
     <div class="meta-row"><span class="meta-by"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · <time datetime="2026-12-11">2026-12-11</time></span><span class="meta-dot" aria-hidden="true">·</span><button class="meta-more" type="button" aria-expanded="false" aria-controls="meta-body"><span>How this was measured</span></button></div>
     <div class="meta-body" id="meta-body" hidden><p><span class="term" data-term="my-setup">One person, Windows 10</span></p><p>Measured 7 October to 11 December 2026 with Opus 5.5, Sonnet 5.5, Haiku 5.5 and Fable 5.2 in Claude Code (older models under 2 % of the messages), plus a controlled test on 10 December 2026 with Sonnet 5.5</p><p class="meta-link"><a href="#ch-claims" data-ch>Claims checked</a></p><p class="meta-link"><a href="#ch-measured" data-ch>How the numbers were measured</a></p><p class="meta-link"><a href="#ch-sources" data-ch>Sources</a></p></div>
     <aside class="sf-box" aria-labelledby="sf-h"><p class="sf-h" id="sf-h">Short finding</p>
-    <p>My usage limit ran out faster than I expected, so I measured where it went. The main driver is the conversation itself: every request sends the whole conversation to the model again, so each request costs more the longer a session runs. These 5 rules for your agent and 5 habits for you are meant to make the limit last longer. I compared the weeks before and after some of them, and a controlled test of the rules found no difference in cost or in solved tasks.</p></aside>
+    <p>My usage limit ran out faster than I expected, so I measured where it went. The main driver is the conversation itself: every request sends the whole conversation to the model again, so each request costs more the longer a session runs. These 4 rules for your agent and 5 habits for you are meant to make the limit last longer. I compared the weeks before and after some of them, and a controlled test of the rules found no difference in cost or in solved tasks.</p></aside>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/cheap-agents/">/cheap-agents</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/lanes/">/lanes</a>, <a href="/skills/measure-ui/">/measure-ui</a>, <a href="/skills/lie-detector/">/lie-detector</a>, <a href="/skills/blindfold/">/blindfold</a></p>
 
     <p class="lede">To see where my <span class="term" data-term="usage-limit">subscription limit</span> went, I had a <span class="term" data-term="script">script</span> read the 3,290 Claude Code <span class="term" data-term="session">sessions</span> on my computer from 7 October to 11 December 2026. By usage I mean how much of the limit a conversation uses up. Several rules come with a <span class="term" data-term="skill">skill</span>, for example /fresh.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Usage ≈ number of requests × average conversation length<small>because every request re-reads the whole conversation.</small></p>
 
-    <nav class="glance" aria-label="The agent rules and habits at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Keep long output out of the conversation</a></li><li><a href="#rule-2">Measure layouts, don't screenshot them</a></li><li><a href="#rule-3">Give helpers the cheapest model that works</a></li><li><a href="#rule-4">Search first, then call helpers</a></li><li><a href="#rule-5">One worktree per parallel session</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">One part, one session</a></li><li><a href="#habit-2">After a long break, start fresh</a></li><li><a href="#habit-3">Compact while the cache is still valid</a></li><li><a href="#habit-4">Switch off unused MCP servers</a></li><li><a href="#habit-5">Watch the cache hit rate</a></li></ol></nav>
+    <nav class="glance" aria-label="The agent rules and habits at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Measure layouts, don't screenshot them</a></li><li><a href="#rule-2">Give a helper agent the smaller model when a test decides whether it worked</a></li><li><a href="#rule-3">Search first, then call helpers</a></li><li><a href="#rule-4">One worktree per parallel session</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">One part, one session</a></li><li><a href="#habit-2">After a long break, start fresh</a></li><li><a href="#habit-3">Compact while the cache is still valid</a></li><li><a href="#habit-4">Switch off unused MCP servers</a></li><li><a href="#habit-5">Watch the cache hit rate</a></li></ol></nav>
 
     <p class="more" style="margin-top:2.25rem">Example</p>
     <p>Each time the <span class="term" data-term="agent">agent</span> sends the whole <span class="term" data-term="context">conversation so far</span> to the <span class="term" data-term="model">model</span>, that is one request. It happens for every reply and every tool step. The model service keeps the conversation in a cache, which makes re-reading cheaper until the cache expires. Five requests in a row add up like this, with equal steps:</p>
@@ -576,7 +576,7 @@ body > .view-toggle { display: none !important; }
       </dl>
     </div>
     <p class="h2sub">Claude Code reads <span class="term" data-term="rules-file">CLAUDE.md</span> and Codex reads AGENTS.md at the start of every session. Claude Code reads AGENTS.md only when there is no CLAUDE.md. Paste the rules into the file your agent reads, or download them.</p>
-    <p class="h2sub">Each rule is one sentence in the file, and where a Claude Code setting can do the same, the rule names it. Anthropic's best-practices page says a rule that must hold every time belongs in a hook, because the agent may decide not to apply a guideline in CLAUDE.md. Only rule 3 has such a hook behind it on my machine. The other four stay plain sentences, because each leaves room for judgement.</p>
+    <p class="h2sub">Each rule is one sentence in the file, and where a Claude Code setting can do the same, the rule names it. Anthropic's best-practices page says a rule that must hold every time belongs in a hook, because the agent may decide not to apply a guideline in CLAUDE.md. Only rule 2 has such a hook behind it on my machine. The other three stay plain sentences, because each leaves room for judgement.</p>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
       <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
@@ -584,49 +584,42 @@ body > .view-toggle { display: none !important; }
     <ol class="rules" id="orders">
       <li id="rule-1">
         <div class="what">
-          <h3 class="t"><span class="t-text">Keep long output out of the conversation</span> <span class="ev-pill ev-tested" tabindex="0" data-tip="I ran a controlled test that covers this rule. The result is on this page, whichever way it went.">Tested</span></h3>
-          <p class="r">Write long output to a log file and read only the relevant lines, not the whole file.</p>
-        </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>Whatever the agent reads is sent again with every later request.</p><p class="eff">In a controlled test the agent followed this rule more often but did not use fewer tokens (see Did the rules work?).</p></div></div>
-      </li>
-      <li id="rule-2">
-        <div class="what">
           <h3 class="t"><span class="t-text">Measure layouts, don't screenshot them</span> <span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data that it pays off for you.">My preference</span></h3>
           <p class="r">When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/measure-ui/">/measure-ui</a> skill takes these measurements for you.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>A screenshot is large and stays in the conversation. Once too many pile up, Claude Code drops the oldest, and the next request processes the conversation anew from that point instead of reading it from the cache.</p><p class="eff">The controlled test did not cover this rule.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>A screenshot is large and stays in the conversation. Once too many pile up, Claude Code drops the oldest, and the next request processes the conversation anew from that point instead of reading it from the cache.</p><p class="eff">The controlled test did not cover this rule.</p></div></div>
       </li>
-      <li id="rule-3">
+      <li id="rule-2">
         <div class="what">
-          <h3 class="t"><span class="t-text">Give helpers the cheapest model that works</span> <span class="ev-pill ev-observed" tabindex="0" data-tip="I saw it in my own session logs, but no controlled test shows that the rule caused it.">Observed</span></h3>
-          <p class="r">When you start a <span class="term" data-term="helper-agent">helper agent</span>, set its model explicitly and use the cheapest model that can do the job, escalating only when it cannot. For example Haiku (small) for search and reading, Sonnet (mid-size) at medium <span class="term" data-term="effort">effort</span> for building from a clear brief, the largest model for design and coordination. Say the model and the number of helpers before starting them, because each helper has its own context. In Claude Code, the environment variable <code>CLAUDE_CODE_SUBAGENT_MODEL</code> (set it in your shell or under <code>env</code> in your settings file) sets the model a helper gets when nothing else names one.</p>
+          <h3 class="t"><span class="t-text">Give a helper agent the smaller model when a test decides whether it worked</span> <span class="ev-pill ev-tested" tabindex="0" data-tip="I ran a controlled test that covers this rule. The result is in Case #006, whichever way it went.">Tested</span></h3>
+          <p class="r">When you hand a job to a <span class="term" data-term="helper-agent">helper agent</span> and the job has a clear brief and a test or check that says whether it worked, start the helper on the smaller model. In Claude Code, the <code>model</code> field in a subagent's definition sets its model, and the <code>effort</code> field its <span class="term" data-term="effort">effort</span> level.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/cheap-agents/">/cheap-agents</a> skill decides whether a helper is worth starting and picks the cheapest model that does its job.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 11.9 % of my usage.</p><p class="eff">The Opus share of helper requests fell from 20 % to 6 % after 26 November, but the <span class="term" data-term="confidence-interval">interval</span> includes zero, so no difference could be shown (see Did the rules work?). In the controlled test no run started a helper, so it says nothing about this rule.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>In <a href="/case-files/choose-the-smaller-model-first/">Case #006</a>, 320 runs on 22 real coding jobs showed that Sonnet at high effort cost about half of Opus per finished job or less (0.59 dollars against 1.14 on the first 18 jobs and 1.42 against 3.21 on the four larger jobs), and it solved every run, like Opus. Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 11.9 % of my usage.</p><p class="eff">In my own sessions the Opus share of helper requests fell from 20 % to 6 % after 26 November, but the <span class="term" data-term="confidence-interval">interval</span> includes zero, so no difference could be shown (see Did the rules work?). That figure is context, not the evidence for the rule.</p></div></div>
       </li>
-      <li id="rule-4">
+      <li id="rule-3">
         <div class="what">
           <h3 class="t"><span class="t-text">Search first, then call helpers</span> <span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data that it pays off for you.">My preference</span></h3>
           <p class="r">Search yourself first. Start helpers only for what your search did not find, and have them report paths and line numbers.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>Every helper adds requests of its own on top of the main conversation's.</p><p class="eff">The controlled test did not cover this rule: no run started a helper (see Did the rules work?).</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>Every helper adds requests of its own on top of the main conversation's.</p><p class="eff">The controlled test did not cover this rule: no run started a helper (see Did the rules work?).</p></div></div>
       </li>
-      <li id="rule-5">
+      <li id="rule-4">
         <div class="what">
           <h3 class="t"><span class="t-text">One worktree per parallel session</span> <span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data that it pays off for you.">My preference</span></h3>
           <p class="r">If you run several sessions on one <span class="term" data-term="repository">repository</span> at the same time, give each its own <span class="term" data-term="worktree">worktree</span> and <span class="term" data-term="branch">branch</span>, and merge one branch at a time into the main branch. In Claude Code, <code>claude --worktree &lt;name&gt;</code> starts a session in its own worktree.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/lanes/">/lanes</a> skill gives each parallel session its own worktree and branch.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-5">Why</button><div class="why-body" id="why-5" hidden><p>Two sessions working in the same folder can overwrite each other's changes, and repairing that costs extra requests.</p><p class="eff">The controlled test did not cover this rule.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>Two sessions working in the same folder can overwrite each other's changes, and repairing that costs extra requests.</p><p class="eff">The controlled test did not cover this rule.</p></div></div>
       </li>
     </ol>
-    <p>Handing off to a fresh session at a natural break once the context reaches about 120k tokens is the subject of <a href="/case-files/the-adventure-of-the-empty-context/">Case #005</a>, which counts how often I corrected the agent at each context size. You see the context size with /context in Claude Code, or in the <span class="term" data-term="status-line">status&nbsp;line</span>. On this page, the share of requests with a context above 150k did not fall after I added that rule on 26 November (see Did the rules work?). The <a href="/skills/fresh/">/fresh</a> skill notices a long session, writes a <span class="term" data-term="handoff">handoff file</span> and moves the work to a new session. Four of its summary rules come from Matt Pocock's <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener">/handoff</a> skill.</p>
+    <p>Handing off to a fresh session at a natural break once the context reaches about 120k tokens is the subject of <a href="/case-files/the-adventure-of-the-empty-context/">Case #005</a>, which counts how often I corrected the agent at each context size. You see the context size with /context in Claude Code, or in the <span class="term" data-term="status-line">status&nbsp;line</span>. On this page, the share of requests with a context above 150k rose from 17 % to 31 % after I added that rule on 26 November. That shows I did not follow the rule, not that the rule harms (see Did the rules work?). The <a href="/skills/fresh/">/fresh</a> skill notices a long session, writes a <span class="term" data-term="handoff">handoff file</span> and moves the work to a new session. Four of its summary rules come from Matt Pocock's <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener">/handoff</a> skill.</p>
     <p>Running long commands in the background and never waiting in a loop is the subject of <a href="/case-files/rules-for-faster-sessions/">Case #002</a>, which measures where the time of a session goes. It matters here because each check on whether a command has finished sends a new request that carries the whole conversation. Requests whose only action was a sleep in the foreground were 1.2 % of all requests and 0.6 % of my usage. Their share fell after 26 November, when I switched on a hook against such waiting. The fall is beyond chance in both windows (a shorter and a longer span of weeks around 26 November) when I leave out the sessions from my throwaway test folders, and in the longer window when I include them (see Did the rules work?).</p>
 
     <section class="box" id="rule-cost">
       <h2>What these rules cost</h2>
-      <p>The five rules come to about 250 tokens (1,010 characters). Like every line of an always-loaded file, they go out with every request, which is why <a href="/case-files/write-corrections-down-once/">Case #010</a> asks for a short file. To compare them with your own rule file, save the downloaded rules as claude-code-usage-rules.md in your project and give your agent this <span class="term" data-term="prompt">prompt</span>:</p>
+      <p>The four rules come to about 210 tokens (836 characters). Like every line of an always-loaded file, they go out with every request, which is why <a href="/case-files/write-corrections-down-once/">Case #010</a> asks for a short file. To compare them with your own rule file, save the downloaded rules as claude-code-usage-rules.md in your project and give your agent this <span class="term" data-term="prompt">prompt</span>:</p>
       <pre id="p-costcheck"><code>Read my CLAUDE.md (or AGENTS.md) and the rules in the file claude-code-usage-rules.md. Compare them and give me three lists: which of these rules I already have, which contradict something I wrote, and which are missing. Change nothing.</code></pre>
       <button class="btn copy" type="button" data-copy="p-costcheck">Copy the prompt</button>
       <p>My test run in a scratch folder is under Claims checked.</p>
@@ -640,48 +633,48 @@ body > .view-toggle { display: none !important; }
           <h3 class="t"><span class="t-text">One part, one session</span> <span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data that it pays off for you.">My preference</span></h3>
           <p class="r">When a task has several separate parts, give each part its own fresh session.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-7">Why</button><div class="why-body" id="why-7" hidden><p>A new part of a task rarely needs the old conversation, but if you stay in the same session, every request carries it along.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-5">Why</button><div class="why-body" id="why-5" hidden><p>A new part of a task rarely needs the old conversation, but if you stay in the same session, every request carries it along.</p></div></div>
       </li>
       <li id="habit-2">
         <div class="what">
-          <h3 class="t"><span class="t-text">After a long break, start fresh</span> <span class="ev-pill ev-observed" tabindex="0" data-tip="I saw it in my own session logs, but no controlled test shows that the rule caused it.">Observed</span></h3>
+          <h3 class="t"><span class="t-text">After a long break, start fresh</span> <span class="ev-pill ev-tested" tabindex="0" data-tip="I ran a controlled test that covers this rule. The result is in Case #005, whichever way it went.">Tested</span></h3>
           <p class="r">After a break of over an hour in a long conversation, start fresh from a handoff file. What counts as long is your call. I count growth since the start of the session: about 30k tokens of work on top of the roughly 90k tokens my sessions start with, so about 120k tokens in total (see <a href="/case-files/the-adventure-of-the-empty-context/">Case #005</a>). Check /context in a fresh session first, because a session can already start with tens of thousands of tokens of rules, tools and instructions.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/fresh/">/fresh</a> skill also resumes work from a handoff file after a long pause.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-8">Why</button><div class="why-body" id="why-8" hidden><p>On a subscription the cache of the main conversation expires after one hour (while you use your plan's included usage), so after a longer pause the whole context is written again. Requests after a pause of an hour or more made up 4.9 % of usage.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>In the controlled test of Case #005, the same task cost almost three times as much at 148k tokens of context as in a fresh session (1.14 dollars against 0.40 dollars), because every step reads the whole context again. On a subscription the cache of the main conversation also expires after one hour (while you use your plan's included usage), so after a longer pause the whole context is written again. Requests after a pause of an hour or more made up 4.9 % of my usage.</p></div></div>
       </li>
       <li id="habit-3">
         <div class="what">
           <h3 class="t"><span class="t-text">Compact while the cache is still valid</span> <span class="ev-pill ev-design" tabindex="0" data-tip="The official documentation or price list says so, and I did not measure it myself.">Documented</span></h3>
           <p class="r">Compact at natural breaks while the cache is still valid, never right after a long pause. Use <span class="term" data-term="slash-command">/rewind</span> to drop a dead end and /clear for an empty conversation.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-9">Why</button><div class="why-body" id="why-9" hidden><p>Compacting means the agent reads the whole conversation to summarise it. That is cheap while the cache is valid and expensive once it has expired.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-7">Why</button><div class="why-body" id="why-7" hidden><p>Compacting means the agent reads the whole conversation to summarise it. That is cheap while the cache is valid and expensive once it has expired.</p></div></div>
       </li>
       <li id="habit-4">
         <div class="what">
           <h3 class="t"><span class="t-text">Switch off unused MCP servers</span> <span class="ev-pill ev-design" tabindex="0" data-tip="The official documentation or price list says so, and I did not measure it myself.">Documented</span></h3>
           <p class="r">Turn off <span class="term" data-term="mcp-server">MCP servers</span> you do not use.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-10">Why</button><div class="why-body" id="why-10" hidden><p>On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise the description of every tool goes out with each request.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-8">Why</button><div class="why-body" id="why-8" hidden><p>On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise the description of every tool goes out with each request.</p></div></div>
       </li>
       <li id="habit-5">
         <div class="what">
           <h3 class="t"><span class="t-text">Watch the cache hit rate</span> <span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data that it pays off for you.">My preference</span></h3>
           <p class="r">Check the <span class="term" data-term="cache-hit-rate">cache hit rate</span> with /usage (Claude Code v2.1.251 or later, main conversation only). The Claude Code setting <code>statusLine</code> can run a script that shows it live (see Check your own setup).</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-11">Why</button><div class="why-body" id="why-11" hidden><p>A low rate means you pay the higher write price too often.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-9">Why</button><div class="why-body" id="why-9" hidden><p>A low rate means you pay the higher write price too often.</p></div></div>
       </li>
     </ol>
     <p>Keeping always-loaded rule files short, and how to do it without losing a rule, is the subject of <a href="/case-files/write-corrections-down-once/">Case #010</a>. One detail comes from this page: a small index file points to topic files that are read only when needed. It names them by path and does not <code>@import</code> them, because an imported file loads together with the file that imports it. After I trimmed my own rule file on 29 November, the median context of a session's first request did not fall (see Did the rules work?).</p>
 
     <h2>Did the rules work?</h2>
-    <p>This page shows where my usage went, not whether a rule fixes it. So I compared the weeks before and after two changes. On 26 November I switched on a rule that tells the agent to hand off to a fresh session at about 120k tokens of context (Case #005) and two hooks, one behind helper-model rule 3 and one against waiting in a loop for background commands (Case #002). On 29 November I trimmed my own rules file (Case #010). For the habits I measured only the problem they address, not their effect.</p>
+    <p>This page shows where my usage went, not whether a rule fixes it. So I compared the weeks before and after two changes. On 26 November I switched on a rule that tells the agent to hand off to a fresh session at about 120k tokens of context (Case #005) and two hooks, one behind helper-model rule 2 and one against waiting in a loop for background commands (Case #002). On 29 November I trimmed my own rules file (Case #010). For the habits I measured only the problem they address, not their effect.</p>
     <p>Only the rule on waiting in the background (Case #002) moved in the intended direction beyond chance in both windows (a shorter and a longer span of weeks around 26 November), and only with the sessions from my throwaway test folders left out (see How the numbers were measured). With them included, only the longer window holds. The trimmed rules file (29 November) did not lower the median context of a session's first request in either window, so I do not count it. Usage per session and per request showed no difference in seven of the eight comparisons. In the eighth, usage per request rose by about a tenth between the weeks before and after 26 November in the longer window, and the interval of that difference only just excludes zero.</p>
     <div class="tw"><table class="wide">
       <thead><tr><th>Rule or habit</th><th>What I counted</th><th>Before</th><th>After</th><th>What it shows</th></tr></thead>
       <tbody>
-        <tr><td>Handoff at about 120k (Case #005)</td><td>Share of main-conversation requests with a context above 150k</td><td>17 %</td><td>31 %</td><td>It rose, the opposite of the intent. The longer window (32 % before, 33 % after) shows no difference.</td></tr>
-        <tr><td>Rule 3, cheapest helper model</td><td>Opus share of helper requests</td><td>20 %</td><td>6 %</td><td>It fell, but the interval includes zero, so no difference could be shown. The longer window gives 17 % and 5 % with the same result.</td></tr>
+        <tr><td>Handoff at about 120k (Case #005)</td><td>Share of main-conversation requests with a context above 150k</td><td>17 %</td><td>31 %</td><td>It rose, which shows I did not follow the rule, not that the rule harms. The longer window (32 % before, 33 % after) shows no difference.</td></tr>
+        <tr><td>Rule 2, smaller helper model</td><td>Opus share of helper requests</td><td>20 %</td><td>6 %</td><td>It fell, but the interval includes zero, so no difference could be shown. The longer window gives 17 % and 5 % with the same result.</td></tr>
         <tr><td>Background commands (Case #002)</td><td>Share of requests that only waited with a sleep in the foreground</td><td>1.6 %</td><td>1.0 %</td><td>It fell, and the interval of the difference excludes zero, in both windows (1.7 % before and 1.0 % after in the longer one). With my test folders included, the shorter window shows no effect beyond chance (1.5 % before and 1.0 % after).</td></tr>
         <tr><td>Short rule file (Case #010)</td><td>Median context of a session's first request</td><td>89k</td><td>95k</td><td>It rose. Over a longer window it did not change (86k before and 86k after), so the two windows disagree.</td></tr>
       </tbody>
@@ -691,13 +684,12 @@ body > .view-toggle { display: none !important; }
     <div class="tw"><table class="wide">
       <thead><tr><th>Rule</th><th>What I counted</th><th>Without rules</th><th>With rules</th><th>What it shows</th></tr></thead>
       <tbody>
-        <tr><td>Rule 1, long output out of the conversation</td><td>Runs that sent output to a log file at least once</td><td>18 of 24</td><td>23 of 23</td><td>The agent followed it more often: it sent output to a log file 4.2 times per run with rules against 1.9 without. It did not use fewer tokens: 2.3 million per run with rules against 2.1 million without, and the interval of the difference includes zero.</td></tr>
-        <tr><td>Rules 3 and 4, helpers</td><td>Runs that started a helper</td><td>0 of 24</td><td>0 of 23</td><td>No run started a helper, so the test says nothing about these two rules.</td></tr>
+        <tr><td>Rules 2 and 3, helpers</td><td>Runs that started a helper</td><td>0 of 24</td><td>0 of 23</td><td>No run started a helper, so the test says nothing about these two rules.</td></tr>
         <tr><td>All rules together</td><td>Cost per run</td><td>0.74 dollars</td><td>0.77 dollars</td><td>No difference could be shown. The interval of the difference runs from 0.06 dollars less to 0.14 dollars more.</td></tr>
         <tr><td>All rules together</td><td>Tasks solved</td><td>20 of 24</td><td>18 of 23</td><td>No difference. Three tasks were solved in every run, and on the hardest one both groups failed the same hidden test.</td></tr>
       </tbody>
     </table></div>
-    <p>In these four tasks the rules neither cost nor saved anything measurable. Rules 2 and 5 were not tested: no task had a web page and every run worked alone.</p>
+    <p>In these four tasks the rules neither cost nor saved anything measurable. Rules 1 and 4 were not tested: no task had a web page and every run worked alone.</p>
 
     <section class="box steps" id="check-your-setup">
     <h2>Check your own setup</h2>
@@ -758,7 +750,7 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
       </tbody>
     </table></div>
     <h3>Compare your rules with the downloaded rules (the prompt under Rules for your agent)</h3>
-    <p>I ran this prompt on Sonnet in a scratch folder with a four-line CLAUDE.md (hand over to a fresh session when the conversation gets long, run every helper on the largest model, run the full test suite after every change, answer in short sentences) and the seven rules of this page's first version. It found the handoff rule already there, two contradictions (targeted tests against full tests after every change, the helper rule against the largest-model helpers) and four rules missing (layouts, search first, waiting in a loop, worktrees). Two of those rules have since moved to other cases and the tests rule was shortened, so the result no longer matches the five rules above one to one.</p>
+    <p>I ran this prompt on Sonnet in a scratch folder with a four-line CLAUDE.md (hand over to a fresh session when the conversation gets long, run every helper on the largest model, run the full test suite after every change, answer in short sentences) and the seven rules of this page's first version. It found the handoff rule already there, two contradictions (targeted tests against full tests after every change, the helper rule against the largest-model helpers) and four rules missing (layouts, search first, waiting in a loop, worktrees). Two of those rules have since moved to other cases and the tests rule was shortened, so the result no longer matches the four rules above one to one.</p>
     <h3>Let your agent add it up (prompt 2 under Check your own setup)</h3>
     <p>I ran it on a short session of 20 requests. The agent reported 1,146,849 tokens read from the cache, 34,508 written and 40 uncached, a share of 97.08 % and no request after a pause of more than one hour. My own script counted the same, give or take the requests the answer itself added. A first version of this prompt without the sentence about repeated requests counted some requests twice and reported a share of 99.97 %, so keep that sentence.</p>
     <h3>Show the cache in the status line (the script)</h3>
@@ -840,7 +832,7 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
       </table></div>
       <p>All numbers are estimated from the local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects, one per conversation and per helper agent). Shares are not amounts paid. Claude Code writes some requests into the transcript more than once, so I counted each once. Writing to the cache costs more when the cache is kept for one hour than for five minutes, so I priced each write by the kind the transcript records. Uncached input is 0.0 % because nearly all input was served from or written to the cache. For the 1,584 sessions where Claude Code records its own cost above 1 USD, my estimate matched it at the median.</p>
       <p>The sizes of tool results and images are rougher: four characters of text count as one token, images are counted by their pixel size, and each result counts again for every later request until the conversation is compacted. A script of mine shortens some long shell output, so those sizes may be low. Newer models also split text into more tokens than four characters per token suggests (up to about 30 % more for Opus 4.7 and later, per Anthropic, not checked by me), so the sizes may be low for that reason too.</p>
-      <p>Two token thresholds appear on this page, and both are working values, not documented limits. 120k is where the handoff rule from Case #005 says to hand off: my sessions start at about 90k tokens, so it means about 30k tokens of work. 150k is the line above which the script counts requests, a round number near where Case #005 found my corrections rise. It is not set to match the rule, so the count shows whether long contexts became rarer, not whether the rule was followed.</p>
+      <p>Two token thresholds appear on this page, and both are working values, not documented limits. 120k is where the handoff rule from Case #005 says to hand off: my sessions start at about 90k tokens, so it means about 30k tokens of work. 150k is the line above which the script counts requests, a round number near where Case #005 found my corrections rise. It is not set to match the rule, so the count shows whether long contexts became rarer. If they did not, that points to me not following the rule, but the count does not prove it.</p>
 
     <figure class="fig">
       <h3>Where the usage went, all sessions</h3>
@@ -871,20 +863,20 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
 
       <h3>Method and limitations</h3>
       <ul class="open">
-        <li>The size of the rules is about 250 tokens (1,010 characters divided by four), not a measurement.</li>
+        <li>The size of the rules is about 210 tokens (836 characters divided by four), not a measurement.</li>
         <li>Anthropic does not document how the subscription limit weighs each kind of token, so a share of usage here is not a share of a weekly limit.</li>
         <li>These are the sessions of one person, with my kind of work, my projects and my settings.</li>
         <li>The shares show where usage went, not what a rule would save, which needs the same work done twice. The controlled test of 10 December did that for four tasks. The before and after comparison cannot separate a rule from the other changes of those weeks.</li>
         <li>The one measured result, on waiting in the background, depends on which sessions are left out: it holds in both windows with <code>--skip temp</code> and in one of them without it. The exclusion is my choice and it moves this result, so treat it with caution.</li>
         <li>The worktree rule was not measured, and neither was whether helpers cost less than the same work without them.</li>
-        <li>The controlled test ran one model on four tasks from one repository, 6 runs per task and group, in throwaway copies without a remote. Its intervals come from 10,000 resamples within each task. One run crashed and is left out. The rules file also held the rules of Case #003, so a difference could not be pinned on a single rule.</li>
+        <li>The controlled test ran one model on four tasks from one repository, 6 runs per task and group, in throwaway copies without a remote. Its intervals come from 10,000 resamples within each task. One run crashed and is left out. The rules file also held the rules of Case #003, so a difference could not be pinned on a single rule. It also held a rule to keep long output in a log file, which I dropped from this page because the test showed no saving (2.3 million tokens per run with the rules against 2.1 million without, and the interval of the difference includes zero).</li>
         <li>The shares of tool results (14 %) and images (2 %) among all context tokens sent are less exact, because their sizes are guessed from characters and pixels.</li>
         <li>The count of requests that only slept covers only sleep commands, not other ways of waiting. A hook that blocks them was not tested.</li>
         <li>The table of what resets the cache follows the Claude Code documentation of 6 December 2026 and was not measured.</li>
       </ul>
 
       <h3>Changes to this page</h3>
-      <p>On 8 and 9 December I rebuilt every number with measure-tokens.mjs, because the first calculation could not be repeated. That changed the counts of sessions and requests, several shares and the result for the short rule file, which no longer shows a fall. On 8 December I added the chapter Did the rules work? and moved the rules on handoff, on waiting in the background and on a short rule file to the cases that measure them (Cases #005, #002 and #010). On 10 December I added the controlled test to that chapter, and the opening now says 5 habits, not 6, and mentions the test. On 11 December I extended the end of the window from 1 December to 11 December and updated every number that depends on it. The before and after comparison keeps its weeks around 26 November.</p>
+      <p>On 8 and 9 December I rebuilt every number with measure-tokens.mjs, because the first calculation could not be repeated. That changed the counts of sessions and requests, several shares and the result for the short rule file, which no longer shows a fall. On 8 December I added the chapter Did the rules work? and moved the rules on handoff, on waiting in the background and on a short rule file to the cases that measure them (Cases #005, #002 and #010). On 10 December I added the controlled test to that chapter, and the opening now says 5 habits, not 6, and mentions the test. On 11 December I dropped the rule on long output and log files because the test showed no saving, rewrote the helper-model rule from Case #006 and the handoff habit from Case #005, and renumbered the rules. On 11 December I extended the end of the window from 1 December to 11 December and updated every number that depends on it. The before and after comparison keeps its weeks around 26 November.</p>
     </details>
 
     <details id="ch-sources">
@@ -953,7 +945,7 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
             <li>
               <a class="skill-head case-link is-here" aria-current="page" href="/case-files/a-study-in-tokens/" data-skills="cheap-agents fresh lanes measure-ui">
                 <h4><span class="case-no">Case #001</span> The Empty Wallet</h4>
-                <span class="skill-sum">5 Rules + 5 Habits to <b>reduce</b> Agent Usage</span>
+                <span class="skill-sum">4 Rules + 5 Habits to <b>reduce</b> Agent Usage</span>
               </a>
             </li>
             <li>
@@ -1001,7 +993,7 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
             <li>
               <a class="skill-head case-link" href="/case-files/keep-an-agent-from-stopping-too-early/" data-skills="am-i-done fresh strays">
                 <h4><span class="case-no">Case #009</span> The Half-Eaten Dinner</h4>
-                <span class="skill-sum">4 Rules + 3 Habits to keep an agent from <b>stopping too early</b></span>
+                <span class="skill-sum">4 Rules + 2 Habits to keep an agent from <b>stopping too early</b></span>
               </a>
             </li>
             <li>

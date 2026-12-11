@@ -1,4 +1,4 @@
-# 4 Rules + 3 Habits against stopping early
+# 4 Rules + 2 Habits against stopping early
 
 Jakob Christensen · 2026-12-11
 
@@ -6,7 +6,7 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured 31 October to 7 December 2026 in Claude Code, plus a stop-hook test on 11 December (10 runs, 1.37 dollars).
 
-**Short finding.** My agents kept ending a job with work still left, and I kept typing a one-word message to get them going again. I counted how often that happened and what the agent had said just before. These 4 rules for your agents and 3 habits for you are what I would set up first. A first controlled test of the stop hook could not show an effect, because Sonnet solved every part in all 10 runs, with the hook and without it.
+**Short finding.** My agents kept ending a job with work still left, and I kept typing a one-word message to get them going again. I counted how often that happened and what the agent had said just before. These 4 rules for your agents and 2 habits for you are what I would set up first. A first controlled test of a stop hook could not show an effect, because Sonnet solved every part in all 10 runs, with the hook and without it, so I do not recommend the hook.
 
 **Relevant skills:** [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/strays](https://jakobchristensen.com/skills/strays/)
 
@@ -68,17 +68,7 @@ Every line in a rules file is read on every request. The four rules above, as do
 
    Why: 20 of my 135 wake-ups were planned stops. Without a marker I could not tell a planned gate from a stop that cost me time, so I had to read each one.
 
-2. **Use a stop hook as a safety net, not as the cure.** *Evidence: Tested.* A hook that blocks the end of a turn while a checklist has open items catches the careless stops. Keep a cap on how often it may block, so that it cannot loop, and let it read what the agent just said.
-
-   Why: Even with my hook, 301 stops with open items got through in one week, 43 of them after the hook had used up its blocks. A hook cannot decide whether the job is really done.
-
-   In Claude Code the cap is built in: after 8 blocks in a row the turn ends anyway, and the count starts again whenever the agent calls a tool. The setting `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` changes that number. The Codex documentation names no such cap, so a Codex hook needs its own. The input of a stop hook holds the agent's last message as `last_assistant_message`, so the hook does not have to open the session file. In Claude Code, a stop hook can also be a prompt hook, where a model reads the input and decides whether the job is done. Codex reads such hooks but skips them.
-
-   Effect I could measure: from 1 to 7 December the hook blocked a stop 331 times. The agent kept working after 175 of them (53 %) and stopped again at once after 156. In 43 of the 175 (13 % of all blocks) the open items did not come back at a later block, and I counted these blocks as closed. That does not prove the job was finished (see How the numbers were measured).
-
-   Effect in the controlled test: all 10 runs solved every part with the hook and without it, so no effect could be shown. The hook blocked once, wrongly, in a run that had already solved everything (see Does the stop hook help in a controlled test?).
-
-3. **Count your own wake-up messages once a week.** *Evidence: My preference.* Count only the ones you typed after the agent had really stopped, so you can see whether a new rule helps. The script [count-wakeups.mjs](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/count-wakeups.mjs) does this for Claude Code session files: run `node count-wakeups.mjs` and it prints the count per week.
+2. **Count your own wake-up messages once a week.** *Evidence: My preference.* Count only the ones you typed after the agent had really stopped, so you can see whether a new rule helps. The script [count-wakeups.mjs](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/count-wakeups.mjs) does this for Claude Code session files: run `node count-wakeups.mjs` and it prints the count per week.
 
    Why: The count follows how much parallel work I had to merge into the main branch in each period, so it moves for reasons other than my rules and I cannot say the new rules lowered it.
 
@@ -94,6 +84,8 @@ On 11 December I tried to test the stop hook the way I tested the rules of Case 
 
 Every run solved every part, with the hook and without it, so this test cannot show an effect. The hook blocked once, in a run that had already solved all 6 parts: its closing report held a phrase that my hook reads as open work, so the agent had to go on for 3 more rounds. In this test Sonnet 5.5 did not stop early on a short job with a clear list. The 301 stops with open items in my log come from long real sessions with background runs, questions and several jobs at once, and a small invented repository does not recreate that. I stopped after three versions because even the runs without a hook never ended with open parts.
 
+The hook log points the same way. From 1 to 7 December my hook blocked a stop 331 times. The agent kept working after 175 of them (53 %) and stopped again at once after 156. In 43 of the 175 (13 % of all blocks) the open items did not come back at a later block, and I counted these blocks as closed. That does not prove the job was finished (see How the numbers were measured). Even with the hook, 301 stops with open items got through in one week, 43 of them after the hook had used up its blocks. A hook cannot decide whether the job is really done, so I do not recommend a stop hook here.
+
 ## Claims checked
 
 | Claim | What I found |
@@ -107,8 +99,8 @@ Every run solved every part, with the hook and without it, so this test cannot s
 ### Summary
 
 - I read the log of my stop hook and the session files from 31 October to 7 December. In the session files I took every message I typed right after the agent had ended its turn, which the file marks on the agent's last reply, and kept three kinds: a bare one-word "continue", a short order with "continue" and a few more words, and a longer message asking why the agent had stopped. I read the 135 messages and what the agent wrote before each one and sorted them by hand into seven groups.
-- On 11 December I ran a controlled test of my stop hook: 10 runs of Sonnet 5.5 on small invented repositories, with and without the hook, for 1.37 dollars. Every run solved every part, so the test shows no effect. The hook blocked once, wrongly.
-- Unless a rule or habit says Effect I could measure, its numbers show the problem, not whether the rule fixed it.
+- On 11 December I ran a controlled test of my stop hook: 10 runs of Sonnet 5.5 on small invented repositories, with and without the hook, for 1.37 dollars. Every run solved every part, so the test shows no effect. The hook blocked once, wrongly. I dropped the stop hook as a recommendation because the test showed no effect and one false block.
+- The numbers under Why show the problem, not whether a rule fixed it.
 
 ### Measurements
 

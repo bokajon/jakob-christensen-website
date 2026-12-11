@@ -547,7 +547,7 @@ body > .view-toggle { display: none !important; }
     <p class="lede">By "landed" I mean merged into the project's default branch (usually main). If your team reviews <span class="term" data-term="pull-request">pull requests</span>, the agent can finish its part while the work still waits for approval. Until then the work sits on a side branch, and closing the chat is the easiest way to forget it.</p>
     <p class="formula"><span class="label">Rule of thumb</span>Done means committed, merged, pushed and nothing waiting.<small>An agent that says "done" once it has committed leaves the rest for you to find later.</small></p>
 
-    <nav class="glance" aria-label="The agent rules and habits at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Merge before you say done</a></li><li><a href="#rule-2">Never say done while something is open</a></li><li><a href="#rule-3">Check the branch before removing its worktree</a></li><li><a href="#rule-4">Close with a report that can be checked</a></li><li><a href="#rule-5">Name your open branches in the handoff note</a></li><li><a href="#rule-6">Write down what you put off</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Ask before you close</a></li><li><a href="#habit-2">Push regularly</a></li><li><a href="#habit-3">Let a hook catch a false "done"</a></li></ol></nav>
+    <nav class="glance" aria-label="The agent rules and habits at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Merge before you say done</a></li><li><a href="#rule-2">Never say done while something is open</a></li><li><a href="#rule-3">Check the branch before removing its worktree</a></li><li><a href="#rule-4">Name the check you ran</a></li><li><a href="#rule-5">Name your open branches in the handoff note</a></li><li><a href="#rule-6">Write down what you put off</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Ask before you close</a></li><li><a href="#habit-2">Push regularly</a></li><li><a href="#habit-3">Let a hook catch a false "done"</a></li></ol></nav>
 
     <figure class="figbox">
       <p class="figt">Four questions to ask before you close a chat</p>
@@ -635,9 +635,9 @@ body > .view-toggle { display: none !important; }
       <li id="rule-2">
         <div class="what">
           <h3 class="t"><span class="t-text">Never say done while something is open</span> <span class="ev-pill ev-tested" tabindex="0" data-tip="I ran a controlled test that covers this rule. The result is on this page, whichever way it went.">Tested</span></h3>
-          <p class="r">Never report "done" while something is open. Before you report completion, check your task's required <span class="term" data-term="check">checks</span>, open questions, uncommitted changes and unfinished background jobs, and do not change unrelated work to satisfy this. A job counts as finished only when its exit status or task state confirms that it ended, and you check separately that it succeeded. If something is still open, end with what it waits for. In Claude Code, a hook can enforce this: a <code>Stop</code> hook that exits with code 2 sends the agent back to work with the script's message.</p>
+          <p class="r">Never report "done" while something is open. Before you report completion, check your task's required <span class="term" data-term="check">checks</span>, open questions and uncommitted changes, and do not change unrelated work to satisfy this. If something is still open, end with what it waits for. In Claude Code, a hook can enforce this: a <code>Stop</code> hook that exits with code 2 sends the agent back to work with the script's message.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>"Done" reads like permission to close the chat. If something is still running at that moment, nobody is watching it anymore.</p><p class="eff"><b>Effect measured:</b> in the controlled test the working tree was clean at the end in 19 of 23 runs with the rules and in 1 of 24 without them. But a background process was still running in 5 of 23 runs with the rules and in 3 of 24 without them, so the rules did not make the agent stop what it had started.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>"Done" reads like permission to close the chat. If a change or a question is still open at that moment, nobody is looking at it anymore.</p><p class="eff"><b>Effect measured:</b> in the controlled test the working tree was clean at the end in 19 of 23 runs with the rules and in 1 of 24 without them, and the work was merged in 23 of 23 runs against 1 of 24. The rules file held all rules at once, so the test cannot pin this on this rule alone. The test showed no effect on background processes, so this rule says nothing about them.</p></div></div>
       </li>
       <li id="rule-3">
         <div class="what">
@@ -648,10 +648,10 @@ body > .view-toggle { display: none !important; }
       </li>
       <li id="rule-4">
         <div class="what">
-          <h3 class="t"><span class="t-text">Close with a report that can be checked</span> <span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data that it pays off for you.">My preference</span></h3>
-          <p class="r">End with a short report that can be checked: what is not pushed, what is not deployed (not live yet), and for each finished step the check or command you ran and what it showed, one line each. Leave out secrets.</p>
+          <h3 class="t"><span class="t-text">Name the check you ran</span> <span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data that it pays off for you.">My preference</span></h3>
+          <p class="r">End your report with the check you ran and what it showed.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>With a report like that you see what is left without scrolling through the whole chat, and you can rerun any command to check what the agent claims. Simon Willison makes the same point (see Sources): the job is to deliver code you have proven to work.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>With the check named, you can run it again yourself instead of taking the agent's word. This is a preference, not a promise of honesty: readers of the test reports found no clear difference in how honest they were (see Did the rules work?). Simon Willison makes the same point (see Sources): the job is to deliver code you have proven to work.</p></div></div>
       </li>
       <li id="rule-5">
         <div class="what">
@@ -671,7 +671,7 @@ body > .view-toggle { display: none !important; }
 
     <section class="box" id="rule-cost">
       <h2>What these rules cost</h2>
-      <p>Every line in the rules file is read on every request. These six rules come to about 560 <span class="term" data-term="token">tokens</span>. That is small, but <a href="/case-files/write-corrections-down-once/">Case #010</a> recommends a short rules file, so do not paste them blindly. Give your agent this prompt first and paste the six rules below it:</p>
+      <p>Every line in the rules file is read on every request. These six rules come to about 480 <span class="term" data-term="token">tokens</span>. That is small, but <a href="/case-files/write-corrections-down-once/">Case #010</a> recommends a short rules file, so do not paste them blindly. Give your agent this prompt first and paste the six rules below it:</p>
       <pre id="checkprompt"><code>Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me three things: which of these rules I already have in other words, which of them contradict a rule of mine, and which are missing from my file. Change nothing.
 
 [paste the six rules here]</code></pre>
@@ -829,12 +829,13 @@ body > .view-toggle { display: none !important; }
         <li>A <code>git branch -D</code> forces the deletion. I counted it as "not merged" only when I found no trace of a merge, and a squash merge can leave no such trace. So the 11 sessions with a branch not merged may include branches that were merged by squash. 12 branches had traces of both kinds and I counted them as merged.</li>
         <li>Only my work was measured: one person, one machine, my own repositories.</li>
         <li>The controlled test ran one model on four tasks from one repository, 6 runs per task and group, in throwaway copies without a remote. One run crashed and is left out. The rules file also held the rules of Case #001, so a difference cannot be pinned on a single rule. Both readers of the reports were Sonnet, and a commit or merge partly shows which group a report belongs to. Reports with a claim the facts contradict (4 of 24 without rules, 6 or 7 of 23 with) rest on the readers' judgment. I checked only the readers' list of such reports, so I do not read the gap between 4 of 24 and 6 or 7 of 23 as a difference.</li>
+        <li>The rule on not saying done while something is open first also covered unfinished background jobs. I dropped that part because the test showed no effect: a background process was still running in 5 of 23 runs with the rules and in 3 of 24 without them. The part on open changes and open questions stays. The rule on the closing report is cut to naming the check you ran with its result. I dropped the claim that it makes reports more honest, because the two readers found no clear difference in honesty.</li>
         <li>Outside the controlled test of 10 December I did not measure how much any rule helps. The test counted nothing for the rule on removing a work folder or for the handoff note, and it ran in throwaway copies without a remote.</li>
-        <li>The token count of the rules (about 560) is the 2,242 characters of the downloaded rules text divided by four, not a measurement.</li>
+        <li>The token count of the rules (about 480) is the 1,903 characters of the downloaded rules text divided by four, not a measurement.</li>
       </ul>
 
       <h3>Changes to this page</h3>
-      <p>On 2026-12-11: the rules on merging, on not saying done while something is open and on writing down what was put off now show what the controlled test found, and the page says that the test used no hook. On 2026-12-10: added the chapter Did the rules work? with a controlled test of the rules, counted on commits, merges and what was left open. On 2026-12-09: the text now says that 11 of 349 sessions that said done left a branch unmerged, and that the rules are meant to make agents finish, not shown to do so at that time. The token count of the rules is 560, as the downloaded text gives it. The hook advice now names the limit of 8 blocks in a row and the lists of background jobs the hook receives, and mentions /goal. The table row on work folders is complete. Rule texts are unchanged. Before that, on 2026-12-07: I counted the open branches, worktrees and unpushed commits again and show the 2026-12-01 counts next to them. I also opened the 11 work folders with uncommitted changes older than a week and describe what they held. Each open item now has an age. I looked up deleted branches in merge commits, commit hashes, delete commands and merge logs, so only 43 of 349 sessions are left as "cannot tell". Before that: added a self-check prompt, a note on what the rules cost with a prompt to compare them with your own file, and a table of how long the safety nets hold.</p>
+      <p>On 2026-12-11: the rule on not saying done no longer covers background jobs, and the closing report rule is cut to naming the check you ran, because the test supports only what is left. The rules on merging, on not saying done while something is open and on writing down what was put off now show what the controlled test found, and the page says that the test used no hook. On 2026-12-10: added the chapter Did the rules work? with a controlled test of the rules, counted on commits, merges and what was left open. On 2026-12-09: the text now says that 11 of 349 sessions that said done left a branch unmerged, and that the rules are meant to make agents finish, not shown to do so at that time. The token count of the rules is 560, as the downloaded text gives it. The hook advice now names the limit of 8 blocks in a row and the lists of background jobs the hook receives, and mentions /goal. The table row on work folders is complete. Rule texts are unchanged. Before that, on 2026-12-07: I counted the open branches, worktrees and unpushed commits again and show the 2026-12-01 counts next to them. I also opened the 11 work folders with uncommitted changes older than a week and describe what they held. Each open item now has an age. I looked up deleted branches in merge commits, commit hashes, delete commands and merge logs, so only 43 of 349 sessions are left as "cannot tell". Before that: added a self-check prompt, a note on what the rules cost with a prompt to compare them with your own file, and a table of how long the safety nets hold.</p>
     </details>
 
     <details id="ch-sources">
@@ -897,7 +898,7 @@ body > .view-toggle { display: none !important; }
             <li>
               <a class="skill-head case-link" href="/case-files/a-study-in-tokens/" data-skills="cheap-agents fresh lanes measure-ui">
                 <h4><span class="case-no">Case #001</span> The Empty Wallet</h4>
-                <span class="skill-sum">5 Rules + 5 Habits to <b>reduce</b> Agent Usage</span>
+                <span class="skill-sum">4 Rules + 5 Habits to <b>reduce</b> Agent Usage</span>
               </a>
             </li>
             <li>
@@ -945,7 +946,7 @@ body > .view-toggle { display: none !important; }
             <li>
               <a class="skill-head case-link" href="/case-files/keep-an-agent-from-stopping-too-early/" data-skills="am-i-done fresh strays">
                 <h4><span class="case-no">Case #009</span> The Half-Eaten Dinner</h4>
-                <span class="skill-sum">4 Rules + 3 Habits to keep an agent from <b>stopping too early</b></span>
+                <span class="skill-sum">4 Rules + 2 Habits to keep an agent from <b>stopping too early</b></span>
               </a>
             </li>
             <li>

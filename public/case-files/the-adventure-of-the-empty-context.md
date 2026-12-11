@@ -6,7 +6,7 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured on 7 December 2026 in Claude Code, with two Haiku 5.5 models labelling the messages. The controlled test ran on 11 December 2026 with Sonnet 5.5.
 
-**Short finding.** My agent seemed to get more things wrong late in long sessions, so I counted how often I had to correct it at different context sizes. Above about 150k tokens I corrected it more often (18 % of my messages against 14 % below 110k), and the same pattern shows up inside single sessions, but the rise is small and later messages may also be harder. A controlled test of the same four tasks with a fresh and with a full context found no drop in quality, only a higher price per task.
+**Short finding.** My agent seemed to get more things wrong late in long sessions, so I counted how often I had to correct it at different context sizes. Above about 150k tokens I corrected it more often (18 % of my messages against 14 % below 110k), and the same pattern shows up inside single sessions, but the rise is small and later messages may also be harder. A controlled test of the same four tasks with a fresh and with a full context found no drop in quality, only a higher price per task (0.74 dollars more at 148k tokens). So the hand-off rule rests on cost, not on quality.
 
 **Relevant skills:** [/fresh](https://jakobchristensen.com/skills/fresh/)
 
@@ -14,7 +14,7 @@ Every message you send makes the agent read the whole session again, so a long c
 
 I labelled 6,284 of my own messages as a correction or not, because a correction is the plainest sign that the agent's last step was wrong. The context is everything the agent holds in mind at that moment, counted in tokens.
 
-Rule of thumb: **Hand off to a fresh chat at a natural break once the context has grown by about 30k tokens.** My sessions start at about 90k tokens, so that means handing off at about 120k tokens in total. In a controlled test a full context did not make the agent worse, but it made the same task almost three times as expensive (1.14 dollars against 0.40 at 148k tokens).
+Rule of thumb: **Hand off to a fresh chat at a natural break once the context has grown by about 30k tokens.** My sessions start at about 90k tokens, so that means handing off at about 120k tokens in total. The reason is cost only: in a controlled test a full context did not make the agent worse, but each task call cost 0.74 dollars more (1.14 dollars against 0.40 at 148k tokens).
 
 ## Does the same task go worse with a full context?
 
@@ -40,9 +40,7 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 1. **Hand off at a natural break once the context has grown.** *Evidence: Tested.* Note the context size at the start of the session. At a natural break, once the context has grown by about 30k tokens since then and the current request is done, write a handoff file with the goal, what is done, what is open and the exact paths, then start the next part in a new session. In Claude Code, the command `/context` shows the current size, and the setting `autoCompactWindow` sets how full the context gets before Claude Code summarises it on its own, which is not a handoff.
 
-   Why: Across 6,284 of my messages, 18 % of those above 150k tokens corrected the agent, against 14 % of those below 110k. The rise is small and later messages may belong to harder tasks, so it is a tendency, not a proven break. I measured the total size, not the growth, and my sessions already start at about 90k tokens, so 120k means about 30k of real work. I hand off at about 120k tokens in total, a little before the correction rate rises at 150k tokens. I did not measure that this beats waiting until 150k.
-
-   In a controlled test of the same four tasks, a context of 148k tokens left the share of solved tasks unchanged, and each task cost 0.74 dollars more than from a fresh start. So the firmer reason for the rule is that every message reads the whole session again.
+   Why: Every message makes the agent read the whole session again, so a full context costs more. In a controlled test of the same four tasks, a context of 148k tokens solved as many tasks as a fresh start, but each task call cost 0.74 dollars more (1.14 dollars against 0.40). My sessions already start at about 90k tokens, so 120k in total means about 30k of real work. I did not measure that this beats waiting longer, and I no longer claim that the agent gets worse.
 
 2. **Finish the current request first.** *Evidence: My preference.* Do not hand off in the middle of a task. Finish the request, commit, and only then write the handoff.
 
@@ -94,6 +92,7 @@ I also compared each session with itself, because sessions differ in how hard th
 - The controlled test: Sonnet 5.5 only, four tasks from one game repository, 6 runs per task and way, so 24 per way, and only tasks that the model solves in some but not all runs can show a difference. Two of the four tasks were solved in every run. The intervals come from a bootstrap over runs, split by task.
 - The full context was built by letting the agent read and summarise 4-30 KB source files that had nothing to do with the task. That is realistic in size but not the same as a long working session with dead ends, corrections and old decisions. It tests the size, not the mess.
 - Context sizes are the measured start context of the task, not the size during the run. The 16 runs of a first trial with 2 runs per task for the fresh start and the 148k way count as runs 1 and 2 of those cells. Runs that failed for reasons of my machine (a full disk, a crash of the test program) were removed and repeated: 2 of the 16 trial runs and 5 of the study runs. An even earlier attempt was thrown away entirely because the test program was not installed, and the test runs use their own installation of the packages from the lock file.
+- The first version of the hand-off rule also gave a quality reason, the rise in corrections above 150k tokens. The controlled test found no drop in solved tasks at 148k tokens, so I dropped that reason. The rule stays, with the cost of 0.74 dollars more per task as its only reason.
 - One person, one machine, two projects.
 
 ## Sources

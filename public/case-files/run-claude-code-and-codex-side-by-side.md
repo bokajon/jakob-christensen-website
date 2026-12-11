@@ -52,17 +52,17 @@ Claude Code reads CLAUDE.md, Codex reads AGENTS.md, and Antigravity reads AGENTS
 
    Headless runs also draw from your plan. The official Codex plugin for Claude Code hands a task to Codex with `/codex:rescue`, so that route needs no launcher, and the plugin says its usage counts toward Codex limits. I did not test it. Anthropic's help page says that `claude -p` draws from subscription limits, and Antigravity's plans page says nothing about it.
 
-Every line in a rule file is read on every request. The three rules above are 1,134 characters, about 284 tokens, and they go into all rule files.
+Every line in a rule file is read on every request. The three rules above are 1,200 characters, about 300 tokens, and they go into all rule files.
 
 ## Habits for you
 
 *An agent cannot do these.*
 
-1. **Give each agent its own job and note who made what.** *Evidence: Observed.* Decide which jobs go to which agent and write it down. When the agents' results differ in style, note which agent made each one, because git will not tell you.
+1. **Give each agent its own job and note who made what.** *Evidence: Observed.* Decide which jobs go to which agent and write it down. When the agents' results differ in style, put the agent's name into the name of each result or style, because git will not tell you who made it.
 
    Why: In Codex a turn with an image uses the allowance about 3-5 times faster than a turn without one, so it pays to keep that work in one place. Because the styles differ, I name each texture style after the agent that painted it.
 
-   Git cannot tell the makers apart. I had a rule that every agent names itself in its commit message, but it produced not one co-author line from Codex or Antigravity in 2,785 commits, so I dropped it.
+   Git cannot tell the makers apart, and a commit line did not fix that: in 2,785 commits not one co-author line from Codex or Antigravity appeared, so a name in the file or style is the only mark I rely on.
 
 2. **Keep one rules file that all three read.** *Evidence: Tested.* Keep your rules in AGENTS.md and let CLAUDE.md pull it in with an import line. Check the size against the smallest limit, Antigravity's 24,000 bytes per file. Alternatively, in Claude Code the setting Project instructions in `/config`, set to `claude-md-and-agents-md`, makes it read both files.
 

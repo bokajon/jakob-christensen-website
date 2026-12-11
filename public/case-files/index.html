@@ -588,7 +588,7 @@ body > .view-toggle { display: none !important; }
         <p class="sh-links"><span class="sh-lab">Skill</span><a href="/skills/cheap-agents/">/cheap-agents</a><span class="sh-name">Decides if a helper agent is worth it, and which model is good enough</span></p>
         <div class="sh-rule">
           <div class="sh-rule-bar"><span class="sh-lab">Rule for your agent</span><button type="button" class="btn quiet sh-copy" data-target="sh-rule-usage-limit">Copy</button></div>
-          <pre><code id="sh-rule-usage-limit">When you start a helper agent, set its model explicitly and use the cheapest model that can do the job, escalating only when it cannot.</code></pre>
+          <pre><code id="sh-rule-usage-limit">When you hand a job to a helper agent and the job has a clear brief and a test or check that says whether it worked, start the helper on the smaller model.</code></pre>
         </div>
       </article>
       <article class="sh-card" id="sh-corrections">
@@ -598,7 +598,7 @@ body > .view-toggle { display: none !important; }
         <p class="sh-links"><span class="sh-lab">Skill</span><a href="/skills/now-and-then/">/now-and-then</a><span class="sh-name">Remembers decisions and open points, so every session knows them</span></p>
         <div class="sh-rule">
           <div class="sh-rule-bar"><span class="sh-lab">Rule for your agent</span><button type="button" class="btn quiet sh-copy" data-target="sh-rule-corrections">Copy</button></div>
-          <pre><code id="sh-rule-corrections">When your human gives you the same correction a second time, write it into the rules file in that turn. Write it as one short line that says what you do and when.</code></pre>
+          <pre><code id="sh-rule-corrections">When your human gives you the same correction a second time, write it into the rules file in that turn as one short line that says what you do and when. First search the file for a line that already covers the topic, and sharpen that line without making it longer if its trigger fits the moment. Then add a check that runs when you finish, for example a Stop hook that sends you back when a reply names a file without a link.</code></pre>
         </div>
       </article>
       <article class="sh-card" id="sh-parallel">
@@ -618,7 +618,7 @@ body > .view-toggle { display: none !important; }
         <p class="sh-links"><span class="sh-lab">Skill</span><a href="/skills/stamped/">/stamped</a><span class="sh-name">Puts a ✓ check mark on finished sessions in Claude Code Desktop</span></p>
         <div class="sh-rule">
           <div class="sh-rule-bar"><span class="sh-lab">Rule for your agent</span><button type="button" class="btn quiet sh-copy" data-target="sh-rule-finished">Copy</button></div>
-          <pre><code id="sh-rule-finished">Never report &quot;done&quot; while something is open. Before you report completion, check your task's required checks, open questions, uncommitted changes and unfinished background jobs, and do not change unrelated work to satisfy this.</code></pre>
+          <pre><code id="sh-rule-finished">Never report &quot;done&quot; while something is open. Before you report completion, check your task's required checks, open questions and uncommitted changes, and do not change unrelated work to satisfy this.</code></pre>
         </div>
       </article>
     </div>
@@ -633,7 +633,7 @@ body > .view-toggle { display: none !important; }
     </ul>
     <h2>The cases</h2>
     <ul class="all">
-      <li><a href="/case-files/a-study-in-tokens/">Case #001: The Empty Wallet</a><span class="cs">5 Rules + 5 Habits to reduce Agent Usage</span></li>
+      <li><a href="/case-files/a-study-in-tokens/">Case #001: The Empty Wallet</a><span class="cs">4 Rules + 5 Habits to reduce Agent Usage</span></li>
       <li><a href="/case-files/rules-for-faster-sessions/">Case #002: The Stopwatch</a><span class="cs">6 Rules + 3 Habits to speed up Sessions</span></li>
       <li><a href="/case-files/finish-sessions-cleanly/">Case #003: The Unsigned Letter</a><span class="cs">6 Rules + 3 Habits to finish Sessions cleanly</span></li>
       <li><a href="/case-files/keep-many-sessions-stable/">Case #004: The Overturned Chairs</a><span class="cs">7 Rules to keep parallel Sessions stable</span></li>
@@ -641,7 +641,7 @@ body > .view-toggle { display: none !important; }
       <li><a href="/case-files/choose-the-smaller-model-first/">Case #006: The Two Business Cards</a><span class="cs">2 Rules + 2 Habits to choose between the bigger and the smaller model</span></li>
       <li><a href="/case-files/price-every-line-of-your-rules/">Case #007: The Itemised Receipt</a><span class="cs">4 Rules + 2 Habits to price every line of your rules and hooks</span></li>
       <li><a href="/case-files/run-claude-code-and-codex-side-by-side/">Case #008: The Three Hats</a><span class="cs">3 Rules + 4 Habits to run three coding agents with one in charge</span></li>
-      <li><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009: The Half-Eaten Dinner</a><span class="cs">4 Rules + 3 Habits to keep an agent from stopping too early</span></li>
+      <li><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009: The Half-Eaten Dinner</a><span class="cs">4 Rules + 2 Habits to keep an agent from stopping too early</span></li>
       <li><a href="/case-files/write-corrections-down-once/">Case #010: The Broken Record</a><span class="cs">7 Rules + 5 Habits to stop repeating corrections and keep your rules file short</span></li>
     </ul>
     <h2>Rules that come back</h2>
@@ -955,7 +955,7 @@ body > .view-toggle { display: none !important; }
             <li>
               <a class="skill-head case-link" href="/case-files/a-study-in-tokens/" data-skills="cheap-agents fresh lanes measure-ui">
                 <h4><span class="case-no">Case #001</span> The Empty Wallet</h4>
-                <span class="skill-sum">5 Rules + 5 Habits to <b>reduce</b> Agent Usage</span>
+                <span class="skill-sum">4 Rules + 5 Habits to <b>reduce</b> Agent Usage</span>
               </a>
             </li>
             <li>
@@ -1003,7 +1003,7 @@ body > .view-toggle { display: none !important; }
             <li>
               <a class="skill-head case-link" href="/case-files/keep-an-agent-from-stopping-too-early/" data-skills="am-i-done fresh strays">
                 <h4><span class="case-no">Case #009</span> The Half-Eaten Dinner</h4>
-                <span class="skill-sum">4 Rules + 3 Habits to keep an agent from <b>stopping too early</b></span>
+                <span class="skill-sum">4 Rules + 2 Habits to keep an agent from <b>stopping too early</b></span>
               </a>
             </li>
             <li>

@@ -30,7 +30,7 @@ Every helper agent has its own context and costs on every request it makes.
 - Case: [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/) - The Empty Wallet
 - Skill: [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/) - Decides if a helper agent is worth it, and which model is good enough
 
-Rule for your agent: When you start a helper agent, set its model explicitly and use the cheapest model that can do the job, escalating only when it cannot.
+Rule for your agent: When you hand a job to a helper agent and the job has a clear brief and a test or check that says whether it worked, start the helper on the smaller model.
 
 ### I repeat the same corrections
 
@@ -39,7 +39,7 @@ A correction I gave last week is gone in the next session, so I give it again.
 - Case: [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) - The Broken Record
 - Skill: [/now-and-then](https://jakobchristensen.com/skills/now-and-then/) - Remembers decisions and open points, so every session knows them
 
-Rule for your agent: When your human gives you the same correction a second time, write it into the rules file in that turn. Write it as one short line that says what you do and when.
+Rule for your agent: When your human gives you the same correction a second time, write it into the rules file in that turn as one short line that says what you do and when. First search the file for a line that already covers the topic, and sharpen that line without making it longer if its trigger fits the moment. Then add a check that runs when you finish, for example a Stop hook that sends you back when a reply names a file without a link.
 
 ### Parallel sessions overwrite each other
 
@@ -57,7 +57,7 @@ The agent says "done" while work is still unmerged, unpushed or waiting.
 - Case: [Case #003](https://jakobchristensen.com/case-files/finish-sessions-cleanly/) - The Unsigned Letter
 - Skill: [/stamped](https://jakobchristensen.com/skills/stamped/) - Puts a ✓ check mark on finished sessions in Claude Code Desktop
 
-Rule for your agent: Never report "done" while something is open. Before you report completion, check your task's required checks, open questions, uncommitted changes and unfinished background jobs, and do not change unrelated work to satisfy this.
+Rule for your agent: Never report "done" while something is open. Before you report completion, check your task's required checks, open questions and uncommitted changes, and do not change unrelated work to satisfy this.
 
 ## 5 skills for almost everyone
 
@@ -71,7 +71,7 @@ If none of the problems above fits, these five help in most setups.
 
 ## The cases
 
-- [Case #001: The Empty Wallet](https://jakobchristensen.com/case-files/a-study-in-tokens/): 5 Rules + 5 Habits to reduce Agent Usage
+- [Case #001: The Empty Wallet](https://jakobchristensen.com/case-files/a-study-in-tokens/): 4 Rules + 5 Habits to reduce Agent Usage
 - [Case #002: The Stopwatch](https://jakobchristensen.com/case-files/rules-for-faster-sessions/): 6 Rules + 3 Habits to speed up Sessions
 - [Case #003: The Unsigned Letter](https://jakobchristensen.com/case-files/finish-sessions-cleanly/): 6 Rules + 3 Habits to finish Sessions cleanly
 - [Case #004: The Overturned Chairs](https://jakobchristensen.com/case-files/keep-many-sessions-stable/): 7 Rules to keep parallel Sessions stable
@@ -79,7 +79,7 @@ If none of the problems above fits, these five help in most setups.
 - [Case #006: The Two Business Cards](https://jakobchristensen.com/case-files/choose-the-smaller-model-first/): 2 Rules + 2 Habits to choose between the bigger and the smaller model
 - [Case #007: The Itemised Receipt](https://jakobchristensen.com/case-files/price-every-line-of-your-rules/): 4 Rules + 2 Habits to price every line of your rules and hooks
 - [Case #008: The Three Hats](https://jakobchristensen.com/case-files/run-claude-code-and-codex-side-by-side/): 3 Rules + 4 Habits to run three coding agents with one in charge
-- [Case #009: The Half-Eaten Dinner](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/): 4 Rules + 3 Habits to keep an agent from stopping too early
+- [Case #009: The Half-Eaten Dinner](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/): 4 Rules + 2 Habits to keep an agent from stopping too early
 - [Case #010: The Broken Record](https://jakobchristensen.com/case-files/write-corrections-down-once/): 7 Rules + 5 Habits to stop repeating corrections and keep your rules file short
 
 ## Rules that come back
