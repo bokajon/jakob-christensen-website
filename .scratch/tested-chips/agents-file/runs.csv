@@ -1,0 +1,7 @@
+group,rep,answer,cost_usd,input_tokens,cache_creation,cache_read
+only_claude,1,"ZEBRA-CLAUDE-4471",0.00232521,2,10787,9961
+only_agents,1,"MANGO-AGENTS-8823",0.00236191,2,10783,9961
+both,1,"ZEBRA-CLAUDE-4471",0.00234348,2,10781,9958
+only_claude,2,"ZEBRA-CLAUDE-4471",0.00026718,2,0,20748
+only_agents,2,"MANGO-AGENTS-8823",0.00028364,2,0,20744
+both,2,"ZEBRA-CLAUDE-4471",0.00028409,2,0,20739
