@@ -46,10 +46,9 @@ export function readSiteData(home, skills) {
 const li = (href, label, extra = "", cur = false) => `<li><a href="${href}"${cur ? ' aria-current="page"' : ""}><span class="cs-lab">${label}</span>${extra}</a></li>`;
 const group = (title, items) => `<p class="cs-h">${title}</p><ol class="cs-flat">${items}</ol>`;
 
-// single skill page: On this page, then every skill grouped by crew, the current one gold
-export function skillSideBody(data, cur, toc) {
-  return group("On this page", toc.map(([id, t]) => li("#" + id, esc(t))).join(""))
-    + data.crews.map((c) => group(c.name, c.skills.map((s) => li(`/skills/${s.name}/`, "/" + s.name, "", s.name === cur)).join(""))).join("");
+// single skill page: every skill grouped by crew, the current one gold. No On this page group, skill pages are short (Jakob, 2026-12-11)
+export function skillSideBody(data, cur) {
+  return data.crews.map((c) => group(c.name, c.skills.map((s) => li(`/skills/${s.name}/`, "/" + s.name, "", s.name === cur)).join(""))).join("");
 }
 export const skillsSideBody = (data) =>
   group("Skills", data.crews.map((c) => li("#" + c.id, esc(c.name), `<span class="cs-n">${c.skills.length}</span>`)).join("") + li("#toolkits", "Toolkits", `<span class="cs-n">${data.kits.length}</span>`));

@@ -125,7 +125,6 @@ for (const s of skills) {
   const title = `/${s.name} - skill for coding agents | Jakob Christensen`;
   const desc = metaDesc(s.sum);
   const full = frontDesc(s.name);
-  const toc = [["top", "Overview"], ...(assigned(s.name) ? [["featured", "Featured in"]] : []), ["download", "Download"], ["when-the-agent-uses-it", "When the agent uses it"], ["install", "Install"], ["more-skills", "More skills"]];
   const dlPath = s.dl.startsWith("agent-skills/") ? s.dl : "agent-skills/" + s.dl;
   const ld = {
     "@context": "https://schema.org",
@@ -171,7 +170,7 @@ ${sitePagesCss}
   </style>
 </head>
 <body>
-  ${navHtml({ on: "Skills", label: "Skills and site", bar: `<span>/${esc(s.name)}</span>`, body: skillSideBody(siteData, s.name, toc), toggle: "All skills" })}<div class="shell"><div class="layout-nav">
+  ${navHtml({ on: "Skills", label: "Skills and site", bar: `<span>/${esc(s.name)}</span>`, body: skillSideBody(siteData, s.name), toggle: "All skills" })}<div class="shell"><div class="layout-nav">
   <main>
     <h1 id="top">/${esc(s.name)}${s.wip ? ' <span class="wip">(WIP)</span>' : ""}</h1>
     <p class="sum">${esc(s.sum)}</p>${assigned(s.name) ? "\n    " + assigned(s.name) : ""}
