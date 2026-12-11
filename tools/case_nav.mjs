@@ -14,7 +14,7 @@ export const CASES = [
   ["007", "price-every-line-of-your-rules", "Price each rule line", "4 Rules + 2 Habits to price every line of your rules and hooks"],
   ["008", "run-claude-code-and-codex-side-by-side", "Run three agents together", "3 Rules + 4 Habits to run three coding agents with one in charge"],
   ["009", "keep-an-agent-from-stopping-too-early", "Keep the agent working", "4 Rules + 3 Habits to keep an agent from stopping too early"],
-  ["010", "write-corrections-down-once", "Write each correction down once", "7 Rules + 5 Habits to write each correction down once and keep your rules file short"],
+  ["010", "write-corrections-down-once", "Write each correction down once", "7 Rules + 5 Habits to stop repeating corrections and keep your rules file short"],
 ];
 // End of a Case File or skill page: one card for the next page, below it the previous page on the left and the overview on
 // the right. Replaced the full list of other cases and skills once the sidebar carried that list (Jakob, 2026-12-11).

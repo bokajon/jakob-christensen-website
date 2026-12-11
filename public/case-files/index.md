@@ -21,7 +21,7 @@ Each case ends in rules you can paste into your rules file, and some also end in
 - [Case #007: The Adventure of the Blue Carbuncle](https://jakobchristensen.com/case-files/price-every-line-of-your-rules/): 4 Rules + 2 Habits to price your rules
 - [Case #008: A Case of Identity](https://jakobchristensen.com/case-files/run-claude-code-and-codex-side-by-side/): Run three agents with one in charge
 - [Case #009: The Adventure of Silver Blaze](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/): 4 Rules + 3 Habits against stopping early
-- [Case #010: The Adventure of the Second Stain](https://jakobchristensen.com/case-files/write-corrections-down-once/): 7 Rules + 5 Habits to write corrections once
+- [Case #010: The Adventure of the Second Stain](https://jakobchristensen.com/case-files/write-corrections-down-once/): 7 Rules + 5 Habits to stop repeating corrections
 
 ## Rules that come back
 

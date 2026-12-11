@@ -1,4 +1,4 @@
-# 7 Rules + 5 Habits to write corrections once
+# 7 Rules + 5 Habits to stop repeating corrections
 
 Jakob Christensen · 2026-12-07
 
