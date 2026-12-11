@@ -2017,6 +2017,9 @@
   });
   /* Coming back with the browser's back button restores focus on the link that was clicked: drop it, so the button only shows on hover. */
   window.addEventListener('pageshow', function () { var f = document.activeElement; if (f && f.classList && f.classList.contains('skill-open')) f.blur(); });
+  /* Same for a Case link: the browser's back button restores focus on the clicked link, and li:focus-within would keep that Case lifted and highlighted (Jakob, 2026-12-11). Focus can come back a moment after pageshow, so check again once. */
+  function dropCaseFocus() { var f = document.activeElement; if (f && f.closest && f.closest('.group-cases .skills')) f.blur(); }
+  window.addEventListener('pageshow', function () { dropCaseFocus(); setTimeout(dropCaseFocus, 120); });
 })();
 </script>
 <!--cb:js:start--><script>
