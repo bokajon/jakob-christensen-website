@@ -385,7 +385,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
   <main class="page-card">
     <h1 id="top">/sprite-shop</h1>
     <p class="sum">Turns a 3D model's motion into pixel sprites</p>
-    <p class="byline"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · <time datetime="2026-12-07">2026-12-07</time></p>
+    <p class="byline"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · Created: <time datetime="2026-12-07">2026-12-07</time> · Updated: <time datetime="2026-12-07">2026-12-07</time></p>
     <p>A 3D character with an animation looks out of place in a pixel-art game. Rendered small, the model turns into brown mush that shimmers from frame to frame. Redrawing every walk, hit and idle by hand takes days, which is why many small projects give up on animated 3D figures.</p>
     <p><strong>This skill renders every clip of a 3D model in Blender as small sprites, snaps all of them to one fixed palette with light steps and a 1 px outline, and moves the animation in steps instead of smoothly.</strong></p>
     <p>It reads a GLB or FBX file with clips. That can be the output of <a href="/skills/chop-shop/">/chop-shop</a>, whose clips move parts without a skeleton, or a skinned figure. A Mixamo-rigged figure was tested as GLB and as an FBX exported by <span class="term" data-term="blender">Blender</span>, but a fresh Mixamo FBX download was not. A launcher finds Blender, lists the clips and renders them. Every pixel of a <span class="term" data-term="sprite">sprite</span> is decided by a vote of 36 samples, so the edges stay calm. The colours of the whole model are boiled down to a handful of base colours, and each of them gets a shadow, a middle and a light step, taken from a second render of the white model under a fixed light. A pixel that stands alone in a different colour takes the colour around it.</p>
@@ -410,7 +410,6 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <p>Not for modelling, rigging or making the clips (use an auto-rigger or chop-shop), not for photoreal renders, not for hand-painted pixel art.</p>
     <h2 id="install">Install</h2>
     <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
-    <p class="changelog"><span>Updated: <time datetime="2026-12-07">2026-12-07</time></span></p>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/chop-shop/" title="Cuts a one-piece 3D model into parts that move">&larr; /chop-shop</a><a href="/skills/kiln/" title="Builds a batch of game props end to end">/kiln &rarr;</a></p></nav>
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">

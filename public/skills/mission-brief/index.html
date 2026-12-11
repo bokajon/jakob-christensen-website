@@ -385,7 +385,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
   <main class="page-card">
     <h1 id="top">/mission-brief</h1>
     <p class="sum">Collects small tasks and builds them together in one batch</p>
-    <p class="byline"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · <time datetime="2026-12-03">2026-12-03</time></p>
+    <p class="byline"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · Created: <time datetime="2026-12-03">2026-12-03</time> · Updated: <time datetime="2026-12-07">2026-12-07</time></p>
     <p>Small tasks are expensive when each one gets its own <span class="term" data-term="session">session</span>, its own test run and its own <span class="term" data-term="merge">merge</span>. Most of the cost is the overhead around the change, not the change itself.</p>
     <p><strong>This skill lets you drop each small task on a queue and build all of them together later, in one run. It calls such a task a gig: a fix or tweak you want made to your project.</strong></p>
     <p>The queue is one file in your project, QUEUE.md, kept under version control. A task goes in as one dated line in your own words, with the chat it came from. Type <code>/mission-brief</code> on its own and it lists what is waiting. Type <code>/mission-brief go</code> and the agent reads all open lines, tells you what it will do with each, builds them as one batch and runs your project's checks once at the end.</p>
@@ -401,7 +401,6 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <p>Keeps one queue of gigs per project (a gig is a small task the user wants made) in a file and works it off as a single package. &quot;/mission-brief &lt;gig&gt;&quot; or &quot;put this on the queue: ...&quot; appends a dated line, &quot;/mission-brief&quot; alone shows the open lines, &quot;/mission-brief go&quot; or &quot;work the queue&quot; does every open line in one run with one check at the end, strikes the finished lines and reports each as done or not possible. Not for a task the user wants done right now, and not for a to-do list the user keeps elsewhere.</p>
     <h2 id="install">Install</h2>
     <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
-    <p class="changelog"><span>Updated: <time datetime="2026-12-07">2026-12-07</time></span></p>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><span></span><a href="/skills/cheap-agents/" title="Decides if a helper agent is worth it, and which model is good enough">/cheap-agents &rarr;</a></p></nav>
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">
