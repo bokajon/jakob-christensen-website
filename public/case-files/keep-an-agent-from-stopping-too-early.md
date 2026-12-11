@@ -38,7 +38,7 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 2. **At the start of a job with several parts, write the parts into a checklist file and tick them off.** *Evidence: Observed.* Finish only when every part is ticked, and read the list once more before you say you are done.
 
-   Why: Of the 301 stops with open items that my stop hook, which runs each time the agent ends its turn, logged in one week, 203 had a checklist with unticked items, and in 53 the agent's own plan had unfinished steps. A list in a file survives a long conversation and a plain intention does not, but it helps only while it belongs to the job at hand.
+   Why: Of the 301 stops with open items that my stop hook, which runs each time the agent ends its turn, logged in one week, 203 were stops despite a checklist with unticked items, and in 53 the agent's own plan had unfinished steps. So a checklist alone did not prevent stops. That a list in a file survives a long conversation better than a plain intention is an assumption, and it helps only while the list belongs to the job at hand.
 
 3. **Do the routine next step instead of offering it.** *Evidence: Observed.* Ask only when the step is a matter of my taste, cannot be undone, or is not your work.
 
