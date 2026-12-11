@@ -12,8 +12,8 @@ const check = process.argv.includes('--check');
 const CHAPTERS = [['Claims checked', 'ch-claims'], ['How the numbers were measured', 'ch-measured'], ['Sources', 'ch-sources']];
 const CSS = ` .meta-row { display:flex; justify-content:flex-start; align-items:baseline; gap:.25rem .3rem; flex-wrap:wrap; margin:0 0 1.25rem; color:var(--muted); font-size:.875rem; }
     .meta-row a { color:inherit; text-decoration:none; }
-    .meta-more { font:inherit; color:var(--muted); background:none; border:0; padding:0; cursor:pointer; transition:color .15s ease; }
-    .meta-more:hover, .meta-more:focus-visible { color:var(--fg); }
+    .meta-more { font:inherit; color:var(--accent); background:none; border:0; padding:0; cursor:pointer; transition:color .15s ease; }
+    .meta-more:hover, .meta-more:focus-visible { color:var(--fg); } /* gold like every link (Jakob, 2026-12-11) */
     /* one quiet block with a single line along its left edge, the facts first, the chapter links as a second group (Jakob, 2026-12-11: no bar per line) */
     .meta-body { overflow:hidden; margin:-.6rem 0 1.4rem; padding:.15rem 0 .15rem .9rem; border-left:1px solid var(--border); } .meta-body[hidden] { display:none; }
     .meta-body p { margin:.3rem 0 0; color:var(--muted); font-size:.875rem; line-height:1.45; }
