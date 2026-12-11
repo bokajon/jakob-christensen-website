@@ -202,7 +202,7 @@ export function decoratePage(html, homeSrc, page) {
   let s = undecorate(html);
   const pieces = readPieces(homeSrc);
   // skill pages and Case Files have no header: leave room above the page for the view switch
-  const classicOnly = !page.skill;
+  const classicOnly = true; // the view switch is parked everywhere since 2026-12-11 (Jakob: "sherlock view soll weg erstmal"), skill pages were `!page.skill`
   const hb = headBlock(kitCss(homeSrc) + (classicOnly ? "\n" : "\n  .shell { padding-top: 3.4rem; }\n  .view-toggle { right: 1rem; }\n"), classicOnly);
   s = s.replace("</head>", () => `${hb}\n</head>`);
   if (!classicOnly) s = s.replace("<body>", () => `<body>${block("view", VIEW_BTN)}`);
@@ -242,9 +242,8 @@ export function decorateHome(html) {
   const asideB = block("aside", asideHtml(pieces, {}) + `<script>if(window.__classic)document.currentScript.previousElementSibling.remove()</script>`);
   s = s.replace("@@ASIDE@@", () => asideB);
   s = s.replace("@@PIECE@@", () => classicSlot("piece", rawPiece)).replace("@@PIECE2@@", () => classicSlot("piece2", rawPiece2)).replace("@@PROJ@@", () => classicSlot("proj", rawProj));
-  const hb = headBlock("\n");
+  const hb = headBlock("\n", true); // always Classic, no view switch (parked 2026-12-11)
   s = putBefore(s, "<!--cb:head-slot-->", "</head>", `${hb}\n`);
-  s = s.replace("<body>", () => `<body>${block("view", VIEW_BTN)}`);
   s = putBefore(s, "<!--cb:js-slot-->", "</body>", `${block("js", SIDE_JS)}\n`);
   return s;
 }

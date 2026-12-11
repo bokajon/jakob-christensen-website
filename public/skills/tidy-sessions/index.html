@@ -79,7 +79,7 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 <!--cb:head:start-->
-<script>try{window.__classic=localStorage.getItem("sh-view")!=="sherlock"}catch(e){window.__classic=true}if(window.__classic)document.documentElement.setAttribute("data-view","classic");else{document.documentElement.removeAttribute("data-theme");document.write("<link href=\"/fonts/im-fell.css\" rel=\"stylesheet\">")}</script><style id="sk">    @keyframes group-in { from { opacity: 0; transform: translateY(-4px); } }
+<script>window.__classic=true;document.documentElement.setAttribute("data-view","classic")</script><style id="sk">    @keyframes group-in { from { opacity: 0; transform: translateY(-4px); } }
     .download { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.62rem 0.3rem 0.5rem; border: 1px solid transparent; border-radius: 999px; color: var(--muted); line-height: 1; text-decoration: none; transition: color 0.15s, border-color 0.15s, background-color 0.15s; }
     .download svg { flex: none; width: 0.95rem; height: 0.95rem; }
     .download .ext { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; }
@@ -131,8 +131,6 @@ html { scroll-behavior: smooth; }
   .kit-row .kit-track-extra { margin-left: 0.8rem; padding-left: 0.8rem; border-left: 1px solid var(--border-strong); }
   .kit-row .kit-track-extra.is-wrapped { margin-left: 0; padding-left: 0; border-left: 0; }
   :root .kit-track-extra .kit-icon::before { content: ""; width: 0.8rem; height: 0.8rem; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M12 3 20 7.5v9L12 21l-8-4.5v-9z'/%3E%3Cpath d='M4 7.5 12 12l8-4.5M12 12v9'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M12 3 20 7.5v9L12 21l-8-4.5v-9z'/%3E%3Cpath d='M4 7.5 12 12l8-4.5M12 12v9'/%3E%3C/svg%3E") center / contain no-repeat; } /* a cube instead of the text "3D" (Jakob, 2026-12-10) */
-  .shell { padding-top: 3.4rem; }
-  .view-toggle { right: 1rem; }
 /* Casebook view (Jakob, 2026-12-07: variant A). Source: tools/casebook.mjs reads this file. Applied only in the Sherlock view; the Classic view switches this style sheet off. */
   /* ===== Mockup part 3: content 3/4, side section 1/4, no right navigation ===== */
   :root { --frame: 83rem; }
@@ -235,8 +233,7 @@ html { scroll-behavior: smooth; }
 </style>
 <!--cb:head:end-->
 </head>
-<body><!--cb:view:start--><button class="view-toggle" type="button" aria-label="Classic view" title="Classic view" data-tip="Classic view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M14.5 4.5v15M7 9h4M7 12.5h4"/></svg></button>
-<script>(function () { var b = document.querySelector(".view-toggle"), c = !!window.__classic, t = c ? "Sherlock view" : "Classic view"; b.setAttribute("aria-label", t); b.title = t; b.dataset.tip = t; b.addEventListener("click", function () { try { localStorage.setItem("sh-view", c ? "sherlock" : "classic"); } catch (e) {} location.reload(); }); })();</script><!--cb:view:end-->
+<body>
   <div class="shell"><div class="layout-nav">
   <main class="page-card">
     <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>

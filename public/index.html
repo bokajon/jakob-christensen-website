@@ -544,7 +544,7 @@
   }
 </style>
 <!--cb:head:start-->
-<script>try{window.__classic=localStorage.getItem("sh-view")!=="sherlock"}catch(e){window.__classic=true}if(window.__classic)document.documentElement.setAttribute("data-view","classic");else{document.documentElement.removeAttribute("data-theme");document.write("<link href=\"/fonts/im-fell.css\" rel=\"stylesheet\">")}</script><style id="sk">
+<script>window.__classic=true;document.documentElement.setAttribute("data-view","classic")</script><style id="sk">
 /* Casebook view (Jakob, 2026-12-07: variant A). Source: tools/casebook.mjs reads this file. Applied only in the Sherlock view; the Classic view switches this style sheet off. */
   /* ===== Mockup part 3: content 3/4, side section 1/4, no right navigation ===== */
   :root { --frame: 83rem; }
@@ -699,8 +699,7 @@
   :root[data-view="classic"] .group-cases .group-icon { rotate: var(--tilt, 3.5deg); }
 </style>
 </head>
-<body><!--cb:view:start--><button class="view-toggle" type="button" aria-label="Classic view" title="Classic view" data-tip="Classic view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M14.5 4.5v15M7 9h4M7 12.5h4"/></svg></button>
-<script>(function () { var b = document.querySelector(".view-toggle"), c = !!window.__classic, t = c ? "Sherlock view" : "Classic view"; b.setAttribute("aria-label", t); b.title = t; b.dataset.tip = t; b.addEventListener("click", function () { try { localStorage.setItem("sh-view", c ? "sherlock" : "classic"); } catch (e) {} location.reload(); }); })();</script><!--cb:view:end-->
+<body>
   <main class="frame">
     <header>
       <h1 class="title"><span class="jitter-text">Jakob Christensen</span><span class="jitter" aria-hidden="true"><span class="w"><span style="transform:translate(-0.05px,-0.06px) rotate(1.82deg)">J</span><span style="transform:translate(0.05px,0.06px) rotate(-0.93deg)">a</span><span style="transform:translate(-0.03px,-0.04px) rotate(1.72deg)">k</span><span style="transform:translate(-0.01px,0.00px) rotate(-0.57deg)">o</span><span style="transform:translate(0.06px,-0.03px) rotate(-2.80deg)">b</span></span> <span class="w"><span style="transform:translate(-0.01px,-0.02px) rotate(-0.65deg)">C</span><span style="transform:translate(0.01px,-0.03px) rotate(-2.16deg)">h</span><span style="transform:translate(0.00px,0.01px) rotate(-0.62deg)">r</span><span style="transform:translate(0.04px,-0.03px) rotate(2.97deg)">i</span><span style="transform:translate(-0.03px,-0.04px) rotate(2.45deg)">s</span><span style="transform:translate(0.02px,0.03px) rotate(2.46deg)">t</span><span style="transform:translate(0.02px,0.02px) rotate(2.21deg)">e</span><span style="transform:translate(0.05px,0.04px) rotate(2.70deg)">n</span><span style="transform:translate(-0.03px,0.06px) rotate(1.83deg)">s</span><span style="transform:translate(-0.01px,0.04px) rotate(-0.70deg)">e</span><span style="transform:translate(-0.01px,-0.03px) rotate(-1.98deg)">n</span></span></span></h1>
