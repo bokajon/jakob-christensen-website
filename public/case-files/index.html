@@ -222,9 +222,7 @@ main details:not(.terms) tr:last-child td { border-bottom: 0; }
 </style>
 <style id="mx-start-measured">
 .sh-grid{display:grid;gap:1.1rem;margin:1rem 0 2rem}
-.sh-card{padding:1.1rem 1.2rem 1.2rem;border:1px solid var(--border);border-radius:.6rem;background:var(--surface);min-width:0}
-.sh-card h3{margin:0 0 .3rem;font-size:1.15rem;line-height:1.4}
-.sh-why{margin:0 0 .8rem;color:var(--soft)}
+.sh-card{border:1px solid var(--border);border-radius:.6rem;background:var(--surface);min-width:0}
 .sh-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .7rem;margin:.25rem 0}
 .sh-lab{flex:none;min-width:4.2rem;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--learn)}
 .sh-links a{font-family:var(--mono);font-weight:700;color:var(--accent);text-decoration:none}
@@ -233,8 +231,21 @@ main details:not(.terms) tr:last-child td { border-bottom: 0; }
 .sh-rule-bar{display:flex;align-items:center;justify-content:space-between;gap:.8rem}
 .sh-rule pre{margin:.4rem 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8125rem;border-left:2px solid var(--learn)}
 .sh-copy{min-height:2rem}
+.sh-card{padding:0}
+.sh-h{margin:0;font-size:inherit;line-height:inherit}
+.sh-head{display:block;position:relative;width:100%;margin:0;padding:1.1rem 3rem 1.1rem 1.2rem;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.sh-title{display:block;font-size:1.15rem;font-weight:600;line-height:1.4;color:var(--fg);transition:color .15s ease}
+.sh-head .sh-why{display:block;margin:.3rem 0 0;color:var(--soft)}
+.sh-head::after{content:"";position:absolute;right:1.2rem;top:1.5rem;width:.5rem;height:.5rem;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .25s ease,border-color .15s ease}
+.sh-head[aria-expanded="true"]::after{transform:rotate(-135deg) translate(-.15rem,-.15rem)}
+.sh-head:hover .sh-title,.sh-head:focus-visible .sh-title{color:var(--accent)}
+.sh-head:hover::after,.sh-head:focus-visible::after{border-color:var(--accent)}
+.sh-head:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:.6rem}
+.sh-body{padding:0 1.2rem 1.2rem}
+.sh-body>*{animation:group-in .25s ease}
+@media (prefers-reduced-motion:reduce){.sh-title,.sh-head::after{transition:none}.sh-body>*{animation:none}}
 .sh-five a{color:var(--accent)}
-@media (max-width:40rem){.sh-lab{min-width:0;flex-basis:100%}.sh-card{padding:1rem}}
+@media (max-width:40rem){.sh-lab{min-width:0;flex-basis:100%}.sh-head{padding:1rem 2.6rem 1rem 1rem}.sh-body{padding:0 1rem 1rem}}
 
 
 .bm-table{width:100%;border-collapse:collapse;margin:1.5rem 0 0;font-size:.9rem;line-height:1.5}
@@ -572,54 +583,54 @@ body > .view-toggle { display: none !important; }
     <p class="h2sub">Pick the problem that sounds like yours. Each one leads to the case that measured it, a skill that does the work for you, and a rule you can paste into your rules file.</p>
     <div class="sh-grid">
       <article class="sh-card" id="sh-stops-early">
-        <h3>My agent stops too early</h3>
-        <p class="sh-why">It ends a job with work still left, and I have to type &quot;continue&quot; to get it going again.</p>
+        <h3 class="sh-h"><button type="button" class="sh-head" aria-expanded="false" aria-controls="sh-stops-early-body"><span class="sh-title">My agent stops too early</span><span class="sh-why">It ends a job with work still left, and I have to type &quot;continue&quot; to get it going again.</span></button></h3>
+        <div class="sh-body" id="sh-stops-early-body" hidden>
         <p class="sh-links"><span class="sh-lab">Case</span><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a><span class="sh-name">The Half-Eaten Dinner</span></p>
         <p class="sh-links"><span class="sh-lab">Skill</span><a href="/skills/am-i-done/">/am-i-done</a><span class="sh-name">Checks whether the whole task is finished before you close the chat</span></p>
         <div class="sh-rule">
           <div class="sh-rule-bar"><span class="sh-lab">Rule for your agent</span><button type="button" class="btn quiet sh-copy" data-target="sh-rule-stops-early">Copy</button></div>
           <pre><code id="sh-rule-stops-early">Wait only for what will wake you, and check everything else yourself. You may end your turn to wait for something that reports back and wakes you, such as a background command, a timer or a helper agent. If nothing will report back, for example a run in another window or a file that nobody announces, check it yourself with one check per tool call and never in a sleep loop, or start the wait with run_in_background or follow it with the Monitor tool so that it reports back. Report only after you have read the result.</code></pre>
-        </div>
+        </div></div>
       </article>
       <article class="sh-card" id="sh-usage-limit">
-        <h3>My usage limit runs out</h3>
-        <p class="sh-why">Every helper agent has its own context and costs on every request it makes.</p>
+        <h3 class="sh-h"><button type="button" class="sh-head" aria-expanded="false" aria-controls="sh-usage-limit-body"><span class="sh-title">My usage limit runs out</span><span class="sh-why">Every helper agent has its own context and costs on every request it makes.</span></button></h3>
+        <div class="sh-body" id="sh-usage-limit-body" hidden>
         <p class="sh-links"><span class="sh-lab">Case</span><a href="/case-files/a-study-in-tokens/">Case #001</a><span class="sh-name">The Empty Wallet</span></p>
         <p class="sh-links"><span class="sh-lab">Skill</span><a href="/skills/cheap-agents/">/cheap-agents</a><span class="sh-name">Decides if a helper agent is worth it, and which model is good enough</span></p>
         <div class="sh-rule">
           <div class="sh-rule-bar"><span class="sh-lab">Rule for your agent</span><button type="button" class="btn quiet sh-copy" data-target="sh-rule-usage-limit">Copy</button></div>
           <pre><code id="sh-rule-usage-limit">When you hand a job to a helper agent and the job has a clear brief and a test or check that says whether it worked, start the helper on the smaller model.</code></pre>
-        </div>
+        </div></div>
       </article>
       <article class="sh-card" id="sh-corrections">
-        <h3>I repeat the same corrections</h3>
-        <p class="sh-why">A correction I gave last week is gone in the next session, so I give it again.</p>
+        <h3 class="sh-h"><button type="button" class="sh-head" aria-expanded="false" aria-controls="sh-corrections-body"><span class="sh-title">I repeat the same corrections</span><span class="sh-why">A correction I gave last week is gone in the next session, so I give it again.</span></button></h3>
+        <div class="sh-body" id="sh-corrections-body" hidden>
         <p class="sh-links"><span class="sh-lab">Case</span><a href="/case-files/write-corrections-down-once/">Case #010</a><span class="sh-name">The Broken Record</span></p>
         <p class="sh-links"><span class="sh-lab">Skill</span><a href="/skills/now-and-then/">/now-and-then</a><span class="sh-name">Remembers decisions and open points, so every session knows them</span></p>
         <div class="sh-rule">
           <div class="sh-rule-bar"><span class="sh-lab">Rule for your agent</span><button type="button" class="btn quiet sh-copy" data-target="sh-rule-corrections">Copy</button></div>
           <pre><code id="sh-rule-corrections">When your human gives you the same correction a second time, write it into the rules file in that turn as one short line that says what you do and when. First search the file for a line that already covers the topic, and sharpen that line without making it longer if its trigger fits the moment. Then add a check that runs when you finish, for example a Stop hook that sends you back when a reply names a file without a link.</code></pre>
-        </div>
+        </div></div>
       </article>
       <article class="sh-card" id="sh-parallel">
-        <h3>Parallel sessions overwrite each other</h3>
-        <p class="sh-why">Two sessions working in the same folder could overwrite each other's changes. In my test of 12 pairs of sessions nothing was lost, with or without the rule.</p>
+        <h3 class="sh-h"><button type="button" class="sh-head" aria-expanded="false" aria-controls="sh-parallel-body"><span class="sh-title">Parallel sessions overwrite each other</span><span class="sh-why">Two sessions working in the same folder could overwrite each other's changes. In my test of 12 pairs of sessions nothing was lost, with or without the rule.</span></button></h3>
+        <div class="sh-body" id="sh-parallel-body" hidden>
         <p class="sh-links"><span class="sh-lab">Case</span><a href="/case-files/a-study-in-tokens/">Case #001</a><span class="sh-name">The Empty Wallet</span></p>
         <p class="sh-links"><span class="sh-lab">Skill</span><a href="/skills/lanes/">/lanes</a><span class="sh-name">Keeps agent sessions from overwriting each other's work in one repo</span></p>
         <div class="sh-rule">
           <div class="sh-rule-bar"><span class="sh-lab">Rule for your agent</span><button type="button" class="btn quiet sh-copy" data-target="sh-rule-parallel">Copy</button></div>
           <pre><code id="sh-rule-parallel">If you run several sessions on one repository at the same time, give each its own worktree and branch, and merge one branch at a time into the main branch.</code></pre>
-        </div>
+        </div></div>
       </article>
       <article class="sh-card" id="sh-finished">
-        <h3>I never know when a session is really finished</h3>
-        <p class="sh-why">The agent says &quot;done&quot; while work is still unmerged, unpushed or waiting.</p>
+        <h3 class="sh-h"><button type="button" class="sh-head" aria-expanded="false" aria-controls="sh-finished-body"><span class="sh-title">I never know when a session is really finished</span><span class="sh-why">The agent says &quot;done&quot; while work is still unmerged, unpushed or waiting.</span></button></h3>
+        <div class="sh-body" id="sh-finished-body" hidden>
         <p class="sh-links"><span class="sh-lab">Case</span><a href="/case-files/finish-sessions-cleanly/">Case #003</a><span class="sh-name">The Unsigned Letter</span></p>
         <p class="sh-links"><span class="sh-lab">Skill</span><a href="/skills/stamped/">/stamped</a><span class="sh-name">Puts a ✓ check mark on finished sessions in Claude Code Desktop</span></p>
         <div class="sh-rule">
           <div class="sh-rule-bar"><span class="sh-lab">Rule for your agent</span><button type="button" class="btn quiet sh-copy" data-target="sh-rule-finished">Copy</button></div>
           <pre><code id="sh-rule-finished">Never report &quot;done&quot; while something is open. Before you report completion, check your task's required checks, open questions and uncommitted changes, and do not change unrelated work to satisfy this.</code></pre>
-        </div>
+        </div></div>
       </article>
     </div>
     <h2>5 skills for almost everyone</h2>
@@ -1323,6 +1334,36 @@ body > .view-toggle { display: none !important; }
   // a skill chip opens that skill's page
   document.querySelectorAll(".kit-member").forEach(function (m) {
     m.addEventListener("click", function () { location.href = "/skills/" + m.dataset.skill + "/"; });
+  });
+})();
+(function () {
+  // Start here: all cards closed at load, one open at a time, height glides 250 ms ease.
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var grid = document.querySelector(".sh-grid");
+  if (!grid) return;
+  function glide(el, change) {
+    var from = el.offsetHeight;
+    if (el._glide) el._glide.cancel();
+    change();
+    var to = el.offsetHeight;
+    if (calm || from === to) return;
+    el.style.overflow = "hidden";
+    var a = el._glide = el.animate({ height: [from + "px", to + "px"] }, { duration: 250, easing: "ease" });
+    a.onfinish = a.oncancel = function () { if (el._glide !== a) return; el._glide = null; el.style.overflow = ""; };
+  }
+  function set(card, open) {
+    var b = card.querySelector(".sh-head"), body = card.querySelector(".sh-body");
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+    body.hidden = !open;
+  }
+  grid.querySelectorAll(".sh-head").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var card = b.closest(".sh-card"), open = b.getAttribute("aria-expanded") === "true";
+      glide(grid, function () {
+        grid.querySelectorAll(".sh-card").forEach(function (c) { set(c, false); });
+        if (!open) set(card, true);
+      });
+    });
   });
 })();
 </script><!--cb:js:end-->
