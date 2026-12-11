@@ -10,17 +10,17 @@ My agent sessions felt slow, so I measured where the time went. The agent was wo
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/cold-case](https://jakobchristensen.com/skills/cold-case/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/)
 
-A session can feel slow for two reasons: the agent is busy working, or it is waiting for you to answer. The rules below go after both: some make the agent's work shorter, and some make it wait for you less often.
+A session feels slow when the agent is busy working or when it is waiting for you. The rules and habits below go after both: some shorten the agent's work, and some make it wait for you less often.
 
-A session is one conversation with the agent, made of back-and-forths: you send a message, the agent works, and it replies.
+Every session is made of back-and-forths: you send a message, the agent works, and it replies.
 
 Rule of thumb: **Session time ≈ back-and-forths × (agent time + your reply time).** Commands run inside the agent time.
 
-The formula needs averages, not medians, because a few very long turns carry much of the time (the numbers are in the chapter on how the numbers were measured).
+The formula needs averages, not medians, because a few very long turns carry much of the time (numbers under How the numbers were measured).
 
 Where the session time went: the agent was working 59 % of it (487 h of 823 h) and waiting for my reply the other 41 %. This is from 2,018 of my own sessions. How this was measured is at the end of the page.
 
-The checks are the biggest block of agent time that I could name, but not most of it: calls of the full check took 14 % of the agent time (69 of 487 h), and the other test and lint calls another 7 %. A check runs the project's tests, its lint and its build. The agent often needs only the related tests, which cover the changed files. Typically the related tests took 24 s and the full check 62 s.
+The checks are the biggest block of agent time that I could name, but not most of it: calls of the full check took 14 % of the agent time (69 of 487 h), and the other test and lint calls another 7 %. A check runs the project's tests, its lint and its build. The agent often needs only the related tests, which cover the changed files. The related tests typically took 24 s, the full check 62 s.
 
 ## Rules for your agent
 
@@ -28,7 +28,7 @@ The checks are the biggest block of agent time that I could name, but not most o
 
 Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session, and Claude Code reads AGENTS.md only when there is no CLAUDE.md. Paste the rules into the file your agent reads, or download them.
 
-Anthropic's best practices page says a line in this file is a request the agent usually follows, and that a rule without exceptions belongs in a hook instead: a script Claude Code itself runs at a fixed moment, so the agent cannot forget it. The same page says to delete hooks for things that are only preferences. All six rules below depend on judgment (which tests cover a change, which command counts as long, which step is routine), so I wrote them as plain lines. Rules 2, 4 and 5 end with a related Claude Code setting, but the setting does not replace the rule.
+Anthropic's best practices page says a line in this file is a request the agent usually follows, and that a rule without exceptions belongs in a hook instead. The same page says to delete a hook that only enforces a preference. All six rules below depend on judgment (which tests cover a change, which command counts as long, which step is routine), so I wrote them as plain lines. Rules 2, 4 and 5 end with a related Claude Code setting, but the setting does not replace the rule.
 
 1. **Test only what changed.** Before a commit, run the smallest relevant check for the changed files (for example `vitest related --run <files>`). Run the full check before you merge or open a pull request, and again when related tests cannot be identified.
 
@@ -36,7 +36,7 @@ Anthropic's best practices page says a line in this file is a request the agent 
 
 2. **Long commands go to the background.** Run any command that may take more than about two minutes in the background. While it runs, keep doing independent work, and end your reply only when nothing else is left to do. When the notification arrives, check the result before you report the work as done. Never wait in a loop. In Claude Code, a foreground command that reaches its timeout moves to the background by itself, and the environment variable `BASH_DEFAULT_TIMEOUT_MS` sets that timeout (default two minutes).
 
-   Why: While the agent waits for a foreground command, it cannot move on. Claude Code moves the command to the background only at the two-minute timeout, so the rule saves those first two minutes and lets the agent choose what to do meanwhile. To follow a running command without polling, the agent can use the Monitor tool, which runs it in the background and sends each line of its output back.
+   Why: While the agent waits for a foreground command, it cannot move on. Claude Code moves the command to the background only when the timeout hits (two minutes by default), so the rule saves those first two minutes and lets the agent choose what to do meanwhile. To follow a running command without polling, the agent can use the Monitor tool, which runs it in the background and sends each line of its output back.
 
 3. **No go-ahead questions for routine steps.** Do not ask for a go-ahead on routine steps (a commit of your own work where committing is allowed, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.
 
@@ -46,15 +46,15 @@ Anthropic's best practices page says a line in this file is a request the agent 
 
    Why: I cannot know in advance how long a new script takes on a large folder tree. Without a time limit or progress lines, a hanging script looks just like a slow one.
 
-5. **Link node_modules into a new worktree.** In an npm (JavaScript) project without workspaces, create a worktree by linking `node_modules` from the main checkout when the lockfile and the Node version match (on Windows a junction, which is a link to a folder). If they do not match, or the worktree needs different dependencies, remove the link first (`rmdir node_modules` removes only the link) and then run `npm ci` inside the new worktree. Never run `npm ci` through the link, because it empties the main checkout's `node_modules`. In Claude Code, the setting `worktree.symlinkDirectories` links the folders you list into every worktree that Claude Code creates, without checking the lockfile or the Node version, and it does not apply to worktrees made by your own script.
+5. **Link node_modules into a new worktree.** In an npm project without workspaces, create a worktree by linking `node_modules` from the main checkout when the lockfile and the Node version match (on Windows a junction, which is a link to a folder). If they do not match, or the worktree needs different dependencies, remove the link first (`rmdir node_modules` removes only the link) and then run `npm ci` inside the new worktree. Never run `npm ci` through the link, because it empties the main checkout's `node_modules`. In Claude Code, the setting `worktree.symlinkDirectories` links the folders you list into every worktree that Claude Code creates. It does not check the lockfile or the Node version, and it does not apply to worktrees made by your own script.
 
-   Why: The two checks, the lockfile and the Node version, guard against copying packages that do not fit the project. Because a link shares one folder, what npm does inside the worktree can reach the main checkout. I tested this on 2026-12-09 in a tiny throwaway project (Windows 10, npm 11): `npm install` replaced the link with the worktree's own folder and left the main checkout alone, but `npm ci` emptied the main checkout's `node_modules` before it installed into the worktree. After I had removed the link with `rmdir`, `npm ci` left the main checkout alone.
+   Why: The two checks, the lockfile and the Node version, guard against using packages that do not fit the project. Because a link shares one folder, what npm does inside the worktree can reach the main checkout. I tested this on 2026-12-09 in a tiny throwaway project (Windows 10, npm 11): `npm install` replaced the link with the worktree's own folder and left the main checkout alone, but `npm ci` emptied the main checkout's `node_modules` before it installed into the worktree. After I had removed the link with `rmdir`, `npm ci` left the main checkout alone.
 
    Effect measured: linking took 0.02 s, a copy 4.4 s and `npm ci` 8.6 s for the same worktree (median of five runs, see How the numbers were measured).
 
 6. **Split parallel work by file.** When several sessions work in one repository, stay inside the files your task names, so two branches never touch the same file.
 
-   Why: Two branches that change the same file can end in a merge conflict: git cannot combine the two edits by itself, and someone has to resolve it before the work lands.
+   Why: Two branches that change the same file can end in a merge conflict, which someone has to resolve before the work lands.
 
 ## Habits for you
 
@@ -66,13 +66,13 @@ Anthropic's best practices page says a line in this file is a request the agent 
 
    Or use the [/cold-case](https://jakobchristensen.com/skills/cold-case/) skill: it collects the open questions of all your sessions into one pass.
 
-2. **Write a brief that needs no follow-up.** Give the agent a brief it can finish without follow-up questions.
+2. **Write a brief that needs no follow-up.** Give the agent everything it needs to finish the task without asking you anything.
 
-   Why: Each follow-up question stops the agent until you have answered, so a brief that settles the open points up front saves those waits.
+   Why: Each follow-up question stops the agent until you answer, so every point you settle in the brief saves a wait.
 
 3. **Send small changes together.** Collect related small requests and send them as one batch. The agent runs the related tests as it goes and the full check once, when the batch is ready to merge, not after every change.
 
-   Why: The full check runs everything, however small the change, so running it after every tiny change adds that wait every time.
+   Why: The full check takes the same time however small the change, so running it after every tiny change repeats that wait each time.
 
 ## Check your own setup
 
@@ -92,12 +92,11 @@ The script [measure-session-time.mjs](https://jakobchristensen.com/case-files/ru
 node measure-session-time.mjs --from 2026-10-01 --to 2026-11-30 --cmd "npm run check" --cmd "vitest related" --cmd "npm run lint" --cmd "npm run worktree" --cmd "npm ci"
 ```
 
-It prints the number of sessions, the median and the 90th percentile of both times, the share of agent time and one line per command. On my own sessions, this exact command printed the numbers of this case in about two minutes. Replace the five `--cmd` values with the commands of your own project, such as `npm test`. The order of the `--cmd` values matters, because a call that matches several of them, such as `npm run lint && vitest related`, counts once, under the first one given. Your numbers show which side to work on: a large agent share means the rules above can help, a large reply share means the habits can. It can only count session files that still exist, and Claude Code deletes them after 30 days by default, so a two-month window finds only the last month. The setting `cleanupPeriodDays` in your settings file raises that.
+It prints the number of sessions, the median and the 90th percentile of both times, the share of agent time and one line per command. On my own sessions, this exact command printed the numbers of this case in about two minutes. Replace the five `--cmd` values with the commands of your own project, such as `npm test`. The order of the `--cmd` values matters, because a call that matches several of them, such as `npm run lint && vitest related`, counts once, under the first one given. Your numbers show which side to work on: a large agent share means the rules above can help, a large reply share means the habits can. It can only count session files that still exist, and Claude Code deletes them after 30 days by default, so a two-month window finds only the last month. You can raise that with the setting `cleanupPeriodDays` in your settings file.
 
 ## What these rules cost
 
-Every line in a rule file is read on every request, and Anthropic's best practices page says the file works best short. The six rules above are 2,163 characters in the downloaded file, which is about 540 tokens (characters divided by 4). A token is the unit a language model reads and is billed in, roughly a short word or part of a word.
-
+Every line in a rule file is read on every request, and Anthropic's best practices page says the file works best short. The six rules above are 2,151 characters in the downloaded file, which is about 540 tokens (characters divided by 4).
 Rules of your own may overlap or disagree with these. Before you paste anything, give your agent this, followed by the downloaded rules:
 
 ```
@@ -133,7 +132,7 @@ Tested on 2026-12-06 in a throwaway project whose file said "run the full test s
 | Item | Value |
 | --- | --- |
 | Sessions | 2,018 with a message of mine, main conversations only, helper agents excluded. The window holds 2,658 session files, and the other 640 contain no message of mine (they look like runs started by a script, which I did not check one by one), so they have no time in the rows below. |
-| Agent time per back-and-forth (my message to the agent's last reply, which is the last one in the session for my last message) | median 50 s, 90th percentile 587 s, 9,227 back-and-forths |
+| Agent time per back-and-forth (my message to the agent's last reply before my next message, or before the session ended) | median 50 s, 90th percentile 587 s, 9,227 back-and-forths |
 | My reply time per back-and-forth (agent's last reply to my next message) | median 60 s, 90th percentile 430 s, 7,437 back-and-forths |
 | Share of agent time in agent time + reply time | 59 % (487 h of 823 h) |
 
@@ -162,7 +161,7 @@ The worktree test, run on 2026-12-06 in one npm project (540 MB of packages, 20,
 ### Method and limitations
 
 - The formula needs averages, not medians: per back-and-forth my agent time averaged 190 s and my reply time 163 s, but the medians are 50 s and 60 s, because a few very long turns carry much of the time.
-- The 59 % is calculated from the sums, because the medians cannot be added up: the agent has the smaller median but the longer outliers. The 823 h are added-up session time, and sessions can run in parallel, so it is more than the time on the clock.
+- The 59 % is calculated from the sums, because the medians cannot be added up: the agent has the smaller median but the longer outliers. The 823 h are added-up session time, and sessions can run in parallel, so it can be more than the time on the clock.
 - The first version of this page said 52 % (367 h of 703 h) and 2,659 sessions. The script left out the last agent turn of every session, because no later message of mine ended it. Counting it adds 1,684 agent times and 120 h, which gives 59 %. The 2,659 were all session files with an entry in the window, and the 2,018 are those with a message of mine.
 - The two rows have different counts (9,227 and 7,437) because the last turn of a session has an agent time but no reply time, and because each row leaves out its own values over 30 minutes. An agent time over 30 minutes does not always come with a reply time over 30 minutes.
 - Times come from the timestamps of the transcript entries. A command's time includes any wait for a permission prompt, so it can be longer than the command itself.

@@ -492,7 +492,7 @@ body > .view-toggle { display: none !important; }
     <p class="stamp">Compiled on 11 December 2026 from the ten cases below</p>
 
     <p class="lede">Rules for coding agents are easy to write and hard to check. So I measured which of my own rules and habits for Claude Code and Codex actually help, and turned what I found into ten cases you can learn from and copy.</p>
-    <p>Each case ends in rules you can paste into your <span class="term" data-term="rules-file">rules file</span>, and some also end in habits for you. Under every rule a Why line says what I counted or why I think it works, so you can decide whether it fits your setup. At the end of each case, the chapter How the numbers were measured shows how I counted. In <a href="/case-files/the-adventure-of-the-empty-context/">Case #005</a>, for example, two small models sorted 6,284 of my messages into corrections and everything else.</p>
+    <p>Each case ends in rules you can paste into your <span class="term" data-term="rules-file">rules file</span>, and some also end in habits for you. Under every rule a Why line says what I counted or why I think it works, so you can judge whether it fits your setup. Each case also has a chapter, How the numbers were measured, that shows how I counted. In <a href="/case-files/the-adventure-of-the-empty-context/">Case #005</a>, for example, two small models sorted 6,284 of my messages into corrections and everything else.</p>
 
     <h2>The cases</h2>
     <ul class="all">
@@ -508,18 +508,18 @@ body > .view-toggle { display: none !important; }
       <li><a href="/case-files/write-corrections-down-once/">Case #010: The Broken Record</a><span class="cs">7 Rules + 5 Habits to stop repeating corrections and keep your rules file short</span></li>
     </ul>
     <h2>Rules that come back</h2>
-    <p class="h2sub">Seven rules show up in more than one case. Each line names the case that sets the rule out and the cases that use or mention it.</p>
+    <p class="h2sub">Seven rules show up in more than one case. Each entry names the case that sets the rule out and the cases that use or mention it.</p>
     <ol class="rules" id="recurring">
       <li id="recurring-1">
         <div class="what">
           <h3 class="t">Test only what changed before a commit</h3>
-          <p class="r"><a href="/case-files/rules-for-faster-sessions/">Case #002</a> sets the rule out. <a href="/case-files/keep-many-sessions-stable/">Case #004</a> points to it because full test runs on every commit stack up when several sessions commit at the same time, and <a href="/case-files/a-study-in-tokens/">Case #001</a> mentions it because everything the agent reads is sent again with every later request.</p>
+          <p class="r"><a href="/case-files/rules-for-faster-sessions/">Case #002</a> sets the rule out. <a href="/case-files/keep-many-sessions-stable/">Case #004</a> points to it because full test runs on every commit stack up when several sessions commit at once, and <a href="/case-files/a-study-in-tokens/">Case #001</a> mentions it because everything the agent reads is sent again with every later request.</p>
         </div>
       </li>
       <li id="recurring-2">
         <div class="what">
           <h3 class="t">Run long commands in the background</h3>
-          <p class="r"><a href="/case-files/rules-for-faster-sessions/">Case #002</a> sets the rule out. <a href="/case-files/a-study-in-tokens/">Case #001</a> shows a second reason, because each time the agent checks whether a command is done, it sends a new request that carries the whole conversation. <a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a> adds the other half: the agent may end its turn to wait only for something that wakes it when it is done, such as a background command or a helper agent, and must check everything else itself, such as a run in another window.</p>
+          <p class="r"><a href="/case-files/rules-for-faster-sessions/">Case #002</a> sets the rule out. <a href="/case-files/a-study-in-tokens/">Case #001</a> gives a second reason: each time the agent checks whether a command is done, it sends a new request that carries the whole conversation. <a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a> adds the other half: the agent may end its turn to wait only for something that wakes it when it is done, such as a background command or a subagent, and must check anything else itself, such as a run in another window.</p>
         </div>
       </li>
       <li id="recurring-3">
@@ -543,27 +543,27 @@ body > .view-toggle { display: none !important; }
       <li id="recurring-6">
         <div class="what">
           <h3 class="t">Never report done while something is open</h3>
-          <p class="r"><a href="/case-files/finish-sessions-cleanly/">Case #003</a> sets the rule out. <a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a> asks for the same in two other forms, a checklist file that the agent ticks off and a closing report that names what is still open and why.</p>
+          <p class="r"><a href="/case-files/finish-sessions-cleanly/">Case #003</a> sets the rule out. <a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a> asks for the same in two other forms: a checklist file that the agent ticks off, and a closing report that names what is still open and why.</p>
         </div>
       </li>
       <li id="recurring-7">
         <div class="what">
           <h3 class="t">Do not ask for a go-ahead on a routine step</h3>
-          <p class="r"><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a> sets the rule out. Of the 104 times I had to wake an agent that had stopped too early, 21 stops ended on a question or an offer. <a href="/case-files/rules-for-faster-sessions/">Case #002</a> has the same rule for routine steps such as a commit of your own work.</p>
+          <p class="r"><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a> sets the rule out. Of the 104 times I had to wake an agent that had stopped too early, 21 stops ended on a question or an offer. <a href="/case-files/rules-for-faster-sessions/">Case #002</a> has the same rule for routine steps such as committing your own work.</p>
         </div>
       </li>
     </ol>
 
     <h2>Findings that contradicted my assumptions</h2>
-    <p class="h2sub">In four cases the numbers did not match what a rule, a hook or a popular claim promised. Each number below is quoted from its case, where the counting is explained.</p>
+    <p class="h2sub">In these four findings the numbers did not match what a rule, a hook or a popular claim promised. Each number below is quoted from its case, where the counting is explained.</p>
     <ul class="finds">
       <li>
         <h3>Quality does not clearly break at 150k tokens</h3>
-        <p>One blog reports a sharp drop in quality at about 150k tokens of context. I sorted my messages by the size of the context at that moment and counted how many of them corrected the agent. That share stays flat up to about 130k tokens and then climbs: 14.0 % of my messages below 110k tokens, 16.3 % at 130-150k tokens and 18.3 % above 150k tokens. My size groups are 20k to 50k tokens wide, too wide to tell a sharp step at 150k from a steady slope, and above 200k tokens the share is 17.6 %, no higher than at 150-200k. <a href="/case-files/the-adventure-of-the-empty-context/">Case #005</a> has the full count.</p>
+        <p>One blog reports a sharp drop in quality at about 150k tokens of context. I sorted my messages by the size of the context at that moment and counted how many of them corrected the agent. The share of corrections stays flat up to about 130k tokens and then climbs: 14.0 % of my messages below 110k tokens, 16.3 % at 130-150k tokens and 18.3 % above 150k tokens. My size groups are 20k to 50k tokens wide, too wide to tell a sharp step at 150k from a steady slope. Above 200k tokens the share is 17.6 %, no higher than at 150-200k tokens. <a href="/case-files/the-adventure-of-the-empty-context/">Case #005</a> has the full count.</p>
       </li>
       <li>
         <h3>Most of my own rules showed no measurable effect</h3>
-        <p>On 26 November I added a rule that tells the agent to hand off to a fresh session at about 120k tokens of context. It was meant to keep contexts short, yet the share of requests with a context above 150k went from 17 % in the week before to 31 % in the week after. I compared several rules this way, and only the rule to run long commands in the background instead of waiting for them moved the way it intends. Even that held only when I left out the folders where I ran throwaway tests. When I compared the token usage per session and per request in the week before a rule with the week after it, only one of eight such comparisons showed a difference. A controlled test then ran the same four tasks with and without my rules and found no difference in cost or solved tasks. <a href="/case-files/a-study-in-tokens/">Case #001</a> has both. The exception is <a href="/case-files/finish-sessions-cleanly/">Case #003</a>: with its rules the agent committed and merged in 23 of 23 runs, without them in 1 of 24. A controlled test of the link rule in <a href="/case-files/write-corrections-down-once/">Case #010</a> found an effect too: the agent had to name files in its answers, and the rule asks it to write each file name as a clickable link. With the rule alone, 9 of 20 final answers had every file name linked. With only a hook that sends the agent back when a file name has no link, 12 of 20 did, with rule and hook together 15 of 20, and with neither 0 of 20.</p>
+        <p>On 26 November I added a rule that tells the agent to hand off to a fresh session at about 120k tokens of context. It was meant to keep contexts short, yet the share of requests with a context above 150k tokens went from 17 % in the week before to 31 % in the week after. I compared several rules this way. Only the rule to run long commands in the background instead of waiting for them moved the way it intends, and even that held only when I left out the folders where I ran throwaway tests. Comparing token use per session and per request in the week before a rule with the week after it, only one of eight comparisons showed a difference. A controlled test then ran the same four tasks with and without my rules and found no difference in cost or solved tasks. <a href="/case-files/a-study-in-tokens/">Case #001</a> has both. The exception is <a href="/case-files/finish-sessions-cleanly/">Case #003</a>: with its rules the agent committed and merged in 23 of 23 runs, without them in 1 of 24. A controlled test of the link rule in <a href="/case-files/write-corrections-down-once/">Case #010</a> found an effect too: the agent had to name files in its answers, and the rule asks it to write each file name as a clickable link. With the rule alone, 9 of 20 final answers had every file name linked. With only a hook that sends the agent back when a file name has no link, 12 of 20 did. With rule and hook together it was 15 of 20, and with neither 0 of 20.</p>
       </li>
       <li>
         <h3>The bigger model does not save tokens</h3>
@@ -571,16 +571,16 @@ body > .view-toggle { display: none !important; }
       </li>
       <li>
         <h3>A stop hook settles few stops</h3>
-        <p>A <span class="term" data-term="stop-hook">stop hook</span> blocks the agent from ending its turn while open items remain. In the week of 1 to 7 December mine blocked a stop 331 times. After a block the agent kept working 175 times (53 %) and tried to stop again at once 156 times. Only in 43 of those 175 cases were the open items that caused the block gone by the agent's next stop. That is 13 % of all blocks, and even then it is no proof that the work was done. In a controlled test on small invented jobs all 10 runs solved every part with the hook and without it, so that test could not show an effect. <a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a> says why the hook is a safety net and not the cure.</p>
+        <p>A <span class="term" data-term="stop-hook">stop hook</span> blocks the agent from ending its turn while open items remain. In the week of 1 to 7 December mine blocked a stop 331 times. After a block the agent kept working 175 times (53 %) and tried to stop again at once 156 times. In only 43 of those 175 cases were the open items that caused the block gone by the agent's next stop. That is 13 % of all blocks, and even that is no proof that the work was done. In a controlled test on small invented jobs all 10 runs solved every part with the hook and without it, so that test could not show an effect. <a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a> says why the hook is a safety net, not the cure.</p>
       </li>
     </ul>
 
     <h2>Check your own sessions</h2>
-    <p class="h2sub">Four cases come with the script that produced their numbers. Run one on your own computer and you get the same numbers for your own work with Claude Code, so you can see whether the problem of that case shows up for you too. Each script only reads your session logs or git repositories and changes nothing. The case page has the command to copy.</p>
+    <p class="h2sub">Four cases come with the script that produced their numbers. Run one on your own computer and you get the same numbers for your own work with Claude Code, so you can see whether that case's problem shows up for you too. Each script only reads your session logs or git repositories and changes nothing. The case page has the command to copy.</p>
     <ul class="all">
       <li><a href="/case-files/a-study-in-tokens/#run-on-your-logs">Case #001</a><span class="cs">Where do your tokens go? Requests, context size, which models used them, and whether a rule you added changed anything.</span></li>
       <li><a href="/case-files/rules-for-faster-sessions/#run-on-your-logs">Case #002</a><span class="cs">Where does the time go? How long the agent works, how long it waits for you, and which commands take longest.</span></li>
-      <li><a href="/case-files/finish-sessions-cleanly/#run-on-your-logs">Case #003</a><span class="cs">What did your agents leave behind? Extra worktrees, branches never merged and commits that were never pushed.</span></li>
+      <li><a href="/case-files/finish-sessions-cleanly/#run-on-your-logs">Case #003</a><span class="cs">What did your agents leave behind? Extra worktrees, branches that were never merged and commits that were never pushed.</span></li>
       <li><a href="/case-files/write-corrections-down-once/#run-on-your-logs">Case #010</a><span class="cs">How often did an agent change your rules file, and on which days?</span></li>
     </ul>
     <p class="changelog"><span>Updated: 2026-12-11</span></p>
@@ -591,15 +591,15 @@ body > .view-toggle { display: none !important; }
           <div class="kits is-collapsed" id="bundles">
             <div class="kits-head" id="bundles-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="kits-body"><h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="k-l" d="M4 7.5v9L12 21V12"/><path class="k-r" d="M20 7.5v9L12 21"/><path class="k-tape k-tape2" d="M16 9.75v3.5"/><path class="ex k-handle" d="M8.5 4.6C8.5 -.6 15.5 -.6 15.5 4.6"/><g class="ex k-lines"><path d="M-1 10h4M-2 13h5M0 16h3"/></g><path class="ex k-arrow" d="M12 -2v7M9.2 2.4L12 5.2l2.8-2.8"/><path class="ex k-label" d="M14.4 14.6l3.4-1.9v3.2l-3.4 1.9z"/><g class="ex k-rays"><path d="M12 -2.4v-2.2M6 -.6l-1.6-1.6M18 -.6l1.6-1.6"/></g><path class="ex k-rim" d="M4 7.5L12 3l8 4.5-8 4.5z"/><g class="k-lid"><path d="M4 7.5L12 3l8 4.5-8 4.5z"/><path class="k-tape k-tape1" d="M8 5.25l8 4.5"/></g><path class="ex k-item" d="M12 5.2l1.8 1.8-1.8 1.8L10.2 7z"/><g class="ex k-mini"><path d="M12 3.4l2.4 1.4v2.8L12 9 9.6 7.6V4.8z"/><path d="M9.6 4.8L12 6.2l2.4-1.4M12 6.2V9"/></g></svg><span class="group-text"><span>Toolkits</span></span></h3><span class="group-meta"><span class="group-sign" aria-hidden="true"></span></span></div>
             <div class="kits-body" id="kits-body">
-            <p class="kit-intro">Six bundles: five for the stages of a job with coding agents (start the day, keep agents working, check before you share, end a chat, tidy up) and one for 3D models. Each comes as one ZIP.</p>
+            <p class="kit-intro">Six bundles: five follow the stages of a job with coding agents (start the day, keep agents working, check before you share, end a chat, tidy up) and one covers 3D models. Each is a single ZIP.</p>
             <div class="kit-row"><div class="kit-track"><button class="kit-step" type="button" data-kit="opened" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Case Opened</span></button><button class="kit-step" type="button" data-kit="investigation" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Investigation</span></button><button class="kit-step" type="button" data-kit="evidence" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Evidence</span></button><button class="kit-step" type="button" data-kit="closed" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Case Closed</span></button><button class="kit-step" type="button" data-kit="storage" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Clear Desk</span></button></div><div class="kit-track kit-track-extra"><button class="kit-step" type="button" data-kit="3d" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">3D</span></button></div></div>
             <div class="kit-panel" id="kit-opened" hidden>
-            <div class="kit-top"><p class="kit-when">Starting a work day: see where your projects stand, what your sessions are waiting on, what was decided, find a question you once typed, and queue small tasks.</p>
+            <div class="kit-top"><p class="kit-when">Starting a work day: see where your projects stand and what your sessions are waiting on, recall what was decided, find a question you once typed, and queue small tasks.</p>
             <a class="download pack-dl" href="/agent-skills/kit-case-opened.zip" download="kit-case-opened.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 5</span></a></div>
             <p class="kit-crews">On this job: 3 Handlers, 2 Detectives</p>
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="mission-brief"><span class="km-name">/mission-brief</span></button></li><li><button type="button" class="kit-member" data-skill="now-and-then"><span class="km-name">/now-and-then</span></button></li><li><button type="button" class="kit-member" data-skill="cold-case"><span class="km-name">/cold-case</span></button></li><li><button type="button" class="kit-member" data-skill="morning-paper"><span class="km-name">/morning-paper</span></button></li><li><button type="button" class="kit-member" data-skill="lost-and-found"><span class="km-name">/lost-and-found</span></button></li></ul>
           </div><div class="kit-panel" id="kit-investigation" hidden>
-            <div class="kit-top"><p class="kit-when">While agents are working: pick helper agents, keep parallel sessions apart, get around a blocker, retry an answer, or let it run while you are away.</p>
+            <div class="kit-top"><p class="kit-when">While agents are working: pick helper agents, keep parallel sessions apart, get around a blocker, retry an answer, or let agents run on their own while you are away.</p>
             <a class="download pack-dl" href="/agent-skills/kit-investigation.zip" download="kit-investigation.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 5</span></a></div>
             <p class="kit-crews">On this job: 3 Handlers, 2 Fixers</p>
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cheap-agents"><span class="km-name">/cheap-agents</span></button></li><li><button type="button" class="kit-member" data-skill="lanes"><span class="km-name">/lanes</span></button></li><li><button type="button" class="kit-member" data-skill="touch-grass"><span class="km-name">/touch-grass</span></button></li><li><button type="button" class="kit-member" data-skill="workaround"><span class="km-name">/workaround</span></button></li><li><button type="button" class="kit-member" data-skill="reroll"><span class="km-name">/reroll</span></button></li></ul>
@@ -614,7 +614,7 @@ body > .view-toggle { display: none !important; }
             <p class="kit-crews">On this job: 1 Handler, 2 Cleaners, 1 Detective</p>
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="fresh"><span class="km-name">/fresh</span></button></li><li><button type="button" class="kit-member" data-skill="strays"><span class="km-name">/strays</span></button></li><li><button type="button" class="kit-member" data-skill="stamped"><span class="km-name">/stamped</span></button></li><li><button type="button" class="kit-member" data-skill="am-i-done"><span class="km-name">/am-i-done</span></button></li></ul>
           </div><div class="kit-panel" id="kit-storage" hidden>
-            <div class="kit-top"><p class="kit-when">When things pile up: archive finished chats and remove merged copies of your project.</p>
+            <div class="kit-top"><p class="kit-when">When things pile up: archive finished chats and remove merged worktrees and branches.</p>
             <a class="download pack-dl" href="/agent-skills/kit-clear-desk.zip" download="kit-clear-desk.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 7</span></a></div>
             <p class="kit-crews">On this job: 1 Cleaner</p>
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cleanup-crew"><span class="km-name">/cleanup-crew</span><span class="crew-pill">6 skills in 1</span></button></li></ul>
@@ -723,21 +723,21 @@ body > .view-toggle { display: none !important; }
         </a>
       </li>
       <li>
-        <a class="card" title="Feedback on a concept from many sides, through an AI like Claude or ChatGPT. It writes the prompts and a persona plays each side." id="p-choir-critique-orchestrator" href="https://choirtool.com">
+        <a class="card" title="Feedback on a concept from many sides, through an AI like Claude or ChatGPT. Choir writes the prompts, and a persona plays each side." id="p-choir-critique-orchestrator" href="https://choirtool.com">
           <div class="card-head">
             <h2>Choir&nbsp;&nbsp;·&nbsp;&nbsp;Critique Orchestrator</h2>
             <span class="link">choirtool.com</span>
           </div>
-          <p class="desc">Feedback on a concept from many sides, through an AI like Claude or ChatGPT. It writes the prompts and a persona plays each side.</p>
+          <p class="desc">Feedback on a concept from many sides, through an AI like Claude or ChatGPT. Choir writes the prompts, and a persona plays each side.</p>
         </a>
       </li>
       <li>
-        <a class="card" title="Small pixel students walk across the page and react to the objects you place there. You create the objects with two built-in programs: Inca for 3D and Pict for 2D drawing." id="p-students-on-the-loose" href="/students-on-the-loose/">
+        <a class="card" title="Small pixel students walk across the page and react to the objects you place on it. You make those objects with two built-in programs: Inca for 3D and Pict for 2D drawing." id="p-students-on-the-loose" href="/students-on-the-loose/">
           <div class="card-head">
             <h2>Students on the Loose</h2>
             <span class="link">jakobchristensen.com/<wbr>students-on-the-loose</span>
           </div>
-          <p class="desc">Small pixel students walk across the page and react to the objects you place there. You create the objects with two built-in programs: <b>Inca</b> for 3D and <b>Pict</b> for 2D drawing.</p>
+          <p class="desc">Small pixel students walk across the page and react to the objects you place on it. You make those objects with two built-in programs: <b>Inca</b> for 3D and <b>Pict</b> for 2D drawing.</p>
         </a>
       </li>
       <li>

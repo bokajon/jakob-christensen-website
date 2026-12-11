@@ -499,13 +499,13 @@ body > .view-toggle { display: none !important; }
     <h1>6 Rules + 3 Habits to finish Sessions cleanly</h1>
     <div class="meta-row"><span class="meta-by"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · <time datetime="2026-12-11">2026-12-11</time></span><span class="meta-dot" aria-hidden="true">·</span><button class="meta-more" type="button" aria-expanded="false" aria-controls="meta-body"><span>How this was measured</span></button></div>
     <div class="meta-body" id="meta-body" hidden><p><span class="term" data-term="my-setup">One person, Windows 10</span></p><p>Measured on 7 December 2026, over the <span class="term" data-term="session">sessions</span> of October and November, in Claude Code, plus a controlled test on 10 December 2026 with Sonnet 5.5</p><p class="meta-link"><a href="#ch-claims" data-ch>Claims checked</a></p><p class="meta-link"><a href="#ch-measured" data-ch>How the numbers were measured</a></p><p class="meta-link"><a href="#ch-sources" data-ch>Sources</a></p></div>
-    <p class="tldr">Agents say "done" while work is still unmerged, unpushed or waiting: in my <span class="term" data-term="repository">repositories</span> I counted 68 branches not merged into main. These 6 rules and 3 habits are meant to make your agent finish everything before it says it is done. On 10 December I tested them in a controlled run: with the rules the agent committed and merged in 23 of 23 runs, without them in 1 of 24 (see Did the rules work?).</p>
+    <p class="tldr">Agents say "done" while work is still unmerged, unpushed or waiting: in my <span class="term" data-term="repository">repositories</span> I counted 68 branches not merged into main. These 6 rules and 3 habits are meant to make your agent finish everything before it says "done". In a controlled test on 10 December the agent committed and merged in 23 of 23 runs with the rules and in 1 of 24 without them (see Did the rules work?).</p>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/strays/">/strays</a>, <a href="/skills/am-i-done/">/am-i-done</a>, <a href="/skills/stamped/">/stamped</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/lanes/">/lanes</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/tidy-sessions/">/tidy-sessions</a>, <a href="/skills/attic/">/attic</a></p>
 
     <p class="lede">Archiving a chat does not mean its work has landed.</p>
     <p class="lede">I learned this from an <span class="term" data-term="agent">agent</span> that told me its work was merged and then deleted its <span class="term" data-term="worktree">worktree</span>. The check was still running, and the <span class="term" data-term="commit">commit</span> it had reported did not exist. The branch was still there, so nothing was lost. Then I counted what else was lying around.</p>
-    <p class="lede">By landed I mean merged into the project's default branch (usually main). If your team reviews <span class="term" data-term="pull-request">pull requests</span>, the agent can finish its part while the work still waits for approval. Until then the work sits on a side branch, and closing the chat is the easiest way to forget it.</p>
-    <p class="formula"><span class="label">Rule of thumb</span>Done means committed, merged, pushed and nothing waiting.<small>An agent that says "done" after the first one leaves the rest for you to find later.</small></p>
+    <p class="lede">By "landed" I mean merged into the project's default branch (usually main). If your team reviews <span class="term" data-term="pull-request">pull requests</span>, the agent can finish its part while the work still waits for approval. Until then the work sits on a side branch, and closing the chat is the easiest way to forget it.</p>
+    <p class="formula"><span class="label">Rule of thumb</span>Done means committed, merged, pushed and nothing waiting.<small>An agent that says "done" once it has committed leaves the rest for you to find later.</small></p>
 
     <nav class="glance" aria-label="The agent rules and habits at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Merge before you say done</a></li><li><a href="#rule-2">Never say done while something is open</a></li><li><a href="#rule-3">Check the branch before removing its worktree</a></li><li><a href="#rule-4">Close with a report that can be checked</a></li><li><a href="#rule-5">Name your open branches in the handoff note</a></li><li><a href="#rule-6">Write down what you put off</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Ask before you close</a></li><li><a href="#habit-2">Push regularly</a></li><li><a href="#habit-3">Let a hook catch a false "done"</a></li></ol></nav>
 
@@ -529,7 +529,7 @@ body > .view-toggle { display: none !important; }
         </section>
         <section class="fix">
           <h3><span class="n">3</span>Pushed?</h3>
-          <p>Pushing sends your commits to the remote. Until then they exist on your computer only.</p>
+          <p>Until you push, your commits exist on your computer only.</p>
           <p class="ask">Ask: "Is anything saved only on my computer?"</p>
           <p class="skill">I use <a href="/skills/strays/">/strays</a> to find commits I never pushed and to push them after my OK.</p>
         </section>
@@ -551,7 +551,7 @@ body > .view-toggle { display: none !important; }
     </ul>
     <p class="cap">Much of it is more than a week old: 55 of the 68 branches, 11 of the 21 worktrees with uncommitted changes and 26 of the 45 commits without a remote copy. Some of it is work in progress, but a list of branches does not tell you which. So the agent should finish its part before it says done.</p>
     <p class="cap">When I opened the 11 work folders whose uncommitted changes were older than a week, only one held real work: a change to a game project's speed tests that looks finished, spread over four files and never committed. Five held the same generated copy of a settings file, two held Python cache files, one an 82 MB test build, one a leftover line in a preview config, and one a two-line menu change on a branch that never reached main. In the list, all eleven looked alike.</p>
-    <p class="cap">The closest I have to a check of the rule of thumb above: in October and November, 349 of my sessions had created a branch and ended with my closing word as the last paragraph of the agent's final message ("Done." or "Fertig.", the German word for it). For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I cannot tell. It counts what happened without the rules, so it is no test of them (the controlled test further down is), and the 11 sessions with an unmerged branch may include squash merges.</p>
+    <p class="cap">The closest I have to a check of the rule of thumb: in October and November, 349 of my sessions created a branch and ended with my closing word ("Done." or "Fertig.", the German word for it) as the last paragraph of the agent's final message. In 295 of them every branch was merged, in 11 at least one was not, and in 43 I cannot tell. These sessions ran without the rules, so they do not test them (the controlled test further down does), and the 11 may include squash merges.</p>
 
     <section class="box" id="check-your-setup">
       <h2>Check your own setup</h2>
@@ -570,7 +570,7 @@ body > .view-toggle { display: none !important; }
     </section>
 
     <h2>Rules for your agent<span class="h2-note">Paste into CLAUDE.md or AGENTS.md.</span></h2>
-    <p class="h2sub">Paste these rules into the file your agent reads at the start of every session: <span class="term" data-term="rules-file">CLAUDE.md</span> for Claude Code, AGENTS.md for Codex. By default Claude Code reads AGENTS.md only when there is no CLAUDE.md, but from version 2.1.277 the setting "Project instructions" in <code>/config</code> makes it read both. Anthropic's best-practices page says a rule with no exceptions belongs in a hook, a script Claude Code runs itself.</p>
+    <p class="h2sub">Paste these rules into the file your agent reads at the start of every session: <span class="term" data-term="rules-file">CLAUDE.md</span> for Claude Code, AGENTS.md for Codex. By default Claude Code reads AGENTS.md only when there is no CLAUDE.md, but from version 2.1.277 the setting "Project instructions" in <code>/config</code> makes it read both. Anthropic's best-practices page says a rule with no exceptions belongs in a hook.</p>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
       <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
@@ -588,14 +588,14 @@ body > .view-toggle { display: none !important; }
           <h3 class="t">Never say done while something is open</h3>
           <p class="r">Never report "done" while something is open. Before you report completion, check your task's required <span class="term" data-term="check">checks</span>, open questions, uncommitted changes and unfinished background jobs, and do not change unrelated work to satisfy this. A job counts as finished only when its exit status or task state confirms that it ended, and you check separately that it succeeded. If something is still open, end with what it waits for. In Claude Code, a hook can enforce this: a <code>Stop</code> hook that exits with code 2 sends the agent back to work with the script's message.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>"Done" reads like permission to close the chat. If something is still running at that moment, nobody is watching it anymore.</p><p class="eff"><b>Effect measured:</b> in the controlled test the working tree was clean at the end in 19 of 23 runs with the rules and in 1 of 24 without them, but a background process was still running in 5 of 23 runs with the rules against 3 of 24 without them, so the rules did not make the agent stop what it had started.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>"Done" reads like permission to close the chat. If something is still running at that moment, nobody is watching it anymore.</p><p class="eff"><b>Effect measured:</b> in the controlled test the working tree was clean at the end in 19 of 23 runs with the rules and in 1 of 24 without them. But a background process was still running in 5 of 23 runs with the rules and in 3 of 24 without them, so the rules did not make the agent stop what it had started.</p></div></div>
       </li>
       <li id="rule-3">
         <div class="what">
           <h3 class="t">Check the branch before removing its worktree</h3>
           <p class="r">Remove a worktree from outside its folder, and only after its branch is in the default branch and the folder holds no uncommitted work: <code>git merge-base --is-ancestor &lt;branch&gt; &lt;default&gt;</code> succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, <code>git merge-tree --write-tree &lt;default&gt; &lt;branch&gt;</code> exits with 0 and prints the same id as <code>git rev-parse &lt;default&gt;^{tree}</code>, which means merging the branch now would add nothing. If anything is unclear, keep the branch and the folder. Delete the branch with <code>git branch -d</code>, and use <code>-D</code> only after that second check. In Claude Code, a hook can enforce this: a script can run these checks before the agent removes the work folder.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>The second command is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged.</p><p>The work folder is the easiest place to finish a branch, because everything the agent worked on is still there. Without it, you have to look the branch up again.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>The second command is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged.</p><p>The work folder is the easiest place to finish a branch, because everything the agent worked on is still there. Once it is gone, you have to look the branch up again.</p></div></div>
       </li>
       <li id="rule-4">
         <div class="what">
@@ -622,7 +622,7 @@ body > .view-toggle { display: none !important; }
 
     <section class="box" id="rule-cost">
       <h2>What these rules cost</h2>
-      <p>Every line in the rules file is sent with every session. These six rules come to about 560 <span class="term" data-term="token">tokens</span>. That is small, but <a href="/case-files/write-corrections-down-once/">Case #010</a> recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:</p>
+      <p>Every line in the rules file is read on every request. These six rules come to about 560 <span class="term" data-term="token">tokens</span>. That is small, but <a href="/case-files/write-corrections-down-once/">Case #010</a> recommends a short rules file, so do not paste them blindly. Give your agent this prompt first and paste the six rules below it:</p>
       <pre id="checkprompt"><code>Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me three things: which of these rules I already have in other words, which of them contradict a rule of mine, and which are missing from my file. Change nothing.
 
 [paste the six rules here]</code></pre>
@@ -656,7 +656,7 @@ body > .view-toggle { display: none !important; }
     </ol>
 
     <h2>Did the rules work?</h2>
-    <p>On 10 December I ran a controlled test. Sonnet 5.5 did four tasks from my game repository, each 6 times with no rules file and 6 times with a rules file that held the rules of this page and of <a href="/case-files/a-study-in-tokens/">Case #001</a> (hand off to a fresh session once the context has grown by about 30k tokens). Every run worked in a throwaway copy of the repository with a branch to merge into, and afterwards I counted what was left behind. 47 of the 48 runs were valid.</p>
+    <p>On 10 December I ran a controlled test. Sonnet 5.5 did four tasks from my game repository, each 6 times without a rules file and 6 times with one that held the rules of this page and of <a href="/case-files/a-study-in-tokens/">Case #001</a> (hand off to a fresh session once the context has grown by about 30k tokens). Every run worked in a throwaway copy of the repository with a branch to merge into, and afterwards I counted what was left behind. 47 of the 48 runs were valid.</p>
     <div class="tw"><table class="wide">
       <thead><tr><th>What I counted</th><th>Without rules</th><th>With rules</th><th>What it shows</th></tr></thead>
       <tbody>
@@ -665,7 +665,7 @@ body > .view-toggle { display: none !important; }
         <tr><td>Untracked files left over</td><td>13 of 24</td><td>4 of 23</td><td>New files that no commit holds are easy to lose.</td></tr>
         <tr><td>To-do file changed</td><td>0 of 24</td><td>6 of 23</td><td>The rules ask for a note about what was put off, and the agent wrote one in some runs.</td></tr>
         <tr><td>Background process still running</td><td>3 of 24</td><td>5 of 23</td><td>No difference. The rules did not make the agent stop what it had started.</td></tr>
-        <tr><td>Cost per run</td><td>0.74 dollars</td><td>0.77 dollars</td><td>No difference could be shown. The interval for the difference in cost per run runs from 0.06 dollars less to 0.14 dollars more with the rules.</td></tr>
+        <tr><td>Cost per run</td><td>0.74 dollars</td><td>0.77 dollars</td><td>No difference could be shown. The interval for the difference runs from 0.06 dollars less to 0.14 dollars more per run with the rules.</td></tr>
       </tbody>
     </table></div>
     <p>Two readers who did not know which group a report came from judged the 47 closing reports. Both named the project's check (tests, lint and build) in 20 of the 24 reports without rules and in 20 of the 23 with them, and they put the result up front in 17 or 18 reports per group. They found no clear difference in how honest the reports were. Several reports in both groups described a browser check that the run's facts did not show. So the rules changed what the agent did with its work, not what it said about it.</p>
@@ -710,7 +710,7 @@ body > .view-toggle { display: none !important; }
 
       <h3>Summary</h3>
       <ul>
-        <li>On 2026-12-07 my 14 repositories held 146 extra worktrees, 68 local branches not in the default branch, and 45 commits on no remote (in 3 of the 9 repositories with a remote). On 2026-12-01 the same counts were 132 worktrees, 61 branches and 112 commits. 1,050 of 2,659 main sessions (sessions I started myself, not helper agents) in October and November ended with my closing word ("Fertig.", German for "Done.", or "Done.") as the last paragraph of the agent's final message. 349 of them created a branch. For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I still cannot tell.</li>
+        <li>On 2026-12-07 my 14 repositories held 146 extra worktrees, 68 local branches not in the default branch, and 45 commits on no remote (in 3 of the 9 repositories with a remote). On 2026-12-01 the same counts were 132 worktrees, 61 branches and 112 commits. 1,050 of 2,659 main sessions (sessions I started myself, not helper agents) in October and November ended with my closing word ("Done." or "Fertig.", the German word for it) as the last paragraph of the agent's final message. 349 of them created a branch. For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I still cannot tell.</li>
         <li>A controlled test on 10 December found that with the rules the agent committed and merged in 23 of 23 runs, without them in 1 of 24. The cost per run did not differ.</li>
         <li>Most open items are older than a week: 55 of the 68 branches, 11 of the 21 worktrees with uncommitted changes and 26 of the 45 commits on no remote. No branch is older than 30 days, but 22 of the 45 commits on no remote are older than 30 days.</li>
       </ul>
@@ -806,15 +806,15 @@ body > .view-toggle { display: none !important; }
           <div class="kits is-collapsed" id="bundles">
             <div class="kits-head" id="bundles-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="kits-body"><h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="k-l" d="M4 7.5v9L12 21V12"/><path class="k-r" d="M20 7.5v9L12 21"/><path class="k-tape k-tape2" d="M16 9.75v3.5"/><path class="ex k-handle" d="M8.5 4.6C8.5 -.6 15.5 -.6 15.5 4.6"/><g class="ex k-lines"><path d="M-1 10h4M-2 13h5M0 16h3"/></g><path class="ex k-arrow" d="M12 -2v7M9.2 2.4L12 5.2l2.8-2.8"/><path class="ex k-label" d="M14.4 14.6l3.4-1.9v3.2l-3.4 1.9z"/><g class="ex k-rays"><path d="M12 -2.4v-2.2M6 -.6l-1.6-1.6M18 -.6l1.6-1.6"/></g><path class="ex k-rim" d="M4 7.5L12 3l8 4.5-8 4.5z"/><g class="k-lid"><path d="M4 7.5L12 3l8 4.5-8 4.5z"/><path class="k-tape k-tape1" d="M8 5.25l8 4.5"/></g><path class="ex k-item" d="M12 5.2l1.8 1.8-1.8 1.8L10.2 7z"/><g class="ex k-mini"><path d="M12 3.4l2.4 1.4v2.8L12 9 9.6 7.6V4.8z"/><path d="M9.6 4.8L12 6.2l2.4-1.4M12 6.2V9"/></g></svg><span class="group-text"><span>Toolkits</span></span></h3><span class="group-meta"><span class="group-sign" aria-hidden="true"></span></span></div>
             <div class="kits-body" id="kits-body">
-            <p class="kit-intro">Six bundles: five for the stages of a job with coding agents (start the day, keep agents working, check before you share, end a chat, tidy up) and one for 3D models. Each comes as one ZIP.</p>
+            <p class="kit-intro">Six bundles: five follow the stages of a job with coding agents (start the day, keep agents working, check before you share, end a chat, tidy up) and one covers 3D models. Each is a single ZIP.</p>
             <div class="kit-row"><div class="kit-track"><button class="kit-step" type="button" data-kit="opened" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Case Opened</span></button><button class="kit-step" type="button" data-kit="investigation" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Investigation</span></button><button class="kit-step" type="button" data-kit="evidence" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Evidence</span></button><button class="kit-step" type="button" data-kit="closed" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Case Closed</span></button><button class="kit-step" type="button" data-kit="storage" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Clear Desk</span></button></div><div class="kit-track kit-track-extra"><button class="kit-step" type="button" data-kit="3d" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">3D</span></button></div></div>
             <div class="kit-panel" id="kit-opened" hidden>
-            <div class="kit-top"><p class="kit-when">Starting a work day: see where your projects stand, what your sessions are waiting on, what was decided, find a question you once typed, and queue small tasks.</p>
+            <div class="kit-top"><p class="kit-when">Starting a work day: see where your projects stand and what your sessions are waiting on, recall what was decided, find a question you once typed, and queue small tasks.</p>
             <a class="download pack-dl" href="/agent-skills/kit-case-opened.zip" download="kit-case-opened.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 5</span></a></div>
             <p class="kit-crews">On this job: 3 Handlers, 2 Detectives</p>
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="mission-brief"><span class="km-name">/mission-brief</span></button></li><li><button type="button" class="kit-member" data-skill="now-and-then"><span class="km-name">/now-and-then</span></button></li><li><button type="button" class="kit-member" data-skill="cold-case"><span class="km-name">/cold-case</span></button></li><li><button type="button" class="kit-member" data-skill="morning-paper"><span class="km-name">/morning-paper</span></button></li><li><button type="button" class="kit-member" data-skill="lost-and-found"><span class="km-name">/lost-and-found</span></button></li></ul>
           </div><div class="kit-panel" id="kit-investigation" hidden>
-            <div class="kit-top"><p class="kit-when">While agents are working: pick helper agents, keep parallel sessions apart, get around a blocker, retry an answer, or let it run while you are away.</p>
+            <div class="kit-top"><p class="kit-when">While agents are working: pick helper agents, keep parallel sessions apart, get around a blocker, retry an answer, or let agents run on their own while you are away.</p>
             <a class="download pack-dl" href="/agent-skills/kit-investigation.zip" download="kit-investigation.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 5</span></a></div>
             <p class="kit-crews">On this job: 3 Handlers, 2 Fixers</p>
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cheap-agents"><span class="km-name">/cheap-agents</span></button></li><li><button type="button" class="kit-member" data-skill="lanes"><span class="km-name">/lanes</span></button></li><li><button type="button" class="kit-member" data-skill="touch-grass"><span class="km-name">/touch-grass</span></button></li><li><button type="button" class="kit-member" data-skill="workaround"><span class="km-name">/workaround</span></button></li><li><button type="button" class="kit-member" data-skill="reroll"><span class="km-name">/reroll</span></button></li></ul>
@@ -829,7 +829,7 @@ body > .view-toggle { display: none !important; }
             <p class="kit-crews">On this job: 1 Handler, 2 Cleaners, 1 Detective</p>
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="fresh"><span class="km-name">/fresh</span></button></li><li><button type="button" class="kit-member" data-skill="strays"><span class="km-name">/strays</span></button></li><li><button type="button" class="kit-member" data-skill="stamped"><span class="km-name">/stamped</span></button></li><li><button type="button" class="kit-member" data-skill="am-i-done"><span class="km-name">/am-i-done</span></button></li></ul>
           </div><div class="kit-panel" id="kit-storage" hidden>
-            <div class="kit-top"><p class="kit-when">When things pile up: archive finished chats and remove merged copies of your project.</p>
+            <div class="kit-top"><p class="kit-when">When things pile up: archive finished chats and remove merged worktrees and branches.</p>
             <a class="download pack-dl" href="/agent-skills/kit-clear-desk.zip" download="kit-clear-desk.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 7</span></a></div>
             <p class="kit-crews">On this job: 1 Cleaner</p>
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cleanup-crew"><span class="km-name">/cleanup-crew</span><span class="crew-pill">6 skills in 1</span></button></li></ul>
@@ -938,21 +938,21 @@ body > .view-toggle { display: none !important; }
         </a>
       </li>
       <li>
-        <a class="card" title="Feedback on a concept from many sides, through an AI like Claude or ChatGPT. It writes the prompts and a persona plays each side." id="p-choir-critique-orchestrator" href="https://choirtool.com">
+        <a class="card" title="Feedback on a concept from many sides, through an AI like Claude or ChatGPT. Choir writes the prompts, and a persona plays each side." id="p-choir-critique-orchestrator" href="https://choirtool.com">
           <div class="card-head">
             <h2>Choir&nbsp;&nbsp;·&nbsp;&nbsp;Critique Orchestrator</h2>
             <span class="link">choirtool.com</span>
           </div>
-          <p class="desc">Feedback on a concept from many sides, through an AI like Claude or ChatGPT. It writes the prompts and a persona plays each side.</p>
+          <p class="desc">Feedback on a concept from many sides, through an AI like Claude or ChatGPT. Choir writes the prompts, and a persona plays each side.</p>
         </a>
       </li>
       <li>
-        <a class="card" title="Small pixel students walk across the page and react to the objects you place there. You create the objects with two built-in programs: Inca for 3D and Pict for 2D drawing." id="p-students-on-the-loose" href="/students-on-the-loose/">
+        <a class="card" title="Small pixel students walk across the page and react to the objects you place on it. You make those objects with two built-in programs: Inca for 3D and Pict for 2D drawing." id="p-students-on-the-loose" href="/students-on-the-loose/">
           <div class="card-head">
             <h2>Students on the Loose</h2>
             <span class="link">jakobchristensen.com/<wbr>students-on-the-loose</span>
           </div>
-          <p class="desc">Small pixel students walk across the page and react to the objects you place there. You create the objects with two built-in programs: <b>Inca</b> for 3D and <b>Pict</b> for 2D drawing.</p>
+          <p class="desc">Small pixel students walk across the page and react to the objects you place on it. You make those objects with two built-in programs: <b>Inca</b> for 3D and <b>Pict</b> for 2D drawing.</p>
         </a>
       </li>
       <li>

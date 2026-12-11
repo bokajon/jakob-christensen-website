@@ -543,7 +543,7 @@ body > .view-toggle { display: none !important; }
           <h3 class="t">Give each dev server a fixed port</h3>
           <p class="r">Give each dev server its own fixed port per worktree and make it fail instead of moving to another one (in Vite: <code>strictPort</code>).</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>Without a fixed port, a new server quietly starts on the next free port while the old one keeps running, and you may be looking at the old page without noticing.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>Without a fixed port, a new server quietly starts on the next free port while the old one keeps running, and you may end up looking at the old page without noticing.</p></div></div>
       </li>
       <li id="rule-4">
         <div class="what">
@@ -564,17 +564,17 @@ body > .view-toggle { display: none !important; }
           <h3 class="t">One integration at a time</h3>
           <p class="r">Allow one integration (merging a finished branch into main after the full check) at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when that process no longer exists. The lock file does the enforcing, so the agent does not have to remember the rule.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>A full check starts many processes at once, and two checks running at the same time need the memory for both.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>A full check starts many processes at once, so two checks at the same time need the memory of both.</p></div></div>
       </li>
       <li id="rule-7">
         <div class="what">
           <h3 class="t">Retry a red check once with one worker</h3>
           <p class="r">If a check fails under load, repeat it once with a single worker. If it fails again, the failure counts. If the retry passes, name the test in your merge report as a possible flaky test or concurrency bug.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-7">Why</button><div class="why-body" id="why-7" hidden><p>Under load a test can fail on timing alone, for example on a time limit because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-7">Why</button><div class="why-body" id="why-7" hidden><p>Under load a test can fail on timing alone, for example by hitting a time limit because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code.</p></div></div>
       </li>
     </ol>
-    <p>Letting a small <span class="term" data-term="commit">commit</span> test only the files it touches, and running the <span class="term" data-term="full-check">full check</span> only when you integrate, is measured in <a href="/case-files/rules-for-faster-sessions/">Case #002</a>. Testing fewer files per commit also matters here: a full test run on every commit starts test workers far more often than needed, and when several sessions commit at the same time those runs stack up. Integrating means merging a finished branch into main after the full check.</p>
+    <p>Letting a small <span class="term" data-term="commit">commit</span> test only the files it touches, and running the <span class="term" data-term="full-check">full check</span> only when you integrate, is measured in <a href="/case-files/rules-for-faster-sessions/">Case #002</a>. It matters here too, because a full test run on every commit starts test workers far more often than needed, and when several sessions commit at once those runs stack up.</p>
 
     <section class="box" id="check-your-setup">
       <h2>Check your own setup</h2>
@@ -587,7 +587,7 @@ body > .view-toggle { display: none !important; }
 
     <section class="box" id="rule-cost">
       <h2>What these rules cost</h2>
-      <p>The seven agent rules above are 1,195 characters, which is about 300 tokens. Your agent reads them in every session, and Anthropic advises keeping that file short, so the rules should replace lines you already have, not add to them. This prompt does that comparison:</p>
+      <p>The seven agent rules above are 1,195 characters, about 300 tokens. Your agent reads them in every session and Anthropic advises keeping that file short, so the rules should replace lines you already have, not add to them. This prompt compares them with your file:</p>
       <pre id="p-costcheck"><code>Compare my rules file (CLAUDE.md in this folder) with the rules in claude-code-stability-rules.md. For each rule in the second file, tell me whether my file already has it, contradicts it, or lacks it, and give the matching line of my file where there is one. Change nothing.</code></pre>
       <button class="btn copy" type="button" data-copy="p-costcheck">Copy the prompt</button>
       <p>Download the rules with the button above and save them as <code>claude-code-stability-rules.md</code> next to your rules file.</p>
@@ -612,12 +612,12 @@ body > .view-toggle { display: none !important; }
     <h3>Check your own setup (the leftovers prompt)</h3>
     <p>I ran this prompt once in a scratch project before putting it here (6 December 2026, Claude Code 2.1.268, Haiku). It reported 31 Node processes, and a count a few minutes later gave 32, so it was off by one, as processes come and go. It listed the four ports Node programs were using and found the dev server I had started on port 5199 as a test. It gave no start time for a few processes and said so. My first wording asked for each process's own folder and got "couldn't retrieve directory info", because Windows does not show it. That is why the prompt asks for the folder named in the command line.</p>
     <h3>What the rules cost (the comparison prompt)</h3>
-    <p>I ran it once in a scratch project with Claude Sonnet 5.5, a rules file of three lines and the eight rules of the first version of this page. It found the line "Run the full test suite before every commit" in conflict with the small-commit rule, which is now a rule in Case #002 and no longer on this page. It found a partial match for the rules on dev servers after the merge and on fixed ports. It found the five rules on leftovers, the watcher, test processes, the integration lock and the retry missing from my file. The same prompt with Haiku returned only a list of the two file names, so use a larger model for this one.</p>
+    <p>I ran it once in a scratch project with Claude Sonnet 5.5, a rules file of three lines and the eight rules of the first version of this page. It found the line "Run the full test suite before every commit" in conflict with the small-commit rule, which is now a rule in Case #002 and no longer on this page. It found a partial match for the rules on dev servers after the merge and on fixed ports. It reported the five rules on leftovers, the watcher, test processes, the integration lock and the retry as missing from my file. The same prompt with Haiku returned only a list of the two file names, so use a larger model for this one.</p>
     </details>
 
     <details>
       <summary>Why crashes can happen while memory looks free</summary>
-      <p>What limits Windows is the memory it has promised to programs (its commit charge), which cannot exceed the commit limit. The limit is the RAM plus the page file, the space on disk that Windows uses as overflow. When a program asks for more memory than the limit allows, the request fails, even if Task Manager shows RAM that nobody is using. That fits what I saw, but I did not record the commit figures at the moment of a crash, so it is the likely mechanism, not a proven one. The warning (event 2004) means the commit charge has reached a critical level. This follows a Microsoft blog post of 2008 about Windows Vista and Server 2008 and a Microsoft Learn page of 2010 about Windows Server 2008 R2, so check your own Windows version.</p>
+      <p>Windows is limited by the memory it has promised to programs (its commit charge), which cannot exceed the commit limit. The limit is the RAM plus the page file, space on disk that Windows uses as overflow. When a program asks for more memory than the limit allows, the request fails, even if Task Manager shows RAM that nobody is using. That fits what I saw, but I did not record the commit figures at the moment of a crash, so it is the likely mechanism, not a proven one. The warning (event 2004) means the commit charge has reached a critical level. I take this from a Microsoft blog post of 2008 about Windows Vista and Server 2008 and a Microsoft Learn page of 2010 about Windows Server 2008 R2, so check your own Windows version.</p>
       <p>Windows does not end a process's child processes when it ends the process, so a dev server can outlive the session that started it. Claude Code covers this only partly. On macOS and Linux it stops background shell commands when the operating system reports critical memory pressure and the session has been idle for 30 minutes (<code>CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1</code> turns it off, version 2.1.193 and later). It does not use that signal on Windows, so on my computer that setting does nothing.</p>
       <p>The pages I read do not say whether Claude Code stops detached programs on Windows when it exits, so I treat it as not guaranteed. I did not look up what macOS and Linux do on their own beyond that setting.</p>
     </details>
@@ -627,7 +627,7 @@ body > .view-toggle { display: none !important; }
 
       <h3>Summary</h3>
       <ul>
-        <li>Windows low-memory warnings fell from about 24 a day to about 2 a day on the evening of 13 November 2026, while more sessions were active per day. The chart at the top of the page shows every day.</li>
+        <li>Windows low-memory warnings fell from about 24 a day to about 2 after the cleanup on the evening of 13 November 2026, while more sessions were active per day. The chart at the top of the page shows every day.</li>
         <li>The numbers on this page show the problem, not whether the rules fixed it.</li>
       </ul>
 
@@ -655,7 +655,7 @@ body > .view-toggle { display: none !important; }
           <tr><td>Crash and hang events</td><td><code>Get-WinEvent -FilterHashtable @{LogName="Application"; Id=1000,1002}</code>, filtered to the Claude app</td></tr>
           <tr><td>What changed</td><td><code>git log</code> of the project, by date</td></tr>
         </tbody></table></div>
-      <p>The counts are a snapshot of 2026-11-29. Session numbers come from local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects). A session counts as active on a day when its transcript holds at least one assistant message with that date. The time of day of the snapshot was not recorded. The 16.8 % compares 19 events against all minutes from 30 October to 29 November: a minute counts as close when a warning lies within 30 minutes before or after it, and overlapping windows count once.</p>
+      <p>The counts are a snapshot of 2026-11-29. Session numbers come from local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects). A session counts as active on a day when its transcript holds at least one assistant message with that date. The time of day of the snapshot was not recorded. The 16.8 % is the share of all minutes from 30 October to 29 November that count as close: a minute is close when a warning lies within 30 minutes before or after it, and overlapping windows count once.</p>
 
       <h3>Method and limitations</h3>
       <ul class="open">
@@ -694,15 +694,15 @@ body > .view-toggle { display: none !important; }
           <div class="kits is-collapsed" id="bundles">
             <div class="kits-head" id="bundles-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="kits-body"><h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="k-l" d="M4 7.5v9L12 21V12"/><path class="k-r" d="M20 7.5v9L12 21"/><path class="k-tape k-tape2" d="M16 9.75v3.5"/><path class="ex k-handle" d="M8.5 4.6C8.5 -.6 15.5 -.6 15.5 4.6"/><g class="ex k-lines"><path d="M-1 10h4M-2 13h5M0 16h3"/></g><path class="ex k-arrow" d="M12 -2v7M9.2 2.4L12 5.2l2.8-2.8"/><path class="ex k-label" d="M14.4 14.6l3.4-1.9v3.2l-3.4 1.9z"/><g class="ex k-rays"><path d="M12 -2.4v-2.2M6 -.6l-1.6-1.6M18 -.6l1.6-1.6"/></g><path class="ex k-rim" d="M4 7.5L12 3l8 4.5-8 4.5z"/><g class="k-lid"><path d="M4 7.5L12 3l8 4.5-8 4.5z"/><path class="k-tape k-tape1" d="M8 5.25l8 4.5"/></g><path class="ex k-item" d="M12 5.2l1.8 1.8-1.8 1.8L10.2 7z"/><g class="ex k-mini"><path d="M12 3.4l2.4 1.4v2.8L12 9 9.6 7.6V4.8z"/><path d="M9.6 4.8L12 6.2l2.4-1.4M12 6.2V9"/></g></svg><span class="group-text"><span>Toolkits</span></span></h3><span class="group-meta"><span class="group-sign" aria-hidden="true"></span></span></div>
             <div class="kits-body" id="kits-body">
-            <p class="kit-intro">Six bundles: five for the stages of a job with coding agents (start the day, keep agents working, check before you share, end a chat, tidy up) and one for 3D models. Each comes as one ZIP.</p>
+            <p class="kit-intro">Six bundles: five follow the stages of a job with coding agents (start the day, keep agents working, check before you share, end a chat, tidy up) and one covers 3D models. Each is a single ZIP.</p>
             <div class="kit-row"><div class="kit-track"><button class="kit-step" type="button" data-kit="opened" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Case Opened</span></button><button class="kit-step" type="button" data-kit="investigation" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Investigation</span></button><button class="kit-step" type="button" data-kit="evidence" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Evidence</span></button><button class="kit-step" type="button" data-kit="closed" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Case Closed</span></button><button class="kit-step" type="button" data-kit="storage" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Clear Desk</span></button></div><div class="kit-track kit-track-extra"><button class="kit-step" type="button" data-kit="3d" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">3D</span></button></div></div>
             <div class="kit-panel" id="kit-opened" hidden>
-            <div class="kit-top"><p class="kit-when">Starting a work day: see where your projects stand, what your sessions are waiting on, what was decided, find a question you once typed, and queue small tasks.</p>
+            <div class="kit-top"><p class="kit-when">Starting a work day: see where your projects stand and what your sessions are waiting on, recall what was decided, find a question you once typed, and queue small tasks.</p>
             <a class="download pack-dl" href="/agent-skills/kit-case-opened.zip" download="kit-case-opened.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 5</span></a></div>
             <p class="kit-crews">On this job: 3 Handlers, 2 Detectives</p>
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="mission-brief"><span class="km-name">/mission-brief</span></button></li><li><button type="button" class="kit-member" data-skill="now-and-then"><span class="km-name">/now-and-then</span></button></li><li><button type="button" class="kit-member" data-skill="cold-case"><span class="km-name">/cold-case</span></button></li><li><button type="button" class="kit-member" data-skill="morning-paper"><span class="km-name">/morning-paper</span></button></li><li><button type="button" class="kit-member" data-skill="lost-and-found"><span class="km-name">/lost-and-found</span></button></li></ul>
           </div><div class="kit-panel" id="kit-investigation" hidden>
-            <div class="kit-top"><p class="kit-when">While agents are working: pick helper agents, keep parallel sessions apart, get around a blocker, retry an answer, or let it run while you are away.</p>
+            <div class="kit-top"><p class="kit-when">While agents are working: pick helper agents, keep parallel sessions apart, get around a blocker, retry an answer, or let agents run on their own while you are away.</p>
             <a class="download pack-dl" href="/agent-skills/kit-investigation.zip" download="kit-investigation.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 5</span></a></div>
             <p class="kit-crews">On this job: 3 Handlers, 2 Fixers</p>
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cheap-agents"><span class="km-name">/cheap-agents</span></button></li><li><button type="button" class="kit-member" data-skill="lanes"><span class="km-name">/lanes</span></button></li><li><button type="button" class="kit-member" data-skill="touch-grass"><span class="km-name">/touch-grass</span></button></li><li><button type="button" class="kit-member" data-skill="workaround"><span class="km-name">/workaround</span></button></li><li><button type="button" class="kit-member" data-skill="reroll"><span class="km-name">/reroll</span></button></li></ul>
@@ -717,7 +717,7 @@ body > .view-toggle { display: none !important; }
             <p class="kit-crews">On this job: 1 Handler, 2 Cleaners, 1 Detective</p>
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="fresh"><span class="km-name">/fresh</span></button></li><li><button type="button" class="kit-member" data-skill="strays"><span class="km-name">/strays</span></button></li><li><button type="button" class="kit-member" data-skill="stamped"><span class="km-name">/stamped</span></button></li><li><button type="button" class="kit-member" data-skill="am-i-done"><span class="km-name">/am-i-done</span></button></li></ul>
           </div><div class="kit-panel" id="kit-storage" hidden>
-            <div class="kit-top"><p class="kit-when">When things pile up: archive finished chats and remove merged copies of your project.</p>
+            <div class="kit-top"><p class="kit-when">When things pile up: archive finished chats and remove merged worktrees and branches.</p>
             <a class="download pack-dl" href="/agent-skills/kit-clear-desk.zip" download="kit-clear-desk.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 7</span></a></div>
             <p class="kit-crews">On this job: 1 Cleaner</p>
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cleanup-crew"><span class="km-name">/cleanup-crew</span><span class="crew-pill">6 skills in 1</span></button></li></ul>
@@ -826,21 +826,21 @@ body > .view-toggle { display: none !important; }
         </a>
       </li>
       <li>
-        <a class="card" title="Feedback on a concept from many sides, through an AI like Claude or ChatGPT. It writes the prompts and a persona plays each side." id="p-choir-critique-orchestrator" href="https://choirtool.com">
+        <a class="card" title="Feedback on a concept from many sides, through an AI like Claude or ChatGPT. Choir writes the prompts, and a persona plays each side." id="p-choir-critique-orchestrator" href="https://choirtool.com">
           <div class="card-head">
             <h2>Choir&nbsp;&nbsp;·&nbsp;&nbsp;Critique Orchestrator</h2>
             <span class="link">choirtool.com</span>
           </div>
-          <p class="desc">Feedback on a concept from many sides, through an AI like Claude or ChatGPT. It writes the prompts and a persona plays each side.</p>
+          <p class="desc">Feedback on a concept from many sides, through an AI like Claude or ChatGPT. Choir writes the prompts, and a persona plays each side.</p>
         </a>
       </li>
       <li>
-        <a class="card" title="Small pixel students walk across the page and react to the objects you place there. You create the objects with two built-in programs: Inca for 3D and Pict for 2D drawing." id="p-students-on-the-loose" href="/students-on-the-loose/">
+        <a class="card" title="Small pixel students walk across the page and react to the objects you place on it. You make those objects with two built-in programs: Inca for 3D and Pict for 2D drawing." id="p-students-on-the-loose" href="/students-on-the-loose/">
           <div class="card-head">
             <h2>Students on the Loose</h2>
             <span class="link">jakobchristensen.com/<wbr>students-on-the-loose</span>
           </div>
-          <p class="desc">Small pixel students walk across the page and react to the objects you place there. You create the objects with two built-in programs: <b>Inca</b> for 3D and <b>Pict</b> for 2D drawing.</p>
+          <p class="desc">Small pixel students walk across the page and react to the objects you place on it. You make those objects with two built-in programs: <b>Inca</b> for 3D and <b>Pict</b> for 2D drawing.</p>
         </a>
       </li>
       <li>
