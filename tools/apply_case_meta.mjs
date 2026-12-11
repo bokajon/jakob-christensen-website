@@ -22,12 +22,7 @@ const CSS = ` .meta-row { display:flex; justify-content:flex-start; align-items:
     .meta-body .meta-link { margin-top:.2rem; }
     .meta-body p a { color:inherit; text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:.2em; transition:color .15s ease; }
     .meta-body p a:hover, .meta-body p a:focus-visible { color:var(--fg); }
-    .jump-trail { position:fixed; left:50%; bottom:1.25rem; z-index:30; display:flex; align-items:center; gap:.85rem; max-width:calc(100vw - 1.5rem); padding:.5rem .5rem .5rem 1rem; border:1px solid var(--border-strong, var(--border)); border-radius:999px; background:var(--surface, var(--bg)); color:var(--muted); font-size:.875rem; box-shadow:0 8px 24px -8px rgba(0,0,0,.6); opacity:0; transform:translate(-50%, .6rem); pointer-events:none; transition:opacity .25s ease, transform .25s ease; }
-    .jump-trail.is-on { opacity:1; transform:translate(-50%, 0); pointer-events:auto; }
-    .jump-trail b { color:var(--fg); font-weight:600; }
-    .jump-trail button { flex:none; font:inherit; font-weight:600; color:var(--accent); background:var(--accent-tint, transparent); border:1px solid var(--accent-soft, var(--accent)); border-radius:999px; padding:.4rem .85rem; cursor:pointer; }
-    .jump-trail button:hover, .jump-trail button:focus-visible { color:var(--fg); }
-    @media (prefers-reduced-motion: reduce) { .jump-trail { transition:none; } }/*meta-end*/`;
+    /* the way back after a jump is .jump-back in tools/case-details.css (Jakob, 2026-12-11: a quiet arrow, no pill) *//*meta-end*/`;
 const JS = `<script>/* How this was measured: one fold under the title, height glides 250 ms ease, reduced motion switches it off. Its chapter links open the chapter, scroll to it and offer the way back. */
 (function () {
   var b = document.querySelector(".meta-more"), w = document.querySelector(".meta-body"); if (!b || !w) return;
@@ -45,13 +40,16 @@ const JS = `<script>/* How this was measured: one fold under the title, height g
   // chapter links: the page scrolls in .tb-scroll on wide screens and in the window on narrow ones
   var box = document.querySelector(".tb-scroll"), narrow = matchMedia("(max-width: 60rem)");
   function scroller() { return narrow.matches || !box ? document.scrollingElement : box; }
-  var trail = document.createElement("div"); trail.className = "jump-trail"; trail.setAttribute("role", "status");
-  trail.innerHTML = '<span>You are in <b></b></span><button type="button">\\u2191 Back</button>';
-  document.body.appendChild(trail);
-  var origin = 0, watching = null;
-  function hide() { trail.classList.remove("is-on"); if (watching) { scroller().removeEventListener("scroll", watching); window.removeEventListener("scroll", watching); watching = null; } }
-  trail.querySelector("button").addEventListener("click", function () { var s = scroller(); hide(); s.scrollTo({ top: origin, behavior: reduce ? "auto" : "smooth" }); });
-  w.addEventListener("click", function (e) {
+  var back = document.createElement("button"); back.type = "button"; back.className = "jump-back";
+back.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+document.body.appendChild(back);
+var origin = 0, watching = null;
+// the arrow sits right of the reading column's scrollbar on wide screens, bottom right on narrow ones
+function place() { if (narrow.matches || !box) { back.style.left = ""; back.style.right = ""; return; } back.style.right = "auto"; back.style.left = (box.getBoundingClientRect().right + 10) + "px"; }
+function hide() { back.classList.remove("is-on"); if (watching) { scroller().removeEventListener("scroll", watching); window.removeEventListener("scroll", watching); watching = null; } }
+back.addEventListener("click", function () { var s = scroller(); hide(); back.blur(); s.scrollTo({ top: origin, behavior: reduce ? "auto" : "smooth" }); });
+window.addEventListener("resize", place);
+w.addEventListener("click", function (e) {
     var a = e.target.closest("a[data-ch]"); if (!a) return;
     var d = document.getElementById(a.getAttribute("href").slice(1)); if (!d) return;
     e.preventDefault(); hide();
@@ -59,8 +57,8 @@ const JS = `<script>/* How this was measured: one fold under the title, height g
     if (!d.open) d.querySelector("summary").click();
     setTimeout(function () {
       d.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
-      trail.querySelector("b").textContent = d.querySelector("summary").textContent;
-      trail.classList.add("is-on");
+      var tip = "Back to where you were"; back.dataset.tip = tip; back.setAttribute("aria-label", tip + " (you are in " + d.querySelector("summary").textContent.trim() + ")");
+      place(); back.classList.add("is-on");
       setTimeout(function () {
         watching = function () { if (Math.abs(scroller().scrollTop - origin) < 40) hide(); };
         scroller().addEventListener("scroll", watching, { passive: true }); window.addEventListener("scroll", watching, { passive: true });

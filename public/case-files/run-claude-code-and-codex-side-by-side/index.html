@@ -63,12 +63,7 @@
     .meta-body .meta-link { margin-top:.2rem; }
     .meta-body p a { color:inherit; text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:.2em; transition:color .15s ease; }
     .meta-body p a:hover, .meta-body p a:focus-visible { color:var(--fg); }
-    .jump-trail { position:fixed; left:50%; bottom:1.25rem; z-index:30; display:flex; align-items:center; gap:.85rem; max-width:calc(100vw - 1.5rem); padding:.5rem .5rem .5rem 1rem; border:1px solid var(--border-strong, var(--border)); border-radius:999px; background:var(--surface, var(--bg)); color:var(--muted); font-size:.875rem; box-shadow:0 8px 24px -8px rgba(0,0,0,.6); opacity:0; transform:translate(-50%, .6rem); pointer-events:none; transition:opacity .25s ease, transform .25s ease; }
-    .jump-trail.is-on { opacity:1; transform:translate(-50%, 0); pointer-events:auto; }
-    .jump-trail b { color:var(--fg); font-weight:600; }
-    .jump-trail button { flex:none; font:inherit; font-weight:600; color:var(--accent); background:var(--accent-tint, transparent); border:1px solid var(--accent-soft, var(--accent)); border-radius:999px; padding:.4rem .85rem; cursor:pointer; }
-    .jump-trail button:hover, .jump-trail button:focus-visible { color:var(--fg); }
-    @media (prefers-reduced-motion: reduce) { .jump-trail { transition:none; } }/*meta-end*/
+    /* the way back after a jump is .jump-back in tools/case-details.css (Jakob, 2026-12-11: a quiet arrow, no pill) *//*meta-end*/
     .crumb a, .crumb a.cases { color:var(--muted); } .crumb a:hover, .crumb a:focus-visible { color:var(--accent); }
     .casenav { margin-left:.9rem; font-family:var(--mono); font-size: .875rem; } .casenav a, .casenav span { margin-right:.55rem; } .casenav a { color:var(--muted); } .casenav a:hover, .casenav a:focus-visible { color:var(--accent); } .casenav span { color:var(--fg); } .casenav .casename { font-family:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .875rem; font-style:italic; color:var(--soft); margin-left:-.1rem; }
     @media (max-width: 40rem) { .casenav { display:inline-flex; flex-wrap:wrap; } .casenav .casename { order:9; flex-basis:100%; margin:.15rem 0 0; } }
@@ -190,6 +185,39 @@
       .rules .what { grid-column: 2 / -1; }
     }
   </style>
+<style id="case-details">/* Details chapters (Jakob, 2026-12-11: "I can't tell headings from body text"): the chapter title is the only large line, a quiet chevron on the right replaces the triangle,
+   inside a chapter the subheadings stay in full colour while the text below them is smaller and one step softer, tables read as a calm grid. Source: tools/case-details.css, applied by tools/apply_case_details.mjs. */
+main details:not(.terms) > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; font-size: 1.1rem; transition: color .15s ease; }
+main details:not(.terms) > summary::-webkit-details-marker { display: none; }
+main details:not(.terms) > summary::after { content: ""; flex: none; width: .5rem; height: .5rem; margin-right: .35rem; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: translateY(-.15rem) rotate(45deg); transition: transform .25s ease, border-color .15s ease; }
+main details:not(.terms)[open]:not(.is-closing) > summary::after { transform: translateY(.1rem) rotate(-135deg); }
+main details:not(.terms) > summary:hover { color: var(--accent); }
+main details:not(.terms) > summary:hover::after, main details:not(.terms) > summary:focus-visible::after { border-color: var(--accent); }
+main details:not(.terms)[open] { padding-bottom: 1.75rem; }
+main details:not(.terms) > p, main details:not(.terms) > ul, main details:not(.terms) > ol, main details:not(.terms) li { font-size: .9375rem; line-height: 1.65; color: var(--soft); }
+main details:not(.terms) > summary + p { margin-top: 0; color: var(--muted); }
+main details:not(.terms) > h3, main details:not(.terms) > h4 { margin: 2.25rem 0 .45rem; font-size: 1rem; font-weight: 600; line-height: 1.4; color: var(--fg); text-wrap: balance; }
+main details:not(.terms) > h3::before, main details:not(.terms) > h4::before { content: ""; display: block; width: 1.5rem; height: 1px; margin: 0 0 1.1rem; background: var(--border-strong, var(--border)); }
+main details:not(.terms) > summary + h3, main details:not(.terms) > summary + h4 { margin-top: .25rem; }
+main details:not(.terms) > summary + h3::before, main details:not(.terms) > summary + h4::before { display: none; }
+main details:not(.terms) .tw { margin: 1rem 0 .5rem; }
+main details:not(.terms) table { font-size: .875rem; line-height: 1.55; }
+main details:not(.terms) th { padding-bottom: .55rem; font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+main details:not(.terms) td { padding-top: .65rem; padding-bottom: .65rem; color: var(--soft); }
+main details:not(.terms) td:first-child { color: var(--fg); font-weight: 500; padding-right: 1.25rem; }
+main details:not(.terms) tr:last-child td { border-bottom: 0; }
+@media (prefers-reduced-motion: reduce) { main details:not(.terms) > summary, main details:not(.terms) > summary::after { transition: none; } }
+/* the way back after a jump: one quiet round arrow right of the reading column's scrollbar, the tooltip names the place */
+.jump-back { position: fixed; bottom: 1.25rem; right: 1rem; z-index: 30; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); color: var(--muted); cursor: pointer; opacity: 0; transform: translateY(.4rem); pointer-events: none; transition: opacity .25s ease, transform .25s ease, color .15s ease, border-color .15s ease; }
+.jump-back.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.jump-back:hover, .jump-back:focus-visible { color: var(--accent); border-color: var(--accent); }
+.jump-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.jump-back svg { width: 1rem; height: 1rem; }
+.jump-back::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); right: 0; padding: .3rem .6rem; border: 1px solid var(--border-strong, var(--border)); border-radius: .5rem; background: var(--surface, var(--bg)); color: var(--fg); font: 500 .75rem/1.2 "Figtree", system-ui, sans-serif; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.jump-back:hover::after { opacity: 1; transition-delay: .5s; }
+.jump-back:focus-visible::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .jump-back, .jump-back::after { transition: none; } }
+</style>
 <!--site-nav-css:start-->
   <style>
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
@@ -855,13 +883,12 @@ body > .view-toggle { display: none !important; }
       });
     })();
   </script>
-<script>/* Smooth open/close for every <details>: subtle height ease, skipped when the visitor prefers reduced motion. */
+<script>/* Smooth open/close for every <details>: one open at a time, height glides 250 ms ease. The clicked title stays where it is on screen while the sections above and below change height, so the reader never loses their place (Jakob, 2026-12-11). Reduced motion: the same, without the glide. */
 (function () {
-  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    document.addEventListener("toggle", function (e) { var d = e.target; if (d.tagName !== "DETAILS" || !d.open || d.classList.contains("terms")) return; Array.prototype.forEach.call(d.parentNode.children, function (o) { if (o !== d && o.tagName === "DETAILS" && !o.classList.contains("terms")) o.open = false; }); }, true);
-    return;
-  }
-  var MS = 220;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var MS = 250, box = document.querySelector(".tb-scroll"), narrow = matchMedia("(max-width: 60rem)");
+  function scroller() { return narrow.matches || !box ? document.scrollingElement : box; }
+  function isFold(o) { return o.tagName === "DETAILS" && !o.classList.contains("terms"); }
   document.addEventListener("click", function (e) {
     var s = e.target.closest && e.target.closest("summary");
     if (!s || !s.parentNode || s.parentNode.tagName !== "DETAILS") return;
@@ -870,40 +897,66 @@ body > .view-toggle { display: none !important; }
     var d = s.parentNode;
     if (!d.animate) return;
     e.preventDefault();
-    if (d._closing ? true : !d.open) {
-      Array.prototype.forEach.call(d.parentNode.children, function (o) {
-        if (o !== d && o.tagName === "DETAILS" && !o.classList.contains("terms") && (o.open && !o._closing)) { var os = o.querySelector("summary"); if (os) os.click(); }
-      });
-    }
-    var start = d.getBoundingClientRect().height;
     var opening = d._closing ? true : !d.open;
-    if (d._anim) { d._anim.cancel(); d._anim = null; }
-    var end;
-    if (opening) {
-      d.open = true;
-      d._closing = false;
-      end = d.getBoundingClientRect().height;
-    } else {
-      d._closing = true;
-      d.open = false;
-      end = d.getBoundingClientRect().height;
-      d.open = true;
+    // the section itself plus, when it opens, every open neighbour that closes with it
+    var items = [{ el: d, open: opening }];
+    if (opening && isFold(d)) Array.prototype.forEach.call(d.parentNode.children, function (o) {
+      if (o !== d && isFold(o) && o.open) items.push({ el: o, open: false });
+    });
+    var sc = scroller(), win = sc === document.scrollingElement;
+    var host = win ? document.body : box;
+    // measure first (a glide still running counts at its current height), then stop it
+    items.forEach(function (it) { it.start = it.el.getBoundingClientRect().height; });
+    items.forEach(function (it) { if (it.el._anim) { var a = it.el._anim; it.el._anim = null; a.cancel(); } });
+    // a spacer at the end keeps the browser from clamping the scroll position while the page is shorter for a moment
+    var spacer = document.createElement("div"); spacer.setAttribute("aria-hidden", "true");
+    spacer.style.cssText = "height:" + Math.ceil(window.innerHeight + items.reduce(function (n, it) { return n + it.start; }, 0)) + "px;pointer-events:none";
+    host.appendChild(spacer);
+    var oldBehave = sc.style.scrollBehavior, oldAnchor = sc.style.overflowAnchor;
+    sc.style.scrollBehavior = "auto"; sc.style.overflowAnchor = "none";
+    var top0 = s.getBoundingClientRect().top, st0 = sc.scrollTop;
+    items.forEach(function (it) { it.el.open = it.open; it.el._closing = false; });
+    items.forEach(function (it) { it.end = it.el.getBoundingClientRect().height; });
+    var shift = s.getBoundingClientRect().top - top0;
+    var max = sc.scrollHeight - spacer.offsetHeight - sc.clientHeight;
+    var target = Math.max(0, Math.min(st0 + shift, Math.max(0, max)));
+    function finish(snap) {
+      if (spacer.parentNode) spacer.parentNode.removeChild(spacer);
+      if (snap) sc.scrollTop = target;
+      sc.style.scrollBehavior = oldBehave; sc.style.overflowAnchor = oldAnchor;
     }
-    d.style.overflow = "hidden";
-    d.style.boxSizing = "border-box";
-    var a = d._anim = d.animate({ height: [start + "px", end + "px"] }, { duration: MS, easing: "cubic-bezier(.2,.7,.2,1)", fill: "forwards" });
-    function done() {
-      if (d._anim !== a) return;
-      d._anim = null;
-      if (d._closing) d.open = false;
-      d._closing = false;
-      d.style.overflow = "";
-      d.style.boxSizing = "";
-      a.cancel();
+    if (reduce) { finish(true); return; }
+    // closing sections stay open until their glide ends
+    items.forEach(function (it) { if (!it.open) { it.el.open = true; it.el._closing = true; } it.el.classList.toggle("is-closing", !it.open); });
+    var anims = items.map(function (it) {
+      var el = it.el;
+      el.style.overflow = "hidden"; el.style.boxSizing = "border-box";
+      var a = el._anim = el.animate({ height: [it.start + "px", it.end + "px"] }, { duration: MS, easing: "ease", fill: "forwards" });
+      return a;
+    });
+    var lead = anims[0], over = false;
+    function frame() {
+      if (over) return;
+      var p = lead.effect && lead.effect.getComputedTiming().progress;
+      if (p != null) sc.scrollTop = st0 + (target - st0) * p;
+      if (lead.playState === "running") requestAnimationFrame(frame);
     }
-    a.onfinish = done;
-    setTimeout(done, MS + 120, a);
-    a.oncancel = function () { if (d._anim === a) done(); };
+    requestAnimationFrame(frame);
+    function done(ev) {
+      if (over) return; over = true;
+      var cut = ev && ev.type === "cancel"; /* a new click took over: it measures and scrolls from here */
+      items.forEach(function (it, i) {
+        var el = it.el;
+        if (el._anim !== anims[i]) return;
+        el._anim = null;
+        if (el._closing) el.open = false;
+        el._closing = false; el.classList.remove("is-closing"); el.style.overflow = ""; el.style.boxSizing = "";
+        anims[i].cancel();
+      });
+      finish(!cut);
+    }
+    lead.onfinish = done; lead.oncancel = done;
+    setTimeout(done, MS + 150); /* a background tab may not tick animations */
   });
 })();
 </script>
@@ -957,13 +1010,16 @@ body > .view-toggle { display: none !important; }
   // chapter links: the page scrolls in .tb-scroll on wide screens and in the window on narrow ones
   var box = document.querySelector(".tb-scroll"), narrow = matchMedia("(max-width: 60rem)");
   function scroller() { return narrow.matches || !box ? document.scrollingElement : box; }
-  var trail = document.createElement("div"); trail.className = "jump-trail"; trail.setAttribute("role", "status");
-  trail.innerHTML = '<span>You are in <b></b></span><button type="button">\u2191 Back</button>';
-  document.body.appendChild(trail);
-  var origin = 0, watching = null;
-  function hide() { trail.classList.remove("is-on"); if (watching) { scroller().removeEventListener("scroll", watching); window.removeEventListener("scroll", watching); watching = null; } }
-  trail.querySelector("button").addEventListener("click", function () { var s = scroller(); hide(); s.scrollTo({ top: origin, behavior: reduce ? "auto" : "smooth" }); });
-  w.addEventListener("click", function (e) {
+  var back = document.createElement("button"); back.type = "button"; back.className = "jump-back";
+back.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+document.body.appendChild(back);
+var origin = 0, watching = null;
+// the arrow sits right of the reading column's scrollbar on wide screens, bottom right on narrow ones
+function place() { if (narrow.matches || !box) { back.style.left = ""; back.style.right = ""; return; } back.style.right = "auto"; back.style.left = (box.getBoundingClientRect().right + 10) + "px"; }
+function hide() { back.classList.remove("is-on"); if (watching) { scroller().removeEventListener("scroll", watching); window.removeEventListener("scroll", watching); watching = null; } }
+back.addEventListener("click", function () { var s = scroller(); hide(); back.blur(); s.scrollTo({ top: origin, behavior: reduce ? "auto" : "smooth" }); });
+window.addEventListener("resize", place);
+w.addEventListener("click", function (e) {
     var a = e.target.closest("a[data-ch]"); if (!a) return;
     var d = document.getElementById(a.getAttribute("href").slice(1)); if (!d) return;
     e.preventDefault(); hide();
@@ -971,8 +1027,8 @@ body > .view-toggle { display: none !important; }
     if (!d.open) d.querySelector("summary").click();
     setTimeout(function () {
       d.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
-      trail.querySelector("b").textContent = d.querySelector("summary").textContent;
-      trail.classList.add("is-on");
+      var tip = "Back to where you were"; back.dataset.tip = tip; back.setAttribute("aria-label", tip + " (you are in " + d.querySelector("summary").textContent.trim() + ")");
+      place(); back.classList.add("is-on");
       setTimeout(function () {
         watching = function () { if (Math.abs(scroller().scrollTop - origin) < 40) hide(); };
         scroller().addEventListener("scroll", watching, { passive: true }); window.addEventListener("scroll", watching, { passive: true });
