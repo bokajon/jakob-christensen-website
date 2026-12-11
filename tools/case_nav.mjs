@@ -58,8 +58,7 @@ export const nextCardCss = ` /* next card at the end of a page (nextCardHtml) */
 const ADDR = "jak.christensen@gmail.com";
 // the three site links of row 2 (Skills and Projects have their own pages since 2026-12-11)
 export const SITE = [["Skills", "/skills/"], ["Cases", "/case-files/"], ["Projects", "/projects/"]];
-// tooltips of the site links and the home link (Jakob, 2026-12-11)
-const SITE_TIPS = { Skills: "Free skills for coding agents, sorted by job into crews and bundled into toolkits.", Cases: "Case studies from my own work with coding agents: what went wrong, the numbers, and the rules that fixed it.", Projects: "Things I make: games, tools and guides." };
+// No tooltips on the name and on Skills, Cases, Projects (Jakob, 2026-12-11).
 export const tipEsc = (t) => String(t || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const MAIL_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5"/></svg>';
 
@@ -77,13 +76,13 @@ export function caseNavHtml(slug) {
 // screens, body = the list under the two rows (empty: no list and no bar, Projects page, Jakob 2026-12-11), progress = the reading line (Case articles only, Jakob 2026-12-11).
 // Opens <div class="tb-scroll">: the caller closes it after the footer.
 export function navHtml({ on, label, bar, body, progress, toggle }) {
-  const who = `<div class="cs-who"><a class="tb-home" href="/" data-tip="Home page"><img src="${LOGO}" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a></div>`;
+  const who = `<div class="cs-who"><a class="tb-home" href="/"><img src="${LOGO}" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a></div>`;
   // "Contact me" under the site links, as wide as name and links: the mail icon next to the name looked like an orphan (Jakob, 2026-12-11).
   // Below, not between name and links: Jakob compared both on real pages and chose below (2026-12-11).
   // A click copies the address (mailto was always annoying to him), then a small card offers "Open mail app" for those who want mailto (Jakob, 2026-12-11).
   // The href stays mailto, so right-click "Copy email address", middle or Ctrl click and pages without JS open the mail program.
   const contact = `<div class="cs-mail"><a class="cs-contact" href="mailto:${ADDR}" data-act="mail" aria-label="Contact me: copy email address ${ADDR}" data-tb-tip="${ADDR}">${MAIL_ICON}<span>Contact me</span></a><div class="cs-copied" role="status" aria-live="polite"><span>Email copied</span><a href="mailto:${ADDR}">Open mail app</a></div></div>`;
-  const row = `<nav class="cs-site" aria-label="Site">${SITE.map(([t, h]) => `<a href="${h}"${t === on ? ' class="is-on"' : ""} data-tip="${tipEsc(SITE_TIPS[t])}">${t}</a>`).join("")}</nav>`;
+  const row = `<nav class="cs-site" aria-label="Site">${SITE.map(([t, h]) => `<a href="${h}"${t === on ? ' class="is-on"' : ""}>${t}</a>`).join("")}</nav>`;
   return `${progress ? '<div class="pg-prog" aria-hidden="true"><span></span></div>\n  ' : ""}<aside class="cs-side" aria-label="${label}"><div class="cs-top">${who}${row}${contact}</div>${body ? `<button class="cs-toggle" type="button" aria-expanded="false" aria-label="${toggle}" title="${toggle}">${bar}<span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body">${body}</div>` : ""}</aside>
   <div class="tb-scroll">`;
 }
