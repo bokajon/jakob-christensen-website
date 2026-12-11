@@ -12,15 +12,15 @@ Each case ends in rules you can paste into your rules file, and some also end in
 
 ## The cases
 
-- [Case #001: The Bottomless Budget](https://jakobchristensen.com/case-files/a-study-in-tokens/): 5 Rules + 5 Habits to reduce Agent Usage
-- [Case #002: The Dawdling Session](https://jakobchristensen.com/case-files/rules-for-faster-sessions/): 6 Rules + 3 Habits to speed up Sessions
-- [Case #003: The Unfinished Business](https://jakobchristensen.com/case-files/finish-sessions-cleanly/): 6 Rules + 3 Habits to finish Sessions cleanly
-- [Case #004: The Crowded Desk](https://jakobchristensen.com/case-files/keep-many-sessions-stable/): 7 Rules to keep parallel Sessions stable
-- [Case #005: The Forgetful Intern](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/): 2 Rules to hand off to a fresh chat before the context gets long
-- [Case #006: The Second Opinion](https://jakobchristensen.com/case-files/choose-the-smaller-model-first/): 2 Rules + 2 Habits to choose between the bigger and the smaller model
-- [Case #007: The Expensive Sentence](https://jakobchristensen.com/case-files/price-every-line-of-your-rules/): 4 Rules + 2 Habits to price every line of your rules and hooks
-- [Case #008: The Three Detectives](https://jakobchristensen.com/case-files/run-claude-code-and-codex-side-by-side/): 3 Rules + 4 Habits to run three coding agents with one in charge
-- [Case #009: The Early Leaver](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/): 4 Rules + 3 Habits to keep an agent from stopping too early
+- [Case #001: The Empty Wallet](https://jakobchristensen.com/case-files/a-study-in-tokens/): 5 Rules + 5 Habits to reduce Agent Usage
+- [Case #002: The Stopwatch](https://jakobchristensen.com/case-files/rules-for-faster-sessions/): 6 Rules + 3 Habits to speed up Sessions
+- [Case #003: The Unsigned Letter](https://jakobchristensen.com/case-files/finish-sessions-cleanly/): 6 Rules + 3 Habits to finish Sessions cleanly
+- [Case #004: The Overturned Chairs](https://jakobchristensen.com/case-files/keep-many-sessions-stable/): 7 Rules to keep parallel Sessions stable
+- [Case #005: The Overflowing Notebook](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/): 2 Rules to hand off to a fresh chat before the context gets long
+- [Case #006: The Two Business Cards](https://jakobchristensen.com/case-files/choose-the-smaller-model-first/): 2 Rules + 2 Habits to choose between the bigger and the smaller model
+- [Case #007: The Itemised Receipt](https://jakobchristensen.com/case-files/price-every-line-of-your-rules/): 4 Rules + 2 Habits to price every line of your rules and hooks
+- [Case #008: The Three Hats](https://jakobchristensen.com/case-files/run-claude-code-and-codex-side-by-side/): 3 Rules + 4 Habits to run three coding agents with one in charge
+- [Case #009: The Half-Eaten Dinner](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/): 4 Rules + 3 Habits to keep an agent from stopping too early
 - [Case #010: The Broken Record](https://jakobchristensen.com/case-files/write-corrections-down-once/): 7 Rules + 5 Habits to stop repeating corrections and keep your rules file short
 
 ## Rules that come back
