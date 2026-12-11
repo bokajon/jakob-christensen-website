@@ -189,6 +189,10 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
 .id-tl { position: relative; margin-left: 0.5rem; border-left: 2px solid var(--border); padding-left: 1.6rem; }
 .id-tl > section { position: relative; padding-bottom: 1.8rem; }
 .id-tl > section::before { content: attr(data-n); position: absolute; left: calc(-1.6rem - 0.95rem); top: 0; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--bg); border: 1px solid var(--border-strong); color: var(--muted); font-size: 0.75rem; display: grid; place-items: center; font-family: var(--f-names); }
+/* Crew sections show the homepage icon instead of a number (Jakob, 2026-12-11), centred where the circle was. Its extras stay hidden as on the homepage. */
+.id-ic { position: absolute; left: calc(-1.6rem - 0.95rem); top: 0; width: 1.5rem; height: 1.5rem; display: grid; place-items: center; background: var(--bg); border: 1px solid transparent; box-sizing: content-box; }
+.id-ic .group-icon { width: 1.5rem; height: 1.5rem; color: var(--accent); stroke-width: 1.13; overflow: visible; }
+.id-ic .ex { display: none; }
 .id-tl h3 { margin: 0 0 0.5rem; font-size: 1.15rem; } .id-tl h3 .muted { font-weight: 400; font-size: 0.9rem; margin-left: 0.3rem; }
 .id-tl p { margin: 0 0 0.6rem; color: var(--muted); }
 .id-members a { color: var(--muted); text-decoration: none; font-family: var(--f-names); font-size: 0.9rem; } .id-members a:hover { color: var(--accent); }

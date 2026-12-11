@@ -19,7 +19,9 @@ export function readSiteData(home, skills) {
     const name = text(chunk.match(/<span class="group-text"><span>([\s\S]*?)<\/span>/)[1]);
     const zip = (chunk.match(/class="crew-label" href="([^"]+)"/) || [])[1];
     const slugs = [...new Set([...chunk.matchAll(/<details[^>]*\sid="s-([a-z0-9-]+)"/g)].map((x) => x[1]))];
-    return { id: m[1], name, zip, skills: slugs.map((n) => by[n]).filter((s) => s && !s.off) };
+    // the crew's icon from the homepage, reused as is on the Skills page timeline (Jakob, 2026-12-11: icons instead of 1 2 3 4)
+    const icon = (chunk.match(/<svg class="group-icon"[\s\S]*?<\/svg>/) || [""])[0];
+    return { id: m[1], name, zip, icon, skills: slugs.map((n) => by[n]).filter((s) => s && !s.off) };
   });
   const { kits: kitHtml, projRaw } = readPieces(home);
   const kits = [...kitHtml.matchAll(/<button class="kit-step"[^>]*data-kit="([a-z0-9-]+)"[\s\S]*?<span class="kit-name">([^<]*)<\/span>/g)].map(([, id, name]) => {
@@ -82,7 +84,7 @@ function legendBar(data) {
   return rows.length ? `<p class="fav-legend">${rows.join("")}</p>` : "";
 }
 export function skillsMain(data) {
-  const crews = data.crews.map((c, i) => `<section data-n="${i + 1}" id="${c.id}"><h3>${esc(c.name)} <span class="muted">${c.skills.length} skills</span></h3>${c.skills.map((s) => skillRow(s, data.marks)).join("")}${c.zip ? `<p class="id-zip"><a class="pj-go" href="${abs(c.zip)}" download>Hire all ${esc(c.name)} · ZIP</a></p>` : ""}</section>`).join("");
+  const crews = data.crews.map((c, i) => `<section ${c.icon ? 'class="id-has-ic"' : `data-n="${i + 1}"`} id="${c.id}">${c.icon ? `<span class="id-ic">${c.icon}</span>` : ""}<h3>${esc(c.name)} <span class="muted">${c.skills.length} skills</span></h3>${c.skills.map((s) => skillRow(s, data.marks)).join("")}${c.zip ? `<p class="id-zip"><a class="pj-go" href="${abs(c.zip)}" download>Hire all ${esc(c.name)} · ZIP</a></p>` : ""}</section>`).join("");
   const kits = data.kits.map((k, i) => `<section data-n="${k.id === "3d" ? "3D" : i + 1}" id="kit-${k.id}"><h3>${esc(k.name)}</h3><p>${esc(k.when)}</p><p class="id-members">${k.members.map((m) => `<a href="/skills/${m}/">/${m}</a>`).join(" · ")}</p>${k.zip ? `<a class="pj-go" href="${abs(k.zip)}" download>Toolkit ZIP · ${k.members.length}</a>` : ""}</section>`).join("");
   return `<header class="sn-head"><h1>Skills</h1><p>Tools for coding agents, each one grown out of my own workflow. Take what fits and adjust it to your liking.</p></header>
     ${legendBar(data)}<div class="id-tl">${crews}</div>
@@ -113,6 +115,10 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
 .id-tl { position: relative; margin-left: 0.5rem; border-left: 2px solid var(--border); padding-left: 1.6rem; }
 .id-tl > section { position: relative; padding-bottom: 1.8rem; }
 .id-tl > section::before { content: attr(data-n); position: absolute; left: calc(-1.6rem - 0.95rem); top: 0; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--bg); border: 1px solid var(--border-strong); color: var(--muted); font-size: 0.75rem; display: grid; place-items: center; font-family: var(--f-names); }
+/* Crew sections show the homepage icon instead of a number (Jakob, 2026-12-11), centred where the circle was. Its extras stay hidden as on the homepage. */
+.id-ic { position: absolute; left: calc(-1.6rem - 0.95rem); top: 0; width: 1.5rem; height: 1.5rem; display: grid; place-items: center; background: var(--bg); border: 1px solid transparent; box-sizing: content-box; }
+.id-ic .group-icon { width: 1.5rem; height: 1.5rem; color: var(--accent); stroke-width: 1.13; overflow: visible; }
+.id-ic .ex { display: none; }
 .id-tl h3 { margin: 0 0 0.5rem; font-size: 1.15rem; } .id-tl h3 .muted { font-weight: 400; font-size: 0.9rem; margin-left: 0.3rem; }
 .id-tl p { margin: 0 0 0.6rem; color: var(--muted); }
 .id-members a { color: var(--muted); text-decoration: none; font-family: var(--f-names); font-size: 0.9rem; } .id-members a:hover { color: var(--accent); }
