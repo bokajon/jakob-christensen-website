@@ -13,7 +13,7 @@ import path from "node:path";
 import { navCss } from "./site_nav.mjs";
 import { decoratePage } from "./casebook.mjs";
 import { navHtml, caseNavCss, caseNavJs, nextCardCss } from "./case_nav.mjs";
-import { readSiteData, skillSideBody, skillsSideBody, projectsSideBody, skillsMain, projectsMain, sitePagesCss } from "./site_pages.mjs";
+import { readSiteData, skillSideBody, skillsSideBody, projectsSideBody, skillsMain, projectsMain, sitePagesCss, sitePagesJs } from "./site_pages.mjs";
 
 const CHECK = process.argv.includes("--check");
 const stale = [];
@@ -326,6 +326,7 @@ ${sitePagesCss}
   </div></div></div>
 <script src="/mail-copy.js" defer></script>
 ${caseNavJs}
+${on === "Skills" ? sitePagesJs : ""}
 </body>
 </html>
 `;

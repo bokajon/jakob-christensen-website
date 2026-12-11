@@ -235,6 +235,12 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
 .id-ic .ex { display: none; }
 .id-tl h3 { margin: 0 0 0.5rem; font-size: 1.15rem; } .id-tl h3 .muted { font-weight: 400; font-size: 0.9rem; margin-left: 0.3rem; }
 .id-tl p { margin: 0 0 0.6rem; color: var(--muted); }
+.id-fold { display: flex; align-items: baseline; width: 100%; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.id-fold .id-chev { margin-left: auto; padding-left: 0.8rem; color: var(--muted); font-size: 0.8rem; font-weight: 400; transition: transform 0.25s ease, color 0.15s ease; }
+.id-fold:hover .id-chev, .id-fold:focus-visible .id-chev { color: var(--accent); }
+.id-fold[aria-expanded="false"] .id-chev { transform: rotate(-90deg); }
+.id-body.is-in { animation: group-in 0.25s ease; }
+@media (prefers-reduced-motion: reduce) { .id-fold .id-chev { transition: none; } .id-body.is-in { animation: none; } }
 .id-members a { color: var(--muted); text-decoration: none; font-family: var(--f-names); font-size: 0.9rem; } .id-members a:hover { color: var(--accent); }
 .id-zip { margin: 0.8rem 0 0 !important; }
 /* Marks and legend as on the homepage: dot = any agent, square = Claude Code, star = Claude Code Desktop, gold = Jakob's favorite (Jakob, 2026-12-11). */

@@ -83,9 +83,11 @@ function legendBar(data) {
   if (golds) rows.push(`<span>${golds}Jakob's favorites</span>`);
   return rows.length ? `<p class="fav-legend">${rows.join("")}</p>` : "";
 }
+// Every crew and toolkit section folds shut on a click on its heading and starts open (Jakob, 2026-12-11).
+const foldHead = (id, inner) => `<h3><button class="id-fold" type="button" aria-expanded="true" aria-controls="${id}-body">${inner}<span class="id-chev" aria-hidden="true">&#9662;</span></button></h3>`;
 export function skillsMain(data) {
-  const crews = data.crews.map((c, i) => `<section ${c.icon ? 'class="id-has-ic"' : `data-n="${i + 1}"`} id="${c.id}">${c.icon ? `<span class="id-ic">${c.icon}</span>` : ""}<h3>${esc(c.name)} <span class="muted">${c.skills.length} skills</span></h3>${c.skills.map((s) => skillRow(s, data.marks)).join("")}${c.zip ? `<p class="id-zip"><a class="pj-go" href="${abs(c.zip)}" download>Hire all ${esc(c.name)} · ZIP</a></p>` : ""}</section>`).join("");
-  const kits = data.kits.map((k, i) => `<section data-n="${k.id === "3d" ? "3D" : i + 1}" id="kit-${k.id}"><h3>${esc(k.name)}</h3><p>${esc(k.when)}</p><p class="id-members">${k.members.map((m) => `<a href="/skills/${m}/">/${m}</a>`).join(" · ")}</p>${k.zip ? `<a class="pj-go" href="${abs(k.zip)}" download>Toolkit ZIP · ${k.members.length}</a>` : ""}</section>`).join("");
+  const crews = data.crews.map((c, i) => `<section ${c.icon ? 'class="id-has-ic"' : `data-n="${i + 1}"`} id="${c.id}">${c.icon ? `<span class="id-ic">${c.icon}</span>` : ""}${foldHead(c.id, `${esc(c.name)} <span class="muted">${c.skills.length} skills</span>`)}<div class="id-body" id="${c.id}-body">${c.skills.map((s) => skillRow(s, data.marks)).join("")}${c.zip ? `<p class="id-zip"><a class="pj-go" href="${abs(c.zip)}" download>Hire all ${esc(c.name)} · ZIP</a></p>` : ""}</div></section>`).join("");
+  const kits = data.kits.map((k, i) => `<section data-n="${k.id === "3d" ? "3D" : i + 1}" id="kit-${k.id}">${foldHead("kit-" + k.id, esc(k.name))}<div class="id-body" id="kit-${k.id}-body"><p>${esc(k.when)}</p><p class="id-members">${k.members.map((m) => `<a href="/skills/${m}/">/${m}</a>`).join(" · ")}</p>${k.zip ? `<a class="pj-go" href="${abs(k.zip)}" download>Toolkit ZIP · ${k.members.length}</a>` : ""}</div></section>`).join("");
   return `<header class="sn-head"><h1>Skills</h1><p>Tools for coding agents, each one grown out of my own workflow. Take what fits and adjust it to your liking.</p></header>
     ${legendBar(data)}<div class="id-tl">${crews}</div>
     <header class="id-sec" id="toolkits"><h2>Toolkits</h2><p>One set for each stage of work.</p></header>
@@ -125,6 +127,12 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
 .id-ic .ex { display: none; }
 .id-tl h3 { margin: 0 0 0.5rem; font-size: 1.15rem; } .id-tl h3 .muted { font-weight: 400; font-size: 0.9rem; margin-left: 0.3rem; }
 .id-tl p { margin: 0 0 0.6rem; color: var(--muted); }
+.id-fold { display: flex; align-items: baseline; width: 100%; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.id-fold .id-chev { margin-left: auto; padding-left: 0.8rem; color: var(--muted); font-size: 0.8rem; font-weight: 400; transition: transform 0.25s ease, color 0.15s ease; }
+.id-fold:hover .id-chev, .id-fold:focus-visible .id-chev { color: var(--accent); }
+.id-fold[aria-expanded="false"] .id-chev { transform: rotate(-90deg); }
+.id-body.is-in { animation: group-in 0.25s ease; }
+@media (prefers-reduced-motion: reduce) { .id-fold .id-chev { transition: none; } .id-body.is-in { animation: none; } }
 .id-members a { color: var(--muted); text-decoration: none; font-family: var(--f-names); font-size: 0.9rem; } .id-members a:hover { color: var(--accent); }
 .id-zip { margin: 0.8rem 0 0 !important; }
 /* Marks and legend as on the homepage: dot = any agent, square = Claude Code, star = Claude Code Desktop, gold = Jakob's favorite (Jakob, 2026-12-11). */
@@ -155,3 +163,47 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
 .pj-list h2 .pj-soon { display: inline-block; margin-left: 0.6rem; vertical-align: 0.3em; font-weight: 400; line-height: 1.5; } /* the chip sits right of the title, so the row needs one line fewer (Jakob, 2026-12-11) */
 .pj-list p:last-child { margin-bottom: 0; }
 .layout-nav > main { padding: 2.6rem 0.5rem 2rem; } /* 0.5rem keeps the one-line-wrap check green on all skill pages at 650 and 1280 px */`;
+
+
+// Skills page: a click on a crew or toolkit heading folds that section (height 250 ms ease), all start open.
+// A jump from the sidebar to a folded section opens it first.
+export const sitePagesJs = `<script>
+(function () {
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function glide(el, change) {
+    var from = el.offsetHeight;
+    if (el._glide) el._glide.cancel();
+    change();
+    var to = el.offsetHeight;
+    if (calm.matches || from === to) return;
+    el.style.overflow = "hidden";
+    var a = el._glide = el.animate({ height: [from + "px", to + "px"] }, { duration: 250, easing: "ease" });
+    a.onfinish = a.oncancel = function () { if (el._glide !== a) return; el._glide = null; el.style.overflow = ""; };
+  }
+  function set(btn, open) {
+    var body = document.getElementById(btn.getAttribute("aria-controls"));
+    if (!body || (btn.getAttribute("aria-expanded") === "true") === open) return;
+    glide(body.parentNode, function () {
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      body.hidden = !open;
+      body.classList.toggle("is-in", open);
+    });
+  }
+  document.querySelectorAll(".id-fold").forEach(function (btn) {
+    btn.addEventListener("click", function () { set(btn, btn.getAttribute("aria-expanded") !== "true"); });
+  });
+  function openTarget() {
+    var sec = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    var btn = sec && sec.querySelector && sec.querySelector(":scope > h3 > .id-fold");
+    if (btn) set(btn, true);
+  }
+  window.addEventListener("hashchange", openTarget);
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var sec = document.getElementById(a.getAttribute("href").slice(1));
+    var btn = sec && sec.querySelector(":scope > h3 > .id-fold");
+    if (btn) set(btn, true);
+  }, true);
+})();
+</script>`;
