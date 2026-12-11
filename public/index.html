@@ -302,7 +302,10 @@
     /* Divider and icon colours next to the gold (Jakob, 2026-12-11): sage #8fb58c (A1 of 5 mockups) for Skill Bundles and the Toolkits icon, dove blue for the Reading divider like the Cases, old rose #cc8aa0 (A4) for the Projects divider. */
     :root { --bundles-hue: #8fb58c; --projects-hue: #cc8aa0; }
     .kits .group-icon { color: var(--bundles-hue); }
-    .kits-head:hover .skill-group { color: var(--bundles-hue); }
+    /* Everything that reacts to hover in a project card (frame, address pill, arrow, focus ring) uses the Projects colour, like the Toolkits use sage. */
+    .projects.pgrid { --accent: var(--projects-hue); --accent-soft: color-mix(in srgb, var(--projects-hue) 50%, transparent); --accent-tint: color-mix(in srgb, var(--projects-hue) 10%, transparent); }
+    .kits { --accent: var(--bundles-hue); --accent-soft: color-mix(in srgb, var(--bundles-hue) 50%, transparent); --accent-tint: color-mix(in srgb, var(--bundles-hue) 10%, transparent); }
+    .group-cases { --accent: var(--cases-hue); --accent-soft: color-mix(in srgb, var(--cases-hue) 50%, transparent); --accent-tint: color-mix(in srgb, var(--cases-hue) 10%, transparent); }
     .group-divider:has(+ .kits) span { color: var(--bundles-hue); }
     .group-divider:has(+ .group-cases) span { color: var(--cases-hue, #7b8ec6); }
     .group-divider.pd span { color: var(--projects-hue); }
@@ -418,7 +421,7 @@
   .kits-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0 1.1rem; }
   .kits-head { cursor: pointer; -webkit-user-select: none; user-select: none; }
   .kits-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
-  .kits-head:hover .skill-group { color: var(--accent); }
+  .kits-head:hover .skill-group { color: var(--bundles-hue); }
   .kits:not(.is-collapsed) .group-sign::before, .kits:not(.is-collapsed) .group-sign::after { transform: rotate(180deg); }
   .kits.is-collapsed .kits-head { margin-bottom: 0; }
   .kits.is-collapsed .kits-body { display: none; }
