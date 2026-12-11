@@ -14,9 +14,9 @@ One belief did not hold up: the bigger model did not need fewer attempts to save
 
 A model that costs twice as much per token is only worth it if it finishes more of my jobs or needs less work per job. I wanted to see whether either happens.
 
-I compared four setups: Haiku, Sonnet, Sonnet with high effort, and Opus. The jobs are real changes from the history of my game project and of this website. Each has a test that decides whether the result is right, and the agent never saw it. Ten jobs ran twice per setup: five small ones (one function or one rule) and five where the brief describes a whole module or a change across several files. Eight further jobs are bugs that took me more than one try to fix, each run five times per setup, with a brief that says what goes wrong but not where. Opus failed none of these 18 jobs (the first 240 runs), so I added a second round: four larger jobs, five runs per setup each, 80 more runs.
+I compared four setups: Haiku, Sonnet, Sonnet with high effort, and Opus. The jobs are real changes from the history of my game project and of this website. Each has a test that decides whether the result is right, and the agent never saw it. Ten jobs ran twice per setup: five small ones (one function or one rule) and five where the brief describes a whole module or a change across several files. Eight further jobs are bugs that took me more than one try to fix, each run five times per setup, with a brief that says what goes wrong but not where. Opus failed none of these 18 jobs (the first 240 runs), so I added a second round: four larger jobs, five runs per setup each, 80 more runs. All 22 jobs are coding jobs whose result a hidden test can check, so this page says nothing about asking good questions, planning or judging a design.
 
-The default: **Start with the smaller model and move up only when a test fails.** Across all 320 runs, Opus and Sonnet with high effort failed none, while Sonnet and Haiku together failed 11 of their 160. So a rerun on the larger model is rarely needed, and Sonnet with high effort did the same work as Opus for about half the price or less.
+For coding jobs with a test: **Start on Sonnet with high effort and move up to Opus only when the test fails.** Across all 320 runs, Opus and Sonnet with high effort failed none, while Sonnet and Haiku together failed 11 of their 160. So a rerun on the larger model is rarely needed, and Sonnet with high effort did the same work as Opus for about half the price or less. The test covered only coding jobs that a hidden test can check. Asking good questions, planning and judging a design were not measured, and for those I still use Opus.
 
 ## What a finished job cost
 
@@ -76,14 +76,7 @@ Sonnet finished a run fastest in both rounds, and Opus took about twice as long 
 | All 18 jobs of the first round | 120 s | 77 s | 123 s | 149 s |
 | Jobs 19 to 22, larger jobs from the second round | 405 s | 203 s | 296 s | 417 s |
 
-How sure the time difference is: Opus took 21 to 78 seconds longer per job than Sonnet in the first round, and Haiku 46 to 127 seconds longer. Each bar shows how many seconds longer a job took than on Sonnet, with each of the 18 jobs counted once. The line with end marks shows the interval of plausible values. All bars share one scale.
-
-| Setup | Seconds longer per job than Sonnet | Interval |
-| --- | --- | --- |
-| Haiku | 86 seconds | plus 46 to plus 127 seconds |
-| Opus | 49 seconds | plus 21 to plus 78 seconds |
-
-Only these two differences have an interval. The analysis computed none for Sonnet with high effort, and round 2 has only four jobs, so its times are single medians without a range. A second source of error has no number at all: three runs were active at once, so every time includes waiting for the API and for the other runs. How this was measured is at the end of the page.
+The time includes waiting for the API and for other runs, because three runs were active at once. How this was measured is at the end of the page.
 
 ## Round 3: a search for jobs Opus does not always solve
 
@@ -216,7 +209,7 @@ The cost figures are the average cost of the runs of a setup on a job. The 320 c
 
 On 2026-12-11: shortened the page and took out side results that carry no rule, such as the blind readability rating, the three-step ladder, the usage figures of my own sessions and the trial runs before rounds 2 and 3. No rule changed.
 
-Also on 2026-12-11: added the run time of each setup to the short finding, the text and a new chart, with the intervals of the time differences. No rule changed.
+Also on 2026-12-11: added the run time of each setup to the short finding, the text and a new chart. No rule changed.
 
 ## Sources
 
