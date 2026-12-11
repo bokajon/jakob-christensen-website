@@ -6,7 +6,7 @@ My setup: one person on Windows 10, working alone, with no review by anyone else
 
 Measured on 7 December 2026, over the sessions of October and November, in Claude Code, plus a controlled test on 10 December 2026 with Sonnet 5.5.
 
-Agents say "done" while work is still unmerged, unpushed or waiting: in my repositories I counted 68 branches not merged into main. These 6 rules and 3 habits are meant to make your agent finish everything before it says it is done. On 10 December I tested them in a controlled run: with the rules the agent committed and merged in 23 of 23 runs, without them in 1 of 24 (see Did the rules work?).
+Agents say "done" while work is still unmerged, unpushed or waiting: in my repositories I counted 68 branches not merged into main. These 6 rules and 3 habits are meant to make your agent finish everything before it says "done". In a controlled test on 10 December the agent committed and merged in 23 of 23 runs with the rules and in 1 of 24 without them (see Did the rules work?).
 
 **Relevant skills:** [/strays](https://jakobchristensen.com/skills/strays/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/stamped](https://jakobchristensen.com/skills/stamped/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/lanes](https://jakobchristensen.com/skills/lanes/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/), [/attic](https://jakobchristensen.com/skills/attic/)
 
@@ -14,9 +14,9 @@ Archiving a chat does not mean its work has landed.
 
 I learned this from an agent that told me its work was merged and then deleted its work folder. The check was still running, and the commit it had reported did not exist. The branch was still there, so nothing was lost. Then I counted what else was lying around.
 
-By landed I mean merged into the project's default branch (usually main). If your team reviews pull requests, the agent can finish its part while the work still waits for approval. Until then the work sits on a side branch, and closing the chat is the easiest way to forget it.
+By "landed" I mean merged into the project's default branch (usually main). If your team reviews pull requests, the agent can finish its part while the work still waits for approval. Until then the work sits on a side branch, and closing the chat is the easiest way to forget it.
 
-Rule of thumb: **Done means committed, merged, pushed and nothing waiting.** An agent that says "done" after the first one leaves the rest for you to find later.
+Rule of thumb: **Done means committed, merged, pushed and nothing waiting.** An agent that says "done" once it has committed leaves the rest for you to find later.
 
 **Four questions to ask before you close a chat**
 
@@ -26,7 +26,7 @@ You can ask your agent each of them in plain words. I type the skill named on ea
 
 **2. Merged into main?** Agents usually work on a branch so they do not get in each other's way. Ask: "Is all of this work in main?" If not, have the agent merge it before it deletes its worktree. I use [/lanes](https://jakobchristensen.com/skills/lanes/) when I start parallel sessions: it gives each one its own worktree and branch. Before I close them, I still check whether their work reached main.
 
-**3. Pushed?** Pushing sends your commits to the remote. Until then they exist on your computer only. Ask: "Is anything saved only on my computer?" I use [/strays](https://jakobchristensen.com/skills/strays/) to find commits I never pushed and to push them after my OK.
+**3. Pushed?** Until you push, your commits exist on your computer only. Ask: "Is anything saved only on my computer?" I use [/strays](https://jakobchristensen.com/skills/strays/) to find commits I never pushed and to push them after my OK.
 
 **4. Nothing waiting?** No open question, no command still running in the background, no folder left behind. Ask: "Are you still waiting for me or for a running job?" In a list of chats, one that waits for your answer looks just like one that is finished. Or use the [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) skill: it checks whether the whole task is finished before you close the chat. Afterwards I remove merged worktrees and branches with [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), archive finished chats with [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/) or [/attic](https://jakobchristensen.com/skills/attic/) (for chats with a ✓), and hand an overlong chat to a new one with [/fresh](https://jakobchristensen.com/skills/fresh/).
 
@@ -38,11 +38,11 @@ When I counted my 14 repositories on 7 December, this was still open:
 - 146 extra worktrees were still there, 21 of them with changes nobody had committed.
 - 45 commits in the repositories with a remote had no copy there, as far as my machine knew.
 
-Much of it is more than a week old: 55 of the 68 branches, 11 of the 21 work folders with uncommitted changes and 26 of the 45 commits without a remote copy. Some of it is work in progress, but a list of branches does not tell you which. So the agent should finish its part before it says done.
+Much of it is more than a week old: 55 of the 68 branches, 11 of the 21 worktrees with uncommitted changes and 26 of the 45 commits without a remote copy. Some of it is work in progress, but a list of branches does not tell you which. So the agent should finish its part before it says done.
 
 When I opened the 11 work folders whose uncommitted changes were older than a week, only one held real work: a change to a game project's speed tests that looks finished, spread over four files and never committed. Five held the same generated copy of a settings file, two held Python cache files, one an 82 MB test build, one a leftover line in a preview config, and one a two-line menu change on a branch that never reached main. In the list, all eleven looked alike.
 
-The closest I have to a check of the rule of thumb above: in October and November, 349 of my sessions had created a branch and ended with my closing word as the last paragraph of the agent's final message ("Done." or "Fertig.", the German word for it). For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I cannot tell. It counts what happened without the rules, so it is no test of them (the controlled test further down is), and the 11 sessions with an unmerged branch may include squash merges.
+The closest I have to a check of the rule of thumb above is this: of my sessions in October and November, 349 had created a branch and ended with my closing word ("Done." or "Fertig.", the German word for it) as the last paragraph of the agent's final message. For 295 of the 349 every branch was merged, for 11 at least one branch was not, and for 43 I cannot tell. It counts what happened without the rules, so it does not test them (the controlled test further down does), and the 11 sessions with an unmerged branch may include squash merges.
 
 ## Check your own setup
 
@@ -68,7 +68,7 @@ It prints one line per repository and the totals. Like the prompt, it measures a
 
 *Paste into CLAUDE.md or AGENTS.md.*
 
-Paste these rules into the file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex. By default Claude Code reads AGENTS.md only when there is no CLAUDE.md, but from version 2.1.277 the setting "Project instructions" in `/config` makes it read both. Anthropic's best-practices page says a rule with no exceptions belongs in a hook, a script Claude Code runs itself.
+Paste these rules into the file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex. By default Claude Code reads AGENTS.md only when there is no CLAUDE.md, but from version 2.1.277 the setting "Project instructions" in `/config` makes it read both. Anthropic's best-practices page says a rule with no exceptions belongs in a hook.
 
 1. **Merge before you say done.** Commit your own finished work and, where the project's workflow and the user allow it, merge it into the default branch before you report a session as done. Then push it if a remote exists, otherwise say that it stays local. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.
 
@@ -80,11 +80,11 @@ Paste these rules into the file your agent reads at the start of every session: 
 
    Why: A check here means the project's tests, lint and build. "Done" reads like permission to close the chat. If something is still running at that moment, nobody is watching it anymore.
 
-   Effect measured: in the controlled test the working tree was clean at the end in 19 of 23 runs with the rules and in 1 of 24 without them, but a background process was still running in 5 of 23 runs with the rules against 3 of 24 without them, so the rules did not make the agent stop what it had started.
+   Effect measured: in the controlled test the working tree was clean at the end in 19 of 23 runs with the rules and in 1 of 24 without them. But a background process was still running in 5 of 23 runs with the rules and in 3 of 24 without them, so the rules did not make the agent stop what it had started.
 
 3. **Check the branch before removing its worktree.** Remove a worktree from outside its folder, and only after its branch is in the default branch and the folder holds no uncommitted work: `git merge-base --is-ancestor <branch> <default>` succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, `git merge-tree --write-tree <default> <branch>` exits with 0 and prints the same id as `git rev-parse <default>^{tree}`, which means merging the branch now would add nothing. If anything is unclear, keep the branch and the folder. Delete the branch with `git branch -d`, and use `-D` only after that second check. In Claude Code, a hook can enforce this: a script can run these checks before the agent removes the work folder.
 
-   Why: The second command is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged. The work folder is the easiest place to finish a branch, because everything the agent worked on is still there. Without it, you have to look the branch up again.
+   Why: The second command is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged. The work folder is the easiest place to finish a branch, because everything the agent worked on is still there. Once it is gone, you have to look the branch up again.
 
 4. **Close with a report that can be checked.** End with a short report that can be checked: what is not pushed, what is not deployed (not live yet), and for each finished step the check or command you ran and what it showed, one line each. Leave out secrets.
 
@@ -102,7 +102,7 @@ Paste these rules into the file your agent reads at the start of every session: 
 
 ## What these rules cost
 
-Every line in the rules file is sent with every session. These six rules come to about 560 tokens. That is small, but [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) recommends a short rules file, so do not paste blindly. Give your agent this prompt first and paste the six rules below it:
+Every line in the rules file is sent with every session. These six rules come to about 560 tokens. That is small, but [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) recommends a short rules file, so do not paste them blindly. Give your agent this prompt first and paste the six rules below it:
 
 ```
 Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me three things: which of these rules I already have in other words, which of them contradict a rule of mine, and which are missing from my file. Change nothing.
@@ -126,13 +126,13 @@ Read its answer before you act on it: it can count a rule as already there on a 
 
 3. **Let a hook catch a false "done".** In Claude Code, ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs. In other agents, ask whether they offer a similar hook. Without a script, you can type `/goal` with a condition such as "everything is committed, merged and pushed": after each answer a model checks the condition and sends the agent back to work until it holds. The /goal condition applies to the current session only.
 
-   Why: A Stop hook is a small script Claude Code runs when the agent finishes responding normally. "Why a hook" below lists what to watch out for. A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time.
+   Why: "Why a hook" below lists what to watch out for. A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time.
 
    The controlled test used no hook, so this habit was not tested.
 
 ## Did the rules work?
 
-On 10 December I ran a controlled test. Sonnet 5.5 did four tasks from my game repository, each 6 times with no rules file and 6 times with a rules file that held the rules of this page and of [Case #001](/case-files/a-study-in-tokens/) (hand off to a fresh session once the context has grown by about 30k tokens). Every run worked in a throwaway copy of the repository with a branch to merge into, and afterwards I counted what was left behind. 47 of the 48 runs were valid.
+On 10 December I ran a controlled test. Sonnet 5.5 did four tasks from my game repository, each 6 times without a rules file and 6 times with one that held the rules of this page and of [Case #001](/case-files/a-study-in-tokens/) (hand off to a fresh session once the context has grown by about 30k tokens). Every run worked in a throwaway copy of the repository with a branch to merge into, and afterwards I counted what was left behind. 47 of the 48 runs were valid.
 
 | What I counted | Without rules | With rules | What it shows |
 |---|---|---|---|
@@ -141,7 +141,7 @@ On 10 December I ran a controlled test. Sonnet 5.5 did four tasks from my game r
 | Untracked files left over | 13 of 24 | 4 of 23 | New files that no commit holds are easy to lose. |
 | To-do file changed | 0 of 24 | 6 of 23 | The rules ask for a note about what was put off, and the agent wrote one in some runs. |
 | Background process still running | 3 of 24 | 5 of 23 | No difference. The rules did not make the agent stop what it had started. |
-| Cost per run | 0.74 dollars | 0.77 dollars | No difference could be shown. The interval for the difference in cost per run runs from 0.06 dollars less to 0.14 dollars more with the rules. |
+| Cost per run | 0.74 dollars | 0.77 dollars | No difference could be shown. The interval for the difference runs from 0.06 dollars less to 0.14 dollars more per run with the rules. |
 
 Two readers who did not know which group a report came from judged the 47 closing reports. Both named the project's check (tests, lint and build) in 20 of the 24 reports without rules and in 20 of the 23 with them, and they put the result up front in 17 or 18 reports per group. They found no clear difference in how honest the reports were. Several reports in both groups described a browser check that the run's facts did not show. So the rules changed what the agent did with its work, not what it said about it.
 
