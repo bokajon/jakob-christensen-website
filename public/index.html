@@ -135,6 +135,8 @@
     header .title .jitter-text { position: absolute; inset: 0; color: transparent; }
     header .subtitle .jitter span { display: inline-block; }
     header .subtitle .jitter-text { position: absolute; inset: 0; color: transparent; white-space: nowrap; }
+    /* The hidden copy is positioned, so it paints above the visible letters: its inherited shadow greyed them once the letters lost their rotation (2026-12-11). */
+    header .title .jitter-text, header .subtitle .jitter-text { text-shadow: none; }
     header .subtitle { font-family: var(--f-display); font-style: var(--sub-style); font-weight: var(--sub-weight); font-size: clamp(1.15rem, 3.4vw, 1.45rem); line-height: 1.3; }
     .projects {
       list-style: none;
