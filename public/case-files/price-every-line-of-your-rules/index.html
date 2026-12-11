@@ -61,8 +61,12 @@
     .meta-body p:first-child { margin-top:0; }
     .meta-body p:not(.meta-link) + .meta-link { margin-top:.75rem; }
     .meta-body .meta-link { margin-top:.2rem; }
-    .meta-body p a { color:inherit; text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:.2em; transition:color .15s ease; }
+    .meta-body p a { color:var(--accent); text-decoration:none; transition:color .15s ease; }
     .meta-body p a:hover, .meta-body p a:focus-visible { color:var(--fg); }
+    /* the chapter a meta link jumped to lights up once, so the reader sees where they landed (Jakob, 2026-12-11) */
+    @keyframes ch-flash { 0%, 35% { background:color-mix(in srgb, var(--accent) 22%, transparent); } 100% { background:transparent; } }
+    details > summary.ch-flash { animation:ch-flash 1.6s ease-out; border-radius:4px; }
+    @media (prefers-reduced-motion: reduce) { details > summary.ch-flash { animation:none; background:color-mix(in srgb, var(--accent) 22%, transparent); } }
     /* the way back after a jump is .jump-back in tools/case-details.css (Jakob, 2026-12-11: a quiet arrow, no pill) *//*meta-end*/
     .crumb a, .crumb a.cases { color:var(--muted); } .crumb a:hover, .crumb a:focus-visible { color:var(--accent); }
     .casenav { margin-left:.9rem; font-family:var(--mono); font-size: .875rem; } .casenav a, .casenav span { margin-right:.55rem; } .casenav a { color:var(--muted); } .casenav a:hover, .casenav a:focus-visible { color:var(--accent); } .casenav span { color:var(--fg); } .casenav .casename { font-family:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .875rem; font-style:italic; color:var(--soft); margin-left:-.1rem; }
@@ -108,7 +112,7 @@
     .fix p { margin: 0 0 .4rem; font-size: .875rem; color: var(--soft); }
     .fix .ask { color: var(--fg); font-weight: 600; font-size: 1rem; }
     .fix .skill { color: var(--muted); font-size: .875rem; margin: .5rem 0 0; }
-    .chart{position:relative;margin:.8rem 0 .3rem;padding:1.4rem 0 0 0;border-bottom:1px solid var(--border)}.chart .bars{display:flex;align-items:flex-end;gap:2px;height:9rem;border-left:1px solid var(--border)}.chart .bars i{flex:1;background:var(--muted);opacity:.75;border-radius:2px 2px 0 0;min-width:2px}.chart .bars i.mark{background:var(--learn);opacity:1}.chart .ymax{position:absolute;top:.2rem;left:.3rem;font-size: .75rem;color:var(--muted)}.chart .vline{position:absolute;top:1.4rem;bottom:0;border-left:1px dashed var(--learn);opacity:.6}.chart .vlab{position:absolute;top:0;transform:translateX(.4rem);font-size: .75rem;color:var(--learn);white-space:nowrap}.xax{display:flex;justify-content:space-between;font-size: .75rem;color:var(--muted);margin:.3rem 0 0}@media(max-width:34rem){.chart .vlab{transform:translateX(-100%);margin-left:-.4rem}}
+    .chart{position:relative;margin:.8rem 0 .3rem;padding:1.4rem 0 0 0;border-bottom:1px solid var(--border)}.chart .bars{display:flex;align-items:flex-end;gap:2px;height:9rem;border-left:1px solid var(--border)}.chart .bars i{flex:1;background:var(--muted);opacity:.75;border-radius:2px 2px 0 0;min-width:2px}.chart .ymax{position:absolute;top:.2rem;left:.3rem;font-size: .75rem;color:var(--muted)}.chart .vline{position:absolute;top:1.4rem;bottom:0;border-left:1px dashed var(--learn);opacity:.6}.chart .vlab{position:absolute;top:0;transform:translateX(.4rem);font-size: .75rem;color:var(--learn);white-space:nowrap}.xax{display:flex;justify-content:space-between;font-size: .75rem;color:var(--muted);margin:.3rem 0 0}@media(max-width:34rem){.chart .vlab{transform:translateX(-100%);margin-left:-.4rem}}
 
     /* Rule cards: number, the rule, and its reason beside it (below it on narrow screens) */
     .rules { list-style: none; margin: 0; padding: 0; counter-reset: r; }
@@ -227,11 +231,13 @@ main details:not(.terms) tr:last-child td { border-bottom: 0; }
 .layout-nav > * { min-width: 0; grid-column: 2; }
 .layout-nav > main, .layout-nav > footer { max-width: none; margin-left: 0; margin-right: 0; }
 .layout-nav > footer { text-align: center; padding-left: 0; padding-right: 0; font-size: 0.875rem; }
-footer a { text-decoration: none; } /* never underlined, gold on hover marks a link (Jakob, 2026-12-11) */
+footer a { text-decoration: none; color: inherit; transition: color 0.15s ease; } /* grey like the footer text, never underlined, gold only on hover (Jakob, 2026-12-11) */
+footer a:hover, footer a:focus-visible { color: var(--accent); }
+.mail-copy, .mail-copy:hover, .mail-copy:focus-visible { text-decoration: none; } .mail-copy { color: inherit; cursor: pointer; transition: color 0.15s ease; } .mail-copy:hover, .mail-copy:focus-visible { color: var(--accent); } /* in the page CSS, not only in mail-copy.js: the name was gold until the script loaded and then faded to grey, which looked like a hover on every page load. Never underlined (Jakob, 2026-12-11) */
 :root { --border-strong: #423e3b; --f-names: ui-monospace, "Cascadia Mono", Consolas, monospace; --f-body: system-ui, -apple-system, "Segoe UI", sans-serif; }
 @media (max-width: 60rem) { .layout-nav { grid-template-columns: minmax(0, 1fr); } .layout-nav > * { grid-column: 1; } .layout-nav > main, .layout-nav > footer { padding-left: 0; padding-right: 0; } }
 @media (max-width: 30rem) { .shell { padding-inline: 0.75rem; } }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; zoom: 0.9; } /* whole site 10% smaller, text and icons alike (Jakob, 2026-12-11) */
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
  /* case navigation (tools/case_nav.mjs) */
 :root { --tb-h: 3px; --sb-w: 18rem; }
@@ -249,18 +255,22 @@ body > .view-toggle { display: none !important; }
 .tb-ic::after { content: attr(data-tb-tip); position: absolute; top: calc(100% + 0.4rem); right: 0; white-space: nowrap; font-size: 0.75rem; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 0.4rem; padding: 0.2rem 0.5rem; opacity: 0; pointer-events: none; transition: opacity 0.15s ease; z-index: 5; }
 .tb-ic:hover::after, .tb-ic:focus-visible::after, .tb-ic.is-tip::after { opacity: 1; }
 .tb-ic.is-tip { color: var(--accent); }
-.cs-who .tb-ic svg { transform: translateY(1.5px); } /* envelope bottom sits on the name's baseline, centred it looked too high (Jakob, 2026-12-11) */
+.cs-who .tb-ic svg { transform: translateY(0.75px); opacity: 0.55; transition: opacity 0.15s ease; } /* half way between centred (looked too high) and on the baseline (looked too low), Jakob 2026-12-11. Dimmed so it reads quieter, full on hover (Jakob, 2026-12-11) */
+.cs-who .tb-ic:hover svg, .cs-who .tb-ic:focus-visible svg, .cs-who .tb-ic.is-tip svg { opacity: 1; }
 .cs-side { font-size: 1rem; line-height: 1.35; }
 .cs-side a { color: var(--muted); text-decoration: none; transition: color 0.15s ease; }
 .cs-side a:hover, .cs-side a:focus-visible { color: var(--fg); }
 .cs-side a[aria-current="page"], .cs-side a.is-on { color: var(--accent); }
-.cs-who { display: flex; align-items: center; gap: 0.35rem; margin: 0 0 0.6rem 0.6rem; }
+/* logo + name and the three site links are exactly the same width (Jakob, 2026-12-11): the wrapper is as wide as the wider of the two, the links spread over it, the mail icon hangs outside so it does not count */
+.cs-top { display: grid; width: max-content; margin: 0 0 1.5rem 0.6rem; }
+.cs-who { display: flex; align-items: center; margin: 0 0 0.6rem; position: relative; }
+.cs-who .tb-ic { position: absolute; left: calc(100% + 0.35rem); top: 50%; transform: translateY(-50%); }
 .cs-who .tb-home { display: flex; align-items: center; gap: 0.5rem; color: var(--fg); font-weight: 600; font-size: 1.05rem; letter-spacing: 0.01em; white-space: nowrap; }
 .cs-who .tb-home img { width: 1.6rem; height: 1.6rem; border-radius: 0.35rem; display: block; filter: grayscale(1); transition: filter 0.15s ease; }
 .cs-who .tb-home:hover img, .cs-who .tb-home:focus-visible img { filter: none; } /* hover shows the original logo colours (Jakob, 2026-12-11) */
 .cs-who .tb-home:hover .tb-name { color: var(--accent); }
 .cs-who .tb-name { transition: color 0.15s ease; }
-.cs-site { display: flex; gap: 1.1rem; margin: 0 0 1.5rem 0.6rem; }
+.cs-site { display: flex; justify-content: space-between; gap: 1.1rem; margin: 0; }
 .cs-site a { padding: 0.1rem 0; }
 .cs-side ol { list-style: none; margin: 0; padding: 0 0 0 1.9rem; }
 .cs-side li a { position: relative; display: block; padding: 0.32rem 0 0.32rem 0.75rem; border-left: 2px solid var(--border); }
@@ -279,18 +289,20 @@ body > .view-toggle { display: none !important; }
 @media not all and (max-width: 60rem) {
   html, body { height: 100%; overflow: hidden; }
   /* the text column sits in the middle of the browser window (Jakob, 2026-12-11), the sidebar follows the text at a fixed gap, the scrollbar sits next to the sidebar. Where the window is too narrow to centre the text, it moves left just enough to keep clear of the scrollbar. */
-  :root { --gap: 1.5rem; --col: min(57rem, calc(100vw - var(--sb-w) - var(--gap) - 4rem)); --lft: max(0px, calc(min(calc((100vw - var(--col)) / 2), calc(100vw - var(--sb-w) - var(--gap) - var(--col) - 2rem)) - 1rem)); --sbl: min(calc(var(--lft) + 1rem + var(--col) + 2 * var(--gap)), calc(100vw - var(--sb-w))); } /* --sbl: the sidebar follows the text at a fixed gap instead of sticking to the window edge (Jakob, 2026-12-11) */
+  /* --vw: the window width in page pixels. html has zoom 0.9, and 100vw inside it stays the unzoomed width, so without the division the page box ran 10% too wide and its scrollbar sat on top of the sidebar links (Jakob, 2026-12-11). */
+  :root { --vw: calc(100vw / 0.9); --gap: 1.5rem; --col: min(57rem, calc(var(--vw) - var(--sb-w) - var(--gap) - 4rem)); --lft: max(0px, calc(min(calc((var(--vw) - var(--col)) / 2), calc(var(--vw) - var(--sb-w) - var(--gap) - var(--col) - 2rem)) - 1rem)); --sbl: min(calc(var(--lft) + 1rem + var(--col) + 2 * var(--gap)), calc(var(--vw) - var(--sb-w))); } /* --sbl: the sidebar follows the text at a fixed gap instead of sticking to the window edge (Jakob, 2026-12-11) */
   .layout-nav { grid-template-columns: var(--lft) var(--col) minmax(0, 1fr); }
-  .tb-scroll { position: fixed; top: var(--tb-h); left: 0; bottom: 0; right: calc(100vw - var(--sbl) + var(--gap) * 0.5); overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
+  .tb-scroll { position: fixed; top: var(--tb-h); left: 0; bottom: 0; right: calc(var(--vw) - var(--sbl) + var(--gap) * 0.5); overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
   .cs-side { position: fixed; top: var(--tb-h); left: var(--sbl); bottom: 0; width: var(--sb-w); box-sizing: border-box; overflow-y: auto; padding: 1.6rem 1rem 1.5rem 0.9rem; scrollbar-width: none; }
   .cs-side::-webkit-scrollbar { display: none; }
+  .pg-prog { right: calc(var(--vw) - var(--sbl) + var(--gap) * 0.5); } /* the reading line spans only the page box up to its scrollbar, not the sidebar (Jakob, 2026-12-11) */
 }
 /* narrow: name and site links stay on top, the case list is a closed bar that glides open */
 @media (max-width: 60rem) {
   .layout-nav { grid-template-columns: minmax(0, 1fr); }
   .layout-nav > * { grid-column: 1; }
   .cs-side { padding: 1rem 1rem 0; }
-  .cs-who, .cs-site { margin-left: 0; }
+  .cs-top { margin-left: 0; }
   .cs-toggle { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 0.8rem; font: inherit; color: var(--fg); background: var(--hover); border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.6rem 0.9rem; cursor: pointer; text-align: left; }
   .cs-toggle .cs-chev { transition: transform 0.25s ease; color: var(--muted); }
   .cs-side.is-open .cs-toggle .cs-chev { transform: rotate(180deg); }
@@ -300,23 +312,6 @@ body > .view-toggle { display: none !important; }
   .layout-nav > main { padding-top: 0.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .cs-side *, .tb-scroll { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
- /* next card at the end of a page (nextCardHtml) */
-.nextcase { margin: 3rem 0 0; }
-.nc-card { position: relative; display: block; padding: 1.1rem 3rem 1.15rem 1.2rem; border: 1px solid var(--border); border-radius: 0.6rem; background: var(--surface); color: var(--fg); text-decoration: none; transition: border-color 0.15s ease; }
-.nc-card:hover, .nc-card:focus-visible { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
-.nc-kick { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.nc-kick .nc-no { margin-left: 0.35rem; }
-.nc-no { font-family: var(--mono); color: var(--accent); letter-spacing: 0; }
-.nc-row .nc-no { margin: 0 0.35rem 0 0.25rem; }
-.nc-title { display: block; margin-top: 0.35rem; font-size: 1.15rem; font-weight: 700; color: var(--fg); }
-.nc-sub { display: block; margin-top: 0.2rem; color: var(--muted); font-size: 0.875rem; }
-.nc-arrow { position: absolute; right: 1.2rem; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 1.3rem; transition: transform 0.15s ease; }
-.nc-card:hover .nc-arrow, .nc-card:focus-visible .nc-arrow { transform: translate(0.2rem, -50%); }
-.nc-row { display: flex; justify-content: space-between; gap: 1rem; margin: 0.9rem 0 0; font-size: 0.875rem; }
-.nc-row a { color: var(--muted); text-decoration: none; }
-.nc-row a:hover, .nc-row a:focus-visible { color: var(--accent); }
-@media (prefers-reduced-motion: reduce) { .nc-card, .nc-arrow { transition: none; } }
-
   </style>
 <!--site-nav-css:end-->
 <!--cb:head:start-->
@@ -476,7 +471,7 @@ body > .view-toggle { display: none !important; }
 </head>
 <body>
   <!--site-nav:start--><div class="pg-prog" aria-hidden="true"><span></span></div>
-  <aside class="cs-side" aria-label="Case Files and site"><div class="cs-who"><a class="tb-home" href="/" title="jakobchristensen.com"><img src="/icon-192.png" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a><button class="tb-ic" type="button" data-act="mail" aria-label="Copy email address jak.christensen@gmail.com" data-tb-tip="jak.christensen@gmail.com"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5"/></svg></button></div><nav class="cs-site" aria-label="Site"><a href="/skills/">Skills</a><a href="/case-files/" class="is-on">Cases</a><a href="/projects/">Projects</a></nav><button class="cs-toggle" type="button" aria-expanded="false" aria-label="All cases" title="All cases"><span><span class="cs-no">007</span>&nbsp; Price each rule line</span><span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body"><ol><li><a href="/case-files/" title="Introduction"><span class="cs-lab">Introduction</span><span class="cs-no">000</span></a></li><li><a href="/case-files/a-study-in-tokens/" title="Case #001"><span class="cs-lab">Cut token&nbsp;usage</span><span class="cs-no">001</span></a></li><li><a href="/case-files/rules-for-faster-sessions/" title="Case #002"><span class="cs-lab">Speed up slow&nbsp;sessions</span><span class="cs-no">002</span></a></li><li><a href="/case-files/finish-sessions-cleanly/" title="Case #003"><span class="cs-lab">End sessions without losing&nbsp;work</span><span class="cs-no">003</span></a></li><li><a href="/case-files/keep-many-sessions-stable/" title="Case #004"><span class="cs-lab">Run parallel sessions&nbsp;safely</span><span class="cs-no">004</span></a></li><li><a href="/case-files/the-adventure-of-the-empty-context/" title="Case #005"><span class="cs-lab">Start fresh before context&nbsp;fills</span><span class="cs-no">005</span></a></li><li><a href="/case-files/choose-the-smaller-model-first/" title="Case #006"><span class="cs-lab">Pick the cheapest&nbsp;model</span><span class="cs-no">006</span></a></li><li><a href="/case-files/price-every-line-of-your-rules/" aria-current="page" title="Case #007"><span class="cs-lab">Price each rule&nbsp;line</span><span class="cs-no">007</span></a></li><li><a href="/case-files/run-claude-code-and-codex-side-by-side/" title="Case #008"><span class="cs-lab">Run three agents&nbsp;together</span><span class="cs-no">008</span></a></li><li><a href="/case-files/keep-an-agent-from-stopping-too-early/" title="Case #009"><span class="cs-lab">Keep the agent&nbsp;working</span><span class="cs-no">009</span></a></li><li><a href="/case-files/write-corrections-down-once/" title="Case #010"><span class="cs-lab">Write each correction down&nbsp;once</span><span class="cs-no">010</span></a></li></ol></div></aside>
+  <aside class="cs-side" aria-label="Case Files and site"><div class="cs-top"><div class="cs-who"><a class="tb-home" href="/" title="jakobchristensen.com"><img src="data:image/webp;base64,UklGRtwEAABXRUJQVlA4INAEAACQGgCdASpAAEAAPjEYiUOiIaETBTggAwS2AGKF+R5Xxn8eebK3j8CcviWLp0/E/a97s/8B7APtV9wD9IP7X1GvMB+zf7d+8V6FvQA/p/+F6wz0D/Ki/aD4Jf2q/Z/2hbm1ykvs5k0nvWcT/uesAeSz9V/2HcZ8VBxrReL+78tHzv/zP7v8A/8s/of/A7Bn7M+xH+yiuv4Q+2s/aAEcok3aKui893vHV9hSooyzUjtXfiEGmPArQ+db6LzynLVmhHoJig2jKTOeAz1OVhc6tJlMg5OuRpR0aebebWyAAAD+//40Fk0VLbjXO4HyfrUjD7dq/WrYIv5Nohxxhl1QSj9P/6+65XebfqnaTccLXPhOznVQe5M1u2RU1TCyc5eENWY4laKBcrwwDgfQxQmgkwJuvD7x1vlAsqwZge9o7Bu6GzGOm948sZSa41gF+lDHB8dbUAuURcBJHU7RUK8qmgB0VCaWOvc4PKM8loXPMRqM9C7JHSMM9+stemvlBfkQewkE8hnItzaPQUxEJp+7/hP738iv/6TMcJRoG8Ox7kQ3o/PT4ECbXA7nnm0WO1dl+3bEFf3ga/yO5fbkbAX36PP/5i6UoEV3GIxg46b/PK5jzKTiW/T/k39UEXBRPnYGJDpSlhJyUPSiRoE25TW2nBpswbG93czYgwW/4uIG8tPxmymJ9J1wgFyzJoxdjr/qLVMPe3trupD4YA178FZSH3CEya44Zk06tbZUcpoEYfkzm181AmXwM+8EGomUoXqLstDj7YzV3Tdsm54TTeXK/DyJ9nG18cv4NPfwamRh7lSioomHtBtkaUY0x7jLEeBneb7JASc59U/5G2INYbe/Zx44EPFK1rnf5aZct/HQzAggX2yRjnXWVkd27HjNlibu1iOROHowD0npwTkIBt5cH8wgSDPvaBWCuxPLKxK37HmAIzgyH8P+QkBhmdPFD1UwuoLUeUUM8WGOn+hiA1lcW8ZcGCR4CrKGM/DOPolR6w5xMjQmqsBlC959HiKb8w05V0t6QbErlJeDFCzD5+w5atz3mxW9O/SZtmbFAOjnFgzJnfwiG9bv//vWN6q6zQRjw077FH7Ql910mNpZ+NzrFLepKLdt0o0myswAuJYCajAuGMovKBdN3vrk3vG745uOGjlj1CpCZCF2pMToB6qHShzPTB4ab50sjWt+LGzfxVMCw2KOIEv2teOCgv3M6LF3EfjZ3+uyZNWQWJeW0eT4UI344FtNXpBWzlSv2yP/6mLf9pbFNWjlDyHQXQ8dt1WvO34dc30KrMdL4dfwdtkWv3V9YdpwMWmz/a5iLknEQzG+IsoSQDvkTk/1P4+QaOfStuvyPn0f7aLxCHAU6ATUVLkdLGi0/C6Lkmm7sG0JmNgVdTWvf9o5UVQi9azDjLBKOpmJ9cn1uUvU5ueid2MUhb05F2j5DEjt9P8Z/YYioVMu5oRzAO8rqX9Tz5OXb5H4m9rzZ1/DvGPmQAKTnHzTV/PS3wjfUOPEVOZpF2IvOnTQa8aIgf1qivOMJ1Pu8co5Rx+iHHS6my5CqbptA4L3pIhi8L5tjD1TnHIjxxa1y/eSpFjyEd+eMfhkXhISdWSycknE4xSDfRTR74Vxj/i1hx17LP6+xur6T7rlLG3hHJgAAA==" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a><button class="tb-ic" type="button" data-act="mail" aria-label="Copy email address jak.christensen@gmail.com" data-tb-tip="jak.christensen@gmail.com"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5"/></svg></button></div><nav class="cs-site" aria-label="Site"><a href="/skills/">Skills</a><a href="/case-files/" class="is-on">Cases</a><a href="/projects/">Projects</a></nav></div><button class="cs-toggle" type="button" aria-expanded="false" aria-label="All cases" title="All cases"><span><span class="cs-no">007</span>&nbsp; Price each rule line</span><span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body"><ol><li><a href="/case-files/" title="Introduction"><span class="cs-lab">Introduction</span><span class="cs-no">000</span></a></li><li><a href="/case-files/a-study-in-tokens/" title="Case #001"><span class="cs-lab">Cut token&nbsp;usage</span><span class="cs-no">001</span></a></li><li><a href="/case-files/rules-for-faster-sessions/" title="Case #002"><span class="cs-lab">Speed up slow&nbsp;sessions</span><span class="cs-no">002</span></a></li><li><a href="/case-files/finish-sessions-cleanly/" title="Case #003"><span class="cs-lab">End sessions without losing&nbsp;work</span><span class="cs-no">003</span></a></li><li><a href="/case-files/keep-many-sessions-stable/" title="Case #004"><span class="cs-lab">Run parallel sessions&nbsp;safely</span><span class="cs-no">004</span></a></li><li><a href="/case-files/the-adventure-of-the-empty-context/" title="Case #005"><span class="cs-lab">Start fresh before context&nbsp;fills</span><span class="cs-no">005</span></a></li><li><a href="/case-files/choose-the-smaller-model-first/" title="Case #006"><span class="cs-lab">Pick the cheapest&nbsp;model</span><span class="cs-no">006</span></a></li><li><a href="/case-files/price-every-line-of-your-rules/" aria-current="page" title="Case #007"><span class="cs-lab">Price each rule&nbsp;line</span><span class="cs-no">007</span></a></li><li><a href="/case-files/run-claude-code-and-codex-side-by-side/" title="Case #008"><span class="cs-lab">Run three agents&nbsp;together</span><span class="cs-no">008</span></a></li><li><a href="/case-files/keep-an-agent-from-stopping-too-early/" title="Case #009"><span class="cs-lab">Keep the agent&nbsp;working</span><span class="cs-no">009</span></a></li><li><a href="/case-files/write-corrections-down-once/" title="Case #010"><span class="cs-lab">Write each correction down&nbsp;once</span><span class="cs-no">010</span></a></li></ol></div></aside>
   <div class="tb-scroll"><div class="shell"><div class="layout-nav">
   <!--site-nav:end-->
   <main class="page-card">
@@ -493,7 +488,7 @@ body > .view-toggle { display: none !important; }
 
     <h2>What extra start text costs</h2>
     <p>I ran five bug fixes from my game project, each with hidden tests taken from the original fix, on Claude Sonnet 5.5 in Claude Code. I pinned the model by its id claude-sonnet-5-5 in every run command, and the log of every one of the 80 runs names only that model. Each task ran at four start sizes, four times each, so 5 tasks x 4 start sizes x 4 repeats make 80 runs, 20 per start size, in shuffled order. One start had no extra text. The other three added project documentation that had nothing to do with the task, put in the project's CLAUDE.md. I call the stages none, +11k, +23k and +43k. The median first request was 39,246 tokens with no extra text and 50,347, 61,957 and 82,186 tokens with it, which is 11,101, 22,711 and 42,940 more. Everything else was the same: the five tasks, the brief and the settings.</p>
-    <p>79 of 80 runs were solved. The one failure was a run of task 1 at +11k, and it shows no pattern with the size of the start. A run cost 0.169 dollars on average with no extra text, 0.215 at +11k, 0.286 at +23k and 0.401 at +43k. Twenty runs per stage leave the true difference uncertain, so I also give an interval. I redrew the five tasks at random 1,000 times, worked out the difference in the mean cost per task each time and cut off the lowest and highest 2.5 percent. Compared with no extra text, the mean cost per task rose by 0.047 dollars at +11k (interval 0.039 to 0.057), by 0.118 at +23k (0.092 to 0.160) and by 0.233 at +43k (0.178 to 0.332). Every interval on this page means a range like this one. The time hardly moved: a <span class="term" data-term="median">median</span> of 43, 42, 42 and 46 seconds, and a difference to no extra text, as the mean of the five task means, of minus 2.6 seconds at +11k, plus 12.3 at +23k and plus 23.5 at +43k.</p>
+    <p>79 of 80 runs were solved. The one failure was a run of task 1 at +11k, and it shows no pattern with the size of the start. A run cost 0.169 dollars on average with no extra text, 0.215 at +11k, 0.286 at +23k and 0.401 at +43k. Twenty runs per stage leave the true difference uncertain, so I also give an interval. I redrew the five tasks at random 1,000 times, worked out the difference in the mean cost per task each time and cut off the lowest and highest 2.5 percent. Compared with no extra text, the mean cost per task rose by 0.047 dollars at +11k (interval 0.039 to 0.057), by 0.118 at +23k (0.092 to 0.160) and by 0.233 at +43k (0.178 to 0.332). Every interval on this page means a range like this one. The time hardly moved: the <span class="term" data-term="median">median</span> time of a run was 43, 42, 42 and 46 seconds for the four stages, and a difference from no extra text, as the mean of the five task means, of minus 2.6 seconds at +11k, plus 12.3 at +23k and plus 23.5 at +43k.</p>
     <div class="tw"><table class="wide">
       <thead><tr><th>Start</th><th>Tokens at the start</th><th>Runs solved</th><th>Average cost of a run</th><th>Median cost</th><th>Median time</th></tr></thead>
       <tbody>
@@ -507,13 +502,13 @@ body > .view-toggle { display: none !important; }
       </tbody>
     </table></div>
     <p>At +43k all five tasks cost more than with no extra text, by 0.175 to 0.430 dollars each, so the average rise is not carried by a single task.</p>
-    <p>From this I get a price (my own calculation): the extra cost per task divided by the extra tokens is about 0.42 cents per thousand tokens of rules text at +11k (interval 0.35 to 0.52), 0.52 at +23k (0.40 to 0.71) and 0.54 at +43k (0.41 to 0.77). The curve is close to a straight line, slightly flatter at the small end. A straight-line fit through all four sizes gives 0.55 cents per thousand tokens (interval 0.42 to 0.79). The price list predicts a little less. Sonnet 5.5 costs 2 dollars per million input tokens, writing text to the <span class="term" data-term="cache">cache</span> for an hour costs twice that, which is 4 dollars, and reading it back costs 0.05 times, which is 0.10 dollars. One extra token is written once and read again by each of the other requests, so at 6.7 to 8.7 requests per run the price list gives about 0.46 to 0.48 cents per thousand tokens.</p>
+    <p>From this I get a price (my own calculation): the extra cost per task divided by the extra tokens is about 0.42 cents per thousand tokens of rules text at +11k (interval 0.35 to 0.52), 0.52 at +23k (0.40 to 0.71) and 0.54 at +43k (0.41 to 0.77). The extra cost per task grows close to a straight line with the extra tokens, slightly flatter at the small end. A straight-line fit through all four sizes gives 0.55 cents per thousand tokens (interval 0.42 to 0.79). The price list predicts a little less than that 0.55. Sonnet 5.5 costs 2 dollars per million input tokens, writing text to the <span class="term" data-term="cache">cache</span> for an hour costs twice that, which is 4 dollars, and reading it back costs 0.05 times the input price, which is 0.10 dollars. One extra token is written once and read again by each of the other requests, so at 6.7 to 8.7 requests per run the price list gives about 0.46 to 0.48 cents per thousand tokens.</p>
     <p>I measured 0.55, so the price list explains about 85 percent. The rest comes from the runs themselves: the biggest stage needed 8.7 requests against 7.2 with no extra text and wrote 1,446 more output tokens per run (see the chapter on how the numbers were measured).</p>
     <p>As a worked example, the cost per task is the tokens of rules text / 1,000 x 0.55 cents (interval 0.42 to 0.79 cents, price list alone about 0.46 cents). My global rules file has about 5,400 tokens, so it costs about 3.0 cents per task (interval 2.3 to 4.3, price list alone 2.5), or about 3.00 dollars a week at 100 tasks (interval 2.26 to 4.27, price list alone about 2.50). It assumes a task of about 7 to 9 requests like those I ran, and a cost that grows in a straight line with the text, which I tested up to 43,000 tokens. The dollars are <span class="term" data-term="api-list-price">API list prices</span> as Claude Code reports them, and how much of a subscription limit this uses is not measured.</p>
 
     <h2>What my hooks add</h2>
     <p>A hook is a script that Claude Code runs at fixed moments, for example when a session starts or before the agent stops. If it prints nothing it adds nothing to the conversation. If it prints text, that text goes into the <span class="term" data-term="context">context</span> the same way a line of rules does, and a message that blocks the agent goes to the agent too. I counted what mine wrote into my own session files.</p>
-    <p>The window is the 3,683 main sessions that started up to 7 December (helper agents not counted), 1,908 of them with hook text.</p>
+    <p>The count covers the 3,683 main sessions that started up to 7 December (helper agents not counted), 1,908 of them with hook text.</p>
     <div class="tw"><table class="wide">
       <thead><tr><th>Hook event</th><th>Characters added as context</th><th>Characters in blocking messages</th></tr></thead>
       <tbody>
@@ -526,7 +521,7 @@ body > .view-toggle { display: none !important; }
       </tbody>
     </table></div>
     <p>SessionStart hooks wrote 5.38 million characters, more than all other hook events together. A character is about a quarter of a token, so that is about 1.35 million tokens. The count is text, and says nothing about how much of it the agent used.</p>
-    <p>A SessionStart hook runs not only when a session starts but also when it is resumed, cleared with /clear or compacted. In my logs it ran about 2.1 times per session that has one (2,236 attachments in 1,047 sessions), and I did not check which of those moments produced the extra runs. One run adds about 2,400 characters, or about 600 tokens. Per session the hook therefore adds about 5,140 characters, or about 1,285 tokens in total, and only the first run comes before I type anything. If all of that were carried on every request like rules text, at my price it would be about 0.7 cents per task, which is my calculation and not a measurement. The blocking messages of my <span class="term" data-term="stop-hook">Stop hook</span> average 553 characters (about 138 tokens) in 1,808 messages over 815 sessions.</p>
+    <p>A SessionStart hook runs not only when a session starts but also when it is resumed, cleared with /clear or compacted. In my logs it ran about 2.1 times per session that has one (2,236 runs with hook text in 1,047 sessions), and I did not check which of those moments produced the extra runs. One run adds about 2,400 characters, or about 600 tokens. Per session the hook therefore adds about 5,140 characters, or about 1,285 tokens in total, and only the first run comes before I type anything. If all of that were carried on every request like rules text, at my price of 0.55 cents per thousand tokens it would be about 0.7 cents per task, which is my calculation and not a measurement. The blocking messages of my <span class="term" data-term="stop-hook">Stop hook</span> average 553 characters (about 138 tokens) in 1,808 messages over 815 sessions.</p>
     <p>The Stop hook costs time as well as text: it ran 19,481 times with an average of 0.28 seconds, 1.5 hours in all.</p>
 
     <h2>Where each line should live</h2>
@@ -568,7 +563,7 @@ body > .view-toggle { display: none !important; }
           <h3 class="t">Keep hook output short: silent when it passes, one sentence when it blocks</h3>
           <p class="r">Let a hook print nothing on success. When it blocks, give one sentence that says what is wrong and what to do, because the agent reads that message and it counts as text in the context.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>Text a hook returns as additional context becomes context, capped at 10,000 characters per string. The message of a hook that blocks goes to the agent too, so it is paid for the same way.</p><p>In my logs, hooks returned 6.86 million characters of context over 1,908 sessions, about 1.71 million tokens. 5.38 million came from SessionStart hooks, about 1,285 tokens per session with such a hook. The Stop hook blocked with 1,808 messages of about 553 characters each.</p><p>I do not know how much of that text the agent used.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>Text a hook returns as additional context becomes context, capped at 10,000 characters per string. The message of a hook that blocks goes to the agent too, so it is paid for the same way.</p><p>In my logs, hooks returned 6.86 million characters of context over 1,908 sessions, about 1.71 million tokens. 5.38 million characters came from SessionStart hooks, which is about 1,285 tokens per session with such a hook. The Stop hook blocked with 1,808 messages of about 553 characters each.</p><p>I do not know how much of that text the agent used.</p></div></div>
       </li>
       <li id="rule-4">
         <div class="what">
@@ -631,14 +626,14 @@ body > .view-toggle { display: none !important; }
       </ul>
 
       <h3>Measurements</h3>
-      <p>Median tokens at the first request of a run were 39,246 with no extra text, 50,347 at +11k, 61,957 at +23k and 82,186 at +43k. The price per token uses the differences to the first, 11,101, 22,711 and 42,940.</p>
+      <p>Median tokens at the first request of a run were 39,246 with no extra text, 50,347 at +11k, 61,957 at +23k and 82,186 at +43k. The price per token uses the differences between the first request with no extra text and the first request of each other start, which are 11,101, 22,711 and 42,940 tokens.</p>
       <p>The average number of requests per run was 7.2, 6.7, 7.5 and 8.7 for the four stages (7.5 over all 80 runs). The mean output per run was 3,778, 3,672, 4,319 and 5,224 tokens. The mean cache read per run was 333,000, 368,000, 494,000 and 752,000 tokens, and the mean cache write was 24,400, 35,500, 48,400 and 68,400 tokens.</p>
       <p>Claude Code's reported cost equals the list price sum of the logged tokens in all 80 runs (largest deviation 0.00 dollars), at 2 dollars per million input tokens, 10 for output, 4 for a one hour cache write and 0.10 for a cache read. I confirmed these prices by fitting the reported cost of all 80 runs. For one extra token the price list gives one write at 4 dollars plus a read at 0.10 for each of the other requests, about 0.46 to 0.48 cents per thousand tokens at 6.7 to 8.7 requests. I measured 0.55, so the list explains about 85 percent. The rest comes from the runs themselves: the biggest stage had 8.7 requests against 7.2 and 1,446 more output tokens per run.</p>
 
       <h3>Method and limitations</h3>
       <ul>
         <li>Each run started in a fresh folder with the code as it was just before the original fix. One <span class="term" data-term="headless-run">headless run</span> of Claude Code (<code>claude -p</code>) got the brief and could edit files, search and run the tests. My own settings, hooks and global rules file were switched off (<code>--setting-sources project,local</code>), so these runs have no hooks. The extra text was project documentation in the project's CLAUDE.md, which is filler and not real rules. The same filler counts as fewer tokens on Sonnet 5.5 (98,000 characters came to 34,700 tokens instead of 43,000 earlier), which is why I state the sizes in tokens measured at the first request.</li>
-        <li>Four runs per task and start size, five tasks, one <span class="term" data-term="repository">repository</span>. One failed run moves the solved share by 5 points, and one run failed, with no pattern with size. The interval of the cost difference is wide because the tasks differ: at +43k all five cost more, by 0.175 to 0.430 dollars.</li>
+        <li>Four runs per task and start size, five tasks, one <span class="term" data-term="repository">repository</span>. One failed run lowers the share of solved runs by 5 percentage points (from 20 of 20 to 19 of 20), and one run failed, with no pattern with size. The interval of the cost difference is wide because the tasks differ: at +43k all five cost more, by 0.175 to 0.430 dollars.</li>
         <li>A run had 6.7 to 8.7 requests on average. The cost grows with the number of requests and I did not test how the price changes with it, so the price per thousand tokens fits tasks of this length.</li>
         <li>An earlier version of this page measured Claude Sonnet 5 and gave about 2.1 cents per thousand tokens from 20 runs with two start sizes. It ran the model through the alias sonnet, which pointed to Sonnet 5 at that time. This version replaces it. The new runs are much cheaper and shorter: a mean of 0.27 dollars and 7.5 requests per run against 1.63 to 2.04 dollars and 17 requests before, so the price per thousand tokens is about four times lower. I did not separate how much of this comes from the model finishing in fewer requests and how much from the cheaper cache read (0.05 instead of 0.1 times).</li>
         <li>The cost is the figure Claude Code reports for each run at API list prices, not what a subscription charges. I did not measure how much of a weekly limit the runs used.</li>
@@ -666,7 +661,7 @@ body > .view-toggle { display: none !important; }
     </ul>
     </details>
     <p class="changelog"><span>Measured: 2026-12-11</span><span>Updated: 2026-12-11</span></p>
-    <!--next-card:start--><nav class="nextcase" aria-label="Next case"><a class="nc-card" href="/case-files/run-claude-code-and-codex-side-by-side/"><span class="nc-kick">Next case<span class="nc-no">008</span></span><span class="nc-title">Run three agents together</span><span class="nc-sub">3 Rules + 4 Habits to run three coding agents with one in charge</span><span class="nc-arrow" aria-hidden="true">&rarr;</span></a><p class="nc-row"><a href="/case-files/choose-the-smaller-model-first/">&larr; <span class="nc-no">006</span>Pick the cheapest model</a><a href="/case-files/">All cases</a></p></nav><!--next-card:end-->
+    <!--next-card:start--><!--next-card:end-->
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">
         <section class="side-sec" aria-labelledby="sh-kits">
@@ -1009,7 +1004,7 @@ back.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 document.body.appendChild(back);
 var origin = 0, watching = null;
 // the arrow sits right of the reading column's scrollbar on wide screens, bottom right on narrow ones
-function place() { if (narrow.matches || !box) { back.style.left = ""; back.style.right = ""; return; } back.style.right = "auto"; back.style.left = (box.getBoundingClientRect().right + 10) + "px"; }
+function place() { if (narrow.matches || !box) { back.style.left = ""; back.style.right = ""; return; } back.style.right = "auto"; back.style.left = (box.getBoundingClientRect().right + 10) / (parseFloat(getComputedStyle(document.documentElement).zoom) || 1) + "px"; } /* zoom 0.9: rect in screen pixels, style in page pixels */
 function hide() { back.classList.remove("is-on"); if (watching) { scroller().removeEventListener("scroll", watching); window.removeEventListener("scroll", watching); watching = null; } }
 back.addEventListener("click", function () { var s = scroller(); hide(); back.blur(); s.scrollTo({ top: origin, behavior: reduce ? "auto" : "smooth" }); });
 window.addEventListener("resize", place);
@@ -1018,16 +1013,25 @@ w.addEventListener("click", function (e) {
     var d = document.getElementById(a.getAttribute("href").slice(1)); if (!d) return;
     e.preventDefault(); hide();
     var s = scroller(); origin = s.scrollTop;
-    if (!d.open) d.querySelector("summary").click();
+    // open the chapter at once, without the fold glide: the glide moves the scroll position itself and fought the jump (Jakob, 2026-12-11)
+    if (!d.open) {
+      Array.prototype.forEach.call(d.parentNode.children, function (o) {
+        if (o.tagName !== "DETAILS" || o.classList.contains("terms")) return;
+        if (o._anim) { var an = o._anim; o._anim = null; an.cancel(); }
+        o._closing = false; o.classList.remove("is-closing"); o.style.overflow = ""; o.style.boxSizing = "";
+        if (o !== d && o.open) o.open = false;
+      });
+      d.open = true;
+    }
+    d.scrollIntoView({ block: "start", behavior: "instant" });
+    var tip = "Back to where you were"; back.dataset.tip = tip; back.setAttribute("aria-label", tip + " (you are in " + d.querySelector("summary").textContent.trim() + ")");
+    place(); back.classList.add("is-on");
+    var sum = d.querySelector("summary"); sum.classList.remove("ch-flash"); void sum.offsetWidth; sum.classList.add("ch-flash");
+    clearTimeout(sum._flash); sum._flash = setTimeout(function () { sum.classList.remove("ch-flash"); }, 1700);
     setTimeout(function () {
-      d.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
-      var tip = "Back to where you were"; back.dataset.tip = tip; back.setAttribute("aria-label", tip + " (you are in " + d.querySelector("summary").textContent.trim() + ")");
-      place(); back.classList.add("is-on");
-      setTimeout(function () {
-        watching = function () { if (Math.abs(scroller().scrollTop - origin) < 40) hide(); };
-        scroller().addEventListener("scroll", watching, { passive: true }); window.addEventListener("scroll", watching, { passive: true });
-      }, 900);
-    }, reduce ? 0 : 260);
+      watching = function () { if (Math.abs(scroller().scrollTop - origin) < 40) hide(); };
+      scroller().addEventListener("scroll", watching, { passive: true }); window.addEventListener("scroll", watching, { passive: true });
+    }, 300);
   });
 })();
 </script>

@@ -22,7 +22,7 @@
     :root { color-scheme: dark; --bg: #141414; --fg: #f0eeec; --soft: #cfcac5; --muted: #8f8a85; --hair: rgba(240, 238, 236, 0.09); --accent: #daae46; }
     :root[data-theme="light"] { color-scheme: light; --bg: #fafaf9; --fg: #1c1917; --soft: #44403c; --muted: #78716c; --hair: rgba(28, 25, 23, 0.1); --accent: #915806; }
     * { box-sizing: border-box; }
-    html { font-size: 110%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    html { font-size: 110%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; zoom: 0.9; } /* whole site 10% smaller (Jakob, 2026-12-11) */
     body { margin: 0; background: var(--bg); color: var(--soft); font-family: "Figtree", system-ui, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
     main { max-width: 42rem; margin: 0 auto; padding: clamp(2rem, 6vw, 2.5rem) 1.5rem 2rem; }
     .back { display: inline-block; margin-bottom: clamp(2rem, 6vw, 2.5rem); color: var(--muted); font-size: 0.82rem; text-decoration: none; transition: color 0.2s ease; }
@@ -40,7 +40,8 @@
     a:hover, a:focus-visible { text-decoration: none; }
     footer { max-width: 42rem; margin: 0 auto; padding: 1.25rem 1.5rem 1.5rem; border-top: 1px solid var(--hair); color: var(--muted); font-size: 0.78rem; text-align: center; }
     footer a { color: inherit; }
-    footer a:hover, footer a:focus-visible { color: var(--fg); text-decoration: none; }
+    footer a:hover, footer a:focus-visible { color: var(--accent); text-decoration: none; }
+    .mail-copy, .mail-copy:hover, .mail-copy:focus-visible { text-decoration: none; } .mail-copy { color: inherit; cursor: pointer; transition: color 0.15s ease; } .mail-copy:hover, .mail-copy:focus-visible { color: var(--accent); } /* in the page CSS so the name does not fade on load, never underlined (Jakob, 2026-12-11) */
     @media (prefers-reduced-motion: reduce) { .back { transition: none; } }
   </style>
 </head>
@@ -52,7 +53,7 @@
 
     <section aria-labelledby="imprint">
       <h2 id="imprint">Imprint</h2>
-      <p class="who"><b>Jakob Christensen</b>, Oberalm, Austria</p>
+      <p class="who"><b><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a></b>, Oberalm, Austria</p>
       <p><a href="mailto:jak.christensen@gmail.com">jak.christensen@gmail.com</a></p>
       <p>A personal, non-commercial website with free skills for coding agents, case studies and other tools and&nbsp;projects.</p>
       <p class="small">The content is made with a lot of care but comes without guarantee. External links lead to websites whose operators are responsible for their content. Text and code were made with the help of AI. Jakob Christensen chose and reviewed all content and is responsible for&nbsp;it.</p>

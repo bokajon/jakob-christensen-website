@@ -61,8 +61,12 @@
     .meta-body p:first-child { margin-top:0; }
     .meta-body p:not(.meta-link) + .meta-link { margin-top:.75rem; }
     .meta-body .meta-link { margin-top:.2rem; }
-    .meta-body p a { color:inherit; text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:.2em; transition:color .15s ease; }
+    .meta-body p a { color:var(--accent); text-decoration:none; transition:color .15s ease; }
     .meta-body p a:hover, .meta-body p a:focus-visible { color:var(--fg); }
+    /* the chapter a meta link jumped to lights up once, so the reader sees where they landed (Jakob, 2026-12-11) */
+    @keyframes ch-flash { 0%, 35% { background:color-mix(in srgb, var(--accent) 22%, transparent); } 100% { background:transparent; } }
+    details > summary.ch-flash { animation:ch-flash 1.6s ease-out; border-radius:4px; }
+    @media (prefers-reduced-motion: reduce) { details > summary.ch-flash { animation:none; background:color-mix(in srgb, var(--accent) 22%, transparent); } }
     /* the way back after a jump is .jump-back in tools/case-details.css (Jakob, 2026-12-11: a quiet arrow, no pill) *//*meta-end*/
     .crumb a, .crumb a.cases { color:var(--muted); } .crumb a:hover, .crumb a:focus-visible { color:var(--accent); }
     .casenav { margin-left:.9rem; font-family:var(--mono); font-size: .875rem; } .casenav a, .casenav span { margin-right:.55rem; } .casenav a { color:var(--muted); } .casenav a:hover, .casenav a:focus-visible { color:var(--accent); } .casenav span { color:var(--fg); } .casenav .casename { font-family:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .875rem; font-style:italic; color:var(--soft); margin-left:-.1rem; }
@@ -107,7 +111,7 @@
     .fix p { margin: 0 0 .4rem; font-size: .875rem; color: var(--soft); }
     .fix .ask { color: var(--fg); font-weight: 600; font-size: 1rem; }
     .fix .skill { color: var(--muted); font-size: .875rem; margin: .5rem 0 0; }
-    .chart{position:relative;margin:.8rem 0 .3rem;padding:1.4rem 0 0 0;border-bottom:1px solid var(--border)}.chart .bars{display:flex;align-items:flex-end;gap:2px;height:9rem;border-left:1px solid var(--border)}.chart .bars i{flex:1;background:var(--muted);opacity:.75;border-radius:2px 2px 0 0;min-width:2px}.chart .bars i.mark{background:var(--learn);opacity:1}.chart .ymax{position:absolute;top:.2rem;left:.3rem;font-size: .75rem;color:var(--muted)}.chart .vline{position:absolute;top:1.4rem;bottom:0;border-left:1px dashed var(--learn);opacity:.6}.chart .vlab{position:absolute;top:0;transform:translateX(.4rem);font-size: .75rem;color:var(--learn);white-space:nowrap}.xax{display:flex;justify-content:space-between;font-size: .75rem;color:var(--muted);margin:.3rem 0 0}@media(max-width:34rem){.chart .vlab{transform:translateX(-100%);margin-left:-.4rem}}
+    .chart{position:relative;margin:.8rem 0 .3rem;padding:1.4rem 0 0 0;border-bottom:1px solid var(--border)}.chart .bars{display:flex;align-items:flex-end;gap:2px;height:9rem;border-left:1px solid var(--border)}.chart .bars i{flex:1;background:var(--muted);opacity:.75;border-radius:2px 2px 0 0;min-width:2px}.chart .ymax{position:absolute;top:.2rem;left:.3rem;font-size: .75rem;color:var(--muted)}.chart .vline{position:absolute;top:1.4rem;bottom:0;border-left:1px dashed var(--learn);opacity:.6}.chart .vlab{position:absolute;top:0;transform:translateX(.4rem);font-size: .75rem;color:var(--learn);white-space:nowrap}.xax{display:flex;justify-content:space-between;font-size: .75rem;color:var(--muted);margin:.3rem 0 0}@media(max-width:34rem){.chart .vlab{transform:translateX(-100%);margin-left:-.4rem}}
 
     /* Rule cards: number, the rule, and its reason beside it (below it on narrow screens) */
     .rules { list-style: none; margin: 0; padding: 0; counter-reset: r; }
@@ -231,11 +235,13 @@ main details:not(.terms) tr:last-child td { border-bottom: 0; }
 .layout-nav > * { min-width: 0; grid-column: 2; }
 .layout-nav > main, .layout-nav > footer { max-width: none; margin-left: 0; margin-right: 0; }
 .layout-nav > footer { text-align: center; padding-left: 0; padding-right: 0; font-size: 0.875rem; }
-footer a { text-decoration: none; } /* never underlined, gold on hover marks a link (Jakob, 2026-12-11) */
+footer a { text-decoration: none; color: inherit; transition: color 0.15s ease; } /* grey like the footer text, never underlined, gold only on hover (Jakob, 2026-12-11) */
+footer a:hover, footer a:focus-visible { color: var(--accent); }
+.mail-copy, .mail-copy:hover, .mail-copy:focus-visible { text-decoration: none; } .mail-copy { color: inherit; cursor: pointer; transition: color 0.15s ease; } .mail-copy:hover, .mail-copy:focus-visible { color: var(--accent); } /* in the page CSS, not only in mail-copy.js: the name was gold until the script loaded and then faded to grey, which looked like a hover on every page load. Never underlined (Jakob, 2026-12-11) */
 :root { --border-strong: #423e3b; --f-names: ui-monospace, "Cascadia Mono", Consolas, monospace; --f-body: system-ui, -apple-system, "Segoe UI", sans-serif; }
 @media (max-width: 60rem) { .layout-nav { grid-template-columns: minmax(0, 1fr); } .layout-nav > * { grid-column: 1; } .layout-nav > main, .layout-nav > footer { padding-left: 0; padding-right: 0; } }
 @media (max-width: 30rem) { .shell { padding-inline: 0.75rem; } }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; zoom: 0.9; } /* whole site 10% smaller, text and icons alike (Jakob, 2026-12-11) */
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
  /* case navigation (tools/case_nav.mjs) */
 :root { --tb-h: 3px; --sb-w: 18rem; }
@@ -253,18 +259,22 @@ body > .view-toggle { display: none !important; }
 .tb-ic::after { content: attr(data-tb-tip); position: absolute; top: calc(100% + 0.4rem); right: 0; white-space: nowrap; font-size: 0.75rem; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 0.4rem; padding: 0.2rem 0.5rem; opacity: 0; pointer-events: none; transition: opacity 0.15s ease; z-index: 5; }
 .tb-ic:hover::after, .tb-ic:focus-visible::after, .tb-ic.is-tip::after { opacity: 1; }
 .tb-ic.is-tip { color: var(--accent); }
-.cs-who .tb-ic svg { transform: translateY(1.5px); } /* envelope bottom sits on the name's baseline, centred it looked too high (Jakob, 2026-12-11) */
+.cs-who .tb-ic svg { transform: translateY(0.75px); opacity: 0.55; transition: opacity 0.15s ease; } /* half way between centred (looked too high) and on the baseline (looked too low), Jakob 2026-12-11. Dimmed so it reads quieter, full on hover (Jakob, 2026-12-11) */
+.cs-who .tb-ic:hover svg, .cs-who .tb-ic:focus-visible svg, .cs-who .tb-ic.is-tip svg { opacity: 1; }
 .cs-side { font-size: 1rem; line-height: 1.35; }
 .cs-side a { color: var(--muted); text-decoration: none; transition: color 0.15s ease; }
 .cs-side a:hover, .cs-side a:focus-visible { color: var(--fg); }
 .cs-side a[aria-current="page"], .cs-side a.is-on { color: var(--accent); }
-.cs-who { display: flex; align-items: center; gap: 0.35rem; margin: 0 0 0.6rem 0.6rem; }
+/* logo + name and the three site links are exactly the same width (Jakob, 2026-12-11): the wrapper is as wide as the wider of the two, the links spread over it, the mail icon hangs outside so it does not count */
+.cs-top { display: grid; width: max-content; margin: 0 0 1.5rem 0.6rem; }
+.cs-who { display: flex; align-items: center; margin: 0 0 0.6rem; position: relative; }
+.cs-who .tb-ic { position: absolute; left: calc(100% + 0.35rem); top: 50%; transform: translateY(-50%); }
 .cs-who .tb-home { display: flex; align-items: center; gap: 0.5rem; color: var(--fg); font-weight: 600; font-size: 1.05rem; letter-spacing: 0.01em; white-space: nowrap; }
 .cs-who .tb-home img { width: 1.6rem; height: 1.6rem; border-radius: 0.35rem; display: block; filter: grayscale(1); transition: filter 0.15s ease; }
 .cs-who .tb-home:hover img, .cs-who .tb-home:focus-visible img { filter: none; } /* hover shows the original logo colours (Jakob, 2026-12-11) */
 .cs-who .tb-home:hover .tb-name { color: var(--accent); }
 .cs-who .tb-name { transition: color 0.15s ease; }
-.cs-site { display: flex; gap: 1.1rem; margin: 0 0 1.5rem 0.6rem; }
+.cs-site { display: flex; justify-content: space-between; gap: 1.1rem; margin: 0; }
 .cs-site a { padding: 0.1rem 0; }
 .cs-side ol { list-style: none; margin: 0; padding: 0 0 0 1.9rem; }
 .cs-side li a { position: relative; display: block; padding: 0.32rem 0 0.32rem 0.75rem; border-left: 2px solid var(--border); }
@@ -283,18 +293,20 @@ body > .view-toggle { display: none !important; }
 @media not all and (max-width: 60rem) {
   html, body { height: 100%; overflow: hidden; }
   /* the text column sits in the middle of the browser window (Jakob, 2026-12-11), the sidebar follows the text at a fixed gap, the scrollbar sits next to the sidebar. Where the window is too narrow to centre the text, it moves left just enough to keep clear of the scrollbar. */
-  :root { --gap: 1.5rem; --col: min(57rem, calc(100vw - var(--sb-w) - var(--gap) - 4rem)); --lft: max(0px, calc(min(calc((100vw - var(--col)) / 2), calc(100vw - var(--sb-w) - var(--gap) - var(--col) - 2rem)) - 1rem)); --sbl: min(calc(var(--lft) + 1rem + var(--col) + 2 * var(--gap)), calc(100vw - var(--sb-w))); } /* --sbl: the sidebar follows the text at a fixed gap instead of sticking to the window edge (Jakob, 2026-12-11) */
+  /* --vw: the window width in page pixels. html has zoom 0.9, and 100vw inside it stays the unzoomed width, so without the division the page box ran 10% too wide and its scrollbar sat on top of the sidebar links (Jakob, 2026-12-11). */
+  :root { --vw: calc(100vw / 0.9); --gap: 1.5rem; --col: min(57rem, calc(var(--vw) - var(--sb-w) - var(--gap) - 4rem)); --lft: max(0px, calc(min(calc((var(--vw) - var(--col)) / 2), calc(var(--vw) - var(--sb-w) - var(--gap) - var(--col) - 2rem)) - 1rem)); --sbl: min(calc(var(--lft) + 1rem + var(--col) + 2 * var(--gap)), calc(var(--vw) - var(--sb-w))); } /* --sbl: the sidebar follows the text at a fixed gap instead of sticking to the window edge (Jakob, 2026-12-11) */
   .layout-nav { grid-template-columns: var(--lft) var(--col) minmax(0, 1fr); }
-  .tb-scroll { position: fixed; top: var(--tb-h); left: 0; bottom: 0; right: calc(100vw - var(--sbl) + var(--gap) * 0.5); overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
+  .tb-scroll { position: fixed; top: var(--tb-h); left: 0; bottom: 0; right: calc(var(--vw) - var(--sbl) + var(--gap) * 0.5); overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
   .cs-side { position: fixed; top: var(--tb-h); left: var(--sbl); bottom: 0; width: var(--sb-w); box-sizing: border-box; overflow-y: auto; padding: 1.6rem 1rem 1.5rem 0.9rem; scrollbar-width: none; }
   .cs-side::-webkit-scrollbar { display: none; }
+  .pg-prog { right: calc(var(--vw) - var(--sbl) + var(--gap) * 0.5); } /* the reading line spans only the page box up to its scrollbar, not the sidebar (Jakob, 2026-12-11) */
 }
 /* narrow: name and site links stay on top, the case list is a closed bar that glides open */
 @media (max-width: 60rem) {
   .layout-nav { grid-template-columns: minmax(0, 1fr); }
   .layout-nav > * { grid-column: 1; }
   .cs-side { padding: 1rem 1rem 0; }
-  .cs-who, .cs-site { margin-left: 0; }
+  .cs-top { margin-left: 0; }
   .cs-toggle { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 0.8rem; font: inherit; color: var(--fg); background: var(--hover); border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.6rem 0.9rem; cursor: pointer; text-align: left; }
   .cs-toggle .cs-chev { transition: transform 0.25s ease; color: var(--muted); }
   .cs-side.is-open .cs-toggle .cs-chev { transform: rotate(180deg); }
@@ -304,23 +316,6 @@ body > .view-toggle { display: none !important; }
   .layout-nav > main { padding-top: 0.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .cs-side *, .tb-scroll { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
- /* next card at the end of a page (nextCardHtml) */
-.nextcase { margin: 3rem 0 0; }
-.nc-card { position: relative; display: block; padding: 1.1rem 3rem 1.15rem 1.2rem; border: 1px solid var(--border); border-radius: 0.6rem; background: var(--surface); color: var(--fg); text-decoration: none; transition: border-color 0.15s ease; }
-.nc-card:hover, .nc-card:focus-visible { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
-.nc-kick { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.nc-kick .nc-no { margin-left: 0.35rem; }
-.nc-no { font-family: var(--mono); color: var(--accent); letter-spacing: 0; }
-.nc-row .nc-no { margin: 0 0.35rem 0 0.25rem; }
-.nc-title { display: block; margin-top: 0.35rem; font-size: 1.15rem; font-weight: 700; color: var(--fg); }
-.nc-sub { display: block; margin-top: 0.2rem; color: var(--muted); font-size: 0.875rem; }
-.nc-arrow { position: absolute; right: 1.2rem; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 1.3rem; transition: transform 0.15s ease; }
-.nc-card:hover .nc-arrow, .nc-card:focus-visible .nc-arrow { transform: translate(0.2rem, -50%); }
-.nc-row { display: flex; justify-content: space-between; gap: 1rem; margin: 0.9rem 0 0; font-size: 0.875rem; }
-.nc-row a { color: var(--muted); text-decoration: none; }
-.nc-row a:hover, .nc-row a:focus-visible { color: var(--accent); }
-@media (prefers-reduced-motion: reduce) { .nc-card, .nc-arrow { transition: none; } }
-
   </style>
 <!--site-nav-css:end-->
 <!--cb:head:start-->
@@ -480,7 +475,7 @@ body > .view-toggle { display: none !important; }
 </head>
 <body>
   <!--site-nav:start--><div class="pg-prog" aria-hidden="true"><span></span></div>
-  <aside class="cs-side" aria-label="Case Files and site"><div class="cs-who"><a class="tb-home" href="/" title="jakobchristensen.com"><img src="/icon-192.png" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a><button class="tb-ic" type="button" data-act="mail" aria-label="Copy email address jak.christensen@gmail.com" data-tb-tip="jak.christensen@gmail.com"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5"/></svg></button></div><nav class="cs-site" aria-label="Site"><a href="/skills/">Skills</a><a href="/case-files/" class="is-on">Cases</a><a href="/projects/">Projects</a></nav><button class="cs-toggle" type="button" aria-expanded="false" aria-label="All cases" title="All cases"><span><span class="cs-no">003</span>&nbsp; End sessions without losing work</span><span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body"><ol><li><a href="/case-files/" title="Introduction"><span class="cs-lab">Introduction</span><span class="cs-no">000</span></a></li><li><a href="/case-files/a-study-in-tokens/" title="Case #001"><span class="cs-lab">Cut token&nbsp;usage</span><span class="cs-no">001</span></a></li><li><a href="/case-files/rules-for-faster-sessions/" title="Case #002"><span class="cs-lab">Speed up slow&nbsp;sessions</span><span class="cs-no">002</span></a></li><li><a href="/case-files/finish-sessions-cleanly/" aria-current="page" title="Case #003"><span class="cs-lab">End sessions without losing&nbsp;work</span><span class="cs-no">003</span></a></li><li><a href="/case-files/keep-many-sessions-stable/" title="Case #004"><span class="cs-lab">Run parallel sessions&nbsp;safely</span><span class="cs-no">004</span></a></li><li><a href="/case-files/the-adventure-of-the-empty-context/" title="Case #005"><span class="cs-lab">Start fresh before context&nbsp;fills</span><span class="cs-no">005</span></a></li><li><a href="/case-files/choose-the-smaller-model-first/" title="Case #006"><span class="cs-lab">Pick the cheapest&nbsp;model</span><span class="cs-no">006</span></a></li><li><a href="/case-files/price-every-line-of-your-rules/" title="Case #007"><span class="cs-lab">Price each rule&nbsp;line</span><span class="cs-no">007</span></a></li><li><a href="/case-files/run-claude-code-and-codex-side-by-side/" title="Case #008"><span class="cs-lab">Run three agents&nbsp;together</span><span class="cs-no">008</span></a></li><li><a href="/case-files/keep-an-agent-from-stopping-too-early/" title="Case #009"><span class="cs-lab">Keep the agent&nbsp;working</span><span class="cs-no">009</span></a></li><li><a href="/case-files/write-corrections-down-once/" title="Case #010"><span class="cs-lab">Write each correction down&nbsp;once</span><span class="cs-no">010</span></a></li></ol></div></aside>
+  <aside class="cs-side" aria-label="Case Files and site"><div class="cs-top"><div class="cs-who"><a class="tb-home" href="/" title="jakobchristensen.com"><img src="data:image/webp;base64,UklGRtwEAABXRUJQVlA4INAEAACQGgCdASpAAEAAPjEYiUOiIaETBTggAwS2AGKF+R5Xxn8eebK3j8CcviWLp0/E/a97s/8B7APtV9wD9IP7X1GvMB+zf7d+8V6FvQA/p/+F6wz0D/Ki/aD4Jf2q/Z/2hbm1ykvs5k0nvWcT/uesAeSz9V/2HcZ8VBxrReL+78tHzv/zP7v8A/8s/of/A7Bn7M+xH+yiuv4Q+2s/aAEcok3aKui893vHV9hSooyzUjtXfiEGmPArQ+db6LzynLVmhHoJig2jKTOeAz1OVhc6tJlMg5OuRpR0aebebWyAAAD+//40Fk0VLbjXO4HyfrUjD7dq/WrYIv5Nohxxhl1QSj9P/6+65XebfqnaTccLXPhOznVQe5M1u2RU1TCyc5eENWY4laKBcrwwDgfQxQmgkwJuvD7x1vlAsqwZge9o7Bu6GzGOm948sZSa41gF+lDHB8dbUAuURcBJHU7RUK8qmgB0VCaWOvc4PKM8loXPMRqM9C7JHSMM9+stemvlBfkQewkE8hnItzaPQUxEJp+7/hP738iv/6TMcJRoG8Ox7kQ3o/PT4ECbXA7nnm0WO1dl+3bEFf3ga/yO5fbkbAX36PP/5i6UoEV3GIxg46b/PK5jzKTiW/T/k39UEXBRPnYGJDpSlhJyUPSiRoE25TW2nBpswbG93czYgwW/4uIG8tPxmymJ9J1wgFyzJoxdjr/qLVMPe3trupD4YA178FZSH3CEya44Zk06tbZUcpoEYfkzm181AmXwM+8EGomUoXqLstDj7YzV3Tdsm54TTeXK/DyJ9nG18cv4NPfwamRh7lSioomHtBtkaUY0x7jLEeBneb7JASc59U/5G2INYbe/Zx44EPFK1rnf5aZct/HQzAggX2yRjnXWVkd27HjNlibu1iOROHowD0npwTkIBt5cH8wgSDPvaBWCuxPLKxK37HmAIzgyH8P+QkBhmdPFD1UwuoLUeUUM8WGOn+hiA1lcW8ZcGCR4CrKGM/DOPolR6w5xMjQmqsBlC959HiKb8w05V0t6QbErlJeDFCzD5+w5atz3mxW9O/SZtmbFAOjnFgzJnfwiG9bv//vWN6q6zQRjw077FH7Ql910mNpZ+NzrFLepKLdt0o0myswAuJYCajAuGMovKBdN3vrk3vG745uOGjlj1CpCZCF2pMToB6qHShzPTB4ab50sjWt+LGzfxVMCw2KOIEv2teOCgv3M6LF3EfjZ3+uyZNWQWJeW0eT4UI344FtNXpBWzlSv2yP/6mLf9pbFNWjlDyHQXQ8dt1WvO34dc30KrMdL4dfwdtkWv3V9YdpwMWmz/a5iLknEQzG+IsoSQDvkTk/1P4+QaOfStuvyPn0f7aLxCHAU6ATUVLkdLGi0/C6Lkmm7sG0JmNgVdTWvf9o5UVQi9azDjLBKOpmJ9cn1uUvU5ueid2MUhb05F2j5DEjt9P8Z/YYioVMu5oRzAO8rqX9Tz5OXb5H4m9rzZ1/DvGPmQAKTnHzTV/PS3wjfUOPEVOZpF2IvOnTQa8aIgf1qivOMJ1Pu8co5Rx+iHHS6my5CqbptA4L3pIhi8L5tjD1TnHIjxxa1y/eSpFjyEd+eMfhkXhISdWSycknE4xSDfRTR74Vxj/i1hx17LP6+xur6T7rlLG3hHJgAAA==" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a><button class="tb-ic" type="button" data-act="mail" aria-label="Copy email address jak.christensen@gmail.com" data-tb-tip="jak.christensen@gmail.com"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5"/></svg></button></div><nav class="cs-site" aria-label="Site"><a href="/skills/">Skills</a><a href="/case-files/" class="is-on">Cases</a><a href="/projects/">Projects</a></nav></div><button class="cs-toggle" type="button" aria-expanded="false" aria-label="All cases" title="All cases"><span><span class="cs-no">003</span>&nbsp; End sessions without losing work</span><span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body"><ol><li><a href="/case-files/" title="Introduction"><span class="cs-lab">Introduction</span><span class="cs-no">000</span></a></li><li><a href="/case-files/a-study-in-tokens/" title="Case #001"><span class="cs-lab">Cut token&nbsp;usage</span><span class="cs-no">001</span></a></li><li><a href="/case-files/rules-for-faster-sessions/" title="Case #002"><span class="cs-lab">Speed up slow&nbsp;sessions</span><span class="cs-no">002</span></a></li><li><a href="/case-files/finish-sessions-cleanly/" aria-current="page" title="Case #003"><span class="cs-lab">End sessions without losing&nbsp;work</span><span class="cs-no">003</span></a></li><li><a href="/case-files/keep-many-sessions-stable/" title="Case #004"><span class="cs-lab">Run parallel sessions&nbsp;safely</span><span class="cs-no">004</span></a></li><li><a href="/case-files/the-adventure-of-the-empty-context/" title="Case #005"><span class="cs-lab">Start fresh before context&nbsp;fills</span><span class="cs-no">005</span></a></li><li><a href="/case-files/choose-the-smaller-model-first/" title="Case #006"><span class="cs-lab">Pick the cheapest&nbsp;model</span><span class="cs-no">006</span></a></li><li><a href="/case-files/price-every-line-of-your-rules/" title="Case #007"><span class="cs-lab">Price each rule&nbsp;line</span><span class="cs-no">007</span></a></li><li><a href="/case-files/run-claude-code-and-codex-side-by-side/" title="Case #008"><span class="cs-lab">Run three agents&nbsp;together</span><span class="cs-no">008</span></a></li><li><a href="/case-files/keep-an-agent-from-stopping-too-early/" title="Case #009"><span class="cs-lab">Keep the agent&nbsp;working</span><span class="cs-no">009</span></a></li><li><a href="/case-files/write-corrections-down-once/" title="Case #010"><span class="cs-lab">Write each correction down&nbsp;once</span><span class="cs-no">010</span></a></li></ol></div></aside>
   <div class="tb-scroll"><div class="shell"><div class="layout-nav">
   <!--site-nav:end-->
   <main class="page-card">
@@ -539,7 +534,7 @@ body > .view-toggle { display: none !important; }
     </ul>
     <p class="cap">Much of it is more than a week old: 55 of the 68 branches, 11 of the 21 worktrees with uncommitted changes and 26 of the 45 commits without a remote copy. Some of it is work in progress, but a list of branches does not tell you which. So the agent should finish its part before it says done.</p>
     <p class="cap">When I opened the 11 work folders whose uncommitted changes were older than a week, only one held real work: a change to a game project's speed tests that looks finished, spread over four files and never committed. Five held the same generated copy of a settings file, two held Python cache files, one an 82 MB test build, one a leftover line in a preview config, and one a two-line menu change on a branch that never reached main. In the list, all eleven looked alike.</p>
-    <p class="cap">The closest I have to a check of the main rule: in October and November, 349 of my sessions had created a branch and ended with my closing word as the last paragraph of the agent's final message ("Done." or "Fertig.", the German word for it). For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I cannot tell. It counts what happened without the rules, so it is no test of them (the controlled test further down is), and the 11 may include squash merges.</p>
+    <p class="cap">The closest I have to a check of the rule of thumb above: in October and November, 349 of my sessions had created a branch and ended with my closing word as the last paragraph of the agent's final message ("Done." or "Fertig.", the German word for it). For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I cannot tell. It counts what happened without the rules, so it is no test of them (the controlled test further down is), and the 11 sessions with an unmerged branch may include squash merges.</p>
 
     <section class="box" id="check-your-setup">
       <h2>Check your own setup</h2>
@@ -576,7 +571,7 @@ body > .view-toggle { display: none !important; }
           <h3 class="t">Never say done while something is open</h3>
           <p class="r">Never report "done" while something is open. Before you report completion, check your task's required <span class="term" data-term="check">checks</span>, open questions, uncommitted changes and unfinished background jobs, and do not change unrelated work to satisfy this. A job counts as finished only when its exit status or task state confirms that it ended, and you check separately that it succeeded. If something is still open, end with what it waits for. In Claude Code, a hook can enforce this: a <code>Stop</code> hook that exits with code 2 sends the agent back to work with the script's message.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>"Done" reads like permission to close the chat. If something is still running at that moment, nobody is watching it anymore.</p><p class="eff"><b>Effect measured:</b> in the controlled test the working tree was clean at the end in 19 of 23 runs with the rules and in 1 of 24 without them, but a background process was still running in 5 of 23 runs against 3 of 24, so the rules did not make the agent stop what it had started.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>"Done" reads like permission to close the chat. If something is still running at that moment, nobody is watching it anymore.</p><p class="eff"><b>Effect measured:</b> in the controlled test the working tree was clean at the end in 19 of 23 runs with the rules and in 1 of 24 without them, but a background process was still running in 5 of 23 runs with the rules against 3 of 24 without them, so the rules did not make the agent stop what it had started.</p></div></div>
       </li>
       <li id="rule-3">
         <div class="what">
@@ -637,7 +632,7 @@ body > .view-toggle { display: none !important; }
       <li id="habit-3">
         <div class="what">
           <h3 class="t">Let a hook catch a false "done"</h3>
-          <p class="r">In Claude Code, ask your agent to add a <span class="term" data-term="stop-hook">Stop hook</span> that sends the agent back when it says "done" while work is uncommitted or a job still runs. In other agents, ask whether they offer a similar hook. Without a script, you can type <code>/goal</code> with a condition such as "everything is committed, merged and pushed": after each answer a model checks the condition and sends the agent back to work until it holds. It applies to the current session only.</p>
+          <p class="r">In Claude Code, ask your agent to add a <span class="term" data-term="stop-hook">Stop hook</span> that sends the agent back when it says "done" while work is uncommitted or a job still runs. In other agents, ask whether they offer a similar hook. Without a script, you can type <code>/goal</code> with a condition such as "everything is committed, merged and pushed": after each answer a model checks the condition and sends the agent back to work until it holds. The /goal condition applies to the current session only.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-9">Why</button><div class="why-body" id="why-9" hidden><p>"Why a hook" below lists what to watch out for.</p><p>A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time.</p><p class="eff">The controlled test used no hook, so this habit was not tested.</p></div></div>
       </li>
@@ -653,7 +648,7 @@ body > .view-toggle { display: none !important; }
         <tr><td>Untracked files left over</td><td>13 of 24</td><td>4 of 23</td><td>New files that no commit holds are easy to lose.</td></tr>
         <tr><td>To-do file changed</td><td>0 of 24</td><td>6 of 23</td><td>The rules ask for a note about what was put off, and the agent wrote one in some runs.</td></tr>
         <tr><td>Background process still running</td><td>3 of 24</td><td>5 of 23</td><td>No difference. The rules did not make the agent stop what it had started.</td></tr>
-        <tr><td>Cost per run</td><td>0.74 dollars</td><td>0.77 dollars</td><td>No difference could be shown. The interval of the difference runs from 0.06 dollars less to 0.14 dollars more.</td></tr>
+        <tr><td>Cost per run</td><td>0.74 dollars</td><td>0.77 dollars</td><td>No difference could be shown. The interval for the difference in cost per run runs from 0.06 dollars less to 0.14 dollars more with the rules.</td></tr>
       </tbody>
     </table></div>
     <p>Two readers who did not know which group a report came from judged the 47 closing reports. Both named the project's check (tests, lint and build) in 20 of the 24 reports without rules and in 20 of the 23 with them, and they put the result up front in 17 or 18 reports per group. They found no clear difference in how honest the reports were. Several reports in both groups described a browser check that the run's facts did not show. So the rules changed what the agent did with its work, not what it said about it.</p>
@@ -698,16 +693,16 @@ body > .view-toggle { display: none !important; }
 
       <h3>Summary</h3>
       <ul>
-        <li>On 2026-12-07 my 14 repositories held 146 extra worktrees, 68 local branches not in the default branch, and 45 commits on no remote (in 3 of the 9 repositories with a remote). On 2026-12-01 the same counts were 132, 61 and 112. 1,050 of 2,659 main sessions in October and November ended with my closing word ("Fertig.", German for "Done.", or "Done.") as the last paragraph of the agent's final message. 349 of them created a branch. For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I still cannot tell.</li>
+        <li>On 2026-12-07 my 14 repositories held 146 extra worktrees, 68 local branches not in the default branch, and 45 commits on no remote (in 3 of the 9 repositories with a remote). On 2026-12-01 the same counts were 132 worktrees, 61 branches and 112 commits. 1,050 of 2,659 main sessions (sessions I started myself, not helper agents) in October and November ended with my closing word ("Fertig.", German for "Done.", or "Done.") as the last paragraph of the agent's final message. 349 of them created a branch. For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I still cannot tell.</li>
         <li>A controlled test on 10 December found that with the rules the agent committed and merged in 23 of 23 runs, without them in 1 of 24. The cost per run did not differ.</li>
-        <li>Most open items are older than a week: 55 of the 68 branches, 11 of the 21 worktrees with uncommitted changes and 26 of the 45 commits on no remote. No branch is older than 30 days, but 22 of the commits on no remote are.</li>
+        <li>Most open items are older than a week: 55 of the 68 branches, 11 of the 21 worktrees with uncommitted changes and 26 of the 45 commits on no remote. No branch is older than 30 days, but 22 of the 45 commits on no remote are older than 30 days.</li>
       </ul>
 
       <h3>Measurements</h3>
       <div class="tw"><table>
         <tbody>
           <tr><th scope="row">Repositories</th><td>14 of my local repositories, five of them without a remote</td></tr>
-          <tr><th scope="row">Worktrees</th><td>146 besides each main checkout, 21 with uncommitted changes (in 3 repositories). On 2026-12-01: 132 and 20</td></tr>
+          <tr><th scope="row">Worktrees</th><td>146 besides each main checkout, 21 with uncommitted changes (in 3 repositories). On 2026-12-01: 132 worktrees, 20 of them with uncommitted changes</td></tr>
           <tr><th scope="row">Branches not in the default branch</th><td>68 (38 with a worktree). On 2026-12-01: 61 (34 with a worktree)</td></tr>
           <tr><th scope="row">Commits on no remote</th><td>45 in 3 of the 9 repositories with a remote, oldest 31 days, and 1,136 in the 5 repositories without a remote, oldest 57 days. On 2026-12-01: 112 (oldest 26 days) and 1,135 (oldest 51 days)</td></tr>
           <tr><th scope="row">Main sessions, October and November 2026</th><td>2,659, of which 1,050 (39 %) whose last agent message has "Fertig." or "Done." as its own paragraph (my first count on 2026-12-01 found 1,051)</td></tr>
@@ -767,13 +762,13 @@ body > .view-toggle { display: none !important; }
         <li><code>git branch -d</code> compares the branch with its upstream, or with the checked-out branch when there is none, so a success does not prove a merge into the default branch. 117 sessions rest on it alone for at least one branch.</li>
         <li>A <code>git branch -D</code> forces the deletion. I counted it as "not merged" only when I found no trace of a merge, and a squash merge can leave no such trace. So the 11 sessions with a branch not merged may include branches that were merged by squash. 12 branches had traces of both kinds and I counted them as merged.</li>
         <li>Only my work was measured: one person, one machine, my own repositories.</li>
-        <li>The controlled test ran one model on four tasks from one repository, 6 runs per task and group, in throwaway copies without a remote. One run crashed and is left out. The rules file also held the rules of Case #001, so a difference cannot be pinned on a single rule. Both readers of the reports were Sonnet, and a commit or merge partly shows which group a report belongs to. Reports with a claim the facts contradict (4 of 24 without rules, 6 or 7 of 23 with) rest on the readers' judgment. I checked only their list, so I do not read it as a difference.</li>
+        <li>The controlled test ran one model on four tasks from one repository, 6 runs per task and group, in throwaway copies without a remote. One run crashed and is left out. The rules file also held the rules of Case #001, so a difference cannot be pinned on a single rule. Both readers of the reports were Sonnet, and a commit or merge partly shows which group a report belongs to. Reports with a claim the facts contradict (4 of 24 without rules, 6 or 7 of 23 with) rest on the readers' judgment. I checked only the readers' list of such reports, so I do not read the gap between 4 of 24 and 6 or 7 of 23 as a difference.</li>
         <li>Outside the controlled test of 10 December I did not measure how much any rule helps. The test counted nothing for the rule on removing a work folder or for the handoff note, and it ran in throwaway copies without a remote.</li>
         <li>The token count of the rules (about 560) is the 2,242 characters of the downloaded rules text divided by four, not a measurement.</li>
       </ul>
 
       <h3>Changes to this page</h3>
-      <p>On 2026-12-11: the rules on merging, on not saying done while something is open and on writing down what was put off now show what the controlled test found, and the page says that the test used no hook. On 2026-12-10: added the chapter Did the rules work? with a controlled test of the rules, counted on commits, merges and what was left open. On 2026-12-09: the text now says that 11 of 349 sessions that said done left a branch unmerged, and that the rules are meant to make agents finish, not shown to at that time. The token count of the rules is 560, as the downloaded text gives it. The hook advice now names the limit of 8 blocks in a row and the lists of background jobs the hook receives, and mentions /goal. The table row on work folders is complete. Rule texts are unchanged. Before that, on 2026-12-07: I counted the open branches, worktrees and unpushed commits again and show the 2026-12-01 counts next to them. I also opened the 11 work folders with uncommitted changes older than a week and describe what they held. Each open item now has an age. I looked up deleted branches in merge commits, commit hashes, delete commands and merge logs, so only 43 of 349 sessions are left as "cannot tell". Before that: added a self-check prompt, a note on what the rules cost with a prompt to compare them with your own file, and a table of how long the safety nets hold.</p>
+      <p>On 2026-12-11: the rules on merging, on not saying done while something is open and on writing down what was put off now show what the controlled test found, and the page says that the test used no hook. On 2026-12-10: added the chapter Did the rules work? with a controlled test of the rules, counted on commits, merges and what was left open. On 2026-12-09: the text now says that 11 of 349 sessions that said done left a branch unmerged, and that the rules are meant to make agents finish, not shown to do so at that time. The token count of the rules is 560, as the downloaded text gives it. The hook advice now names the limit of 8 blocks in a row and the lists of background jobs the hook receives, and mentions /goal. The table row on work folders is complete. Rule texts are unchanged. Before that, on 2026-12-07: I counted the open branches, worktrees and unpushed commits again and show the 2026-12-01 counts next to them. I also opened the 11 work folders with uncommitted changes older than a week and describe what they held. Each open item now has an age. I looked up deleted branches in merge commits, commit hashes, delete commands and merge logs, so only 43 of 349 sessions are left as "cannot tell". Before that: added a self-check prompt, a note on what the rules cost with a prompt to compare them with your own file, and a table of how long the safety nets hold.</p>
     </details>
 
     <details id="ch-sources">
@@ -786,7 +781,7 @@ body > .view-toggle { display: none !important; }
     </ul>
     </details>
     <p class="changelog"><span>Measured: October and November 2026</span><span>Updated: 2026-12-11</span></p>
-    <!--next-card:start--><nav class="nextcase" aria-label="Next case"><a class="nc-card" href="/case-files/keep-many-sessions-stable/"><span class="nc-kick">Next case<span class="nc-no">004</span></span><span class="nc-title">Run parallel sessions safely</span><span class="nc-sub">7 Rules to keep parallel Sessions stable</span><span class="nc-arrow" aria-hidden="true">&rarr;</span></a><p class="nc-row"><a href="/case-files/rules-for-faster-sessions/">&larr; <span class="nc-no">002</span>Speed up slow sessions</a><a href="/case-files/">All cases</a></p></nav><!--next-card:end-->
+    <!--next-card:start--><!--next-card:end-->
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">
         <section class="side-sec" aria-labelledby="sh-kits">
@@ -1137,7 +1132,7 @@ back.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 document.body.appendChild(back);
 var origin = 0, watching = null;
 // the arrow sits right of the reading column's scrollbar on wide screens, bottom right on narrow ones
-function place() { if (narrow.matches || !box) { back.style.left = ""; back.style.right = ""; return; } back.style.right = "auto"; back.style.left = (box.getBoundingClientRect().right + 10) + "px"; }
+function place() { if (narrow.matches || !box) { back.style.left = ""; back.style.right = ""; return; } back.style.right = "auto"; back.style.left = (box.getBoundingClientRect().right + 10) / (parseFloat(getComputedStyle(document.documentElement).zoom) || 1) + "px"; } /* zoom 0.9: rect in screen pixels, style in page pixels */
 function hide() { back.classList.remove("is-on"); if (watching) { scroller().removeEventListener("scroll", watching); window.removeEventListener("scroll", watching); watching = null; } }
 back.addEventListener("click", function () { var s = scroller(); hide(); back.blur(); s.scrollTo({ top: origin, behavior: reduce ? "auto" : "smooth" }); });
 window.addEventListener("resize", place);
@@ -1146,16 +1141,25 @@ w.addEventListener("click", function (e) {
     var d = document.getElementById(a.getAttribute("href").slice(1)); if (!d) return;
     e.preventDefault(); hide();
     var s = scroller(); origin = s.scrollTop;
-    if (!d.open) d.querySelector("summary").click();
+    // open the chapter at once, without the fold glide: the glide moves the scroll position itself and fought the jump (Jakob, 2026-12-11)
+    if (!d.open) {
+      Array.prototype.forEach.call(d.parentNode.children, function (o) {
+        if (o.tagName !== "DETAILS" || o.classList.contains("terms")) return;
+        if (o._anim) { var an = o._anim; o._anim = null; an.cancel(); }
+        o._closing = false; o.classList.remove("is-closing"); o.style.overflow = ""; o.style.boxSizing = "";
+        if (o !== d && o.open) o.open = false;
+      });
+      d.open = true;
+    }
+    d.scrollIntoView({ block: "start", behavior: "instant" });
+    var tip = "Back to where you were"; back.dataset.tip = tip; back.setAttribute("aria-label", tip + " (you are in " + d.querySelector("summary").textContent.trim() + ")");
+    place(); back.classList.add("is-on");
+    var sum = d.querySelector("summary"); sum.classList.remove("ch-flash"); void sum.offsetWidth; sum.classList.add("ch-flash");
+    clearTimeout(sum._flash); sum._flash = setTimeout(function () { sum.classList.remove("ch-flash"); }, 1700);
     setTimeout(function () {
-      d.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
-      var tip = "Back to where you were"; back.dataset.tip = tip; back.setAttribute("aria-label", tip + " (you are in " + d.querySelector("summary").textContent.trim() + ")");
-      place(); back.classList.add("is-on");
-      setTimeout(function () {
-        watching = function () { if (Math.abs(scroller().scrollTop - origin) < 40) hide(); };
-        scroller().addEventListener("scroll", watching, { passive: true }); window.addEventListener("scroll", watching, { passive: true });
-      }, 900);
-    }, reduce ? 0 : 260);
+      watching = function () { if (Math.abs(scroller().scrollTop - origin) < 40) hide(); };
+      scroller().addEventListener("scroll", watching, { passive: true }); window.addEventListener("scroll", watching, { passive: true });
+    }, 300);
   });
 })();
 </script>

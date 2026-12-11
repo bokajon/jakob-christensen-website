@@ -28,6 +28,11 @@
     h1 .wip { font-size: .5em; font-weight: 400; letter-spacing: 0; color: var(--muted); }
     h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
     .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
+    .sum:has(+ .byline) { margin-bottom:.35rem; }
+    .byline { color: var(--muted); font-size:.875rem; margin:0 0 1.5rem; }
+    .changelog { margin: 3rem 0 0; font-size: .875rem; color: var(--muted); max-width: none; }
+    .changelog span + span::before { content: "·"; margin: 0 .6rem; }
+    .changelog + .nextcase { margin-top: 1.25rem; }
     .case { margin: -0.75rem 0 1.5rem; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
     .case p, .case ul { margin: 0; }
     .case ul { list-style: none; padding: 0; margin-top: .35rem; }
@@ -68,11 +73,13 @@
 .layout-nav > * { min-width: 0; grid-column: 2; }
 .layout-nav > main, .layout-nav > footer { max-width: none; margin-left: 0; margin-right: 0; }
 .layout-nav > footer { text-align: center; padding-left: 0; padding-right: 0; font-size: 0.875rem; }
-footer a { text-decoration: none; } /* never underlined, gold on hover marks a link (Jakob, 2026-12-11) */
+footer a { text-decoration: none; color: inherit; transition: color 0.15s ease; } /* grey like the footer text, never underlined, gold only on hover (Jakob, 2026-12-11) */
+footer a:hover, footer a:focus-visible { color: var(--accent); }
+.mail-copy, .mail-copy:hover, .mail-copy:focus-visible { text-decoration: none; } .mail-copy { color: inherit; cursor: pointer; transition: color 0.15s ease; } .mail-copy:hover, .mail-copy:focus-visible { color: var(--accent); } /* in the page CSS, not only in mail-copy.js: the name was gold until the script loaded and then faded to grey, which looked like a hover on every page load. Never underlined (Jakob, 2026-12-11) */
 :root { --border-strong: #423e3b; --f-names: ui-monospace, "Cascadia Mono", Consolas, monospace; --f-body: system-ui, -apple-system, "Segoe UI", sans-serif; }
 @media (max-width: 60rem) { .layout-nav { grid-template-columns: minmax(0, 1fr); } .layout-nav > * { grid-column: 1; } .layout-nav > main, .layout-nav > footer { padding-left: 0; padding-right: 0; } }
 @media (max-width: 30rem) { .shell { padding-inline: 0.75rem; } }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; zoom: 0.9; } /* whole site 10% smaller, text and icons alike (Jakob, 2026-12-11) */
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
  /* case navigation (tools/case_nav.mjs) */
 :root { --tb-h: 3px; --sb-w: 18rem; }
@@ -90,18 +97,22 @@ body > .view-toggle { display: none !important; }
 .tb-ic::after { content: attr(data-tb-tip); position: absolute; top: calc(100% + 0.4rem); right: 0; white-space: nowrap; font-size: 0.75rem; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 0.4rem; padding: 0.2rem 0.5rem; opacity: 0; pointer-events: none; transition: opacity 0.15s ease; z-index: 5; }
 .tb-ic:hover::after, .tb-ic:focus-visible::after, .tb-ic.is-tip::after { opacity: 1; }
 .tb-ic.is-tip { color: var(--accent); }
-.cs-who .tb-ic svg { transform: translateY(1.5px); } /* envelope bottom sits on the name's baseline, centred it looked too high (Jakob, 2026-12-11) */
+.cs-who .tb-ic svg { transform: translateY(0.75px); opacity: 0.55; transition: opacity 0.15s ease; } /* half way between centred (looked too high) and on the baseline (looked too low), Jakob 2026-12-11. Dimmed so it reads quieter, full on hover (Jakob, 2026-12-11) */
+.cs-who .tb-ic:hover svg, .cs-who .tb-ic:focus-visible svg, .cs-who .tb-ic.is-tip svg { opacity: 1; }
 .cs-side { font-size: 1rem; line-height: 1.35; }
 .cs-side a { color: var(--muted); text-decoration: none; transition: color 0.15s ease; }
 .cs-side a:hover, .cs-side a:focus-visible { color: var(--fg); }
 .cs-side a[aria-current="page"], .cs-side a.is-on { color: var(--accent); }
-.cs-who { display: flex; align-items: center; gap: 0.35rem; margin: 0 0 0.6rem 0.6rem; }
+/* logo + name and the three site links are exactly the same width (Jakob, 2026-12-11): the wrapper is as wide as the wider of the two, the links spread over it, the mail icon hangs outside so it does not count */
+.cs-top { display: grid; width: max-content; margin: 0 0 1.5rem 0.6rem; }
+.cs-who { display: flex; align-items: center; margin: 0 0 0.6rem; position: relative; }
+.cs-who .tb-ic { position: absolute; left: calc(100% + 0.35rem); top: 50%; transform: translateY(-50%); }
 .cs-who .tb-home { display: flex; align-items: center; gap: 0.5rem; color: var(--fg); font-weight: 600; font-size: 1.05rem; letter-spacing: 0.01em; white-space: nowrap; }
 .cs-who .tb-home img { width: 1.6rem; height: 1.6rem; border-radius: 0.35rem; display: block; filter: grayscale(1); transition: filter 0.15s ease; }
 .cs-who .tb-home:hover img, .cs-who .tb-home:focus-visible img { filter: none; } /* hover shows the original logo colours (Jakob, 2026-12-11) */
 .cs-who .tb-home:hover .tb-name { color: var(--accent); }
 .cs-who .tb-name { transition: color 0.15s ease; }
-.cs-site { display: flex; gap: 1.1rem; margin: 0 0 1.5rem 0.6rem; }
+.cs-site { display: flex; justify-content: space-between; gap: 1.1rem; margin: 0; }
 .cs-site a { padding: 0.1rem 0; }
 .cs-side ol { list-style: none; margin: 0; padding: 0 0 0 1.9rem; }
 .cs-side li a { position: relative; display: block; padding: 0.32rem 0 0.32rem 0.75rem; border-left: 2px solid var(--border); }
@@ -120,18 +131,20 @@ body > .view-toggle { display: none !important; }
 @media not all and (max-width: 60rem) {
   html, body { height: 100%; overflow: hidden; }
   /* the text column sits in the middle of the browser window (Jakob, 2026-12-11), the sidebar follows the text at a fixed gap, the scrollbar sits next to the sidebar. Where the window is too narrow to centre the text, it moves left just enough to keep clear of the scrollbar. */
-  :root { --gap: 1.5rem; --col: min(57rem, calc(100vw - var(--sb-w) - var(--gap) - 4rem)); --lft: max(0px, calc(min(calc((100vw - var(--col)) / 2), calc(100vw - var(--sb-w) - var(--gap) - var(--col) - 2rem)) - 1rem)); --sbl: min(calc(var(--lft) + 1rem + var(--col) + 2 * var(--gap)), calc(100vw - var(--sb-w))); } /* --sbl: the sidebar follows the text at a fixed gap instead of sticking to the window edge (Jakob, 2026-12-11) */
+  /* --vw: the window width in page pixels. html has zoom 0.9, and 100vw inside it stays the unzoomed width, so without the division the page box ran 10% too wide and its scrollbar sat on top of the sidebar links (Jakob, 2026-12-11). */
+  :root { --vw: calc(100vw / 0.9); --gap: 1.5rem; --col: min(57rem, calc(var(--vw) - var(--sb-w) - var(--gap) - 4rem)); --lft: max(0px, calc(min(calc((var(--vw) - var(--col)) / 2), calc(var(--vw) - var(--sb-w) - var(--gap) - var(--col) - 2rem)) - 1rem)); --sbl: min(calc(var(--lft) + 1rem + var(--col) + 2 * var(--gap)), calc(var(--vw) - var(--sb-w))); } /* --sbl: the sidebar follows the text at a fixed gap instead of sticking to the window edge (Jakob, 2026-12-11) */
   .layout-nav { grid-template-columns: var(--lft) var(--col) minmax(0, 1fr); }
-  .tb-scroll { position: fixed; top: var(--tb-h); left: 0; bottom: 0; right: calc(100vw - var(--sbl) + var(--gap) * 0.5); overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
+  .tb-scroll { position: fixed; top: var(--tb-h); left: 0; bottom: 0; right: calc(var(--vw) - var(--sbl) + var(--gap) * 0.5); overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
   .cs-side { position: fixed; top: var(--tb-h); left: var(--sbl); bottom: 0; width: var(--sb-w); box-sizing: border-box; overflow-y: auto; padding: 1.6rem 1rem 1.5rem 0.9rem; scrollbar-width: none; }
   .cs-side::-webkit-scrollbar { display: none; }
+  .pg-prog { right: calc(var(--vw) - var(--sbl) + var(--gap) * 0.5); } /* the reading line spans only the page box up to its scrollbar, not the sidebar (Jakob, 2026-12-11) */
 }
 /* narrow: name and site links stay on top, the case list is a closed bar that glides open */
 @media (max-width: 60rem) {
   .layout-nav { grid-template-columns: minmax(0, 1fr); }
   .layout-nav > * { grid-column: 1; }
   .cs-side { padding: 1rem 1rem 0; }
-  .cs-who, .cs-site { margin-left: 0; }
+  .cs-top { margin-left: 0; }
   .cs-toggle { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 0.8rem; font: inherit; color: var(--fg); background: var(--hover); border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.6rem 0.9rem; cursor: pointer; text-align: left; }
   .cs-toggle .cs-chev { transition: transform 0.25s ease; color: var(--muted); }
   .cs-side.is-open .cs-toggle .cs-chev { transform: rotate(180deg); }
@@ -160,6 +173,20 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
 .id-tl p { margin: 0 0 0.6rem; color: var(--muted); }
 .id-members a { color: var(--muted); text-decoration: none; font-family: var(--f-names); font-size: 0.9rem; } .id-members a:hover { color: var(--accent); }
 .id-zip { margin: 0.8rem 0 0 !important; }
+/* Marks and legend as on the homepage: dot = any agent, square = Claude Code, star = Claude Code Desktop, gold = Jakob's favorite (Jakob, 2026-12-11). */
+.fav { display: inline-block; width: 0.4125rem; height: 0.4125rem; vertical-align: middle; position: relative; top: -0.055em; background: var(--accent); }
+.fav-dot { border-radius: 50%; }
+.fav-square { border-radius: 0.07rem; }
+.fav-diamond { width: 0.75rem; height: 0.75rem; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+.fav-off { background: color-mix(in srgb, var(--muted) 60%, transparent); }
+.id-sk b .fav { margin: 0 0.45rem 0 0; }
+.id-sk b .fav-dot, .id-sk b .fav-square { margin: 0 calc(0.45rem + 0.16875rem) 0 0.16875rem; }
+.fav-legend { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.6rem; row-gap: 0.3rem; margin: -1.2rem 0 1.6rem; padding: 0.55rem 0.9rem; border: 1px solid var(--border); border-radius: 0.6rem; background: color-mix(in srgb, var(--surface) 60%, transparent); font-size: 0.77rem; line-height: 1.4; color: color-mix(in srgb, var(--muted) 75%, transparent); }
+.fav-legend > span { display: flex; align-items: center; }
+.fav-legend .fav { margin: 0 0.35rem 0 0; flex: none; top: 0; }
+.fav-legend .fav-dot, .fav-legend .fav-square { margin: 0 0.35rem 0 0.16875rem; }
+.fav-legend .fav-dot + .fav, .fav-legend .fav-square + .fav { margin-left: 0; }
+.fav-legend .fav-square + .fav-diamond { margin-left: -0.16875rem; margin-right: 0.51875rem; }
 .pj-go { display: inline-block; white-space: nowrap; border: 1px solid var(--border-strong); color: var(--muted); border-radius: 999px; padding: 0.3rem 0.9rem; font-size: 0.85rem; text-decoration: none; transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
 .pj-go:hover, .pj-go:focus-visible { color: var(--accent); border-color: var(--accent); background: rgba(218, 174, 70, 0.1); }
 .pj-list { list-style: none; margin: 0; padding: 0; }
@@ -171,6 +198,8 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
 .pj-list p { margin: 0 0 0.5rem; color: var(--muted); }
 .pj-link, .pj-soon { font-family: var(--f-names); font-size: 0.8rem; color: var(--muted); overflow-wrap: anywhere; }
 .pj-soon { border: 1px solid var(--border); border-radius: 0.3rem; padding: 0 0.4rem; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; }
+.pj-list h2 .pj-soon { display: inline-block; margin-left: 0.6rem; vertical-align: 0.3em; font-weight: 400; line-height: 1.5; } /* the chip sits right of the title, so the row needs one line fewer (Jakob, 2026-12-11) */
+.pj-list p:last-child { margin-bottom: 0; }
 .layout-nav > main { padding: 2.6rem 0.5rem 2rem; } /* 0.5rem keeps the one-line-wrap check green on all skill pages at 650 and 1280 px */
   </style>
 <!--cb:head:start-->
@@ -329,11 +358,11 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
 <!--cb:head:end-->
 </head>
 <body>
-  <aside class="cs-side" aria-label="Projects"><div class="cs-who"><a class="tb-home" href="/" title="jakobchristensen.com"><img src="/icon-192.png" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a><button class="tb-ic" type="button" data-act="mail" aria-label="Copy email address jak.christensen@gmail.com" data-tb-tip="jak.christensen@gmail.com"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5"/></svg></button></div><nav class="cs-site" aria-label="Site"><a href="/skills/">Skills</a><a href="/case-files/">Cases</a><a href="/projects/" class="is-on">Projects</a></nav></aside>
+  <aside class="cs-side" aria-label="Projects"><div class="cs-top"><div class="cs-who"><a class="tb-home" href="/" title="jakobchristensen.com"><img src="data:image/webp;base64,UklGRtwEAABXRUJQVlA4INAEAACQGgCdASpAAEAAPjEYiUOiIaETBTggAwS2AGKF+R5Xxn8eebK3j8CcviWLp0/E/a97s/8B7APtV9wD9IP7X1GvMB+zf7d+8V6FvQA/p/+F6wz0D/Ki/aD4Jf2q/Z/2hbm1ykvs5k0nvWcT/uesAeSz9V/2HcZ8VBxrReL+78tHzv/zP7v8A/8s/of/A7Bn7M+xH+yiuv4Q+2s/aAEcok3aKui893vHV9hSooyzUjtXfiEGmPArQ+db6LzynLVmhHoJig2jKTOeAz1OVhc6tJlMg5OuRpR0aebebWyAAAD+//40Fk0VLbjXO4HyfrUjD7dq/WrYIv5Nohxxhl1QSj9P/6+65XebfqnaTccLXPhOznVQe5M1u2RU1TCyc5eENWY4laKBcrwwDgfQxQmgkwJuvD7x1vlAsqwZge9o7Bu6GzGOm948sZSa41gF+lDHB8dbUAuURcBJHU7RUK8qmgB0VCaWOvc4PKM8loXPMRqM9C7JHSMM9+stemvlBfkQewkE8hnItzaPQUxEJp+7/hP738iv/6TMcJRoG8Ox7kQ3o/PT4ECbXA7nnm0WO1dl+3bEFf3ga/yO5fbkbAX36PP/5i6UoEV3GIxg46b/PK5jzKTiW/T/k39UEXBRPnYGJDpSlhJyUPSiRoE25TW2nBpswbG93czYgwW/4uIG8tPxmymJ9J1wgFyzJoxdjr/qLVMPe3trupD4YA178FZSH3CEya44Zk06tbZUcpoEYfkzm181AmXwM+8EGomUoXqLstDj7YzV3Tdsm54TTeXK/DyJ9nG18cv4NPfwamRh7lSioomHtBtkaUY0x7jLEeBneb7JASc59U/5G2INYbe/Zx44EPFK1rnf5aZct/HQzAggX2yRjnXWVkd27HjNlibu1iOROHowD0npwTkIBt5cH8wgSDPvaBWCuxPLKxK37HmAIzgyH8P+QkBhmdPFD1UwuoLUeUUM8WGOn+hiA1lcW8ZcGCR4CrKGM/DOPolR6w5xMjQmqsBlC959HiKb8w05V0t6QbErlJeDFCzD5+w5atz3mxW9O/SZtmbFAOjnFgzJnfwiG9bv//vWN6q6zQRjw077FH7Ql910mNpZ+NzrFLepKLdt0o0myswAuJYCajAuGMovKBdN3vrk3vG745uOGjlj1CpCZCF2pMToB6qHShzPTB4ab50sjWt+LGzfxVMCw2KOIEv2teOCgv3M6LF3EfjZ3+uyZNWQWJeW0eT4UI344FtNXpBWzlSv2yP/6mLf9pbFNWjlDyHQXQ8dt1WvO34dc30KrMdL4dfwdtkWv3V9YdpwMWmz/a5iLknEQzG+IsoSQDvkTk/1P4+QaOfStuvyPn0f7aLxCHAU6ATUVLkdLGi0/C6Lkmm7sG0JmNgVdTWvf9o5UVQi9azDjLBKOpmJ9cn1uUvU5ueid2MUhb05F2j5DEjt9P8Z/YYioVMu5oRzAO8rqX9Tz5OXb5H4m9rzZ1/DvGPmQAKTnHzTV/PS3wjfUOPEVOZpF2IvOnTQa8aIgf1qivOMJ1Pu8co5Rx+iHHS6my5CqbptA4L3pIhi8L5tjD1TnHIjxxa1y/eSpFjyEd+eMfhkXhISdWSycknE4xSDfRTR74Vxj/i1hx17LP6+xur6T7rlLG3hHJgAAA==" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a><button class="tb-ic" type="button" data-act="mail" aria-label="Copy email address jak.christensen@gmail.com" data-tb-tip="jak.christensen@gmail.com"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5"/></svg></button></div><nav class="cs-site" aria-label="Site"><a href="/skills/">Skills</a><a href="/case-files/">Cases</a><a href="/projects/" class="is-on">Projects</a></nav></div></aside>
   <div class="tb-scroll"><div class="shell"><div class="layout-nav">
   <main class="page-card">
     <header class="sn-head"><h1>Projects</h1><p>Things I make.</p></header>
-    <ul class="pj-list"><li id="p-little-lights-an-alpine-retreat"><h2>Little Lights: An Alpine Retreat</h2><p>Lost lanterns against the mountain dark.</p><span class="pj-soon">Coming soon</span></li><li id="p-tinkerlodge"><h2>TinkerLodge</h2><p>Where the tinkering happens.</p><span class="pj-soon">Coming soon</span></li><li id="p-niagara-workshop"><h2><a href="/niagara-workshop/">Niagara Workshop</a></h2><p>Learn Unreal Engine's Niagara by playing with every module in your browser. Made for Realtime Art &amp; Visual Effects students at the Salzburg University of Applied Sciences (FH Salzburg).</p><span class="pj-link">jakobchristensen.com/niagara-workshop</span></li><li id="p-choir-critique-orchestrator"><h2><a href="https://choirtool.com">Choir  ·  Critique Orchestrator</a></h2><p>A tool for getting feedback on a concept from many sides, using an AI like Claude or ChatGPT. It writes the prompts, and a simulated persona plays each side, so the feedback is varied and detailed.</p><span class="pj-link">choirtool.com</span></li><li id="p-students-on-the-loose"><h2><a href="/students-on-the-loose/">Students on the Loose</a></h2><p>Small pixel students walk across the page and react to the objects you place there. You create the objects with two built-in programs: Inca for 3D and Pict for 2D drawing.</p><span class="pj-link">jakobchristensen.com/students-on-the-loose</span></li><li id="p-student-handbook"><h2><a href="https://studentbenefits.page">Student Handbook</a></h2><p>A guide for animation students at the Salzburg University of Applied Sciences (FH Salzburg) in Austria: equipment, software, student events, film festivals, jobs and discounts.</p><span class="pj-link">studentbenefits.page</span></li></ul>
+    <ul class="pj-list"><li id="p-little-lights-an-alpine-retreat"><h2>Little Lights: An Alpine Retreat <span class="pj-soon">Coming soon</span></h2><p>Lost lanterns against the mountain dark.</p></li><li id="p-tinkerlodge"><h2>TinkerLodge <span class="pj-soon">Coming soon</span></h2><p>Where the tinkering happens.</p></li><li id="p-niagara-workshop"><h2><a href="/niagara-workshop/">Niagara Workshop</a></h2><p>Learn Unreal Engine's Niagara by playing with every module in your browser. Made for Realtime Art &amp; Visual Effects students at the Salzburg University of Applied Sciences (FH Salzburg).</p><span class="pj-link">jakobchristensen.com/niagara-workshop</span></li><li id="p-choir-critique-orchestrator"><h2><a href="https://choirtool.com">Choir  ·  Critique Orchestrator</a></h2><p>A tool for getting feedback on a concept from many sides, using an AI like Claude or ChatGPT. It writes the prompts, and a simulated persona plays each side, so the feedback is varied and detailed.</p><span class="pj-link">choirtool.com</span></li><li id="p-students-on-the-loose"><h2><a href="/students-on-the-loose/">Students on the Loose</a></h2><p>Small pixel students walk across the page and react to the objects you place there. You create the objects with two built-in programs: Inca for 3D and Pict for 2D drawing.</p><span class="pj-link">jakobchristensen.com/students-on-the-loose</span></li><li id="p-student-handbook"><h2><a href="https://studentbenefits.page">Student Handbook</a></h2><p>A guide for animation students at the Salzburg University of Applied Sciences (FH Salzburg) in Austria: equipment, software, student events, film festivals, jobs and discounts.</p><span class="pj-link">studentbenefits.page</span></li></ul>
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">
         <section class="side-sec" aria-labelledby="sh-kits">

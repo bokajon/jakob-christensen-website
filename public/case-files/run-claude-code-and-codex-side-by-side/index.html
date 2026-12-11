@@ -61,8 +61,12 @@
     .meta-body p:first-child { margin-top:0; }
     .meta-body p:not(.meta-link) + .meta-link { margin-top:.75rem; }
     .meta-body .meta-link { margin-top:.2rem; }
-    .meta-body p a { color:inherit; text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:.2em; transition:color .15s ease; }
+    .meta-body p a { color:var(--accent); text-decoration:none; transition:color .15s ease; }
     .meta-body p a:hover, .meta-body p a:focus-visible { color:var(--fg); }
+    /* the chapter a meta link jumped to lights up once, so the reader sees where they landed (Jakob, 2026-12-11) */
+    @keyframes ch-flash { 0%, 35% { background:color-mix(in srgb, var(--accent) 22%, transparent); } 100% { background:transparent; } }
+    details > summary.ch-flash { animation:ch-flash 1.6s ease-out; border-radius:4px; }
+    @media (prefers-reduced-motion: reduce) { details > summary.ch-flash { animation:none; background:color-mix(in srgb, var(--accent) 22%, transparent); } }
     /* the way back after a jump is .jump-back in tools/case-details.css (Jakob, 2026-12-11: a quiet arrow, no pill) *//*meta-end*/
     .crumb a, .crumb a.cases { color:var(--muted); } .crumb a:hover, .crumb a:focus-visible { color:var(--accent); }
     .casenav { margin-left:.9rem; font-family:var(--mono); font-size: .875rem; } .casenav a, .casenav span { margin-right:.55rem; } .casenav a { color:var(--muted); } .casenav a:hover, .casenav a:focus-visible { color:var(--accent); } .casenav span { color:var(--fg); } .casenav .casename { font-family:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .875rem; font-style:italic; color:var(--soft); margin-left:-.1rem; }
@@ -107,7 +111,7 @@
     .fix p { margin: 0 0 .4rem; font-size: .875rem; color: var(--soft); }
     .fix .ask { color: var(--fg); font-weight: 600; font-size: 1rem; }
     .fix .skill { color: var(--muted); font-size: .875rem; margin: .5rem 0 0; }
-    .chart{position:relative;margin:.8rem 0 .3rem;padding:1.4rem 0 0 0;border-bottom:1px solid var(--border)}.chart .bars{display:flex;align-items:flex-end;gap:2px;height:9rem;border-left:1px solid var(--border)}.chart .bars i{flex:1;background:var(--muted);opacity:.75;border-radius:2px 2px 0 0;min-width:2px}.chart .bars i.mark{background:var(--learn);opacity:1}.chart .ymax{position:absolute;top:.2rem;left:.3rem;font-size: .75rem;color:var(--muted)}.chart .vline{position:absolute;top:1.4rem;bottom:0;border-left:1px dashed var(--learn);opacity:.6}.chart .vlab{position:absolute;top:0;transform:translateX(.4rem);font-size: .75rem;color:var(--learn);white-space:nowrap}.xax{display:flex;justify-content:space-between;font-size: .75rem;color:var(--muted);margin:.3rem 0 0}@media(max-width:34rem){.chart .vlab{transform:translateX(-100%);margin-left:-.4rem}}
+    .chart{position:relative;margin:.8rem 0 .3rem;padding:1.4rem 0 0 0;border-bottom:1px solid var(--border)}.chart .bars{display:flex;align-items:flex-end;gap:2px;height:9rem;border-left:1px solid var(--border)}.chart .bars i{flex:1;background:var(--muted);opacity:.75;border-radius:2px 2px 0 0;min-width:2px}.chart .ymax{position:absolute;top:.2rem;left:.3rem;font-size: .75rem;color:var(--muted)}.chart .vline{position:absolute;top:1.4rem;bottom:0;border-left:1px dashed var(--learn);opacity:.6}.chart .vlab{position:absolute;top:0;transform:translateX(.4rem);font-size: .75rem;color:var(--learn);white-space:nowrap}.xax{display:flex;justify-content:space-between;font-size: .75rem;color:var(--muted);margin:.3rem 0 0}@media(max-width:34rem){.chart .vlab{transform:translateX(-100%);margin-left:-.4rem}}
 
     /* Rule cards: number, the rule, and its reason beside it (below it on narrow screens) */
     .rules { list-style: none; margin: 0; padding: 0; counter-reset: r; }
@@ -226,11 +230,13 @@ main details:not(.terms) tr:last-child td { border-bottom: 0; }
 .layout-nav > * { min-width: 0; grid-column: 2; }
 .layout-nav > main, .layout-nav > footer { max-width: none; margin-left: 0; margin-right: 0; }
 .layout-nav > footer { text-align: center; padding-left: 0; padding-right: 0; font-size: 0.875rem; }
-footer a { text-decoration: none; } /* never underlined, gold on hover marks a link (Jakob, 2026-12-11) */
+footer a { text-decoration: none; color: inherit; transition: color 0.15s ease; } /* grey like the footer text, never underlined, gold only on hover (Jakob, 2026-12-11) */
+footer a:hover, footer a:focus-visible { color: var(--accent); }
+.mail-copy, .mail-copy:hover, .mail-copy:focus-visible { text-decoration: none; } .mail-copy { color: inherit; cursor: pointer; transition: color 0.15s ease; } .mail-copy:hover, .mail-copy:focus-visible { color: var(--accent); } /* in the page CSS, not only in mail-copy.js: the name was gold until the script loaded and then faded to grey, which looked like a hover on every page load. Never underlined (Jakob, 2026-12-11) */
 :root { --border-strong: #423e3b; --f-names: ui-monospace, "Cascadia Mono", Consolas, monospace; --f-body: system-ui, -apple-system, "Segoe UI", sans-serif; }
 @media (max-width: 60rem) { .layout-nav { grid-template-columns: minmax(0, 1fr); } .layout-nav > * { grid-column: 1; } .layout-nav > main, .layout-nav > footer { padding-left: 0; padding-right: 0; } }
 @media (max-width: 30rem) { .shell { padding-inline: 0.75rem; } }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; zoom: 0.9; } /* whole site 10% smaller, text and icons alike (Jakob, 2026-12-11) */
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
  /* case navigation (tools/case_nav.mjs) */
 :root { --tb-h: 3px; --sb-w: 18rem; }
@@ -248,18 +254,22 @@ body > .view-toggle { display: none !important; }
 .tb-ic::after { content: attr(data-tb-tip); position: absolute; top: calc(100% + 0.4rem); right: 0; white-space: nowrap; font-size: 0.75rem; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 0.4rem; padding: 0.2rem 0.5rem; opacity: 0; pointer-events: none; transition: opacity 0.15s ease; z-index: 5; }
 .tb-ic:hover::after, .tb-ic:focus-visible::after, .tb-ic.is-tip::after { opacity: 1; }
 .tb-ic.is-tip { color: var(--accent); }
-.cs-who .tb-ic svg { transform: translateY(1.5px); } /* envelope bottom sits on the name's baseline, centred it looked too high (Jakob, 2026-12-11) */
+.cs-who .tb-ic svg { transform: translateY(0.75px); opacity: 0.55; transition: opacity 0.15s ease; } /* half way between centred (looked too high) and on the baseline (looked too low), Jakob 2026-12-11. Dimmed so it reads quieter, full on hover (Jakob, 2026-12-11) */
+.cs-who .tb-ic:hover svg, .cs-who .tb-ic:focus-visible svg, .cs-who .tb-ic.is-tip svg { opacity: 1; }
 .cs-side { font-size: 1rem; line-height: 1.35; }
 .cs-side a { color: var(--muted); text-decoration: none; transition: color 0.15s ease; }
 .cs-side a:hover, .cs-side a:focus-visible { color: var(--fg); }
 .cs-side a[aria-current="page"], .cs-side a.is-on { color: var(--accent); }
-.cs-who { display: flex; align-items: center; gap: 0.35rem; margin: 0 0 0.6rem 0.6rem; }
+/* logo + name and the three site links are exactly the same width (Jakob, 2026-12-11): the wrapper is as wide as the wider of the two, the links spread over it, the mail icon hangs outside so it does not count */
+.cs-top { display: grid; width: max-content; margin: 0 0 1.5rem 0.6rem; }
+.cs-who { display: flex; align-items: center; margin: 0 0 0.6rem; position: relative; }
+.cs-who .tb-ic { position: absolute; left: calc(100% + 0.35rem); top: 50%; transform: translateY(-50%); }
 .cs-who .tb-home { display: flex; align-items: center; gap: 0.5rem; color: var(--fg); font-weight: 600; font-size: 1.05rem; letter-spacing: 0.01em; white-space: nowrap; }
 .cs-who .tb-home img { width: 1.6rem; height: 1.6rem; border-radius: 0.35rem; display: block; filter: grayscale(1); transition: filter 0.15s ease; }
 .cs-who .tb-home:hover img, .cs-who .tb-home:focus-visible img { filter: none; } /* hover shows the original logo colours (Jakob, 2026-12-11) */
 .cs-who .tb-home:hover .tb-name { color: var(--accent); }
 .cs-who .tb-name { transition: color 0.15s ease; }
-.cs-site { display: flex; gap: 1.1rem; margin: 0 0 1.5rem 0.6rem; }
+.cs-site { display: flex; justify-content: space-between; gap: 1.1rem; margin: 0; }
 .cs-site a { padding: 0.1rem 0; }
 .cs-side ol { list-style: none; margin: 0; padding: 0 0 0 1.9rem; }
 .cs-side li a { position: relative; display: block; padding: 0.32rem 0 0.32rem 0.75rem; border-left: 2px solid var(--border); }
@@ -278,18 +288,20 @@ body > .view-toggle { display: none !important; }
 @media not all and (max-width: 60rem) {
   html, body { height: 100%; overflow: hidden; }
   /* the text column sits in the middle of the browser window (Jakob, 2026-12-11), the sidebar follows the text at a fixed gap, the scrollbar sits next to the sidebar. Where the window is too narrow to centre the text, it moves left just enough to keep clear of the scrollbar. */
-  :root { --gap: 1.5rem; --col: min(57rem, calc(100vw - var(--sb-w) - var(--gap) - 4rem)); --lft: max(0px, calc(min(calc((100vw - var(--col)) / 2), calc(100vw - var(--sb-w) - var(--gap) - var(--col) - 2rem)) - 1rem)); --sbl: min(calc(var(--lft) + 1rem + var(--col) + 2 * var(--gap)), calc(100vw - var(--sb-w))); } /* --sbl: the sidebar follows the text at a fixed gap instead of sticking to the window edge (Jakob, 2026-12-11) */
+  /* --vw: the window width in page pixels. html has zoom 0.9, and 100vw inside it stays the unzoomed width, so without the division the page box ran 10% too wide and its scrollbar sat on top of the sidebar links (Jakob, 2026-12-11). */
+  :root { --vw: calc(100vw / 0.9); --gap: 1.5rem; --col: min(57rem, calc(var(--vw) - var(--sb-w) - var(--gap) - 4rem)); --lft: max(0px, calc(min(calc((var(--vw) - var(--col)) / 2), calc(var(--vw) - var(--sb-w) - var(--gap) - var(--col) - 2rem)) - 1rem)); --sbl: min(calc(var(--lft) + 1rem + var(--col) + 2 * var(--gap)), calc(var(--vw) - var(--sb-w))); } /* --sbl: the sidebar follows the text at a fixed gap instead of sticking to the window edge (Jakob, 2026-12-11) */
   .layout-nav { grid-template-columns: var(--lft) var(--col) minmax(0, 1fr); }
-  .tb-scroll { position: fixed; top: var(--tb-h); left: 0; bottom: 0; right: calc(100vw - var(--sbl) + var(--gap) * 0.5); overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
+  .tb-scroll { position: fixed; top: var(--tb-h); left: 0; bottom: 0; right: calc(var(--vw) - var(--sbl) + var(--gap) * 0.5); overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
   .cs-side { position: fixed; top: var(--tb-h); left: var(--sbl); bottom: 0; width: var(--sb-w); box-sizing: border-box; overflow-y: auto; padding: 1.6rem 1rem 1.5rem 0.9rem; scrollbar-width: none; }
   .cs-side::-webkit-scrollbar { display: none; }
+  .pg-prog { right: calc(var(--vw) - var(--sbl) + var(--gap) * 0.5); } /* the reading line spans only the page box up to its scrollbar, not the sidebar (Jakob, 2026-12-11) */
 }
 /* narrow: name and site links stay on top, the case list is a closed bar that glides open */
 @media (max-width: 60rem) {
   .layout-nav { grid-template-columns: minmax(0, 1fr); }
   .layout-nav > * { grid-column: 1; }
   .cs-side { padding: 1rem 1rem 0; }
-  .cs-who, .cs-site { margin-left: 0; }
+  .cs-top { margin-left: 0; }
   .cs-toggle { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 0.8rem; font: inherit; color: var(--fg); background: var(--hover); border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.6rem 0.9rem; cursor: pointer; text-align: left; }
   .cs-toggle .cs-chev { transition: transform 0.25s ease; color: var(--muted); }
   .cs-side.is-open .cs-toggle .cs-chev { transform: rotate(180deg); }
@@ -299,23 +311,6 @@ body > .view-toggle { display: none !important; }
   .layout-nav > main { padding-top: 0.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .cs-side *, .tb-scroll { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
- /* next card at the end of a page (nextCardHtml) */
-.nextcase { margin: 3rem 0 0; }
-.nc-card { position: relative; display: block; padding: 1.1rem 3rem 1.15rem 1.2rem; border: 1px solid var(--border); border-radius: 0.6rem; background: var(--surface); color: var(--fg); text-decoration: none; transition: border-color 0.15s ease; }
-.nc-card:hover, .nc-card:focus-visible { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
-.nc-kick { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.nc-kick .nc-no { margin-left: 0.35rem; }
-.nc-no { font-family: var(--mono); color: var(--accent); letter-spacing: 0; }
-.nc-row .nc-no { margin: 0 0.35rem 0 0.25rem; }
-.nc-title { display: block; margin-top: 0.35rem; font-size: 1.15rem; font-weight: 700; color: var(--fg); }
-.nc-sub { display: block; margin-top: 0.2rem; color: var(--muted); font-size: 0.875rem; }
-.nc-arrow { position: absolute; right: 1.2rem; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 1.3rem; transition: transform 0.15s ease; }
-.nc-card:hover .nc-arrow, .nc-card:focus-visible .nc-arrow { transform: translate(0.2rem, -50%); }
-.nc-row { display: flex; justify-content: space-between; gap: 1rem; margin: 0.9rem 0 0; font-size: 0.875rem; }
-.nc-row a { color: var(--muted); text-decoration: none; }
-.nc-row a:hover, .nc-row a:focus-visible { color: var(--accent); }
-@media (prefers-reduced-motion: reduce) { .nc-card, .nc-arrow { transition: none; } }
-
   </style>
 <!--site-nav-css:end-->
 <!--cb:head:start-->
@@ -475,12 +470,12 @@ body > .view-toggle { display: none !important; }
 </head>
 <body>
   <!--site-nav:start--><div class="pg-prog" aria-hidden="true"><span></span></div>
-  <aside class="cs-side" aria-label="Case Files and site"><div class="cs-who"><a class="tb-home" href="/" title="jakobchristensen.com"><img src="/icon-192.png" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a><button class="tb-ic" type="button" data-act="mail" aria-label="Copy email address jak.christensen@gmail.com" data-tb-tip="jak.christensen@gmail.com"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5"/></svg></button></div><nav class="cs-site" aria-label="Site"><a href="/skills/">Skills</a><a href="/case-files/" class="is-on">Cases</a><a href="/projects/">Projects</a></nav><button class="cs-toggle" type="button" aria-expanded="false" aria-label="All cases" title="All cases"><span><span class="cs-no">008</span>&nbsp; Run three agents together</span><span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body"><ol><li><a href="/case-files/" title="Introduction"><span class="cs-lab">Introduction</span><span class="cs-no">000</span></a></li><li><a href="/case-files/a-study-in-tokens/" title="Case #001"><span class="cs-lab">Cut token&nbsp;usage</span><span class="cs-no">001</span></a></li><li><a href="/case-files/rules-for-faster-sessions/" title="Case #002"><span class="cs-lab">Speed up slow&nbsp;sessions</span><span class="cs-no">002</span></a></li><li><a href="/case-files/finish-sessions-cleanly/" title="Case #003"><span class="cs-lab">End sessions without losing&nbsp;work</span><span class="cs-no">003</span></a></li><li><a href="/case-files/keep-many-sessions-stable/" title="Case #004"><span class="cs-lab">Run parallel sessions&nbsp;safely</span><span class="cs-no">004</span></a></li><li><a href="/case-files/the-adventure-of-the-empty-context/" title="Case #005"><span class="cs-lab">Start fresh before context&nbsp;fills</span><span class="cs-no">005</span></a></li><li><a href="/case-files/choose-the-smaller-model-first/" title="Case #006"><span class="cs-lab">Pick the cheapest&nbsp;model</span><span class="cs-no">006</span></a></li><li><a href="/case-files/price-every-line-of-your-rules/" title="Case #007"><span class="cs-lab">Price each rule&nbsp;line</span><span class="cs-no">007</span></a></li><li><a href="/case-files/run-claude-code-and-codex-side-by-side/" aria-current="page" title="Case #008"><span class="cs-lab">Run three agents&nbsp;together</span><span class="cs-no">008</span></a></li><li><a href="/case-files/keep-an-agent-from-stopping-too-early/" title="Case #009"><span class="cs-lab">Keep the agent&nbsp;working</span><span class="cs-no">009</span></a></li><li><a href="/case-files/write-corrections-down-once/" title="Case #010"><span class="cs-lab">Write each correction down&nbsp;once</span><span class="cs-no">010</span></a></li></ol></div></aside>
+  <aside class="cs-side" aria-label="Case Files and site"><div class="cs-top"><div class="cs-who"><a class="tb-home" href="/" title="jakobchristensen.com"><img src="data:image/webp;base64,UklGRtwEAABXRUJQVlA4INAEAACQGgCdASpAAEAAPjEYiUOiIaETBTggAwS2AGKF+R5Xxn8eebK3j8CcviWLp0/E/a97s/8B7APtV9wD9IP7X1GvMB+zf7d+8V6FvQA/p/+F6wz0D/Ki/aD4Jf2q/Z/2hbm1ykvs5k0nvWcT/uesAeSz9V/2HcZ8VBxrReL+78tHzv/zP7v8A/8s/of/A7Bn7M+xH+yiuv4Q+2s/aAEcok3aKui893vHV9hSooyzUjtXfiEGmPArQ+db6LzynLVmhHoJig2jKTOeAz1OVhc6tJlMg5OuRpR0aebebWyAAAD+//40Fk0VLbjXO4HyfrUjD7dq/WrYIv5Nohxxhl1QSj9P/6+65XebfqnaTccLXPhOznVQe5M1u2RU1TCyc5eENWY4laKBcrwwDgfQxQmgkwJuvD7x1vlAsqwZge9o7Bu6GzGOm948sZSa41gF+lDHB8dbUAuURcBJHU7RUK8qmgB0VCaWOvc4PKM8loXPMRqM9C7JHSMM9+stemvlBfkQewkE8hnItzaPQUxEJp+7/hP738iv/6TMcJRoG8Ox7kQ3o/PT4ECbXA7nnm0WO1dl+3bEFf3ga/yO5fbkbAX36PP/5i6UoEV3GIxg46b/PK5jzKTiW/T/k39UEXBRPnYGJDpSlhJyUPSiRoE25TW2nBpswbG93czYgwW/4uIG8tPxmymJ9J1wgFyzJoxdjr/qLVMPe3trupD4YA178FZSH3CEya44Zk06tbZUcpoEYfkzm181AmXwM+8EGomUoXqLstDj7YzV3Tdsm54TTeXK/DyJ9nG18cv4NPfwamRh7lSioomHtBtkaUY0x7jLEeBneb7JASc59U/5G2INYbe/Zx44EPFK1rnf5aZct/HQzAggX2yRjnXWVkd27HjNlibu1iOROHowD0npwTkIBt5cH8wgSDPvaBWCuxPLKxK37HmAIzgyH8P+QkBhmdPFD1UwuoLUeUUM8WGOn+hiA1lcW8ZcGCR4CrKGM/DOPolR6w5xMjQmqsBlC959HiKb8w05V0t6QbErlJeDFCzD5+w5atz3mxW9O/SZtmbFAOjnFgzJnfwiG9bv//vWN6q6zQRjw077FH7Ql910mNpZ+NzrFLepKLdt0o0myswAuJYCajAuGMovKBdN3vrk3vG745uOGjlj1CpCZCF2pMToB6qHShzPTB4ab50sjWt+LGzfxVMCw2KOIEv2teOCgv3M6LF3EfjZ3+uyZNWQWJeW0eT4UI344FtNXpBWzlSv2yP/6mLf9pbFNWjlDyHQXQ8dt1WvO34dc30KrMdL4dfwdtkWv3V9YdpwMWmz/a5iLknEQzG+IsoSQDvkTk/1P4+QaOfStuvyPn0f7aLxCHAU6ATUVLkdLGi0/C6Lkmm7sG0JmNgVdTWvf9o5UVQi9azDjLBKOpmJ9cn1uUvU5ueid2MUhb05F2j5DEjt9P8Z/YYioVMu5oRzAO8rqX9Tz5OXb5H4m9rzZ1/DvGPmQAKTnHzTV/PS3wjfUOPEVOZpF2IvOnTQa8aIgf1qivOMJ1Pu8co5Rx+iHHS6my5CqbptA4L3pIhi8L5tjD1TnHIjxxa1y/eSpFjyEd+eMfhkXhISdWSycknE4xSDfRTR74Vxj/i1hx17LP6+xur6T7rlLG3hHJgAAA==" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a><button class="tb-ic" type="button" data-act="mail" aria-label="Copy email address jak.christensen@gmail.com" data-tb-tip="jak.christensen@gmail.com"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5"/></svg></button></div><nav class="cs-site" aria-label="Site"><a href="/skills/">Skills</a><a href="/case-files/" class="is-on">Cases</a><a href="/projects/">Projects</a></nav></div><button class="cs-toggle" type="button" aria-expanded="false" aria-label="All cases" title="All cases"><span><span class="cs-no">008</span>&nbsp; Run three agents together</span><span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body"><ol><li><a href="/case-files/" title="Introduction"><span class="cs-lab">Introduction</span><span class="cs-no">000</span></a></li><li><a href="/case-files/a-study-in-tokens/" title="Case #001"><span class="cs-lab">Cut token&nbsp;usage</span><span class="cs-no">001</span></a></li><li><a href="/case-files/rules-for-faster-sessions/" title="Case #002"><span class="cs-lab">Speed up slow&nbsp;sessions</span><span class="cs-no">002</span></a></li><li><a href="/case-files/finish-sessions-cleanly/" title="Case #003"><span class="cs-lab">End sessions without losing&nbsp;work</span><span class="cs-no">003</span></a></li><li><a href="/case-files/keep-many-sessions-stable/" title="Case #004"><span class="cs-lab">Run parallel sessions&nbsp;safely</span><span class="cs-no">004</span></a></li><li><a href="/case-files/the-adventure-of-the-empty-context/" title="Case #005"><span class="cs-lab">Start fresh before context&nbsp;fills</span><span class="cs-no">005</span></a></li><li><a href="/case-files/choose-the-smaller-model-first/" title="Case #006"><span class="cs-lab">Pick the cheapest&nbsp;model</span><span class="cs-no">006</span></a></li><li><a href="/case-files/price-every-line-of-your-rules/" title="Case #007"><span class="cs-lab">Price each rule&nbsp;line</span><span class="cs-no">007</span></a></li><li><a href="/case-files/run-claude-code-and-codex-side-by-side/" aria-current="page" title="Case #008"><span class="cs-lab">Run three agents&nbsp;together</span><span class="cs-no">008</span></a></li><li><a href="/case-files/keep-an-agent-from-stopping-too-early/" title="Case #009"><span class="cs-lab">Keep the agent&nbsp;working</span><span class="cs-no">009</span></a></li><li><a href="/case-files/write-corrections-down-once/" title="Case #010"><span class="cs-lab">Write each correction down&nbsp;once</span><span class="cs-no">010</span></a></li></ol></div></aside>
   <div class="tb-scroll"><div class="shell"><div class="layout-nav">
   <!--site-nav:end-->
   <main class="page-card">
     <h1>Run three agents with one in charge</h1>
-    <div class="meta-row"><span class="meta-by"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · <time datetime="2026-12-09">2026-12-09</time></span><span class="meta-dot" aria-hidden="true">·</span><button class="meta-more" type="button" aria-expanded="false" aria-controls="meta-body"><span>How this was measured</span></button></div>
+    <div class="meta-row"><span class="meta-by"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · <time datetime="2026-12-11">2026-12-11</time></span><span class="meta-dot" aria-hidden="true">·</span><button class="meta-more" type="button" aria-expanded="false" aria-controls="meta-body"><span>How this was measured</span></button></div>
     <div class="meta-body" id="meta-body" hidden><p><span class="term" data-term="my-setup">One person, Windows 10</span></p><p>Measured 6 November to 9 December 2026 in the files of Claude Code, Codex and Antigravity, with their documentation read on 9 December and one marker test of AGENTS.md on 11 December</p><p class="meta-link"><a href="#ch-claims" data-ch>Claims checked</a></p><p class="meta-link"><a href="#ch-measured" data-ch>How the numbers were measured</a></p><p class="meta-link"><a href="#ch-sources" data-ch>Sources</a></p></div>
     <p class="tldr">Several coding <span class="term" data-term="agent">agents</span> on one machine get in each other's way, and the numbers you read from their files mislead you about who did what. In my setup Claude Code, Codex (OpenAI's coding agent, not the ChatGPT chat app) and Antigravity (Google's coding agent, which runs Gemini models) work side by side: Claude Code leads, and Codex and Antigravity mostly run headless, which means a command starts them and nobody types into them. From 6 November to 3 December I started 177 Codex sessions myself and Claude started 59 headless ones. From 4 to 9 December it was 5 sessions by me against 211 headless runs, 192 of them on 8 December, one day after I built launchers (small scripts through which one agent starts another), so I do not yet know whether that stays normal. If you add a second or third agent, count the way this page does. These 3 rules for your agents and 4 habits for you are what I would set up first.</p>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/cheap-agents/">/cheap-agents</a></p>
@@ -535,7 +530,7 @@ body > .view-toggle { display: none !important; }
           <h3 class="t">Give every headless run a budget, a lock, a time limit and its own output folder</h3>
           <p class="r">The launcher that one agent uses to start another must cap the number of runs, allow only one painting or editing run at a time, stop a run after a set time and send its output to a folder that no other run writes to.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>None of my four launchers has all four limits. The one for skill images allows at most 7 runs per image and one painting session at a time but sets no time limit, and the one for art sets stops a run after 900 seconds and never overwrites a picture but has no budget or lock. The two for code runs have no time limit, budget or lock, and the Antigravity one sets its print timeout to 0 seconds, which means none.</p><p>The volume is why it matters: on 8 December alone Claude started 192 headless Codex runs, and on 1 December Antigravity started 58 conversations in one burst and hit a quota error in 10 of its 71 log files.</p><p>Headless runs also draw from your plan. The official Codex plugin for Claude Code hands a task to Codex with <code>/codex:rescue</code>, so you need no launcher for that route, and it says its usage counts toward Codex limits. I did not test it. Anthropic's help page says that <code>claude -p</code> draws from subscription limits, and Antigravity's plans page says nothing about it.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>None of my four launchers has all four limits. The one for skill images allows at most 7 runs per image and one painting session at a time but sets no time limit, and the one for art stops a run after 900 seconds and never overwrites a picture but has no budget or lock. The two for code runs have no time limit, budget or lock, and the Antigravity one sets its print timeout to 0 seconds, which means none.</p><p>The volume is why it matters: on 8 December alone Claude started 192 headless Codex runs, and on 1 December Antigravity started 58 conversations in one burst and hit a quota error in 10 of its 71 log files.</p><p>Headless runs also draw from your plan. The official Codex plugin for Claude Code hands a task to Codex with <code>/codex:rescue</code>, so you need no launcher for that route, and it says its usage counts toward Codex limits. I did not test it. Anthropic's help page says that <code>claude -p</code> draws from subscription limits, and Antigravity's plans page says nothing about it.</p></div></div>
       </li>
     </ol>
 
@@ -551,7 +546,7 @@ body > .view-toggle { display: none !important; }
           <h3 class="t">Give each agent its own job and note who made what</h3>
           <p class="r">Decide which jobs go to which agent and write it down. When results differ in style between the agents, note which agent made each one, because git will not tell you.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>In Codex a turn with an image uses the allowance about 3-5 times faster, so it pays to keep that work in one place. Because the styles differ, I name each texture style after the agent that painted it.</p><p>Git cannot tell the makers apart. A rule that every agent names itself in its commit message left not one co-author line from Codex or Antigravity in 2,785 commits, so I dropped it.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>In Codex a turn with an image uses the allowance about 3-5 times faster than a turn without one, so it pays to keep that work in one place. Because the styles differ, I name each texture style after the agent that painted it.</p><p>Git cannot tell the makers apart. A rule that every agent names itself in its commit message left not one co-author line from Codex or Antigravity in 2,785 commits, so I dropped it.</p></div></div>
       </li>
       <li id="habit-2">
         <div class="what">
@@ -587,7 +582,7 @@ body > .view-toggle { display: none !important; }
         <tr><td>"Gemini CLI is Google's coding agent."</td><td>Out of date for private users. Google stopped serving them with Gemini CLI on 2026-06-18, and its successor is the Antigravity command line tool <code>agy</code> (Google's announcement of 2026-05-19).</td></tr>
         <tr><td>"Antigravity reads AGENTS.md."</td><td>Yes. Its documentation says so, with up to 24,000 bytes per file and a 20,000-token budget for all active rules together, also GEMINI.md. I tested it on 11 December 2026 with <code>agy</code> 1.5.27: in an empty folder, <code>agy -p</code> was asked for the capital of France, and with an AGENTS.md saying to begin every answer with KIWI-7 the answer began with KIWI-7, while the same line in a CLAUDE.md changed nothing. One run each, so it shows that the file is read and not how reliably. Codex 0.174.0 (alpha) did the same in the same test.</td></tr>
         <tr><td>"Headless runs started by another agent are free."</td><td>Wrong for Codex, whose Claude Code plugin states that usage counts toward Codex limits, and for <code>claude -p</code>, which draws from subscription limits on the help page of 2026-10-30. For <code>agy -p</code> the plans page does not say.</td></tr>
-        <tr><td>"Codex is cheaper."</td><td>I cannot check it. The limits use different units, no vendor states a cost per task, and I have not measured one. One outside benchmark with two runs per agent calculated 0.14-0.17 dollars at list price for Codex against 0.28-0.30 for Claude Code on one small task.</td></tr>
+        <tr><td>"Codex is cheaper."</td><td>I cannot check it. The limits use different units, no vendor states a cost per task, and I have not measured one. One outside benchmark with two runs per agent calculated 0.14-0.17 dollars at list price for Codex against 0.28-0.30 dollars for Claude Code on one small task.</td></tr>
         <tr><td>"One AGENTS.md is enough for all three."</td><td>Partly. The text carries over, but the limits differ and hooks do not carry over, so the rules that depend on them stay text in the other agents.</td></tr>
       </tbody>
     </table></div>
@@ -597,7 +592,7 @@ body > .view-toggle { display: none !important; }
       <summary>Four counting traps</summary>
     <p>Each of these traps inflated my first numbers.</p>
     <ol class="notes">
-      <li><strong>Codex copies Claude Code sessions.</strong> Codex's database now has 2,272 rows: 1,516 imported Claude Code sessions, 301 automatic review threads, 270 headless runs, 182 sessions I started myself and 3 helper agents. Codex documents an import of Claude Code chats, so a count of Codex files always needs a filter. Which of my 1,516 imports came from that import and which from the desktop sync, I did not check.</li>
+      <li><strong>Codex copies Claude Code sessions.</strong> Codex's database now has 2,272 rows: 1,516 imported Claude Code sessions, 301 automatic review threads, 270 headless runs, 182 sessions I started myself and 3 helper agents. Codex documents an import of Claude Code chats, so a count of Codex files always needs a filter. I did not check which of my 1,516 imports came from that import and which from the desktop sync.</li>
       <li><strong>Headless runs look like use.</strong> 270 of the rows are runs that a script started, not me. Added to my own 182 sessions they would make my Codex use look 2.5 times larger than it is.</li>
       <li><strong>Antigravity counts helper agents as conversations.</strong> Its folder holds 130 conversations, of which 82 have a prompt and 48 are helper agents of one launch.</li>
       <li><strong>Claude Code counts test sessions.</strong> For 26 November to 3 December I count 914 session files, and many of the 1,989 files of 7 and 8 December are sessions of blind raters (agents that rate results without knowing who made them) and tests in scratch folders, more than 450 of them. I did not separate them, so this page counts launch calls and my typed messages instead of Claude Code sessions.</li>
@@ -618,20 +613,20 @@ body > .view-toggle { display: none !important; }
       <div class="tw"><table class="wide">
         <thead><tr><th>What</th><th>Value</th><th>Where it comes from</th></tr></thead>
         <tbody>
-          <tr><td>Codex sessions I started, 6-19 Nov and then by week</td><td>125, 25, 27, 5 (the last one six days)</td><td>Codex's session database, imports and automatic threads left out</td></tr>
-          <tr><td>Headless <code>codex exec</code> runs, same weeks</td><td>0, 16, 43, 211, together 270 since 6 Nov, 192 of the 211 on 8 Dec</td><td>Codex's session database</td></tr>
+          <tr><td>Codex sessions I started, by period</td><td>125 (6-19 Nov), 25 (20-26 Nov), 27 (27 Nov-3 Dec), 5 (4-9 Dec, only six days)</td><td>Codex's session database, imports and automatic threads left out</td></tr>
+          <tr><td>Headless <code>codex exec</code> runs, same periods</td><td>0, 16, 43 and 211, together 270 since 6 Nov, 192 of the 211 on 8 Dec</td><td>Codex's session database</td></tr>
           <tr><td>Database rows</td><td>2,272 (1,516 imports, 301 review threads, 270 headless, 182 mine, 3 helpers)</td><td>Codex's session database</td></tr>
           <tr><td>Image calls in Codex</td><td>452 in 266 threads (227 in my sessions, 225 in headless runs)</td><td>the Codex session files, all 452 now readable</td></tr>
           <tr><td>Image files in Codex's folder</td><td>725 in 263 folders</td><td>Codex's image folder</td></tr>
           <tr><td>Antigravity conversations</td><td>130 (82 with a prompt, 48 helper agents)</td><td>its conversation database files</td></tr>
           <tr><td>Antigravity image calls</td><td>86 in 43 conversations</td><td>its tool-call records</td></tr>
           <tr><td>Launch calls in Claude Code's logs</td><td>5 <code>codex exec</code>, 18 of my launcher script for Codex code runs, 2 of my launcher script for painting, 13 of my <code>npm run codex</code> shortcut, 40 <code>agy</code></td><td>tool calls of Claude Code, one call can start several runs</td></tr>
-          <tr><td>Rule files</td><td>Now CLAUDE.md and AGENTS.md both 25 lines and 3,429 bytes, identical. Before the reset (my cut of both files on 9 December): CLAUDE.md 76 lines and 24,521 bytes, AGENTS.md 77 lines and 25,938 bytes, 3 differing blocks</td><td>line and byte count and a byte comparison of the two files on 2026-12-09 after the reset. The earlier numbers come from a diff of the two files on the same day before the reset</td></tr>
+          <tr><td>Rule files</td><td>Now CLAUDE.md and AGENTS.md both have 25 lines and 3,429 bytes and are identical. Before I cut both files on 9 December: CLAUDE.md had 76 lines and 24,521 bytes, AGENTS.md had 77 lines and 25,938 bytes, and 3 blocks differed</td><td>line and byte count and a byte comparison of the two files on 2026-12-09 after the cut. The earlier numbers come from a diff of the two files on the same day before the cut</td></tr>
           <tr><td>Hooks</td><td>25 commands in 14 entries in Claude Code, 2 in Codex, none in Antigravity</td><td>the settings files of the three</td></tr>
-          <tr><td>Commits since 26 Nov</td><td>1,876 in the game repository (1,320 with a Claude line, 556 without) and 909 in the website repository (694 and 215), none with a Codex or Antigravity co-author line</td><td>git log over all branches, merges left out</td></tr>
+          <tr><td>Commits since 26 Nov</td><td>1,876 in the game repository (1,320 with a Claude line, 556 without) and 909 in the website repository (694 with a Claude line, 215 without), none with a Codex or Antigravity co-author line</td><td>git log over all branches, merges left out</td></tr>
           <tr><td>Commit commands in Codex files</td><td>339, none with a co-author line</td><td>text of the commands, which also counts commands that only mention it</td></tr>
           <tr><td>Branches in the game repository</td><td>227 contain claude/, 36 contain codex/</td><td>local and remote branches</td></tr>
-          <tr><td>Claude Code sessions that mention Codex or Antigravity</td><td>137 and 73</td><td>my own typed messages since 1 Nov, system text filtered out</td></tr>
+          <tr><td>Claude Code sessions that mention Codex or Antigravity</td><td>137 mention Codex, 73 mention Antigravity</td><td>my own typed messages since 1 Nov, system text filtered out</td></tr>
         </tbody>
       </table></div>
 
@@ -639,12 +634,12 @@ body > .view-toggle { display: none !important; }
       <ul>
         <li>That the headless runs were started by Claude is concluded from their working folders and first messages, which are briefs written by an agent, and from the launch calls in Claude Code's logs. The launch calls are a lower bound, because one call can start several runs.</li>
         <li>My own use of Antigravity's desktop app, for example the 6 conversations of the evening of 8 December, and chats in the Gemini web app cannot be classified from the files.</li>
-        <li>I use Antigravity since 26 November, and since 4 December it ran only 5 top-level conversations, so its numbers are thin and may age quickly. These 5 and the 6 of the evening of 8 December come from two different readings of its files. I did not check whether they overlap, so do not add them up.</li>
+        <li>I have used Antigravity since 26 November, and since 4 December it has run only 5 top-level conversations, so its numbers are thin and may age quickly. These 5 and the 6 of the evening of 8 December come from two different readings of its files. I did not check whether they overlap, so do not add them up.</li>
         <li>Claude Code message counts come from a filter that leaves out system blocks and helper sessions, so they are approximate.</li>
         <li>The job of each agent comes from first messages, tool calls and working folders, not from labelling each session. One person, one machine, two main projects.</li>
         <li>Who wrote the 556 commits without a co-author line cannot be read from git. Branch counts include remote branches, and deleted branches are not visible.</li>
         <li>Codex's sandbox on Windows 10 is documented as best effort and its newer sandbox needs Windows 11. The sandbox problems of 8 December are from the text of my own rule notes, not from a test.</li>
-        <li>Counts are a snapshot of 9 December. Whether the run records of my launcher script for painting show runs that stopped on a quota error, I did not read.</li>
+        <li>Counts are a snapshot of 9 December. I did not read whether the run records of my launcher script for painting show runs that stopped on a quota error.</li>
         <li>The marker test of 11 December ran each agent once, in an empty folder. It shows that AGENTS.md is read, not how reliably, and not whether the agent keeps to what it says over a long session.</li>
         <li>Token use is not compared, and there is no measured cost per task for any of the three.</li>
       </ul>
@@ -675,7 +670,7 @@ body > .view-toggle { display: none !important; }
     </ul>
     </details>
     <p class="changelog"><span>Measured: 2026-12-09</span><span>Updated: 2026-12-11</span></p>
-    <!--next-card:start--><nav class="nextcase" aria-label="Next case"><a class="nc-card" href="/case-files/keep-an-agent-from-stopping-too-early/"><span class="nc-kick">Next case<span class="nc-no">009</span></span><span class="nc-title">Keep the agent working</span><span class="nc-sub">4 Rules + 3 Habits to keep an agent from stopping too early</span><span class="nc-arrow" aria-hidden="true">&rarr;</span></a><p class="nc-row"><a href="/case-files/price-every-line-of-your-rules/">&larr; <span class="nc-no">007</span>Price each rule line</a><a href="/case-files/">All cases</a></p></nav><!--next-card:end-->
+    <!--next-card:start--><!--next-card:end-->
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">
         <section class="side-sec" aria-labelledby="sh-kits">
@@ -1018,7 +1013,7 @@ back.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 document.body.appendChild(back);
 var origin = 0, watching = null;
 // the arrow sits right of the reading column's scrollbar on wide screens, bottom right on narrow ones
-function place() { if (narrow.matches || !box) { back.style.left = ""; back.style.right = ""; return; } back.style.right = "auto"; back.style.left = (box.getBoundingClientRect().right + 10) + "px"; }
+function place() { if (narrow.matches || !box) { back.style.left = ""; back.style.right = ""; return; } back.style.right = "auto"; back.style.left = (box.getBoundingClientRect().right + 10) / (parseFloat(getComputedStyle(document.documentElement).zoom) || 1) + "px"; } /* zoom 0.9: rect in screen pixels, style in page pixels */
 function hide() { back.classList.remove("is-on"); if (watching) { scroller().removeEventListener("scroll", watching); window.removeEventListener("scroll", watching); watching = null; } }
 back.addEventListener("click", function () { var s = scroller(); hide(); back.blur(); s.scrollTo({ top: origin, behavior: reduce ? "auto" : "smooth" }); });
 window.addEventListener("resize", place);
@@ -1027,16 +1022,25 @@ w.addEventListener("click", function (e) {
     var d = document.getElementById(a.getAttribute("href").slice(1)); if (!d) return;
     e.preventDefault(); hide();
     var s = scroller(); origin = s.scrollTop;
-    if (!d.open) d.querySelector("summary").click();
+    // open the chapter at once, without the fold glide: the glide moves the scroll position itself and fought the jump (Jakob, 2026-12-11)
+    if (!d.open) {
+      Array.prototype.forEach.call(d.parentNode.children, function (o) {
+        if (o.tagName !== "DETAILS" || o.classList.contains("terms")) return;
+        if (o._anim) { var an = o._anim; o._anim = null; an.cancel(); }
+        o._closing = false; o.classList.remove("is-closing"); o.style.overflow = ""; o.style.boxSizing = "";
+        if (o !== d && o.open) o.open = false;
+      });
+      d.open = true;
+    }
+    d.scrollIntoView({ block: "start", behavior: "instant" });
+    var tip = "Back to where you were"; back.dataset.tip = tip; back.setAttribute("aria-label", tip + " (you are in " + d.querySelector("summary").textContent.trim() + ")");
+    place(); back.classList.add("is-on");
+    var sum = d.querySelector("summary"); sum.classList.remove("ch-flash"); void sum.offsetWidth; sum.classList.add("ch-flash");
+    clearTimeout(sum._flash); sum._flash = setTimeout(function () { sum.classList.remove("ch-flash"); }, 1700);
     setTimeout(function () {
-      d.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
-      var tip = "Back to where you were"; back.dataset.tip = tip; back.setAttribute("aria-label", tip + " (you are in " + d.querySelector("summary").textContent.trim() + ")");
-      place(); back.classList.add("is-on");
-      setTimeout(function () {
-        watching = function () { if (Math.abs(scroller().scrollTop - origin) < 40) hide(); };
-        scroller().addEventListener("scroll", watching, { passive: true }); window.addEventListener("scroll", watching, { passive: true });
-      }, 900);
-    }, reduce ? 0 : 260);
+      watching = function () { if (Math.abs(scroller().scrollTop - origin) < 40) hide(); };
+      scroller().addEventListener("scroll", watching, { passive: true }); window.addEventListener("scroll", watching, { passive: true });
+    }, 300);
   });
 })();
 </script>

@@ -82,7 +82,7 @@ h1 { margin: 0 0 4px; font-size: 1.9rem; line-height: 1.2; }
 .intro { margin: 0 0 20px; }
 .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 28px; padding: 0; }
 .toc a { color: var(--ice); text-decoration: none; overflow-wrap: anywhere; }
-.toc a:hover { text-decoration: underline; }
+.toc a:hover { color: var(--accent); }
 .card { background: var(--card); border-radius: 10px; padding: 16px; margin: 0 0 14px; scroll-margin-top: 12px; }
 .card:target { outline: 2px solid var(--ice); }
 .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; align-items: baseline; }

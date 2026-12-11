@@ -8,6 +8,9 @@ skill starts Codex. Never call codex_run.ps1 directly.
   paint.ps1 -Name <skill> [-Image A] -Close [-Winner <file name>]   mark the image done (committed winner or stopped)
   paint.ps1 -Name <skill> [-Image A] -Reopen -Reason "<text>"      reopen a closed image (its winner was wrong): the reason goes into
                                                                     budget.json, rounds and runs used stay counted, the next round is painted
+  paint.ps1 -Name <skill> [-Image A] -Round 4 -ExtraRound -Reason "<Jakob's words and date>" -Correction <file>
+                                                                    one extra round of exactly 1 variant after round 3, only with Jakob's
+                                                                    explicit yes in chat; allowed once per image, the reason goes into budget.json
 
 Files under W = <worktree>\temp\skill-image\<name> (image main has no prefix, A and B have "A_" or "B_"):
   plan.md | plan_A.md          the plan (sections Canvas, Composition, Nodes, Arrows, Decisions, Return paths, Labels go into the prompt)
@@ -42,6 +45,7 @@ param(
   [switch]$Close,
   [switch]$Reopen,
   [string]$Reason = '',
+  [switch]$ExtraRound,
   [string]$Winner = '',
   [string]$LockPath = 'D:\Temp\skill-image-paint.lock',
   [ValidateSet('auto', 'codex', 'antigravity')][string]$Painter = 'auto',
@@ -166,13 +170,23 @@ if ($Close) {
 
 # ---- budget checks
 if ($Round -lt 1) { Refuse 10 'give -Round 1, 2 or 3' }
-if ($Round -gt $MaxRounds) { Refuse 10 "round $Round refused: at most $MaxRounds rounds per image. Stop and show Jakob the best variant with its fault list. $(Remaining-Text $img)" }
+$extraOk = $false
+if ($ExtraRound) {
+  if (-not $Reason.Trim()) { Refuse 12 '-ExtraRound needs -Reason "<Jakob''s words and date>": an extra round needs his explicit yes in chat' }
+  if ($Round -ne $MaxRounds + 1) { Refuse 10 "-ExtraRound paints only round $($MaxRounds + 1)." }
+  if ($img.PSObject.Properties.Name -contains 'extra' -and @($img.extra).Count -gt 0) { Refuse 10 "image $Image of $Name already had its extra round ($(@($img.extra)[0].reason)). Never a second one." }
+  $mr = 0; foreach ($r in (Counted $img)) { if ($r.round -gt $mr) { $mr = $r.round } }
+  if ($mr -ne $MaxRounds) { Refuse 10 "-ExtraRound only after round $MaxRounds is painted (rounds started: $mr)." }
+  if ($Variants -gt 1) { Refuse 10 '-ExtraRound paints exactly 1 variant.' }
+  $Variants = 1; $extraOk = $true
+}
+if ($Round -gt $MaxRounds -and -not $extraOk) { Refuse 10 "round $Round refused: at most $MaxRounds rounds per image. Stop and show Jakob the best variant with its fault list. $(Remaining-Text $img)" }
 if ($img.closed) { Refuse 10 "image $Image of $Name is closed (winner '$($img.winner)'). It is never painted again." }
 $counted = Counted $img
 $maxR = 0; foreach ($r in $counted) { if ($r.round -gt $maxR) { $maxR = $r.round } }
 if ($Round -gt $maxR + 1) { Refuse 10 "round $Round refused: rounds go in order, the next one is $($maxR + 1)." }
 if ($Round -lt $maxR) { Refuse 10 "round $Round refused: round $maxR is already painted for this image." }
-$cap = Cap $Round
+$cap = if ($extraOk) { 1 } else { Cap $Round }
 $usedRound = @($counted | Where-Object { $_.round -eq $Round }).Count
 if ($Variants -le 0) {
   $tplEarly = Find-Template
@@ -180,7 +194,7 @@ if ($Variants -le 0) {
 }
 if ($Variants -gt $cap) { Refuse 10 "round $Round allows at most $cap variants, you asked for $Variants." }
 if ($usedRound + $Variants -gt $cap) { Refuse 10 "round $Round already has $usedRound runs, cap is $cap. $(Remaining-Text $img)" }
-if ($counted.Count + $Variants -gt $MaxRuns) { Refuse 10 "$($counted.Count) runs used, $Variants more would pass the cap of $MaxRuns. $(Remaining-Text $img)" }
+if (-not $extraOk -and $counted.Count + $Variants -gt $MaxRuns) { Refuse 10 "$($counted.Count) runs used, $Variants more would pass the cap of $MaxRuns. $(Remaining-Text $img)" }
 if ($Round -gt 1 -and -not $Correction) { Refuse 12 'rounds 2 and 3 need -Correction <file> with at most 2 changes' }
 
 # ---- inputs
@@ -259,6 +273,10 @@ foreach ($m in $nums) {
   $img.runs = @($img.runs) + [pscustomobject]@{ round = $Round; variant = $m; pid = $cpid; started = (Get-Date).ToString('o'); png = $png; state = 'started'; painter = $use }
   $started += $tag
   Write-Output "started $tag with $use PID $cpid"
+}
+if ($extraOk -and $procs.Count -gt 0) {
+  if (-not ($img.PSObject.Properties.Name -contains 'extra')) { $img | Add-Member -NotePropertyName extra -NotePropertyValue @() }
+  $img.extra = @($img.extra) + [pscustomobject]@{ at = (Get-Date).ToString('o'); round = $Round; reason = $Reason.Trim() }
 }
 Save-Ledger $led
 if ($procs.Count -eq 0) { Remove-Item -LiteralPath $LockPath -Force -ErrorAction SilentlyContinue; Write-Output 'REFUSED: no run could be started (see messages above).'; exit 13 }

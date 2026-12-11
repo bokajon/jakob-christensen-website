@@ -8,6 +8,7 @@
 // A skill page's long text comes from tools/skill-pages/<name>.html (one <p> per line), so the homepage card can stay short.
 // Without that file the page falls back to the card's paragraphs.
 import fs from "node:fs";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { navCss } from "./site_nav.mjs";
 import { decoratePage } from "./casebook.mjs";
@@ -135,6 +136,35 @@ function nextSkillHtml(s) {
   const next = i >= 0 && i < skillOrder.length - 1 ? `<a href="/skills/${skillOrder[i + 1].name}/" title="${esc(skillOrder[i + 1].sum)}">${name(skillOrder[i + 1])} &rarr;</a>` : `<a href="/skills/">All skills &rarr;</a>`;
   return `<nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row">${prev}${next}</p></nav>`;
 }
+// byline under the summary, like on the Case Files: name copies the mail address, date = when the original skill was made
+// (Jakob, 2026-12-11). The last change of the published SKILL.md goes into an "Updated" line at the end, above the previous
+// and next links, like the changelog line of the Case Files.
+const MAIL = '<a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a>';
+// Creation dates: the earliest of the first commit of the skill in this repo (public/agent-skills/<name> or skill-drafts/<name>)
+// and the birth date of its original folder in ~/.claude/skills, read once on 2026-12-11 and frozen here so the build does not
+// depend on one machine. A skill missing here falls back to its first commit in this repo.
+const CREATED = {
+  "am-i-done": "2026-11-25", "attic": "2026-11-26", "blindfold": "2026-11-23", "cheap-agents": "2026-11-24", "chop-shop": "2026-12-02",
+  "cleanup-crew": "2026-11-29", "cold-case": "2026-11-27", "fingerprints": "2026-11-23", "fresh": "2026-11-22", "kiln": "2026-12-08",
+  "lanes": "2026-11-23", "lie-detector": "2026-11-25", "lost-and-found": "2026-12-07", "measure-ui": "2026-11-23", "media-review": "2026-11-23",
+  "mission-brief": "2026-12-03", "morning-paper": "2026-12-01", "nothing-lost": "2026-11-23", "now-and-then": "2026-11-24", "reroll": "2026-11-23",
+  "sprite-shop": "2026-12-07", "stamped": "2026-11-26", "strays": "2026-11-23", "sweep": "2026-11-24", "tidy-sessions": "2026-11-23",
+  "tidy-worktrees": "2026-11-24", "touch-grass": "2026-11-25", "unrobot": "2026-11-23", "workaround": "2026-11-09",
+};
+const git = (args) => { try { return execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim(); } catch { return ""; } };
+// last change: git commit date; an uncommitted change or a skill without history counts as today, so a build before the commit stays current
+function skillUpdated(name) {
+  const rel = `public/agent-skills/${name}/SKILL.md`;
+  if (!fs.existsSync(path.join(root, rel)) || git(["status", "--porcelain", "--", rel])) return today;
+  return git(["log", "-1", "--format=%cs", "--", rel]) || today;
+}
+function skillCreated(name) {
+  if (CREATED[name]) return CREATED[name];
+  const first = git(["log", "--format=%cs", "--", `public/agent-skills/${name}`, `skill-drafts/${name}`]).split("\n").filter(Boolean).pop();
+  return first || skillUpdated(name);
+}
+const bylineHtml = (name) => { const d = skillCreated(name); return `<p class="byline">${MAIL} · <time datetime="${d}">${d}</time></p>`; };
+const updatedHtml = (name) => { const d = skillUpdated(name); return `<p class="changelog"><span>Updated: <time datetime="${d}">${d}</time></span></p>`; };
 for (const s of skills) {
   const url = `${ORIGIN}/skills/${s.name}/`;
   const title = `/${s.name} - skill for coding agents | Jakob Christensen`;
@@ -189,7 +219,8 @@ ${sitePagesCss}
   ${navHtml({ on: "Skills", label: "Skills and site", bar: `<span>/${esc(s.name)}</span>`, body: skillSideBody(siteData, s.name), toggle: "All skills" })}<div class="shell"><div class="layout-nav">
   <main>
     <h1 id="top">/${esc(s.name)}${s.wip ? ' <span class="wip">(WIP)</span>' : ""}</h1>
-    <p class="sum">${esc(s.sum)}</p>${assigned(s.name) ? "\n    " + assigned(s.name) : ""}
+    <p class="sum">${esc(s.sum)}</p>
+    ${bylineHtml(s.name)}${assigned(s.name) ? "\n    " + assigned(s.name) : ""}
     ${pageText(s).join("\n    ")}
     <p class="dl" id="download">
       <a class="btn" href="/${dlPath}" download>${dlIcon} Download ${s.dl.endsWith(".zip") ? "ZIP" : "SKILL.md"}</a>
@@ -200,6 +231,7 @@ ${sitePagesCss}
     ${whenParas(full).map(p => `<p>${esc(p)}</p>`).join("\n    ")}
     <h2 id="install">Install</h2>
     <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
+    ${updatedHtml(s.name)}
     ${nextSkillHtml(s)}
   </main>
   <footer>&copy; 2026 <a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> &middot; <a href="/">jakobchristensen.com</a> &middot; <a href="/legal/">Imprint &amp; Privacy</a></footer>

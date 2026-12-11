@@ -44,7 +44,7 @@ Claude Code reads CLAUDE.md, Codex reads AGENTS.md, and Antigravity reads AGENTS
 
 3. **Give every headless run a budget, a lock, a time limit and its own output folder.** The launcher that one agent uses to start another must cap the number of runs, allow only one painting or editing run at a time, stop a run after a set time and send its output to a folder that no other run writes to.
 
-   Why: None of my four launchers has all four limits. The one for skill images allows at most 7 runs per image and one painting session at a time but sets no time limit, and the one for art sets stops a run after 900 seconds and never overwrites a picture but has no budget or lock. The two for code runs have no time limit, budget or lock, and the Antigravity one sets its print timeout to 0 seconds, which means none.
+   Why: None of my four launchers has all four limits. The one for skill images allows at most 7 runs per image and one painting session at a time but sets no time limit, and the one for art stops a run after 900 seconds and never overwrites a picture but has no budget or lock. The two for code runs have no time limit, budget or lock, and the Antigravity one sets its print timeout to 0 seconds, which means none.
 
    The volume is why it matters: on 8 December alone Claude started 192 headless Codex runs, and on 1 December Antigravity started 58 conversations in one burst and hit a quota error in 10 of its 71 log files.
 
@@ -56,7 +56,7 @@ Every line in a rule file is read on every request. The three rules above are 1,
 
 1. **Give each agent its own job and note who made what.** Decide which jobs go to which agent and write it down. When results differ in style between the agents, note which agent made each one, because git will not tell you.
 
-   Why: In Codex a turn with an image uses the allowance about 3-5 times faster, so it pays to keep that work in one place. Because the styles differ, I name each texture style after the agent that painted it.
+   Why: In Codex a turn with an image uses the allowance about 3-5 times faster than a turn without one, so it pays to keep that work in one place. Because the styles differ, I name each texture style after the agent that painted it.
 
    Git cannot tell the makers apart. A rule that every agent names itself in its commit message left not one co-author line from Codex or Antigravity in 2,785 commits, so I dropped it.
 
@@ -85,14 +85,14 @@ Every line in a rule file is read on every request. The three rules above are 1,
 | "Gemini CLI is Google's coding agent." | Out of date for private users. Google stopped serving them with Gemini CLI on 2026-06-18, and its successor is the Antigravity command line tool `agy` (Google's announcement of 2026-05-19). |
 | "Antigravity reads AGENTS.md." | Yes. Its documentation says so, with up to 24,000 bytes per file and a 20,000-token budget for all active rules together, also GEMINI.md. I tested it on 11 December 2026 with `agy` 1.5.27: in an empty folder, `agy -p` was asked for the capital of France, and with an AGENTS.md saying to begin every answer with KIWI-7 the answer began with KIWI-7, while the same line in a CLAUDE.md changed nothing. One run each, so it shows that the file is read and not how reliably. Codex 0.174.0 (alpha) did the same in the same test. |
 | "Headless runs started by another agent are free." | Wrong for Codex, whose Claude Code plugin states that usage counts toward Codex limits, and for `claude -p`, which draws from subscription limits on the help page of 2026-10-30. For `agy -p` the plans page does not say. |
-| "Codex is cheaper." | I cannot check it. The limits use different units, no vendor states a cost per task, and I have not measured one. One outside benchmark with two runs per agent calculated 0.14-0.17 dollars at list price for Codex against 0.28-0.30 for Claude Code on one small task. |
+| "Codex is cheaper." | I cannot check it. The limits use different units, no vendor states a cost per task, and I have not measured one. One outside benchmark with two runs per agent calculated 0.14-0.17 dollars at list price for Codex against 0.28-0.30 dollars for Claude Code on one small task. |
 | "One AGENTS.md is enough for all three." | Partly. The text carries over, but the limits differ and hooks do not carry over, so the rules that depend on them stay text in the other agents. |
 
 ## Four counting traps
 
 Each of these traps inflated my first numbers.
 
-1. **Codex copies Claude Code sessions.** Codex's database now has 2,272 rows: 1,516 imported Claude Code sessions, 301 automatic review threads, 270 headless runs, 182 sessions I started myself and 3 helper agents. Codex documents an import of Claude Code chats, so a count of Codex files always needs a filter. Which of my 1,516 imports came from that import and which from the desktop sync, I did not check.
+1. **Codex copies Claude Code sessions.** Codex's database now has 2,272 rows: 1,516 imported Claude Code sessions, 301 automatic review threads, 270 headless runs, 182 sessions I started myself and 3 helper agents. Codex documents an import of Claude Code chats, so a count of Codex files always needs a filter. I did not check which of my 1,516 imports came from that import and which from the desktop sync.
 2. **Headless runs look like use.** 270 of the rows are runs that a script started, not me. Added to my own 182 sessions they would make my Codex use look 2.5 times larger than it is.
 3. **Antigravity counts helper agents as conversations.** Its folder holds 130 conversations, of which 82 have a prompt and 48 are helper agents of one launch.
 4. **Claude Code counts test sessions.** For 26 November to 3 December I count 914 session files, and many of the 1,989 files of 7 and 8 December are sessions of blind raters (agents that rate results without knowing who made them) and tests in scratch folders, more than 450 of them. I did not separate them, so this page counts launch calls and my typed messages instead of Claude Code sessions.
@@ -108,31 +108,31 @@ Each of these traps inflated my first numbers.
 
 | What | Value | Where it comes from |
 | --- | --- | --- |
-| Codex sessions I started, 6-19 Nov and then by week | 125, 25, 27, 5 (the last one six days) | Codex's session database, imports and automatic threads left out |
-| Headless `codex exec` runs, same weeks | 0, 16, 43, 211, together 270 since 6 Nov, 192 of the 211 on 8 Dec | Codex's session database |
+| Codex sessions I started, by period | 125 (6-19 Nov), 25 (20-26 Nov), 27 (27 Nov-3 Dec), 5 (4-9 Dec, only six days) | Codex's session database, imports and automatic threads left out |
+| Headless `codex exec` runs, same periods | 0, 16, 43 and 211, together 270 since 6 Nov, 192 of the 211 on 8 Dec | Codex's session database |
 | Database rows | 2,272 (1,516 imports, 301 review threads, 270 headless, 182 mine, 3 helpers) | Codex's session database |
 | Image calls in Codex | 452 in 266 threads (227 in my sessions, 225 in headless runs) | the Codex session files, all 452 now readable |
 | Image files in Codex's folder | 725 in 263 folders | Codex's image folder |
 | Antigravity conversations | 130 (82 with a prompt, 48 helper agents) | its conversation database files |
 | Antigravity image calls | 86 in 43 conversations | its tool-call records |
 | Launch calls in Claude Code's logs | 5 `codex exec`, 18 of my launcher script for Codex code runs, 2 of my launcher script for painting, 13 of my `npm run codex` shortcut, 40 `agy` | tool calls of Claude Code, one call can start several runs |
-| Rule files | Now CLAUDE.md and AGENTS.md both 25 lines and 3,429 bytes, identical. Before the reset (my cut of both files on 9 December): CLAUDE.md 76 lines and 24,521 bytes, AGENTS.md 77 lines and 25,938 bytes, 3 differing blocks | line and byte count and a byte comparison of the two files on 2026-12-09 after the reset. The earlier numbers come from a diff of the two files on the same day before the reset |
+| Rule files | Now CLAUDE.md and AGENTS.md both have 25 lines and 3,429 bytes and are identical. Before I cut both files on 9 December: CLAUDE.md had 76 lines and 24,521 bytes, AGENTS.md had 77 lines and 25,938 bytes, and 3 blocks differed | line and byte count and a byte comparison of the two files on 2026-12-09 after the cut. The earlier numbers come from a diff of the two files on the same day before the cut |
 | Hooks | 25 commands in 14 entries in Claude Code, 2 in Codex, none in Antigravity | the settings files of the three |
-| Commits since 26 Nov | 1,876 in the game repository (1,320 with a Claude line, 556 without) and 909 in the website repository (694 and 215), none with a Codex or Antigravity co-author line | git log over all branches, merges left out |
+| Commits since 26 Nov | 1,876 in the game repository (1,320 with a Claude line, 556 without) and 909 in the website repository (694 with a Claude line, 215 without), none with a Codex or Antigravity co-author line | git log over all branches, merges left out |
 | Commit commands in Codex files | 339, none with a co-author line | text of the commands, which also counts commands that only mention it |
 | Branches in the game repository | 227 contain claude/, 36 contain codex/ | local and remote branches |
-| Claude Code sessions that mention Codex or Antigravity | 137 and 73 | my own typed messages since 1 Nov, system text filtered out |
+| Claude Code sessions that mention Codex or Antigravity | 137 mention Codex, 73 mention Antigravity | my own typed messages since 1 Nov, system text filtered out |
 
 ### Method and limitations
 
 - That the headless runs were started by Claude is concluded from their working folders and first messages, which are briefs written by an agent, and from the launch calls in Claude Code's logs. The launch calls are a lower bound, because one call can start several runs.
 - My own use of Antigravity's desktop app, for example the 6 conversations of the evening of 8 December, and chats in the Gemini web app cannot be classified from the files.
-- I use Antigravity since 26 November, and since 4 December it ran only 5 top-level conversations, so its numbers are thin and may age quickly. These 5 and the 6 of the evening of 8 December come from two different readings of its files. I did not check whether they overlap, so do not add them up.
+- I have used Antigravity since 26 November, and since 4 December it has run only 5 top-level conversations, so its numbers are thin and may age quickly. These 5 and the 6 of the evening of 8 December come from two different readings of its files. I did not check whether they overlap, so do not add them up.
 - Claude Code message counts come from a filter that leaves out system blocks and helper sessions, so they are approximate.
 - The job of each agent comes from first messages, tool calls and working folders, not from labelling each session. One person, one machine, two main projects.
 - Who wrote the 556 commits without a co-author line cannot be read from git. Branch counts include remote branches, and deleted branches are not visible.
 - Codex's sandbox on Windows 10 is documented as best effort and its newer sandbox needs Windows 11. The sandbox problems of 8 December are from the text of my own rule notes, not from a test.
-- Counts are a snapshot of 9 December. Whether the run records of my launcher script for painting show runs that stopped on a quota error, I did not read.
+- Counts are a snapshot of 9 December. I did not read whether the run records of my launcher script for painting show runs that stopped on a quota error.
 - The marker test of 11 December ran each agent once, in an empty folder. It shows that AGENTS.md is read, not how reliably, and not whether the agent keeps to what it says over a long session.
 - Token use is not compared, and there is no measured cost per task for any of the three.
 
