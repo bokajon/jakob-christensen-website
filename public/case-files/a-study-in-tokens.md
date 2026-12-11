@@ -6,7 +6,7 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured 7 October to 11 December 2026 with Opus 5.5, Sonnet 5.5, Haiku 5.5 and Fable 5.2 in Claude Code (older models under 2 % of the messages), plus a controlled test on 10 December 2026 with Sonnet 5.5.
 
-**Short finding.** My usage limit ran out faster than I expected, so I measured where it went. The main driver is the conversation itself: every request sends the whole conversation to the model again, so each request costs more the longer a session runs. These 5 rules for your agent and 5 habits for you are meant to make the limit last longer. I compared the weeks before and after some of them, and a controlled test of the rules found no difference in cost or in solved tasks.
+**Short finding.** My usage limit ran out faster than I expected, so I measured where it went. The main driver is the conversation itself: every request sends the whole conversation to the model again, so each request costs more the longer a session runs. These 5 rules for your agent and 5 habits for you are meant to make the limit last longer. I compared the weeks before and after some of them, and a controlled test of the rules found no difference in cost or in solved tasks. In small tests of single rules the agent followed them, but only the rules on a smaller helper model and on long logs saved anything I could measure. The others may pay off in long sessions, which none of my tests reached.
 
 **Relevant skills:** [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/lanes](https://jakobchristensen.com/skills/lanes/), [/measure-ui](https://jakobchristensen.com/skills/measure-ui/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/), [/blindfold](https://jakobchristensen.com/skills/blindfold/)
 
@@ -24,7 +24,7 @@ Real conversations look the same, only longer: the median request carried 140k t
 
 *Paste into CLAUDE.md or AGENTS.md.*
 
-Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session. Claude Code reads AGENTS.md only when there is no CLAUDE.md. Paste the rules into the file your agent reads, or download them.
+Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session. Claude Code reads AGENTS.md only when there is no CLAUDE.md (a marker-word test in 6 runs agreed). Paste the rules into the file your agent reads, or download them.
 
 Each rule is one sentence in the file, and where a Claude Code setting can do the same, the rule names it. Anthropic's best-practices page says a rule that must hold every time belongs in a hook, because the agent may decide not to apply a guideline in CLAUDE.md. Only rule 2 has such a hook behind it on my machine. The other four stay plain sentences, because each leaves room for judgement.
 
@@ -87,9 +87,9 @@ My test run in a scratch folder is under Claims checked. Claude Code also has `/
 
 *An agent cannot do these.*
 
-1. **One part, one session.** *Evidence: My preference.* When a long task has several separate parts and the conversation has grown large, give each part its own fresh session. For small parts, one session is fine.
+1. **Keep small parts in one session.** *Evidence: Tested.* When a task has several small, separate parts, do them in one session. Give a part its own fresh session only when the conversation has grown large (see [Case #005](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/)).
 
-   Why: A new part rarely needs the old conversation, but in the same session every request carries it along.
+   Why: In a large conversation every request carries the old parts along, but a fresh session has to write its own start into the cache again.
 
    In a controlled test of three small independent tasks (5 runs per group), doing them in one session cost 0.145 dollars per run against 0.204 dollars with a fresh session for each, 29 % less, with the interval of the difference from 0.094 to 0.007 dollars less. All 15 tasks were solved in both groups. A fresh session writes its start of about 10,000 tokens into the cache again, and the context stayed under 50,000 tokens, so the habit did not pay for small parts.
 
@@ -222,10 +222,11 @@ Checked against the Claude Code documentation on 2026-12-06. A reset means the n
 
 | What you do | Cache | Why |
 | --- | --- | --- |
-| Switch model with `/model` | Reset | Each model has its own cache. The same goes for plan mode with the `opusplan` setting (Opus for planning, Sonnet for the rest), for a skill that names its own model (for that turn) and for an automatic fallback to another model. |
+| Switch model with `/model` | Reset | Each model has its own cache. In a short test the next request after a switch wrote 12,934 tokens and read 7,180 (a hit rate of 36 %, against 99 % to 100 % without a change). The same goes for plan mode with the `opusplan` setting (Opus for planning, Sonnet for the rest), for a skill that names its own model (for that turn) and for an automatic fallback to another model. |
 | Change the effort level | Depends | Reset on most models. Kept on Fable 5.1 and later, Opus 5.5, Sonnet 5.5 and Haiku 5.5 with an API key or a subscription. |
 | Turn fast mode on or off | Reset | Fast mode and standard speed keep separate caches. |
-| Connect or remove an MCP server, deny a whole tool | Depends | Kept by default on supported models, because tool search loads MCP tools only when needed. Reset when the tools are loaded upfront. |
+| Connect or remove an MCP server, deny a whole tool | Depends | Kept by default on supported models, because tool search loads MCP tools only when needed (in the same test the hit rate fell only from about 100 % to 98 %). Reset when the tools are loaded upfront. |
+| Change the list of tools the agent may use | Reset | The tool list is part of the start of every request. In the same test the hit rate fell to 66 % (10,710 tokens written). |
 | Enable or disable a plugin | Depends | Skills, commands, agents, hooks, monitors and themes keep it. A plugin that brings MCP servers follows the MCP rule above. When a reload would force a full re-read, Claude Code warns first. |
 | Compact the conversation | Partial | The history is replaced by a summary. Cheap while the cache is warm. |
 | Many screenshots pile up | Partial | At the size limit Claude Code drops a batch of the oldest images, and the next request reprocesses the conversation from the earliest of them. |
