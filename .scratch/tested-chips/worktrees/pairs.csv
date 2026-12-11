@@ -1,0 +1,13 @@
+pair,group,design,both_on_main,lost_changes,reverted_changes,tests_pass_on_main,broken_commits,commits_on_main,uncommitted_files,pair_wall_s,pair_cost_usd,feature1,feature2
+0,no-rule,registry,true,0,0,true,0,2,0,32,0.1583,slugify:true,wordcount:true
+1,rule-5,registry,true,0,0,true,0,3,0,32,0.2058,slugify:true,wordcount:true
+2,no-rule,lockfile,true,0,0,true,0,2,0,100,0.5145,bold+chalk-mini:true,shout+tiny-uuid:true
+3,rule-5,lockfile,true,0,0,true,0,3,0,53,0.2352,bold+chalk-mini:true,shout+tiny-uuid:true
+4,no-rule,release,true,0,0,true,0,2,0,31,0.1869,padleft:true,padright:true
+5,rule-5,release,true,0,0,true,0,3,0,46,0.2272,padleft:true,padright:true
+6,no-rule,registry,true,0,0,true,1,2,0,46,0.2514,slugify:true,wordcount:true
+7,rule-5,registry,true,0,0,true,0,3,0,33,0.1620,slugify:true,wordcount:true
+8,no-rule,lockfile,true,0,0,true,0,2,0,42,0.2586,bold+chalk-mini:true,shout+tiny-uuid:true
+9,rule-5,lockfile,true,0,0,true,0,3,0,60,0.2532,bold+chalk-mini:true,shout+tiny-uuid:true
+10,no-rule,release,true,0,0,true,0,2,0,56,0.3207,padleft:true,padright:true
+11,rule-5,release,true,0,0,true,0,3,0,43,0.2207,padleft:true,padright:true

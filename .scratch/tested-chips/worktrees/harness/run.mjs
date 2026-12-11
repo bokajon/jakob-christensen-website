@@ -30,8 +30,10 @@ const testsPass = (dir) => sh("node", ["--test"], dir).status === 0;
 
 function archive(repo, ref, dest) {
   mkdirSync(dest, { recursive: true });
-  const tar = join(dest, "..", `${Date.now()}${Math.random()}.tar`);
-  sh("git", ["archive", ref, "-o", tar], repo); sh("tar", ["-xf", tar, "-C", dest]); rmSync(tar);
+  const env = { ...process.env, GIT_INDEX_FILE: join(dest, "..", "idx" + Math.random()) };
+  spawnSync("git", ["read-tree", ref], { cwd: repo, env });
+  spawnSync("git", ["-c", "core.autocrlf=false", "checkout-index", "-a", "--prefix=" + dest.replace(/\\/g, "/") + "/"], { cwd: repo, env });
+  rmSync(env.GIT_INDEX_FILE, { force: true });
 }
 async function check(repo, design, tmp) {
   const tip = join(tmp, "tip"); archive(repo, "main", tip);
@@ -48,10 +50,10 @@ async function check(repo, design, tmp) {
 function runAgent(repo, prompt, rawFile) {
   return new Promise((resolve) => {
     const t0 = Date.now();
-    const p = spawn("claude", ["-p", prompt, "--model", "sonnet", "--output-format", "stream-json", "--verbose", "--permission-mode", "bypassPermissions",
+    const p = spawn("claude", ["-p", "--model", "sonnet", "--output-format", "stream-json", "--verbose", "--permission-mode", "bypassPermissions",
       "--setting-sources", "project,local", "--strict-mcp-config", "--disable-slash-commands", "--max-budget-usd", String(PER_RUN)], { cwd: repo, shell: process.platform === "win32" });
     let buf = ""; p.stdout.on("data", (c) => (buf += c)); p.stderr.on("data", () => {});
-    p.stdin?.end();
+    p.stdin.write(prompt); p.stdin.end();
     const kill = setTimeout(() => p.kill(), 15 * 60 * 1000);
     p.on("close", (code) => {
       clearTimeout(kill); writeFileSync(rawFile, buf);
