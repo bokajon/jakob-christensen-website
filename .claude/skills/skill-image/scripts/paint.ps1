@@ -12,6 +12,7 @@ skill starts Codex. Never call codex_run.ps1 directly.
 Files under W = <worktree>\temp\skill-image\<name> (image main has no prefix, A and B have "A_" or "B_"):
   plan.md | plan_A.md          the plan (sections Canvas, Composition, Nodes, Arrows, Decisions, Return paths, Labels go into the prompt)
   layout.png | layout_A.png    the layout template (from layout.py), when present it is the FIRST input image
+                               (a fixed template is layout_v2.png, layout_A_v2.png ...: the highest N wins)
   prompt_rR_vM.md              written by this script from style-prompt.md, the plan and -Correction
   rR_vM\rR_vM.png              what Codex paints (A_rR_vM when the image is A)
   budget.json                  the ledger of this skill, one entry per image
@@ -51,6 +52,15 @@ param(
 $ErrorActionPreference = 'Stop'
 $Root = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path
 $W = Join-Path $Root "temp\skill-image\$Name"
+function Find-Template {
+  # newest template: layout[_A]_vN.png with the highest N, else layout[_A].png (a fixed template gets a new name, never overwrites)
+  $base = if ($Image -eq 'main') { 'layout' } else { "layout_$Image" }
+  $best = Join-Path $W "$base.png"; $bestN = 0
+  foreach ($f in (Get-ChildItem -LiteralPath $W -Filter "${base}_v*.png" -ErrorAction SilentlyContinue)) {
+    if ($f.Name -match ('^' + [regex]::Escape($base) + '_v(\d+)\.png$') -and [int]$Matches[1] -gt $bestN) { $bestN = [int]$Matches[1]; $best = $f.FullName }
+  }
+  return $best
+}
 $CodexRunner = 'C:\Users\fhs30332\.claude\skills\kiln\scripts\codex_run.ps1'
 $AgyRunner = Join-Path $PSScriptRoot 'agy_run.ps1'
 $Ledger = Join-Path $W 'budget.json'
@@ -165,7 +175,7 @@ if ($Round -lt $maxR) { Refuse 10 "round $Round refused: round $maxR is already 
 $cap = Cap $Round
 $usedRound = @($counted | Where-Object { $_.round -eq $Round }).Count
 if ($Variants -le 0) {
-  $tplEarly = Join-Path $W $(if ($Image -eq 'main') { 'layout.png' } else { "layout_$Image.png" })
+  $tplEarly = Find-Template
   $Variants = if (Test-Path -LiteralPath $tplEarly) { 1 } elseif ($Round -eq 1) { 3 } else { 2 }
 }
 if ($Variants -gt $cap) { Refuse 10 "round $Round allows at most $cap variants, you asked for $Variants." }
@@ -175,7 +185,7 @@ if ($Round -gt 1 -and -not $Correction) { Refuse 12 'rounds 2 and 3 need -Correc
 
 # ---- inputs
 $planFile = Join-Path $W $(if ($Image -eq 'main') { 'plan.md' } else { "plan_$Image.md" })
-$tplFile = Join-Path $W $(if ($Image -eq 'main') { 'layout.png' } else { "layout_$Image.png" })
+$tplFile = Find-Template
 $styleFile = Join-Path $Root '.claude\skills\skill-image\style-prompt.md'
 $refDir = Join-Path $Root 'docs\agents\skill-image-refs'
 $use = Pick-Painter
