@@ -1,0 +1,8 @@
+rep,condition,idle_minutes,uncached_input_tokens,cache_write_tokens,cache_write_1h,cache_write_5m,cache_read_tokens,output_tokens,cost_usd,correct,note
+control,resume_before_expiry,3.1,4,72,72,0,84199,34,0.3205,true,
+1,fresh_with_handoff,,2,11044,11044,0,9153,34,0.0454,true,
+1,resume_after_expiry,72.8,2,77479,77479,0,9153,34,0.6251,true,
+2,fresh_with_handoff,,2,11044,11044,0,9153,34,0.0454,true,
+2,resume_after_expiry,73.2,2,77457,77457,0,9153,34,0.6250,true,
+3,fresh_with_handoff,,2,0,0,0,20197,34,0.0024,true,
+3,resume_after_expiry,73.2,2,76783,76783,0,9153,34,0.6198,true,
