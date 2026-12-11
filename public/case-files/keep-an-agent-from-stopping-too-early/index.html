@@ -259,8 +259,6 @@ main details:not(.terms) tr:last-child td { border-bottom: 0; }
 .ev-pill[data-tip]:hover::after,.ev-pill[data-tip]:focus-visible::after{opacity:1}@media (max-width:60rem){.rules h3.t{position:relative}.rules h3.t .ev-pill{position:static}.ev-pill[data-tip]::after{left:0;right:0;width:auto;max-width:none}}
 @media (prefers-reduced-motion:reduce){.ev-pill[data-tip]::after{transition:none}}
 .ev-pill[data-tip]:focus::after{opacity:1}
-/* narrow screens: the pill tooltip anchors to the heading, not the pill, so a pill near the right edge no longer widens the page (mobile pass 2026-12-11) */
-@media (max-width:40rem){.rules h3.t{position:relative}.rules h3.t .ev-pill{position:static}.ev-pill[data-tip]::after{max-width:100%;box-sizing:border-box}}
 </style>
 <style id="sf-box">
 .sf-box{margin:0 0 1.2rem;padding:.9rem 1.1rem 1rem;border:1px solid var(--border);border-left:3px solid var(--learn);border-radius:.6rem;background:var(--surface)}
