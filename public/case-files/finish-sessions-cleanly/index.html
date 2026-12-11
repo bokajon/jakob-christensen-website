@@ -73,7 +73,7 @@
     .casenav { margin-left:.9rem; font-family:var(--mono); font-size: .875rem; } .casenav a, .casenav span { margin-right:.55rem; } .casenav a { color:var(--muted); } .casenav a:hover, .casenav a:focus-visible { color:var(--accent); } .casenav span { color:var(--fg); } .casenav .casename { font-family:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .875rem; font-style:italic; color:var(--soft); margin-left:-.1rem; }
     @media (max-width: 40rem) { .casenav { display:inline-flex; flex-wrap:wrap; } .casenav .casename { order:9; flex-basis:100%; margin:.15rem 0 0; } }
 
-    /* Rule of thumb box */
+    /* Main point box */
     .formula { margin: 1.25rem 0 1.5rem; padding: 1rem 1.1rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: .6rem; background: var(--surface); font-size: clamp(1.15rem, 4.5vw, 1.45rem); line-height: 1.35; color: var(--fg); font-weight: 600; }
     .formula small { display: block; margin-top: .4rem; font-size: .875rem; font-weight: 400; color: var(--muted); }
     .formula .label { display: block; margin-bottom: .35rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
@@ -545,7 +545,7 @@ body > .view-toggle { display: none !important; }
     <p class="lede">Archiving a chat does not mean its work has landed.</p>
     <p class="lede">I learned this from an <span class="term" data-term="agent">agent</span> that told me its work was merged and then deleted its <span class="term" data-term="worktree">worktree</span>. The check was still running, and the <span class="term" data-term="commit">commit</span> it had reported did not exist. The branch was still there, so nothing was lost. Then I counted what else was lying around.</p>
     <p class="lede">By "landed" I mean merged into the project's default branch (usually main). If your team reviews <span class="term" data-term="pull-request">pull requests</span>, the agent can finish its part while the work still waits for approval. Until then the work sits on a side branch, and closing the chat is the easiest way to forget it.</p>
-    <p class="formula"><span class="label">Rule of thumb</span>Done means committed, merged, pushed and nothing waiting.<small>An agent that says "done" once it has committed leaves the rest for you to find later.</small></p>
+    <p class="formula"><span class="label">What done means</span>Done means committed, merged, pushed and nothing waiting.<small>An agent that says "done" once it has committed leaves the rest for you to find later.</small></p>
 
     <nav class="glance" aria-label="The agent rules and habits at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Merge before you say done</a></li><li><a href="#rule-2">Never say done while something is open</a></li><li><a href="#rule-3">Check the branch before removing its worktree</a></li><li><a href="#rule-4">Name the check you ran</a></li><li><a href="#rule-5">Name your open branches in the handoff note</a></li><li><a href="#rule-6">Write down what you put off</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Ask before you close</a></li><li><a href="#habit-2">Push regularly</a></li><li><a href="#habit-3">Let a hook catch a false "done"</a></li></ol></nav>
 
@@ -591,7 +591,7 @@ body > .view-toggle { display: none !important; }
     </ul>
     <p class="cap">Much of it is more than a week old: 55 of the 68 branches, 11 of the 21 worktrees with uncommitted changes and 26 of the 45 commits without a remote copy. Some of it is work in progress, but a list of branches does not tell you which. So the agent should finish its part before it says done.</p>
     <p class="cap">When I opened the 11 work folders whose uncommitted changes were older than a week, only one held real work: a finished-looking change to a game project's speed tests, spread over four files and never committed. In the list, all eleven looked alike.</p>
-    <p class="cap">The closest I have to a check of the rule of thumb: in October and November, 349 of my sessions created a branch and ended with my closing word ("Done." or "Fertig.", the German word for it) as the last paragraph of the agent's final message. In 295 of them every branch was merged, in 11 at least one was not, and in 43 I cannot tell.</p>
+    <p class="cap">The closest I have to a check of that definition of done: in October and November, 349 of my sessions created a branch and ended with my closing word ("Done." or "Fertig.", the German word for it) as the last paragraph of the agent's final message. In 295 of them every branch was merged, in 11 at least one was not, and in 43 I cannot tell.</p>
 
     <section class="box" id="check-your-setup">
       <h2>Check your own setup</h2>

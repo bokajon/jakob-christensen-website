@@ -12,7 +12,7 @@ Measured 20 October to 29 November 2026 in Claude Code 2.1.309 and 2.1.330.
 
 On the evening of 13 November a session that cleaned up my computer found 42 Node processes (JavaScript programs such as dev servers) before it started and 4 after it had stopped the leftovers.
 
-Rule of thumb: **Crashes most likely came from what sessions left running, not from the sessions.** Dev servers, test workers and browsers that nobody stopped most likely filled up the computer's memory.
+The likely cause: **Crashes most likely came from what sessions left running, not from the sessions.** Dev servers, test workers and browsers that nobody stopped most likely filled up the computer's memory.
 
 Three kinds of program piled up. Dev servers serve your project on your own computer while you work on it, for example Vite. Test workers each run part of a test suite. Headless browsers are browsers without a window that scripts start in the background.
 

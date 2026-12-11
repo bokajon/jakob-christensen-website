@@ -73,7 +73,7 @@
     .casenav { margin-left:.9rem; font-family:var(--mono); font-size: .875rem; } .casenav a, .casenav span { margin-right:.55rem; } .casenav a { color:var(--muted); } .casenav a:hover, .casenav a:focus-visible { color:var(--accent); } .casenav span { color:var(--fg); } .casenav .casename { font-family:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .875rem; font-style:italic; color:var(--soft); margin-left:-.1rem; }
     @media (max-width: 40rem) { .casenav { display:inline-flex; flex-wrap:wrap; } .casenav .casename { order:9; flex-basis:100%; margin:.15rem 0 0; } }
 
-    /* Rule of thumb box */
+    /* Main point box */
     .formula { margin: 1.25rem 0 1.5rem; padding: 1rem 1.1rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: .6rem; background: var(--surface); font-size: clamp(1.15rem, 4.5vw, 1.45rem); line-height: 1.35; color: var(--fg); font-weight: 600; }
     .formula small { display: block; margin-top: .4rem; font-size: .875rem; font-weight: 400; color: var(--muted); }
     .formula .label { display: block; margin-bottom: .35rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
@@ -540,7 +540,7 @@ body > .view-toggle { display: none !important; }
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/cheap-agents/">/cheap-agents</a>, <a href="/skills/cold-case/">/cold-case</a>, <a href="/skills/lie-detector/">/lie-detector</a></p>
 
     <p class="lede">Every <span class="term" data-term="session">session</span> is made of back-and-forths: you send a message, the <span class="term" data-term="agent">agent</span> works, and it replies.</p>
-    <p class="formula"><span class="label">Rule of thumb</span>Session time ≈ back-and-forths × (agent time + your reply time)<small>Commands run inside the agent time.</small></p>
+    <p class="formula"><span class="label">The formula</span>Session time ≈ back-and-forths × (agent time + your reply time)<small>Commands run inside the agent time.</small></p>
 
     <nav class="glance" aria-label="The agent rules and habits at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Test only what changed</a></li><li><a href="#rule-2">Long commands go to the background</a></li><li><a href="#rule-3">No go-ahead questions for routine steps</a></li><li><a href="#rule-4">Give new scripts a time limit</a></li><li><a href="#rule-5">Link node_modules into a new worktree</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Answer decisions in one round</a></li><li><a href="#habit-2">Write a brief that needs no follow-up</a></li><li><a href="#habit-3">Send small changes together</a></li></ol></nav>
 

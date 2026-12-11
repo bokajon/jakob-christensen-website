@@ -14,7 +14,7 @@ Some blogs say the quality of a long conversation with an agent drops, and I wan
 
 I labelled 6,284 of my own messages as a correction or not, because a correction is the plainest sign that the agent's last step was wrong. The context is everything the agent holds in mind at that moment, counted in tokens.
 
-Rule of thumb: **Hand off to a fresh chat at a natural break once the context has grown by about 30k tokens.** My rule file puts that at about 120k tokens in total, which assumes a start near 90k tokens (the median first request of my sessions carried 86k to 95k tokens, see [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/)).
+When to hand off: **Hand off to a fresh chat at a natural break once the context has grown by about 30k tokens.** My rule file puts that at about 120k tokens in total, which assumes a start near 90k tokens (the median first request of my sessions carried 86k to 95k tokens, see [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/)).
 
 ## Does the same task go worse with a full context?
 

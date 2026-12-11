@@ -73,7 +73,7 @@
     .casenav { margin-left:.9rem; font-family:var(--mono); font-size: .875rem; } .casenav a, .casenav span { margin-right:.55rem; } .casenav a { color:var(--muted); } .casenav a:hover, .casenav a:focus-visible { color:var(--accent); } .casenav span { color:var(--fg); } .casenav .casename { font-family:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .875rem; font-style:italic; color:var(--soft); margin-left:-.1rem; }
     @media (max-width: 40rem) { .casenav { display:inline-flex; flex-wrap:wrap; } .casenav .casename { order:9; flex-basis:100%; margin:.15rem 0 0; } }
 
-    /* Rule of thumb box */
+    /* Main point box */
     .formula { margin: 1.25rem 0 1.5rem; padding: 1rem 1.1rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: .6rem; background: var(--surface); font-size: clamp(1.15rem, 4.5vw, 1.45rem); line-height: 1.35; color: var(--fg); font-weight: 600; }
     .formula small { display: block; margin-top: .4rem; font-size: .875rem; font-weight: 400; color: var(--muted); }
     .formula .label { display: block; margin-bottom: .35rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
@@ -539,7 +539,7 @@ body > .view-toggle { display: none !important; }
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/am-i-done/">/am-i-done</a></p>
 
     <p class="lede">On the evening of 13 November a <span class="term" data-term="session">session</span> that cleaned up my computer found 42 <span class="term" data-term="node-exe">Node processes</span> before it started and 4 after it had stopped the leftovers.</p>
-    <p class="formula"><span class="label">Rule of thumb</span>Crashes most likely came from what sessions left running, not from the sessions.<small>Dev servers, test workers and browsers that nobody stopped most likely filled up the computer's memory.</small></p>
+    <p class="formula"><span class="label">The likely cause</span>Crashes most likely came from what sessions left running, not from the sessions.<small>Dev servers, test workers and browsers that nobody stopped most likely filled up the computer's memory.</small></p>
 
     <nav class="glance" aria-label="The agent rules at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Stop your dev servers after the merge</a></li><li><a href="#rule-2">Clean up leftovers at the start</a></li><li><a href="#rule-3">Give each dev server a fixed port</a></li><li><a href="#rule-4">Keep other sessions' folders out of the watcher</a></li><li><a href="#rule-5">Run tests in few, separate processes</a></li><li><a href="#rule-6">One integration at a time</a></li><li><a href="#rule-7">Retry a red check once with one worker</a></li></ol></nav>
     <p>Three kinds of program piled up: <span class="term" data-term="dev-server">dev servers</span>, <span class="term" data-term="test-worker">test workers</span> and <span class="term" data-term="headless-browser">headless browsers</span>.</p>

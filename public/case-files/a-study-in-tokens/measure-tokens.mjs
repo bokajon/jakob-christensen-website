@@ -356,7 +356,7 @@ if (reqs.length) {
   const usd = perSession.map((s) => s.usd).sort((a, b) => b - a)
   console.log(`Largest tenth of sessions: ${pc(sum(usd.slice(0, Math.max(1, Math.floor(usd.length / 10)))), total)} of all usage`)
   const enough = perSession.filter((s) => s.n >= 5 && s.usd > 0)
-  console.log(`Rule of thumb: requests x average context against usage, R2 ${r2(enough.map((s) => s.ctx), enough.map((s) => s.usd)).toFixed(2)} over ${num(enough.length)} sessions with 5 or more requests`)
+  console.log(`Formula: requests x average context against usage, R2 ${r2(enough.map((s) => s.ctx), enough.map((s) => s.usd)).toFixed(2)} over ${num(enough.length)} sessions with 5 or more requests`)
   console.log(`Sessions with a cost recorded by Claude Code: ${num([...sessions.keys()].filter((s) => COST.has(s)).length)}`)
   const ratios = []
   for (const [s, v] of sessions) {

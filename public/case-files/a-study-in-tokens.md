@@ -12,7 +12,7 @@ Measured 7 October to 11 December 2026 with Opus 5.5, Sonnet 5.5, Haiku 5.5 and 
 
 To see where my subscription limit went, I had a script read the 3,290 Claude Code sessions on my computer from 7 October to 11 December 2026. By usage I mean how much of the limit a conversation uses up.
 
-Rule of thumb: **Usage ≈ number of requests × average conversation length**, because every request re-reads the whole conversation.
+The formula: **Usage ≈ number of requests × average conversation length**, because every request re-reads the whole conversation.
 
 **Example**
 
@@ -270,7 +270,7 @@ Claude Code can also send requests while you are away. The documentation lists t
 | Requests after a model switch | 0.6 % of all usage |
 | Requests that only slept in the foreground | 0.6 % of all usage |
 | Largest tenth of sessions | 58 % of all usage |
-| Rule of thumb | requests × average context explains the differences in usage between 3,127 sessions with 5 or more requests with an R² (the share of the variation that a formula explains) of 0.98, partly by construction |
+| The formula | requests × average context explains the differences in usage between 3,127 sessions with 5 or more requests with an R² (the share of the variation that a formula explains) of 0.98, partly by construction |
 
 All numbers are estimated by measure-tokens.mjs from the local transcripts of 2026-10-07 to 2026-12-11 (the .jsonl files Claude Code stores under ~/.claude/projects, one per conversation and per helper agent), with each token priced at the API list price of its model. Shares are not amounts paid. Claude Code writes some requests into the transcript more than once, so I counted each once. Writing to the cache costs more when the cache is kept for one hour than for five minutes, so I priced each write by the kind the transcript records. Uncached input is 0.0 % because nearly all input was served from or written to the cache. For the 1,584 sessions where Claude Code records its own cost above 1 USD, my estimate matched it at the median.
 

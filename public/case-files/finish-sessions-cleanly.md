@@ -16,7 +16,7 @@ I learned this from an agent that told me its work was merged and then deleted i
 
 By "landed" I mean merged into the project's default branch (usually main). If your team reviews pull requests, the agent can finish its part while the work still waits for approval. Until then the work sits on a side branch, and closing the chat is the easiest way to forget it.
 
-Rule of thumb: **Done means committed, merged, pushed and nothing waiting.** An agent that says "done" once it has committed leaves the rest for you to find later.
+What done means: **Done means committed, merged, pushed and nothing waiting.** An agent that says "done" once it has committed leaves the rest for you to find later.
 
 **Four questions to ask before you close a chat**
 
@@ -42,7 +42,7 @@ Much of it is more than a week old: 55 of the 68 branches, 11 of the 21 worktree
 
 When I opened the 11 work folders whose uncommitted changes were older than a week, only one held real work: a finished-looking change to a game project's speed tests, spread over four files and never committed. In the list, all eleven looked alike.
 
-The closest I have to a check of the rule of thumb: in October and November, 349 of my sessions created a branch and ended with my closing word ("Done." or "Fertig.", the German word for it) as the last paragraph of the agent's final message. In 295 of them every branch was merged, in 11 at least one was not, and in 43 I cannot tell.
+The closest I have to a check of that definition of done: in October and November, 349 of my sessions created a branch and ended with my closing word ("Done." or "Fertig.", the German word for it) as the last paragraph of the agent's final message. In 295 of them every branch was merged, in 11 at least one was not, and in 43 I cannot tell.
 
 ## Check your own setup
 

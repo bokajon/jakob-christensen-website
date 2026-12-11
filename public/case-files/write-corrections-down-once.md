@@ -14,7 +14,7 @@ A correction I have to give a second time costs me more than the first one, beca
 
 Writing each of them into my rules file was the obvious answer, and it has a cost of its own. The agent reads the whole file at the start of every session, so every rule is paid for on every request. My global file went from 8.3 KB on 7 November to 29.0 KB on 29 November. After three trims it still stood at 28.0 KB on 7 December. On 9 December a fifth trim, a reset of all my rules, took it to 3.4 KB and moved the old text word for word into a second file.
 
-Rule of thumb: **Write a correction down the second time, as one short line.** Keep its story in a second file, add a check where a script can, and trim at a size set in advance.
+When to write it down: **Write a correction down the second time, as one short line.** Keep its story in a second file, add a check where a script can, and trim at a size set in advance.
 
 ### How often I repeated myself, 31 October to 7 December
 

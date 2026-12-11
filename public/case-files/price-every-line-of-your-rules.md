@@ -12,7 +12,7 @@ Up to 7 December I kept a global rules file of about 5,400 tokens and a set of h
 
 This case measures what extra text costs, not whether your rules work: [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) and [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/) cover that.
 
-Rule of thumb: **Every line you always load is paid for on every request.** A line has to prevent a real mistake to earn its place.
+What a line costs: **Every line you always load is paid for on every request.** A line has to prevent a real mistake to earn its place.
 
 ## What extra start text costs
 

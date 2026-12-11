@@ -73,7 +73,7 @@
     .casenav { margin-left:.9rem; font-family:var(--mono); font-size: .875rem; } .casenav a, .casenav span { margin-right:.55rem; } .casenav a { color:var(--muted); } .casenav a:hover, .casenav a:focus-visible { color:var(--accent); } .casenav span { color:var(--fg); } .casenav .casename { font-family:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .875rem; font-style:italic; color:var(--soft); margin-left:-.1rem; }
     @media (max-width: 40rem) { .casenav { display:inline-flex; flex-wrap:wrap; } .casenav .casename { order:9; flex-basis:100%; margin:.15rem 0 0; } }
 
-    /* Rule of thumb box */
+    /* Main point box */
     .formula { margin: 1.25rem 0 1.5rem; padding: 1rem 1.1rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: .6rem; background: var(--surface); font-size: clamp(1.15rem, 4.5vw, 1.45rem); line-height: 1.35; color: var(--fg); font-weight: 600; }
     .formula small { display: block; margin-top: .4rem; font-size: .875rem; font-weight: 400; color: var(--muted); }
     .formula .label { display: block; margin-bottom: .35rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
@@ -538,7 +538,7 @@ body > .view-toggle { display: none !important; }
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/cheap-agents/">/cheap-agents</a></p>
 
     <p class="lede">The comparisons I found online asked which agent is better, and none counted what a person does with several agents over weeks, so I counted my own use.</p>
-    <p class="formula"><span class="label">Rule of thumb</span>One agent leads, the others work as tools whose results it checks.</p>
+    <p class="formula"><span class="label">The setup</span>One agent leads, the others work as tools whose results it checks.</p>
 
     <nav class="glance" aria-label="The agent rules and habits at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Work in your own worktree on a branch with your own prefix</a></li><li><a href="#rule-2">Check the result file, not the return value</a></li><li><a href="#rule-3">Give every headless run a budget, a lock, a time limit and its own output folder</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Give each agent its own job and note who made what</a></li><li><a href="#habit-2">Keep one rules file that all three read</a></li><li><a href="#habit-3">Write down which rules only a hook enforces</a></li><li><a href="#habit-4">Compare the cost per finished task, not per subscription</a></li></ol></nav>
 

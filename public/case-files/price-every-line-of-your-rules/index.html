@@ -73,7 +73,7 @@
     .casenav { margin-left:.9rem; font-family:var(--mono); font-size: .875rem; } .casenav a, .casenav span { margin-right:.55rem; } .casenav a { color:var(--muted); } .casenav a:hover, .casenav a:focus-visible { color:var(--accent); } .casenav span { color:var(--fg); } .casenav .casename { font-family:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .875rem; font-style:italic; color:var(--soft); margin-left:-.1rem; }
     @media (max-width: 40rem) { .casenav { display:inline-flex; flex-wrap:wrap; } .casenav .casename { order:9; flex-basis:100%; margin:.15rem 0 0; } }
 
-    /* Rule of thumb box */
+    /* Main point box */
     .formula { margin: 1.25rem 0 1.5rem; padding: 1rem 1.1rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-radius: .6rem; background: var(--surface); font-size: clamp(1.15rem, 4.5vw, 1.45rem); line-height: 1.35; color: var(--fg); font-weight: 600; }
     .formula small { display: block; margin-top: .4rem; font-size: .875rem; font-weight: 400; color: var(--muted); }
     .formula .label { display: block; margin-bottom: .35rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
@@ -539,7 +539,7 @@ body > .view-toggle { display: none !important; }
 
     <p class="lede">Up to 7 December I kept a global rules file of about 5,400 <span class="term" data-term="token">tokens</span> and a set of hooks. Since a reset on 9 December the file is about 1,020 tokens (4,076 characters divided by four). Every line you always load is sent again with every request, so it costs something each time the <span class="term" data-term="agent">agent</span> works. A hook that prints text adds to that cost without appearing in any rules file.</p>
     <p>This case measures what extra text costs, not whether your rules work: <a href="/case-files/write-corrections-down-once/">Case #010</a> and <a href="/case-files/a-study-in-tokens/">Case #001</a> cover that.</p>
-    <p class="formula"><span class="label">Rule of thumb</span>Every line you always load is paid for on every request.<small>A line has to prevent a real mistake to earn its place.</small></p>
+    <p class="formula"><span class="label">What a line costs</span>Every line you always load is paid for on every request.<small>A line has to prevent a real mistake to earn its place.</small></p>
 
     <nav class="glance" aria-label="The agent rules and habits at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Name the cost and the real mistake before a line goes into the rules file</a></li><li><a href="#rule-2">Turn a rule that must always hold and that a script can check into a hook</a></li><li><a href="#rule-3">Keep hook output short: silent when it passes, one sentence when it blocks</a></li><li><a href="#rule-4">Put text that only matters for some folders in a path rule, and rare procedures in a skill</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Read /context before your first prompt</a></li><li><a href="#habit-2">Count what your own hooks put into your sessions</a></li></ol></nav>
 

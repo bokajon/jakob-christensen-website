@@ -12,7 +12,7 @@ Measured 31 October to 7 December 2026 in Claude Code, plus a stop-hook test on 
 
 An agent that stops too early costs me more than a slow one, because I find out only when I look at the screen again. In about five weeks I had to wake an agent 135 times after it had really ended its turn: 84 times with a bare one-word "continue", 36 times with a short order like "done, continue" and 15 times with a longer message asking why it had stopped. Before I typed, the agent had sat finished for a median of 4.7 minutes.
 
-Rule of thumb: **An agent stops only when the job is done or the next decision is mine.** Everything else is a reason to keep working. The most common wrong stop is waiting for a result.
+When an agent may stop: **An agent stops only when the job is done or the next decision is mine.** Everything else is a reason to keep working. The most common wrong stop is waiting for a result.
 
 ### Of the 104 unplanned stops among the 135 times I had to wake the agent, 43 came while it waited for a result (31 October to 7 December)
 

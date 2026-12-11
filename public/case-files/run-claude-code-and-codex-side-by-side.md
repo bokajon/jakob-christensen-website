@@ -12,7 +12,7 @@ Measured 6 November to 9 December 2026 in the files of Claude Code, Codex and An
 
 The comparisons I found online asked which agent is better, and none counted what a person does with several agents over weeks, so I counted my own use.
 
-Rule of thumb: **One agent leads, the others work as tools whose results it checks.**
+The setup: **One agent leads, the others work as tools whose results it checks.**
 
 ## What each agent does for me
 
