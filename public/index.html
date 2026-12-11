@@ -300,7 +300,9 @@
     .group-divider span { font-size: 0.66rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--accent); opacity: 0.85; }
     .group-divider + .kits, .group-divider + .group-cases .group-head, .group-divider + #g-handlers .group-head { border-top-color: transparent; }
     /* Divider and icon colours next to the gold (Jakob, 2026-12-11): sage #8fb58c (A1 of 5 mockups) for Skill Bundles and the Toolkits icon, dove blue for the Reading divider like the Cases, old rose #cc8aa0 (A4) for the Projects divider. */
-    :root { --bundles-hue: #8fb58c; --projects-hue: #cc8aa0; }
+    :root { --bundles-hue: #8fb58c; --projects-hue: #cc8aa0; --gold: var(--accent); }
+    /* Inside the Toolkits everything that reacts is sage, only the role words ("1 Cleaner") stay gold because they point at the gold-framed role group heads. */
+    :root .kits .role-hl { color: var(--gold); }
     .kits .group-icon { color: var(--bundles-hue); }
     /* Everything that reacts to hover in a project card (frame, address pill, arrow, focus ring) uses the Projects colour, like the Toolkits use sage. */
     .projects.pgrid { --accent: var(--projects-hue); --accent-soft: color-mix(in srgb, var(--projects-hue) 50%, transparent); --accent-tint: color-mix(in srgb, var(--projects-hue) 10%, transparent); }
