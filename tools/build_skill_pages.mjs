@@ -370,7 +370,7 @@ console.log(`${skills.length} skills, homepage links added: ${added}`);
 // Card text rule (CLAUDE.md, Jakob 2026-12-02): the first paragraph is bold and says what the skill
 // (Since 2026-12-03 it is a full sentence with a subject, not "starts with a verb". Not checked here:
 // a leading verb ("Weighs") and a plural noun ("Agents") look the same to a script.)
-// does in other words than the summary line right above it; the card holds 45-120 words (upper limit raised from 85 on 2026-12-03, Jakob: "lieber etwas länger falls es sonst unverständlich ist").
+// does in other words than the summary line right above it; the lead (first paragraph) holds 25-50 words since 2026-12-12 (Jakob picked the short card, mockup B).
 // Limits measured 2026-12-03: the live cards share at most 4 words with their summary line,
 // the version that repeated it (eb9b154) shared 5-8.
 const STOP = new Set("a an the and or of to in on for with it its your you that this is are be by as at from so not no".split(" "));
@@ -383,8 +383,8 @@ function cardProblems(s) {
   const sum = keyWords(s.sum);
   const shared = [...keyWords(first)].filter((w) => sum.has(w));
   if (shared.length >= 5) p.push(`first paragraph repeats the summary line (${shared.join(", ")})`);
-  const words = (strip(s.descs.join(" ")).match(/[A-Za-z0-9][^\s]*/g) || []).length;
-  if (words < 45 || words > 120) p.push(`${words} words, allowed 45-120`);
+  const words = (strip(first).match(/[A-Za-z0-9][^\s]*/g) || []).length;
+  if (words < 25 || words > 50) p.push(`${words} words, allowed 25-50`);
   return p.map((x) => `  /${s.name}: ${x}`);
 }
 const cardIssues = skills.flatMap(cardProblems);

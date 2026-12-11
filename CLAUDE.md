@@ -20,7 +20,7 @@ Short version since 2026-12-09. The full old text with every date and Jakob quot
 - Every rule and habit has its own "Why:" line under it. Rules carry no kind label; a rule with a Claude Code setting or hook ends with one sentence naming it.
 - Structure may differ per case. A layout change to one Case File page applies to all of them and their MD copies, unless Jakob limits it.
 - Colours: second colour `--learn` `#7b8ec6` (dove blue) marks what teaches (Why label and bar, tooltip underline and card edge, tag pill) and the statistics. Gold stays on links, buttons, rule numbers, Skill label, main-point box (`.formula`). The homepage keeps gold.
-- Homepage card: bold first paragraph is a full sentence saying how the skill works in other words than the summary line, 45-120 words, no separate problem line.
+- Homepage card: one white lead paragraph (the bold part, 30-40 words: the problem, then what the skill does, in other words than the summary line) plus one line that is only the start command ("Start it with /x." or "Start it with /x or say ..."). No measured figures (dollars, percent, token counts) on the card, they stay on the skill page. The open card gets the Case hover shadow. Why: Jakob, 2026-12-12, picked mockup B to make the homepage calmer.
 
 ## Layout and motion
 
