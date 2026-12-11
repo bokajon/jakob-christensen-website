@@ -11,7 +11,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { navCss } from "./site_nav.mjs";
 import { decoratePage } from "./casebook.mjs";
-import { navHtml, caseNavCss, caseNavJs, nextCardHtml, nextCardCss } from "./case_nav.mjs";
+import { navHtml, caseNavCss, caseNavJs, nextCardCss } from "./case_nav.mjs";
 import { readSiteData, skillSideBody, skillsSideBody, projectsSideBody, skillsMain, projectsMain, sitePagesCss } from "./site_pages.mjs";
 
 const CHECK = process.argv.includes("--check");
@@ -126,12 +126,14 @@ const skillOrder = (() => {
   const inCrews = siteData.crews.flatMap((c) => c.skills.map((x) => x.name)).filter((n) => live.some((o) => o.name === n));
   return [...new Set([...inCrews, ...live.map((o) => o.name)])].map((n) => live.find((o) => o.name === n));
 })();
+// end of a skill page: only one row, the previous skill on the left and the next one on the right, no big next card and no
+// "All skills" link; the last skill leads back to /skills/ (Jakob, 2026-12-11)
 function nextSkillHtml(s) {
   const i = skillOrder.findIndex((o) => o.name === s.name);
-  const one = (o) => ({ title: "/" + o.name + (o.wip ? " (WIP)" : ""), sub: esc(o.sum), href: `/skills/${o.name}/` });
-  const next = i >= 0 && i < skillOrder.length - 1 ? one(skillOrder[i + 1]) : { kick: "Back to the start", title: "All skills", sub: "Every skill by crew, and the toolkits", href: "/skills/" };
-  const prev = i > 0 ? one(skillOrder[i - 1]) : null;
-  return nextCardHtml({ kind: "skill", next, prev, all: ["All skills", "/skills/"], id: "next-skill" });
+  const name = (o) => "/" + o.name + (o.wip ? " (WIP)" : "");
+  const prev = i > 0 ? `<a href="/skills/${skillOrder[i - 1].name}/" title="${esc(skillOrder[i - 1].sum)}">&larr; ${name(skillOrder[i - 1])}</a>` : "<span></span>";
+  const next = i >= 0 && i < skillOrder.length - 1 ? `<a href="/skills/${skillOrder[i + 1].name}/" title="${esc(skillOrder[i + 1].sum)}">${name(skillOrder[i + 1])} &rarr;</a>` : `<a href="/skills/">All skills &rarr;</a>`;
+  return `<nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row">${prev}${next}</p></nav>`;
 }
 for (const s of skills) {
   const url = `${ORIGIN}/skills/${s.name}/`;
