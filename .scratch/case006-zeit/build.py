@@ -52,7 +52,36 @@ FIG = ('\n    <figure class="figbox mk-new-fig" id="time">\n'
        '      <figcaption class="cap">The time includes waiting for the API and for other runs, because three runs were active at once. How this was measured is at the end of the page.</figcaption>\n'
        '    </figure>\n')
 
-for name, with_fig in (('a-nur-text', False), ('b-text-und-graph', True)):
+# C: B plus a second chart with the only time intervals the measurement has (round 1, difference to Sonnet).
+CI_CSS = '''
+<style>
+  .ci-t { position: relative; height: 1.9rem; background-image: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), rgba(255,255,255,.05) calc(25% - 1px) 25%); }
+  .ci-t .ci-bar { position: absolute; left: 0; top: .55rem; bottom: .55rem; background: var(--learn); border-radius: 0 .25rem .25rem 0; }
+  .ci-t .ci-w { position: absolute; top: 50%; height: 0; border-top: 2px solid var(--fg); opacity: .75; }
+  .ci-t .ci-w::before, .ci-t .ci-w::after { content: ""; position: absolute; top: -7px; height: 12px; border-left: 2px solid var(--fg); }
+  .ci-t .ci-w::before { left: -1px; } .ci-t .ci-w::after { right: -1px; }
+  .ci-t .ci-v { position: absolute; top: 50%; transform: translateY(-50%); margin-left: .6rem; font-size: .8125rem; font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ci-t .ci-v small { font-weight: 400; color: var(--muted); font-size: .75rem; margin-left: .35rem; }
+  .ci-none { margin: 0; font-size: .8125rem; color: var(--muted); }
+  .figbox .figt.ci-sub { margin-top: 1.6rem; padding-top: 1.1rem; border-top: 1px dashed var(--border); }
+</style>
+'''
+
+def ci_row(setup, est, lo, hi, scale=180):
+    p = lambda v: round(v / scale * 100, 2)
+    return (f'<div class="pj-row"><p class="pj-l">{setup}</p><div class="ci-t" role="img" aria-label="{setup}: {est} seconds longer per job than Sonnet, interval plus {lo} to plus {hi} seconds">'
+            f'<span class="ci-bar" style="width:{p(est)}%"></span><span class="ci-w" style="left:{p(lo)}%;width:{p(hi - lo)}%"></span>'
+            f'<b class="ci-v" style="left:{p(hi)}%">+{est} s<small>{lo} to {hi}</small></b></div></div>')
+
+CI = ('      <p class="figt ci-sub">How sure the time difference is: Opus took 21 to 78 seconds longer per job than Sonnet in the first round, and Haiku 46 to 127 seconds longer</p>\n'
+      '      <p class="figs">Each bar shows how many seconds longer a job took than on Sonnet, with each of the 18 jobs counted once. The line across the bar end is the interval of plausible values. All bars share one scale.</p>\n'
+      '      <div class="pj-grp"><p class="pj-g">All 18 jobs of the first round, compared with Sonnet</p>'
+      + ci_row('Haiku', 86, 46, 127) + ci_row('Opus', 49, 21, 78) +
+      '<div class="pj-row"><p class="pj-l">Sonnet, high effort</p><p class="ci-none">no interval computed</p></div></div>\n'
+      '      <div class="pj-axis" aria-hidden="true"><span></span><div><i style="left:0">0 s</i><i style="left:25%">+45</i><i style="left:50%">+90</i><i style="left:75%">+135</i><i style="left:100%">+180 s</i></div></div>\n'
+      '      <p class="figs">Round 2 has only four jobs and no intervals, so its times above are single medians without a range. A second source of error has no number at all: three runs were active at once, so every time includes waiting for the API and for the other runs.</p>\n')
+
+for name, with_fig in (('a-nur-text', False), ('b-text-und-graph', True), ('c-graph-mit-unsicherheit', 'ci')):
     h = text_changes(src)
     h = sub(h, '</head>', CSS + '</head>')
     links = '<a href="#sf-h">Short finding</a><a href="#mk-r1">Round 1 text</a><a href="#mk-r2">Round 2 text</a>' + ('<a href="#time">Time chart</a>' if with_fig else '')
@@ -61,7 +90,12 @@ for name, with_fig in (('a-nur-text', False), ('b-text-und-graph', True)):
     h = sub(h, '<p>A finished job on Haiku cost 0.38 times', '<p id="mk-r1">A finished job on Haiku cost 0.38 times')
     h = sub(h, '<p>All four setups solved all 20 of their runs', '<p id="mk-r2">All four setups solved all 20 of their runs')
     if with_fig:
-        h = sub(h, '    <h2>Round 3: a search', FIG + '    <h2>Round 3: a search')
+        fig = FIG
+        if with_fig == 'ci':
+            fig = fig.replace('      <figcaption', CI + '      <figcaption').replace('The time includes waiting for the API and for other runs, because three runs were active at once. ', '')
+            h = sub(h, '</head>', CI_CSS + '</head>')
+            h = h.replace('Mockup B: time in the text and as a chart', 'Mockup C: time chart plus how sure the numbers are')
+        h = sub(h, '    <h2>Round 3: a search', fig + '    <h2>Round 3: a search')
     h = re.sub(r'<title>(.*?)</title>', lambda m: '<title>Case 006 time ' + name[0].upper() + ' - ' + m.group(1) + '</title>', h, count=1)
     (out / f'case006-zeit-{name}.html').write_text(h, encoding='utf-8')
     print('wrote', name)
