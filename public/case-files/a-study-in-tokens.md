@@ -1,6 +1,6 @@
 # 5 Rules + 5 Habits to reduce Agent Usage
 
-Jakob Christensen · 2026-11-27 · Online: https://jakobchristensen.com/case-files/a-study-in-tokens/
+Jakob Christensen · 2026-12-11 · Online: https://jakobchristensen.com/case-files/a-study-in-tokens/
 
 My setup: one person on Windows 10, working alone, with changes going straight onto the main branch without a review.
 
@@ -36,13 +36,15 @@ Each rule is a sentence in the file, and where Claude Code can do the same throu
 
    Why: A screenshot is large and stays in the conversation. Once too many pile up, Claude Code drops the oldest, and the next request processes the conversation anew from that point instead of reading it from the cache.
 
+   The controlled test did not cover this rule.
+
    The [/measure-ui](https://jakobchristensen.com/skills/measure-ui/) skill checks a page's layout with measured element sizes and positions instead of screenshots.
 
 3. **Give helpers the cheapest model that works.** When you start a helper agent, set its model explicitly and use the cheapest model that can do the job, escalating only when it cannot. For example Haiku (small) for search and reading, Sonnet (mid-size) at medium effort for building from a clear brief, the largest model for design and coordination. Say the model and the number of helpers before starting them: each helper has its own context. In Claude Code, the environment variable `CLAUDE_CODE_SUBAGENT_MODEL` (set it in your shell or under `env` in your settings file) sets the model a helper gets when nothing else names one.
 
    Why: Each helper runs on its own model, so a big one costs on every request it makes. All helpers together made 11.8 % of my usage.
 
-   The Opus share of helper requests fell from 20 % to 6 %, but the interval includes zero, so no difference could be shown (see Did the rules work?).
+   The Opus share of helper requests fell from 20 % to 6 %, but the interval includes zero, so no difference could be shown (see Did the rules work?). In the controlled test no run started a helper, so it says nothing about this rule.
 
    The [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/) skill decides whether a helper is worth starting and picks the cheapest model that does its job.
 
@@ -50,9 +52,13 @@ Each rule is a sentence in the file, and where Claude Code can do the same throu
 
    Why: Every helper adds requests of its own on top of the main conversation's.
 
+   The controlled test did not cover this rule: no run started a helper (see Did the rules work?).
+
 5. **One worktree per parallel session.** If you run several sessions on one repository at the same time, give each its own worktree and branch, and merge one branch at a time into the main branch. In Claude Code, `claude --worktree <name>` starts a session in its own worktree.
 
    Why: Two sessions working in the same folder can overwrite each other's changes, and repairing that costs extra requests.
+
+   The controlled test did not cover this rule.
 
    The [/lanes](https://jakobchristensen.com/skills/lanes/) skill gives each parallel session its own worktree and branch.
 

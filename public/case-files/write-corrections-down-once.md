@@ -1,10 +1,10 @@
 # 7 Rules + 5 Habits to stop repeating corrections
 
-Jakob Christensen · 2026-12-07
+Jakob Christensen · 2026-12-11
 
 My setup: one person on Windows 10, working alone, with changes going straight onto the main branch without a review.
 
-Measured 31 October to 7 December 2026 with Claude Sonnet 5 in Claude Code, file sizes up to 9 December 2026.
+Measured 31 October to 7 December 2026 with Claude Sonnet 5 in Claude Code, file sizes up to 9 December 2026, plus a controlled test of the link rule and the link check on 10 December (80 runs).
 
 I gave my agents the same correction again and again, and when I wrote each one into my rules file, the file grew until I had trimmed it five times in eleven days, the last time by 86 percent. These 7 rules for your agents and 5 habits for you are what I would set up so that a correction is written down once, stays one short line, and the rules file stays short without losing a rule. On 10 December I tested two fixes for my missing-link corrections, a one-line rule to link every file the agent names and a check that stops a reply naming a file without a link, in 80 controlled runs (see Did the rule or the check work?).
 
@@ -59,13 +59,13 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    Why: The old rule about links sat inside the longest line of my file and applied only when the agent was told to point me at something. A result list with a folder path and bare file names never matched, so the rule never fired. Its own line with the trigger "you name a file" fixed it.
 
-   Effect measured: together with rule 4, the share of replies that named a file without a link fell from 25.6% to 13.0%. The line and the check arrived together, so I cannot say how much of the drop is the trigger.
+   Effect measured: together with rule 4, the share of replies that named a file without a link fell from 25.6% to 13.0%. The line and the check arrived together, so those numbers cannot say how much of the drop is the trigger. In the controlled test the rule alone removed about three quarters of the missing links in the first reply (150 of 638 file names without a link against 489 of 489 with neither), and 9 of 20 last replies were fully linked against 0 of 20.
 
 4. **Where a script can check the rule, add a check that runs when you finish.** A rule says what to do and a check notices when you did not, so give a rule a check whenever the break is visible in the text. In Claude Code, a hook can enforce this: a Stop hook runs a script when the agent finishes and can send the agent back to work, and Claude Code ends that loop itself after eight blocks in a row.
 
    Why: The link rule had nothing that enforced it, which is why I had to repeat it. Even with the check, the agent still forgot the link in about one reply in eight.
 
-   Effect measured: replies that named a file without a link fell from 25.6% before the rule and the check to 13.0% with both (7.1 to 11.9% a day on 30 November to 3 December, back at 16.2 to 22.2% a day on 4 to 7 December). The check also stopped 669 replies that would have reached me without a link. The rule and the check arrived together, so the check alone is not shown to have caused the drop.
+   Effect measured: replies that named a file without a link fell from 25.6% before the rule and the check to 13.0% with both (7.1 to 11.9% a day on 30 November to 3 December, back at 16.2 to 22.2% a day on 4 to 7 December). The check also stopped 669 replies that would have reached me without a link. The rule and the check arrived together, so those numbers do not show that the check alone caused the drop. In the controlled test the check alone brought the file names without a link in the last reply from 489 of 489 down to 23 of 908 (3%), and 12 of 20 last replies were fully linked.
 
 5. **Look up a permission that was already given before you ask for it again.** Write a permission that applies every time as a standing one, name the exact action, and ask only for what it does not cover.
 
@@ -172,7 +172,7 @@ Only two marks dropped out, a red and an orange circle at the start of a line th
 | Claim | What I found |
 | --- | --- |
 | "If you say it once, the agent will remember." | Not in my data. The link correction took eight messages, and the rule that existed already did not fire, because its trigger was too narrow. |
-| "A rule in the file is enough." | No. My link corrections stayed at the same rate after the rule (8 in 5,310 messages before, 3 in 2,179 after), and each of the three later ones was about a kind of link the check did not cover yet. With the rule as its own line and a check, 13.0% of the agents' replies still named a file without a link, against 25.6% before, and on 4 to 7 December the daily share was back at 16.2 to 22.2%. The check stopped 669 of those replies before they reached me. |
+| "A rule in the file is enough." | No. My link corrections stayed at the same rate after the rule (8 in 5,310 messages before, 3 in 2,179 after), and each of the three later ones was about a kind of link the check did not cover yet. With the rule as its own line and a check, 13.0% of the agents' replies still named a file without a link, against 25.6% before, and on 4 to 7 December the daily share was back at 16.2 to 22.2%. The check stopped 669 of those replies before they reached me. In the controlled test with the rule alone, 9 of 20 last replies were fully linked, with the check alone 12 and with both 15, so the rule helps on the first reply and still is not enough. |
 | "A permission given once is given for good." | Only if it is written down as a standing one. Before I wrote it down I typed a yes at least 42 times, and at least four more after 1 December. |
 | "Write every correction into the rules file." | Not every one. Doing that more than tripled my global file in three weeks. |
 | "A trim makes the file short for good." | Not for the first four trims. After the first the file was back near its old size within three days, and two days after the fourth it was still large. The fifth cut it by 86 percent, and that is too new to say whether that lasts. |
@@ -185,6 +185,7 @@ Only two marks dropped out, a red and an orange circle at the start of a line th
 
 - I searched my messages from 31 October to 7 December for three things I knew I had repeated, and read the link and line-break matches one by one. For the link correction I also ran the check afterwards over every reply that ended a turn, to see what the agent did and not only what I said.
 - I read the size of my global rules file from whole-file writes, from the copies I saved before trims and from the file itself, and the size of the website's file from its version history.
+- On 10 December I ran a controlled test of the link rule against the link check: 5 read-only questions, 4 runs each in 4 groups, 80 runs, all valid. Last replies fully linked: 0 of 20 with neither, 9 with the rule alone, 12 with the check alone, 15 with both.
 - Unless a rule says Effect measured, its numbers show the problem, not whether the rule fixed it.
 
 ### Measurements
@@ -207,7 +208,7 @@ Only two marks dropped out, a red and an orange circle at the start of a line th
 | Detail file | 98 KB on 3 December, 125 KB before and 127 KB after the fourth trim on 7 December, 141,324 bytes before and 172,908 bytes after the fifth trim on 9 December | saved copy, the file itself |
 | Website rules file | 0.5 KB on 23 November, 14.1 KB on 7 December, 43 changes | version history |
 | Edits to the global file found in transcripts | 85 edits in 51 transcripts, all 85 with a date, up to 20:16 UTC on 7 December. Counted to the end of 7 December the script finds 90 in 53 | scan of the transcripts, and the script [count-rule-file-edits.mjs](https://jakobchristensen.com/case-files/write-corrections-down-once/count-rule-file-edits.mjs) with `--until 2026-12-07T20:16:21Z` |
-| Tests with short tasks | 90 runs (3 file versions), 160 marks runs (4 file versions), size series 80 runs plus 16 replacement runs and 80 marks runs, place of the marks rule 80 runs, position of one rule 100 runs | `claude -p`, scripts and a blind second model |
+| Tests with short tasks | link rule and check 80 runs (4 groups), 90 runs (3 file versions), 160 marks runs (4 file versions), size series 80 runs plus 16 replacement runs and 80 marks runs, place of the marks rule 80 runs, position of one rule 100 runs | `claude -p`, scripts and a blind second model |
 | Real sessions | 46,439 answers from 22 October to 7 December, 4,124 transcripts | scan of the transcripts, one day recounted |
 
 ### Counting trap: check the tool you count with
@@ -224,7 +225,7 @@ I scanned the transcripts for every write and edit of the global file and found 
 - The yes answers were found by their wording and not read in context, so a few may answer another question. I give no rate per 100 messages for them, because the 39 come from the incomplete copy.
 - The check run afterwards counts every file name with an extension, even when the file does not exist, so it counts somewhat too much, in both stretches alike.
 - The two stretches differ in length and in the work I did, and the daily share moved. I did not check why.
-- The days of the rules and checks come from my notes and file dates, not from a log of when each one was active. I did not show that the rule or the check alone caused the drop in the agents' misses.
+- The days of the rules and checks come from my notes and file dates, not from a log of when each one was active. From these sessions alone I could not tell whether the rule or the check caused the drop in the agents' misses, which is why I ran the controlled test of 10 December.
 - Only some moments of the file size are known exactly, and the other sizes come from copies saved before a trim. The sizes right after the second and third trim were not saved. The sizes after the fourth and fifth trim were saved, and those of 9 December are bytes, so the 86 percent is a ratio of bytes.
 - The 29.0 KB before the first trim is the saved long form in the detail file with its own heading. The rule text alone is 28.8 KB (28,766 bytes), and the 9,437 tokens were counted on that.
 - Tokens are the model's own count, made with Claude Code on Claude Sonnet 5, minus a fixed baseline for the empty request (621 tokens on 7 December, 639 before), and each file was counted twice. Kilobytes are bytes divided by 1,000. Other models, Codex included, give other counts.

@@ -1,10 +1,10 @@
 # Run three agents with one in charge
 
-Jakob Christensen · 2026-12-09
+Jakob Christensen · 2026-12-11
 
 My setup: one person on Windows 10, working alone, with changes going straight onto the main branch without a review.
 
-Measured 6 November to 9 December 2026 in the files of Claude Code, Codex and Antigravity, with their documentation read on 9 December.
+Measured 6 November to 9 December 2026 in the files of Claude Code, Codex and Antigravity, with their documentation read on 9 December and one marker test of AGENTS.md on 11 December.
 
 Several coding agents on one machine get in each other's way, and the numbers you read from their files mislead you about who did what. In my setup Claude Code, Codex (OpenAI's coding agent, not the ChatGPT chat app) and Antigravity (Google's coding agent, which runs Gemini models) work side by side: Claude Code leads, and Codex and Antigravity mostly run headless, which means a command starts them and nobody types into them. From 6 November to 3 December I started 177 Codex sessions myself and Claude started 59 headless ones. From 4 to 9 December it was 5 sessions by me against 211 headless runs, 192 of them on 8 December, one day after I built launchers (small scripts through which one agent starts another), so I do not yet know whether that stays normal. If you add a second or third agent, count the way this page does. These 3 rules for your agents and 4 habits for you are what I would set up first.
 
@@ -62,7 +62,7 @@ Every line in a rule file is read on every request. The three rules above are 1,
 
 2. **Keep one rules file that all three read.** Keep your rules in AGENTS.md and let CLAUDE.md pull it in with an import line. Check the size against the smallest limit, which is Antigravity's 24,000 bytes per file. In Claude Code, the setting Project instructions in `/config` set to `claude-md-and-agents-md` makes it read both files.
 
-   Why: Claude Code reads AGENTS.md on its own only when no CLAUDE.md exists in the folder or above it (from version 2.1.277), so with a CLAUDE.md it needs an import line or the setting. Codex stops adding rule files after 32 KiB in total. Antigravity cuts every rule file at 24,000 bytes and shares a 20,000-token budget between all active rules, and above that it replaces the largest files with a pointer.
+   Why: Claude Code reads AGENTS.md on its own only when no CLAUDE.md exists in the folder or above it (from version 2.1.277), so with a CLAUDE.md it needs an import line or the setting. Codex stops adding rule files after 32 KiB in total. Antigravity cuts every rule file at 24,000 bytes and shares a 20,000-token budget between all active rules, and above that it replaces the largest files with a pointer. On 11 December a marker test showed that Antigravity and Codex both read an AGENTS.md: an empty folder, a rules file telling the agent to begin every answer with a made-up word, and both answers began with it (see Claims checked).
 
    Keep the one shared file below the smallest of these limits. [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) shows how to keep that shared file short and write each correction into it only once.
 
@@ -133,6 +133,7 @@ Each of these traps inflated my first numbers.
 - Who wrote the 556 commits without a co-author line cannot be read from git. Branch counts include remote branches, and deleted branches are not visible.
 - Codex's sandbox on Windows 10 is documented as best effort and its newer sandbox needs Windows 11. The sandbox problems of 8 December are from the text of my own rule notes, not from a test.
 - Counts are a snapshot of 9 December. Whether the run records of my launcher script for painting show runs that stopped on a quota error, I did not read.
+- The marker test of 11 December ran each agent once, in an empty folder. It shows that AGENTS.md is read, not how reliably, and not whether the agent keeps to what it says over a long session.
 - Token use is not compared, and there is no measured cost per task for any of the three.
 
 ## Sources

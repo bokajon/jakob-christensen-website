@@ -1,6 +1,6 @@
 # 6 Rules + 3 Habits to finish Sessions cleanly
 
-Jakob Christensen · 2026-11-29
+Jakob Christensen · 2026-12-11
 
 My setup: one person on Windows 10, working alone, with no review by anyone else before work is merged.
 
@@ -42,7 +42,7 @@ Much of it is more than a week old: 55 of the 68 branches, 11 of the 21 work fol
 
 When I opened the 11 work folders whose uncommitted changes were older than a week, only one held real work: a change to a game project's speed tests that looks finished, spread over four files and never committed. Five held the same generated copy of a settings file, two held Python cache files, one an 82 MB test build, one a leftover line in a preview config, and one a two-line menu change on a branch that never reached main. In the list, all eleven looked alike.
 
-The closest I have to a check of the main rule: in October and November, 349 of my sessions had created a branch and ended with my closing word as the last paragraph of the agent's final message ("Done." or "Fertig.", the German word for it). For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I cannot tell. It counts what happened without the rules, so it is no test of them, and the 11 may include squash merges.
+The closest I have to a check of the main rule: in October and November, 349 of my sessions had created a branch and ended with my closing word as the last paragraph of the agent's final message ("Done." or "Fertig.", the German word for it). For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I cannot tell. It counts what happened without the rules, so it is no test of them (the controlled test further down is), and the 11 may include squash merges.
 
 ## Check your own setup
 
@@ -72,9 +72,13 @@ Paste these rules into the file your agent reads at the start of every session: 
 
    Why: Once the chat is closed, it is easy to forget which branch it was working on. An unmerged branch then looks the same whether it is still in progress or simply forgotten.
 
+   Effect measured: in the controlled test the agent committed and merged in 23 of 23 runs with the rules and in 1 of 24 without them. The rules file held all rules at once, so the test cannot pin this on this rule alone.
+
 2. **Never say done while something is open.** Never report "done" while something is open. Before you report completion, check your task's required checks, open questions, uncommitted changes and unfinished background jobs, and do not change unrelated work to satisfy this. A job counts as finished only when its exit status or task state confirms that it ended, and you check separately that it succeeded. If something is still open, end with what it waits for. In Claude Code, a hook can enforce this: a `Stop` hook that exits with code 2 sends the agent back to work with the script's message.
 
    Why: A check here means the project's tests, lint and build. "Done" reads like permission to close the chat. If something is still running at that moment, nobody is watching it anymore.
+
+   Effect measured: in the controlled test the working tree was clean at the end in 19 of 23 runs with the rules and in 1 of 24 without them, but a background process was still running in 5 of 23 runs against 3 of 24, so the rules did not make the agent stop what it had started.
 
 3. **Check the branch before removing its worktree.** Remove a worktree from outside its folder, and only after its branch is in the default branch and the folder holds no uncommitted work: `git merge-base --is-ancestor <branch> <default>` succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, `git merge-tree --write-tree <default> <branch>` exits with 0 and prints the same id as `git rev-parse <default>^{tree}`, which means merging the branch now would add nothing. If anything is unclear, keep the branch and the folder. Delete the branch with `git branch -d`, and use `-D` only after that second check. In Claude Code, a hook can enforce this: a script can run these checks before the agent removes the work folder.
 
@@ -91,6 +95,8 @@ Paste these rules into the file your agent reads at the start of every session: 
 6. **Write down what you put off.** Write every step you put off into the project's existing to-do or handoff file in the repository, in the same turn, without duplicates. If the project has none, ask where to put it. Do not edit files during read-only tasks.
 
    Why: A step that exists only in a chat is out of sight once it is closed. A file in the repository is still there when the next session starts.
+
+   Effect measured: in the controlled test the agent changed the to-do file in 6 of 23 runs with the rules and in none of 24 without them.
 
 ## What these rules cost
 
@@ -117,6 +123,8 @@ Read its answer before you act on it: it can count a rule as already there on a 
 3. **Let a hook catch a false "done".** In Claude Code, ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs. In other agents, ask whether they offer a similar hook. Without a script, you can type `/goal` with a condition such as "everything is committed, merged and pushed": after each answer a model checks the condition and sends the agent back to work until it holds. It applies to the current session only.
 
    Why: A Stop hook is a small script Claude Code runs when the agent finishes responding normally. "Why a hook" below lists what to watch out for. A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time.
+
+   The controlled test used no hook, so this habit was not tested.
 
 ## Did the rules work?
 
@@ -243,7 +251,7 @@ The counts are a snapshot of 2026-12-07, taken read-only. The 2026-12-01 counts 
 
 ### Changes to this page
 
-On 2026-12-10: added the chapter Did the rules work? with a controlled test of the rules, counted on commits, merges and what was left open. On 2026-12-09: the text now says that 11 of 349 sessions that said done left a branch unmerged, and that the rules are meant to make agents finish, not shown to. The token count of the rules is 560, as the downloaded text gives it. The hook advice now names the limit of 8 blocks in a row and the lists of background jobs the hook receives, and mentions /goal. The table row on work folders is complete. Rule texts are unchanged. Before that, on 2026-12-07: I counted the open branches, worktrees and unpushed commits again and show the 2026-12-01 counts next to them. I also opened the 11 work folders with uncommitted changes older than a week and describe what they held. Each open item now has an age. I looked up deleted branches in merge commits, commit hashes, delete commands and merge logs, so only 43 of 349 sessions are left as "cannot tell". Before that: added a self-check prompt, a note on what the rules cost with a prompt to compare them with your own file, and a table of how long the safety nets hold.
+On 2026-12-11: the rules on merging, on not saying done while something is open and on writing down what was put off now show what the controlled test found, and the page says that the test used no hook. On 2026-12-10: added the chapter Did the rules work? with a controlled test of the rules, counted on commits, merges and what was left open. On 2026-12-09: the text now says that 11 of 349 sessions that said done left a branch unmerged, and that the rules are meant to make agents finish, not shown to at that time. The token count of the rules is 560, as the downloaded text gives it. The hook advice now names the limit of 8 blocks in a row and the lists of background jobs the hook receives, and mentions /goal. The table row on work folders is complete. Rule texts are unchanged. Before that, on 2026-12-07: I counted the open branches, worktrees and unpushed commits again and show the 2026-12-01 counts next to them. I also opened the 11 work folders with uncommitted changes older than a week and describe what they held. Each open item now has an age. I looked up deleted branches in merge commits, commit hashes, delete commands and merge logs, so only 43 of 349 sessions are left as "cannot tell". Before that: added a self-check prompt, a note on what the rules cost with a prompt to compare them with your own file, and a table of how long the safety nets hold.
 
 ## Sources
 
