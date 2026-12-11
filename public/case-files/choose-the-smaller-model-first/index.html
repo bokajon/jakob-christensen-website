@@ -278,7 +278,7 @@ body > .view-toggle { display: none !important; }
 .cs-side a[aria-current="page"], .cs-side a.is-on { color: var(--accent); }
 .cs-who { display: flex; align-items: center; gap: 0.35rem; margin: 0 0 0.6rem 0.6rem; }
 .cs-who .tb-home { display: flex; align-items: center; gap: 0.5rem; color: var(--fg); font-weight: 600; font-size: 1.05rem; letter-spacing: 0.01em; white-space: nowrap; }
-.cs-who .tb-mark { display: inline-grid; place-items: center; box-sizing: border-box; width: 1.6rem; height: 1.6rem; padding: 0; border-radius: 0.4rem; background: #b9b6b2; color: #121110; font-family: "Plus Jakarta Sans", "Figtree", system-ui, sans-serif; font-weight: 800; font-size: 0.68rem; letter-spacing: 0.02em; line-height: 1; transition: background-color 0.15s ease; } /* JC as text, same 1.6rem square as the old image, smaller letters leave room around them, grey at rest, gold on hover (Jakob, 2026-12-11) */
+.cs-who .tb-mark { display: inline-grid; place-items: center; box-sizing: border-box; min-width: 2.1rem; height: 1.75rem; padding: 0 0.4rem; border-radius: 0.4rem; background: #b9b6b2; color: #121110; font-family: "Plus Jakarta Sans", "Figtree", system-ui, sans-serif; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.02em; line-height: 1; transition: background-color 0.15s ease; } /* JC as text with room around it, grey at rest, gold on hover (Jakob, 2026-12-11) */
 .cs-who .tb-home:hover .tb-mark, .cs-who .tb-home:focus-visible .tb-mark { background: var(--accent); }
 .cs-who .tb-home:hover .tb-name { color: var(--accent); }
 .cs-who .tb-name { transition: color 0.15s ease; }
