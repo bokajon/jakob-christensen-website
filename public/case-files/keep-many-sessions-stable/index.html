@@ -551,7 +551,7 @@ body > .view-toggle { display: none !important; }
           <h3 class="t">Retry a red check once with one worker</h3>
           <p class="r">If a check fails under load, repeat it once with a single worker. If it fails again, the failure counts. If the retry passes, name the test in your merge report as a possible flaky test or concurrency bug.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-7">Why</button><div class="why-body" id="why-7" hidden><p>Only the agent can put the possible concurrency problem into the report to the human, so this is one line in the agent rules.</p><p>Under load a test can fail on timing alone, for example on a time limit because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-7">Why</button><div class="why-body" id="why-7" hidden><p>Under load a test can fail on timing alone, for example on a time limit because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code.</p></div></div>
       </li>
     </ol>
     <p>Letting a small <span class="term" data-term="commit">commit</span> test only the files it touches, and running the <span class="term" data-term="full-check">full check</span> only when you integrate, is measured in <a href="/case-files/rules-for-faster-sessions/">Case #002</a>. It also matters here: a full test run on every commit starts test workers far more often than needed, and when several sessions commit at the same time those runs stack up. Integrating means merging a finished branch into main after the full check.</p>
@@ -646,12 +646,10 @@ body > .view-toggle { display: none !important; }
         <li>Only one setup was measured: one person, one Windows machine, one project at that time.</li>
         <li>How much any single rule helps was not measured, because I introduced the rules on different days (dates in the table above). Running tests in forks instead of threads was not measured on its own either.</li>
         <li>The first average (24 a day) covers 5 November to 13 November 19:37. The second (2 a day) covers the days after that up to 29 November.</li>
-        <li>The labels are my reading of that page, not something I measured.</li>
-        <li>The size of the eight agent rules is about 1,070 characters, which I estimate at 270 tokens (characters divided by 4, not a measurement).</li>
       </ul>
 
       <h3>Changes to this page</h3>
-      <p>What changed: a prompt to count your own leftovers, a label on each rule, the cost of the rules and a prompt to fit them to your file, the limits moved into the chapter on how the numbers were measured, a chapter on why memory looks free while allocations fail, and a chart title that states the finding. Rule text and numbers are unchanged.</p>
+      <p>On 2026-12-11: removed three leftover sentences from the first version of this page, which had eight rules. Before that: a prompt to count your own leftovers, a label on each rule, the cost of the rules and a prompt to fit them to your file, the limits moved into the chapter on how the numbers were measured, a chapter on why memory looks free while allocations fail, and a chart title that states the finding. Rule text and numbers are unchanged.</p>
     </details>
 
     <details id="ch-sources">
@@ -667,7 +665,7 @@ body > .view-toggle { display: none !important; }
       <li>User reports on GitHub, not confirmed by Anthropic: <a href="https://github.com/anthropics/claude-code/issues/48398">#48398</a> (orphaned dev servers after a desktop app crash on Windows), <a href="https://github.com/anthropics/claude-code/issues/41742">#41742</a> (node and bash processes not released on Windows), <a href="https://github.com/anthropics/claude-code/issues/67163">#67163</a> (1,220 orphaned node.exe processes after Playwright runs), <a href="https://github.com/anthropics/claude-code/issues/96299">#96299</a> (claude.exe processes piling up over a day), <a href="https://github.com/anthropics/claude-code/issues/66151">#66151</a> (child processes of Stop hooks survive on Windows)</li>
     </ul>
     </details>
-    <p class="changelog"><span>Measured: 20 October to 29 November 2026</span><span>Updated: 2026-12-06</span></p>
+    <p class="changelog"><span>Measured: 20 October to 29 November 2026</span><span>Updated: 2026-12-11</span></p>
     <!--next-card:start--><!--next-card:end-->
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">

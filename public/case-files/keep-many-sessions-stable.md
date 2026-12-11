@@ -97,6 +97,14 @@ Each row is something I claim on this page, next to what the logs showed.
 | "Leftover dev servers and test workers were the main memory users." | Until 13 Nov 19:37, `node.exe` stood in the top three of 304 warnings 420 times (one warning can name several `node.exe` processes). Afterwards it did so 26 times in 34 warnings. The warning names programs, not whether they were leftovers. |
 | "The cleanup freed the memory." | The session that ran it reported "10.9 GB commit free instead of 2.1 GB, 4 node processes instead of 42" (13 Nov, 19:37). Commit is the memory Windows has promised to programs, so "commit free" is how much it can still promise. The measurement was not repeated. |
 
+### Check your own setup (the leftovers prompt)
+
+I ran this prompt once in a scratch project before putting it here (6 December 2026, Claude Code 2.1.268, Haiku). It reported 31 Node processes, and a count a few minutes later gave 32, so it was off by one, as processes come and go. It listed the four ports Node programs were using and found the dev server I had started on port 5199 as a test. It gave no start time for a few processes and said so. My first wording asked for each process's own folder and got "couldn't retrieve directory info", because Windows does not show it. That is why the prompt asks for the folder named in the command line.
+
+### What the rules cost (the comparison prompt)
+
+I ran it once in a scratch project with Claude Sonnet 5.5, a rules file of three lines and the eight rules of the first version of this page. It found the line "Run the full test suite before every commit" in conflict with the small-commit rule, which Case #002 owns now, a partial match for the rules on dev servers after the merge and on fixed ports, and the five rules on leftovers, the watcher, test processes, the integration lock and the retry missing. The same prompt with Haiku returned only a list of the two file names, so use a larger model for this one.
+
 ## Why crashes can happen while memory looks free
 
 What limits Windows is the memory it has promised to programs (its commit charge), which cannot exceed the commit limit. The limit is the RAM plus the page file, the space on disk that Windows uses as overflow. When a program asks for more memory than the limit allows, the request fails, even if Task Manager shows RAM that nobody is using. That fits what I saw, but I did not record the commit figures at the moment of a crash, so it is the likely mechanism, not a proven one. The warning (event 2004) means the commit charge has reached a critical level. This follows a Microsoft blog post of 2008 about Windows Vista and Server 2008 and a Microsoft Learn page of 2010 about Windows Server 2008 R2, so check your own Windows version.
@@ -153,6 +161,10 @@ The counts are a snapshot of 2026-11-29. Session numbers come from local transcr
 - Only one setup was measured: one person, one Windows machine, one project at that time.
 - How much any single rule helps was not measured, because I introduced the rules on different days (dates in the table above). Running tests in forks instead of threads was not measured on its own either.
 - The first average (24 a day) covers 5 November to 13 November 19:37. The second (2 a day) covers the days after that up to 29 November.
+
+### Changes to this page
+
+On 2026-12-11: removed three leftover sentences from the first version of this page, which had eight rules. Before that: a prompt to count your own leftovers, a label on each rule, the cost of the rules and a prompt to fit them to your file, the limits moved into the chapter on how the numbers were measured, a chapter on why memory looks free while allocations fail, and a chart title that states the finding. Rule text and numbers are unchanged.
 
 ## Sources
 
