@@ -6,7 +6,7 @@ My setup: one person on Windows 10, with changes going straight onto the main br
 
 Measured October and November 2026 in Claude Code.
 
-My agent sessions felt slow, so I measured where the time went. The agent was working in 59 % of the time, and in the other 41 % it was waiting for me to answer. These 6 rules and 3 habits shorten both.
+My agent sessions felt slow, so I measured where the time went. The agent was working 59 % of the time and waiting for me to answer the other 41 %. These 6 rules and 3 habits shorten both.
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/cold-case](https://jakobchristensen.com/skills/cold-case/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/)
 
@@ -18,7 +18,7 @@ Rule of thumb: **Session time ≈ back-and-forths × (agent time + your reply ti
 
 The formula needs averages, not medians, because a few very long turns carry much of the time (the numbers are in the chapter on how the numbers were measured).
 
-Where the session time went: the agent was working in 59 % of it (487 h of 823 h), and it was waiting for my reply in 41 %. This is from 2,018 of my own sessions. How this was measured is at the end of the page.
+Where the session time went: the agent was working 59 % of it (487 h of 823 h) and waiting for my reply the other 41 %. This is from 2,018 of my own sessions. How this was measured is at the end of the page.
 
 The checks are the biggest block of agent time that I could name, but not most of it: calls of the full check took 14 % of the agent time (69 of 487 h), and the other test and lint calls another 7 %. A check runs the project's tests, its lint and its build. The agent often needs only the related tests, which cover the changed files. Typically the related tests took 24 s and the full check 62 s.
 
@@ -30,7 +30,7 @@ Anthropic's best practices page says a line in this file is a request the agent 
 
 1. **Test only what changed.** Before a commit, run the smallest relevant check for the changed files (for example `vitest related --run <files>`). Run the full check before you merge or open a pull request, and again when related tests cannot be identified.
 
-   Why: The commit waits until the tests are through, so a shorter test run means a shorter wait.
+   Why: The commit waits until the tests are done, so a shorter test run means a shorter wait.
 
 2. **Long commands go to the background.** Run any command that may take more than about two minutes in the background. While it runs, keep doing independent work, and end your reply only when nothing else is left to do. When the notification arrives, check the result before you report the work as done. Never wait in a loop. In Claude Code, a foreground command that reaches its timeout moves to the background by itself, and the environment variable `BASH_DEFAULT_TIMEOUT_MS` sets that timeout (default two minutes).
 
@@ -121,7 +121,7 @@ Tested on 2026-12-06 in a throwaway project whose file said "run the full test s
 
 ### Summary
 
-- Across 2,018 of my Claude Code sessions in October and November 2026, the agent worked in 59 % of the session time (487 h of 823 h) and I took the rest to reply.
+- Across 2,018 of my Claude Code sessions in October and November 2026, the agent worked 59 % of the session time (487 h of 823 h) and I took the rest to reply.
 - Only rule 5 has a measured effect. The other numbers show where the time goes, not whether a rule fixed it.
 
 ### Measurements

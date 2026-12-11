@@ -90,7 +90,7 @@ Claude Code has built-in versions of some parts of this loop. I read its documen
 - **Auto memory.** Claude Code can save notes for itself from the corrections you give it. It is on by default in local sessions, and the first 200 lines or 25 KB of its index file load at the start of each session. That covers part of rules 1 and 6 without a line in your rules file, but the notes are context and not enforced, so rule 4 still applies.
 - **The same trigger.** The documentation tells you to add a line to your rules file when Claude "makes the same mistake a second time", which is rule 1.
 - **A size target.** The documentation aims for under 200 lines per file and says that longer files lower how well the agent follows them. It counts lines, and a line can be long: the file I reset on 9 December had 76 lines and 24.5 KB.
-- **Rules for some files only.** A file in the folder `.claude/rules/` that starts with a `paths:` list loads only when the agent works with matching files, for example `src/api/**/*.ts`. Without `paths:` it loads at the start of every session. That suits instructions for one kind of file, not the history of a rule (rule 6).
+- **Rules for some files only.** A file in the folder `.claude/rules/` that starts with a `paths:` list loads only when the agent works on matching files, for example `src/api/**/*.ts`. Without `paths:` it loads at the start of every session. That suits instructions for one kind of file, not the history of a rule (rule 6).
 
 ## Habits for you (an agent cannot do these)
 
@@ -159,7 +159,7 @@ Hooks add text to the agent's context, for example when a session starts. The av
 
 ### Are other people's rules files this big?
 
-From the 300 GitHub repositories with the most stars I fetched the CLAUDE.md and AGENTS.md at the top. Without 35 pointer files under 100 bytes, the other 171 have a median of 7,189 bytes, and 16 are over 23.5 KB, the size of mine after the fourth trim. A second sample, repositories tagged claude-code, gave a median of 7,768 bytes. So a large personal file is not unusual at the top end, but most files are much smaller.
+From the 300 GitHub repositories with the most stars I fetched the CLAUDE.md and AGENTS.md at the top. Apart from 35 pointer files under 100 bytes, the other 171 have a median of 7,189 bytes, and 16 are over 23.5 KB, the size of mine after the fourth trim. A second sample, repositories tagged claude-code, gave a median of 7,768 bytes. So a large personal file is not unusual at the top end, but most files are much smaller.
 
 ### Does a long rules file change what the agent follows?
 
@@ -172,7 +172,7 @@ Only two marks dropped out, a red and an orange circle at the start of a line th
 | Claim | What I found |
 | --- | --- |
 | "If you say it once, the agent will remember." | Not in my data. The link correction took eight messages, and the rule that existed already did not fire, because its trigger was too narrow. |
-| "A rule in the file is enough." | No. My link corrections stayed at the same rate after the rule (8 in 5,310 messages before, 3 in 2,179 after), and each of the three later ones was about a kind of link the check did not cover yet. With the rule as its own line and a check, 13.0% of the agents' replies still named a file without a link, against 25.6% before, and on 4 to 7 December the daily share was back at 16.2 to 22.2%. The check stopped 669 of those replies before they reached me. In the controlled test with the rule alone, 9 of 20 last replies were fully linked, with the check alone 12 and with both 15, so the rule helps on the first reply and still is not enough. |
+| "A rule in the file is enough." | No. My link corrections stayed at the same rate after the rule (8 in 5,310 messages before, 3 in 2,179 after), and each of the three later ones was about a kind of link the check did not cover yet. With the rule as its own line and a check, 13.0% of the agents' replies still named a file without a link, against 25.6% before, and on 4 to 7 December the daily share was back at 16.2 to 22.2%. The check stopped 669 of those replies before they reached me. In the controlled test with the rule alone, 9 of 20 last replies were fully linked, with the check alone 12 and with both 15, so the rule helps with the first reply but is still not enough. |
 | "A permission given once is given for good." | Only if it is written down as a standing one. Before I wrote it down I typed a yes at least 42 times, and at least four more after 1 December. |
 | "Write every correction into the rules file." | Not every one. Doing that more than tripled my global file in three weeks. |
 | "A trim makes the file short for good." | Not for the first four trims. After the first the file was back near its old size within three days, and two days after the fourth it was still large. The fifth cut it by 86 percent, and that is too new to say whether that lasts. |
