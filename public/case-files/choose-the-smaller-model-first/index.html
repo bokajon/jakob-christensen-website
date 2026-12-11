@@ -247,6 +247,15 @@ main details:not(.terms) tr:last-child td { border-bottom: 0; }
 .jump-back:focus-visible::after { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .jump-back, .jump-back::after { transition: none; } }
 </style>
+<style id="sf-box">
+.sf-box{margin:0 0 1.2rem;padding:.9rem 1.1rem 1rem;border:1px solid var(--border);border-left:3px solid var(--learn);border-radius:.6rem;background:var(--surface)}
+.sf-box .sf-h{margin:0 0 .4rem;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--learn)}
+.sf-box p{margin:0;font-size:1rem;line-height:1.5}
+.sf-box p + p{margin-top:.5rem}
+.sf-box .sf-ref{color:var(--muted);font-size:.92rem}
+.figbox .figt{font-size:1.05rem;line-height:1.35}
+.figbox .fig-note{margin:-.3rem 0 .7rem;font-size:.8rem;color:var(--muted)}
+</style>
 <!--site-nav-css:start-->
   <style>
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
@@ -509,15 +518,6 @@ body > .view-toggle { display: none !important; }
   @media (prefers-reduced-motion: reduce) { .view-toggle::after { transition: none; } }
 </style>
 <!--cb:head:end-->
-<style id="sf-box">
-.sf-box{margin:0 0 1.2rem;padding:.9rem 1.1rem 1rem;border:1px solid var(--border);border-left:3px solid var(--learn);border-radius:.6rem;background:var(--surface)}
-.sf-box .sf-h{margin:0 0 .4rem;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--learn)}
-.sf-box p{margin:0;font-size:1rem;line-height:1.5}
-.sf-box p + p{margin-top:.5rem}
-.sf-box .sf-ref{color:var(--muted);font-size:.92rem}
-.figbox .figt{font-size:1.05rem;line-height:1.35}
-.figbox .fig-note{margin:-.3rem 0 .7rem;font-size:.8rem;color:var(--muted)}
-</style>
 </head>
 <body>
   <!--site-nav:start--><div class="pg-prog" aria-hidden="true"><span></span></div>
