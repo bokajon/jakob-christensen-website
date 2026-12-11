@@ -551,7 +551,7 @@ body > .view-toggle { display: none !important; }
     </ul>
     <p class="cap">Much of it is more than a week old: 55 of the 68 branches, 11 of the 21 worktrees with uncommitted changes and 26 of the 45 commits without a remote copy. Some of it is work in progress, but a list of branches does not tell you which. So the agent should finish its part before it says done.</p>
     <p class="cap">When I opened the 11 work folders whose uncommitted changes were older than a week, only one held real work: a change to a game project's speed tests that looks finished, spread over four files and never committed. Five held the same generated copy of a settings file, two held Python cache files, one an 82 MB test build, one a leftover line in a preview config, and one a two-line menu change on a branch that never reached main. In the list, all eleven looked alike.</p>
-    <p class="cap">The closest I have to a check of the rule of thumb above is this: of my sessions in October and November, 349 had created a branch and ended with my closing word ("Done." or "Fertig.", the German word for it) as the last paragraph of the agent's final message. For 295 of the 349 every branch was merged, for 11 at least one branch was not, and for 43 I cannot tell. It counts what happened without the rules, so it does not test them (the controlled test further down does), and the 11 sessions with an unmerged branch may include squash merges.</p>
+    <p class="cap">The closest I have to a check of the rule of thumb: in October and November, 349 of my sessions created a branch and ended with my closing word ("Done." or "Fertig.", the German word for it) as the last paragraph of the agent's final message. In 295 of them every branch was merged, in 11 at least one was not, and in 43 I cannot tell. These sessions ran without the rules, so they do not test them (the controlled test further down does), and the 11 may include squash merges.</p>
 
     <section class="box" id="check-your-setup">
       <h2>Check your own setup</h2>
@@ -622,7 +622,7 @@ body > .view-toggle { display: none !important; }
 
     <section class="box" id="rule-cost">
       <h2>What these rules cost</h2>
-      <p>Every line in the rules file is sent with every session. These six rules come to about 560 <span class="term" data-term="token">tokens</span>. That is small, but <a href="/case-files/write-corrections-down-once/">Case #010</a> recommends a short rules file, so do not paste them blindly. Give your agent this prompt first and paste the six rules below it:</p>
+      <p>Every line in the rules file is read on every request. These six rules come to about 560 <span class="term" data-term="token">tokens</span>. That is small, but <a href="/case-files/write-corrections-down-once/">Case #010</a> recommends a short rules file, so do not paste them blindly. Give your agent this prompt first and paste the six rules below it:</p>
       <pre id="checkprompt"><code>Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me three things: which of these rules I already have in other words, which of them contradict a rule of mine, and which are missing from my file. Change nothing.
 
 [paste the six rules here]</code></pre>
@@ -710,7 +710,7 @@ body > .view-toggle { display: none !important; }
 
       <h3>Summary</h3>
       <ul>
-        <li>On 2026-12-07 my 14 repositories held 146 extra worktrees, 68 local branches not in the default branch, and 45 commits on no remote (in 3 of the 9 repositories with a remote). On 2026-12-01 the same counts were 132 worktrees, 61 branches and 112 commits. 1,050 of 2,659 main sessions (sessions I started myself, not helper agents) in October and November ended with my closing word ("Fertig.", German for "Done.", or "Done.") as the last paragraph of the agent's final message. 349 of them created a branch. For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I still cannot tell.</li>
+        <li>On 2026-12-07 my 14 repositories held 146 extra worktrees, 68 local branches not in the default branch, and 45 commits on no remote (in 3 of the 9 repositories with a remote). On 2026-12-01 the same counts were 132 worktrees, 61 branches and 112 commits. 1,050 of 2,659 main sessions (sessions I started myself, not helper agents) in October and November ended with my closing word ("Done." or "Fertig.", the German word for it) as the last paragraph of the agent's final message. 349 of them created a branch. For 295 of those 349 every branch was merged, for 11 at least one branch was not, and for 43 I still cannot tell.</li>
         <li>A controlled test on 10 December found that with the rules the agent committed and merged in 23 of 23 runs, without them in 1 of 24. The cost per run did not differ.</li>
         <li>Most open items are older than a week: 55 of the 68 branches, 11 of the 21 worktrees with uncommitted changes and 26 of the 45 commits on no remote. No branch is older than 30 days, but 22 of the 45 commits on no remote are older than 30 days.</li>
       </ul>

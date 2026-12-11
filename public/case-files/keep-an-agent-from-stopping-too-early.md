@@ -10,7 +10,7 @@ My agents kept ending a job with work still left, and I kept typing a one-word m
 
 **Relevant skills:** [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/strays](https://jakobchristensen.com/skills/strays/)
 
-An agent that stops too early costs me more than a slow one, because I find out only when I look at the screen again. In about five weeks I had to wake an agent 135 times after it had really ended its turn: 84 times with a bare one-word "continue", 36 times with a short order like "done, continue" and 15 times with a longer message asking why it had stopped. Before I typed, the agent had sat finished for a median of 4.7 minutes. A small controlled test of my stop hook on invented jobs found nothing to fix (its limits are in the chapter on that test).
+An agent that stops too early costs me more than a slow one, because I find out only when I look at the screen again. In about five weeks I had to wake an agent 135 times after it had really ended its turn: 84 times with a bare one-word "continue", 36 times with a short order like "done, continue" and 15 times with a longer message asking why it had stopped. Before I typed, the agent had sat finished for a median of 4.7 minutes.
 
 Rule of thumb: **An agent stops only when the job is done or the next decision is mine.** Everything else is a reason to keep working. The most common wrong stop is waiting for a result.
 
@@ -72,7 +72,7 @@ Every line in a rules file is read on every request. The four rules above, as do
 
    Why: Even with my hook, 301 stops with open items got through in one week, 43 of them after the hook had used up its blocks. A hook cannot decide whether the job is really done.
 
-   In Claude Code, the cap is built in: after 8 blocks in a row Claude Code ends the turn anyway, and the count starts again whenever the agent calls a tool. The setting `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` changes that number. The Codex documentation names no such cap, so a Codex hook needs its own. The input of a stop hook holds the agent's last message as `last_assistant_message`, so the hook does not have to open the session file. In Claude Code, a stop hook can also be a prompt hook, where a model reads the input and decides whether the job is done. Codex reads such hooks but skips them.
+   In Claude Code the cap is built in: after 8 blocks in a row the turn ends anyway, and the count starts again whenever the agent calls a tool. The setting `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` changes that number. The Codex documentation names no such cap, so a Codex hook needs its own. The input of a stop hook holds the agent's last message as `last_assistant_message`, so the hook does not have to open the session file. In Claude Code, a stop hook can also be a prompt hook, where a model reads the input and decides whether the job is done. Codex reads such hooks but skips them.
 
    Effect I could measure: from 1 to 7 December the hook blocked a stop 331 times. The agent kept working after 175 of them (53 %) and stopped again at once after 156. In 43 of the 175 (13 % of all blocks) the open items did not come back at a later block, and I counted these blocks as closed. That does not prove the job was finished (see How the numbers were measured).
 
@@ -84,7 +84,7 @@ Every line in a rules file is read on every request. The four rules above, as do
 
 ## Does the stop hook help in a controlled test?
 
-On 11 December I tried to test the stop hook the way I tested the rules of Case #003 on finishing sessions cleanly. Sonnet 5.5 got small invented repositories, each with a to-do file and a list of changes to make, once without a hook and once with a stop hook. My hook blocked the end of a turn while the to-do file had an unticked line or the last message named open work, and it gave up after 3 blocks. Tests that the agent could not see counted how many of the parts each run had solved. I made the tasks harder twice, so there are three versions, with 4, 6 and 14 parts. In total I ran 10 runs for 1.37 dollars.
+On 11 December I tried to test the stop hook the way I tested the rules of Case #003 on finishing sessions cleanly. Sonnet 5.5 got small invented repositories, each with a to-do file and a list of changes to make, once without a hook and once with a stop hook. My hook blocked the end of a turn while the to-do file had an unticked line or the last message named open work, and it gave up after 3 blocks. Tests that the agent could not see counted how many of the parts each run had solved. I made the tasks harder twice, so there are three versions, with 4, 6 and 14 parts. In total that came to 10 runs for 1.37 dollars.
 
 | Version of the tasks | Without hook | With hook |
 | --- | --- | --- |
