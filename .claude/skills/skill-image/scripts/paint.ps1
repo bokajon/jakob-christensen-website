@@ -10,7 +10,7 @@ skill starts Codex. Never call codex_run.ps1 directly.
                                                                     budget.json, rounds and runs used stay counted, the next round is painted
 
 Files under W = <worktree>\temp\skill-image\<name> (image main has no prefix, A and B have "A_" or "B_"):
-  plan.md | plan_A.md          the plan (sections Canvas, Nodes, Arrows, Decisions, Return paths, Labels go into the prompt)
+  plan.md | plan_A.md          the plan (sections Canvas, Composition, Nodes, Arrows, Decisions, Return paths, Labels go into the prompt)
   layout.png | layout_A.png    the layout template (from layout.py), when present it is the FIRST input image
   prompt_rR_vM.md              written by this script from style-prompt.md, the plan and -Correction
   rR_vM\rR_vM.png              what Codex paints (A_rR_vM when the image is A)
@@ -219,7 +219,7 @@ Write-Lock @((Self-Proc))
 # ---- prompts and runs
 $style = Get-Content -LiteralPath $styleFile -Raw
 $plan = Get-Content -LiteralPath $planFile -Raw
-$want = 'Canvas', 'Nodes', 'Arrows', 'Decisions', 'Return paths', 'Labels'
+$want = 'Canvas', 'Composition', 'Nodes', 'Arrows', 'Decisions', 'Return paths', 'Labels'
 $planPart = ''
 $take = $false
 foreach ($line in ($plan -split "`r?`n")) {
