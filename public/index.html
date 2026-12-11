@@ -369,8 +369,6 @@
     .skill-more a { color: var(--accent); font-weight: 700; transition: color 0.15s; }
     .skill-more a:hover, .skill-more a:focus-visible { text-decoration: none; }
     /* The overview link sits at the end of the Cases intro line (Jakob, 2026-12-11). */
-    .cases-intro .cases-overview { color: var(--cases-hue); font-weight: 700; transition: color 0.15s; }
-    .cases-intro .cases-overview:hover, .cases-intro .cases-overview:focus-visible { text-decoration: none; }
     /* In Case Files the case page is the main part, so its link is yellow and larger, unlike the grey skill links. */
     .group-cases .skill-more { font-size: 1.0625rem; }
     .group-cases .skill-more a { color: var(--accent); font-weight: 600; }
@@ -1197,8 +1195,14 @@
             <h3 class="skill-group"><svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 18V9a1.5 1.5 0 0 0-1.5-1.5h-7.2L10.5 5H4.5A1.5 1.5 0 0 0 3 6.5z"/><rect class="f-sheet" x="6.5" y="10.5" width="11" height="6" rx="0.8"/><path class="f-front" d="M3 10.5h18V18a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18z"/></svg><span class="group-text"><span>Cases</span></span></h3>
             <span class="group-meta"><span class="group-count"></span><span class="group-sign" aria-hidden="true"></span></span>
           </summary>
-          <p class="skill-desc cases-intro">Case studies from my agent sessions: one problem each, and what solved it. <a class="cases-overview" href="case-files/">Overview of the Case Files</a></p>
+          <p class="skill-desc cases-intro">Case studies from my agent sessions: one problem each, and what solved it.</p>
           <ul class="skills">
+            <li class="case-intro">
+              <a class="skill-head case-link" href="case-files/">
+                <h4>Case #000: Introduction</h4>
+                <span class="skill-sum">Where to <b>start</b> and how the cases were measured</span>
+              </a>
+            </li>
             <li>
               <a class="skill-head case-link" href="case-files/a-study-in-tokens/" data-skills="cheap-agents fresh lanes measure-ui lie-detector blindfold">
                 <h4>Case #001: The Empty Wallet</h4>
@@ -1365,6 +1369,12 @@
         <section class="side-sec" aria-labelledby="sh-cases">
           <h3 class="side-h" id="sh-cases">Cases</h3>
           <div class="side-cases" id="cases"><ul class="skills">
+            <li class="case-intro">
+              <a class="skill-head case-link" href="case-files/">
+                <h4><span class="case-no">Case #000</span> Introduction</h4>
+                <span class="skill-sum">Where to <b>start</b> and how the cases were measured</span>
+              </a>
+            </li>
             <li>
               <a class="skill-head case-link" href="case-files/a-study-in-tokens/" data-skills="cheap-agents fresh lanes measure-ui lie-detector blindfold">
                 <h4><span class="case-no">Case #001</span> The Empty Wallet</h4>
@@ -1687,7 +1697,7 @@
       // One skill is open at a time, and one group.
       skills.forEach(function (d) { bind(d, skills); });
       groups.forEach(function (g) {
-        var n = g.querySelectorAll("ul.skills > li").length;
+        var n = g.querySelectorAll("ul.skills > li:not(.case-intro)").length;
         var unit = g.dataset.unit || "skill";
         g.querySelector(".group-count").textContent = n + " " + unit + (n === 1 ? "" : "s");
         // The top-level sections are Skills groups, Bundles and Cases: one is open at a time. Bundles is not a <details>, so both sides talk through this event.
