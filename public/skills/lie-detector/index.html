@@ -32,9 +32,13 @@
     h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); margin:0 0 .25rem; letter-spacing:-.02em; }
     h1 .wip { font-size: .5em; font-weight: 400; letter-spacing: 0; color: var(--muted); }
     h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
-    .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
-    .sum:has(+ .byline) { margin-bottom:.35rem; }
-    .byline { color: var(--muted); font-size:.875rem; margin:0 0 1.5rem; }
+    .sum { color: #d9d5d1; font-size:1.2rem; line-height:1.4; margin:0 0 1.5rem; }
+    .sum:has(+ .byline) { margin-bottom:1.1rem; }
+    .byline { display:flex; flex-wrap:wrap; gap:.6rem 2rem; font-size:.9rem; color: var(--fg); margin:0 0 1.5rem; }
+    .byline span { display:flex; flex-direction:column; line-height:1.3; }
+    .byline b { font-size:.65rem; line-height:1; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#78736e; margin-bottom:.3rem; }
+    .byline a { color: inherit; text-decoration:none; }
+    .byline time { font-variant-numeric: tabular-nums; }
     .changelog { margin: 3rem 0 0; font-size: .875rem; color: var(--muted); max-width: none; }
     .changelog span + span::before { content: "·"; margin: 0 .6rem; }
     .changelog + .nextcase { margin-top: 1.25rem; }
@@ -385,7 +389,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
   <main class="page-card">
     <h1 id="top">/lie-detector</h1>
     <p class="sum">Makes your agent measure claims like faster, smaller or unused</p>
-    <p class="byline"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · Created: <time datetime="2026-11-25">2026-11-25</time> · Updated: <time datetime="2026-12-01">2026-12-01</time></p>
+    <p class="byline"><span><b>Author</b><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a></span><span><b>Created</b><time datetime="2026-11-25">2026-11-25</time></span><span><b>Updated</b><time datetime="2026-12-01">2026-12-01</time></span></p>
     <p>Agents often report that something is now faster, smaller or unused after one run, or without running anything at all. Such a claim sounds sure and is usually not measured.</p>
     <p><strong>This skill has the agent measure every claim about speed, size, share, ranking or unused code in your software, and mark what it could not measure as "not checked".</strong></p>
     <figure class="shot"><img src="/skills/lie-detector/workflow_r2_v2.png" width="2172" height="724" alt="Diagram of the lie-detector flow: name the claim and unit, then stop with not checked if it cannot be measured here. Otherwise take the value from the running app. A fixed size or count is read once and goes to the verdict table. Anything else gets a machine load check, stops with not checked if it is not safe to repeat, and is warmed up and repeated, with five more runs once if the spread is over 10 percent. After the median and spread, a second series with the same verdict goes to the table, a different verdict ends as not reproduced and a series that is too long to repeat ends as seen once." loading="lazy"><figcaption>The skill measures a claim about software with a warm-up, repeated runs and values taken from the running app, and a fixed size or count is simply read once. A claim counts as confirmed only when a second series gives the same verdict, otherwise it ends as not reproduced, seen once or not checked. The picture leaves out the mark for a noisy result after the extra runs, the note on machine load, the wait while another session is merging into the main branch, the rule for percentile claims such as p95 and the go-ahead question before a repeat. It also draws the "too long to repeat" case after the first series, although the skill decides that before the series starts.</figcaption></figure>

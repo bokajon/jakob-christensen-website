@@ -32,9 +32,13 @@
     h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); margin:0 0 .25rem; letter-spacing:-.02em; }
     h1 .wip { font-size: .5em; font-weight: 400; letter-spacing: 0; color: var(--muted); }
     h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
-    .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
-    .sum:has(+ .byline) { margin-bottom:.35rem; }
-    .byline { color: var(--muted); font-size:.875rem; margin:0 0 1.5rem; }
+    .sum { color: #d9d5d1; font-size:1.2rem; line-height:1.4; margin:0 0 1.5rem; }
+    .sum:has(+ .byline) { margin-bottom:1.1rem; }
+    .byline { display:flex; flex-wrap:wrap; gap:.6rem 2rem; font-size:.9rem; color: var(--fg); margin:0 0 1.5rem; }
+    .byline span { display:flex; flex-direction:column; line-height:1.3; }
+    .byline b { font-size:.65rem; line-height:1; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#78736e; margin-bottom:.3rem; }
+    .byline a { color: inherit; text-decoration:none; }
+    .byline time { font-variant-numeric: tabular-nums; }
     .changelog { margin: 3rem 0 0; font-size: .875rem; color: var(--muted); max-width: none; }
     .changelog span + span::before { content: "·"; margin: 0 .6rem; }
     .changelog + .nextcase { margin-top: 1.25rem; }
@@ -385,7 +389,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
   <main class="page-card">
     <h1 id="top">/kiln</h1>
     <p class="sum">Builds a batch of game props end to end</p>
-    <p class="byline"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · Created: <time datetime="2026-12-08">2026-12-08</time> · Updated: <time datetime="2026-12-08">2026-12-08</time></p>
+    <p class="byline"><span><b>Author</b><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a></span><span><b>Created</b><time datetime="2026-12-08">2026-12-08</time></span><span><b>Updated</b><time datetime="2026-12-08">2026-12-08</time></span></p>
     <p>A game needs many small props: barrels, carts, fences, crosses. Each one drawn and modelled by hand costs an afternoon, and ten of them in a matching style cost a week. Generators can make each step, but gluing them together by hand (paint a sheet, build a model, cut it apart, make it light enough for a game) is where the time goes.</p>
     <p><strong>This skill runs that whole chain for one batch of ten props. You type a word or a list, and it picks ten assets from your project's catalogue, paints them on one sheet with Codex, builds one 3D model from the sheet with Tripo (a service that generates 3D models from images), cuts the model into ten named parts and thins each part to a game version.</strong></p>
     <figure class="shot"><img src="/skills/kiln/workflow_r2_v1.png" width="2172" height="724" alt="Diagram of the kiln flow: the launcher reads the project config, runs a first-use setup if there is none, stops and says so for an unknown kind, otherwise picks ten assets, writes the sheet prompt and starts one fresh session. That session paints the sheet with Codex, builds the model with Tripo, cuts and thins the parts, writes the closing page, commits and integrates, and files the result in the library." loading="lazy"><figcaption>The skill reads the project config, picks ten assets from the catalogue and starts one fresh <span class="term" data-term="session">session</span> that does the work. The picture shows the default kind, props (ten assets per sheet), and leaves out the other kinds (one asset, building modules) and the checks and retries inside that session.</figcaption></figure>

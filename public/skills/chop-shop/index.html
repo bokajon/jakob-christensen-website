@@ -32,9 +32,13 @@
     h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); margin:0 0 .25rem; letter-spacing:-.02em; }
     h1 .wip { font-size: .5em; font-weight: 400; letter-spacing: 0; color: var(--muted); }
     h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
-    .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
-    .sum:has(+ .byline) { margin-bottom:.35rem; }
-    .byline { color: var(--muted); font-size:.875rem; margin:0 0 1.5rem; }
+    .sum { color: #d9d5d1; font-size:1.2rem; line-height:1.4; margin:0 0 1.5rem; }
+    .sum:has(+ .byline) { margin-bottom:1.1rem; }
+    .byline { display:flex; flex-wrap:wrap; gap:.6rem 2rem; font-size:.9rem; color: var(--fg); margin:0 0 1.5rem; }
+    .byline span { display:flex; flex-direction:column; line-height:1.3; }
+    .byline b { font-size:.65rem; line-height:1; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#78736e; margin-bottom:.3rem; }
+    .byline a { color: inherit; text-decoration:none; }
+    .byline time { font-variant-numeric: tabular-nums; }
     .changelog { margin: 3rem 0 0; font-size: .875rem; color: var(--muted); max-width: none; }
     .changelog span + span::before { content: "·"; margin: 0 .6rem; }
     .changelog + .nextcase { margin-top: 1.25rem; }
@@ -385,7 +389,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
   <main class="page-card">
     <h1 id="top">/chop-shop</h1>
     <p class="sum">Cuts a one-piece 3D model into parts that move</p>
-    <p class="byline"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · Created: <time datetime="2026-12-02">2026-12-02</time> · Updated: <time datetime="2026-12-09">2026-12-09</time></p>
+    <p class="byline"><span><b>Author</b><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a></span><span><b>Created</b><time datetime="2026-12-02">2026-12-02</time></span><span><b>Updated</b><time datetime="2026-12-09">2026-12-09</time></span></p>
     <p>A 3D model often comes as one solid piece, whether it was generated, scanned or downloaded. A car, a turret or a cupboard looks right, but nothing on it can turn, swing or open until it is cut into parts.</p>
     <p><strong>This skill cuts the model into named parts with their own pivots, gives the parts motion clips that need no skeleton, and exports GLB, FBX for Unreal or Unity, and STL per part for 3D printing.</strong></p>
     <p>It works on anything <span class="term" data-term="blender">Blender</span> can import. It measures the model first (size, loose islands, histograms along each axis), then you or the agent write a small parts file: a name, a parent, a pivot and a role for each part, and rules that say which triangles belong where. The cut script builds the node tree and closes the cut faces. It then renders a colour-coded parts sheet with an exploded view and stops, so you can check the cuts before anything is animated.</p>

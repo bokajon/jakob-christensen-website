@@ -163,7 +163,7 @@ function skillCreated(name) {
   const first = git(["log", "--format=%cs", "--", `public/agent-skills/${name}`, `skill-drafts/${name}`]).split("\n").filter(Boolean).pop();
   return first || skillUpdated(name);
 }
-const bylineHtml = (name) => { const c = skillCreated(name), u = skillUpdated(name); return `<p class="byline">${MAIL} · Created: <time datetime="${c}">${c}</time> · Updated: <time datetime="${u}">${u}</time></p>`; };
+const bylineHtml = (name) => { const c = skillCreated(name), u = skillUpdated(name); return `<p class="byline"><span><b>Author</b>${MAIL}</span><span><b>Created</b><time datetime="${c}">${c}</time></span><span><b>Updated</b><time datetime="${u}">${u}</time></span></p>`; };
 for (const s of skills) {
   const url = `${ORIGIN}/skills/${s.name}/`;
   const title = `/${s.name} - skill for coding agents | Jakob Christensen`;

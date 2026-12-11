@@ -32,9 +32,13 @@
     h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); margin:0 0 .25rem; letter-spacing:-.02em; }
     h1 .wip { font-size: .5em; font-weight: 400; letter-spacing: 0; color: var(--muted); }
     h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
-    .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
-    .sum:has(+ .byline) { margin-bottom:.35rem; }
-    .byline { color: var(--muted); font-size:.875rem; margin:0 0 1.5rem; }
+    .sum { color: #d9d5d1; font-size:1.2rem; line-height:1.4; margin:0 0 1.5rem; }
+    .sum:has(+ .byline) { margin-bottom:1.1rem; }
+    .byline { display:flex; flex-wrap:wrap; gap:.6rem 2rem; font-size:.9rem; color: var(--fg); margin:0 0 1.5rem; }
+    .byline span { display:flex; flex-direction:column; line-height:1.3; }
+    .byline b { font-size:.65rem; line-height:1; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#78736e; margin-bottom:.3rem; }
+    .byline a { color: inherit; text-decoration:none; }
+    .byline time { font-variant-numeric: tabular-nums; }
     .changelog { margin: 3rem 0 0; font-size: .875rem; color: var(--muted); max-width: none; }
     .changelog span + span::before { content: "·"; margin: 0 .6rem; }
     .changelog + .nextcase { margin-top: 1.25rem; }
@@ -385,7 +389,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
   <main class="page-card">
     <h1 id="top">/media-review</h1>
     <p class="sum">Checks generated images, audio, video and 3D models against your brief</p>
-    <p class="byline"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · Created: <time datetime="2026-11-23">2026-11-23</time> · Updated: <time datetime="2026-12-07">2026-12-07</time></p>
+    <p class="byline"><span><b>Author</b><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a></span><span><b>Created</b><time datetime="2026-11-23">2026-11-23</time></span><span><b>Updated</b><time datetime="2026-12-07">2026-12-07</time></span></p>
     <p>A good <span class="term" data-term="prompt">prompt</span> does not guarantee a good result, and a generated image, voice or clip can look right at first glance and still miss what you asked for.</p>
     <p><strong>This skill checks images, audio, video and 3D models that another <span class="term" data-term="model">model</span> made against your requirements, measures the actual files, and tells you up front which parts only your eyes or ears can judge.</strong></p>
     <figure class="shot"><img src="/skills/media-review/workflow_r1_v1.png" width="2172" height="724" alt="Flow diagram of the media-review steps: mark each check as measurable or judged, ask the user about cost when the run is billed per unit, generate one sample, check the file, compare a reference if relative, record a verdict per asset, show what passed and wait for the go, or regenerate under a new name and report after the same check failed twice." loading="lazy"><figcaption>The skill turns the request into checks, asks the user before a paid run, generates one sample, checks the file itself and shows only what passed together with a verdict table. A failed generation is retried under a new name and reported after two failures of the same check. Left out: the answers other than go to the cost question (the skill names only the go), cannot-tell counts as paid, the slow-run sample rule, the scale-up after the go, the skip path of the compare step, the full table with failed and unchecked assets, the exact check scripts and their options, the rule to keep prompt and settings with each asset, the stop for a voice or likeness and the ask before downloading a link.</figcaption></figure>
