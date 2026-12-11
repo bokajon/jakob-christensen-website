@@ -46,6 +46,11 @@
 - [Case #009: The Adventure of Silver Blaze](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/): 4 Rules + 3 Habits to keep an agent from stopping too early
 - [Case #010: The Adventure of the Second Stain](https://jakobchristensen.com/case-files/write-corrections-down-once/): 7 Rules + 5 Habits to write each correction down once and keep your rules file short
 
+## Overview pages
+
+- [Skills](https://jakobchristensen.com/skills/): all skills by crew, with the toolkits that bundle them
+- [Projects](https://jakobchristensen.com/projects/): games, tools and guides
+
 ## Optional
 
 - [Home](https://jakobchristensen.com/): overview of all projects

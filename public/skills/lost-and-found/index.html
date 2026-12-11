@@ -67,7 +67,7 @@
 @keyframes lb-in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.lb{animation:none}}
 
-    :root { --soft: #d3cfca; --learn: #7b8ec6; } /* term tooltips (terms.js, shared with the Case Files) */
+    :root { --soft: #d3cfca; --learn: #7b8ec6; --hover: rgba(255, 255, 255, 0.045); } /* term tooltips (terms.js, shared with the Case Files), --hover for the sidebar */
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
 .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 26rem))) minmax(0, 1fr); align-items: start; }
 .layout-nav > * { min-width: 0; grid-column: 2; }
@@ -77,6 +77,100 @@
 @media (max-width: 30rem) { .shell { padding-inline: 0.75rem; } }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+ /* case navigation (tools/case_nav.mjs) */
+:root { --tb-h: 3px; --sb-w: 18rem; }
+html { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
+body > .view-toggle { display: none !important; }
+.shell { max-width: none; margin: 0; padding: 0 0.75rem 0 1rem; }
+.layout-nav { grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 2rem))); }
+.layout-nav > * { grid-column: 2; }
+.pg-prog { position: fixed; top: 0; left: 0; right: 0; height: var(--tb-h); z-index: 50; pointer-events: none; }
+.pg-prog span { display: block; height: 100%; background: var(--accent); opacity: 0.8; transform-origin: 0 50%; transform: scaleX(0); }
+.tb-ic { position: relative; display: inline-grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 0.5rem; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; transition: color 0.15s ease, background-color 0.15s ease; }
+.tb-ic:hover, .tb-ic:focus-visible { color: var(--fg); background: var(--hover); }
+.tb-ic::after { content: attr(data-tb-tip); position: absolute; top: calc(100% + 0.4rem); right: 0; white-space: nowrap; font-size: 0.75rem; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 0.4rem; padding: 0.2rem 0.5rem; opacity: 0; pointer-events: none; transition: opacity 0.15s ease; z-index: 5; }
+.tb-ic:hover::after, .tb-ic:focus-visible::after, .tb-ic.is-tip::after { opacity: 1; }
+.tb-ic.is-tip { color: var(--accent); }
+.cs-side { font-size: 1rem; line-height: 1.35; }
+.cs-side a { color: var(--muted); text-decoration: none; transition: color 0.15s ease; }
+.cs-side a:hover, .cs-side a:focus-visible { color: var(--fg); }
+.cs-side a[aria-current="page"], .cs-side a.is-on { color: var(--accent); }
+.cs-who { display: flex; align-items: center; gap: 0.35rem; margin: 0 0 0.6rem 0.6rem; }
+.cs-who .tb-home { display: flex; align-items: center; gap: 0.5rem; color: var(--fg); font-weight: 600; font-size: 1.05rem; letter-spacing: 0.01em; white-space: nowrap; }
+.cs-who .tb-home img { width: 1.6rem; height: 1.6rem; border-radius: 0.35rem; display: block; }
+.cs-who .tb-home:hover .tb-name { color: var(--accent); }
+.cs-who .tb-name { transition: color 0.15s ease; }
+.cs-site { display: flex; gap: 1.1rem; margin: 0 0 1.5rem 0.6rem; }
+.cs-site a { padding: 0.1rem 0; }
+.cs-side ol { list-style: none; margin: 0; padding: 0 0 0 1.9rem; }
+.cs-side li a { position: relative; display: block; padding: 0.32rem 0 0.32rem 0.75rem; border-left: 2px solid var(--border); }
+.cs-side li a[aria-current="page"] { border-left-color: var(--accent); }
+.cs-no { font-family: var(--f-names); font-size: 0.8rem; opacity: 0.75; }
+.cs-side li .cs-no { position: absolute; right: calc(100% + 0.55rem); top: 0.5rem; opacity: 0.5; }
+.cs-side li a[aria-current="page"] .cs-no { opacity: 0.9; }
+.cs-side .cs-h { margin: 1.3rem 0 0.4rem 0.6rem; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); opacity: 0.8; }
+.cs-side ol.cs-flat { padding-left: 0.6rem; }
+.cs-side ol.cs-flat li a { padding: 0.2rem 0 0.2rem 0.75rem; }
+.cs-side .cs-n { font-size: 0.74rem; opacity: 0.55; margin-left: 0.35rem; }
+.cs-toggle { display: none; }
+.cs-body { overflow: hidden; }
+@keyframes group-in { from { opacity: 0; transform: translateY(-4px); } }
+/* wide: the page scrolls in its own box, so its scrollbar sits left of the sidebar */
+@media not all and (max-width: 60rem) {
+  html, body { height: 100%; overflow: hidden; }
+  /* the text column sits in the middle of the browser window (Jakob, 2026-12-11), the sidebar follows the text at a fixed gap, the scrollbar sits next to the sidebar. Where the window is too narrow to centre the text, it moves left just enough to keep clear of the scrollbar. */
+  :root { --gap: 1.5rem; --col: min(57rem, calc(100vw - var(--sb-w) - var(--gap) - 4rem)); --lft: max(0px, calc(min(calc((100vw - var(--col)) / 2), calc(100vw - var(--sb-w) - var(--gap) - var(--col) - 2rem)) - 1rem)); --sbl: min(calc(var(--lft) + 1rem + var(--col) + 2 * var(--gap)), calc(100vw - var(--sb-w))); } /* --sbl: the sidebar follows the text at a fixed gap instead of sticking to the window edge (Jakob, 2026-12-11) */
+  .layout-nav { grid-template-columns: var(--lft) var(--col) minmax(0, 1fr); }
+  .tb-scroll { position: fixed; top: var(--tb-h); left: 0; bottom: 0; right: calc(100vw - var(--sbl) + var(--gap) * 0.5); overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
+  .cs-side { position: fixed; top: var(--tb-h); left: var(--sbl); bottom: 0; width: var(--sb-w); box-sizing: border-box; overflow-y: auto; padding: 1.6rem 1rem 1.5rem 0.9rem; scrollbar-width: none; }
+  .cs-side::-webkit-scrollbar { display: none; }
+}
+/* narrow: name and site links stay on top, the case list is a closed bar that glides open */
+@media (max-width: 60rem) {
+  .layout-nav { grid-template-columns: minmax(0, 1fr); }
+  .layout-nav > * { grid-column: 1; }
+  .cs-side { padding: 1rem 1rem 0; }
+  .cs-who, .cs-site { margin-left: 0; }
+  .cs-toggle { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 0.8rem; font: inherit; color: var(--fg); background: var(--hover); border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.6rem 0.9rem; cursor: pointer; text-align: left; }
+  .cs-toggle .cs-chev { transition: transform 0.25s ease; color: var(--muted); }
+  .cs-side.is-open .cs-toggle .cs-chev { transform: rotate(180deg); }
+  .cs-body { padding: 0.8rem 0.3rem 0; }
+  .cs-side:not(.is-open) .cs-body { display: none; }
+  .cs-side.is-open .cs-body > * { animation: group-in 0.25s ease; }
+  .layout-nav > main { padding-top: 0.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .cs-side *, .tb-scroll { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+ /* Skills and Projects pages (tools/site_pages.mjs) */
+.sn-head { padding: 0 0 1.2rem; margin: 0 0 2rem; border-bottom: 1px solid var(--border); }
+.sn-head h1 { margin: 0; font-size: clamp(2.2rem, 5vw, 3.1rem); font-weight: 700; letter-spacing: -0.01em; }
+.sn-head p { margin: 0.7rem 0 0; color: var(--muted); font-size: 1.15rem; }
+.muted { color: var(--muted); }
+main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 2.6rem 0 1.2rem; }
+.id-sk { display: flex; gap: 0.8rem; align-items: baseline; padding: 0.38rem 0; border-top: 1px solid var(--border); }
+.id-sk b { font-weight: 500; font-family: var(--f-names); font-size: 0.9rem; min-width: 11rem; flex: none; }
+.id-sk b a { color: var(--fg); text-decoration: none; }
+.id-sk b a:hover, .id-sk b a:focus-visible { color: var(--accent); }
+.id-sk span { color: var(--muted); }
+@media (max-width: 40rem) { .id-sk { flex-direction: column; gap: 0.1rem; } .id-sk b { min-width: 0; } }
+.id-tl { position: relative; margin-left: 0.5rem; border-left: 2px solid var(--border); padding-left: 1.6rem; }
+.id-tl > section { position: relative; padding-bottom: 1.8rem; }
+.id-tl > section::before { content: attr(data-n); position: absolute; left: calc(-1.6rem - 0.95rem); top: 0; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); color: var(--accent); font-size: 0.75rem; display: grid; place-items: center; font-family: var(--f-names); }
+.id-tl h3 { margin: 0 0 0.5rem; font-size: 1.15rem; } .id-tl h3 .muted { font-weight: 400; font-size: 0.9rem; margin-left: 0.3rem; }
+.id-tl p { margin: 0 0 0.6rem; color: var(--muted); }
+.id-members a { color: var(--fg); text-decoration: none; font-family: var(--f-names); font-size: 0.9rem; } .id-members a:hover { color: var(--accent); }
+.id-zip { margin: 0.8rem 0 0 !important; }
+.pj-go { display: inline-block; white-space: nowrap; border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; padding: 0.3rem 0.9rem; font-size: 0.85rem; text-decoration: none; transition: background-color 0.15s ease; }
+.pj-go:hover, .pj-go:focus-visible { background: rgba(218, 174, 70, 0.1); }
+.pj-list { list-style: none; margin: 0; padding: 0; }
+.pj-list li { border-top: 1px solid var(--border); padding: 1.3rem 0; }
+.pj-list li:first-child { border-top: 0; padding-top: 0; }
+.pj-list li:last-child { border-bottom: 1px solid var(--border); }
+.pj-list h2 { margin: 0 0 0.35rem; font-size: 1.5rem; }
+.pj-list h2 a { color: var(--fg); text-decoration: none; } .pj-list h2 a:hover, .pj-list h2 a:focus-visible { color: var(--accent); }
+.pj-list p { margin: 0 0 0.5rem; color: var(--muted); }
+.pj-link, .pj-soon { font-family: var(--f-names); font-size: 0.8rem; color: var(--muted); overflow-wrap: anywhere; }
+.pj-soon { border: 1px solid var(--border); border-radius: 0.3rem; padding: 0 0.4rem; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; }
+.layout-nav > main { padding: 2.6rem 0.5rem 2rem; } /* 0.5rem keeps the one-line-wrap check green on all skill pages at 650 and 1280 px */
   </style>
 <!--cb:head:start-->
 <script>window.__classic=true;document.documentElement.setAttribute("data-view","classic")</script><style id="sk">    @keyframes group-in { from { opacity: 0; transform: translateY(-4px); } }
@@ -234,28 +328,28 @@ html { scroll-behavior: smooth; }
 <!--cb:head:end-->
 </head>
 <body>
-  <div class="shell"><div class="layout-nav">
+  <aside class="cs-side" aria-label="Skills and site"><div class="cs-who"><a class="tb-home" href="/" title="jakobchristensen.com"><img src="/icon-192.png" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a><button class="tb-ic" type="button" data-act="mail" aria-label="Copy email address jak.christensen@gmail.com" data-tb-tip="jak.christensen@gmail.com"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5"/></svg></button></div><nav class="cs-site" aria-label="Site"><a href="/skills/" class="is-on">Skills</a><a href="/case-files/">Cases</a><a href="/projects/">Projects</a></nav><button class="cs-toggle" type="button" aria-expanded="false" aria-label="All skills" title="All skills"><span>/lost-and-found</span><span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body"><p class="cs-h">On this page</p><ol class="cs-flat"><li><a href="#top"><span class="cs-lab">Overview</span></a></li><li><a href="#download"><span class="cs-lab">Download</span></a></li><li><a href="#when-the-agent-uses-it"><span class="cs-lab">When the agent uses it</span></a></li><li><a href="#install"><span class="cs-lab">Install</span></a></li><li><a href="#more-skills"><span class="cs-lab">More skills</span></a></li></ol><p class="cs-h">Handlers</p><ol class="cs-flat"><li><a href="/skills/mission-brief/"><span class="cs-lab">/mission-brief</span></a></li><li><a href="/skills/cheap-agents/"><span class="cs-lab">/cheap-agents</span></a></li><li><a href="/skills/lanes/"><span class="cs-lab">/lanes</span></a></li><li><a href="/skills/fresh/"><span class="cs-lab">/fresh</span></a></li><li><a href="/skills/now-and-then/"><span class="cs-lab">/now-and-then</span></a></li><li><a href="/skills/touch-grass/"><span class="cs-lab">/touch-grass</span></a></li><li><a href="/skills/cold-case/"><span class="cs-lab">/cold-case</span></a></li></ol><p class="cs-h">Fixers</p><ol class="cs-flat"><li><a href="/skills/chop-shop/"><span class="cs-lab">/chop-shop</span></a></li><li><a href="/skills/sprite-shop/"><span class="cs-lab">/sprite-shop</span></a></li><li><a href="/skills/kiln/"><span class="cs-lab">/kiln</span></a></li><li><a href="/skills/workaround/"><span class="cs-lab">/workaround</span></a></li><li><a href="/skills/reroll/"><span class="cs-lab">/reroll</span></a></li></ol><p class="cs-h">Cleaners</p><ol class="cs-flat"><li><a href="/skills/cleanup-crew/"><span class="cs-lab">/cleanup-crew</span></a></li><li><a href="/skills/strays/"><span class="cs-lab">/strays</span></a></li><li><a href="/skills/tidy-sessions/"><span class="cs-lab">/tidy-sessions</span></a></li><li><a href="/skills/tidy-worktrees/"><span class="cs-lab">/tidy-worktrees</span></a></li><li><a href="/skills/stamped/"><span class="cs-lab">/stamped</span></a></li><li><a href="/skills/attic/"><span class="cs-lab">/attic</span></a></li></ol><p class="cs-h">Detectives</p><ol class="cs-flat"><li><a href="/skills/morning-paper/"><span class="cs-lab">/morning-paper</span></a></li><li><a href="/skills/lost-and-found/" aria-current="page"><span class="cs-lab">/lost-and-found</span></a></li><li><a href="/skills/fingerprints/"><span class="cs-lab">/fingerprints</span></a></li><li><a href="/skills/nothing-lost/"><span class="cs-lab">/nothing-lost</span></a></li><li><a href="/skills/lie-detector/"><span class="cs-lab">/lie-detector</span></a></li><li><a href="/skills/blindfold/"><span class="cs-lab">/blindfold</span></a></li><li><a href="/skills/measure-ui/"><span class="cs-lab">/measure-ui</span></a></li><li><a href="/skills/media-review/"><span class="cs-lab">/media-review</span></a></li><li><a href="/skills/am-i-done/"><span class="cs-lab">/am-i-done</span></a></li></ol></div></aside>
+  <div class="tb-scroll"><div class="shell"><div class="layout-nav">
   <main class="page-card">
-    <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
-    <h1>/lost-and-found</h1>
+    <h1 id="top">/lost-and-found</h1>
     <p class="sum">Finds the questions and ideas you once typed into a chat</p>
     <p>You remember asking a good question in some Claude Code chat a few weeks ago, but not which chat. The app's own search is weak on short messages, so it often finds nothing, and the chat logs themselves get deleted after a retention period.</p>
     <p><strong>This skill keeps a local copy of the messages you typed in your chats, and nothing the agent wrote, so you can search it by word, project and period and get back the message with its date and session.</strong></p>
     <p>On the first run it asks once before it copies anything, because every message you typed is stored in plain text on your computer until you delete it. Obvious keys and passwords are replaced by a marker in the copy, but a pattern list cannot catch everything. Messages longer than 1,500 characters are skipped, since those are almost always orders or handovers. Later runs only read the logs that changed, so they take seconds.</p>
     <p>It has three modes. The first searches by word, and all words must appear as letters, so "camera" does not find "lens". The second picks the most interesting questions of a period, such as last week, by handing the printed list to a cheap helper model that keeps the ones worth finding again. The third lists messages that sound like an idea you wanted to keep, and can check whether the idea is already in your notes. You can remove single messages, a whole <span class="term" data-term="session">session</span> or a project from the copy, and they stay out when it updates.</p>
     <p>It reads Claude Code logs only and only your own messages. It does not restore a whole deleted chat, and the quality of the ranking step has not been measured. It needs Python 3.7 or newer and nothing else. Start it with <code>/lost-and-found</code>, or ask where you once asked about something. To install it, unzip it into the folder where your agent keeps its skills.</p>
-    <p class="dl">
+    <p class="dl" id="download">
       <a class="btn" href="/agent-skills/lost-and-found.zip" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download ZIP</a>
       <a href="/agent-skills/lost-and-found/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/lost-and-found/skills/lost-and-found">GitHub Source</a>
     </p>
-    <h2>When the agent uses it</h2>
+    <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
     <p>When the user wants to recover something they typed in an earlier Claude Code chat, asks where they asked or said something, or wants to review their own questions or ideas of a period.</p>
     <p>Not for restoring a whole deleted chat, not for assistant answers, not for searching the project or its files, and not for questions that sessions asked the user.</p>
-    <h2>Install</h2>
+    <h2 id="install">Install</h2>
     <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex, copy the unzipped skill folder into <code>~/.agents/skills</code> instead (the folder the Codex documentation names for personal skills) and restart Codex if the skill does not show up.</p>
     <nav class="more-skills" aria-label="More skills">
-    <h2>More skills</h2>
+    <h2 id="more-skills">More skills</h2>
     <ul class="more">
       <li><a href="/skills/mission-brief/">/mission-brief</a> - Collects small tasks and builds them together in one batch</li>
       <li><a href="/skills/cheap-agents/">/cheap-agents</a> - Decides if a helper agent is worth it, and which model is good enough</li>
@@ -454,7 +548,7 @@ html { scroll-behavior: smooth; }
         </section>
       </aside><script>if(window.__classic)document.currentScript.previousElementSibling.remove()</script><!--cb:aside:end-->
   <footer>&copy; 2026 <a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> &middot; <a href="/">jakobchristensen.com</a> &middot; <a href="/legal/">Imprint &amp; Privacy</a></footer>
-  </div></div>
+  </div></div></div>
   <script src="/case-files/terms.js" defer></script>
   <script>
   (function () {
@@ -492,6 +586,51 @@ html { scroll-behavior: smooth; }
   })();
   </script>
 <script src="/mail-copy.js" defer></script>
+<script>
+(function () {
+  var ADDR = "jak.christensen@gmail.com", side = document.querySelector(".cs-side"), box = document.querySelector(".tb-scroll"), line = document.querySelector(".pg-prog span");
+  var narrow = window.matchMedia("(max-width: 60rem)"), calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  // the mail icon copies the address and says so, without clipboard access it opens the mail program
+  document.querySelectorAll('[data-act="mail"]').forEach(function (b) {
+    b.addEventListener("click", function () {
+      var tip = b.dataset.tbTip;
+      function done() { b.dataset.tbTip = "Email copied"; b.classList.add("is-tip"); setTimeout(function () { b.dataset.tbTip = tip; b.classList.remove("is-tip"); }, 1600); }
+      function legacy() {
+        var t = document.createElement("textarea"), ok = false;
+        t.value = ADDR; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+        document.body.appendChild(t); t.select();
+        try { ok = document.execCommand("copy"); } catch (e) {}
+        t.remove(); b.focus();
+        if (ok) done(); else location.href = "mailto:" + ADDR;
+      }
+      if (!navigator.clipboard) { legacy(); return; }
+      navigator.clipboard.writeText(ADDR).then(done, legacy);
+    });
+  });
+  // narrow screens: the case list opens with a height glide, 250 ms ease
+  var btn = side.querySelector(".cs-toggle"), list = side.querySelector(".cs-body");
+  btn.addEventListener("click", function () {
+    var open = !side.classList.contains("is-open");
+    btn.setAttribute("aria-expanded", String(open));
+    if (calm.matches) { side.classList.toggle("is-open", open); return; }
+    var from = list.offsetHeight;
+    side.classList.add("is-open");
+    var to = open ? list.scrollHeight : 0;
+    list.style.height = from + "px"; list.style.transition = "height 0.25s ease"; list.offsetHeight; list.style.height = to + "px";
+    setTimeout(function () { list.style.height = ""; list.style.transition = ""; if (!open) side.classList.remove("is-open"); }, 260);
+  });
+  // reading progress: wide screens scroll the box, narrow ones the window
+  function onScroll() {
+    if (!line) return;
+    var s = narrow.matches ? document.scrollingElement : box, max = s.scrollHeight - s.clientHeight;
+    line.style.transform = "scaleX(" + (max > 0 ? Math.min(1, s.scrollTop / max) : 0) + ")";
+  }
+  box.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+})();
+</script>
 <!--cb:js:start--><script>
 (function () {
   // Side section on the skill page and the Case File: the toolkit steps open one panel at a time (250 ms ease), nothing is open at load.

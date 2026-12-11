@@ -11,6 +11,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { navCss } from "./site_nav.mjs";
 import { decoratePage } from "./casebook.mjs";
+import { navHtml, caseNavCss, caseNavJs } from "./case_nav.mjs";
+import { readSiteData, skillSideBody, skillsSideBody, projectsSideBody, skillsMain, projectsMain, sitePagesCss } from "./site_pages.mjs";
 
 const CHECK = process.argv.includes("--check");
 const stale = [];
@@ -110,10 +112,12 @@ const assigned = (name) => {
   const items = hits
     .map((c) => `<li><a href="/case-files/${c.slug}/">Case #${c.no}: ${esc(c.title)}</a></li>`)
     .join("\n      ");
-  return `<div class="case"><p class="case-label">Featured in</p>\n    <ul>\n      ${items}\n    </ul></div>`;
+  return `<div class="case" id="featured"><p class="case-label">Featured in</p>\n    <ul>\n      ${items}\n    </ul></div>`;
 };
 
 const css = fs.readFileSync(path.join(root, "tools", "skill-page.css"), "utf8");
+const siteData = readSiteData(home, skills);
+const SOFT = ":root { --soft: #d3cfca; --learn: #7b8ec6; --hover: rgba(255, 255, 255, 0.045); } /* term tooltips (terms.js, shared with the Case Files), --hover for the sidebar */";
 const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg>';
 
 for (const s of skills) {
@@ -121,6 +125,7 @@ for (const s of skills) {
   const title = `/${s.name} - skill for coding agents | Jakob Christensen`;
   const desc = metaDesc(s.sum);
   const full = frontDesc(s.name);
+  const toc = [["top", "Overview"], ...(assigned(s.name) ? [["featured", "Featured in"]] : []), ["download", "Download"], ["when-the-agent-uses-it", "When the agent uses it"], ["install", "Install"], ["more-skills", "More skills"]];
   const dlPath = s.dl.startsWith("agent-skills/") ? s.dl : "agent-skills/" + s.dl;
   const ld = {
     "@context": "https://schema.org",
@@ -159,35 +164,36 @@ for (const s of skills) {
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
   <style>
 ${css}
-    :root { --soft: #d3cfca; --learn: #7b8ec6; } /* term tooltips (terms.js, shared with the Case Files) */
+    ${SOFT}
 ${navCss}
+${caseNavCss}
+${sitePagesCss}
   </style>
 </head>
 <body>
-  <div class="shell"><div class="layout-nav">
+  ${navHtml({ on: "Skills", label: "Skills and site", bar: `<span>/${esc(s.name)}</span>`, body: skillSideBody(siteData, s.name, toc), toggle: "All skills" })}<div class="shell"><div class="layout-nav">
   <main>
-    <p class="crumb"><a href="/">Jakob Christensen</a> / Agent Skills</p>
-    <h1>/${esc(s.name)}${s.wip ? ' <span class="wip">(WIP)</span>' : ""}</h1>
+    <h1 id="top">/${esc(s.name)}${s.wip ? ' <span class="wip">(WIP)</span>' : ""}</h1>
     <p class="sum">${esc(s.sum)}</p>${assigned(s.name) ? "\n    " + assigned(s.name) : ""}
     ${pageText(s).join("\n    ")}
-    <p class="dl">
+    <p class="dl" id="download">
       <a class="btn" href="/${dlPath}" download>${dlIcon} Download ${s.dl.endsWith(".zip") ? "ZIP" : "SKILL.md"}</a>
       <a href="/agent-skills/${s.name}/SKILL.md">Read SKILL.md</a>
       <a href="${GITHUB}/plugins/${s.name}/skills/${s.name}">GitHub Source</a>
     </p>
-    <h2>When the agent uses it</h2>
+    <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
     ${whenParas(full).map(p => `<p>${esc(p)}</p>`).join("\n    ")}
-    <h2>Install</h2>
+    <h2 id="install">Install</h2>
     <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex, copy the unzipped skill folder into <code>~/.agents/skills</code> instead (the folder the Codex documentation names for personal skills) and restart Codex if the skill does not show up.</p>
     <nav class="more-skills" aria-label="More skills">
-    <h2>More skills</h2>
+    <h2 id="more-skills">More skills</h2>
     <ul class="more">
 ${skills.filter((o) => o.name !== s.name && !o.off).map((o) => `      <li><a href="/skills/${o.name}/">/${o.name}</a>${o.wip ? " (WIP)" : ""} - ${esc(o.sum)}</li>`).join("\n")}
     </ul>
     </nav>
   </main>
   <footer>&copy; 2026 <a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> &middot; <a href="/">jakobchristensen.com</a> &middot; <a href="/legal/">Imprint &amp; Privacy</a></footer>
-  </div></div>
+  </div></div></div>
 ${pageText(s).some((l) => l.includes('class="term"')) ? '  <script src="/case-files/terms.js" defer></script>\n' : ""}  <script>
   (function () {
     var imgs = document.querySelectorAll("main img");
@@ -224,11 +230,58 @@ ${pageText(s).some((l) => l.includes('class="term"')) ? '  <script src="/case-fi
   })();
   </script>
 <script src="/mail-copy.js" defer></script>
+${caseNavJs}
 </body>
 </html>
 `;
   out(path.join(pub, "skills", s.name, "index.html"), decoratePage(page, home, { skill: s.name }));
 }
+
+// /skills/ and /projects/ (Jakob, 2026-12-11): same sidebar, no reading line, content read from the homepage
+function sitePage({ path: pth, title, desc, label, on, body, main }) {
+  const url = ORIGIN + pth;
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(desc)}">
+  <link rel="canonical" href="${url}">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#121110">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="${url}">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(desc)}">
+  <meta property="og:image" content="${ORIGIN}/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+${css}
+    ${SOFT}
+${navCss}
+${caseNavCss}
+${sitePagesCss}
+  </style>
+</head>
+<body>
+  ${navHtml({ on, label, bar: `<span>${on}</span>`, body, toggle: label })}<div class="shell"><div class="layout-nav">
+  <main>
+    ${main}
+  </main>
+  <footer>&copy; 2026 <a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> &middot; <a href="/">jakobchristensen.com</a> &middot; <a href="/legal/">Imprint &amp; Privacy</a></footer>
+  </div></div></div>
+<script src="/mail-copy.js" defer></script>
+${caseNavJs}
+</body>
+</html>
+`;
+}
+out(path.join(pub, "skills", "index.html"), decoratePage(sitePage({ path: "/skills/", title: "Free skills for coding agents, by crew and toolkit | Jakob Christensen", desc: "Free skills for coding agents sorted by job (Handlers, Fixers, Cleaners, Detectives), plus toolkits that bundle them.", label: "Skills", on: "Skills", body: skillsSideBody(siteData), main: skillsMain(siteData) }), home, { skill: "index" }));
+out(path.join(pub, "projects", "index.html"), decoratePage(sitePage({ path: "/projects/", title: "Projects: games, tools and guides | Jakob Christensen", desc: "Games, tools and guides Jakob Christensen builds next to the skills.", label: "Projects", on: "Projects", body: projectsSideBody(siteData), main: projectsMain(siteData) }), home, { skill: "index" }));
 
 // Homepage: add an "Open page" link to every card (once).
 let added = 0;
@@ -242,7 +295,7 @@ for (const s of skills) {
 if (added) out(path.join(pub, "index.html"), home);
 
 // Sitemap
-const urls = [{ loc: ORIGIN + "/", pri: "1.0" }, ...skills.filter((s) => !s.off).map((s) => ({ loc: `${ORIGIN}/skills/${s.name}/`, pri: "0.7" })), { loc: `${ORIGIN}/case-files/`, pri: "0.8" }, ...CASES.map((c) => ({ loc: `${ORIGIN}/case-files/${c.slug}/`, pri: "0.7" }))];
+const urls = [{ loc: ORIGIN + "/", pri: "1.0" }, { loc: ORIGIN + "/skills/", pri: "0.9" }, { loc: ORIGIN + "/projects/", pri: "0.8" }, ...skills.filter((s) => !s.off).map((s) => ({ loc: `${ORIGIN}/skills/${s.name}/`, pri: "0.7" })), { loc: `${ORIGIN}/case-files/`, pri: "0.8" }, ...CASES.map((c) => ({ loc: `${ORIGIN}/case-files/${c.slug}/`, pri: "0.7" }))];
 out(
   path.join(pub, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
@@ -257,7 +310,7 @@ out(
     skills.filter((s) => !s.off).map((s) => `- [/${s.name}](${ORIGIN}/skills/${s.name}/)${s.wip ? " (WIP)" : ""}: ${s.sum}`).join("\n") +
     `\n\n## Cases\n\n- [Case Files overview](${ORIGIN}/case-files/): all cases, the rules that come back across them and the findings that contradicted my assumptions\n` +
     CASES.map((c) => `- [Case #${c.no}: ${c.title}](${ORIGIN}/case-files/${c.slug}/): ${c.sum}`).join("\n") +
-    `\n\n## Optional\n\n- [Home](${ORIGIN}/): overview of all projects\n`
+    `\n\n## Overview pages\n\n- [Skills](${ORIGIN}/skills/): all skills by crew, with the toolkits that bundle them\n- [Projects](${ORIGIN}/projects/): games, tools and guides\n\n## Optional\n\n- [Home](${ORIGIN}/): overview of all projects\n`
 );
 console.log(`${skills.length} skills, homepage links added: ${added}`);
 

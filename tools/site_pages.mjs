@@ -1,0 +1,107 @@
+// Sidebar content and page bodies for the Skills pages, the new /skills/ and /projects/ pages (Jakob, 2026-12-11).
+// The sidebar frame and all its CSS come from tools/case_nav.mjs (shared, not copied). Used by tools/build_skill_pages.mjs.
+// Skills and Projects read like the article pages, not like the homepage: big left-aligned title with a line below, no cards.
+import { readPieces } from "./casebook.mjs";
+
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const unesc = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+const text = (s) => unesc(s.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, "\u00a0")).replace(/[ \t\r\n]+/g, " ").trim();
+const abs = (h) => (/^(https?:|\/|#|mailto:)/.test(h) ? h : "/" + h);
+
+// Crews (homepage order), toolkits and projects, read from the homepage. skills = the list from build_skill_pages.mjs.
+export function readSiteData(home, skills) {
+  const by = Object.fromEntries(skills.map((s) => [s.name, s]));
+  const src = readPieces(home).s;
+  const starts = [...src.matchAll(/<details class="group" id="(g-[a-z0-9-]+)">/g)];
+  const crews = starts.map((m, i) => {
+    const chunk = src.slice(m.index, i + 1 < starts.length ? starts[i + 1].index : src.length);
+    const name = text(chunk.match(/<span class="group-text"><span>([\s\S]*?)<\/span>/)[1]);
+    const zip = (chunk.match(/class="crew-label" href="([^"]+)"/) || [])[1];
+    const slugs = [...new Set([...chunk.matchAll(/<details[^>]*\sid="s-([a-z0-9-]+)"/g)].map((x) => x[1]))];
+    return { id: m[1], name, zip, skills: slugs.map((n) => by[n]).filter((s) => s && !s.off) };
+  });
+  const { kits: kitHtml, projRaw } = readPieces(home);
+  const kits = [...kitHtml.matchAll(/<button class="kit-step"[^>]*data-kit="([a-z0-9-]+)"[\s\S]*?<span class="kit-name">([^<]*)<\/span>/g)].map(([, id, name]) => {
+    const panel = kitHtml.match(new RegExp(`id="kit-${id}"[^>]*>([\\s\\S]*?)(?=<div class="kit-panel"|$)`))[1];
+    return {
+      id, name,
+      when: text(panel.match(/<p class="kit-when">([\s\S]*?)<\/p>/)[1]),
+      zip: (panel.match(/class="download pack-dl" href="([^"]+)"/) || [])[1],
+      members: [...panel.matchAll(/class="kit-member" data-skill="([a-z0-9-]+)"/g)].map((x) => x[1]).filter((n) => by[n] && !by[n].off),
+    };
+  });
+  const projects = [...projRaw.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, b]) => ({
+    id: b.match(/id="(p-[^"]+)"/)[1],
+    name: text(b.match(/<h2>([\s\S]*?)<\/h2>/)[1]),
+    desc: text(b.match(/<p class="desc">([\s\S]*?)<\/p>/)[1]),
+    href: (b.match(/<a class="card"[^>]*href="([^"]+)"/) || [])[1],
+    link: ((b.match(/<span class="link">([\s\S]*?)<\/span>/) || [])[1] || "").trim(),
+    soon: b.includes('class="coming"'),
+  }));
+  if (crews.length < 4 || !kits.length || !projects.length) throw new Error("site data: crews, toolkits or projects not found on the homepage");
+  return { crews, kits, projects, by };
+}
+
+// ---------- sidebar bodies ----------
+const li = (href, label, extra = "", cur = false) => `<li><a href="${href}"${cur ? ' aria-current="page"' : ""}><span class="cs-lab">${label}</span>${extra}</a></li>`;
+const group = (title, items) => `<p class="cs-h">${title}</p><ol class="cs-flat">${items}</ol>`;
+
+// single skill page: On this page, then every skill grouped by crew, the current one gold
+export function skillSideBody(data, cur, toc) {
+  return group("On this page", toc.map(([id, t]) => li("#" + id, esc(t))).join(""))
+    + data.crews.map((c) => group(c.name, c.skills.map((s) => li(`/skills/${s.name}/`, "/" + s.name, "", s.name === cur)).join(""))).join("");
+}
+export const skillsSideBody = (data) =>
+  group("Skills", data.crews.map((c) => li("#" + c.id, esc(c.name), `<span class="cs-n">${c.skills.length}</span>`)).join("") + li("#toolkits", "Toolkits", `<span class="cs-n">${data.kits.length}</span>`));
+export const projectsSideBody = (data) => group("Projects", data.projects.map((p) => li("#" + p.id, esc(p.name))).join(""));
+
+// ---------- page bodies ----------
+const skillRow = (s) => `<div class="id-sk"><b><a href="/skills/${s.name}/">/${s.name}</a></b><span>${esc(s.sum)}</span></div>`;
+export function skillsMain(data) {
+  const crews = data.crews.map((c, i) => `<section data-n="${i + 1}" id="${c.id}"><h3>${esc(c.name)} <span class="muted">${c.skills.length} skills</span></h3>${c.skills.map(skillRow).join("")}${c.zip ? `<p class="id-zip"><a class="pj-go" href="${abs(c.zip)}" download>Hire all ${esc(c.name)} · ZIP</a></p>` : ""}</section>`).join("");
+  const kits = data.kits.map((k, i) => `<section data-n="${k.id === "3d" ? "3D" : i + 1}" id="kit-${k.id}"><h3>${esc(k.name)}</h3><p>${esc(k.when)}</p><p class="id-members">${k.members.map((m) => `<a href="/skills/${m}/">/${m}</a>`).join(" · ")}</p>${k.zip ? `<a class="pj-go" href="${abs(k.zip)}" download>Toolkit ZIP · ${k.members.length}</a>` : ""}</section>`).join("");
+  return `<header class="sn-head"><h1>Skills</h1><p>Small tools for coding agents, each one grown out of my own workflow. Take what fits.</p></header>
+    <div class="id-tl">${crews}</div>
+    <h2 id="toolkits">Toolkits: skills bundled for one job</h2>
+    <div class="id-tl">${kits}</div>`;
+}
+export function projectsMain(data) {
+  const rows = data.projects.map((p) => {
+    const name = p.href ? `<a href="${abs(p.href)}">${esc(p.name)}</a>` : esc(p.name);
+    return `<li id="${p.id}"><h2>${name}</h2><p>${esc(p.desc)}</p>${p.soon ? '<span class="pj-soon">Coming soon</span>' : `<span class="pj-link">${esc(p.link)}</span>`}</li>`;
+  }).join("");
+  return `<header class="sn-head"><h1>Projects</h1><p>Games, tools and guides I build next to the skills.</p></header>
+    <ul class="pj-list">${rows}</ul>`;
+}
+
+export const sitePagesCss = ` /* Skills and Projects pages (tools/site_pages.mjs) */
+.sn-head { padding: 0 0 1.2rem; margin: 0 0 2rem; border-bottom: 1px solid var(--border); }
+.sn-head h1 { margin: 0; font-size: clamp(2.2rem, 5vw, 3.1rem); font-weight: 700; letter-spacing: -0.01em; }
+.sn-head p { margin: 0.7rem 0 0; color: var(--muted); font-size: 1.15rem; }
+.muted { color: var(--muted); }
+main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 2.6rem 0 1.2rem; }
+.id-sk { display: flex; gap: 0.8rem; align-items: baseline; padding: 0.38rem 0; border-top: 1px solid var(--border); }
+.id-sk b { font-weight: 500; font-family: var(--f-names); font-size: 0.9rem; min-width: 11rem; flex: none; }
+.id-sk b a { color: var(--fg); text-decoration: none; }
+.id-sk b a:hover, .id-sk b a:focus-visible { color: var(--accent); }
+.id-sk span { color: var(--muted); }
+@media (max-width: 40rem) { .id-sk { flex-direction: column; gap: 0.1rem; } .id-sk b { min-width: 0; } }
+.id-tl { position: relative; margin-left: 0.5rem; border-left: 2px solid var(--border); padding-left: 1.6rem; }
+.id-tl > section { position: relative; padding-bottom: 1.8rem; }
+.id-tl > section::before { content: attr(data-n); position: absolute; left: calc(-1.6rem - 0.95rem); top: 0; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); color: var(--accent); font-size: 0.75rem; display: grid; place-items: center; font-family: var(--f-names); }
+.id-tl h3 { margin: 0 0 0.5rem; font-size: 1.15rem; } .id-tl h3 .muted { font-weight: 400; font-size: 0.9rem; margin-left: 0.3rem; }
+.id-tl p { margin: 0 0 0.6rem; color: var(--muted); }
+.id-members a { color: var(--fg); text-decoration: none; font-family: var(--f-names); font-size: 0.9rem; } .id-members a:hover { color: var(--accent); }
+.id-zip { margin: 0.8rem 0 0 !important; }
+.pj-go { display: inline-block; white-space: nowrap; border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; padding: 0.3rem 0.9rem; font-size: 0.85rem; text-decoration: none; transition: background-color 0.15s ease; }
+.pj-go:hover, .pj-go:focus-visible { background: rgba(218, 174, 70, 0.1); }
+.pj-list { list-style: none; margin: 0; padding: 0; }
+.pj-list li { border-top: 1px solid var(--border); padding: 1.3rem 0; }
+.pj-list li:first-child { border-top: 0; padding-top: 0; }
+.pj-list li:last-child { border-bottom: 1px solid var(--border); }
+.pj-list h2 { margin: 0 0 0.35rem; font-size: 1.5rem; }
+.pj-list h2 a { color: var(--fg); text-decoration: none; } .pj-list h2 a:hover, .pj-list h2 a:focus-visible { color: var(--accent); }
+.pj-list p { margin: 0 0 0.5rem; color: var(--muted); }
+.pj-link, .pj-soon { font-family: var(--f-names); font-size: 0.8rem; color: var(--muted); overflow-wrap: anywhere; }
+.pj-soon { border: 1px solid var(--border); border-radius: 0.3rem; padding: 0 0.4rem; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; }
+.layout-nav > main { padding: 2.6rem 0.5rem 2rem; } /* 0.5rem keeps the one-line-wrap check green on all skill pages at 650 and 1280 px */`;

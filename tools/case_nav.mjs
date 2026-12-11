@@ -17,8 +17,8 @@ export const CASES = [
   ["010", "write-corrections-down-once", "Correct the agent only once"],
 ];
 const ADDR = "jak.christensen@gmail.com";
-// Skills and Projects have no pages of their own yet: they link to the homepage sections
-const SITE = [["Skills", "/#g-handlers"], ["Cases", "/case-files/"], ["Projects", "/#projects"]];
+// the three site links of row 2 (Skills and Projects have their own pages since 2026-12-11)
+export const SITE = [["Skills", "/skills/"], ["Cases", "/case-files/"], ["Projects", "/projects/"]];
 const MAIL_ICON = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5"/></svg>';
 
 // slug = the current case, null on the introduction
@@ -28,10 +28,16 @@ export function caseNavHtml(slug) {
   const ALL = [["000", "", "Introduction"], ...CASES];
   const items = ALL.map((c, i) => i === ci + 1 ? `<li><a href="/case-files/${c[1] ? c[1] + "/" : ""}" aria-current="page" title="${c[1] ? "Case #" + c[0] : "Introduction"}"><span class="cs-lab">${c[2].replace(/ (\S+)$/, "&nbsp;$1")}</span><span class="cs-no">${c[0]}</span></a></li>` : `<li><a href="/case-files/${c[1] ? c[1] + "/" : ""}" title="${c[1] ? "Case #" + c[0] : "Introduction"}"><span class="cs-lab">${c[2].replace(/ (\S+)$/, "&nbsp;$1")}</span><span class="cs-no">${c[0]}</span></a></li>`).join("");
   const bar = ci < 0 ? `<span><span class="cs-no">000</span>&nbsp; Introduction</span>` : `<span><span class="cs-no">${CASES[ci][0]}</span>&nbsp; ${CASES[ci][2]}</span>`;
+  return navHtml({ on: "Cases", label: "Case Files and site", bar, body: `<ol>${items}</ol>`, progress: true, toggle: "All cases" });
+}
+
+// The shared sidebar of every page with the new navigation. on = the current row-2 link, bar = what the closed bar shows on narrow
+// screens, body = the list under the two rows, progress = the reading line (Case articles only, Jakob 2026-12-11).
+// Opens <div class="tb-scroll">: the caller closes it after the footer.
+export function navHtml({ on, label, bar, body, progress, toggle }) {
   const who = `<div class="cs-who"><a class="tb-home" href="/" title="jakobchristensen.com"><img src="/icon-192.png" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a><button class="tb-ic" type="button" data-act="mail" aria-label="Copy email address ${ADDR}" data-tb-tip="${ADDR}">${MAIL_ICON}</button></div>`;
-  const row = `<nav class="cs-site" aria-label="Site">${SITE.map(([t, h]) => `<a href="${h}"${t === "Cases" ? ' class="is-on"' : ""}>${t}</a>`).join("")}</nav>`;
-  return `<div class="pg-prog" aria-hidden="true"><span></span></div>
-  <aside class="cs-side" aria-label="Case Files and site">${who}${row}<button class="cs-toggle" type="button" aria-expanded="false" aria-label="All cases" title="All cases">${bar}<span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body"><ol>${items}</ol></div></aside>
+  const row = `<nav class="cs-site" aria-label="Site">${SITE.map(([t, h]) => `<a href="${h}"${t === on ? ' class="is-on"' : ""}>${t}</a>`).join("")}</nav>`;
+  return `${progress ? '<div class="pg-prog" aria-hidden="true"><span></span></div>\n  ' : ""}<aside class="cs-side" aria-label="${label}">${who}${row}<button class="cs-toggle" type="button" aria-expanded="false" aria-label="${toggle}" title="${toggle}">${bar}<span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body">${body}</div></aside>
   <div class="tb-scroll">`;
 }
 
@@ -66,6 +72,10 @@ body > .view-toggle { display: none !important; }
 .cs-no { font-family: var(--f-names); font-size: 0.8rem; opacity: 0.75; }
 .cs-side li .cs-no { position: absolute; right: calc(100% + 0.55rem); top: 0.5rem; opacity: 0.5; }
 .cs-side li a[aria-current="page"] .cs-no { opacity: 0.9; }
+.cs-side .cs-h { margin: 1.3rem 0 0.4rem 0.6rem; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); opacity: 0.8; }
+.cs-side ol.cs-flat { padding-left: 0.6rem; }
+.cs-side ol.cs-flat li a { padding: 0.2rem 0 0.2rem 0.75rem; }
+.cs-side .cs-n { font-size: 0.74rem; opacity: 0.55; margin-left: 0.35rem; }
 .cs-toggle { display: none; }
 .cs-body { overflow: hidden; }
 @keyframes group-in { from { opacity: 0; transform: translateY(-4px); } }
@@ -130,6 +140,7 @@ export const caseNavJs = `<script>
   });
   // reading progress: wide screens scroll the box, narrow ones the window
   function onScroll() {
+    if (!line) return;
     var s = narrow.matches ? document.scrollingElement : box, max = s.scrollHeight - s.clientHeight;
     line.style.transform = "scaleX(" + (max > 0 ? Math.min(1, s.scrollTop / max) : 0) + ")";
   }
