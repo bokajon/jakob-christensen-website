@@ -1,0 +1,6 @@
+[
+  { "name": "haiku",       "args": ["--model", "haiku"] },
+  { "name": "sonnet",      "args": ["--model", "sonnet"] },
+  { "name": "sonnet-high", "args": ["--model", "sonnet", "--effort", "high"] },
+  { "name": "opus",        "args": ["--model", "opus"] }
+]

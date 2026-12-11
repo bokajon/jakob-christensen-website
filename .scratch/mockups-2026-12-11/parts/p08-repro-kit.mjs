@@ -32,7 +32,7 @@ export default {
         <li>A cost tally from the figure Claude Code reports for each run, failed runs included.</li>
         <li>A results table in the same layout as the one on this page.</li>
       </ul></div>
-      <p class="kit-dl"><a class="btn" href="/downloads/smaller-model-test-kit.zip" download title="Download the test kit as a ZIP file"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the test kit (ZIP)</a> <span class="kit-ph">Placeholder: file name</span></p>
+      <p class="kit-dl"><a class="btn" href="/downloads/smaller-model-test-kit.zip" download title="Download the test kit as a ZIP file"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the test kit (ZIP)</a></p>
       <p class="kit-send">Ran it? Send me your result: <a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">jak.christensen@gmail.com</a></p>
     </section>
     ` },

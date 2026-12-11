@@ -111,6 +111,16 @@ The same calculation for a ladder with three steps shows how far the idea goes. 
 
 Between 7 October and 11 December Opus accounted for 56 % of the usage of my main sessions and Sonnet for 27 %, counted at API list prices. By number of sessions the picture is different: of my 3,290 main sessions 1,076 ran mostly on Opus (33 %), 1,874 on Sonnet (57 %), 293 on Haiku (9 %) and 47 on Fable (1 %), counted by the model that gave most of the answers. Of my 1,349 helper agent sessions 250 ran on Opus (19 %), 805 on Sonnet (60 %), 286 on Haiku (21 %) and 8 on Fable (1 %). 21 % of the requests of my helper agents ran on Opus (interval 12 to 30 %). One Opus helper request cost 2.6 times as much as a Sonnet helper request (interval 2.4 to 3.0 times), which fits twice the price per token plus more tokens per request. My real sessions mix too many kinds of work to tell from them which model was worth it, so I ran the controlled jobs.
 
+## Reproduce it on your repo
+
+My numbers come from one person's game project. Yours may differ, so run the same test on your own code and compare.
+
+1. **Pick jobs you have already finished.** Choose a few changes from your history, ideally some small ones and some bugs that took more than one try.
+2. **Let it run on your repo.** The kit starts each job in a fresh folder with the code as it was just before your change, once per setup: Haiku, Sonnet, Sonnet with high effort and Opus.
+3. **Read the table.** The kit checks every run against hidden tests taken from your original change and prints the solved runs and the cost per finished job at list price.
+
+Download the test kit (ZIP): https://jakobchristensen.com/downloads/smaller-model-test-kit.zip
+
 ## Rules for your agent
 
 *Paste into CLAUDE.md or AGENTS.md.*

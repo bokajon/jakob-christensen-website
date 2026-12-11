@@ -131,6 +131,40 @@ Before each case I held a belief about how coding agents behave. Here it stands 
 | [Case #009: The Half-Eaten Dinner](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/) | A hook that blocks the end of a turn fixes early stopping. | I read the log of my stop hook for a week and ran a controlled test of 10 runs. | The hook blocked a stop 331 times. In only 43 of the 175 cases where the agent kept working were the open items gone at its next stop. In the test every run solved every part, so it could not show an effect. |
 | [Case #010: The Broken Record](https://jakobchristensen.com/case-files/write-corrections-down-once/) | A rule in the rules file is enough to stop a repeated correction. | I ran a controlled test of 80 runs with a link rule, a link check, both, and neither. | The rule helps with the first reply but is not enough. In the last reply 9 of 20 runs were fully linked with the rule alone, 12 with the check alone and 15 with both. |
 
+## Where the skills run
+
+What each skill page says about the agent and the system. Anything the page does not say is shown as not tested.
+
+| Skill | Claude Code CLI | Claude Code Desktop | Codex | Windows | macOS | Linux |
+|---|---|---|---|---|---|---|
+| [/mission-brief](https://jakobchristensen.com/skills/mission-brief/) | marked yes | not tested | marked yes | my system | not tested | not tested |
+| [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/) | marked yes | not tested | marked yes | my system | not tested | not tested |
+| [/lanes](https://jakobchristensen.com/skills/lanes/) | marked yes | not tested | marked yes | needs Windows | no | no |
+| [/fresh](https://jakobchristensen.com/skills/fresh/) | marked yes | not tested | marked yes | my system | not tested | not tested |
+| [/now-and-then](https://jakobchristensen.com/skills/now-and-then/) | marked yes | not tested | marked yes | my system | not tested | not tested |
+| [/touch-grass](https://jakobchristensen.com/skills/touch-grass/) | marked yes | not tested | marked yes | my system | not tested | not tested |
+| [/cold-case](https://jakobchristensen.com/skills/cold-case/) | not tested | marked yes | not tested | my system | not tested | not tested |
+| [/chop-shop](https://jakobchristensen.com/skills/chop-shop/) | marked yes | not tested | marked yes | my system | not tested | not tested |
+| [/sprite-shop](https://jakobchristensen.com/skills/sprite-shop/) | marked yes | not tested | marked yes | my system | not tested | not tested |
+| [/kiln](https://jakobchristensen.com/skills/kiln/) | marked yes | not tested | marked yes | my system | not tested | not tested |
+| [/workaround](https://jakobchristensen.com/skills/workaround/) | marked yes | not tested | marked yes | my system | not tested | not tested |
+| [/reroll](https://jakobchristensen.com/skills/reroll/) | marked yes | not tested | marked yes | my system | not tested | not tested |
+| [/cleanup-crew](https://jakobchristensen.com/skills/cleanup-crew/) | not tested | marked yes | not tested | my system | not tested | not tested |
+| [/strays](https://jakobchristensen.com/skills/strays/) | marked yes | not tested | marked yes | my system | not tested | not tested |
+| [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/) | not tested | marked yes | not tested | my system | not tested | not tested |
+| [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/) | marked yes | not tested | marked yes | my system | not tested | not tested |
+| [/stamped](https://jakobchristensen.com/skills/stamped/) | not tested | marked yes | not tested | my system | not tested | not tested |
+| [/attic](https://jakobchristensen.com/skills/attic/) | not tested | marked yes | not tested | my system | not tested | not tested |
+| [/morning-paper](https://jakobchristensen.com/skills/morning-paper/) | not tested | marked yes | not tested | needs Windows | no | no |
+| [/lost-and-found](https://jakobchristensen.com/skills/lost-and-found/) | marked yes | not tested | not tested | my system | not tested | not tested |
+| [/fingerprints](https://jakobchristensen.com/skills/fingerprints/) | marked yes | not tested | marked yes | my system | not tested | not tested |
+| [/nothing-lost](https://jakobchristensen.com/skills/nothing-lost/) | marked yes | not tested | marked yes | my system | not tested | not tested |
+| [/lie-detector](https://jakobchristensen.com/skills/lie-detector/) | marked yes | not tested | marked yes | my system | not tested | not tested |
+| [/blindfold](https://jakobchristensen.com/skills/blindfold/) | marked yes | not tested | marked yes | my system | not tested | not tested |
+| [/measure-ui](https://jakobchristensen.com/skills/measure-ui/) | marked yes | not tested | marked yes | my system | not tested | not tested |
+| [/media-review](https://jakobchristensen.com/skills/media-review/) | marked yes | not tested | marked yes | my system | not tested | not tested |
+| [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) | not tested | marked yes | not tested | my system | not tested | not tested |
+
 ## New since
 
 Changes you can see.

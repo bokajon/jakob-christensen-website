@@ -1,0 +1,7 @@
+{
+  "id": "example-slugify",
+  "base_dir": "example-repo",
+  "test_command": "node --test",
+  "hidden_dir": "hidden",
+  "timeout_minutes": 20
+}

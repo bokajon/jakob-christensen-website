@@ -28,6 +28,13 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 Each rule is one sentence in the file, and where a Claude Code setting can do the same, the rule names it. Anthropic's best-practices page says a rule that must hold every time belongs in a hook, because the agent may decide not to apply a guideline in CLAUDE.md. Only rule 2 has such a hook behind it on my machine. The other three stay plain sentences, because each leaves room for judgement.
 
+**What the evidence labels mean.**
+
+- **Tested:** I ran a controlled test that covers this rule. The result is on this page, whichever way it went.
+- **Observed:** I saw it in my own session logs, but no controlled test shows that the rule caused it.
+- **Documented:** The official documentation or price list says so, and I did not measure it myself.
+- **My preference:** It is how I like to work, and I have no data that it pays off for you.
+
 1. **Measure layouts, don't screenshot them.** *Evidence: My preference.* When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.
 
    Why: A screenshot is large and stays in the conversation. Once too many pile up, Claude Code drops the oldest, and the next request processes the conversation anew from that point instead of reading it from the cache.
