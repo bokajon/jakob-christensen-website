@@ -4,35 +4,39 @@ Jakob Christensen · 2026-12-09
 
 My setup: one person on Windows 10, working alone, with changes going straight onto the main branch without a review.
 
-Measured 7 and 8 December 2026 with Claude Sonnet 5 (not the newer Sonnet 5.5) in Claude Code, plus the logs of my own sessions up to 7 December.
+Measured 11 December 2026 with Claude Sonnet 5.5 in Claude Code, plus the logs of my own sessions up to 7 December. An earlier version of this page measured Sonnet 5 and is replaced.
 
-I never asked what my rules and hooks cost, so I ran the same five bug fixes from my game project with about 20,000 extra tokens of start text: both groups solved 10 of 10 and the longer start cost 0.41 dollars more per task, which I work out to about 2.1 cents per thousand tokens. My hooks wrote 6.86 million characters of text into my sessions.
+I never asked what my rules and hooks cost, so I ran the same five bug fixes from my game project at four start sizes, from no extra text to about 43,000 extra tokens: 79 of 80 runs were solved and the extra text cost about 0.55 cents per thousand tokens per task. My hooks wrote 6.86 million characters of text into my sessions.
 
 I keep a global rules file of about 5,400 tokens and a set of hooks. Every line you always load is sent again with every request, so a line costs something each time the agent works. A hook that prints text adds to that cost without showing up in any rules file.
 
 This case uses what I already had: one small experiment on the price of a longer start, and a count of what my hooks wrote into my own sessions. It gives a price per thousand tokens, the hook numbers by event and a way to decide where each line should live. It does not tell you whether your rules work. [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) and [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/) cover that.
 
-Rule of thumb: **Every line you always load is paid for on every request.** In my experiment a thousand tokens of rules text cost about 2.1 cents per task, so a line has to prevent a real mistake to earn its place.
+Rule of thumb: **Every line you always load is paid for on every request.** In my experiment a thousand tokens of rules text cost about 0.55 cents per task, so a line has to prevent a real mistake to earn its place.
 
-## What 20,000 extra tokens cost
+## What extra start text costs
 
-I ran five bug fixes from my game project, each with hidden tests taken from the original fix, on Sonnet 5 in Claude Code (the log of every one of the 20 runs names claude-sonnet-5), twice per task and start. One start was lean at 86,006 tokens, about the size of my real sessions. The other was long at 105,951 tokens, which is 19,945 more, filled with project documentation that had nothing to do with the task. Those two sizes come from small test runs before the experiment. Everything else was the same: the five tasks, the brief and the settings. In the 20 real runs the first request was 15,000 to 29,000 tokens larger with the long start, depending on the task, and 24,474 at the median.
+I ran five bug fixes from my game project, each with hidden tests taken from the original fix, on Claude Sonnet 5.5 in Claude Code. I pinned the model by its id claude-sonnet-5-5 in every run command, and the log of every one of the 80 runs names only that model. Each task ran at four start sizes, four times each, so 5 tasks x 4 start sizes x 4 repeats make 80 runs, 20 per start size, in shuffled order. One start had no extra text. The other three added project documentation that had nothing to do with the task, put in the project's CLAUDE.md. I call the stages none, +11k, +23k and +43k. The median first request was 39,246 tokens with no extra text and 50,347, 61,957 and 82,186 tokens with it, which is 11,101, 22,711 and 42,940 more. Everything else was the same: the five tasks, the brief and the settings.
 
-Both groups solved 10 of 10 runs. A run cost 1.63 dollars on average with the lean start and 2.04 with the long one, which is 0.41 dollars more per task. Twenty runs leave the true difference uncertain, so I also give an interval. I redrew the five tasks at random 1,000 times, worked out the difference each time and cut off the lowest and highest 2.5 percent. What is left runs from 0.11 to 0.67 dollars more. Every interval on this page means a range like this one. The time hardly moved, a median of 199 against 210 seconds.
+79 of 80 runs were solved. The one failure was a run of task 1 at +11k, and it shows no pattern with the size of the start. A run cost 0.169 dollars on average with no extra text, 0.215 at +11k, 0.286 at +23k and 0.401 at +43k. Twenty runs per stage leave the true difference uncertain, so I also give an interval. I redrew the five tasks at random 1,000 times, worked out the difference in the mean cost per task each time and cut off the lowest and highest 2.5 percent. Compared with no extra text, the mean cost per task rose by 0.047 dollars at +11k (interval 0.039 to 0.057), by 0.118 at +23k (0.092 to 0.160) and by 0.233 at +43k (0.178 to 0.332). Every interval on this page means a range like this one. The time hardly moved: a median of 43, 42, 42 and 46 seconds, and a difference to no extra text, as the mean of the five task means, of minus 2.6 seconds at +11k, plus 12.3 at +23k and plus 23.5 at +43k.
 
 | Start | Tokens at the start | Runs solved | Average cost of a run | Median cost | Median time |
 | --- | --- | --- | --- | --- | --- |
-| Lean | 86,006 | 10 of 10 | 1.63 dollars | 1.60 dollars | 199 s |
-| Long | 105,951 | 10 of 10 | 2.04 dollars | 2.07 dollars | 210 s |
-| Long minus lean | 19,945 |  | plus 0.41 dollars (interval plus 0.11 to plus 0.67) | plus 0.47 dollars | plus 11 s |
+| None | 39,246 | 20 of 20 | 0.169 dollars | 0.198 dollars | 43 s |
+| +11k | 50,347 | 19 of 20 | 0.215 dollars | 0.239 dollars | 42 s |
+| +23k | 61,957 | 20 of 20 | 0.286 dollars | 0.291 dollars | 42 s |
+| +43k | 82,186 | 20 of 20 | 0.401 dollars | 0.377 dollars | 46 s |
+| +11k minus none | 11,101 |  | plus 0.047 dollars (interval plus 0.039 to plus 0.057) |  | minus 2.6 s (mean of task means) |
+| +23k minus none | 22,711 |  | plus 0.118 dollars (interval plus 0.092 to plus 0.160) |  | plus 12.3 s (mean of task means) |
+| +43k minus none | 42,940 |  | plus 0.233 dollars (interval plus 0.178 to plus 0.332) |  | plus 23.5 s (mean of task means) |
 
-Four of the five tasks cost more with the long start, by 0.46 to 0.78 dollars each, and one cost 0.23 dollars less, so the average rise is not carried by a single task.
+At +43k all five tasks cost more than with no extra text, by 0.175 to 0.430 dollars each, so the average rise is not carried by a single task.
 
-From this I get a price (my own calculation): 0.41 dollars divided by the 19,945 extra tokens is about 2.1 cents per thousand tokens of rules text per task, and about 0.6 to 3.4 cents at the ends of the interval. The price list predicts less. Sonnet 5 costs 2 dollars per million input tokens, writing text to the cache for an hour costs twice that, and reading it back costs 0.1 times. For 19,945 tokens over the 17 requests of an average run that comes to about 0.14 dollars, or 0.72 cents per thousand tokens, which lies inside the low end of my interval.
+From this I get a price (my own calculation): the extra cost per task divided by the extra tokens is about 0.42 cents per thousand tokens of rules text at +11k (interval 0.35 to 0.52), 0.52 at +23k (0.40 to 0.71) and 0.54 at +43k (0.41 to 0.77). The curve is close to a straight line, slightly flatter at the small end. A straight-line fit through all four sizes gives 0.55 cents per thousand tokens (interval 0.42 to 0.79). The price list predicts a little less. Sonnet 5.5 costs 2 dollars per million input tokens, writing text to the cache for an hour costs twice that, which is 4 dollars, and reading it back costs 0.05 times, which is 0.10 dollars. One extra token is written once and read again by each of the other requests, so at 6.7 to 8.7 requests per run the price list gives about 0.46 to 0.48 cents per thousand tokens.
 
-The gap to the price list is partly explained by the runs themselves, but I can explain only about half of it (see the chapter on how the numbers were measured).
+I measured 0.55, so the price list explains about 85 percent. The rest comes from the runs themselves: the biggest stage needed 8.7 requests against 7.2 with no extra text and wrote 1,446 more output tokens per run (see the chapter on how the numbers were measured).
 
-As a worked example, the cost per task is the tokens of rules text / 1,000 x 2.06 cents (interval 0.55 to 3.36 cents, price list alone 0.72 cents for Sonnet 5). My global rules file has about 5,400 tokens, so it costs about 11.1 cents per task, or about 11.10 dollars a week at 100 tasks (interval 2.98 to 18.14, price list alone 3.89). It assumes a task with about 17 requests like the five I ran, and a cost that grows in a straight line with the text, which I did not test beyond 20,000 tokens. The dollars are API list prices as Claude Code reports them, and how much of a subscription limit this uses is not measured.
+As a worked example, the cost per task is the tokens of rules text / 1,000 x 0.55 cents (interval 0.42 to 0.79 cents, price list alone about 0.46 cents). My global rules file has about 5,400 tokens, so it costs about 3.0 cents per task (interval 2.3 to 4.3, price list alone 2.5), or about 3.00 dollars a week at 100 tasks (interval 2.26 to 4.27, price list alone about 2.50). It assumes a task of about 7 to 9 requests like those I ran, and a cost that grows in a straight line with the text, which I tested up to 43,000 tokens. The dollars are API list prices as Claude Code reports them, and how much of a subscription limit this uses is not measured.
 
 ## What my hooks add
 
@@ -51,7 +55,7 @@ The window is the 3,683 main sessions that started up to 7 December (helper agen
 
 SessionStart hooks wrote 5.38 million characters, more than all other hook events together. A character is about a quarter of a token, so that is about 1.35 million tokens. The count is text, and says nothing about how much of it the agent used.
 
-A SessionStart hook runs not only when a session starts but also when it is resumed, cleared with /clear or compacted. In my logs it ran about 2.1 times per session that has one (2,236 attachments in 1,047 sessions), and I did not check which of those moments produced the extra runs. One run adds about 2,400 characters, or about 600 tokens. Per session the hook therefore adds about 5,140 characters, or about 1,285 tokens in total, and only the first run comes before I type anything. If all of that were carried on every request like rules text, at my price it would be about 2.6 cents per task, which is my calculation and not a measurement. The blocking messages of my Stop hook average 553 characters (about 138 tokens) in 1,808 messages over 815 sessions.
+A SessionStart hook runs not only when a session starts but also when it is resumed, cleared with /clear or compacted. In my logs it ran about 2.1 times per session that has one (2,236 attachments in 1,047 sessions), and I did not check which of those moments produced the extra runs. One run adds about 2,400 characters, or about 600 tokens. Per session the hook therefore adds about 5,140 characters, or about 1,285 tokens in total, and only the first run comes before I type anything. If all of that were carried on every request like rules text, at my price it would be about 0.7 cents per task, which is my calculation and not a measurement. The blocking messages of my Stop hook average 553 characters (about 138 tokens) in 1,808 messages over 815 sessions.
 
 The Stop hook costs time as well as text: it ran 19,481 times with an average of 0.28 seconds, 1.5 hours in all.
 
@@ -65,7 +69,7 @@ Ask the questions from the top and stop at the first yes.
 | must always hold and a script can check it | a hook, and the line leaves the rules file | time per run, no tokens while it stays silent (docs, not measured) |
 | only matters for some folders or file types | a rules file with paths | tokens only when matching files are used (docs, not measured) |
 | describes a procedure you need rarely | a skill | its description at the start, its full text after it is called (docs, not measured) |
-| applies to everything you do | the rules file, with its cost written next to it | about 2.1 cents per thousand tokens per task (my calculation) |
+| applies to everything you do | the rules file, with its cost written next to it | about 0.55 cents per thousand tokens per task (my calculation) |
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
@@ -73,7 +77,7 @@ Paste the rules into the file your agent reads at the start of every session: CL
 
 1. **Name the cost and the real mistake before a line goes into the rules file.** Before you add a line to CLAUDE.md or AGENTS.md, write down how many tokens it adds (characters divided by four) and the one real mistake it prevents. If you cannot name a mistake that happened, do not add the line.
 
-   Why: In my experiment, 19,945 extra tokens of start text cost 0.41 dollars more per task (interval 0.11 to 0.67), about 2.1 cents per thousand tokens. One small experiment gives only an order of magnitude. At that rate a line of 200 characters costs about 0.1 cent per task, and my global rules file of about 5,400 tokens about 11 cents, on every task. Both groups solved 10 of 10 runs, so the extra text bought nothing measurable. It was unrelated documentation, not rules, so this says nothing about whether real rules help. Separate research ([Chroma, context rot](https://www.trychroma.com/research/context-rot)) found that results fall as the input gets longer, on models up to mid 2025, so long text may cost quality as well as money. I did not measure that. [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) counts what my rules did.
+   Why: In my experiment, 80 runs with 11,101 to 42,940 extra tokens of start text cost 0.05 to 0.23 dollars more per task, about 0.55 cents per thousand tokens (interval 0.42 to 0.79). One small experiment gives only an order of magnitude. At that rate a line of 200 characters, about 50 tokens, costs about 0.03 cent per task, and my global rules file of about 5,400 tokens about 3 cents, on every task. 79 of 80 runs were solved, so the extra text bought nothing measurable. It was unrelated documentation, not rules, so this says nothing about whether real rules help. Separate research ([Chroma, context rot](https://www.trychroma.com/research/context-rot)) found that results fall as the input gets longer, on models up to mid 2025, so long text may cost quality as well as money. I did not measure that. [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) counts what my rules did.
 
    The cost is measured. What a line buys is not, so this rule is a habit of asking and not a result.
 
@@ -109,41 +113,43 @@ These are five statements about rules and hooks that I read or heard, checked ag
 
 | Claim | Measured |
 | --- | --- |
-| "A long CLAUDE.md always hurts." | Partly. The docs aim for under 200 lines per file and say that longer files use more context and lower how well the agent follows them. I measured the cost of a longer start, 0.41 dollars more per task at 19,945 tokens, and did not measure how well the agent followed rules on this page. |
+| "A long CLAUDE.md always hurts." | Partly. The docs aim for under 200 lines per file and say that longer files use more context and lower how well the agent follows them. I measured the cost of a longer start, 0.05 to 0.23 dollars more per task at 11,101 to 42,940 extra tokens, and did not measure how well the agent followed rules on this page. |
 | "Hooks cost no tokens." | Partly. By the docs a hook that prints nothing adds nothing. Text a hook returns becomes context, and mine wrote 6,859,458 characters of context and 1,011,552 characters of blocking messages over 1,908 sessions. |
 | "A hook that exits with code 1 blocks the agent." | False. By the hooks reference, exit code 2 blocks and other non-zero codes do not. A hook can also block by exiting with 0 and printing a JSON decision of block. |
-| "Rules the cache holds cost nothing." | No. By the price list a cache read costs 0.1 times the normal input price on Sonnet 5, which I used, and 0.05 times on Sonnet 5.5 and Opus 5.5. Writing to the cache costs more than the normal price. In my experiment the longer start still cost 0.41 dollars more per task. |
+| "Rules the cache holds cost nothing." | No. By the price list a cache read costs 0.05 times the normal input price on Sonnet 5.5, which I used, and on Opus 5.5, and 0.1 times on other models such as Sonnet 5. A cached line costs a twentieth of the input price per read, but it still costs a write and every read. In my experiment the longest start still cost 0.233 dollars more per task. |
 | "Context files like AGENTS.md help coding agents solve more tasks." (a 2026 study, arXiv 2602.11988) | Not in general. I read only the abstract of the study: context files, whether a model wrote them or developers committed them, did not generally raise the share of solved tasks and raised the cost by over 20 percent on average. The study found that instructions in them are followed, and that overviews of the repository did not help. |
 
 ## How the numbers were measured
 
 ### Summary
 
-- The price comes from 20 runs: five bug fixes from my game project, each run twice with a lean and twice with a long start, on Sonnet 5 in Claude Code. A run counts as solved when the hidden tests of the original fix pass.
+- The price comes from 80 runs: five bug fixes from my game project, each run four times at four start sizes, on Sonnet 5.5 in Claude Code. A run counts as solved when the hidden tests of the original fix pass.
 - The hook numbers come from my own session files up to 7 December: 3,683 main sessions, 1,908 with hook text.
 - The numbers in the rules show what the problem costs, not whether a rule fixed it. None of the four rules has a measured effect.
-- One check I planned is open: a second round of this experiment with my real rules file and my hooks switched on, which would cost about 36 dollars. I have not run it.
+- One check I planned is open: a second round of this experiment with my real rules file and my hooks switched on. At the cost of these runs, with 20 runs, it would be about 5 to 6 dollars, and the hook text would add to that, which I cannot compute. I have not run it.
 
 ### Measurements
 
-Median tokens at the first request of a real run were 77,960 for the lean start and 102,434 for the long one, a difference of 24,474. I use the 19,945 from the small test runs, because the price is per token of text that I added. Divided by 24,474 instead, the same 0.41 dollars would be about 1.7 cents per thousand tokens.
+Median tokens at the first request of a run were 39,246 with no extra text, 50,347 at +11k, 61,957 at +23k and 82,186 at +43k. The price per token uses the differences to the first, 11,101, 22,711 and 42,940.
 
-The average number of requests per run was 17.6 for the lean start and 17.1 for the long one, and the median number of turns was 18 and 15.5. The typical long run did not write more output: the median output per run, summed over all requests, was 12,679 tokens lean and 12,232 long. The average was higher for the long start, 23,746 against 19,182 tokens, because one long run wrote 108,769 tokens.
+The average number of requests per run was 7.2, 6.7, 7.5 and 8.7 for the four stages (7.5 over all 80 runs). The mean output per run was 3,778, 3,672, 4,319 and 5,224 tokens. The mean cache read per run was 333,000, 368,000, 494,000 and 752,000 tokens, and the mean cache write was 24,400, 35,500, 48,400 and 68,400 tokens.
 
-One number of mine was wrong before this page. My first summary said the long start wrote less output (7,910 against 12,679 tokens). That median came from the output counter of the final result line, and one long run showed 343 there against 16,620 summed over its requests. With the sum over requests there is no difference in the median output.
+Claude Code's reported cost equals the list price sum of the logged tokens in all 80 runs (largest deviation 0.00 dollars), at 2 dollars per million input tokens, 10 for output, 4 for a one hour cache write and 0.10 for a cache read. I confirmed these prices by fitting the reported cost of all 80 runs. For one extra token the price list gives one write at 4 dollars plus a read at 0.10 for each of the other requests, about 0.46 to 0.48 cents per thousand tokens at 6.7 to 8.7 requests. I measured 0.55, so the list explains about 85 percent. The rest comes from the runs themselves: the biggest stage had 8.7 requests against 7.2 and 1,446 more output tokens per run.
 
 ### Method and limitations
 
-- Each run started in a fresh folder with the code as it was just before the original fix. One headless run of Claude Code (claude -p) got the brief and could edit files, search and run the tests. My own settings, hooks and global rules file were switched off (--setting-sources project,local), so these runs have no hooks. The extra 19,945 tokens were project documentation, which is filler and not real rules.
-- Two runs per task and start, five tasks, one repository. One failed run would have moved the solved share by 10 points, and none failed. The interval of the cost difference is wide because the tasks differ: four cost more with the long start and one cost less.
-- Each task had about 10 to 25 requests on average. The cost grows with the number of requests and I did not test how the price changes with it, so the price per thousand tokens fits tasks of this length.
-- On average the long runs wrote 22,000 more tokens to the cache, read 338,000 more tokens from it and produced 4,600 more output tokens than the lean runs, which the 17-request calculation does not include. At list prices these extras add up to about 0.20 of the 0.41 dollars. Claude Code also reports higher totals than the price list gives for the logged tokens of my runs (1.00 and 1.20 dollars per run against the reported 1.63 and 2.04), and I did not find out why. So I can explain about half of the difference and do not know the rest.
+- Each run started in a fresh folder with the code as it was just before the original fix. One headless run of Claude Code (`claude -p`) got the brief and could edit files, search and run the tests. My own settings, hooks and global rules file were switched off (`--setting-sources project,local`), so these runs have no hooks. The extra text was project documentation in the project's CLAUDE.md, which is filler and not real rules. The same filler counts as fewer tokens on Sonnet 5.5 (98,000 characters came to 34,700 tokens instead of 43,000 earlier), which is why I state the sizes in tokens measured at the first request.
+- Four runs per task and start size, five tasks, one repository. One failed run moves the solved share by 5 points, and one run failed, with no pattern with size. The interval of the cost difference is wide because the tasks differ: at +43k all five cost more, by 0.175 to 0.430 dollars.
+- A run had 6.7 to 8.7 requests on average. The cost grows with the number of requests and I did not test how the price changes with it, so the price per thousand tokens fits tasks of this length.
+- An earlier version of this page measured Claude Sonnet 5 and gave about 2.1 cents per thousand tokens from 20 runs with two start sizes. It ran the model through the alias sonnet, which pointed to Sonnet 5 at that time. This version replaces it. The new runs are much cheaper and shorter: a mean of 0.27 dollars and 7.5 requests per run against 1.63 to 2.04 dollars and 17 requests before, so the price per thousand tokens is about four times lower. I did not separate how much of this comes from the model finishing in fewer requests and how much from the cheaper cache read (0.05 instead of 0.1 times).
 - The cost is the figure Claude Code reports for each run at API list prices, not what a subscription charges. I did not measure how much of a weekly limit the runs used.
-- The price list calculation assumes one cache write of the extra tokens at the one hour price and a read for each of the other 16 requests. The one hour write fits my runs, which wrote no five minute cache at all. Claude Code asks for the one hour cache by itself when you use a subscription. With an API key the cache lasts 5 minutes by default, a write costs 1.25 times, and the same calculation gives about 0.11 dollars, or 0.57 cents per thousand tokens.
+- The price list calculation assumes one cache write of the extra tokens at the one hour price and a read for each of the other requests. The one hour price fits because the runs wrote no five minute cache at all. Claude Code asks for the one hour cache by itself when you use a subscription. With an API key the cache lasts 5 minutes by default. I did not recompute the price list for that case (not recomputed).
 - A script reads the session files and adds up the text that hooks attached to a session or that a blocking hook returned, split by hook event and by context or blocking message. Characters divided by four give the tokens and are an estimate.
 - The Stop hook time comes from the same logs.
 - The size of my global rules file is a median at session start because the file changes as I edit it.
+- A first batch of 38 runs was discarded and rerun in full, because a shared dependency folder of the game project had been emptied by something else, the tests could not run and the results were not comparable. All 80 reported numbers come from the clean rerun.
 - One person, one machine, five tasks from one project, Windows 10.
+- Not checked: whether every run executed the tests itself before finishing, the price with a 5 minute cache, how much of a subscription limit the runs used, and whether long input lowers quality (the Chroma study is only a pointer).
 
 ## Sources
 
@@ -153,5 +159,5 @@ One number of mine was wrong before this page. My first summary said the long st
 - [Claude Code, best practices](https://code.claude.com/docs/en/best-practices): CLAUDE.md as guidance and hooks as a certain check
 - [Claude Code, skills](https://code.claude.com/docs/en/skills): only the description is loaded at the start
 - [Anthropic, prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching): the price of a write and of a read, 0.05 times for Sonnet 5.5 and Opus 5.5 and 0.1 times for other models such as Sonnet 5
-- [Anthropic, pricing](https://platform.claude.com/docs/en/about-claude/pricing): the price per million tokens of Sonnet 5, and the cache read multipliers per model
+- [Anthropic, pricing](https://platform.claude.com/docs/en/about-claude/pricing): the price per million tokens of Sonnet 5.5, and the cache read multipliers per model
 - [Chroma, context rot](https://www.trychroma.com/research/context-rot): results fall as the input gets longer, measured on models up to mid 2025
