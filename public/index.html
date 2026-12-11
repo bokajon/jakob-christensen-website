@@ -298,7 +298,7 @@
     .group-divider { display: flex; align-items: center; gap: 0.9rem; margin: 1.6rem 0 0.2rem; }
     .group-divider::before, .group-divider::after { content: ""; flex: 1; height: 0; border-top: 1px solid var(--border-strong); /* a border never rounds down to 0 device pixels at browser zoom, a 1px background can (Jakob, 2026-12-06: line missing at Reading) */ }
     .group-divider span { font-size: 0.66rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--accent); opacity: 0.85; }
-    .group-divider + .kits, .group-divider + .group-cases .group-head, .group-divider + #g-handlers .group-head { border-top-color: transparent; }
+    .group-divider + .kits, .group-divider + .group-cases .group-head, .group-divider + #g-handlers .group-head, .install + #g-handlers .group-head { border-top-color: transparent; }
     /* Divider and icon colours next to the gold (Jakob, 2026-12-11): sage #8fb58c (A1 of 5 mockups) for Skill Bundles and the Toolkits icon, dove blue for the Reading divider like the Cases, old rose #cc8aa0 (A4) for the Projects divider. */
     :root { --bundles-hue: #8fb58c; --projects-hue: #cc8aa0; --gold: var(--accent); }
     /* Inside the Toolkits everything that reacts is sage, only the role words ("1 Cleaner") stay gold because they point at the gold-framed role group heads. */
@@ -686,7 +686,7 @@
   :root[data-view="classic"] .group-head { --rule: var(--border); position: relative; border-top-color: transparent; }
   :root[data-view="classic"] .group-cases .group-head, :root[data-view="classic"] .kits { --rule: color-mix(in srgb, var(--accent) 45%, transparent); }
   :root[data-view="classic"] .kits { position: relative; border-top-color: transparent; }
-  :root[data-view="classic"] .group-divider + .kits, :root[data-view="classic"] .group-divider + .group-cases .group-head, :root[data-view="classic"] .group-divider + #g-handlers .group-head { --rule: transparent; }
+  :root[data-view="classic"] .group-divider + .kits, :root[data-view="classic"] .group-divider + .group-cases .group-head, :root[data-view="classic"] .group-divider + #g-handlers .group-head, :root[data-view="classic"] .install + #g-handlers .group-head { --rule: transparent; }
   :root[data-view="classic"] .group-head::before, :root[data-view="classic"] .kits::before { content: ""; position: absolute; left: 0; right: 0; top: -2.5px; height: 4px; background-color: var(--rule); -webkit-mask: var(--wob-a) center / 100% 100% no-repeat; mask: var(--wob-a) center / 100% 100% no-repeat; pointer-events: none; }
   :root[data-view="classic"] .group:nth-of-type(even) .group-head::before { -webkit-mask-image: var(--wob-b); mask-image: var(--wob-b); }
   :root[data-view="classic"] .group-divider::before, :root[data-view="classic"] .group-divider::after { height: 4px; border-top: 0; background-color: var(--border-strong); -webkit-mask: var(--wob-c) center / 100% 100% no-repeat; mask: var(--wob-c) center / 100% 100% no-repeat; }
