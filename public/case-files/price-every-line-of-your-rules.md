@@ -71,7 +71,9 @@ Ask the questions from the top and stop at the first yes.
 | describes a procedure you need rarely | a skill | its description at the start, its full text after it is called (docs, not measured) |
 | applies to everything you do | the rules file, with its cost written next to it | about 0.55 cents per thousand tokens per task (my calculation) |
 
-## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
+## Rules for your agent
+
+*Paste into CLAUDE.md or AGENTS.md.*
 
 Paste the rules into the file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. Rule 1 rests on my experiment. For rules 2 to 4 I did not measure an effect: the amounts of hook text and the time of the Stop hook come from my logs, the savings follow from the docs and from the price per token in the experiment, and I did not test whether a line moved into a hook is obeyed more often.
 
@@ -97,7 +99,9 @@ Paste the rules into the file your agent reads at the start of every session: CL
 
 The four rules above are 1,201 characters as you download them, which is about 300 tokens (characters divided by four).
 
-## Habits for you (an agent cannot do these)
+## Habits for you
+
+*An agent cannot do these.*
 
 1. **Read /context before your first prompt.** Open a fresh session in your project and run /context before you type anything, to see what is already loaded.
 

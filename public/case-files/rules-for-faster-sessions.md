@@ -22,7 +22,9 @@ Where the session time went: the agent was working 59 % of it (487 h of 823 h) a
 
 The checks are the biggest block of agent time that I could name, but not most of it: calls of the full check took 14 % of the agent time (69 of 487 h), and the other test and lint calls another 7 %. A check runs the project's tests, its lint and its build. The agent often needs only the related tests, which cover the changed files. Typically the related tests took 24 s and the full check 62 s.
 
-## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
+## Rules for your agent
+
+*Paste into CLAUDE.md or AGENTS.md.*
 
 Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session, and Claude Code reads AGENTS.md only when there is no CLAUDE.md. Paste the rules into the file your agent reads, or download them.
 
@@ -54,7 +56,9 @@ Anthropic's best practices page says a line in this file is a request the agent 
 
    Why: Two branches that change the same file can end in a merge conflict: git cannot combine the two edits by itself, and someone has to resolve it before the work lands.
 
-## Habits for you (an agent cannot do these)
+## Habits for you
+
+*An agent cannot do these.*
 
 1. **Answer decisions in one round.** Have the agent put independent decisions into one question, and keep decisions apart when the answer to one changes the next.
 

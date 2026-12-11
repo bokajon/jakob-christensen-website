@@ -20,7 +20,9 @@ A request is each time the agent sends the whole conversation so far to the mode
 
 Real conversations look the same, only longer: the median request carried 141k tokens of context, and one in ten carried more than 329k.
 
-## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
+## Rules for your agent
+
+*Paste into CLAUDE.md or AGENTS.md.*
 
 Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session. Claude Code reads AGENTS.md only when there is no CLAUDE.md. Paste the rules into the file your agent reads, or download them.
 
@@ -76,7 +78,9 @@ Read my CLAUDE.md (or AGENTS.md) and the rules in the file claude-code-usage-rul
 
 My test run in a scratch folder is under Claims checked. Claude Code also has `/doctor prompt-audit` (v2.1.283 or later), which audits your instructions.
 
-## Habits for you (an agent cannot do these)
+## Habits for you
+
+*An agent cannot do these.*
 
 1. **One part, one session.** When a task has several separate parts, give each part its own fresh session.
 

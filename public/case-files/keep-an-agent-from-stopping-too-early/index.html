@@ -40,6 +40,7 @@
     pre code { background: none; padding: 0; font-size: inherit; }
     .lede { font-size: 1.2rem; line-height: 1.55; margin: 0 0 1.25rem; }
     .h2sub { color: var(--muted); margin: 0 0 1rem; }
+    h2 .h2-note { display: block; margin-top: .15rem; font-family: var(--f-body, system-ui, sans-serif); font-size: .9rem; font-weight: 400; letter-spacing: 0; color: var(--muted); } /* subline of a section title above its rule line, instead of a bracket in the title (Jakob, 2026-12-11) */
     .dl { display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; margin: 1rem 0 1.5rem; }
     .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); color: var(--fg); font: inherit; text-decoration:none; cursor: pointer; }
     .btn:hover, .btn:focus-visible { border-color: var(--accent); }
@@ -514,7 +515,7 @@ body > .view-toggle { display: none !important; }
 
 
 
-    <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
+    <h2>Rules for your agent<span class="h2-note">Paste into CLAUDE.md or AGENTS.md.</span></h2>
     <p class="h2sub">Paste the rules into the file your agent reads at the start of every <span class="term" data-term="session">session</span>: <span class="term" data-term="rules-file">CLAUDE.md</span> for Claude Code, AGENTS.md for Codex. You can also download them.</p>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
@@ -556,7 +557,7 @@ body > .view-toggle { display: none !important; }
       <p>Every line in a rules file is read on every request. The four rules above, as you get them in the download, are 652 characters, which is about 163 tokens (characters divided by 4).</p>
     </section>
 
-    <h2>Habits for you (an agent cannot do these)</h2>
+    <h2>Habits for you<span class="h2-note">An agent cannot do these.</span></h2>
     <ol class="rules" id="habits">
       <li id="habit-1">
         <div class="what">

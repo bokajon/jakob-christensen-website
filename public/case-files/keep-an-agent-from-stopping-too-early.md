@@ -26,7 +26,9 @@ Rule of thumb: **An agent stops only when the job is done or the next decision i
 
 Counted by hand from what the agent had written just before my message. The 135 minus the 20 planned stops and the 11 that waited for me leaves 104 stops that nobody planned, and the rules below refer to these 104.
 
-## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
+## Rules for your agent
+
+*Paste into CLAUDE.md or AGENTS.md.*
 
 Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session. Paste the rules into the file your agent reads.
 
@@ -58,7 +60,9 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 Every line in a rules file is read on every request. The four rules above, as you get them in the download, are 652 characters, which is about 163 tokens (characters divided by 4).
 
-## Habits for you (an agent cannot do these)
+## Habits for you
+
+*An agent cannot do these.*
 
 1. **Mark the stops you want.** Where you want a human gate, write the rule so that the agent says in plain words that it is waiting for you, for example "say continue".
 

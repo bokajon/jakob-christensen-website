@@ -7,14 +7,14 @@ import { fileURLToPath } from "node:url";
 
 const pub = join(dirname(fileURLToPath(import.meta.url)), "..", "public");
 const home = readFileSync(join(pub, "index.html"), "utf8");
-const groups = ["Rules for your agent (paste into CLAUDE.md or AGENTS.md)", "Habits for you (an agent cannot do these)"];
+const groups = ["Rules for your agent", "Habits for you"]; // the explanation sits in a <span class="h2-note"> subline, not in brackets (Jakob, 2026-12-11)
 let errors = 0;
 const fail = (msg) => { console.error("FAIL: " + msg); errors++; };
 
 function htmlCounts(html) {
   return groups.map((g) => {
     const esc = g.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace("'", "(?:'|&#39;|&rsquo;|’)");
-    const m = html.match(new RegExp(`<h2[^>]*>${esc}</h2>(?:(?!<h2)[\\s\\S])*?<ol[^>]*>([\\s\\S]*?)</ol>`));
+    const m = html.match(new RegExp(`<h2[^>]*>${esc}(?:<span class="h2-note">[^<]*</span>)?</h2>(?:(?!<h2)[\\s\\S])*?<ol[^>]*>([\\s\\S]*?)</ol>`));
     return m ? (m[1].match(/<li/g) || []).length : (g === groups[1] ? 0 : null);
   });
 }

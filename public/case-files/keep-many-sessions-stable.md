@@ -27,7 +27,9 @@ Windows low-memory warnings fell from about 24 to 2 a day after the cleanup.
 
 The skills linked at the top are ready-made instruction files that the agent follows when a task fits them.
 
-## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
+## Rules for your agent
+
+*Paste into CLAUDE.md or AGENTS.md.*
 
 Paste the rules into the file your agent reads at every start: CLAUDE.md for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. You can also download them.
 

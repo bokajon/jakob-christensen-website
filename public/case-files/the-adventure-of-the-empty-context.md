@@ -16,7 +16,9 @@ I labelled 6,284 of my own messages as a correction or not, because a correction
 
 Rule of thumb: **Hand off to a fresh chat at a natural break once the context has grown by about 30k tokens.** My sessions start at about 90k tokens, so that means handing off at about 120k tokens in total. Above 150k tokens I corrected the agent in 18 % of my messages, against 14 % below 110k.
 
-## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
+## Rules for your agent
+
+*Paste into CLAUDE.md or AGENTS.md.*
 
 Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session, and Claude Code reads AGENTS.md only when there is no CLAUDE.md. Paste the rules into the file your agent reads.
 

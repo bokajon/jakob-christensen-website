@@ -24,7 +24,9 @@ These are differences I measured in my own folders, not a ranking. The windows d
 | Typical job | Leading, building, skills, documents, not counted by type | Images (452 image calls in 266 threads since 6 Nov) and code runs in separate worktrees | Images (86 image calls in 43 conversations, none since 4 Dec) and art polish |
 | Co-author line | 1,320 of 1,876 commits since 26 Nov in the game repository carry its co-author line, a closing line of the commit message that names the agent | Adds no co-author line (0 in 339 commit commands) | Adds none, no commit is attributed to it |
 
-## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
+## Rules for your agent
+
+*Paste into CLAUDE.md or AGENTS.md.*
 
 Claude Code reads CLAUDE.md, Codex reads AGENTS.md, and Antigravity reads AGENTS.md or GEMINI.md at the start of every session. Paste the rules into the file your agent reads.
 
@@ -52,7 +54,9 @@ Claude Code reads CLAUDE.md, Codex reads AGENTS.md, and Antigravity reads AGENTS
 
 Every line in a rule file is read on every request. The three rules above are 1,134 characters, which is about 284 tokens, and they go into all rule files.
 
-## Habits for you (an agent cannot do these)
+## Habits for you
+
+*An agent cannot do these.*
 
 1. **Give each agent its own job and note who made what.** Decide which jobs go to which agent and write it down. When results differ in style between the agents, note which agent made each one, because git will not tell you.
 

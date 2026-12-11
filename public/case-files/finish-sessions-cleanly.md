@@ -64,7 +64,9 @@ node count-loose-ends.mjs ~/code
 
 It prints one line per repository and the totals. Like the prompt, it measures against what your computer last heard from the remote. Run it before you close a batch of sessions and look at the biggest repository first.
 
-## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
+## Rules for your agent
+
+*Paste into CLAUDE.md or AGENTS.md.*
 
 Paste these rules into the file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex. By default Claude Code reads AGENTS.md only when there is no CLAUDE.md, but from version 2.1.277 the setting "Project instructions" in `/config` makes it read both. Anthropic's best-practices page says a rule with no exceptions belongs in a hook, a script Claude Code runs itself.
 
@@ -110,7 +112,9 @@ Compare my rules file (CLAUDE.md or AGENTS.md) with the rules below. Tell me thr
 
 Read its answer before you act on it: it can count a rule as already there on a looser match than you would (see Claims checked).
 
-## Habits for you (an agent cannot do these)
+## Habits for you
+
+*An agent cannot do these.*
 
 1. **Ask before you close.** Before you close a chat, ask your agent whether anything is still open. I use [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) for this.
 

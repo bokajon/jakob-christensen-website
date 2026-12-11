@@ -40,6 +40,7 @@
     pre code { background: none; padding: 0; font-size: inherit; }
     .lede { font-size: 1.2rem; line-height: 1.55; margin: 0 0 1.25rem; }
     .h2sub { color: var(--muted); margin: 0 0 1rem; }
+    h2 .h2-note { display: block; margin-top: .15rem; font-family: var(--f-body, system-ui, sans-serif); font-size: .9rem; font-weight: 400; letter-spacing: 0; color: var(--muted); } /* subline of a section title above its rule line, instead of a bracket in the title (Jakob, 2026-12-11) */
     .dl { display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; margin: 1rem 0 1.5rem; }
     .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); color: var(--fg); font: inherit; text-decoration:none; cursor: pointer; }
     .btn:hover, .btn:focus-visible { border-color: var(--accent); }
@@ -508,7 +509,7 @@ body > .view-toggle { display: none !important; }
     </figure>
     <p style="margin-top:1rem">Real conversations look the same, only longer: the <span class="term" data-term="median">median</span> request carried 141k <span class="term" data-term="token">tokens</span> of context, and one in ten carried more than 329k.</p>
 
-    <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
+    <h2>Rules for your agent<span class="h2-note">Paste into CLAUDE.md or AGENTS.md.</span></h2>
     <p class="h2sub">Claude Code reads <span class="term" data-term="rules-file">CLAUDE.md</span> and Codex reads AGENTS.md at the start of every session. Claude Code reads AGENTS.md only when there is no CLAUDE.md. Paste the rules into the file your agent reads, or download them.</p>
     <p class="h2sub">Each rule is a sentence in the file, and where Claude Code can do the same through a setting, the rule names it. Anthropic's best-practices page says a rule that must hold every time belongs in a hook, because CLAUDE.md holds guidelines the agent may decide not to apply. Only rule 3 has such a hook behind it on my machine. The other four stay plain sentences, because each leaves room for judgement.</p>
     <p class="dl">
@@ -567,7 +568,7 @@ body > .view-toggle { display: none !important; }
       <p>Claude Code also has <code>/doctor prompt-audit</code> (v2.1.283 or later), which audits your instructions.</p>
     </section>
 
-    <h2>Habits for you (an agent cannot do these)</h2>
+    <h2>Habits for you<span class="h2-note">An agent cannot do these.</span></h2>
     <ol class="rules" id="habits">
       <li id="habit-1">
         <div class="what">

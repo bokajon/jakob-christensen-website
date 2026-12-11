@@ -43,7 +43,9 @@ Measured with the same check, run afterwards over every reply that ended a turn,
 
 Sizes in kilobytes, taken from saved copies of the file and from the times an agent wrote the whole file. The two sizes of 9 December are 24,521 and 3,429 bytes.
 
-## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
+## Rules for your agent
+
+*Paste into CLAUDE.md or AGENTS.md.*
 
 Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session. Paste the rules into the file your agent reads.
 
@@ -92,7 +94,9 @@ Claude Code has built-in versions of some parts of this loop. I read its documen
 - **A size target.** The documentation aims for under 200 lines per file and says that longer files lower how well the agent follows them. It counts lines, and a line can be long: the file I reset on 9 December had 76 lines and 24.5 KB.
 - **Rules for some files only.** A file in the folder `.claude/rules/` that starts with a `paths:` list loads only when the agent works on matching files, for example `src/api/**/*.ts`. Without `paths:` it loads at the start of every session. That suits instructions for one kind of file, not the history of a rule (rule 6).
 
-## Habits for you (an agent cannot do these)
+## Habits for you
+
+*An agent cannot do these.*
 
 1. **Say a correction so that it fits in a rule.** Name the thing, the moment it applies and what should happen, for example "when you point me at a result, give me the link".
 

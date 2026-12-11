@@ -40,6 +40,7 @@
     pre code { background: none; padding: 0; font-size: inherit; }
     .lede { font-size: 1.2rem; line-height: 1.55; margin: 0 0 1.25rem; }
     .h2sub { color: var(--muted); margin: 0 0 1rem; }
+    h2 .h2-note { display: block; margin-top: .15rem; font-family: var(--f-body, system-ui, sans-serif); font-size: .9rem; font-weight: 400; letter-spacing: 0; color: var(--muted); } /* subline of a section title above its rule line, instead of a bracket in the title (Jakob, 2026-12-11) */
     .dl { display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; margin: 1rem 0 1.5rem; }
     .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); color: var(--fg); font: inherit; text-decoration:none; cursor: pointer; }
     .btn:hover, .btn:focus-visible { border-color: var(--accent); }
@@ -594,7 +595,7 @@ body > .view-toggle { display: none !important; }
     <h2>How I use the two models today</h2>
     <p>Between 7 October and 1 December Opus carried 61 % of the usage of my main conversations and Sonnet 23 %, counted at API list prices. By number of <span class="term" data-term="session">sessions</span> the picture is different: of my 2,201 main sessions 785 ran mostly on Opus (36 %), 1,173 on Sonnet (53 %), 215 on Haiku (10 %) and 27 on Fable (1 %), counted by the model that gave most of the answers. Of my 747 helper agent sessions 197 ran on Opus (26 %), 411 on Sonnet (55 %), 131 on Haiku (18 %) and 8 on Fable (1 %). Of the requests of my <span class="term" data-term="helper-agent">helper agents</span> 27 % ran on Opus (interval 16 to 38 %), and one Opus helper request cost 2.5 times as much as a Sonnet helper request (interval 2.2 to 3.2 times), which fits twice the price per token plus more tokens per request. My real sessions mix too many kinds of work to tell from them which model was worth it, so I ran the controlled jobs.</p>
 
-    <h2>Rules for your agent (paste into CLAUDE.md or AGENTS.md)</h2>
+    <h2>Rules for your agent<span class="h2-note">Paste into CLAUDE.md or AGENTS.md.</span></h2>
     <p class="h2sub">Paste the rules into the file your agent reads at the start of every session: <span class="term" data-term="rules-file">CLAUDE.md</span> for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. You can also download them.</p>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
@@ -622,7 +623,7 @@ body > .view-toggle { display: none !important; }
       <p>Every line in a rules file is read on every request. The two rules above are 496 characters as downloaded, which is about 124 tokens.</p>
     </section>
 
-    <h2>Habits for you (an agent cannot do these)</h2>
+    <h2>Habits for you<span class="h2-note">An agent cannot do these.</span></h2>
     <ol class="rules" id="habits">
       <li id="habit-1">
         <div class="what">
