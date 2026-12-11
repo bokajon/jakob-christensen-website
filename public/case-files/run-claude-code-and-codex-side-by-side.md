@@ -6,7 +6,7 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured 6 November to 9 December 2026 in the files of Claude Code, Codex and Antigravity, with their documentation read on 9 December.
 
-Several coding agents on one machine get in each other's way, and the numbers you read from their files mislead you about who did what. In my setup Claude Code, Codex (OpenAI's coding agent, not the ChatGPT chat app) and Antigravity (Google's coding agent, which runs Gemini models) work side by side: Claude Code leads, and Codex and Antigravity mostly run headless, which means a command starts them and nobody types into them. From 6 November to 3 December I started 177 Codex sessions myself and Claude started 59 headless ones. From 4 to 9 December it was 5 sessions by me against 211 headless runs, 192 of them on 8 December, one day after I built launchers, so I do not yet know whether that stays normal. If you add a second or third agent, count the way this page does. These 3 rules for your agents and 4 habits for you are what I would set up first.
+Several coding agents on one machine get in each other's way, and the numbers you read from their files mislead you about who did what. In my setup Claude Code, Codex (OpenAI's coding agent, not the ChatGPT chat app) and Antigravity (Google's coding agent, which runs Gemini models) work side by side: Claude Code leads, and Codex and Antigravity mostly run headless, which means a command starts them and nobody types into them. From 6 November to 3 December I started 177 Codex sessions myself and Claude started 59 headless ones. From 4 to 9 December it was 5 sessions by me against 211 headless runs, 192 of them on 8 December, one day after I built launchers (small scripts through which one agent starts another), so I do not yet know whether that stays normal. If you add a second or third agent, count the way this page does. These 3 rules for your agents and 4 habits for you are what I would set up first.
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/)
 
@@ -32,7 +32,7 @@ Claude Code reads CLAUDE.md, Codex reads AGENTS.md, and Antigravity reads AGENTS
 
    Why: Git lets a branch be checked out in only one place, so agents sharing a folder get in each other's way. Among the 36 codex/ and 227 claude/ branches in my game repository I found no clash.
 
-   The part about the starter comes from 8 December, when a headless Codex run built nothing: its worktree was behind the main branch, its sandbox could not write git's own data for the worktree, and its approval requests were turned down at once. Since then both launchers merge the main branch into the helper's branch right before the start, and the starting Claude session commits and integrates the result. Codex now documents `--approve-for-me` for `codex exec`, which sends approval requests to an automatic review under the workspace-write sandbox, and says that the older `--full-auto` is no longer supported. I did not test either.
+   The part about the starter comes from 8 December, when a headless Codex run built nothing: its worktree was behind the main branch, its sandbox could not write git's own data for the worktree, and its approval requests were turned down at once. Since then my two launchers for code runs merge the main branch into the helper's branch right before the start, and the starting Claude session commits and integrates the result. Codex now documents `--approve-for-me` for `codex exec`, which sends approval requests to an automatic review under the workspace-write sandbox, and says that the older `--full-auto` is no longer supported. I did not test either.
 
    Antigravity runs on purpose with the flag that approves every tool request, and its sandbox does not block git (tested on 8 December), so only this rule and a launcher warning on a changed branch protect it. The warning appears in none of my 8 launcher logs.
 
@@ -95,7 +95,7 @@ Each of these traps inflated my first numbers.
 1. **Codex copies Claude Code sessions.** Codex's database now has 2,272 rows: 1,516 imported Claude Code sessions, 301 automatic review threads, 270 headless runs, 182 sessions I started myself and 3 helper agents. Codex documents an import of Claude Code chats, so a count of Codex files always needs a filter. Which of my 1,516 imports came from that import and which from the desktop sync, I did not check.
 2. **Headless runs look like use.** 270 of the rows are runs that a script started, not me. Added to my own 182 sessions they would make my Codex use look 2.5 times larger than it is.
 3. **Antigravity counts helper agents as conversations.** Its folder holds 130 conversations, of which 82 have a prompt and 48 are helper agents of one launch.
-4. **Claude Code counts test sessions.** For 26 November to 3 December I count 914 session files, and many of the 1,989 files of 7 and 8 December are blind-rater and test sessions in scratch folders, more than 450 of them. I did not separate them, so this page counts launch calls and my typed messages instead of Claude Code sessions.
+4. **Claude Code counts test sessions.** For 26 November to 3 December I count 914 session files, and many of the 1,989 files of 7 and 8 December are sessions of blind raters (agents that rate results without knowing who made them) and tests in scratch folders, more than 450 of them. I did not separate them, so this page counts launch calls and my typed messages instead of Claude Code sessions.
 
 ## How the numbers were measured
 
@@ -116,7 +116,7 @@ Each of these traps inflated my first numbers.
 | Antigravity conversations | 130 (82 with a prompt, 48 helper agents) | its conversation database files |
 | Antigravity image calls | 86 in 43 conversations | its tool-call records |
 | Launch calls in Claude Code's logs | 5 `codex exec`, 18 of my launcher script for Codex code runs, 2 of my launcher script for painting, 13 of my `npm run codex` shortcut, 40 `agy` | tool calls of Claude Code, one call can start several runs |
-| Rule files | Now CLAUDE.md and AGENTS.md both 25 lines and 3,429 bytes, identical. Before the reset: CLAUDE.md 76 lines and 24,521 bytes, AGENTS.md 77 lines and 25,938 bytes, 3 differing blocks | line and byte count and a byte comparison of the two files on 2026-12-09 after the reset. The earlier numbers come from a diff of the two files on the same day before the reset |
+| Rule files | Now CLAUDE.md and AGENTS.md both 25 lines and 3,429 bytes, identical. Before the reset (my cut of both files on 9 December): CLAUDE.md 76 lines and 24,521 bytes, AGENTS.md 77 lines and 25,938 bytes, 3 differing blocks | line and byte count and a byte comparison of the two files on 2026-12-09 after the reset. The earlier numbers come from a diff of the two files on the same day before the reset |
 | Hooks | 25 commands in 14 entries in Claude Code, 2 in Codex, none in Antigravity | the settings files of the three |
 | Commits since 26 Nov | 1,876 in the game repository (1,320 with a Claude line, 556 without) and 909 in the website repository (694 and 215), none with a Codex or Antigravity co-author line | git log over all branches, merges left out |
 | Commit commands in Codex files | 339, none with a co-author line | text of the commands, which also counts commands that only mention it |
@@ -132,7 +132,7 @@ Each of these traps inflated my first numbers.
 - The job of each agent comes from first messages, tool calls and working folders, not from labelling each session. One person, one machine, two main projects.
 - Who wrote the 556 commits without a co-author line cannot be read from git. Branch counts include remote branches, and deleted branches are not visible.
 - Codex's sandbox on Windows 10 is documented as best effort and its newer sandbox needs Windows 11. The sandbox problems of 8 December are from the text of my own rule notes, not from a test.
-- Counts are a snapshot of 9 December. Whether the run records of my painting launcher show runs that stopped on a quota error, I did not read.
+- Counts are a snapshot of 9 December. Whether the run records of my launcher script for painting show runs that stopped on a quota error, I did not read.
 - Token use is not compared, and there is no measured cost per task for any of the three.
 
 ## Sources

@@ -24,7 +24,7 @@ Rule of thumb: **An agent stops only when the job is done or the next decision i
 - Something else: 8
 - It ended on a list of file links: 5
 
-Counted by hand from what the agent had written just before my message.
+Counted by hand from what the agent had written just before my message. The 135 minus the 20 planned stops and the 11 that waited for me leaves 104 stops that nobody planned, and the rules below refer to these 104.
 
 ## Rules for your agent (paste into CLAUDE.md or AGENTS.md)
 
@@ -32,7 +32,7 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 1. **Wait only for what will wake you, and check everything else yourself.** You may end your turn to wait for something that reports back and wakes you, such as a background command, a timer or a helper agent. If nothing will report back, for example a run in another window or a file that nobody announces, check it yourself with short checks until the result is there. Report only after you have read the result.
 
-   Why: Of the 104 times I woke an agent that had stopped without a plan and without waiting for me, 43 were stops while it waited for a result, mostly a merge of finished work into the main branch. Nothing woke the agent, so the job sat idle for a median of 10 minutes before I noticed, in 8 of the 43 cases for over 30 minutes. My stop hook also logged 163 of 301 stops in one week (54 %) with a background run still going, but such a run wakes the agent when it ends, so those 163 are not proof of early stops.
+   Why: Of the 104 times I woke an agent that had stopped without a plan and without waiting for me, 43 were stops while it waited for a result, mostly a merge of finished work into the main branch. Nothing woke the agent, so the job sat idle for a median of 10 minutes before I noticed, in 8 of the 43 cases for over 30 minutes. My stop hook, which runs each time the agent ends its turn, also logged 163 of 301 stops in one week (54 %) with a background run still going, but such a run wakes the agent when it ends, so those 163 are not proof of early stops.
 
    In Claude Code, a hook can enforce this: the input of a stop hook lists the background tasks and scheduled wake-ups of the session (the fields `background_tasks` and `session_crons`), so the hook can tell a session that waits for something that will wake it from one that is simply finished.
 
@@ -66,15 +66,15 @@ Every line in a rules file is read on every request. The four rules above, as yo
 
    In Claude Code, the cap is built in: after 8 blocks in a row Claude Code ends the turn anyway, and the count starts again whenever the agent calls a tool. The setting `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` changes that number. The Codex documentation names no such cap, so a Codex hook needs its own. The input of a stop hook holds the agent's last message as `last_assistant_message`, so the hook does not have to open the session file. In Claude Code, a stop hook can also be a prompt hook, where a model reads the input and decides whether the job is done. Codex reads such hooks but skips them.
 
-   Effect I could measure: from 1 to 7 December the hook blocked a stop 331 times. The agent kept working after 175 of them (53 %) and stopped again at once after 156. In 43 of the 175 (13 % of all blocks) the hook did not meet the same open items again, which I counted as closed. That does not prove the job was finished (see How the numbers were measured).
+   Effect I could measure: from 1 to 7 December the hook blocked a stop 331 times. The agent kept working after 175 of them (53 %) and stopped again at once after 156. In 43 of the 175 (13 % of all blocks) the open items did not come back at a later block, and I counted these blocks as closed. That does not prove the job was finished (see How the numbers were measured).
 
 3. **Count your own wake-up messages once a week.** Count only the ones you typed after the agent had really stopped, so you can see whether a new rule helps. The script [count-wakeups.mjs](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/count-wakeups.mjs) does this for Claude Code session files: run `node count-wakeups.mjs` and it prints the count per week.
 
-   Why: The count follows how much parallel integration work I had in each period, so it moves for reasons other than my rules and I cannot say the new rules lowered it.
+   Why: The count follows how much parallel work I had to merge into the main branch in each period, so it moves for reasons other than my rules and I cannot say the new rules lowered it.
 
 ## Does the stop hook help in a controlled test?
 
-On 11 December I tried to test the stop hook the way I tested the rules of Case #003. Sonnet 5.5 got small invented repositories, each with a to-do file and a list of changes to make, once without a hook and once with a stop hook. My hook blocked the end of a turn while the to-do file had an unticked line or the last message named open work, and it gave up after 3 blocks. Tests that the agent could not see counted how many of the parts each run had solved. I made the tasks harder twice, so there are three versions, with 4, 6 and 14 parts. In total I ran 10 runs, for 1.37 dollars.
+On 11 December I tried to test the stop hook the way I tested the rules of Case #003 on finishing sessions cleanly. Sonnet 5.5 got small invented repositories, each with a to-do file and a list of changes to make, once without a hook and once with a stop hook. My hook blocked the end of a turn while the to-do file had an unticked line or the last message named open work, and it gave up after 3 blocks. Tests that the agent could not see counted how many of the parts each run had solved. I made the tasks harder twice, so there are three versions, with 4, 6 and 14 parts. In total I ran 10 runs, for 1.37 dollars.
 
 | Version of the tasks | Without hook | With hook |
 | --- | --- | --- |
