@@ -150,7 +150,7 @@ Which agents and systems each skill has been used with. Anything I have not trie
 | [/blindfold](https://jakobchristensen.com/skills/blindfold/) | yes | yes | yes | my system | not tested | not tested |
 | [/measure-ui](https://jakobchristensen.com/skills/measure-ui/) | yes | yes | yes | my system | not tested | not tested |
 | [/media-review](https://jakobchristensen.com/skills/media-review/) | yes | yes | yes | my system | not tested | not tested |
-| [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) | not tested | yes | not tested | my system | not tested | not tested |
+| [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) | yes | yes | yes | my system | not tested | not tested |
 | [/sweep](https://jakobchristensen.com/skills/sweep/) | yes | yes | yes | needs Windows | no | no |
 | [/unrobot](https://jakobchristensen.com/skills/unrobot/) | yes | yes | yes | my system | not tested | not tested |
 
