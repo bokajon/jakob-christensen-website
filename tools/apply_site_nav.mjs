@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { navCss } from "./site_nav.mjs";
-import { caseNavHtml, caseNavCss, caseNavJs } from "./case_nav.mjs";
+import { caseNavHtml, caseNavCss, caseNavJs, nextCardHtml, nextCardCss, caseNeighbours } from "./case_nav.mjs";
 import { undecorate, decoratePage } from "./casebook.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..");
@@ -33,9 +33,16 @@ for (const slug of slugs) {
   for (const [a, b] of [["site-nav-css:start", "site-nav-css:end"], ["site-nav:start", "site-nav:end"], ["site-nav-end:start", "site-nav-end:end"], ["site-nav-js:start", "site-nav-js:end"]]) s = strip(s, a, b);
   // an earlier run wrapped <main> and the footer: unwrap first so the result is the same on every run
   s = s.replace('<div class="shell"><div class="layout-nav">', "").replace(/\n[ \t]*<\/div><\/div>(?=\n[ \t]*<script>)/, "");
-  s = s.replace("</head>", `<!--site-nav-css:start-->\n  <style>\n${navCss}\n${caseNavCss}\n  </style>\n<!--site-nav-css:end-->\n</head>`);
+  s = s.replace("</head>", `<!--site-nav-css:start-->\n  <style>\n${navCss}\n${caseNavCss}\n${nextCardCss}\n  </style>\n<!--site-nav-css:end-->\n</head>`);
   s = s.replace(/<body>\n\s*<main>/, () => `<body>\n  <!--site-nav:start-->${caseNavHtml(slug)}<div class="shell"><div class="layout-nav">\n  <!--site-nav:end-->\n  <main>`);
   s = s.replace(/(<footer>[^\n]*<\/footer>)/, (m) => `${m}\n  <!--site-nav-end:start--></div></div></div><!--site-nav-end:end-->`).replace(/<\/body>/, () => `<!--site-nav-js:start-->\n${caseNavJs}\n<!--site-nav-js:end-->\n</body>`);
+  // end of the article: the next case card replaces the old list of other cases (the sidebar carries the list)
+  if (slug) {
+    const block = `<!--next-card:start-->${nextCardHtml({ kind: "case", ...caseNeighbours(slug), all: ["All cases", "/case-files/"] })}<!--next-card:end-->`;
+    const before = s;
+    s = s.replace(/<!--next-card:start-->[\s\S]*?<!--next-card:end-->|<nav class="others"[\s\S]*?<\/nav>/, () => block);
+    if (s === before && !s.includes(block)) throw new Error("no place for the next card in " + slug);
+  }
   s = decoratePage(s, homeRaw, slug ? { caseSlug: slug } : {});
   const out = crlf ? s.replace(/\n/g, "\r\n") : s;
   if (out !== raw) { stale++; if (!CHECK) fs.writeFileSync(file, out); }

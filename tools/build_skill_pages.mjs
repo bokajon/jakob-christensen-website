@@ -11,7 +11,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { navCss } from "./site_nav.mjs";
 import { decoratePage } from "./casebook.mjs";
-import { navHtml, caseNavCss, caseNavJs } from "./case_nav.mjs";
+import { navHtml, caseNavCss, caseNavJs, nextCardHtml, nextCardCss } from "./case_nav.mjs";
 import { readSiteData, skillSideBody, skillsSideBody, projectsSideBody, skillsMain, projectsMain, sitePagesCss } from "./site_pages.mjs";
 
 const CHECK = process.argv.includes("--check");
@@ -120,6 +120,19 @@ const siteData = readSiteData(home, skills);
 const SOFT = ":root { --soft: #d3cfca; --learn: #7b8ec6; --hover: rgba(255, 255, 255, 0.045); } /* term tooltips (terms.js, shared with the Case Files), --hover for the sidebar */";
 const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg>';
 
+// order of the sidebar (crews in order), then any published skill in no crew; the last skill leads back to /skills/ (Jakob, 2026-12-11)
+const skillOrder = (() => {
+  const live = skills.filter((o) => !o.off);
+  const inCrews = siteData.crews.flatMap((c) => c.skills.map((x) => x.name)).filter((n) => live.some((o) => o.name === n));
+  return [...new Set([...inCrews, ...live.map((o) => o.name)])].map((n) => live.find((o) => o.name === n));
+})();
+function nextSkillHtml(s) {
+  const i = skillOrder.findIndex((o) => o.name === s.name);
+  const one = (o) => ({ title: "/" + o.name + (o.wip ? " (WIP)" : ""), sub: esc(o.sum), href: `/skills/${o.name}/` });
+  const next = i >= 0 && i < skillOrder.length - 1 ? one(skillOrder[i + 1]) : { kick: "Back to the start", title: "All skills", sub: "Every skill by crew, and the toolkits", href: "/skills/" };
+  const prev = i > 0 ? one(skillOrder[i - 1]) : null;
+  return nextCardHtml({ kind: "skill", next, prev, all: ["All skills", "/skills/"], id: "next-skill" });
+}
 for (const s of skills) {
   const url = `${ORIGIN}/skills/${s.name}/`;
   const title = `/${s.name} - skill for coding agents | Jakob Christensen`;
@@ -166,6 +179,7 @@ ${css}
     ${SOFT}
 ${navCss}
 ${caseNavCss}
+${nextCardCss}
 ${sitePagesCss}
   </style>
 </head>
@@ -184,12 +198,7 @@ ${sitePagesCss}
     ${whenParas(full).map(p => `<p>${esc(p)}</p>`).join("\n    ")}
     <h2 id="install">Install</h2>
     <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex, copy the unzipped skill folder into <code>~/.agents/skills</code> instead (the folder the Codex documentation names for personal skills) and restart Codex if the skill does not show up.</p>
-    <nav class="more-skills" aria-label="More skills">
-    <h2 id="more-skills">More skills</h2>
-    <ul class="more">
-${skills.filter((o) => o.name !== s.name && !o.off).map((o) => `      <li><a href="/skills/${o.name}/">/${o.name}</a>${o.wip ? " (WIP)" : ""} - ${esc(o.sum)}</li>`).join("\n")}
-    </ul>
-    </nav>
+    ${nextSkillHtml(s)}
   </main>
   <footer>&copy; 2026 <a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> &middot; <a href="/">jakobchristensen.com</a> &middot; <a href="/legal/">Imprint &amp; Privacy</a></footer>
   </div></div></div>

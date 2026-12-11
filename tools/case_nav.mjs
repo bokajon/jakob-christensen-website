@@ -5,17 +5,51 @@
 // Skill pages keep tools/site_nav.mjs only.
 
 export const CASES = [
-  ["001", "a-study-in-tokens", "Cut token usage"],
-  ["002", "rules-for-faster-sessions", "Speed up slow sessions"],
-  ["003", "finish-sessions-cleanly", "End sessions without losing work"],
-  ["004", "keep-many-sessions-stable", "Run parallel sessions safely"],
-  ["005", "the-adventure-of-the-empty-context", "Start fresh before context fills"],
-  ["006", "choose-the-smaller-model-first", "Pick the cheapest model"],
-  ["007", "price-every-line-of-your-rules", "Price each rule line"],
-  ["008", "run-claude-code-and-codex-side-by-side", "Run three agents together"],
-  ["009", "keep-an-agent-from-stopping-too-early", "Keep the agent working"],
-  ["010", "write-corrections-down-once", "Correct the agent only once"],
+  ["001", "a-study-in-tokens", "Cut token usage", "5 Rules + 5 Habits to reduce Agent Usage"],
+  ["002", "rules-for-faster-sessions", "Speed up slow sessions", "6 Rules + 3 Habits to speed up Sessions"],
+  ["003", "finish-sessions-cleanly", "End sessions without losing work", "6 Rules + 3 Habits to finish Sessions cleanly"],
+  ["004", "keep-many-sessions-stable", "Run parallel sessions safely", "7 Rules to keep parallel Sessions stable"],
+  ["005", "the-adventure-of-the-empty-context", "Start fresh before context fills", "2 Rules to hand off to a fresh chat before the context gets long"],
+  ["006", "choose-the-smaller-model-first", "Pick the cheapest model", "2 Rules + 2 Habits to choose between the bigger and the smaller model"],
+  ["007", "price-every-line-of-your-rules", "Price each rule line", "4 Rules + 2 Habits to price every line of your rules and hooks"],
+  ["008", "run-claude-code-and-codex-side-by-side", "Run three agents together", "3 Rules + 4 Habits to run three coding agents with one in charge"],
+  ["009", "keep-an-agent-from-stopping-too-early", "Keep the agent working", "4 Rules + 3 Habits to keep an agent from stopping too early"],
+  ["010", "write-corrections-down-once", "Correct the agent only once", "7 Rules + 5 Habits to write each correction down once and keep your rules file short"],
 ];
+// End of a Case File or skill page: one card for the next page, below it the previous page on the left and the overview on
+// the right. Replaced the full list of other cases and skills once the sidebar carried that list (Jakob, 2026-12-11).
+// kind = "case" or "skill", next/prev = { no, title, sub, href } or null, all = [label, href], id = anchor of the block.
+export function nextCardHtml({ kind, next, prev, all, id }) {
+  const noSpan = (no) => (no ? `<span class="nc-no">${no}</span>` : "");
+  const card = next ? `<a class="nc-card" href="${next.href}"><span class="nc-kick">${next.kick || "Next " + kind}${noSpan(next.no)}</span><span class="nc-title">${next.title}</span>${next.sub ? `<span class="nc-sub">${next.sub}</span>` : ""}<span class="nc-arrow" aria-hidden="true">&rarr;</span></a>` : "";
+  const back = prev ? `<a href="${prev.href}">&larr; ${noSpan(prev.no)}${prev.title}</a>` : "<span></span>";
+  const over = all && (!next || next.href !== all[1]) ? `<a href="${all[1]}">${all[0]}</a>` : "";
+  return `<nav class="nextcase"${id ? ` id="${id}"` : ""} aria-label="Next ${kind}">${card}<p class="nc-row">${back}${over}</p></nav>`;
+}
+// next and previous case of a slug; the last case leads to the introduction, the first one back to it
+export function caseNeighbours(slug) {
+  const i = CASES.findIndex((c) => c[1] === slug);
+  const c = (k) => ({ no: CASES[k][0], title: CASES[k][2], sub: CASES[k][3], href: `/case-files/${CASES[k][1]}/` });
+  const intro = { no: "000", title: "Introduction", sub: "All cases, the rules that recur and what surprised me", href: "/case-files/" };
+  return { next: i < CASES.length - 1 ? c(i + 1) : { ...intro, kick: "Back to the start" }, prev: i > 0 ? c(i - 1) : intro };
+}
+export const nextCardCss = ` /* next card at the end of a page (nextCardHtml) */
+.nextcase { margin: 3rem 0 0; }
+.nc-card { position: relative; display: block; padding: 1.1rem 3rem 1.15rem 1.2rem; border: 1px solid var(--border); border-radius: 0.6rem; background: var(--surface); color: var(--fg); text-decoration: none; transition: border-color 0.15s ease; }
+.nc-card:hover, .nc-card:focus-visible { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+.nc-kick { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.nc-kick .nc-no { margin-left: 0.35rem; }
+.nc-no { font-family: var(--mono); color: var(--accent); letter-spacing: 0; }
+.nc-row .nc-no { margin: 0 0.35rem 0 0.25rem; }
+.nc-title { display: block; margin-top: 0.35rem; font-size: 1.15rem; font-weight: 700; color: var(--fg); }
+.nc-sub { display: block; margin-top: 0.2rem; color: var(--muted); font-size: 0.875rem; }
+.nc-arrow { position: absolute; right: 1.2rem; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 1.3rem; transition: transform 0.15s ease; }
+.nc-card:hover .nc-arrow, .nc-card:focus-visible .nc-arrow { transform: translate(0.2rem, -50%); }
+.nc-row { display: flex; justify-content: space-between; gap: 1rem; margin: 0.9rem 0 0; font-size: 0.875rem; }
+.nc-row a { color: var(--muted); text-decoration: none; }
+.nc-row a:hover, .nc-row a:focus-visible { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .nc-card, .nc-arrow { transition: none; } }
+`;
 const ADDR = "jak.christensen@gmail.com";
 // the three site links of row 2 (Skills and Projects have their own pages since 2026-12-11)
 export const SITE = [["Skills", "/skills/"], ["Cases", "/case-files/"], ["Projects", "/projects/"]];

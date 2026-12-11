@@ -140,6 +140,23 @@ body > .view-toggle { display: none !important; }
   .layout-nav > main { padding-top: 0.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .cs-side *, .tb-scroll { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+ /* next card at the end of a page (nextCardHtml) */
+.nextcase { margin: 3rem 0 0; }
+.nc-card { position: relative; display: block; padding: 1.1rem 3rem 1.15rem 1.2rem; border: 1px solid var(--border); border-radius: 0.6rem; background: var(--surface); color: var(--fg); text-decoration: none; transition: border-color 0.15s ease; }
+.nc-card:hover, .nc-card:focus-visible { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+.nc-kick { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.nc-kick .nc-no { margin-left: 0.35rem; }
+.nc-no { font-family: var(--mono); color: var(--accent); letter-spacing: 0; }
+.nc-row .nc-no { margin: 0 0.35rem 0 0.25rem; }
+.nc-title { display: block; margin-top: 0.35rem; font-size: 1.15rem; font-weight: 700; color: var(--fg); }
+.nc-sub { display: block; margin-top: 0.2rem; color: var(--muted); font-size: 0.875rem; }
+.nc-arrow { position: absolute; right: 1.2rem; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 1.3rem; transition: transform 0.15s ease; }
+.nc-card:hover .nc-arrow, .nc-card:focus-visible .nc-arrow { transform: translate(0.2rem, -50%); }
+.nc-row { display: flex; justify-content: space-between; gap: 1rem; margin: 0.9rem 0 0; font-size: 0.875rem; }
+.nc-row a { color: var(--muted); text-decoration: none; }
+.nc-row a:hover, .nc-row a:focus-visible { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .nc-card, .nc-arrow { transition: none; } }
+
  /* Skills and Projects pages (tools/site_pages.mjs) */
 .sn-head { padding: 0 0 1.2rem; margin: 0 0 2rem; border-bottom: 1px solid var(--border); }
 .sn-head h1 { margin: 0; font-size: clamp(2.2rem, 5vw, 3.1rem); font-weight: 700; letter-spacing: -0.01em; }
@@ -348,37 +365,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <p>Not for restoring a whole deleted chat, not for assistant answers, not for searching the project or its files, and not for questions that sessions asked the user.</p>
     <h2 id="install">Install</h2>
     <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex, copy the unzipped skill folder into <code>~/.agents/skills</code> instead (the folder the Codex documentation names for personal skills) and restart Codex if the skill does not show up.</p>
-    <nav class="more-skills" aria-label="More skills">
-    <h2 id="more-skills">More skills</h2>
-    <ul class="more">
-      <li><a href="/skills/mission-brief/">/mission-brief</a> - Collects small tasks and builds them together in one batch</li>
-      <li><a href="/skills/cheap-agents/">/cheap-agents</a> - Decides if a helper agent is worth it, and which model is good enough</li>
-      <li><a href="/skills/lanes/">/lanes</a> - Keeps agent sessions from overwriting each other's work in one repo</li>
-      <li><a href="/skills/fresh/">/fresh</a> - Spots when a session gets too long and hands the work to a fresh one</li>
-      <li><a href="/skills/now-and-then/">/now-and-then</a> - Remembers decisions and open points, so every session knows them</li>
-      <li><a href="/skills/touch-grass/">/touch-grass</a> - Works through your plan alone while you are away, then reports back</li>
-      <li><a href="/skills/cold-case/">/cold-case</a> - Collects every question your sessions are waiting on into clickable boxes</li>
-      <li><a href="/skills/chop-shop/">/chop-shop</a> - Cuts a one-piece 3D model into parts that move</li>
-      <li><a href="/skills/sprite-shop/">/sprite-shop</a> - Turns a 3D model's motion into pixel sprites</li>
-      <li><a href="/skills/kiln/">/kiln</a> - Builds a batch of game props end to end</li>
-      <li><a href="/skills/workaround/">/workaround</a> - Finds another route when the direct one is blocked</li>
-      <li><a href="/skills/reroll/">/reroll</a> - Asks again in a new chat that never saw the first answer</li>
-      <li><a href="/skills/cleanup-crew/">/cleanup-crew</a> - Tidies up after agent work, asking all questions at once</li>
-      <li><a href="/skills/strays/">/strays</a> - Finds commits you never pushed, and pushes them after your OK</li>
-      <li><a href="/skills/tidy-sessions/">/tidy-sessions</a> - Archives finished sessions in Claude Code Desktop, keeps the rest</li>
-      <li><a href="/skills/tidy-worktrees/">/tidy-worktrees</a> - Removes merged worktrees and branches, keeps the rest</li>
-      <li><a href="/skills/stamped/">/stamped</a> - Puts a ✓ check mark on finished sessions in Claude Code Desktop</li>
-      <li><a href="/skills/attic/">/attic</a> - Archives sessions that have a ✓ check mark in Claude Code Desktop</li>
-      <li><a href="/skills/morning-paper/">/morning-paper</a> - After a break, shows where your work stands in one report</li>
-      <li><a href="/skills/fingerprints/">/fingerprints</a> - Checks a folder for names, paths and keys before you share it</li>
-      <li><a href="/skills/nothing-lost/">/nothing-lost</a> - Backs up before a big rewrite, then checks that no line got lost</li>
-      <li><a href="/skills/lie-detector/">/lie-detector</a> - Makes your agent measure claims like faster, smaller or unused</li>
-      <li><a href="/skills/blindfold/">/blindfold</a> - Blind-tests whether a changed prompt really is better</li>
-      <li><a href="/skills/measure-ui/">/measure-ui</a> - Checks a web page with measured numbers instead of by eye</li>
-      <li><a href="/skills/media-review/">/media-review</a> - Checks generated images, audio, video and 3D models against your brief</li>
-      <li><a href="/skills/am-i-done/">/am-i-done</a> - Checks whether the whole task is finished before you close the chat</li>
-    </ul>
-    </nav>
+    <nav class="nextcase" id="next-skill" aria-label="Next skill"><a class="nc-card" href="/skills/fingerprints/"><span class="nc-kick">Next skill</span><span class="nc-title">/fingerprints</span><span class="nc-sub">Checks a folder for names, paths and keys before you share it</span><span class="nc-arrow" aria-hidden="true">&rarr;</span></a><p class="nc-row"><a href="/skills/morning-paper/">&larr; /morning-paper</a><a href="/skills/">All skills</a></p></nav>
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">
         <section class="side-sec" aria-labelledby="sh-kits">
