@@ -1,0 +1,10 @@
+group,session,request,uncached_input_tokens,cache_write_tokens,cache_read_tokens,output_tokens,cost_usd,minutes_since_previous_request,note
+warm,1,compaction,21545,75,79503,1582,0.0670,0.1,session built in an earlier run; the request after it is left out because it used a tool
+warm,2,compaction,21545,77,79409,1857,0.0698,0.1,
+warm,2,next request,2,12570,9156,4,0.0513,0.1,
+warm,3,compaction,21545,77,79409,1377,0.0650,0.1,
+warm,3,next request,2,12296,9156,4,0.0502,0.1,
+cold,1,compaction,95018,1975,7180,1360,0.2093,68.7,
+cold,1,next request,2,14514,7180,4,0.0588,0.1,
+cold,2,compaction,91870,1975,7180,1359,0.2029,68.6,
+cold,2,next request,2,14530,7180,4,0.0589,0.1,
