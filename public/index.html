@@ -562,7 +562,7 @@
     html { scroll-behavior: auto; }
     .copy-btn, .copy-btn::after, .theme-toggle::after { transition: none; }
   }
-  /* Start line under the intro (Jakob, 2026-12-11, mockup D): three skills for a first visit (Jakob, 2026-12-11: a first skill must be felt in the first session, like a handoff or a grill-me, run with any coding agent and answer a common complaint from web research: long sessions losing context, "almost right" answers, unchecked claims), one line instead of the install line, which moved below the Skills divider. */
+  /* Start line under the intro (Jakob, 2026-12-11, mockup D): three skills for a first visit (Jakob, 2026-12-11: a first skill must be felt in the first session, like a handoff or a grill-me, run with any coding agent; 2026-12-12 Jakob picked /fresh, /touch-grass and /am-i-done, /lie-detector was out because he never noticed it, 1 call in his own usage count), one line instead of the install line, which moved below the Skills divider. */
   .start-line { margin: .9rem 0 0; color: var(--fg); } /* white, only the skill links gold (Jakob, 2026-12-12) */
   .start-line a { text-decoration: none; color: var(--accent); font-family: var(--mono, ui-monospace, monospace); transition: color .25s ease; }
   .start-line a:hover, .start-line a:focus-visible { color: var(--fg); }
@@ -736,7 +736,7 @@
           <h2>Agent Skills</h2>
           <p class="desc">Each skill grew out of my own workflow, and every project sharpens it. Some run through almost everything I do with AI. Take what fits and adapt it.</p>
           <div class="group-divider" role="presentation"><span>Skills</span></div>
-          <p class="start-line">New here? Start with <a class="start-skill" href="#s-fresh" data-jump="s-fresh" data-skills="fresh">/fresh</a>, <a class="start-skill" href="#s-lie-detector" data-jump="s-lie-detector" data-skills="lie-detector">/lie-detector</a> and <a class="start-skill" href="#s-am-i-done" data-jump="s-am-i-done" data-skills="am-i-done">/am-i-done</a>.</p>
+          <p class="start-line">New here? Start with <a class="start-skill" href="#s-fresh" data-jump="s-fresh" data-skills="fresh">/fresh</a>, <a class="start-skill" href="#s-touch-grass" data-jump="s-touch-grass" data-skills="touch-grass">/touch-grass</a> and <a class="start-skill" href="#s-am-i-done" data-jump="s-am-i-done" data-skills="am-i-done">/am-i-done</a>.</p>
           <p class="install"><span class="install-text"><span class="install-label">Installation<span class="install-colon">:</span></span> download a skill, a crew or a kit, drag it into your AI's chat and write <span class="install-cmd">"Install this skill."</span></span></p>
           <details class="group" id="g-handlers">
           <summary class="group-head">
