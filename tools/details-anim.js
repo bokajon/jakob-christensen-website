@@ -28,7 +28,8 @@
     spacer.style.cssText = "height:" + Math.ceil(window.innerHeight + items.reduce(function (n, it) { return n + it.start; }, 0)) + "px;pointer-events:none";
     host.appendChild(spacer);
     var oldBehave = sc.style.scrollBehavior, oldAnchor = sc.style.overflowAnchor;
-    sc.style.scrollBehavior = "auto"; sc.style.overflowAnchor = "none";
+    var oldBar = sc.style.scrollbarColor;
+    sc.style.scrollBehavior = "auto"; sc.style.overflowAnchor = "none"; sc.style.scrollbarColor = "transparent transparent"; /* the spacer makes the page briefly much taller: the thumb is hidden for the glide so it does not jump (Jakob, 2026-12-11) */
     var top0 = s.getBoundingClientRect().top, st0 = sc.scrollTop;
     items.forEach(function (it) { it.el.open = it.open; it.el._closing = false; });
     items.forEach(function (it) { it.end = it.el.getBoundingClientRect().height; });
@@ -38,7 +39,7 @@
     function finish(snap) {
       if (spacer.parentNode) spacer.parentNode.removeChild(spacer);
       if (snap) sc.scrollTop = target;
-      sc.style.scrollBehavior = oldBehave; sc.style.overflowAnchor = oldAnchor;
+      sc.style.scrollBehavior = oldBehave; sc.style.overflowAnchor = oldAnchor; sc.style.scrollbarColor = oldBar;
     }
     if (reduce) { finish(true); return; }
     // closing sections stay open until their glide ends
