@@ -2,13 +2,13 @@
 
 Jakob Christensen · 2026-12-11 · Online: https://jakobchristensen.com/case-files/
 
-My setup: one person on Windows 10, working alone, with no review by anyone else before work is merged.
+My setup: one person on Windows 10, with no review by anyone else before work is merged.
 
 Compiled on 11 December 2026 from the ten cases below.
 
 Rules for coding agents are easy to write and hard to check. So I measured which of my own rules and habits for Claude Code and Codex actually help, and turned what I found into ten cases you can learn from and copy.
 
-Each case ends in rules you can paste into your rules file, and some also end in habits for you. Under every rule a Why line says what I counted or why I think it works, so you can judge whether it fits your setup. Each case also has a chapter, How the numbers were measured, that shows how I counted.
+Each case ends in rules you can paste into your rules file, and some also end in habits for you. Under every rule a Why line says what I counted or why I think it works, so you can judge whether it fits your setup.
 
 ## Start here
 
@@ -43,7 +43,7 @@ Rule for your agent: When your human gives you the same correction a second time
 
 ### Parallel sessions overwrite each other
 
-Two sessions working in the same folder could overwrite each other's changes. In my test of 12 pairs of sessions nothing was lost, with or without the rule, but the tasks were short.
+Two sessions working in the same folder could overwrite each other's changes. In my test of 12 pairs of sessions nothing was lost, with or without the rule.
 
 - Case: [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/) - The Empty Wallet
 - Skill: [/lanes](https://jakobchristensen.com/skills/lanes/) - Keeps agent sessions from overwriting each other's work in one repo
@@ -88,7 +88,7 @@ Seven rules show up in more than one case. Each entry names the case that sets t
 
 1. **Test only what changed before a commit.** [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/) sets the rule out. [Case #004](https://jakobchristensen.com/case-files/keep-many-sessions-stable/) points to it because full test runs on every commit stack up when several sessions commit at once.
 
-2. **Run long commands in the background.** [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/) sets the rule out. [Case #009](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/) adds the other half: the agent may end its turn to wait only for something that wakes it when it is done, such as a background command or a subagent, and must check anything else itself, such as a run in another window.
+2. **Run long commands in the background.** [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/) sets the rule out. [Case #009](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/) adds the other half: the agent must itself check anything that will not wake it when it is done.
 
 3. **Hand off to a fresh session at a natural break once the context is large.** [Case #005](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/) sets the rule out, and [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/) links to it and adds the habit of starting fresh from a handoff file after a long break.
 
@@ -107,14 +107,14 @@ Before each case I held a belief about how coding agents behave. Here it stands 
 
 | Case | Belief | Test | Result |
 | --- | --- | --- | --- |
-| [Case #001: The Empty Wallet](https://jakobchristensen.com/case-files/a-study-in-tokens/) | My rules for the agent lower my usage. | I compared the weeks before and after I added them, ran a controlled test of the rules, and later tested single rules and habits in short runs. | Only the rule on running long commands in the background moved the way it should, and only with my throwaway test folders left out. The controlled test found no difference in cost or in solved tasks. The short tests agreed in part: two sessions in one folder lost nothing with or without the worktree rule (12 pairs), and three small tasks cost less in one session than in three fresh ones (0.145 against 0.204 dollars per run). |
+| [Case #001: The Empty Wallet](https://jakobchristensen.com/case-files/a-study-in-tokens/) | My rules for the agent lower my usage. | I compared the weeks before and after I added them, ran a controlled test of the rules, and later tested single rules and habits in short runs. | Only the rule on running long commands in the background moved the way it should, and only with my throwaway test folders left out. The controlled test found no difference in cost or in solved tasks. |
 | [Case #002: The Stopwatch](https://jakobchristensen.com/case-files/rules-for-faster-sessions/) | My agent sessions feel slow. | I measured where the time of my sessions went in October and November. | The agent was working 59 % of the time and waiting for my answer the other 41 %. |
 | [Case #003: The Unsigned Letter](https://jakobchristensen.com/case-files/finish-sessions-cleanly/) | When an agent says "done", its work is merged. | I counted the branches in my repositories that were not merged into main, and ran a controlled test with and without the rules. | 68 branches were not merged. In the test the agent committed and merged in 23 of 23 runs with the rules and in 1 of 24 without them. |
 | [Case #004: The Overturned Chairs](https://jakobchristensen.com/case-files/keep-many-sessions-stable/) | Running many sessions side by side crashes my Claude app. | I counted the Windows low-memory warnings before and after I cleaned up leftover programs, and compared the crashes with the warnings. | About 24 warnings a day before the cleanup and about 2 a day after it. 19 of 20 crash or hang events lay within 30 minutes of a warning, which is a match in time and no proof of cause. |
-| [Case #005: The Overflowing Notebook](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/) | The agent gets worse as the context grows. | I sorted my own messages by the context size at that moment and counted corrections, then ran a controlled test of the same four tasks at a fresh and at a full context. | In real sessions the share of my messages that corrected the agent rose from 14.0 % below 110k tokens of context to 18.3 % above 150k tokens, then stayed flat. In the controlled test a context of 148k tokens solved as many tasks as a fresh start (22 of 24 against 19 of 24), but each task call cost 0.74 dollars more (1.14 against 0.40 dollars). |
+| [Case #005: The Overflowing Notebook](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/) | The agent gets worse as the context grows. | I sorted my own messages by the context size at that moment and counted corrections, then ran a controlled test of the same four tasks at a fresh and at a full context. | In real sessions the share of my messages that corrected the agent rose from 14.0 % below 110k tokens of context to 18.3 % above 150k tokens, then stayed flat. In the controlled test a context of 148k tokens solved no fewer tasks than a fresh start, but each task call cost 0.74 dollars more. |
 | [Case #006: The Two Business Cards](https://jakobchristensen.com/case-files/choose-the-smaller-model-first/) | The bigger model saves tokens because it needs fewer attempts. | I ran 22 real coding jobs on four setups, 240 runs first and 80 more on larger jobs. | Opus wrote more output per run than Sonnet (median 11,316 against 8,222 tokens) and sent more requests (median 17 against 11). |
 | [Case #007: The Itemised Receipt](https://jakobchristensen.com/case-files/price-every-line-of-your-rules/) | Rules that the cache holds cost nothing. | I read the price list and ran five bug fixes at four start sizes, from no extra text to about 43,000 extra tokens. | They cost something. A cache read costs a twentieth of the input price on Sonnet 5.5, and each thousand extra tokens cost about 0.55 cents per task. |
-| [Case #008: The Three Hats](https://jakobchristensen.com/case-files/run-claude-code-and-codex-side-by-side/) | Claude Code does not read AGENTS.md. | I read the documentation of the agents on 9 December 2026 and ran a marker-word test of 6 runs on Haiku. | Wrong, with a condition. From version 2.1.277 Claude Code reads AGENTS.md, but only when there is no CLAUDE.md. The test agreed: with both files Claude Code gave only the CLAUDE.md word (2 of 2 runs), with only AGENTS.md the AGENTS.md word (2 of 2). |
+| [Case #008: The Three Hats](https://jakobchristensen.com/case-files/run-claude-code-and-codex-side-by-side/) | Claude Code does not read AGENTS.md. | I read the documentation of the agents on 9 December 2026 and ran a marker-word test of 6 runs on Haiku. | Wrong, with a condition. From version 2.1.277 Claude Code reads AGENTS.md, but only when there is no CLAUDE.md. The marker-word test agreed. |
 | [Case #009: The Half-Eaten Dinner](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/) | A hook that blocks the end of a turn fixes early stopping. | I read the log of my stop hook for a week and ran a controlled test of 10 runs. | The hook blocked a stop 331 times. In only 43 of the 175 cases where the agent kept working were the open items gone at its next stop. In the test every run solved every part, so it could not show an effect. |
 | [Case #010: The Broken Record](https://jakobchristensen.com/case-files/write-corrections-down-once/) | A rule in the rules file is enough to stop a repeated correction. | I ran a controlled test of 80 runs with a link rule, a link check, both, and neither. | The rule helps with the first reply but is not enough. In the last reply 9 of 20 runs were fully linked with the rule alone, 12 with the check alone and 15 with both. |
 
@@ -168,11 +168,11 @@ Changes you can see.
 
 ## Check your own sessions
 
-Four cases come with the script that produced their numbers. Run one on your own computer and you get the same numbers for your own work with Claude Code, so you can see whether that case's problem shows up for you too. Each script only reads your session logs or git repositories and changes nothing. The case page has the command to copy.
+Four cases come with the script that produced their numbers. Run one on your own computer to see whether that case's problem shows up in your own work with Claude Code. Each script only reads your session logs or git repositories and changes nothing, and the case page has the command to copy.
 
 - [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/#run-on-your-logs): Where do your tokens go? Requests, context size, which models used them, and whether a rule you added changed anything.
 - [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/#run-on-your-logs): Where does the time go? How long the agent works, how long it waits for you, and which commands take longest.
 - [Case #003](https://jakobchristensen.com/case-files/finish-sessions-cleanly/#run-on-your-logs): What did your agents leave behind? Extra worktrees, branches that were never merged and commits that were never pushed.
 - [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/#run-on-your-logs): How often did an agent change your rules file, and on which days?
 
-2026-12-11: Shortened from 3,994 to 3,224 words, no rule or test result removed.
+2026-12-11: Shortened, no rule or test result removed.

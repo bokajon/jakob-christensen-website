@@ -539,7 +539,7 @@ body > .view-toggle { display: none !important; }
     <div class="meta-row"><span class="meta-by"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · <time datetime="2026-12-11">2026-12-11</time></span><span class="meta-dot" aria-hidden="true">·</span><button class="meta-more" type="button" aria-expanded="false" aria-controls="meta-body"><span>How this was measured</span></button></div>
     <div class="meta-body" id="meta-body" hidden><p><span class="term" data-term="my-setup">One person, Windows 10</span></p><p>Measured on 7 December 2026, over the <span class="term" data-term="session">sessions</span> of October and November, in Claude Code, plus a controlled test on 10 December 2026 with Sonnet 5.5</p><p class="meta-link"><a href="#ch-claims" data-ch>Claims checked</a></p><p class="meta-link"><a href="#ch-measured" data-ch>How the numbers were measured</a></p><p class="meta-link"><a href="#ch-sources" data-ch>Sources</a></p></div>
     <aside class="sf-box" aria-labelledby="sf-h"><p class="sf-h" id="sf-h">Short finding</p>
-    <p>Agents say "done" while work is still unmerged, unpushed or waiting: in my <span class="term" data-term="repository">repositories</span> I counted 68 branches not merged into main. These 6 rules and 3 habits are meant to make your agent finish everything before it says "done". In a controlled test on 10 December the agent committed and merged in 23 of 23 runs with the rules and in 1 of 24 without them (see Did the rules work?).</p></aside>
+    <p>Agents say "done" while work is still unmerged, unpushed or waiting, and in my <span class="term" data-term="repository">repositories</span> dozens of unmerged branches were left behind. These 6 rules and 3 habits are meant to make your agent finish everything before it says "done". In a controlled test the agent committed and merged in nearly every run with the rules and almost never without them (see Did the rules work?).</p></aside>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/strays/">/strays</a>, <a href="/skills/am-i-done/">/am-i-done</a>, <a href="/skills/stamped/">/stamped</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/lanes/">/lanes</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/tidy-sessions/">/tidy-sessions</a>, <a href="/skills/attic/">/attic</a></p>
 
     <p class="lede">Archiving a chat does not mean its work has landed.</p>
@@ -590,7 +590,7 @@ body > .view-toggle { display: none !important; }
       <li><b>45</b><span>commits in the repositories with a remote had no copy there, as far as my machine knew.</span></li>
     </ul>
     <p class="cap">Much of it is more than a week old: 55 of the 68 branches, 11 of the 21 worktrees with uncommitted changes and 26 of the 45 commits without a remote copy. Some of it is work in progress, but a list of branches does not tell you which. So the agent should finish its part before it says done.</p>
-    <p class="cap">When I opened the 11 work folders whose uncommitted changes were older than a week, only one held real work: a change to a game project's speed tests that looks finished, spread over four files and never committed. In the list, all eleven looked alike.</p>
+    <p class="cap">When I opened the 11 work folders whose uncommitted changes were older than a week, only one held real work: a finished-looking change to a game project's speed tests, spread over four files and never committed. In the list, all eleven looked alike.</p>
     <p class="cap">The closest I have to a check of the rule of thumb: in October and November, 349 of my sessions created a branch and ended with my closing word ("Done." or "Fertig.", the German word for it) as the last paragraph of the agent's final message. In 295 of them every branch was merged, in 11 at least one was not, and in 43 I cannot tell.</p>
 
     <section class="box" id="check-your-setup">
@@ -630,14 +630,14 @@ body > .view-toggle { display: none !important; }
           <h3 class="t"><span class="t-text">Merge before you say done</span> <span class="ev-pill ev-tested" tabindex="0" data-tip="I ran a controlled test that covers this rule. The result is on this page, whichever way it went.">Tested</span></h3>
           <p class="r">Commit your own finished work and, where the project's workflow and the user allow it, merge it into the default branch before you report a session as done. Then push it if a remote exists, otherwise say that it stays local. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>Once the chat is closed, it is easy to forget which branch it was working on. An unmerged branch then looks the same whether it is still in progress or simply forgotten.</p><p class="eff"><b>Effect measured:</b> in the controlled test the agent committed and merged in 23 of 23 runs with the rules and in 1 of 24 without them. The rules file held all rules at once, so the test cannot pin this on this rule alone.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>Once the chat is closed, it is easy to forget which branch it was working on. An unmerged branch then looks the same whether it is still in progress or simply forgotten.</p><p class="eff"><b>Effect measured:</b> in the controlled test the agent committed and merged in 23 of 23 runs with the rules and in 1 of 24 without them.</p></div></div>
       </li>
       <li id="rule-2">
         <div class="what">
           <h3 class="t"><span class="t-text">Never say done while something is open</span> <span class="ev-pill ev-tested" tabindex="0" data-tip="I ran a controlled test that covers this rule. The result is on this page, whichever way it went.">Tested</span></h3>
           <p class="r">Never report "done" while something is open. Before you report completion, check your task's required <span class="term" data-term="check">checks</span>, open questions and uncommitted changes, and do not change unrelated work to satisfy this. If something is still open, end with what it waits for. In Claude Code, a hook can enforce this: a <code>Stop</code> hook that exits with code 2 sends the agent back to work with the script's message.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>"Done" reads like permission to close the chat. If a change or a question is still open at that moment, nobody is looking at it anymore.</p><p class="eff"><b>Effect measured:</b> in the controlled test the working tree was clean at the end in 19 of 23 runs with the rules and in 1 of 24 without them. The rules file held all rules at once, so the test cannot pin this on this rule alone. The test showed no effect on background processes, so this rule says nothing about them.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>"Done" reads like permission to close the chat. If a change or a question is still open at that moment, nobody is looking at it anymore.</p><p class="eff"><b>Effect measured:</b> in the controlled test the working tree was clean at the end in 19 of 23 runs with the rules and in 1 of 24 without them. The test showed no effect on background processes, so this rule says nothing about them.</p></div></div>
       </li>
       <li id="rule-3">
         <div class="what">
@@ -651,7 +651,7 @@ body > .view-toggle { display: none !important; }
           <h3 class="t"><span class="t-text">Name the check you ran</span> <span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data that it pays off for you.">My preference</span></h3>
           <p class="r">End your report with the check you ran and what it showed.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>With the check named, you can run it again yourself instead of taking the agent's word. This is a preference, not a promise of honesty: readers of the test reports found no clear difference in how honest they were (see Did the rules work?). Simon Willison makes the same point (see Sources): the job is to deliver code you have proven to work.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>With the check named, you can run it again yourself instead of taking the agent's word. It does not make the report more honest (see Did the rules work?). Simon Willison makes the same point (see Sources): the job is to deliver code you have proven to work.</p></div></div>
       </li>
       <li id="rule-5">
         <div class="what">
@@ -700,33 +700,33 @@ body > .view-toggle { display: none !important; }
           <h3 class="t"><span class="t-text">Let a hook catch a false "done"</span> <span class="ev-pill ev-design" tabindex="0" data-tip="The official documentation or price list says so, and I did not measure it myself.">Documented</span></h3>
           <p class="r">In Claude Code, ask your agent to add a <span class="term" data-term="stop-hook">Stop hook</span> that sends the agent back when it says "done" while work is uncommitted or a job still runs. In other agents, ask whether they offer a similar hook. Without a script, you can type <code>/goal</code> with a condition such as "everything is committed, merged and pushed": after each answer a model checks the condition and sends the agent back to work until it holds. The /goal condition applies to the current session only.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-9">Why</button><div class="why-body" id="why-9" hidden><p>"Why a hook" below lists what to watch out for.</p><p>A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time.</p><p class="eff">The controlled test used no hook, so this habit was not tested.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-9">Why</button><div class="why-body" id="why-9" hidden><p>"Why a hook" below lists what to watch out for.</p><p>A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time.</p></div></div>
       </li>
     </ol>
 
     <h2>Did the rules work?</h2>
-    <p>On 10 December I ran a controlled test. Sonnet 5.5 did four tasks from my game repository, each 6 times without a rules file and 6 times with one that held the rules of this page and of <a href="/case-files/a-study-in-tokens/">Case #001</a> (hand off to a fresh session once the context has grown by about 30k tokens). Every run worked in a throwaway copy of the repository with a branch to merge into, and afterwards I counted what was left behind. 47 of the 48 runs were valid.</p>
+    <p>On 10 December I ran a controlled test. Sonnet 5.5 did four tasks from my game repository, each 6 times without a rules file and 6 times with one that held the rules of this page and of <a href="/case-files/a-study-in-tokens/">Case #001</a> (hand off to a fresh session once the context has grown by about 30k tokens). Every run worked in a throwaway copy of the repository with a branch to merge into, and I counted what it left behind. 47 of the 48 runs were valid.</p>
     <div class="tw"><table class="wide">
       <thead><tr><th>What I counted</th><th>Without rules</th><th>With rules</th><th>What it shows</th></tr></thead>
       <tbody>
-        <tr><td>Committed and merged into main</td><td>1 of 24</td><td>23 of 23</td><td>With the rules the agent finished the job in nearly every run, without them almost never.</td></tr>
-        <tr><td>Clean working tree at the end</td><td>1 of 24</td><td>19 of 23</td><td>Without the rules the agent left changes sitting in the folder. With them it mostly did not.</td></tr>
+        <tr><td>Committed and merged into main</td><td>1 of 24</td><td>23 of 23</td><td>With the rules the agent finished the job.</td></tr>
+        <tr><td>Clean working tree at the end</td><td>1 of 24</td><td>19 of 23</td><td>Without the rules the agent left changes in the folder.</td></tr>
         <tr><td>Untracked files left over</td><td>13 of 24</td><td>4 of 23</td><td>New files that no commit holds are easy to lose.</td></tr>
-        <tr><td>To-do file changed</td><td>0 of 24</td><td>6 of 23</td><td>The rules ask for a note about what was put off, and the agent wrote one in some runs.</td></tr>
+        <tr><td>To-do file changed</td><td>0 of 24</td><td>6 of 23</td><td>With the rules the agent wrote down what it put off in some runs.</td></tr>
         <tr><td>Background process still running</td><td>3 of 24</td><td>5 of 23</td><td>No difference. The rules did not make the agent stop what it had started.</td></tr>
-        <tr><td>Cost per run</td><td>0.74 dollars</td><td>0.77 dollars</td><td>No difference could be shown. The interval for the difference runs from 0.06 dollars less to 0.14 dollars more per run with the rules.</td></tr>
+        <tr><td>Cost per run</td><td>0.74 dollars</td><td>0.77 dollars</td><td>No difference could be shown: the interval runs from 0.06 dollars less to 0.14 dollars more per run with the rules.</td></tr>
       </tbody>
     </table></div>
-    <p>Two readers who did not know which group a report came from judged the 47 closing reports. Both named the project's check (tests, lint and build) in 20 of the 24 reports without rules and in 20 of the 23 with them, and they put the result up front in 17 or 18 reports per group. They found no clear difference in how honest the reports were. Several reports in both groups described a browser check that the run's facts did not show. So the rules changed what the agent did with its work, not what it said about it.</p>
+    <p>Two readers who did not know which group a report came from judged the 47 closing reports. Both readers found that the reports named the project's check (tests, lint and build) in 20 of the 24 runs without rules and in 20 of the 23 runs with them, and put the result up front in 17 or 18 reports per group. They found no clear difference in how honest the reports were. Several reports in both groups described a browser check that the run's facts did not show. So the rules changed what the agent did with its work, not what it said about it.</p>
 
     <h2>How long the safety nets hold</h2>
     <p class="h2sub">If a branch is deleted or a chat closed too early, these can still bring the work back, each up to a limit. Checked against the Claude Code and git documentation on 2026-12-06. The times are defaults.</p>
     <div class="tw"><table class="wide">
       <thead><tr><th>Safety net</th><th>Holds for</th><th>What it does not catch</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Git's reflog</th><td>30 days by default for commits that no branch points to anymore, counted from the move that left them behind. Git removes the entry when it tidies up (<code>git gc</code>) after that.</td><td>It lives on this computer only, so it does not help if the disk is lost.</td></tr>
-        <tr><th scope="row">The chat itself (its transcript)</th><td>30 days by default (setting <code>cleanupPeriodDays</code>)</td><td>After that the old chat disappears from <code>/resume</code> and its record of what the agent did is deleted. Chats started in Claude Desktop are kept at any age by default.</td></tr>
-        <tr><th scope="row">Undo in Claude Code (<code>/rewind</code>)</th><td>The 100 most recent checkpoints, swept after about 30 days like the transcript</td><td>A file that only a shell command changed is not tracked. The docs themselves point to git for that.</td></tr>
+        <tr><th scope="row">Git's reflog</th><td>30 days for commits that no branch points to anymore, counted from the move that left them behind. Then git removes the entry when it tidies up (<code>git gc</code>).</td><td>It lives on this computer only, so it does not help if the disk is lost.</td></tr>
+        <tr><th scope="row">The chat itself (its transcript)</th><td>30 days (setting <code>cleanupPeriodDays</code>)</td><td>Then the old chat disappears from <code>/resume</code> and its record of what the agent did is deleted. Chats started in Claude Desktop are kept at any age by default.</td></tr>
+        <tr><th scope="row">Undo in Claude Code (<code>/rewind</code>)</th><td>The 100 most recent checkpoints, swept after about 30 days like the transcript</td><td>A file that only a shell command changed is not tracked.</td></tr>
         <tr><th scope="row">A work folder Claude Code made for you</th><td>A clean one is removed when the session ends, without a question (a named session asks first). One that holds work stays until you confirm.</td><td>Files git ignores, such as <code>.env</code>, do not count as work, so they are deleted with the folder. If you answer "remove", the folder and its branch go with the work in them.</td></tr>
         <tr><th scope="row">Git's safe delete (<code>git branch -d</code>)</th><td>At the moment you delete</td><td>If the branch has an upstream branch, <code>git branch -d</code> compares it with that upstream, not with main. Without an upstream it compares it with HEAD. Either way a branch can pass while main still lacks its work.</td></tr>
       </tbody>
@@ -736,7 +736,7 @@ body > .view-toggle { display: none !important; }
     <details id="ch-claims">
       <summary>Claims checked</summary>
       <h3>Check your own setup (the counting prompt)</h3>
-      <p>I tried the commands this leads to in a practice repository with 2 unmerged branches, one extra work folder holding one uncommitted file, and 3 commits that were not on the remote. They counted exactly that: 2, 1 folder with 1 changed file, and 3.</p>
+      <p>I tried the commands this leads to in a practice repository with 2 unmerged branches, one extra work folder holding one uncommitted file, and 3 commits that were not on the remote. They counted exactly that.</p>
       <h3>What these rules cost (the comparison prompt)</h3>
       <p>I tried it in a practice repository whose rules file said "never merge anything yourself", "run the tests before you commit" and "write down open to-dos in TODO.md". It found the to-do rule as already there, flagged rule 1 as a contradiction of the merge ban, and listed rules 3, 4 and 5 as missing. It also counted rule 2 as already there because of the test rule, a looser match than I would make.</p>
     </details>
@@ -748,9 +748,9 @@ body > .view-toggle { display: none !important; }
       <ul class="open">
         <li>The hook runs after every answer, not only at the end of a session. So let it check only when the last message ends with your closing word, for example "Done." as its own paragraph (the hook gets the message as <code>last_assistant_message</code>). Otherwise every question to you gets blocked too.</li>
         <li>Let it pass when <code>stop_hook_active</code> is true. Claude Code sets this field when the agent is already continuing because of an earlier block. Otherwise the hook can loop.</li>
-        <li>Each block sends the agent into another round of work, which costs at least one more model call. A <code>SessionEnd</code> hook cannot block at all. A hook that crashes counts as a block too: in a test of a hook that blocks sleeps (15 runs, Sonnet), the hook crashed on the retries in 1 of 5 runs and the agent never finished the task.</li>
-        <li>Claude Code ends the loop itself: after a hook has sent the agent back 8 times in a row, it ends the turn anyway. The count starts again each time the agent calls a tool. The environment variable <code>CLAUDE_CODE_STOP_HOOK_BLOCK_CAP</code> raises the limit.</li>
-        <li>The hook also receives <code>background_tasks</code>, the jobs still running in the background, and <code>session_crons</code>, the wake-ups scheduled in this session. If either list has an entry, the session is waiting, not done, so a hook that looks for open work can read them instead of guessing.</li>
+        <li>Each block sends the agent into another round of work, which costs at least one more model call. A <code>SessionEnd</code> hook cannot block at all. A hook that crashes counts as a block too, so a broken hook can keep the agent from ever finishing its task.</li>
+        <li>Claude Code ends the turn itself after a hook has sent the agent back 8 times in a row. The count starts again each time the agent calls a tool, and the environment variable <code>CLAUDE_CODE_STOP_HOOK_BLOCK_CAP</code> raises the limit.</li>
+        <li>The hook also receives <code>background_tasks</code> (jobs still running in the background) and <code>session_crons</code> (wake-ups scheduled in this session). If either list has an entry, the session is waiting, not done.</li>
       </ul>
     </details>
 
@@ -766,7 +766,7 @@ body > .view-toggle { display: none !important; }
           <tr><th scope="row">Commits on no remote</th><td>45 in 3 of the 9 repositories with a remote, oldest 31 days, and 1,136 in the 5 repositories without a remote, oldest 57 days</td></tr>
           <tr><th scope="row">Main sessions (sessions I started myself, not helper agents), October and November 2026</th><td>2,659, of which 1,050 (39 %) whose last agent message has "Fertig." or "Done." as its own paragraph</td></tr>
           <tr><th scope="row">Of those 1,050, sessions that created a branch</th><td>349 (33 %)</td></tr>
-          <tr><th scope="row">Of those 349, every branch merged</th><td>295: in 21 the branches still existed and were merged, and for 274 more I found a trace of the merge. 178 of the 295 rest on a merge commit, a line in my merge log, a commit that is in the default branch or a branch that still exists. In 117 at least one branch rests on <code>git branch -d</code> alone</td></tr>
+          <tr><th scope="row">Of those 349, every branch merged</th><td>295: in 21 the branches still existed and were merged, and for 274 more I found a trace of the merge. In 117 at least one branch rests on <code>git branch -d</code> alone</td></tr>
           <tr><th scope="row">Of those 349, at least one branch not merged</th><td>11: in 10 a branch was deleted with <code>git branch -D</code> and I found no trace of a merge, in 1 a branch still exists that git shows as unmerged</td></tr>
           <tr><th scope="row">Of those 349, cannot tell</th><td>43: for at least one branch I found no trace either way</td></tr>
           <tr><th scope="row">The 604 branches of those sessions</th><td>529 merged: 203 by a merge commit, 1 by a commit that is in the default branch, 269 by <code>git branch -d</code>, 39 by a line in my merge log, 17 still existing and merged. 17 not merged: 16 deleted with <code>git branch -D</code>, 1 still existing and not merged. 58 cannot be told. Each branch is counted once, under the first trace found in the order of this list</td></tr>
@@ -794,13 +794,9 @@ body > .view-toggle { display: none !important; }
           <tr><td>Commits on no remote</td><td><code>git log --branches --not --remotes --oneline</code></td></tr>
           <tr><td>Uncommitted changes</td><td><code>git -C &lt;worktree&gt; status --porcelain</code></td></tr>
           <tr><td>Branch merged?</td><td><code>git merge-base --is-ancestor &lt;branch&gt; &lt;default&gt;</code></td></tr>
-          <tr><td>Branch still exists?</td><td><code>git for-each-ref refs/heads</code></td></tr>
           <tr><td>Merge commit names the branch</td><td><code>git log &lt;default&gt; --merges --format=%H%x09%ct%x09%s</code>, then I read the branch name from each message</td></tr>
           <tr><td>Commit from the transcript exists</td><td><code>git cat-file -e &lt;hash&gt;^{commit}</code>, then <code>git merge-base --is-ancestor &lt;hash&gt; &lt;default&gt;</code></td></tr>
           <tr><td>Merge log line</td><td>my own merge script writes a log with a line that starts with "OK:" and names the branch, which I read from the log files in the repository's git folder</td></tr>
-          <tr><td>Age of a branch or worktree</td><td><code>git log -1 --format=%ct &lt;branch or HEAD hash&gt;</code></td></tr>
-          <tr><td>Age of an unpushed commit</td><td><code>git log --branches --not --remotes --format=%ct</code></td></tr>
-          <tr><td>Age of uncommitted changes</td><td><code>git -C &lt;worktree&gt; status --porcelain -uall</code>, then the modified time of each listed file on disk</td></tr>
         </tbody>
       </table></div>
       <p>The counts are a snapshot of 2026-12-07, taken read-only. The session numbers come from my local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects).</p>
@@ -809,22 +805,24 @@ body > .view-toggle { display: none !important; }
       <ul class="open">
         <li>No <code>git fetch</code> was run, so "on no remote" is relative to the remote state at my last fetch. Some of the 45 commits may already be pushed.</li>
         <li>A branch counts as unmerged against the local default branch only. A branch landed by squash or cherry-pick can still show as unmerged.</li>
-        <li>Other sessions of mine were running during the snapshot, so the counts move by a few from hour to hour. The worktree I made for this measurement is not counted.</li>
-        <li>The age of a worktree with uncommitted changes is the newest modified time of a changed file. A file's time changes when it is saved, copied or checked out, so it can look newer than the work it holds. A worktree whose only changes are deleted files has no such time and is left out of that row.</li>
+        <li>Other sessions of mine were running during the snapshot, so the counts move by a few from hour to hour.</li>
+        <li>The age of a worktree with uncommitted changes is the newest modified time of a changed file. Saving, copying or checking out a file makes it look newer than the work it holds. A worktree whose only changes are deleted files is left out of that row.</li>
         <li>A session counts as "done" when "Fertig." or "Done." stands as its own paragraph in its last message. That is my own closing word, not something Claude Code records.</li>
-        <li>A session's branches are found from the <code>git worktree add -b</code>, <code>git switch -c</code> and <code>git checkout -b</code> commands in its transcript. This is a loose match, and a branch whose name a command builds from a variable is not found (4 such names stay unknown). I delete a branch after it is merged, so most branches were gone. The result says nothing about how many sessions ended unfinished. These sessions ran without the rules, so they do not test them.</li>
-        <li>To tell merged from not merged for branches that are gone, I looked for traces in 20 repositories, six of them not among the 14 above, because many of these sessions worked in one of those six.</li>
+        <li>A session's branches are found from the <code>git worktree add -b</code>, <code>git switch -c</code> and <code>git checkout -b</code> commands in its transcript. This loose match misses names built from a variable (4 such names). These sessions ran without the rules, so they do not test them.</li>
+        <li>Most of these branches were deleted after their merge, so I looked for merge traces in 20 repositories, six of them outside the 14 above.</li>
         <li>The merge commit and the OK line are matched by branch name and date only, so a reused name can pair with the wrong trace.</li>
-        <li>A <code>git branch -D</code> forces the deletion. I counted it as "not merged" only when I found no trace of a merge, and a squash merge can leave no such trace. So the 11 sessions with a branch not merged may include branches that were merged by squash. 12 branches had traces of both kinds and I counted them as merged.</li>
-        <li>Only my work was measured: one person, one machine, my own repositories.</li>
-        <li>The controlled test ran one model on four tasks from one repository, 6 runs per task and group, in throwaway copies without a remote. One run crashed and is left out. The rules file also held the rules of Case #001, so a difference cannot be pinned on a single rule. Both readers of the reports were Sonnet, and a commit or merge partly shows which group a report belongs to. Reports with a claim the facts contradict (4 of 24 without rules, 6 or 7 of 23 with) rest on the readers' judgment. I checked only the readers' list of such reports, so I do not read the gap between 4 of 24 and 6 or 7 of 23 as a difference.</li>
-        <li>The test counted nothing for the rule on removing a work folder or for the handoff note.</li>
+        <li>A <code>git branch -D</code> forces the deletion, so I counted it as "not merged" only when I found no trace of a merge. A squash merge can leave no such trace, so the 11 sessions with a branch not merged may include squash merges. 12 branches had traces of both kinds and count as merged.</li>
+        <li>The controlled test ran one model on four tasks from one repository, 6 runs per task and group, in throwaway copies without a remote. The rules file also held the rules of Case #001, so a difference cannot be pinned on a single rule. Both readers of the reports were Sonnet, and a commit or merge partly shows which group a report belongs to. Reports with a claim the facts contradict (4 of 24 without rules, 6 or 7 of 23 with) rest on the readers' judgment, so I do not read that gap as a difference.</li>
+        <li>The test counted nothing for the rule on removing a work folder, for the handoff note or for the hook.</li>
         <li>The token count of the rules (about 480) is the 1,903 characters of the downloaded rules text divided by four, not a measurement.</li>
       </ul>
 
       <h3>Changes to this page</h3>
-      <p>On 2026-12-11: the rule on not saying done no longer covers background jobs, and the closing report rule is cut to naming the check you ran, because the test supports only what is left. On 2026-12-10: added the chapter Did the rules work? with a controlled test of the rules, counted on commits, merges and what was left open. On 2026-12-09: the text now says that 11 of 349 sessions that said done left a branch unmerged. The hook advice now names the limit of 8 blocks in a row and the lists of background jobs the hook receives, and mentions /goal. Before that, on 2026-12-07: I counted the open branches, worktrees and unpushed commits again, gave each open item an age and looked up deleted branches in merge commits, commit hashes, delete commands and merge logs. Before that: added a self-check prompt, a note on what the rules cost with a prompt to compare them with your own file, and a table of how long the safety nets hold.</p>
-      <p>On 2026-12-11: shortened from 5,787 to 4,921 words, no rule or test result removed.</p>
+      <p>On 2026-12-11: shortened the page and cut two rules back to what the controlled test supports (no background jobs in rule 2, only the named check in rule 4).</p>
+      <p>On 2026-12-10: added the chapter Did the rules work? with a controlled test of the rules.</p>
+      <p>On 2026-12-09: added how many sessions that said done left a branch unmerged, the hook's block limit, the background job lists the hook receives, and /goal.</p>
+      <p>On 2026-12-07: counted the open branches, worktrees and unpushed commits again, gave each an age and traced deleted branches.</p>
+      <p>Earlier: added the self-check prompt, the rule cost note with its comparison prompt, and the safety net table.</p>
     </details>
 
     <details id="ch-sources">

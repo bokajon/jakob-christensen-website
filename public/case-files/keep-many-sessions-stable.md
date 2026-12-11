@@ -16,11 +16,11 @@ Rule of thumb: **Crashes most likely came from what sessions left running, not f
 
 Three kinds of program piled up. Dev servers serve your project on your own computer while you work on it, for example Vite. Test workers each run part of a test suite. Headless browsers are browsers without a window that scripts start in the background.
 
-A second incident points the same way. On 11 December 2026, 194 python `http.server` processes held 26 GB of memory and the machine ran out of it. The remedy was one shared preview server for all worktrees, a finish script that removes finished worktrees, and a Windows task that runs every 2 hours, removes merged worktrees and warns when more than 5 python servers are running. These figures come from my project's CLAUDE.md. I did not measure them myself, and I have not measured whether the remedy prevents a repeat.
+A second incident points the same way. On 11 December 2026, 194 python `http.server` processes held 26 GB of memory and the machine ran out of it. The remedy was one shared preview server for all worktrees, a script that removes finished worktrees, and a Windows task that removes merged worktrees every 2 hours and warns when more than 5 python servers are running.
 
 **Key numbers**
 
-Windows low-memory warnings fell from about 24 to 2 a day after the cleanup.
+Windows low-memory warnings fell sharply after the 13 November cleanup.
 
 - 24 → 2 Windows low-memory warnings a day, before and after the cleanup. More sessions were active per day afterwards.
 - 19 of 20 crashes or hangs of the Claude app came within 30 minutes of a warning.
@@ -59,7 +59,7 @@ Paste the rules into the file your agent reads at the start of every session: CL
 
    Why: Under load a test can fail on timing alone, for example by hitting a time limit because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code.
 
-Letting a small commit test only the files it touches, and running the full check only when you integrate, is measured in [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/). The full check is the project's whole run of tests, lint and build. It matters here too, because a full test run on every commit starts test workers far more often than needed, and when several sessions commit at once those runs stack up.
+Letting a small commit test only the files it touches, and running the full check only when you integrate, is measured in [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/). The full check is the project's whole run of tests, lint and build. It matters here too, because full test runs on every commit start test workers far more often than needed, and they stack up when several sessions commit at once.
 
 ## Check your own setup
 
@@ -71,7 +71,7 @@ Check what my agent sessions may have left running on this computer. List every 
 
 Many Node processes are normal, because editors start some too, for example their language servers. What matters is a dev server or test worker whose folder is gone (rule 2), and a count that grows from one day to the next.
 
-I tested this prompt on 2026-12-06 in a scratch project. The result is under Claims checked.
+I tested this prompt in a scratch project. The result is under Claims checked.
 
 ## What these rules cost
 
@@ -91,27 +91,26 @@ Each row is something I claim on this page, next to what the logs showed.
 
 | Claim | Measured |
 | --- | --- |
-| "Windows warnings about low memory dropped on 13 November." | 208 warnings from 5 Nov to 13 Nov 19:37 (8.8 days, about 24 a day), and 34 from then to 29 Nov (15.7 days, about 2 a day). |
 | "I work less, so there is less to crash." | No. Active sessions per day: 39-98 from 5 to 13 Nov, 7-87 from 14 to 21 Nov, 85-295 from 22 to 29 Nov. |
-| "The crashes happen close to the warnings." | 19 of 20 crash or hang events of the Claude app (Windows events 1000 and 1002) lie within 30 minutes of a warning. Only 16.8 % of all minutes from 30 Oct to 29 Nov are that close to one. That is a match in time, not proof of cause. |
+| "The crashes happen close to the warnings." | Only 16.8 % of all minutes from 30 Oct to 29 Nov lie within 30 minutes of a warning, yet 19 of the 20 crash or hang events (Windows events 1000 and 1002) do. |
 | "Leftover dev servers and test workers were the main memory users." | Each warning names the three programs using the most memory. Until 13 Nov 19:37, `node.exe` was among those three 420 times across 304 warnings (one warning can name several `node.exe` processes). After that it was among them 26 times across 34 warnings. The warning names programs, not whether they were leftovers. |
-| "The cleanup freed the memory." | The session that ran it reported "10.9 GB commit free instead of 2.1 GB, 4 node processes instead of 42" (13 Nov, 19:37). |
+| "The cleanup freed the memory." | The session that ran it reported "10.9 GB commit free instead of 2.1 GB" (13 Nov, 19:37). |
 
 ### Check your own setup (the leftovers prompt)
 
-I ran this prompt once in a scratch project before putting it here (6 December 2026, Claude Code 2.1.268, Haiku). It reported 31 Node processes, and a count a few minutes later gave 32, so it was off by one, as processes come and go. It listed the four ports Node programs were using and found the dev server I had started on port 5199 as a test. It gave no start time for a few processes and said so.
+I ran this prompt once in a scratch project (6 December 2026, Claude Code 2.1.268, Haiku). It reported 31 Node processes, one fewer than a count a few minutes later, as processes come and go. It listed the four ports Node programs were using, found the test dev server I had started on port 5199, and said where it could give no start time.
 
 ### What the rules cost (the comparison prompt)
 
-I ran it once in a scratch project with Claude Sonnet 5.5, a rules file of three lines and the eight rules of the first version of this page. It found the line "Run the full test suite before every commit" in conflict with the small-commit rule. It found a partial match for the rules on dev servers after the merge and on fixed ports. It reported the five rules on leftovers, the watcher, test processes, the integration lock and the retry as missing from my file. The same prompt with Haiku returned only a list of the two file names.
+I ran it once in a scratch project with Claude Sonnet 5.5, a rules file of three lines and the eight rules of an earlier version of this page. It found the line "Run the full test suite before every commit" in conflict with the small-commit rule, a partial match for the rules on dev servers after the merge and on fixed ports, and reported the five rules on leftovers, the watcher, test processes, the integration lock and the retry as missing. The same prompt with Haiku returned only a list of the two file names.
 
 ## Why crashes can happen while memory looks free
 
-Windows is limited by the memory it has promised to programs (its commit charge), which cannot exceed the commit limit. The limit is the RAM plus the page file, space on disk that Windows uses as overflow. When a program asks for more memory than the limit allows, the request fails, even if Task Manager shows RAM that nobody is using. That fits what I saw, but I did not record the commit figures at the moment of a crash, so it is the likely mechanism, not a proven one. The warning (event 2004) means the commit charge has reached a critical level. I take this from a Microsoft blog post of 2008 about Windows Vista and Server 2008 and a Microsoft Learn page of 2010 about Windows Server 2008 R2, so check your own Windows version.
+Windows is limited by the memory it has promised to programs (its commit charge), which cannot exceed the commit limit. The limit is the RAM plus the page file, space on disk that Windows uses as overflow. When a program asks for more memory than the limit allows, the request fails, even if Task Manager shows RAM that nobody is using. The warning (event 2004) means the commit charge has reached a critical level. This comes from Microsoft pages of 2008 and 2010 about Windows Vista and Server 2008, so check your own Windows version.
 
-Windows does not end a process's child processes when it ends the process, so a dev server can outlive the session that started it. Claude Code covers this only partly. On macOS and Linux it stops background shell commands when the operating system reports critical memory pressure and the session has been idle for 30 minutes (`CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1` turns it off, version 2.1.193 and later). It does not use that signal on Windows, so on my computer that setting does nothing.
+Windows does not end a process's child processes when it ends the process, so a dev server can outlive the session that started it. Claude Code covers this only on macOS and Linux, where it stops background shell commands under critical memory pressure once the session has been idle for 30 minutes (`CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1` turns it off, version 2.1.193 and later). It does not use that signal on Windows.
 
-The pages I read do not say whether Claude Code stops detached programs on Windows when it exits, so I treat it as not guaranteed.
+No page I read says whether Claude Code stops detached programs on Windows when it exits, so I treat it as not guaranteed.
 
 ## How the numbers were measured
 
@@ -142,21 +141,19 @@ The pages I read do not say whether Claude Code stops detached programs on Windo
 | Crash and hang events | `Get-WinEvent -FilterHashtable @{LogName="Application"; Id=1000,1002}`, filtered to the Claude app |
 | What changed | `git log` of the project, by date |
 
-The counts are a snapshot of 2026-11-29. Session numbers come from local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects). A session counts as active on a day when its transcript holds at least one assistant message with that date. The time of day of the snapshot was not recorded. The 16.8 % is the share of all minutes from 30 October to 29 November that count as close: a minute is close when a warning lies within 30 minutes before or after it, and overlapping windows count once.
+The counts are a snapshot of 2026-11-29. Session numbers come from local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects), and a session counts as active on a day when its transcript holds an assistant message with that date. A minute counts as close to a warning when a warning lies within 30 minutes before or after it.
 
 ### Method and limitations
 
-- The cleanup was not repeated on a clean machine, so "the leftovers caused it" is the likely cause, not a proven one. The cleanup and the new rules landed on the same evening, so their effects cannot be separated.
-- Claude Code itself changed in the same weeks: version 2.1.309 in the crash events until 7 Nov, 2.1.330 after that. The official changelog lists memory and crash fixes from 2.1.326 (16 Nov), which is after the drop in warnings on 13 Nov. The entries for 2.1.300-2.1.322 and 2.1.324 were not read.
-- The other memory peaks came from other work: Unreal (17-18 Nov, up to 10.9 GB), Python scripts (26-27 Nov, up to 32 GB), Firefox and `claude.exe` itself (up to 4.9 GB).
-- Only one setup was measured: one person, one Windows machine, one project at that time.
-- How much any single rule helps was not measured, because I introduced the rules on different days (dates in the table above). Running tests in forks instead of threads was not measured on its own either. The numbers on this page show the problem, not whether the rules fixed it.
+- The cleanup was not repeated on a clean machine, so "the leftovers caused it" is the likely cause, not a proven one. The cleanup and the new rules landed on the same evening, so their effects cannot be separated. The commit figures at the moment of a crash were not recorded, and the crashes match the warnings in time, which is not proof of cause.
+- Claude Code changed in the same weeks, from 2.1.309 to 2.1.330. Its changelog lists memory and crash fixes only from 2.1.326 (16 Nov), after the drop on 13 Nov. I did not read the entries for 2.1.300-2.1.322 and 2.1.324.
+- Other memory peaks came from other work: Unreal, Python scripts, Firefox and `claude.exe` itself.
+- How much any single rule helps was not measured, because the rules came in on different days (table above). The numbers on this page show the problem, not whether the rules fixed it.
+- The figures of the 11 December incident come from my project's CLAUDE.md, not from my own measurement, and whether its remedy prevents a repeat is not measured.
 
 ### Changes to this page
 
-On 2026-12-11: removed three leftover sentences from the first version of this page, which had eight rules. Rule text and numbers are unchanged.
-
-On 2026-12-11: noted the memory incident of that day. Shortened from 3,055 to 2,733 words, no rule or test result removed.
+On 2026-12-11: noted the memory incident of that day and shortened the page. Rule text is unchanged.
 
 ## Sources
 

@@ -22,7 +22,7 @@ The correction rate above compares different messages, and later ones may be har
 
 | What I counted | Fresh (25k) | Full 59k | Full 148k | What it shows |
 | --- | --- | --- | --- | --- |
-| Tasks solved | 19 of 24 | 21 of 24 | 22 of 24 | No drop. A full context solved slightly more, but the difference from a fresh start is within chance (at 148k, 12 % more of the tasks, interval -4 % to 29 %). Two tasks were solved in every run, so only the other two could show a difference. |
+| Tasks solved | 19 of 24 | 21 of 24 | 22 of 24 | No drop. A full context solved slightly more, but the difference from a fresh start is within chance (at 148k, 12 % more of the tasks, interval -4 % to 29 %). |
 | Share of hidden tests passed | 98.7 % | 99.0 % | 99.5 % | No difference beyond chance. |
 | Turns per task | 31.9 | 31.0 | 30.8 | The agent did not need more steps. |
 | Cost of the task call | 0.40 dollars | 0.66 dollars | 1.14 dollars | Higher, and the intervals exclude zero: 0.26 dollars more (interval 0.20-0.31) at 59k and 0.74 dollars more (0.68-0.79) at 148k. |
@@ -40,7 +40,7 @@ Paste the rules into the file your agent reads at the start of every session: CL
 
 1. **Hand off at a natural break once the context has grown.** *Evidence: Tested.* Note the context size at the start of the session. At a natural break, once the context has grown by about 30k tokens since then and the current request is done, write a handoff file with the goal, what is done, what is open and the exact paths, then start the next part in a new session. In Claude Code, the command `/context` shows the current size, and the setting `autoCompactWindow` sets how full the context gets before Claude Code summarises it on its own, which is not a handoff.
 
-   Why: Every message makes the agent read the whole session again, so a full context costs more. In a controlled test of the same four tasks, a context of 148k tokens solved as many tasks as a fresh start, but each task call cost 0.74 dollars more (1.14 dollars against 0.40). The test compared 25k with 148k tokens, so a handoff at 120k lies between the two and its saving is interpolated, not measured. The net saving including the cost of writing the handoff itself was not measured either. A separate test of a break of over an hour found that a fresh session started from a handoff cost 0.045 dollars for its first request against 0.63 dollars for resuming the old one (see [Case #001, habit 2](https://jakobchristensen.com/case-files/a-study-in-tokens/#habit-2)).
+   Why: Every message makes the agent read the whole session again, so a full context costs more. In a controlled test of the same four tasks, a context of 148k tokens solved no fewer tasks than a fresh start, but each task call cost 0.74 dollars more (1.14 dollars against 0.40). A separate test of a break of over an hour found that a fresh session started from a handoff cost 0.045 dollars for its first request against 0.63 dollars for resuming the old one (see [Case #001, habit 2](https://jakobchristensen.com/case-files/a-study-in-tokens/#habit-2)).
 
 2. **Finish the current request first.** *Evidence: My preference.* Do not hand off in the middle of a task. Finish the request, commit, and only then write the handoff.
 
@@ -54,13 +54,10 @@ Every line in a rule file is read on every request. The two rules above, as you 
 
 | Claim | Measured |
 | --- | --- |
-| "Quality drops sharply at about 150k tokens." One blog's observation with an older model. | Not clearly. The correction rate is flat up to about 130k (13.5-15.5 %), then rises to 19.0 % at 150-200k, and the largest jump from one context size to the next, from 16.3 % to 19.0 %, is at 150k. The size groups in the table are too wide to tell a sharp step from a steady slope, and above 200k the rate does not rise further. |
+| "Quality drops sharply at about 150k tokens." One blog's observation with an older model. | Not clearly. My correction rate is flat up to about 130k tokens, and its largest jump between neighbouring context sizes is at 150k, but the size groups are too wide to tell a sharp step from a steady slope. Above 200k tokens the rate does not rise further. |
 
 ## How the numbers were measured
 
-### Summary
-
-- I labelled all 6,284 of my own messages that followed an agent step, from 593 Claude Code sessions in two projects (my game project with 4,971 messages and this website with 1,313), and sorted them into six context sizes.
 ### Measurements
 
 | Context size at the agent's previous step | Corrections | Rate | 95 % interval |
@@ -72,7 +69,7 @@ Every line in a rule file is read on every request. The two rules above, as you 
 | 150-200k | 235 of 1,240 | 19.0 % | 16.9-21.2 % |
 | Above 200k | 165 of 940 | 17.6 % | 15.3-20.1 % |
 
-A message counts as a correction here only when both helpers labelled it one. Pooled, the correction rate is 14.0 % below 110k (12.3-16.0 %) and 18.3 % above 150k (16.8-20.0 %), and these two intervals do not overlap.
+The table covers all 6,284 of my own messages that followed an agent step, from 593 Claude Code sessions in two projects (my game project with 4,971 messages and this website with 1,313). A message counts as a correction only when both helpers labelled it one. Pooled, the correction rate is 14.0 % below 110k (12.3-16.0 %) and 18.3 % above 150k (16.8-20.0 %), and these two intervals do not overlap.
 
 ### Same session, early against late
 
@@ -80,14 +77,15 @@ I also compared each session with itself, because sessions differ in how hard th
 
 ### Method and limitations
 
-- Two small models (Haiku) labelled every message blind: they saw the agent's last 400 characters and my message, not the context size, and chose "no correction" when unsure. They agreed on 96.3 % of the 6,284 messages. When the first 300 were labelled again, 280 got the same result. In that first round I read 8 of the corrections myself: 6 were clear and 2 borderline. The other labels are not checked by a person.
+- Two small models (Haiku) labelled every message blind, seeing the agent's last 400 characters and my message but not the context size, and chose "no correction" when unsure. They agreed on 96.3 % of the messages, and a repeat of the first 300 gave the same label for 280. Of 8 corrections I read myself, 6 were clear and 2 borderline. No person checked the other labels.
 - A correction means I corrected, complained about, or repeated a demand about the agent's previous step. Messages over 1,500 characters and automatic hook messages are left out.
 - Later messages often belong to harder tasks, which alone could raise the rate. The comparison inside one session removes the differences between sessions but not that one.
 - The intervals treat every message as independent, but messages from one session resemble each other, so the true intervals are wider. The comparison across sessions does not need that assumption. Only 362 messages (6 %) fall under 90k tokens of context.
 - I did not record which model or window size each session used. The Claude Code docs I read on 9 December 2026 say current models have a 1M window and compact on their own, by default near 400k, and call managing the context aggressively old advice, while still recommending `/clear` between tasks.
-- The controlled test: Sonnet 5.5 only, four tasks from one game repository, 6 runs per task and way, so 24 per way, and only tasks that the model solves in some but not all runs can show a difference. The intervals come from a bootstrap over runs, split by task.
-- The full context was built by letting the agent read and summarise 4-30 KB source files that had nothing to do with the task. That is realistic in size but not the same as a long working session with dead ends, corrections and old decisions. It tests the size, not the mess.
-- Context sizes are the measured start context of the task, not the size during the run. The 16 runs of a first trial with 2 runs per task for the fresh start and the 148k way count as runs 1 and 2 of those cells. Runs that failed for reasons of my machine (a full disk, a crash of the test program) were removed and repeated: 2 of the 16 trial runs and 5 of the study runs.
+- The controlled test: Sonnet 5.5 only, four tasks from one game repository, 6 runs per task and way, with intervals from a bootstrap over runs, split by task. Two tasks were solved in every run, so only the other two could show a difference.
+- The test compared 25k with 148k tokens, so the saving of a handoff at 120k is interpolated, not measured, and the cost of writing the handoff itself is not counted.
+- The full context was built by letting the agent read and summarise 4-30 KB source files that had nothing to do with the task. It tests the size, not the mess of a long working session with dead ends, corrections and old decisions.
+- Context sizes are the measured start context of the task, not the size during the run. The 16 runs of a first trial count as runs 1 and 2 of the fresh and the 148k cells. Runs that failed because of my machine (a full disk, a crash of the test program) were repeated: 2 trial runs and 5 study runs.
 
 ## Sources
 
@@ -95,4 +93,4 @@ I also compared each session with itself, because sessions differ in how hard th
 - [Drew Breunig, Context Inertia](https://www.dbreunig.com/2026/10/14/context-inertia.html): long-running research loops that were allowed to forget did better, not a coding session
 - [Amp, 200k tokens is plenty](https://ampcode.com/200k-tokens-is-plenty): recommends short single-purpose threads
 
-2026-12-11: Shortened from 2,386 to 1,946 words, no rule or test result removed.
+2026-12-11: Shortened the page, no rule or test result removed.

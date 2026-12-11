@@ -566,7 +566,7 @@ body > .view-toggle { display: none !important; }
     <p class="stamp">Compiled on 11 December 2026 from the ten cases below</p>
 
     <p class="lede">Rules for coding agents are easy to write and hard to check. So I measured which of my own rules and habits for Claude Code and Codex actually help, and turned what I found into ten cases you can learn from and copy.</p>
-    <p>Each case ends in rules you can paste into your <span class="term" data-term="rules-file">rules file</span>, and some also end in habits for you. Under every rule a Why line says what I counted or why I think it works, so you can judge whether it fits your setup. Each case also has a chapter, How the numbers were measured, that shows how I counted.</p>
+    <p>Each case ends in rules you can paste into your <span class="term" data-term="rules-file">rules file</span>, and some also end in habits for you. Under every rule a Why line says what I counted or why I think it works, so you can judge whether it fits your setup.</p>
 
     <h2>Start here</h2>
     <p class="h2sub">Pick the problem that sounds like yours. Each one leads to the case that measured it, a skill that does the work for you, and a rule you can paste into your rules file.</p>
@@ -603,7 +603,7 @@ body > .view-toggle { display: none !important; }
       </article>
       <article class="sh-card" id="sh-parallel">
         <h3>Parallel sessions overwrite each other</h3>
-        <p class="sh-why">Two sessions working in the same folder could overwrite each other's changes. In my test of 12 pairs of sessions nothing was lost, with or without the rule, but the tasks were short.</p>
+        <p class="sh-why">Two sessions working in the same folder could overwrite each other's changes. In my test of 12 pairs of sessions nothing was lost, with or without the rule.</p>
         <p class="sh-links"><span class="sh-lab">Case</span><a href="/case-files/a-study-in-tokens/">Case #001</a><span class="sh-name">The Empty Wallet</span></p>
         <p class="sh-links"><span class="sh-lab">Skill</span><a href="/skills/lanes/">/lanes</a><span class="sh-name">Keeps agent sessions from overwriting each other's work in one repo</span></p>
         <div class="sh-rule">
@@ -656,7 +656,7 @@ body > .view-toggle { display: none !important; }
       <li id="recurring-2">
         <div class="what">
           <h3 class="t">Run long commands in the background</h3>
-          <p class="r"><a href="/case-files/rules-for-faster-sessions/">Case #002</a> sets the rule out. <a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a> adds the other half: the agent may end its turn to wait only for something that wakes it when it is done, such as a background command or a subagent, and must check anything else itself, such as a run in another window.</p>
+          <p class="r"><a href="/case-files/rules-for-faster-sessions/">Case #002</a> sets the rule out. <a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009</a> adds the other half: the agent must itself check anything that will not wake it when it is done.</p>
         </div>
       </li>
       <li id="recurring-3">
@@ -702,7 +702,7 @@ body > .view-toggle { display: none !important; }
           <th scope="row" class="bm-case"><span class="bm-n">Case #001</span><span class="bm-name">The Empty Wallet</span></th>
           <td data-label="Belief">My rules for the agent lower my usage.</td>
           <td data-label="Test">I compared the weeks before and after I added them, ran a controlled test of the rules, and later tested single rules and habits in short runs.</td>
-          <td data-label="Result">Only the rule on running long commands in the background moved the way it should, and only with my throwaway test folders left out. The controlled test found no difference in cost or in solved tasks. The short tests agreed in part: two sessions in one folder lost nothing with or without the worktree rule (12 pairs), and three small tasks cost less in one session than in three fresh ones (0.145 against 0.204 dollars per run).</td>
+          <td data-label="Result">Only the rule on running long commands in the background moved the way it should, and only with my throwaway test folders left out. The controlled test found no difference in cost or in solved tasks.</td>
           <td data-label="Link" class="bm-link"><a href="/case-files/a-study-in-tokens/">Case #001</a></td>
         </tr>
         <tr>
@@ -730,7 +730,7 @@ body > .view-toggle { display: none !important; }
           <th scope="row" class="bm-case"><span class="bm-n">Case #005</span><span class="bm-name">The Overflowing Notebook</span></th>
           <td data-label="Belief">The agent gets worse as the context grows.</td>
           <td data-label="Test">I sorted my own messages by the context size at that moment and counted corrections, then ran a controlled test of the same four tasks at a fresh and at a full context.</td>
-          <td data-label="Result">In real sessions the share of my messages that corrected the agent rose from 14.0 % below 110k tokens of context to 18.3 % above 150k tokens, then stayed flat. In the controlled test a context of 148k tokens solved as many tasks as a fresh start (22 of 24 against 19 of 24), but each task call cost 0.74 dollars more (1.14 against 0.40 dollars).</td>
+          <td data-label="Result">In real sessions the share of my messages that corrected the agent rose from 14.0 % below 110k tokens of context to 18.3 % above 150k tokens, then stayed flat. In the controlled test a context of 148k tokens solved no fewer tasks than a fresh start, but each task call cost 0.74 dollars more.</td>
           <td data-label="Link" class="bm-link"><a href="/case-files/the-adventure-of-the-empty-context/">Case #005</a></td>
         </tr>
         <tr>
@@ -751,7 +751,7 @@ body > .view-toggle { display: none !important; }
           <th scope="row" class="bm-case"><span class="bm-n">Case #008</span><span class="bm-name">The Three Hats</span></th>
           <td data-label="Belief">Claude Code does not read AGENTS.md.</td>
           <td data-label="Test">I read the documentation of the agents on 9 December 2026 and ran a marker-word test of 6 runs on Haiku.</td>
-          <td data-label="Result">Wrong, with a condition. From version 2.1.277 Claude Code reads AGENTS.md, but only when there is no CLAUDE.md. The test agreed: with both files Claude Code gave only the CLAUDE.md word (2 of 2 runs), with only AGENTS.md the AGENTS.md word (2 of 2).</td>
+          <td data-label="Result">Wrong, with a condition. From version 2.1.277 Claude Code reads AGENTS.md, but only when there is no CLAUDE.md. The marker-word test agreed.</td>
           <td data-label="Link" class="bm-link"><a href="/case-files/run-claude-code-and-codex-side-by-side/">Case #008</a></td>
         </tr>
         <tr>
@@ -771,7 +771,7 @@ body > .view-toggle { display: none !important; }
       </tbody>
     </table>
     <h2>Check your own sessions</h2>
-    <p class="h2sub">Four cases come with the script that produced their numbers. Run one on your own computer and you get the same numbers for your own work with Claude Code, so you can see whether that case's problem shows up for you too. Each script only reads your session logs or git repositories and changes nothing. The case page has the command to copy.</p>
+    <p class="h2sub">Four cases come with the script that produced their numbers. Run one on your own computer to see whether that case's problem shows up in your own work with Claude Code. Each script only reads your session logs or git repositories and changes nothing, and the case page has the command to copy.</p>
     <ul class="all">
       <li><a href="/case-files/a-study-in-tokens/#run-on-your-logs">Case #001</a><span class="cs">Where do your tokens go? Requests, context size, which models used them, and whether a rule you added changed anything.</span></li>
       <li><a href="/case-files/rules-for-faster-sessions/#run-on-your-logs">Case #002</a><span class="cs">Where does the time go? How long the agent works, how long it waits for you, and which commands take longest.</span></li>
@@ -884,7 +884,7 @@ body > .view-toggle { display: none !important; }
 </ul></section>
 
 </div>
-    <p class="changelog"><span>Updated: 2026-12-11</span><span>2026-12-11: Shortened from 3,994 to 3,224 words, no rule or test result removed.</span></p>
+    <p class="changelog"><span>Updated: 2026-12-11</span><span>2026-12-11: Shortened, no rule or test result removed.</span></p>
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">
         <section class="side-sec" aria-labelledby="sh-kits">

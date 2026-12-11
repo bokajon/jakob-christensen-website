@@ -10,7 +10,7 @@ Measured 31 October to 7 December 2026 in Claude Code, plus a stop-hook test on 
 
 **Relevant skills:** [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/strays](https://jakobchristensen.com/skills/strays/)
 
-An agent that stops too early costs me more than a slow one, because I find out only when I look at the screen again. In about five weeks I had to wake an agent 135 times after it had really ended its turn: 84 times with a bare one-word "continue" (the script finds 2 more, see Measurements), 36 times with a short order like "done, continue" and 15 times with a longer message asking why it had stopped. Before I typed, the agent had sat finished for a median of 4.7 minutes.
+An agent that stops too early costs me more than a slow one, because I find out only when I look at the screen again. In about five weeks I had to wake an agent 135 times after it had really ended its turn: 84 times with a bare one-word "continue", 36 times with a short order like "done, continue" and 15 times with a longer message asking why it had stopped. Before I typed, the agent had sat finished for a median of 4.7 minutes.
 
 Rule of thumb: **An agent stops only when the job is done or the next decision is mine.** Everything else is a reason to keep working. The most common wrong stop is waiting for a result.
 
@@ -24,7 +24,7 @@ Rule of thumb: **An agent stops only when the job is done or the next decision i
 - Something else: 8
 - It ended on a list of file links: 5
 
-Counted by hand from what the agent had written just before my message. Of the 135, 20 were planned stops and 11 waited for something only I could do. The other 104 were unplanned, and the rules below refer to them.
+Counted by hand from what the agent had written just before my message. The rules below refer to the 104 stops that were neither planned nor waiting for me.
 
 ## Rules for your agent
 
@@ -38,7 +38,7 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 2. **At the start of a job with several parts, write the parts into a checklist file and tick them off.** *Evidence: Observed.* Finish only when every part is ticked, and read the list once more before you say you are done.
 
-   Why: Of the 301 stops with open items that my stop hook, which runs each time the agent ends its turn, logged in one week, 203 had a checklist with unticked items, and in 53 the agent's own plan had unfinished steps. A list in a file survives a long conversation and a plain intention does not, but it helps only while it belongs to the job at hand. One list copied from another session inflates the 203 (see How the numbers were measured).
+   Why: Of the 301 stops with open items that my stop hook, which runs each time the agent ends its turn, logged in one week, 203 had a checklist with unticked items, and in 53 the agent's own plan had unfinished steps. A list in a file survives a long conversation and a plain intention does not, but it helps only while it belongs to the job at hand.
 
 3. **Do the routine next step instead of offering it.** *Evidence: Observed.* Ask only when the step is a matter of my taste, cannot be undone, or is not your work.
 
@@ -60,7 +60,7 @@ Every line in a rules file is read on every request. The four rules above, as do
 
 ## Does the stop hook help in a controlled test?
 
-On 11 December I tried to test the stop hook the way I tested the rules of Case #003 on finishing sessions cleanly. Sonnet 5.5 got small invented repositories, each with a to-do file and a list of changes to make, once without a hook and once with a stop hook. My hook blocked the end of a turn while the to-do file had an unticked line or the last message named open work, and it gave up after 3 blocks. Tests that the agent could not see counted how many of the parts each run had solved. I made the tasks harder twice, so there are three versions, with 4, 6 and 14 parts. In total that came to 10 runs for 1.37 dollars.
+On 11 December I tried to test the stop hook the way I tested the rules of Case #003 on finishing sessions cleanly. Sonnet 5.5 got small invented repositories, each with a to-do file and a list of changes to make, once without a hook and once with a stop hook. My hook blocked the end of a turn while the to-do file had an unticked line or the last message named open work, and it gave up after 3 blocks. Tests that the agent could not see counted how many of the parts each run had solved. I made the tasks harder twice, so there are three versions, with 4, 6 and 14 parts. In total that came to 10 runs.
 
 | Version of the tasks | Without hook | With hook |
 | --- | --- | --- |
@@ -68,58 +68,49 @@ On 11 December I tried to test the stop hook the way I tested the rules of Case 
 | 6 parts | 1 of 1 solved everything | 3 of 3 solved everything |
 | 14 parts | 2 of 2 solved everything | 2 of 2 solved everything |
 
-Every run solved every part, with the hook and without it, so this test cannot show an effect. The hook blocked once, in a run that had already solved all 6 parts: its closing report held a phrase that my hook reads as open work, so the agent had to go on for 3 more rounds. The 301 stops with open items in my log come from long real sessions with background runs, questions and several jobs at once, and a small invented repository does not recreate that.
+Every run solved every part, with the hook and without it, so this test cannot show an effect. The hook blocked once, in a run that had already solved all 6 parts: its closing report held a phrase that my hook reads as open work, so the agent had to go on for 3 more rounds.
 
-The hook log points the same way. From 1 to 7 December my hook blocked a stop 331 times. The agent kept working after 175 of them (53 %) and stopped again at once after 156. In 43 of the 175 (13 % of all blocks) the open items did not come back at a later block, and I counted these blocks as closed. Even with the hook, 301 stops with open items got through in one week, 43 of them after the hook had used up its blocks. A hook cannot decide whether the job is really done, so I do not recommend a stop hook here.
-
-## Claims checked
-
-| Claim | What I found |
-| --- | --- |
-| "Agents stop because they are lazy." | In my data most stops have a cause I can name: waiting for a result, a question, a report with a remainder. The agent ended its turn, but it did not refuse to work. |
+The hook log points the same way. From 1 to 7 December my hook blocked a stop 331 times. The agent kept working after 175 of them (53 %) and stopped again at once after 156. In 43 of the 175 (13 % of all blocks) the open items did not come back at a later block, and I counted these blocks as closed. Even with the hook, stops with open items got through, 43 of them after the hook had used up its blocks. A hook cannot decide whether the job is really done, so I do not recommend a stop hook here.
 
 ## How the numbers were measured
-
-### Summary
-
-- I read the log of my stop hook and the session files from 31 October to 7 December. In the session files I took every message I typed right after the agent had ended its turn, which the file marks on the agent's last reply, and kept the three kinds named above. I read the 135 messages and what the agent wrote before each one and sorted them by hand into seven groups.
-- The numbers under Why show the problem, not whether a rule fixed it.
 
 ### Measurements
 
 | What | Value | Where it comes from |
 | --- | --- | --- |
-| Stops in the hook log | 301 in 169 sessions, 1 to 7 December (the log has since grown to 308, the page keeps the first count) | the hook's log file |
-| Messages I typed | 11,100, 31 October to 7 December | the session files, counted every message without system blocks and helper sessions, as `count-wakeups.mjs` does. [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) counts 9,979 for the same days from a local copy plus messages recovered from the session logs. I did not reconcile the two counts, so use neither as an exact figure |
+| Stops in the hook log | 301 in 169 sessions, 1 to 7 December | the hook's log file |
+| Messages I typed | 11,100, 31 October to 7 December | the session files, counted every message without system blocks and helper sessions, as `count-wakeups.mjs` does. [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) counts 9,979 for the same days from a local copy, and I did not reconcile the two counts |
 | One-word "continue" after the agent had ended its turn | 126 | the session files |
 | Of those, sent within 2 seconds of the end, so probably typed while it worked | 18 | the time stamps in the session files |
 | Of those, sent after an app restart or into a session that had been silent for a week, and not after a stop | 22 | the session files |
-| One-word wake-ups that count | 86 (my first count and the 135 sorted texts hold 84 of them, the other 2 are in a 780 MB session file that my first count skipped) | the same session files, and the script [count-wakeups.mjs](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/count-wakeups.mjs) prints 86 |
+| One-word wake-ups that count | 86 (the 135 sorted texts hold 84 of them, and the other 2 are in a 780 MB session file that my first count skipped) | the same session files, and the script [count-wakeups.mjs](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/count-wakeups.mjs) prints 86 |
 | Short "continue" orders with a few more words | 36 | the session files, read by hand |
 | Longer messages about the stop | 15 of 66 that a word filter found | the session files, read by hand |
 | One-word messages delivered while the agent was still working | 10 | the session files |
 | Sorted by reason | 43 waiting, 27 report with remainder, 21 question or offer, 20 planned, 11 waiting for me, 8 other, 5 file links | read by hand by me, checked by two helper agents (see Method and limitations) |
-| Idle time until I typed | 86.3 hours in total, median 4.7 minutes, 55 of the wake-ups came within 2 minutes and 28 after more than 30 minutes. Without the 3 gaps over 8 hours (11.1, 16.7 and 10.8 hours, overnight): 132 cases, 47.7 hours, median 4.5 minutes | the time stamps in the session files |
+| Idle time until I typed | 86.3 hours in total, median 4.7 minutes, 55 of the wake-ups came within 2 minutes and 28 after more than 30 minutes. Without the 3 overnight gaps of over 8 hours the median is 4.5 minutes | the time stamps in the session files |
 | Controlled test of the stop hook | 10 runs, 1.37 dollars: all 10 solved every part, 1 wrong block by the hook | the test runs of 11 December, hidden tests |
 | Silent stops: sessions whose last agent turn left a task list with open steps, with no message from me after it | 98 of 3,285 sessions (3.0 %), 5.3 % of the 1,852 sessions with a task list. In a hand check of 20 drawn at random from my first count of 101, 9 had real work left open | the session files, and the script [count-silent-stops.mjs](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/count-silent-stops.mjs) prints the counts. The script works only for sessions of the Claude desktop app, because it reads the task list that app keeps |
 
 ### Counting trap: one-word messages alone give the wrong number
 
-A message typed while the agent works is not a wake-up: it waits in line and is delivered at the next step. Counting only bare one-word messages gave me 44 wake-ups at first and then 90. I came to 135 only after I also counted the messages that the app had prefixed with a note of its own.
+A message typed while the agent works is not a wake-up: it waits in line and is delivered at the next step. Bare one-word messages alone also miss wake-ups, and I came to 135 only after I also counted the messages that the app had prefixed with a note of its own.
 
 ### Method and limitations
 
+- The numbers under Why show the problem, not whether a rule fixed it.
+- A wake-up is a message I typed right after the agent had ended its turn, which the session file marks on the agent's last reply.
 - The hook log counts the stops with open items that the hook let through, not every early stop. It starts on 1 December, so there is no before and after for it.
-- The 331 blocks are a different set from the 301 logged stops: a block is the hook refusing to let the agent stop, found in the session files. A block counts as closed when the agent made at least one tool call afterwards, the next block did not list overlapping open items, and the log has no later line for that session. A block counts as stopped at once when the agent made no tool call afterwards. These are my definitions, and a closed block does not prove the job was finished.
-- The 20 checklist stops I read were drawn at random from the log lines of 1 to 7 December and judged from the text of the line and the reason the hook gave for letting the stop through, because the log does not name the checklist file. In 16 of the 20 the line named open work. In 4 it carried one list from another session that was copied into 64 of the 217 checklist lines of those days, across 50 sessions, so that list inflates the 203.
+- The 331 blocks are a different set from the 301 logged stops: a block is the hook refusing to let the agent stop, found in the session files. A block counts as closed when the agent made at least one tool call afterwards and its open items did not come back, and as stopped at once when the agent made no tool call afterwards. A closed block does not prove the job was finished.
+- I read 20 checklist stops drawn at random from the log. In 16 of the 20 the line named open work. In 4 it carried one list from another session that was copied into 64 of the 217 checklist lines of those days, so that list inflates the 203.
 - The Claude Code documentation, checked on 2026-12-11, does not say in so many words that a finished background command wakes the agent. That part of rule 1 rests on what I saw in my own sessions.
 - Longer messages were found with a word filter, so a wake-up worded differently is not counted, and neither is a stop I never noticed.
-- Two helper agents sorted the same 135 texts without seeing my labels. Cohen's kappa, which is agreement beyond what chance would give (1 is perfect, 0 is chance), was 0.79 between the two helpers and 0.64 and 0.63 between each helper and my labels. The lines between question, offer and my own action are the blurry ones. I re-read 10 of the 26 texts where both helpers agreed with each other against my label: in 3 my label was right, in 7 the helpers were, so some of my groups are probably a little off. I did not recount the groups.
-- The silent stops are sessions of 31 October to 7 December that hold at least one message I typed, and the script counts one when the file ends on an agent reply, the agent's last task list still has a step that is not completed, and the agent did not mark the list as finished with a closing call after the last change. My first count found 101 hits, and the published script finds 98 in the same 3,285 sessions. I read 20 of the first 101, drawn with a seeded random number generator (seed 20261208). In 9 of them real work was left open. In the other 11 the work was finished, committed or reported done, and the only problem was that the list had not been ticked off, so the script counts them wrongly. 9 of 20 is 45 %, and with a sample this small the true share lies between about 26 % and 66 % (Wilson interval), which would mean roughly 25 to 65 of the 98. The count does not see an agent that stopped early without keeping a task list, or one that ended with a closed list while work remained.
-- The stop-hook test used invented repositories and one model, Sonnet 5.5, on Windows. I changed the tasks twice after I saw that every run solved every part, so the 10 runs are try-outs and not a planned comparison, and my hook is one possible version, not the only one. The hidden tests count the parts the agent solved.
+- Two helper agents sorted the same 135 texts without seeing my labels. Cohen's kappa, which is agreement beyond what chance would give (1 is perfect, 0 is chance), was 0.79 between the two helpers and 0.64 and 0.63 between each helper and my labels. I re-read 10 of the 26 texts where both helpers agreed against my label, and the helpers were right in 7 of them, so some of my groups are probably a little off. I did not recount the groups.
+- The script counts a silent stop when a session ends on an agent reply and the agent's last task list still has an open step without a closing call. My first count found 101, and the published script finds 98 in the same 3,285 sessions. Of the 20 I read, in 11 the work was finished, committed or reported done and only the list was not ticked off. With 9 of 20 the true share of real early stops lies between about 26 % and 66 % (Wilson interval), roughly 25 to 65 of the 98. The count does not see an agent that stopped early without a task list.
+- The stop-hook test used invented repositories and one model, Sonnet 5.5. I changed the tasks twice after every run solved every part, so the 10 runs are try-outs and not a planned comparison, and my hook is one possible version. A small invented repository does not recreate long real sessions with background runs, questions and several jobs at once.
 
 ## Sources
 
 - My own files: the log of my stop hook, the copy of the messages I typed and the session files of my agent, read-only
 
-2026-12-11: Shortened from 3,376 to 2,796 words, no rule or test result removed.
+2026-12-11: Shortened twice, no rule or test result removed.
