@@ -6,7 +6,7 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured 5 to 11 December 2026 with Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5 in Claude Code.
 
-**Short finding.** Across 320 runs on 22 real coding jobs, Opus and Sonnet with high effort solved every run, Sonnet solved 76 of 80 and Haiku 73 of 80. Sonnet with high effort cost about half of Opus per solved run or less, 0.59 dollars against 1.14 on the first 18 jobs and 1.42 against 3.21 on the four larger jobs.
+**Short finding.** Across 320 runs on 22 real coding jobs, Opus and Sonnet with high effort solved every run, Sonnet solved 76 of 80 and Haiku 73 of 80. Sonnet with high effort cost about half of Opus per solved run or less, 0.59 dollars against 1.14 on the first 18 jobs and 1.42 against 3.21 on the four larger jobs. Sonnet with high effort was also faster than Opus, with a median of 123 seconds per run against 149 on the first 18 jobs and 296 against 417 on the four larger jobs.
 
 One belief did not hold up: the bigger model did not need fewer attempts to save tokens, because Opus wrote a median of 11,316 output tokens per run against 8,222 for Sonnet.
 
@@ -48,7 +48,7 @@ On the eight bug jobs all five of Haiku's misses are on one job, the second revi
 
 Over all 18 jobs, with each job counted once, Opus cost 0.68 dollars more per run than Sonnet (the interval of plausible values runs from plus 0.54 to plus 0.84 dollars) and solved 7.8 percentage points more of its runs (interval plus 0.0 to plus 21.1 percentage points). Sonnet with high effort cost 0.16 dollars more per run than Sonnet (interval plus 0.09 to plus 0.24 dollars) and also solved 7.8 percentage points more (interval plus 0.0 to plus 20.0 percentage points). Haiku cost 0.29 dollars less per run than Sonnet (interval 0.27 to 0.33 dollars less) and solved 3.3 percentage points fewer (interval minus 15.6 to plus 4.4 percentage points). Both solved-run intervals of Opus and Sonnet with high effort start at zero, while the cost differences are clear.
 
-A finished job on Haiku cost 0.38 times as much as on Sonnet (interval 0.27 to 0.50). Opus took 49 seconds longer per job than Sonnet (interval plus 21 to plus 78 seconds), and Haiku 86 seconds longer (interval plus 46 to plus 127 seconds), because it needed more requests and more output.
+A finished job on Haiku cost 0.38 times as much as on Sonnet (interval 0.27 to 0.50). Sonnet was the fastest of the four setups, with a median of 77 seconds per run. Opus took 49 seconds longer per job than Sonnet (interval plus 21 to plus 78 seconds). Haiku took 86 seconds longer per job than Sonnet (interval plus 46 to plus 127 seconds), because it needed more requests and more output.
 
 ### Where the runs failed
 
@@ -58,7 +58,7 @@ Haiku's five misses on the checker job say more about my test setup than about H
 
 For the second round I took four larger jobs from my game project, the ones where Opus cost most per run in two trial runs each. Their briefs name the folder and say what looks wrong or what I want, not which files to change. Each job ran five times per setup, checked by hidden tests as before.
 
-All four setups solved all 20 of their runs, so no run of round 2 failed. A finished job on Sonnet with high effort cost 44 % of what it cost on Opus, against 52 % in the first round.
+All four setups solved all 20 of their runs, so no run of round 2 failed. A finished job on Sonnet with high effort cost 44 % of what it cost on Opus, against 52 % in the first round. Sonnet was again the fastest, with a median of 203 seconds per run against 417 for Opus and 405 for Haiku.
 
 | Setup | Runs solved | Average cost of a run | Cost of a finished job | Median time of a run |
 | --- | --- | --- | --- | --- |
@@ -68,6 +68,22 @@ All four setups solved all 20 of their runs, so no run of round 2 failed. A fini
 | Opus | 20 of 20 | 3.21 dollars | 3.21 dollars | 417 s |
 
 As in the first round, Opus wrote more output per run than Sonnet, a median of about 29,500 tokens against 18,600. The table under How the numbers were measured lists the cost per job of every setup.
+
+Sonnet finished a run fastest in both rounds, and Opus took about twice as long as Sonnet (149 against 77 seconds, and 417 against 203). Each bar shows the median time of a run in seconds, per setup and round. All bars share one scale.
+
+| Jobs | Haiku | Sonnet | Sonnet, high effort | Opus |
+| --- | --- | --- | --- | --- |
+| All 18 jobs of the first round | 120 s | 77 s | 123 s | 149 s |
+| Jobs 19 to 22, larger jobs from the second round | 405 s | 203 s | 296 s | 417 s |
+
+How sure the time difference is: Opus took 21 to 78 seconds longer per job than Sonnet in the first round, and Haiku 46 to 127 seconds longer. Each bar shows how many seconds longer a job took than on Sonnet, with each of the 18 jobs counted once. The line with end marks shows the interval of plausible values. All bars share one scale.
+
+| Setup | Seconds longer per job than Sonnet | Interval |
+| --- | --- | --- |
+| Haiku | 86 seconds | plus 46 to plus 127 seconds |
+| Opus | 49 seconds | plus 21 to plus 78 seconds |
+
+Only these two differences have an interval. The analysis computed none for Sonnet with high effort, and round 2 has only four jobs, so its times are single medians without a range. A second source of error has no number at all: three runs were active at once, so every time includes waiting for the API and for the other runs. How this was measured is at the end of the page.
 
 ## Round 3: a search for jobs Opus does not always solve
 
@@ -199,6 +215,8 @@ The cost figures are the average cost of the runs of a setup on a job. The 320 c
 ### Changes to this page
 
 On 2026-12-11: shortened the page and took out side results that carry no rule, such as the blind readability rating, the three-step ladder, the usage figures of my own sessions and the trial runs before rounds 2 and 3. No rule changed.
+
+Also on 2026-12-11: added the run time of each setup to the short finding, the text and a new chart, with the intervals of the time differences. No rule changed.
 
 ## Sources
 
