@@ -33,6 +33,8 @@
     h1 .wip { font-size: .5em; font-weight: 400; letter-spacing: 0; color: var(--muted); }
     h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
     .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
+    .sum:has(+ .byline) { margin-bottom:.35rem; }
+    .byline { color: var(--muted); font-size:.875rem; margin:0 0 1.5rem; }
     .case { margin: -0.75rem 0 1.5rem; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
     .case p, .case ul { margin: 0; }
     .case ul { list-style: none; padding: 0; margin-top: .35rem; }
@@ -357,6 +359,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
   <main class="page-card">
     <h1 id="top">/mission-brief</h1>
     <p class="sum">Collects small tasks and builds them together in one batch</p>
+    <p class="byline"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · <time datetime="2026-12-07">2026-12-07</time></p>
     <p>Small tasks are expensive when each one gets its own <span class="term" data-term="session">session</span>, its own test run and its own <span class="term" data-term="merge">merge</span>. Most of the cost is the overhead around the change, not the change itself.</p>
     <p><strong>This skill lets you drop each small task on a queue and build all of them together later, in one run. It calls such a task a gig: a fix or tweak you want made to your project.</strong></p>
     <p>The queue is one file in your project, QUEUE.md, kept under version control. A task goes in as one dated line in your own words, with the chat it came from. Type <code>/mission-brief</code> on its own and it lists what is waiting. Type <code>/mission-brief go</code> and the agent reads all open lines, tells you what it will do with each, builds them as one batch and runs your project's checks once at the end.</p>

@@ -8,6 +8,7 @@
 // A skill page's long text comes from tools/skill-pages/<name>.html (one <p> per line), so the homepage card can stay short.
 // Without that file the page falls back to the card's paragraphs.
 import fs from "node:fs";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { navCss } from "./site_nav.mjs";
 import { decoratePage } from "./casebook.mjs";
@@ -135,6 +136,16 @@ function nextSkillHtml(s) {
   const next = i >= 0 && i < skillOrder.length - 1 ? `<a href="/skills/${skillOrder[i + 1].name}/" title="${esc(skillOrder[i + 1].sum)}">${name(skillOrder[i + 1])} &rarr;</a>` : `<a href="/skills/">All skills &rarr;</a>`;
   return `<nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row">${prev}${next}</p></nav>`;
 }
+// byline under the summary, like on the Case Files: name copies the mail address, date = last change of the published SKILL.md
+// (git commit date; an uncommitted change or a skill without history counts as today, so a build before the commit stays current) (Jakob, 2026-12-11)
+const MAIL = '<a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a>';
+function skillDate(name) {
+  const rel = `public/agent-skills/${name}/SKILL.md`;
+  const git = (args) => { try { return execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim(); } catch { return ""; } };
+  if (!fs.existsSync(path.join(root, rel)) || git(["status", "--porcelain", "--", rel])) return today;
+  return git(["log", "-1", "--format=%cs", "--", rel]) || today;
+}
+const bylineHtml = (name) => { const d = skillDate(name); return `<p class="byline">${MAIL} · <time datetime="${d}">${d}</time></p>`; };
 for (const s of skills) {
   const url = `${ORIGIN}/skills/${s.name}/`;
   const title = `/${s.name} - skill for coding agents | Jakob Christensen`;
@@ -189,7 +200,8 @@ ${sitePagesCss}
   ${navHtml({ on: "Skills", label: "Skills and site", bar: `<span>/${esc(s.name)}</span>`, body: skillSideBody(siteData, s.name), toggle: "All skills" })}<div class="shell"><div class="layout-nav">
   <main>
     <h1 id="top">/${esc(s.name)}${s.wip ? ' <span class="wip">(WIP)</span>' : ""}</h1>
-    <p class="sum">${esc(s.sum)}</p>${assigned(s.name) ? "\n    " + assigned(s.name) : ""}
+    <p class="sum">${esc(s.sum)}</p>
+    ${bylineHtml(s.name)}${assigned(s.name) ? "\n    " + assigned(s.name) : ""}
     ${pageText(s).join("\n    ")}
     <p class="dl" id="download">
       <a class="btn" href="/${dlPath}" download>${dlIcon} Download ${s.dl.endsWith(".zip") ? "ZIP" : "SKILL.md"}</a>

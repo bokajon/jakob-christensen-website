@@ -33,6 +33,8 @@
     h1 .wip { font-size: .5em; font-weight: 400; letter-spacing: 0; color: var(--muted); }
     h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
     .sum { color: var(--muted); font-size:1.1rem; margin:0 0 1.5rem; }
+    .sum:has(+ .byline) { margin-bottom:.35rem; }
+    .byline { color: var(--muted); font-size:.875rem; margin:0 0 1.5rem; }
     .case { margin: -0.75rem 0 1.5rem; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
     .case p, .case ul { margin: 0; }
     .case ul { list-style: none; padding: 0; margin-top: .35rem; }
@@ -357,6 +359,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
   <main class="page-card">
     <h1 id="top">/sprite-shop</h1>
     <p class="sum">Turns a 3D model's motion into pixel sprites</p>
+    <p class="byline"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · <time datetime="2026-12-07">2026-12-07</time></p>
     <p>A 3D character with an animation looks out of place in a pixel-art game. Rendered small, the model turns into brown mush that shimmers from frame to frame. Redrawing every walk, hit and idle by hand takes days, which is why many small projects give up on animated 3D figures.</p>
     <p><strong>This skill renders every clip of a 3D model in Blender as small sprites, snaps all of them to one fixed palette with light steps and a 1 px outline, and moves the animation in steps instead of smoothly.</strong></p>
     <p>It reads a GLB or FBX file with clips. That can be the output of <a href="/skills/chop-shop/">/chop-shop</a>, whose clips move parts without a skeleton, or a skinned figure. A Mixamo-rigged figure was tested as GLB and as an FBX exported by <span class="term" data-term="blender">Blender</span>, a fresh Mixamo FBX download was not. A launcher finds Blender, lists the clips and renders them. Every pixel of a <span class="term" data-term="sprite">sprite</span> is decided by a vote of 36 samples, so the edges stay calm. The colours of the whole model are boiled down to a handful of base colours, and each of them gets a shadow, a middle and a light step, taken from a second render of the white model under a fixed light. A pixel that stands alone in a different colour takes the colour around it.</p>
