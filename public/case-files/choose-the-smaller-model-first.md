@@ -154,6 +154,8 @@ I checked four statements about the bigger model that I read or heard against th
 
 ### Measurements
 
+The worm, the sling, the ram, the lit oven, swarms and districts in jobs 4, 5, 13, 14 and 16 are things in my own game.
+
 | Job | What it asks | Haiku (solved, cost per run) | Sonnet (solved, cost per run) | Sonnet, high effort (solved, cost per run) | Opus (solved, cost per run) |
 | --- | --- | --- | --- | --- | --- |
 | 1 | new small function | 2 of 2, 0.02 dollars | 2 of 2, 0.29 dollars | 2 of 2, 0.28 dollars | 2 of 2, 0.55 dollars |
