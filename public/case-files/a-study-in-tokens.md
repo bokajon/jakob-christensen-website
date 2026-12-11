@@ -210,17 +210,11 @@ To see whether a change of yours moved a number, add `--compare` with the day of
 
 ## Claims checked
 
-### Compare your rules with the downloaded rules (the prompt under Rules for your agent)
-
-I ran this prompt on Sonnet in a scratch folder with a four-line CLAUDE.md (among others: run every helper on the largest model, run the full test suite after every change) and the seven rules of this page's first version. It found the handoff rule already there, two contradictions and four missing rules.
-
-### Let your agent add it up (prompt 2 under Check your own setup)
-
-I ran it on a short session of 20 requests. The agent reported a cache share of 97.08 % and no request after a pause of more than one hour, and my own script counted the same, give or take the requests the answer itself added. A first version of the prompt without the sentence about repeated requests counted some requests twice and reported 99.97 %.
-
-### Show the cache in the status line (the script)
-
-I tested the script with the sample data from the documentation, not inside a running session, so check that the line shows up.
+| Claim | What I found |
+| --- | --- |
+| "The prompt compares your rules with the downloaded rules." | I ran it on Sonnet in a scratch folder with a four-line CLAUDE.md (among others: run every helper on the largest model, run the full test suite after every change) and the seven rules of this page's first version. It found the handoff rule already there, two contradictions and four missing rules. |
+| "Prompt 2 lets your agent add up cache share and pauses." | I ran it on a short session of 20 requests. The agent reported a cache share of 97.08 % and no request after a pause of more than one hour, and my own script counted the same, give or take the requests the answer itself added. A first version of the prompt without the sentence about repeated requests counted some requests twice and reported 99.97 %. |
+| "The status line script shows the cache." | I tested the script with the sample data from the documentation, not inside a running session, so check that the line shows up. |
 
 ## What resets the cache, and what uses usage in the background
 

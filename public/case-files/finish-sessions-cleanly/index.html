@@ -735,10 +735,13 @@ body > .view-toggle { display: none !important; }
     <p class="more">Details</p>
     <details id="ch-claims">
       <summary>Claims checked</summary>
-      <h3>Check your own setup (the counting prompt)</h3>
-      <p>I tried the commands this leads to in a practice repository with 2 unmerged branches, one extra work folder holding one uncommitted file, and 3 commits that were not on the remote. They counted exactly that.</p>
-      <h3>What these rules cost (the comparison prompt)</h3>
-      <p>I tried it in a practice repository whose rules file said "never merge anything yourself", "run the tests before you commit" and "write down open to-dos in TODO.md". It found the to-do rule as already there, flagged rule 1 as a contradiction of the merge ban, and listed rules 3, 4 and 5 as missing. It also counted rule 2 as already there because of the test rule, a looser match than I would make.</p>
+    <div class="tw"><table class="wide">
+      <thead><tr><th>Claim</th><th>What I found</th></tr></thead>
+      <tbody>
+        <tr><td>"The counting prompt finds unfinished work."</td><td>I tried the commands this leads to in a practice repository with 2 unmerged branches, one extra work folder holding one uncommitted file, and 3 commits that were not on the remote. They counted exactly that.</td></tr>
+        <tr><td>"The comparison prompt tells you which rules you already have."</td><td>I tried it in a practice repository whose rules file said "never merge anything yourself", "run the tests before you commit" and "write down open to-dos in TODO.md". It found the to-do rule as already there, flagged rule 1 as a contradiction of the merge ban, and listed rules 3, 4 and 5 as missing. It also counted rule 2 as already there because of the test rule, a looser match than I would make.</td></tr>
+      </tbody>
+    </table></div>
     </details>
 
     <details>

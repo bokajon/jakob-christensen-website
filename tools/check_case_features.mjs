@@ -14,6 +14,9 @@ for (const e of fs.readdirSync(dir, { withFileTypes: true }).filter(e => e.isDir
   const plain = titles.filter(t => !/class="ev-pill /.test(t));
   if (plain.length) bad.push(e.name + ': ' + plain.length + ' rule titles without an evidence chip');
   if (titles.length && !/id="ev-help"/.test(h)) bad.push(e.name + ': no chip legend');
+  // Why: Jakob, 2026-12-11: Claims checked was a list of headings on two cases and a two-column table on the others.
+  const cl = h.match(/<summary>Claims checked<\/summary>[\s\S]*?<\/details>/);
+  if (cl && !/<th>Claim<\/th><th>[^<]+<\/th>/.test(cl[0])) bad.push(e.name + ': Claims checked is not a two-column Claim table');
   const mf = path.join(dir, e.name + '.md');
   if (fs.existsSync(mf)) {
     const m = fs.readFileSync(mf, 'utf8');

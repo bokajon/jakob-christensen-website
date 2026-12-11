@@ -157,13 +157,10 @@ If a branch is deleted or a chat closed too early, these can still bring the wor
 
 ## Claims checked
 
-### Check your own setup (the counting prompt)
-
-I tried the commands this leads to in a practice repository with 2 unmerged branches, one extra work folder holding one uncommitted file, and 3 commits that were not on the remote. They counted exactly that.
-
-### What these rules cost (the comparison prompt)
-
-I tried it in a practice repository whose rules file said "never merge anything yourself", "run the tests before you commit" and "write down open to-dos in TODO.md". It found the to-do rule as already there, flagged rule 1 as a contradiction of the merge ban, and listed rules 3, 4 and 5 as missing. It also counted rule 2 as already there because of the test rule, a looser match than I would make.
+| Claim | What I found |
+| --- | --- |
+| "The counting prompt finds unfinished work." | I tried the commands this leads to in a practice repository with 2 unmerged branches, one extra work folder holding one uncommitted file, and 3 commits that were not on the remote. They counted exactly that. |
+| "The comparison prompt tells you which rules you already have." | I tried it in a practice repository whose rules file said "never merge anything yourself", "run the tests before you commit" and "write down open to-dos in TODO.md". It found the to-do rule as already there, flagged rule 1 as a contradiction of the merge ban, and listed rules 3, 4 and 5 as missing. It also counted rule 2 as already there because of the test rule, a looser match than I would make. |
 
 ## Why a hook
 
