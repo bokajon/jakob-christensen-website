@@ -1724,7 +1724,13 @@
       function showHash() {
         var t = location.hash && document.getElementById(location.hash.slice(1));
         if (!t || t.tagName !== "DETAILS") return;
-        for (var d = t; d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+        // A jump keeps one skill and one group open: everything else open closes at once (Jakob, 2026-12-12), like the side navigation jumps.
+        var chain = [];
+        for (var d = t; d; d = d.parentElement && d.parentElement.closest("details")) chain.push(d);
+        [].forEach.call(skills, function (o) { if (o.open && chain.indexOf(o) < 0) closeNow(o); });
+        [].forEach.call(groups, function (o) { if (o.open && chain.indexOf(o) < 0) closeNow(o); });
+        chain.forEach(function (c) { c.open = true; });
+        document.dispatchEvent(new CustomEvent("section-open", { detail: chain[chain.length - 1] }));
         t.scrollIntoView();
       }
       showHash();
