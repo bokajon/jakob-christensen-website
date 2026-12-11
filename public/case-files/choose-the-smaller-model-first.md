@@ -116,13 +116,13 @@ Download the test kit (ZIP): https://jakobchristensen.com/downloads/smaller-mode
 
 Paste the rules into the file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md.
 
-1. **Give a helper agent the smaller model when a test decides whether it worked.** *Evidence: Tested.* When you hand a job to a helper agent and the job has a clear brief and a test or check that says whether it worked, start the helper on the smaller model. In Claude Code, the `model` field in a subagent's definition sets its model, and the `effort` field its effort level.
+1. **Give a helper agent Sonnet, not Opus, when a test decides whether it worked.** *Evidence: Tested.* When you hand a job to a helper agent and the job has a clear brief and a test or check that says whether it worked, start the helper on Sonnet with high effort. Keep open questions, planning and design on Opus, because no test here measured them. In Claude Code, the `model` field in a subagent's definition sets its model, and the `effort` field its effort level.
 
    Why: In my first 240 runs a finished job cost 2.3 times as much with Opus as with Sonnet (interval 2.0 to 2.7), and 3.1 times as much in the 80 runs of round 2. Haiku was cheapest at 0.19 dollars per finished job in the first round and 0.63 in the second, but it failed all five runs of one job whose Python tests could not be run. I still use Haiku only where a failed test costs little. Each job came from my own projects and had a test, so the rule fits jobs like these, not open questions where no test decides whether the result is right.
 
    Effect measured: on the same jobs, briefs and hidden tests only the model changed, so the cost differences in the first chart of this page come from the model alone.
 
-2. **Rerun a job on the larger model after the smaller one failed its test.** *Evidence: Tested.* If the test still fails after the smaller model's attempt, start a new run of the same job on the larger model and tell it what the test showed. Do not switch models in the middle of a run.
+2. **Rerun a coding job on Opus after Sonnet failed its test.** *Evidence: Tested.* If the test still fails after Sonnet's attempt, start a new run of the same job on Opus and tell it what the test showed. Do not switch models in the middle of a run.
 
    Why: In the first round, 4 of the 60 Sonnet runs failed: three missed a single hidden test, and in one, Sonnet could not run Python. In round 2 Sonnet failed none of 20. Starting every job on Sonnet and rerunning only the failures on Opus would have cost about 0.56 dollars per finished job instead of 1.14. I ran all four reruns on Opus, each with the failed tests' output in the brief and without the earlier code. All four passed their hidden tests, at 1.81, 3.00, 0.99 and 0.75 dollars. Start a new run instead of switching in the middle, because in my real sessions each model has its own cache, so a switch makes the new model write the whole context to its cache again (see Case #001).
 
@@ -209,7 +209,7 @@ The cost figures are the average cost of the runs of a setup on a job. The 320 c
 
 On 2026-12-11: shortened the page and took out side results that carry no rule, such as the blind readability rating, the three-step ladder, the usage figures of my own sessions and the trial runs before rounds 2 and 3. No rule changed.
 
-Also on 2026-12-11: added the run time of each setup to the short finding, the text and a new chart. No rule changed.
+Also on 2026-12-11: added the run time of each setup to the short finding, the text and a new chart, and limited the main box and rules 1 and 2 to coding jobs with a test, naming Sonnet and Opus instead of the smaller and the larger model.
 
 ## Sources
 

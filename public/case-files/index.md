@@ -30,7 +30,7 @@ Every helper agent has its own context and costs on every request it makes.
 - Case: [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/) - The Empty Wallet
 - Skill: [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/) - Decides if a helper agent is worth it, and which model is good enough
 
-Rule for your agent: When you hand a job to a helper agent and the job has a clear brief and a test or check that says whether it worked, start the helper on the smaller model.
+Rule for your agent: When you hand a job to a helper agent and the job has a clear brief and a test or check that says whether it worked, start the helper on Sonnet with high effort. Keep open questions, planning and design on Opus, because no test here measured them.
 
 ### I repeat the same corrections
 
