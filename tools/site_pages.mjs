@@ -70,7 +70,7 @@ export function projectsMain(data) {
     const name = p.href ? `<a href="${abs(p.href)}">${esc(p.name)}</a>` : esc(p.name);
     return `<li id="${p.id}"><h2>${name}</h2><p>${esc(p.desc)}</p>${p.soon ? '<span class="pj-soon">Coming soon</span>' : `<span class="pj-link">${esc(p.link)}</span>`}</li>`;
   }).join("");
-  return `<header class="sn-head"><h1>Projects</h1><p>Games, tools and guides I build next to the skills.</p></header>
+  return `<header class="sn-head"><h1>Projects</h1><p>Things I make.</p></header>
     <ul class="pj-list">${rows}</ul>`;
 }
 

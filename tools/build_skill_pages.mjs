@@ -291,7 +291,7 @@ ${caseNavJs}
 `;
 }
 out(path.join(pub, "skills", "index.html"), decoratePage(sitePage({ path: "/skills/", title: "Free skills for coding agents, by crew and toolkit | Jakob Christensen", desc: "Free skills for coding agents sorted by job (Handlers, Fixers, Cleaners, Detectives), plus toolkits that bundle them.", label: "Skills", on: "Skills", body: skillsSideBody(siteData), main: skillsMain(siteData) }), home, { skill: "index" }));
-out(path.join(pub, "projects", "index.html"), decoratePage(sitePage({ path: "/projects/", title: "Projects: games, tools and guides | Jakob Christensen", desc: "Games, tools and guides Jakob Christensen builds next to the skills.", label: "Projects", on: "Projects", body: projectsSideBody(siteData), main: projectsMain(siteData) }), home, { skill: "index" }));
+out(path.join(pub, "projects", "index.html"), decoratePage(sitePage({ path: "/projects/", title: "Projects: games, tools and guides | Jakob Christensen", desc: "Things Jakob Christensen makes: games, tools and guides.", label: "Projects", on: "Projects", body: projectsSideBody(siteData), main: projectsMain(siteData) }), home, { skill: "index" }));
 
 // Homepage: add an "Open page" link to every card (once).
 let added = 0;
