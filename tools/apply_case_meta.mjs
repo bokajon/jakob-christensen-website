@@ -20,7 +20,7 @@ const CSS = ` .meta-row { display:flex; justify-content:flex-start; align-items:
     .meta-body p:first-child { margin-top:0; }
     .meta-body p:not(.meta-link) + .meta-link { margin-top:.75rem; }
     .meta-body .meta-link { margin-top:.2rem; }
-    .meta-body p a { color:inherit; text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:.2em; transition:color .15s ease; }
+    .meta-body p a { color:var(--accent); text-decoration:none; transition:color .15s ease; }
     .meta-body p a:hover, .meta-body p a:focus-visible { color:var(--fg); }
     /* the way back after a jump is .jump-back in tools/case-details.css (Jakob, 2026-12-11: a quiet arrow, no pill) *//*meta-end*/`;
 const JS = `<script>/* How this was measured: one fold under the title, height glides 250 ms ease, reduced motion switches it off. Its chapter links open the chapter, scroll to it and offer the way back. */

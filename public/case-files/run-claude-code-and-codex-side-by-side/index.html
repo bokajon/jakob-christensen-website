@@ -61,7 +61,7 @@
     .meta-body p:first-child { margin-top:0; }
     .meta-body p:not(.meta-link) + .meta-link { margin-top:.75rem; }
     .meta-body .meta-link { margin-top:.2rem; }
-    .meta-body p a { color:inherit; text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:.2em; transition:color .15s ease; }
+    .meta-body p a { color:var(--accent); text-decoration:none; transition:color .15s ease; }
     .meta-body p a:hover, .meta-body p a:focus-visible { color:var(--fg); }
     /* the way back after a jump is .jump-back in tools/case-details.css (Jakob, 2026-12-11: a quiet arrow, no pill) *//*meta-end*/
     .crumb a, .crumb a.cases { color:var(--muted); } .crumb a:hover, .crumb a:focus-visible { color:var(--accent); }
@@ -285,6 +285,7 @@ body > .view-toggle { display: none !important; }
   .tb-scroll { position: fixed; top: var(--tb-h); left: 0; bottom: 0; right: calc(100vw - var(--sbl) + var(--gap) * 0.5); overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
   .cs-side { position: fixed; top: var(--tb-h); left: var(--sbl); bottom: 0; width: var(--sb-w); box-sizing: border-box; overflow-y: auto; padding: 1.6rem 1rem 1.5rem 0.9rem; scrollbar-width: none; }
   .cs-side::-webkit-scrollbar { display: none; }
+  .pg-prog { right: calc(100vw - var(--sbl) + var(--gap) * 0.5); } /* the reading line spans only the page box up to its scrollbar, not the sidebar (Jakob, 2026-12-11) */
 }
 /* narrow: name and site links stay on top, the case list is a closed bar that glides open */
 @media (max-width: 60rem) {
@@ -301,23 +302,6 @@ body > .view-toggle { display: none !important; }
   .layout-nav > main { padding-top: 0.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .cs-side *, .tb-scroll { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
- /* next card at the end of a page (nextCardHtml) */
-.nextcase { margin: 3rem 0 0; }
-.nc-card { position: relative; display: block; padding: 1.1rem 3rem 1.15rem 1.2rem; border: 1px solid var(--border); border-radius: 0.6rem; background: var(--surface); color: var(--fg); text-decoration: none; transition: border-color 0.15s ease; }
-.nc-card:hover, .nc-card:focus-visible { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
-.nc-kick { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.nc-kick .nc-no { margin-left: 0.35rem; }
-.nc-no { font-family: var(--mono); color: var(--accent); letter-spacing: 0; }
-.nc-row .nc-no { margin: 0 0.35rem 0 0.25rem; }
-.nc-title { display: block; margin-top: 0.35rem; font-size: 1.15rem; font-weight: 700; color: var(--fg); }
-.nc-sub { display: block; margin-top: 0.2rem; color: var(--muted); font-size: 0.875rem; }
-.nc-arrow { position: absolute; right: 1.2rem; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 1.3rem; transition: transform 0.15s ease; }
-.nc-card:hover .nc-arrow, .nc-card:focus-visible .nc-arrow { transform: translate(0.2rem, -50%); }
-.nc-row { display: flex; justify-content: space-between; gap: 1rem; margin: 0.9rem 0 0; font-size: 0.875rem; }
-.nc-row a { color: var(--muted); text-decoration: none; }
-.nc-row a:hover, .nc-row a:focus-visible { color: var(--accent); }
-@media (prefers-reduced-motion: reduce) { .nc-card, .nc-arrow { transition: none; } }
-
   </style>
 <!--site-nav-css:end-->
 <!--cb:head:start-->
@@ -677,7 +661,7 @@ body > .view-toggle { display: none !important; }
     </ul>
     </details>
     <p class="changelog"><span>Measured: 2026-12-09</span><span>Updated: 2026-12-11</span></p>
-    <!--next-card:start--><nav class="nextcase" aria-label="Next case"><a class="nc-card" href="/case-files/keep-an-agent-from-stopping-too-early/"><span class="nc-kick">Next case<span class="nc-no">009</span></span><span class="nc-title">Keep the agent working</span><span class="nc-sub">4 Rules + 3 Habits to keep an agent from stopping too early</span><span class="nc-arrow" aria-hidden="true">&rarr;</span></a><p class="nc-row"><a href="/case-files/price-every-line-of-your-rules/">&larr; <span class="nc-no">007</span>Price each rule line</a><a href="/case-files/">All cases</a></p></nav><!--next-card:end-->
+    <!--next-card:start--><!--next-card:end-->
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">
         <section class="side-sec" aria-labelledby="sh-kits">

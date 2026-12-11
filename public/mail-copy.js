@@ -2,7 +2,7 @@
 // Without clipboard access it opens the mail program instead. The homepage has its own copy of this.
 (function () {
   var css = ".mail-copy{color:inherit;text-decoration:none;text-underline-offset:.2em;cursor:pointer;transition:color .15s ease}" +
-    ".mail-copy:hover,.mail-copy:focus-visible{color:var(--accent);text-decoration:underline}" +
+    ".mail-copy:hover,.mail-copy:focus-visible{color:var(--accent)}" +
     ".mail-copied{position:absolute;margin-left:.6em;color:var(--accent);opacity:0;transition:opacity .2s ease;pointer-events:none;white-space:nowrap}" +
     ".mail-copied.on{opacity:1}" +
     "@media (prefers-reduced-motion: reduce){.mail-copy,.mail-copied{transition:none}}";

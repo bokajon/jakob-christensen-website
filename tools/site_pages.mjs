@@ -68,7 +68,7 @@ export function skillsMain(data) {
 export function projectsMain(data) {
   const rows = data.projects.map((p) => {
     const name = p.href ? `<a href="${abs(p.href)}">${esc(p.name)}</a>` : esc(p.name);
-    return `<li id="${p.id}"><h2>${name}</h2><p>${esc(p.desc)}</p>${p.soon ? '<span class="pj-soon">Coming soon</span>' : `<span class="pj-link">${esc(p.link)}</span>`}</li>`;
+    return `<li id="${p.id}"><h2>${name}${p.soon ? ' <span class="pj-soon">Coming soon</span>' : ""}</h2><p>${esc(p.desc)}</p>${p.soon ? "" : `<span class="pj-link">${esc(p.link)}</span>`}</li>`;
   }).join("");
   return `<header class="sn-head"><h1>Projects</h1><p>Things I make.</p></header>
     <ul class="pj-list">${rows}</ul>`;
@@ -104,4 +104,6 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
 .pj-list p { margin: 0 0 0.5rem; color: var(--muted); }
 .pj-link, .pj-soon { font-family: var(--f-names); font-size: 0.8rem; color: var(--muted); overflow-wrap: anywhere; }
 .pj-soon { border: 1px solid var(--border); border-radius: 0.3rem; padding: 0 0.4rem; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; }
+.pj-list h2 .pj-soon { display: inline-block; margin-left: 0.6rem; vertical-align: 0.3em; font-weight: 400; line-height: 1.5; } /* the chip sits right of the title, so the row needs one line fewer (Jakob, 2026-12-11) */
+.pj-list p:last-child { margin-bottom: 0; }
 .layout-nav > main { padding: 2.6rem 0.5rem 2rem; } /* 0.5rem keeps the one-line-wrap check green on all skill pages at 650 and 1280 px */`;
