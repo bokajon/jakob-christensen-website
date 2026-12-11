@@ -95,6 +95,20 @@
     .bar { display: flex; height: 1.6rem; border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; margin: .4rem 0 .5rem; }
     .bar span { display: block; height: 100%; }
     .s1 { background: var(--learn); } .s2 { background: var(--fg); } .s3 { background: #e3dfd9; } .bar span + span { border-left: 2px solid var(--bg); }
+    .hb-row { margin: .6rem 0 0; }
+    .hb-l { margin: 0 0 .05rem; font-size: .875rem; color: var(--soft); }
+    .hb-l small { color: var(--muted); font-size: .8125rem; }
+    .hb-t { position: relative; height: 1.3rem; background-image: repeating-linear-gradient(90deg, transparent 0 calc(var(--gs) - 1px), rgba(255,255,255,.05) calc(var(--gs) - 1px) var(--gs)); }
+    .hb-bar { position: absolute; left: 0; top: .28rem; bottom: .28rem; display: flex; gap: 2px; }
+    .hb-bar span { height: 100%; background: var(--learn); opacity: .55; }
+    .hb-bar span:last-child { border-radius: 0 .25rem .25rem 0; }
+    .hb-row.hb-hi .hb-bar span { opacity: 1; }
+    .hb-bar span.hb-b { background: var(--soft); opacity: .8; }
+    .hb-v { position: absolute; top: 50%; transform: translateY(-50%); margin-left: .5rem; font-size: .8125rem; font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .hb-axis { position: relative; height: 1.5rem; margin-top: .45rem; border-top: 1px solid var(--border); }
+    .hb-axis i { position: absolute; top: .15rem; transform: translateX(-50%); font-style: normal; font-size: .75rem; color: var(--muted); font-family: var(--mono); white-space: nowrap; }
+    .hb-axis i:first-child { transform: none; }
+    .hb-axis i:last-child { transform: translateX(-100%); }
     .legend { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .875rem; color: var(--soft); }
     .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: .15rem; margin-right: .4rem; vertical-align: -.05rem; border: 1px solid var(--border); }
     .sw.s0 { background: var(--bg); }
@@ -444,36 +458,29 @@ body > .view-toggle { display: none !important; }
 
     <figure class="figbox">
       <p class="figt">How often I repeated myself, 31 October to 7 December</p>
-      <p style="margin:.7rem 0 0">Publish finished work without asking, a permission answered with a one-line yes: at least 46</p>
-      <div class="bar" role="img" aria-label="Publish finished work without asking, a permission answered with a one-line yes: at least 46"><span class="s1" style="width:100%"></span></div>
-      <p style="margin:.7rem 0 0">Give me a link I can click when you point me at a result: 11 (8 before 28 November, 3 after)</p>
-      <div class="bar" role="img" aria-label="Give me a link I can click when you point me at a result: 11, of which 8 before 28 November and 3 after"><span class="s3" style="width:17.4%"></span><span class="s2" style="width:6.5%"></span></div>
-      <p style="margin:.7rem 0 0">Do not break lines of text early: 6</p>
-      <div class="bar" role="img" aria-label="Do not break lines of text early: 6"><span class="s3" style="width:13%"></span></div>
+      <div class="hb-row hb-hi"><p class="hb-l">Publish finished work without asking, a permission answered with a one-line yes</p><div class="hb-t" style="--gs:33.3%" role="img" aria-label="Publish finished work without asking, a permission answered with a one-line yes: at least 46"><span class="hb-bar" style="width:76.7%"><span style="width:100%"></span></span><b class="hb-v" style="left:76.7%">at least 46</b></div></div>
+      <div class="hb-row"><p class="hb-l">Give me a link I can click when you point me at a result <small>8 before 28 November (blue), 3 after (light)</small></p><div class="hb-t" style="--gs:33.3%" role="img" aria-label="Give me a link I can click when you point me at a result: 11, of which 8 before 28 November and 3 after"><span class="hb-bar" style="width:18.3%"><span style="width:72.7%"></span><span class="hb-b" style="width:27.3%"></span></span><b class="hb-v" style="left:18.3%">11</b></div></div>
+      <div class="hb-row"><p class="hb-l">Do not break lines of text early</p><div class="hb-t" style="--gs:33.3%" role="img" aria-label="Do not break lines of text early: 6"><span class="hb-bar" style="width:10%"><span style="width:100%"></span></span><b class="hb-v" style="left:10%">6</b></div></div>
+      <div class="hb-axis" aria-hidden="true"><i style="left:0%">0</i><i style="left:33.3%">20</i><i style="left:66.7%">40</i><i style="left:100%">60</i></div>
       <figcaption class="cap">Counted in a local copy of the messages I typed, plus 1,548 messages that the copy had left out and that I recovered from the session logs. The link and line-break messages were read one by one, and the yes answers were found by their wording.</figcaption>
     </figure>
 
     <figure class="figbox">
       <p class="figt">Replies in which the agent named a file without a link</p>
-      <p style="margin:.7rem 0 0">10 to 26 November, before the rule and the check: 25.6% (1,931 of 7,557 replies)</p>
-      <div class="bar" role="img" aria-label="10 to 26 November: 25.6 percent of replies named a file without a link, 1,931 of 7,557"><span class="s3" style="width:100%"></span></div>
-      <p style="margin:.7rem 0 0">27 November to 7 December, with the rule as its own line and the check: 13.0% (845 of 6,520 replies)</p>
-      <div class="bar" role="img" aria-label="27 November to 7 December: 13.0 percent of replies named a file without a link, 845 of 6,520"><span class="s1" style="width:50.8%"></span></div>
+      <div class="hb-row"><p class="hb-l">10 to 26 November, before the rule and the check <small>1,931 of 7,557 replies</small></p><div class="hb-t" style="--gs:25%" role="img" aria-label="10 to 26 November: 25.6 percent of replies named a file without a link, 1,931 of 7,557"><span class="hb-bar" style="width:64%"><span style="width:100%"></span></span><b class="hb-v" style="left:64%">25.6 %</b></div></div>
+      <div class="hb-row hb-hi"><p class="hb-l">27 November to 7 December, with the rule as its own line and the check <small>845 of 6,520 replies</small></p><div class="hb-t" style="--gs:25%" role="img" aria-label="27 November to 7 December: 13.0 percent of replies named a file without a link, 845 of 6,520"><span class="hb-bar" style="width:32.5%"><span style="width:100%"></span></span><b class="hb-v" style="left:32.5%">13.0 %</b></div></div>
+      <div class="hb-axis" aria-hidden="true"><i style="left:0%">0</i><i style="left:25%">10 %</i><i style="left:50%">20 %</i><i style="left:75%">30 %</i><i style="left:100%">40 %</i></div>
       <figcaption class="cap">Measured with the same check, run afterwards over every reply that ended a turn, in the wording the agent wrote first. In the second stretch the check itself stopped 669 replies that named a file without a link, out of 8,018 turns (8.3%), and each of them is a correction I would otherwise have had to notice myself.</figcaption>
     </figure>
 
     <figure class="figbox">
       <p class="figt">Size of my global rules file, 7 November to 9 December</p>
-      <p style="margin:.7rem 0 0">7 Nov: 8.3 KB</p>
-      <div class="bar" role="img" aria-label="7 Nov: 8.3 KB"><span class="s1" style="width:28.6%"></span></div>
-      <p style="margin:.7rem 0 0">29 Nov, before the first trim: 29.0 KB</p>
-      <div class="bar" role="img" aria-label="29 Nov, before the first trim: 29.0 KB"><span class="s3" style="width:100%"></span></div>
-      <p style="margin:.7rem 0 0">7 Dec, before the fourth trim: 28.0 KB</p>
-      <div class="bar" role="img" aria-label="7 Dec, before the fourth trim: 28.0 KB"><span class="s3" style="width:96.6%"></span></div>
-      <p style="margin:.7rem 0 0">9 Dec, before the fifth trim: 24.5 KB</p>
-      <div class="bar" role="img" aria-label="9 Dec, before the fifth trim: 24.5 KB"><span class="s3" style="width:84.5%"></span></div>
-      <p style="margin:.7rem 0 0">9 Dec, after the fifth trim: 3.4 KB</p>
-      <div class="bar" role="img" aria-label="9 Dec, after the fifth trim: 3.4 KB"><span class="s1" style="width:11.7%"></span></div>
+      <div class="hb-row"><p class="hb-l">7 Nov</p><div class="hb-t" style="--gs:25%" role="img" aria-label="7 Nov: 8.3 KB"><span class="hb-bar" style="width:20.8%"><span style="width:100%"></span></span><b class="hb-v" style="left:20.8%">8.3 KB</b></div></div>
+      <div class="hb-row"><p class="hb-l">29 Nov, before the first trim</p><div class="hb-t" style="--gs:25%" role="img" aria-label="29 Nov, before the first trim: 29.0 KB"><span class="hb-bar" style="width:72.5%"><span style="width:100%"></span></span><b class="hb-v" style="left:72.5%">29.0 KB</b></div></div>
+      <div class="hb-row"><p class="hb-l">7 Dec, before the fourth trim</p><div class="hb-t" style="--gs:25%" role="img" aria-label="7 Dec, before the fourth trim: 28.0 KB"><span class="hb-bar" style="width:70%"><span style="width:100%"></span></span><b class="hb-v" style="left:70%">28.0 KB</b></div></div>
+      <div class="hb-row"><p class="hb-l">9 Dec, before the fifth trim</p><div class="hb-t" style="--gs:25%" role="img" aria-label="9 Dec, before the fifth trim: 24.5 KB"><span class="hb-bar" style="width:61.3%"><span style="width:100%"></span></span><b class="hb-v" style="left:61.3%">24.5 KB</b></div></div>
+      <div class="hb-row hb-hi"><p class="hb-l">9 Dec, after the fifth trim</p><div class="hb-t" style="--gs:25%" role="img" aria-label="9 Dec, after the fifth trim: 3.4 KB"><span class="hb-bar" style="width:8.5%"><span style="width:100%"></span></span><b class="hb-v" style="left:8.5%">3.4 KB</b></div></div>
+      <div class="hb-axis" aria-hidden="true"><i style="left:0%">0</i><i style="left:25%">10 KB</i><i style="left:50%">20 KB</i><i style="left:75%">30 KB</i><i style="left:100%">40 KB</i></div>
       <figcaption class="cap">Sizes in kilobytes, taken from saved copies of the file and from the times an agent wrote the whole file. The two sizes of 9 December are 24,521 and 3,429 bytes, and the bars are scaled against 29.0 KB.</figcaption>
     </figure>
 

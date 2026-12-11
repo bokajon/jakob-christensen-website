@@ -18,7 +18,7 @@ Rule of thumb: **Start with the smaller model and move up only when a test fails
 
 ## What a finished job cost
 
-In the first 18 jobs a finished job cost 0.19 dollars on Haiku and 1.14 on Opus, and the order held for every size of job. Total cost of the runs divided by the runs that passed, per setup and size of job. The bars share one scale.
+In the first 18 jobs a finished job cost 0.19 dollars on Haiku and 1.14 on Opus, and the order held for every size of job. Total cost of the runs divided by the runs that passed, per setup and size of job, in dollars. All bars share one scale.
 
 | Jobs | Haiku | Sonnet | Sonnet, high effort | Opus |
 | --- | --- | --- | --- | --- |

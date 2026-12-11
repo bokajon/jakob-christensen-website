@@ -95,6 +95,20 @@
     .bar { display: flex; height: 1.6rem; border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; margin: .4rem 0 .5rem; }
     .bar span { display: block; height: 100%; }
     .s1 { background: var(--learn); } .s2 { background: var(--fg); } .s3 { background: #e3dfd9; } .bar span + span { border-left: 2px solid var(--bg); }
+    .hb-row { margin: .6rem 0 0; }
+    .hb-l { margin: 0 0 .05rem; font-size: .875rem; color: var(--soft); }
+    .hb-l small { color: var(--muted); font-size: .8125rem; }
+    .hb-t { position: relative; height: 1.3rem; background-image: repeating-linear-gradient(90deg, transparent 0 calc(var(--gs) - 1px), rgba(255,255,255,.05) calc(var(--gs) - 1px) var(--gs)); }
+    .hb-bar { position: absolute; left: 0; top: .28rem; bottom: .28rem; display: flex; gap: 2px; }
+    .hb-bar span { height: 100%; background: var(--learn); opacity: .55; }
+    .hb-bar span:last-child { border-radius: 0 .25rem .25rem 0; }
+    .hb-row.hb-hi .hb-bar span { opacity: 1; }
+    .hb-bar span.hb-b { background: var(--soft); opacity: .8; }
+    .hb-v { position: absolute; top: 50%; transform: translateY(-50%); margin-left: .5rem; font-size: .8125rem; font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .hb-axis { position: relative; height: 1.5rem; margin-top: .45rem; border-top: 1px solid var(--border); }
+    .hb-axis i { position: absolute; top: .15rem; transform: translateX(-50%); font-style: normal; font-size: .75rem; color: var(--muted); font-family: var(--mono); white-space: nowrap; }
+    .hb-axis i:first-child { transform: none; }
+    .hb-axis i:last-child { transform: translateX(-100%); }
     .legend { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .875rem; color: var(--soft); }
     .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: .15rem; margin-right: .4rem; vertical-align: -.05rem; border: 1px solid var(--border); }
     .sw.s0 { background: var(--bg); }
@@ -442,20 +456,14 @@ body > .view-toggle { display: none !important; }
 
     <figure class="figbox">
       <p class="figt">Why the agent stopped, the 135 times I had to wake it (31 October to 7 December)</p>
-      <p style="margin:.7rem 0 0">It ended its turn while waiting for a merge into the main branch, a <span class="term" data-term="helper-agent">helper</span> or a long run: 43</p>
-      <div class="bar" role="img" aria-label="It ended its turn while waiting for a merge into the main branch, a helper or a long run: 43"><span class="s1" style="width:100%"></span></div>
-      <p style="margin:.7rem 0 0">It ended on a report that listed parts it had not built: 27</p>
-      <div class="bar" role="img" aria-label="It ended on a report that listed parts it had not built: 27"><span class="s3" style="width:62.8%"></span></div>
-      <p style="margin:.7rem 0 0">It ended on a question or an offer: 21</p>
-      <div class="bar" role="img" aria-label="It ended on a question or an offer: 21"><span class="s3" style="width:48.8%"></span></div>
-      <p style="margin:.7rem 0 0">It had asked me to say continue, a planned stop: 20</p>
-      <div class="bar" role="img" aria-label="It had asked me to say continue, a planned stop: 20"><span class="s3" style="width:46.5%"></span></div>
-      <p style="margin:.7rem 0 0">It waited for something only I could do, like freeing memory: 11</p>
-      <div class="bar" role="img" aria-label="It waited for something only I could do, like freeing memory: 11"><span class="s3" style="width:25.6%"></span></div>
-      <p style="margin:.7rem 0 0">Something else: 8</p>
-      <div class="bar" role="img" aria-label="Something else: 8"><span class="s3" style="width:18.6%"></span></div>
-      <p style="margin:.7rem 0 0">It ended on a list of file links: 5</p>
-      <div class="bar" role="img" aria-label="It ended on a list of file links: 5"><span class="s3" style="width:11.6%"></span></div>
+      <div class="hb-row hb-hi"><p class="hb-l">It ended its turn while waiting for a merge into the main branch, a <span class="term" data-term="helper-agent">helper</span> or a long run</p><div class="hb-t" style="--gs:20%" role="img" aria-label="It ended its turn while waiting for a merge into the main branch, a helper or a long run: 43"><span class="hb-bar" style="width:86%"><span style="width:100%"></span></span><b class="hb-v" style="left:86%">43</b></div></div>
+      <div class="hb-row"><p class="hb-l">It ended on a report that listed parts it had not built</p><div class="hb-t" style="--gs:20%" role="img" aria-label="It ended on a report that listed parts it had not built: 27"><span class="hb-bar" style="width:54%"><span style="width:100%"></span></span><b class="hb-v" style="left:54%">27</b></div></div>
+      <div class="hb-row"><p class="hb-l">It ended on a question or an offer</p><div class="hb-t" style="--gs:20%" role="img" aria-label="It ended on a question or an offer: 21"><span class="hb-bar" style="width:42%"><span style="width:100%"></span></span><b class="hb-v" style="left:42%">21</b></div></div>
+      <div class="hb-row"><p class="hb-l">It had asked me to say continue, a planned stop</p><div class="hb-t" style="--gs:20%" role="img" aria-label="It had asked me to say continue, a planned stop: 20"><span class="hb-bar" style="width:40%"><span style="width:100%"></span></span><b class="hb-v" style="left:40%">20</b></div></div>
+      <div class="hb-row"><p class="hb-l">It waited for something only I could do, like freeing memory</p><div class="hb-t" style="--gs:20%" role="img" aria-label="It waited for something only I could do, like freeing memory: 11"><span class="hb-bar" style="width:22%"><span style="width:100%"></span></span><b class="hb-v" style="left:22%">11</b></div></div>
+      <div class="hb-row"><p class="hb-l">Something else</p><div class="hb-t" style="--gs:20%" role="img" aria-label="Something else: 8"><span class="hb-bar" style="width:16%"><span style="width:100%"></span></span><b class="hb-v" style="left:16%">8</b></div></div>
+      <div class="hb-row"><p class="hb-l">It ended on a list of file links</p><div class="hb-t" style="--gs:20%" role="img" aria-label="It ended on a list of file links: 5"><span class="hb-bar" style="width:10%"><span style="width:100%"></span></span><b class="hb-v" style="left:10%">5</b></div></div>
+      <div class="hb-axis" aria-hidden="true"><i style="left:0%">0</i><i style="left:20%">10</i><i style="left:40%">20</i><i style="left:60%">30</i><i style="left:80%">40</i><i style="left:100%">50</i></div>
       <figcaption class="cap">Counted by hand from what the agent had written just before my message.</figcaption>
     </figure>
 

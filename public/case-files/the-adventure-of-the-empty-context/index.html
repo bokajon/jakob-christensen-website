@@ -95,6 +95,20 @@
     .bar { display: flex; height: 1.6rem; border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; margin: .4rem 0 .5rem; }
     .bar span { display: block; height: 100%; }
     .s1 { background: var(--learn); } .s2 { background: var(--fg); } .s3 { background: #e3dfd9; } .bar span + span { border-left: 2px solid var(--bg); }
+    .hb-row { margin: .6rem 0 0; }
+    .hb-l { margin: 0 0 .05rem; font-size: .875rem; color: var(--soft); }
+    .hb-l small { color: var(--muted); font-size: .8125rem; }
+    .hb-t { position: relative; height: 1.3rem; background-image: repeating-linear-gradient(90deg, transparent 0 calc(var(--gs) - 1px), rgba(255,255,255,.05) calc(var(--gs) - 1px) var(--gs)); }
+    .hb-bar { position: absolute; left: 0; top: .28rem; bottom: .28rem; display: flex; gap: 2px; }
+    .hb-bar span { height: 100%; background: var(--learn); opacity: .55; }
+    .hb-bar span:last-child { border-radius: 0 .25rem .25rem 0; }
+    .hb-row.hb-hi .hb-bar span { opacity: 1; }
+    .hb-bar span.hb-b { background: var(--soft); opacity: .8; }
+    .hb-v { position: absolute; top: 50%; transform: translateY(-50%); margin-left: .5rem; font-size: .8125rem; font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .hb-axis { position: relative; height: 1.5rem; margin-top: .45rem; border-top: 1px solid var(--border); }
+    .hb-axis i { position: absolute; top: .15rem; transform: translateX(-50%); font-style: normal; font-size: .75rem; color: var(--muted); font-family: var(--mono); white-space: nowrap; }
+    .hb-axis i:first-child { transform: none; }
+    .hb-axis i:last-child { transform: translateX(-100%); }
     .legend { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .875rem; color: var(--soft); }
     .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: .15rem; margin-right: .4rem; vertical-align: -.05rem; border: 1px solid var(--border); }
     .sw.s0 { background: var(--bg); }
@@ -442,12 +456,10 @@ body > .view-toggle { display: none !important; }
 
     <figure class="figbox">
       <p class="figt">How often I corrected the agent, by context size</p>
-      <p style="margin:.7rem 0 0">Under 110k: 195 of 1,389 messages, 14.0 % (95 % interval 12.3-16.0 %)</p>
-      <div class="bar" role="img" aria-label="Under 110k: 14.0 % of my messages corrected the agent"><span class="s3" style="width:46.7%"></span></div>
-      <p style="margin:.7rem 0 0">110-150k: 419 of 2,715 messages, 15.4 % (95 % interval 14.1-16.8 %)</p>
-      <div class="bar" role="img" aria-label="110-150k: 15.4 % of my messages corrected the agent"><span class="s3" style="width:51.3%"></span></div>
-      <p style="margin:.7rem 0 0">Above 150k: 400 of 2,180 messages, 18.3 % (95 % interval 16.8-20.0 %)</p>
-      <div class="bar" role="img" aria-label="Above 150k: 18.3 % of my messages corrected the agent"><span class="s1" style="width:61.0%"></span></div>
+      <div class="hb-row"><p class="hb-l">Under 110k <small>195 of 1,389 messages, 95 % interval 12.3-16.0 %</small></p><div class="hb-t" style="--gs:20%" role="img" aria-label="Under 110k: 14.0 % of my messages corrected the agent"><span class="hb-bar" style="width:56%"><span style="width:100%"></span></span><b class="hb-v" style="left:56%">14.0 %</b></div></div>
+      <div class="hb-row"><p class="hb-l">110-150k <small>419 of 2,715 messages, 95 % interval 14.1-16.8 %</small></p><div class="hb-t" style="--gs:20%" role="img" aria-label="110-150k: 15.4 % of my messages corrected the agent"><span class="hb-bar" style="width:61.6%"><span style="width:100%"></span></span><b class="hb-v" style="left:61.6%">15.4 %</b></div></div>
+      <div class="hb-row hb-hi"><p class="hb-l">Above 150k <small>400 of 2,180 messages, 95 % interval 16.8-20.0 %</small></p><div class="hb-t" style="--gs:20%" role="img" aria-label="Above 150k: 18.3 % of my messages corrected the agent"><span class="hb-bar" style="width:73.2%"><span style="width:100%"></span></span><b class="hb-v" style="left:73.2%">18.3 %</b></div></div>
+      <div class="hb-axis" aria-hidden="true"><i style="left:0%">0</i><i style="left:20%">5 %</i><i style="left:40%">10 %</i><i style="left:60%">15 %</i><i style="left:80%">20 %</i><i style="left:100%">25 %</i></div>
       <figcaption class="cap">6,284 of my own messages, pooled from six narrower size bands that are listed in the table at the end of the page. A message counts as a correction only when both helpers who labelled it agreed. The rate rises step by step, and only the lowest and the highest group are clearly apart. The six single bands overlap too much to read more into them. How this was measured is at the end of the page.</figcaption>
     </figure>
 
