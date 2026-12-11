@@ -10,17 +10,17 @@ My agent sessions felt slow, so I measured where the time went. The agent was wo
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/cold-case](https://jakobchristensen.com/skills/cold-case/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/)
 
-A session can feel slow for two reasons: the agent is busy working, or it is waiting for you to answer. The rules below go after both: some make the agent's work shorter, and some make it wait for you less often.
+A session feels slow when the agent is busy working or when it is waiting for you. The rules and habits below go after both: some shorten the agent's work, and some make it wait for you less often.
 
 Every session is made of back-and-forths: you send a message, the agent works, and it replies.
 
 Rule of thumb: **Session time ≈ back-and-forths × (agent time + your reply time).** Commands run inside the agent time.
 
-The formula needs averages, not medians, because a few very long turns carry much of the time (the numbers are in the chapter on how the numbers were measured).
+The formula needs averages, not medians, because a few very long turns carry much of the time (numbers under How the numbers were measured).
 
 Where the session time went: the agent was working 59 % of it (487 h of 823 h) and waiting for my reply the other 41 %. This is from 2,018 of my own sessions. How this was measured is at the end of the page.
 
-The checks are the biggest block of agent time that I could name, but not most of it: calls of the full check took 14 % of the agent time (69 of 487 h), and the other test and lint calls another 7 %. A check runs the project's tests, its lint and its build. The agent often needs only the related tests, which cover the changed files. Typically the related tests took 24 s and the full check 62 s.
+The checks are the biggest block of agent time that I could name, but not most of it: calls of the full check took 14 % of the agent time (69 of 487 h), and the other test and lint calls another 7 %. A check runs the project's tests, its lint and its build. The agent often needs only the related tests, which cover the changed files. The related tests typically took 24 s, the full check 62 s.
 
 ## Rules for your agent
 
@@ -28,7 +28,7 @@ The checks are the biggest block of agent time that I could name, but not most o
 
 Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session, and Claude Code reads AGENTS.md only when there is no CLAUDE.md. Paste the rules into the file your agent reads, or download them.
 
-Anthropic's best practices page says a line in this file is a request the agent usually follows, and that a rule without exceptions belongs in a hook instead. The same page says to delete hooks for things that are only preferences. All six rules below depend on judgment (which tests cover a change, which command counts as long, which step is routine), so I wrote them as plain lines. Rules 2, 4 and 5 end with a related Claude Code setting, but the setting does not replace the rule.
+Anthropic's best practices page says a line in this file is a request the agent usually follows, and that a rule without exceptions belongs in a hook instead. The same page says to delete a hook that only enforces a preference. All six rules below depend on judgment (which tests cover a change, which command counts as long, which step is routine), so I wrote them as plain lines. Rules 2, 4 and 5 end with a related Claude Code setting, but the setting does not replace the rule.
 
 1. **Test only what changed.** Before a commit, run the smallest relevant check for the changed files (for example `vitest related --run <files>`). Run the full check before you merge or open a pull request, and again when related tests cannot be identified.
 
@@ -132,7 +132,7 @@ Tested on 2026-12-06 in a throwaway project whose file said "run the full test s
 | Item | Value |
 | --- | --- |
 | Sessions | 2,018 with a message of mine, main conversations only, helper agents excluded. The window holds 2,658 session files, and the other 640 contain no message of mine (they look like runs started by a script, which I did not check one by one), so they have no time in the rows below. |
-| Agent time per back-and-forth (my message to the agent's last reply, which is the last one in the session for my last message) | median 50 s, 90th percentile 587 s, 9,227 back-and-forths |
+| Agent time per back-and-forth (my message to the agent's last reply before my next message, or before the session ended) | median 50 s, 90th percentile 587 s, 9,227 back-and-forths |
 | My reply time per back-and-forth (agent's last reply to my next message) | median 60 s, 90th percentile 430 s, 7,437 back-and-forths |
 | Share of agent time in agent time + reply time | 59 % (487 h of 823 h) |
 
@@ -161,7 +161,7 @@ The worktree test, run on 2026-12-06 in one npm project (540 MB of packages, 20,
 ### Method and limitations
 
 - The formula needs averages, not medians: per back-and-forth my agent time averaged 190 s and my reply time 163 s, but the medians are 50 s and 60 s, because a few very long turns carry much of the time.
-- The 59 % is calculated from the sums, because the medians cannot be added up: the agent has the smaller median but the longer outliers. The 823 h are added-up session time, and sessions can run in parallel, so it is more than the time on the clock.
+- The 59 % is calculated from the sums, because the medians cannot be added up: the agent has the smaller median but the longer outliers. The 823 h are added-up session time, and sessions can run in parallel, so it can be more than the time on the clock.
 - The first version of this page said 52 % (367 h of 703 h) and 2,659 sessions. The script left out the last agent turn of every session, because no later message of mine ended it. Counting it adds 1,684 agent times and 120 h, which gives 59 %. The 2,659 were all session files with an entry in the window, and the 2,018 are those with a message of mine.
 - The two rows have different counts (9,227 and 7,437) because the last turn of a session has an agent time but no reply time, and because each row leaves out its own values over 30 minutes. An agent time over 30 minutes does not always come with a reply time over 30 minutes.
 - Times come from the timestamps of the transcript entries. A command's time includes any wait for a permission prompt, so it can be longer than the command itself.

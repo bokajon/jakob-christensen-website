@@ -534,7 +534,7 @@ body > .view-toggle { display: none !important; }
       <li id="rule-2">
         <div class="what">
           <h3 class="t">Clean up leftovers at the start</h3>
-          <p class="r">At the start of a session, check running dev servers and headless browsers for paths that point to a worktree folder that no longer exists, and stop only those. In Claude Code, a hook can enforce this: it runs a script when a session starts that does the cleanup.</p>
+          <p class="r">At the start of a session, check running dev servers and headless browsers for paths that point to a worktree folder that no longer exists, and stop only those. In Claude Code, a hook can enforce this by running the cleanup script when a session starts.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>A server whose folder is gone has nothing left to serve but still holds its memory, so stopping it disturbs no other session.</p></div></div>
       </li>
@@ -562,7 +562,7 @@ body > .view-toggle { display: none !important; }
       <li id="rule-6">
         <div class="what">
           <h3 class="t">One integration at a time</h3>
-          <p class="r">Allow one integration (merging a finished branch into main after the full check) at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when that process no longer exists. The lock file does the enforcing, so the agent does not have to remember the rule.</p>
+          <p class="r">Allow one integration (merging a finished branch into main after the full check) at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock once the process that wrote it no longer exists. The lock file does the enforcing, so the agent does not have to remember the rule.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>A full check starts many processes at once, so two checks at the same time need the memory of both.</p></div></div>
       </li>
@@ -587,7 +587,7 @@ body > .view-toggle { display: none !important; }
 
     <section class="box" id="rule-cost">
       <h2>What these rules cost</h2>
-      <p>The seven agent rules above are 1,195 characters, about 300 tokens. Your agent reads them in every session and Anthropic advises keeping that file short, so the rules should replace lines you already have, not add to them. This prompt compares them with your file:</p>
+      <p>The seven agent rules above are 1,198 characters, about 300 tokens. Your agent reads them in every session and Anthropic advises keeping that file short, so the rules should replace lines you already have, not add to them. This prompt compares them with your file:</p>
       <pre id="p-costcheck"><code>Compare my rules file (CLAUDE.md in this folder) with the rules in claude-code-stability-rules.md. For each rule in the second file, tell me whether my file already has it, contradicts it, or lacks it, and give the matching line of my file where there is one. Change nothing.</code></pre>
       <button class="btn copy" type="button" data-copy="p-costcheck">Copy the prompt</button>
       <p>Download the rules with the button above and save them as <code>claude-code-stability-rules.md</code> next to your rules file.</p>

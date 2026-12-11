@@ -6,13 +6,13 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured on 7 December 2026 in Claude Code, with two Haiku 5.5 models labelling the messages.
 
-My agent seemed to get more things wrong late in long sessions, so I counted how often I had to correct it at different context sizes. Above about 150k tokens I corrected it more often (18 % of my messages against 14 % below 110k). The same holds inside single sessions, but the rise is small and later messages may also be harder.
+My agent seemed to make more mistakes late in long sessions, so I counted how often I had to correct it at different context sizes. Above about 150k tokens I corrected it more often (18 % of my messages against 14 % below 110k). The same holds inside single sessions, but the rise is small and later messages may also be harder.
 
 **Relevant skills:** [/fresh](https://jakobchristensen.com/skills/fresh/)
 
 Every message you send makes the agent read the whole session again, so a long conversation is slower to run. Some blogs also say its quality gets worse, and I wanted to know whether my own sessions show that.
 
-I labelled 6,284 of my own messages as a correction or not, because a correction is the plainest sign that the agent's last step was wrong, and sorted them by the size of the context at that step, counted in tokens.
+I labelled 6,284 of my own messages as a correction or not, because a correction is the plainest sign that the agent's last step was wrong, and sorted them by the size of the context (everything in the session so far) at that step, counted in tokens.
 
 Rule of thumb: **Hand off to a fresh chat at a natural break once the context has grown by about 30k tokens.** My sessions start at about 90k tokens, so that means handing off at about 120k tokens in total.
 
@@ -38,7 +38,7 @@ Every line in a rule file is read on every request. The two rules above come to 
 
 | Claim | Measured |
 | --- | --- |
-| "Quality drops sharply at about 150k tokens." One blog's observation with an older model. | Not clearly. The correction rate is flat up to about 130k (13.5-15.5 %), then rises to 19.0 % at 150-200k, and the largest jump between neighbouring size groups, from 16.3 % to 19.0 %, is at 150k. The size groups in the table are too wide to tell a sharp step from a steady slope, and above 200k the rate does not rise further. Within the same sessions, the rate was 11.6 % for messages below 110k and 17.3 % for messages above 150k. The rise is small, and I cannot tell whether the long context or the harder late tasks cause it. |
+| "Quality drops sharply at about 150k tokens." One blog's observation with an older model. | Not clearly. The correction rate is flat up to about 130k (13.5-15.5 %), then rises to 19.0 % at 150-200k. The largest jump between neighbouring size groups, from 16.3 % to 19.0 %, is at 150k, but the groups are too wide to tell a sharp step from a steady slope, and above 200k the rate does not rise further. Within the same sessions, the rate was 11.6 % for messages below 110k and 17.3 % for messages above 150k. The rise is small, and I cannot tell whether the long context or the harder late tasks cause it. |
 | "A fresh chat needs fewer corrections than a long one." | Not tested. I compared messages at different context sizes, not the same task fresh against long. |
 
 ## How the numbers were measured

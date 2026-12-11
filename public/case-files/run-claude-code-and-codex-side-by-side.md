@@ -78,7 +78,7 @@ Every line in a rule file is read on every request. The three rules above are 1,
 
 4. **Compare the cost per finished task, not per subscription.** Run the same task in each agent and note what it used up, with image turns and headless runs counted separately.
 
-   Why: The three limits are counted in different units, so they cannot be compared directly: Claude Code in percent of a time window, Codex in credits and a range of messages per 5 hours for each model, Antigravity in a quota that refreshes every five hours plus weekly limits. In 137 of my Claude Code sessions a message of mine mentions Codex (for example on reaching its limit), and in 73 sessions one mentions Antigravity or Gemini.
+   Why: The three limits are counted in different units, so they cannot be compared directly: Claude Code in percent of a time window, Codex in credits and a range of messages per 5 hours for each model, Antigravity in a quota that refreshes every five hours plus weekly limits. In 137 of my Claude Code sessions a message of mine mentions Codex (for example on reaching its limit), and in 73 sessions one mentions Antigravity.
 
 ## Claims checked
 
