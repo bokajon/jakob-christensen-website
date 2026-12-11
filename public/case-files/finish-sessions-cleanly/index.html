@@ -163,7 +163,6 @@
     .glance li { counter-increment: g; break-inside: avoid; padding: .2rem 0; line-height: 1.4; }
     .glance li::before { content: counter(g, decimal-leading-zero); font-family: var(--mono); font-weight: 700; font-size: .875rem; color: var(--accent); margin-right: .6rem; }
     .glance a { color: var(--fg); } .glance a:hover, .glance a:focus-visible { color: var(--accent); }
-    .rules > li { scroll-margin-top: 1rem; }
     .rules .stat { grid-column: 2; margin: .9rem 0 0; }
     .rules .stat .num { margin: 0; font-size: .875rem; color: var(--muted); }
     .rules .stat .num b { display: block; font-size: 2.2rem; line-height: 1.1; letter-spacing: -.02em; color: var(--learn); font-variant-numeric: tabular-nums; margin-bottom: .25rem; }
@@ -211,6 +210,8 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
  /* case navigation (tools/case_nav.mjs) */
 :root { --tb-h: 3px; --sb-w: 18rem; }
+/* every jump to an anchor lands a little below the top edge, not glued to it (Jakob, 2026-12-11): wide screens scroll .tb-scroll, narrow ones the window */
+html, .tb-scroll { scroll-padding-top: 1.25rem; }
 html { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
 body > .view-toggle { display: none !important; }
 .shell { max-width: none; margin: 0; padding: 0 0.75rem 0 1rem; }

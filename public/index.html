@@ -517,9 +517,9 @@
   .pgrid .card-head { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
   .pgrid .card-head .link, .pgrid .card-head .coming { margin-top: 0; font-size: 0.72rem; padding: 0.1rem 0.55rem; }
   /* Smooth scrolling for sidebar clicks, the target lands below the top edge: 28 vh for skills and projects, 14 vh for groups and sections. */
-  html { scroll-behavior: smooth; }
-  html [id^="s-"], html [id^="p-"] { scroll-margin-top: 28vh; }
-  html [id^="g-"], html #bundles, html #cases, html #projects { scroll-margin-top: 14vh; }
+  html { scroll-behavior: smooth; scroll-padding-top: 1.25rem; } /* every other jump lands 1.25rem below the top edge (Jakob, 2026-12-11) */
+  html [id^="s-"], html [id^="p-"] { scroll-margin-top: calc(28vh - 1.25rem); }
+  html [id^="g-"], html #bundles, html #cases, html #projects { scroll-margin-top: calc(14vh - 1.25rem); }
   /* Installation: exactly one line, copy icon on the right. It wraps only when the card is too narrow. */
   .install { display: flex; align-items: center; gap: 0.6rem; max-width: none; }
   .install > .install-text { flex: 1 1 auto; min-width: 0; }
