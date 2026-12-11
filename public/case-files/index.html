@@ -180,7 +180,8 @@
     .finds h3 { margin: 0 0 .3rem; font-size: 1.15rem; text-wrap: wrap; }
     .finds p { margin: 0; color: var(--soft); }
     .all { list-style: none; margin: .6rem 0 0; padding: 0; }
-    .all li { display: flex; flex-wrap: wrap; gap: .1rem 1.5rem; align-items: baseline; padding: .45rem 0; }
+    .all li { display: flex; flex-direction: column; gap: .15rem; padding: .5rem 0; } /* title above, summary below on every case, so no entry breaks differently (Jakob, 2026-12-11) */
+    .all a { align-self: flex-start; }
     .all a { font-family: var(--mono); font-weight: 700; color: var(--fg); }
     .all a:hover, .all a:focus-visible { color: var(--accent); }
     .all .cs { color: var(--muted); font-size: .875rem; }
