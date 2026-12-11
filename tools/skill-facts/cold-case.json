@@ -1,5 +1,5 @@
 [
-["Reads","It reads the last events of your open, non-archived sessions without a check mark that were active in the last 3 days, plus every session marked as waiting."],
+["Reads","It reads the last events of your open, non-archived sessions without a check mark that were active in the last 3 days, plus every session the sidebar marks as waiting, whatever its check mark or age."],
 ["Writes","It writes its findings to a file for the run. After you answer, it sends your exact decision to the matching session with <code>send_message</code>."],
 ["Deletes","It deletes nothing. It never archives or closes a session."],
 ["Asks first","It shows the answer boxes one at a time and warns before delivery that each session it messages wakes up and goes on working. It never answers for you."]

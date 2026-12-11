@@ -759,7 +759,7 @@
                 <span class="skill-sum">Decides if a helper agent is worth it, and which model is good enough</span>
               </summary>
               <p class="skill-desc"><strong>Handing part of a job to a second session costs tokens, and you still have to check what comes back. <code>/cheap-agents</code> makes your agent do those sums first: whether delegating pays off, how many helpers it needs and the cheapest model that can do the part.</strong></p>
-              <p class="skill-desc">Before it starts a helper you did not ask for, more than two, or any on the most expensive model, your agent tells you how many it wants, on which models and at roughly what cost (small, medium or large), and waits for your yes. Afterwards it checks each report against the real files instead of trusting it.</p>
+              <p class="skill-desc">Before it starts a helper you did not ask for, more than two, or any on the most expensive model, your agent names count, models and rough cost and waits for your yes. Afterwards it checks each report against the real files. In Case #006, Sonnet with high effort cost 0.59 dollars per solved run against 1.14 dollars for Opus.</p>
               <p class="skill-desc">Start it <span class="nw">with <code>/cheap-agents</code></span>, or ask your agent to use helpers.</p>
               <p class="skill-desc skill-more"><a href="skills/cheap-agents/" aria-label="Open the page for /cheap-agents">Full Skill Page →</a></p>
               </details>
@@ -771,9 +771,9 @@
                 <a class="download" href="agent-skills/lanes.zip" download="lanes.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">Keeps agent sessions from overwriting each other's work in one repo</span>
               </summary>
-              <p class="skill-desc"><strong>Sessions that edit the same project folder at once eventually overwrite one another. <code>/lanes</code> gives every session its own git worktree on its own branch. When a session is done, its branch is merged into the main branch, one session at a time, and the main branch moves only if your project's full check passes on the merged result.</strong></p>
-              <p class="skill-desc">A bundled script runs that check (tests and build) before the merge. Work other sessions have not committed yet is never touched.</p>
-              <p class="skill-desc">The script needs Windows PowerShell and git and is installed only after your yes. Start it <span class="nw">with <code>/lanes</code></span>.</p>
+              <p class="skill-desc"><strong>Sessions that edit the same project folder at once risk overwriting one another (in a test of 12 pairs on short tasks nothing was lost). <code>/lanes</code> gives every session its own git worktree and branch. A finished branch is merged into the main branch, one at a time, and the main branch moves only if your project's full check passes.</strong></p>
+              <p class="skill-desc">A bundled script runs the check before the merge and never touches other sessions' uncommitted work.</p>
+              <p class="skill-desc">The script needs PowerShell and git and is installed only after your yes. An optional Claude Code hook blocks edits in the main folder. Not for pull-request-only projects, and in Codex the commit failed in the sandbox. Start it <span class="nw">with <code>/lanes</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/lanes/" aria-label="Open the page for /lanes">Full Skill Page →</a></p>
               </details>
             </li>
@@ -784,9 +784,9 @@
                 <a class="download" href="agent-skills/fresh/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Spots when a session gets too long and hands the work to a fresh one</span>
               </summary>
-              <p class="skill-desc"><strong>The longer a conversation runs, the slower and more forgetful an agent gets. At a natural break <code>/fresh</code> therefore writes a summary of the work (the handoff), suggests a model and an effort level for the next session and offers to start it.</strong></p>
-              <p class="skill-desc">It decides on its own when a break is natural: after a long conversation, a long pause, a new topic or a finished task. If you continue from a summary, or after a crash, the new session first lists where the summary no longer matches the real files.</p>
-              <p class="skill-desc">Four of its rules for the summary come from <a href="https://www.aihero.dev/" target="_blank" rel="noopener"><strong>Matt Pocock</strong></a>'s fantastic <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener"><code>/handoff</code></a> skill. To use this one, <span class="nw">type <code>/fresh</code></span>.</p>
+              <p class="skill-desc"><strong>The longer a conversation runs, the more every request costs: after a pause of 73 minutes, one test request cost 0.63 dollars in the old session and 0.045 dollars in a fresh one. At a natural break <code>/fresh</code> writes a summary (the handoff), suggests a model and effort for the next session and offers to start it.</strong></p>
+              <p class="skill-desc">It sees a break at about 120k tokens of context (60k after a pause of over 1 hour), a new topic on a large context, or a finished task. A resumed session first lists where the summary no longer matches the real files.</p>
+              <p class="skill-desc">Four of its summary rules come from <a href="https://www.aihero.dev/" target="_blank" rel="noopener"><strong>Matt Pocock</strong></a>'s fantastic <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener"><code>/handoff</code></a> skill. To use this one, <span class="nw">type <code>/fresh</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/fresh/" aria-label="Open the page for /fresh">Full Skill Page →</a></p>
               </details>
             </li>
@@ -1035,9 +1035,9 @@
                 <a class="download" href="agent-skills/morning-paper.zip" download="morning-paper.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">After a break, shows where your work stands in one report</span>
               </summary>
-              <p class="skill-desc"><strong>Back at your desk, you would have to dig through chats, to-do lists and git repositories to see what is open. <code>/morning-paper</code> reads them for you and lists waiting sessions, open to-do items, local-only git work, scheduled tasks and token usage.</strong></p>
+              <p class="skill-desc"><strong>Back at your desk, you would have to dig through chats, to-do lists and git repositories to see what is open. <code>/morning-paper</code> reads them for you and lists waiting sessions, open to-do items, git work that exists only on your machine, scheduled tasks and token usage.</strong></p>
               <p class="skill-desc">It reads your sessions but never changes anything. To also see what happened in the last hours, by project, add news and a number of hours, as in <code>/morning-paper news 10</code>. After a crash, <code>/morning-paper crash</code> lists the interrupted sessions with their git state and resumes them only after you choose.</p>
-              <p class="skill-desc">Reading your sessions costs many tokens, so use it after a break, not all day. Windows only, with git and PowerShell. Start it <span class="nw">with <code>/morning-paper</code></span>.</p>
+              <p class="skill-desc">Reading your sessions costs many tokens, so use it after a break. Windows only, with git and PowerShell. Start it <span class="nw">with <code>/morning-paper</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/morning-paper/" aria-label="Open the page for /morning-paper">Full Skill Page →</a></p>
               </details>
             </li>
@@ -1113,8 +1113,8 @@
                 <a class="download" href="agent-skills/measure-ui/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Checks a web page with measured numbers instead of by eye</span>
               </summary>
-              <p class="skill-desc"><strong>A layout can look fine in one screenshot and still overflow on a phone or break when you switch tabs and back, so <code>/measure-ui</code> first sets the browser window to a fixed size, such as a phone's, and reads sizes and positions from the running page as numbers.</strong></p>
-              <p class="skill-desc">It then switches between tabs or menu entries in more than one order, because a layout can break only on the way back, and it reports what it did not check. It never signs in and never changes data.</p>
+              <p class="skill-desc"><strong>A layout can look fine in one screenshot and still overflow on a phone, so <code>/measure-ui</code> first sets the browser window to a fixed size, such as a phone's, and reads sizes and positions from the running page as numbers.</strong></p>
+              <p class="skill-desc">It then switches between tabs or menu entries in more than one order, because a layout can break only on the way back, and it reports what it did not check. It never signs in and never changes data. In a test on three small pages it saved no money, and long sessions were not tested.</p>
               <p class="skill-desc">Needs a real browser that your agent can control. Start it <span class="nw">with <code>/measure-ui</code></span>, or ask whether a layout works on a phone.</p>
               <p class="skill-desc skill-more"><a href="skills/measure-ui/" aria-label="Open the page for /measure-ui">Full Skill Page →</a></p>
               </details>

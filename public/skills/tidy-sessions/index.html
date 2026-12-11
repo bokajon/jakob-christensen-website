@@ -449,7 +449,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
       <dt>Reads</dt><dd>It reads your session list and the last messages of each session. For sessions in their own worktree it runs read-only git checks on the branch and the folder.</dd>
-      <dt>Writes</dt><dd>It writes unresolved soft points of archived sessions into <code>tidy-rescued-&lt;date&gt;.md</code> in the temp folder.</dd>
+      <dt>Writes</dt><dd>It writes unresolved soft points of archived sessions into <code>tidy-rescued-&lt;date&gt;.md</code> in the temp folder. For a session that only waits on a question to you, it also writes that question as one dated line into the open-points file of that session's own project (or the project's equivalent open list), before it archives the session. Without such a file it uses the temp file instead.</dd>
       <dt>Deletes</dt><dd>It deletes no session and never archives the running or a pinned one. It archives sessions whose work is finished, and after your yes also borderline ones, never sessions with unmerged or unsaved work. You can restore archived sessions, but the app removes their worktree after about 30 days.</dd>
       <dt>Runs scripts</dt><dd>It runs no scripts of its own. It calls the app's session tools and git.</dd>
       <dt>Asks first</dt><dd>Its tidy request is the permission to archive settled sessions. It asks once, in one box, before archiving the borderline ones.</dd>
