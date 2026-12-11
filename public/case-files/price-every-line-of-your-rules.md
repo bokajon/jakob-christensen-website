@@ -1,4 +1,4 @@
-# 4 Rules + 2 Habits to price your rules
+# 4 Rules + 2 Habits to price every line of your rules and hooks
 
 Jakob Christensen · 2026-12-09
 
@@ -8,7 +8,7 @@ Measured 11 December 2026 with Claude Sonnet 5.5 in Claude Code, plus the logs o
 
 **Short finding.** I never asked what my rules and hooks cost, so I ran the same five bug fixes from my game project at four start sizes, from no extra text to about 43,000 extra tokens. 79 of 80 runs were solved, and each thousand extra tokens cost about 0.55 cents per task. My hooks wrote 6.86 million characters into my sessions.
 
-I keep a global rules file of about 5,400 tokens and a set of hooks. Every line you always load is sent again with every request, so it costs something each time the agent works. A hook that prints text adds to that cost without appearing in any rules file.
+Up to 7 December I kept a global rules file of about 5,400 tokens and a set of hooks. Since a reset on 9 December the file is 4,076 characters, about 1,000 tokens (estimated as characters divided by four, not measured with a tokenizer). Every line you always load is sent again with every request, so it costs something each time the agent works. A hook that prints text adds to that cost without appearing in any rules file.
 
 This case rests on one small experiment on the price of a longer start and a count of what my hooks wrote into my own sessions. It gives a price per thousand tokens, the hook numbers by event and a way to decide where each line should live. It does not tell you whether your rules work. [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) and [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/) cover that.
 
@@ -36,7 +36,7 @@ My own calculation gives a price: the extra cost per task divided by the extra t
 
 The price list explains about 85 percent of the 0.55 I measured. The rest comes from the runs themselves: the +43k stage needed 8.7 requests against 7.2 with no extra text and wrote 1,446 more output tokens per run (see the chapter on how the numbers were measured).
 
-As a worked example, the cost per task is the tokens of rules text / 1,000 x 0.55 cents (interval 0.42 to 0.79 cents, price list alone about 0.46 cents). My global rules file has about 5,400 tokens, so it costs about 3.0 cents per task (interval 2.3 to 4.3, price list alone 2.5), or about 3.00 dollars a week at 100 tasks (interval 2.26 to 4.27, price list alone about 2.50). This assumes tasks of about 7 to 9 requests like those I ran and a cost that grows in a straight line with the text, which I tested up to 43,000 tokens. The dollars are API list prices as Claude Code reports them. I did not measure how much of a subscription limit this uses.
+As a worked example, the cost per task is the tokens of rules text / 1,000 x 0.55 cents (interval 0.42 to 0.79 cents, price list alone about 0.46 cents). Until 7 December my global rules file had about 5,400 tokens, so it cost about 3.0 cents per task (interval 2.3 to 4.3, price list alone 2.5), or about 3.00 dollars a week at 100 tasks. Since the reset on 9 December it is 4,076 characters, which I estimate as about 1,020 tokens (characters divided by four, not measured with a tokenizer), so it costs about 0.56 cents per task (interval 0.43 to 0.80, price list alone 0.47), or about 0.56 dollars a week at 100 tasks. This assumes tasks of about 7 to 9 requests like those I ran and a cost that grows in a straight line with the text, which I tested up to 43,000 tokens. The dollars are API list prices as Claude Code reports them. I did not measure how much of a subscription limit this uses.
 
 ## What my hooks add
 
@@ -57,7 +57,7 @@ SessionStart hooks wrote 5.38 million characters, more than all other hook event
 
 A SessionStart hook runs not only when a session starts but also when it is resumed, cleared with /clear or compacted. In my logs it ran about 2.1 times in each session that has one (2,236 runs with hook text in 1,047 sessions). I did not check which of those moments caused the extra runs. One run adds about 2,400 characters, or about 600 tokens, so per session the hook adds about 5,140 characters, or about 1,285 tokens. Only the first run comes before I type anything. If all of that were carried on every request like rules text, it would cost about 0.7 cents per task at my price of 0.55 cents per thousand tokens. That is my calculation, not a measurement. The blocking messages of my Stop hook average 553 characters (about 138 tokens) in 1,808 messages over 815 sessions.
 
-The Stop hook costs time as well as text: it ran 19,481 times at an average of 0.28 seconds, 1.5 hours in all.
+The Stop hook costs time as well as text: it ran 19,481 times at an average of 0.28 seconds, 1.5 hours in all. Case #009 dropped the stop hook as a recommendation after its test, and I did not check whether it still runs on my machine.
 
 ## Where each line should live
 
@@ -75,17 +75,19 @@ Ask the questions from the top and stop at the first yes.
 
 *Paste into CLAUDE.md or AGENTS.md.*
 
-Paste the rules into the file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. Rule 1 rests on my experiment. For rules 2 to 4 I measured no effect: the amounts of hook text and the Stop hook time come from my logs, the savings follow from the docs and from the price per token, and I did not test whether a line moved into a hook is obeyed more often.
+Paste the rules into the file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. Rule 1 rests on my experiment and rule 2 on a small test of a hook (see its Why). For rules 3 and 4 I measured no effect: the amounts of hook text and the Stop hook time come from my logs, and the savings follow from the docs and from the price per token.
 
 1. **Name the cost and the real mistake before a line goes into the rules file.** *Evidence: Tested.* Before you add a line to CLAUDE.md or AGENTS.md, write down how many tokens it adds (characters divided by four) and the one real mistake it prevents. If you cannot name a mistake that happened, do not add the line.
 
-   Why: In my experiment, 80 runs with 11,101 to 42,940 extra start tokens cost 0.05 to 0.23 dollars more per task, about 0.55 cents per thousand tokens (interval 0.42 to 0.79). One small experiment gives only an order of magnitude. At that rate a line of 200 characters, about 50 tokens, costs about 0.03 cents per task, and my global rules file of about 5,400 tokens costs about 3 cents on every task. 79 of 80 runs were solved, so the extra text bought nothing measurable. It was unrelated documentation, not rules, so this says nothing about whether real rules help. Separate research ([Chroma, context rot](https://www.trychroma.com/research/context-rot)) found that results fall as the input gets longer, on models up to mid 2025, so long text may cost quality as well as money. I did not measure that. [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) counts what my rules did.
+   Why: In my experiment, 80 runs with 11,101 to 42,940 extra start tokens cost 0.05 to 0.23 dollars more per task, about 0.55 cents per thousand tokens (interval 0.42 to 0.79). One small experiment gives only an order of magnitude. At that rate a line of 200 characters, about 50 tokens, costs about 0.03 cents per task, and my global rules file costs about 0.56 cents on every task (about 1,020 tokens estimated from 4,076 characters, not measured with a tokenizer). Until 7 December it was about 5,400 tokens and about 3 cents. 79 of 80 runs were solved, so the extra text bought nothing measurable. It was unrelated documentation, not rules, so this says nothing about whether real rules help. Separate research ([Chroma, context rot](https://www.trychroma.com/research/context-rot)) found that results fall as the input gets longer, on models up to mid 2025, so long text may cost quality as well as money. I did not measure that. [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) counts what my rules did.
 
    The cost is measured. What a line buys is not, so this rule is a habit of asking, not a result.
 
-2. **Turn a rule that must always hold and that a script can check into a hook.** *Evidence: Documented.* If a rule has to hold every time and a script can check it, such as running the tests before a commit, let a hook do it and delete the line from the rules file. In Claude Code, a PreToolUse hook on the Bash tool can run the tests before a commit and block it with exit code 2 when they fail.
+2. **Turn a rule that must always hold and that a script can check into a hook.** *Evidence: Tested.* If a rule has to hold every time and a script can check it, such as running the tests before a commit, let a hook do it and delete the line from the rules file. In Claude Code, a PreToolUse hook on the Bash tool can run the tests before a commit and block it with exit code 2 when they fail.
 
    Why: The docs call CLAUDE.md context, not enforced configuration, and describe a hook as deterministic. A hook that checks something and prints nothing adds no text to the conversation, so by the docs the deleted line cost tokens on every task and the hook costs none. A hook costs time instead: my Stop hook ran 19,481 times at an average of 0.28 seconds, 1.5 hours in total.
+
+   Effect measured: In a small test (Case #001, 15 headless runs on Sonnet, one task: wait 45 s for a background job), a hook that blocks sleeping in the foreground stopped all 5 attempts, and no foreground sleep ran. A plain line in CLAUDE.md worked just as well there, with 0 of 5 runs trying it against 5 of 5 with no rule, so the hook was a safety net for obedience, and the gain from moving a line into a hook is the tokens of the deleted line. In 1 of the 5 hook runs the hook itself crashed on the retries and the task failed, so a hook is code that can fail too.
 
 3. **Keep hook output short: silent when it passes, one sentence when it blocks.** *Evidence: Documented.* Let a hook print nothing on success. When it blocks, give one sentence that says what is wrong and what to do, because the agent reads that message and it adds to the context.
 
@@ -105,7 +107,7 @@ The four rules above are 1,167 characters as you download them, which is about 2
 
 1. **Read /context before your first prompt.** *Evidence: Documented.* Open a fresh session in your project and run /context before you type anything, to see what is already loaded.
 
-   Why: By the docs, the system prompt, memory files, tool names, skill descriptions and your rules files are in the context before your first prompt, and /context shows the real breakdown. The example table in the docs is marked illustrative, so your numbers will differ. Across my 2,017 sessions, my global rules file had a median of 21,605 characters, about 5,400 tokens, before any project file was added.
+   Why: By the docs, the system prompt, memory files, tool names, skill descriptions and your rules files are in the context before your first prompt, and /context shows the real breakdown. The example table in the docs is marked illustrative, so your numbers will differ. Across my 2,017 sessions up to 7 December, my global rules file had a median of 21,605 characters, about 5,400 tokens, before any project file was added.
 
 2. **Count what your own hooks put into your sessions.** *Evidence: Observed.* Look through your session logs once for the text your hooks added, split by hook event, and keep only the hooks whose text you can give a reason for.
 
@@ -129,7 +131,7 @@ These are five statements about rules and hooks that I read or heard, checked ag
 
 - The price comes from 80 runs: five bug fixes from my game project, each run four times at each of four start sizes, on Sonnet 5.5 in Claude Code. A run counts as solved when the hidden tests of the original fix pass.
 - The hook numbers come from my own session files up to 7 December: 3,683 main sessions, 1,908 with hook text.
-- The numbers in the rules show what the problem costs, not whether a rule fixed it. None of the four rules has a measured effect.
+- The numbers in the rules show what the problem costs, not whether a rule fixed it. Only rule 2 has a measured effect, from the small hook test described there.
 - One check is open: a second round of this experiment with my real rules file and my hooks switched on. At the cost of these runs, 20 runs would be about 5 to 6 dollars, plus the hook text, which I cannot compute. I have not run it.
 
 ### Measurements
@@ -150,7 +152,7 @@ In all 80 runs the cost Claude Code reported equals the sum of the logged tokens
 - The price list calculation assumes one cache write of the extra tokens at the one hour price and a read for each of the other requests. The one hour price fits because the runs wrote no five minute cache at all. Claude Code asks for the one hour cache by itself with a subscription, but with an API key the cache lasts 5 minutes by default. I did not recompute the price list for that case.
 - A script reads the session files and adds up the text that hooks attached to a session or that a blocking hook returned, split by hook event and by context or blocking message. Tokens are estimated as characters divided by four.
 - The Stop hook time comes from the same logs.
-- I give the size of my global rules file as a median of its size at session start, because the file changes as I edit it.
+- I give the size of my global rules file as a median of its size at session start, because the file changes as I edit it. The size after the reset of 9 December, 4,076 characters, I counted with `wc -c` on 2026-12-11.
 - A first batch of 38 runs was discarded and rerun in full, because something else had emptied a shared dependency folder of the game project, so the tests could not run and the results were not comparable. All 80 reported numbers come from the clean rerun.
 - One person, one machine, five tasks from one project, Windows 10.
 - Not checked: whether every run executed the tests itself before finishing, the price with a 5 minute cache, how much of a subscription limit the runs used, and whether long input lowers quality (the Chroma study is only a pointer).

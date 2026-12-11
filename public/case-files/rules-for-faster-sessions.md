@@ -1,12 +1,12 @@
-# 6 Rules + 3 Habits to speed up Sessions
+# 5 Rules + 3 Habits to speed up Sessions
 
 Jakob Christensen · 2026-11-29
 
 My setup: one person on Windows 10, with changes going straight onto the main branch without a review.
 
-Measured October and November 2026 in Claude Code.
+Measured 1 October to 30 November 2026 in Claude Code.
 
-**Short finding.** My agent sessions felt slow, so I measured where the time went. The agent was working 59 % of the time and waiting for me to answer the other 41 %. These 6 rules and 3 habits shorten both.
+**Short finding.** My agent sessions felt slow, so I measured where the time went. The agent was working 59 % of the time and waiting for me to answer the other 41 %. These 5 rules and 3 habits shorten both.
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/cold-case](https://jakobchristensen.com/skills/cold-case/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/)
 
@@ -28,15 +28,17 @@ The checks are the biggest block of agent time that I could name, but not most o
 
 Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session, and Claude Code reads AGENTS.md only when there is no CLAUDE.md. Paste the rules into the file your agent reads, or download them.
 
-Anthropic's best practices page says a line in this file is a request the agent usually follows, and that a rule without exceptions belongs in a hook instead. The same page says to delete a hook that only enforces a preference. All six rules below depend on judgment (which tests cover a change, which command counts as long, which step is routine), so I wrote them as plain lines. Rules 2, 4 and 5 end with a related Claude Code setting, but the setting does not replace the rule.
+Anthropic's best practices page says a line in this file is a request the agent usually follows, and that a rule without exceptions belongs in a hook instead. The same page says to delete a hook that only enforces a preference. All five rules below depend on judgment (which tests cover a change, which command counts as long, which step is routine), so I wrote them as plain lines. Rules 2, 4 and 5 end with a related Claude Code setting, but the setting does not replace the rule.
 
 1. **Test only what changed.** *Evidence: Observed.* Before a commit, run the smallest relevant check for the changed files (for example `vitest related --run <files>`). Run the full check before you merge or open a pull request, and again when related tests cannot be identified.
 
    Why: The commit waits until the tests are done, so a shorter test run means a shorter wait.
 
-2. **Long commands go to the background.** *Evidence: Documented.* Run any command that may take more than about two minutes in the background. While it runs, keep doing independent work, and end your reply only when nothing else is left to do. When the notification arrives, check the result before you report the work as done. Never wait in a loop. In Claude Code, a foreground command that reaches its timeout moves to the background by itself, and the environment variable `BASH_DEFAULT_TIMEOUT_MS` sets that timeout (default two minutes).
+2. **Long commands go to the background.** *Evidence: Tested.* Run any command that may take more than about two minutes in the background. While it runs, keep doing independent work. End your reply only when nothing else is left to do, or when the command will wake you as soon as it ends. When the notification arrives, check the result before you report the work as done. Never wait in a loop. In Claude Code, a foreground command that reaches its timeout moves to the background by itself, and the environment variable `BASH_DEFAULT_TIMEOUT_MS` sets that timeout (default two minutes).
 
    Why: While the agent waits for a foreground command, it cannot move on. Claude Code moves the command to the background only when the timeout hits (two minutes by default), so the rule saves those first two minutes and lets the agent choose what to do meanwhile. To follow a running command without polling, the agent can use the Monitor tool, which runs it in the background and sends each line of its output back.
+
+   Effect measured: in a test with 15 headless runs (Sonnet, one task: wait 45 s for a background job), 5 of 5 runs without a rule waited with a sleep in the foreground. With a line against it in CLAUDE.md, 0 of 5 did. With a hook that blocks it, all 5 tried and were blocked, then waited in the background. The task was solved in 5 of 5 runs without a rule, 5 of 5 with the line and 4 of 5 with the hook, because in one run the hook itself crashed on the retries (a hook that crashes counts as a block). So here the plain line was enough and the hook was a safety net. It is a small test: one task, one model, 5 runs per arm.
 
 3. **No go-ahead questions for routine steps.** *Evidence: My preference.* Do not ask for a go-ahead on routine steps (a commit of your own work where committing is allowed, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.
 
@@ -51,10 +53,6 @@ Anthropic's best practices page says a line in this file is a request the agent 
    Why: The two checks, the lockfile and the Node version, guard against using packages that do not fit the project. Because a link shares one folder, what npm does inside the worktree can reach the main checkout. I tested this on 2026-12-09 in a tiny throwaway project (Windows 10, npm 11): `npm install` replaced the link with the worktree's own folder and left the main checkout alone, but `npm ci` emptied the main checkout's `node_modules` before it installed into the worktree. After I had removed the link with `rmdir`, `npm ci` left the main checkout alone.
 
    Effect measured: linking took 0.02 s, a copy 4.4 s and `npm ci` 8.6 s for the same worktree (median of five runs, see How the numbers were measured).
-
-6. **Split parallel work by file.** *Evidence: My preference.* When several sessions work in one repository, stay inside the files your task names, so two branches never touch the same file.
-
-   Why: Two branches that change the same file can end in a merge conflict, which someone has to resolve before the work lands.
 
 ## Habits for you
 
@@ -96,7 +94,7 @@ It prints the number of sessions, the median and the 90th percentile of both tim
 
 ## What these rules cost
 
-Every line in a rule file is read on every request, and Anthropic's best practices page says the file works best short. The six rules above are 2,151 characters in the downloaded file, which is about 540 tokens (characters divided by 4).
+Every line in a rule file is read on every request, and Anthropic's best practices page says the file works best short. The five rules above are 2,070 characters in the downloaded file, which is about 518 tokens (characters divided by 4).
 Rules of your own may overlap or disagree with these. Before you paste anything, give your agent this, followed by the downloaded rules:
 
 ```
@@ -118,14 +116,14 @@ Tested on 2026-12-06 in a small throwaway project with Claude Code 2.1.268: it f
 
 ### What these rules cost (the comparison prompt)
 
-Tested on 2026-12-06 in a throwaway project whose file said "run the full test suite before every commit", "always ask me before you commit anything" and "run commands that take more than a few minutes in the background". The agent marked rules 1 and 3 of this page as contradicting the file, rule 2 as already there, rules 4 to 6 as missing, and changed no file.
+Tested on 2026-12-06 in a throwaway project whose file said "run the full test suite before every commit", "always ask me before you commit anything" and "run commands that take more than a few minutes in the background". The agent marked rules 1 and 3 of this page as contradicting the file, rule 2 as already there, rules 4 and 5 as missing (the page then had a sixth rule, which I have since cut), and changed no file.
 
 ## How the numbers were measured
 
 ### Summary
 
-- Across 2,018 of my Claude Code sessions in October and November 2026, the agent worked 59 % of the session time (487 h of 823 h) and I took the rest to reply.
-- Only rule 5 has a measured effect. The other numbers show where the time goes, not whether a rule fixed it.
+- Across 2,018 of my Claude Code sessions from 1 October to 30 November 2026, the agent worked 59 % of the session time (487 h of 823 h) and I took the rest to reply.
+- Rules 2 and 5 were tested, rule 5 for time saved and rule 2 for whether the agent waits in the foreground. The other numbers show where the time goes, not whether a rule fixed it.
 
 ### Measurements
 
@@ -148,7 +146,7 @@ Tested on 2026-12-06 in a throwaway project whose file said "run the full test s
 
 The rows follow the order of the `--cmd` values above. Another order gives other counts, mostly for lint and vitest.
 
-All numbers come from my local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects) for October and November 2026, measured again on 2026-12-09 with the command from Run it on your own logs. The command table has a few more calls of lint, worktree and `npm ci` than the first version of this page (971, 571 and 465), and I do not know why, so the table shows the values of this run. Pauses over 30 minutes are left out of both time rows, otherwise nights would count as waiting. Median means the middle value (half of the values are lower), 90th percentile means nine in ten are lower.
+All numbers come from my local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects) from 1 October to 30 November 2026, measured again on 2026-12-09 with the command from Run it on your own logs. The command table has a few more calls of lint, worktree and `npm ci` than the first version of this page (971, 571 and 465), and I do not know why, so the table shows the values of this run. Pauses over 30 minutes are left out of both time rows, otherwise nights would count as waiting. Median means the middle value (half of the values are lower), 90th percentile means nine in ten are lower.
 
 The worktree test, run on 2026-12-06 in one npm project (540 MB of packages, 20,370 files) on Windows 10 with Node 24, five fresh worktrees per variant, time for the node_modules step only:
 
@@ -166,7 +164,7 @@ The worktree test, run on 2026-12-06 in one npm project (540 MB of packages, 20,
 - The two rows have different counts (9,227 and 7,437) because the last turn of a session has an agent time but no reply time, and because each row leaves out its own values over 30 minutes. An agent time over 30 minutes does not always come with a reply time over 30 minutes.
 - Times come from the timestamps of the transcript entries. A command's time includes any wait for a permission prompt, so it can be longer than the command itself.
 - Agent time per back-and-forth includes my approvals of permission prompts and any time the agent waited for a background job. Reply time includes everything I did between back-and-forths, not only reading.
-- I did not measure how much any rule saves, because that would need the same work done twice, with and without the rule. The rules above come from experience, and rule 6 has no measurement behind it at all, not even of the problem it addresses.
+- Apart from rule 5 (time of link, copy and `npm ci`) and rule 2 (whether the agent waits in the foreground, not how much time that saves), I did not measure how much any rule saves, because that would need the same work done twice, with and without the rule. The other rules come from experience.
 - Only my work was measured: one person, one machine, two main projects and a website.
 - The worktree test ran in one project on one machine. Vitest ran through the link and finished, but I did not time a full check. The test of `npm install` and `npm ci` through a link used one tiny project with one package, not the 540 MB project. A link shares one folder, so a tool that writes a cache into node_modules writes it for every worktree, and I did not test that. The setting worktree.symlinkDirectories was not run: I made the link by hand. That the two should do the same thing comes from the documentation, not from a test.
 
@@ -175,7 +173,7 @@ The worktree test, run on 2026-12-06 in one npm project (540 MB of packages, 20,
 
 ### Changes to this page
 
-Added a check-your-own-setup prompt, the cost of the rules with a prompt to compare them with your own file, and the script for your own logs. On 2026-12-06 rule 5 changed from copying to linking `node_modules`, after a test of link, copy and `npm ci`. On 2026-12-09 I fixed the script, which had left out the last agent turn of every session (see Method and limitations). The command table was measured again, the command line is now published in full, rules 2, 4 and 5 got a sentence on what Claude Code does itself, and rule 5 now warns about `npm ci` through a link.
+Added a check-your-own-setup prompt, the cost of the rules with a prompt to compare them with your own file, and the script for your own logs. On 2026-12-06 rule 5 changed from copying to linking `node_modules`, after a test of link, copy and `npm ci`. On 2026-12-09 I fixed the script, which had left out the last agent turn of every session (see Method and limitations). The command table was measured again, the command line is now published in full, rules 2, 4 and 5 got a sentence on what Claude Code does itself, and rule 5 now warns about `npm ci` through a link. On 2026-12-11 rule 2 got a test of the sleep hook and changed from Documented to Tested, and I cut rule 6 (split parallel work by file), because I had no measurement for it.
 
 ## Sources
 

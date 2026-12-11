@@ -175,7 +175,7 @@ Five things to get right when your agent sets it up:
 
 - The hook runs after every answer, not only at the end of a session. So let it check only when the last message ends with your closing word, for example "Done." as its own paragraph (the hook gets the message as `last_assistant_message`). Otherwise every question to you gets blocked too.
 - Let it pass when `stop_hook_active` is true. Claude Code sets this field when the agent is already continuing because of an earlier block. Otherwise the hook can loop.
-- Each block sends the agent into another round of work, which costs at least one more model call. A `SessionEnd` hook cannot block at all.
+- Each block sends the agent into another round of work, which costs at least one more model call. A `SessionEnd` hook cannot block at all. A hook that crashes counts as a block too: in a test of a hook that blocks sleeps (15 runs, Sonnet), the hook crashed on the retries in 1 of 5 runs and the agent never finished the task.
 - Claude Code ends the loop itself: after a hook has sent the agent back 8 times in a row, it ends the turn anyway. The count starts again each time the agent calls a tool. The environment variable `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` raises the limit.
 - The hook also receives `background_tasks`, the jobs still running in the background, and `session_crons`, the wake-ups scheduled in this session. If either list has an entry, the session is waiting, not done, so a hook that looks for open work can read them instead of guessing.
 

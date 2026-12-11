@@ -1,6 +1,6 @@
 # Case Files
 
-Jakob Christensen · 2026-12-09 · Online: https://jakobchristensen.com/case-files/
+Jakob Christensen · 2026-12-11 · Online: https://jakobchristensen.com/case-files/
 
 My setup: one person on Windows 10, working alone, with no review by anyone else before work is merged.
 
@@ -43,7 +43,7 @@ Rule for your agent: When your human gives you the same correction a second time
 
 ### Parallel sessions overwrite each other
 
-Two sessions working in the same folder can overwrite each other's changes.
+Two sessions working in the same folder could overwrite each other's changes. In my test of 12 pairs of sessions nothing was lost, with or without the rule, but the tasks were short.
 
 - Case: [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/) - The Empty Wallet
 - Skill: [/lanes](https://jakobchristensen.com/skills/lanes/) - Keeps agent sessions from overwriting each other's work in one repo
@@ -72,14 +72,14 @@ If none of the problems above fits, these five help in most setups.
 ## The cases
 
 - [Case #001: The Empty Wallet](https://jakobchristensen.com/case-files/a-study-in-tokens/): 4 Rules + 5 Habits to reduce Agent Usage
-- [Case #002: The Stopwatch](https://jakobchristensen.com/case-files/rules-for-faster-sessions/): 6 Rules + 3 Habits to speed up Sessions
+- [Case #002: The Stopwatch](https://jakobchristensen.com/case-files/rules-for-faster-sessions/): 5 Rules + 3 Habits to speed up Sessions
 - [Case #003: The Unsigned Letter](https://jakobchristensen.com/case-files/finish-sessions-cleanly/): 6 Rules + 3 Habits to finish Sessions cleanly
 - [Case #004: The Overturned Chairs](https://jakobchristensen.com/case-files/keep-many-sessions-stable/): 7 Rules to keep parallel Sessions stable
 - [Case #005: The Overflowing Notebook](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/): 2 Rules to hand off to a fresh chat before the context gets long
 - [Case #006: The Two Business Cards](https://jakobchristensen.com/case-files/choose-the-smaller-model-first/): 2 Rules + 2 Habits to choose between the bigger and the smaller model
 - [Case #007: The Itemised Receipt](https://jakobchristensen.com/case-files/price-every-line-of-your-rules/): 4 Rules + 2 Habits to price every line of your rules and hooks
 - [Case #008: The Three Hats](https://jakobchristensen.com/case-files/run-claude-code-and-codex-side-by-side/): 3 Rules + 4 Habits to run three coding agents with one in charge
-- [Case #009: The Half-Eaten Dinner](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/): 4 Rules + 2 Habits to keep an agent from stopping too early
+- [Case #009: The Half-Eaten Dinner](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/): 4 Rules + 1 Habit to keep an agent from stopping too early
 - [Case #010: The Broken Record](https://jakobchristensen.com/case-files/write-corrections-down-once/): 7 Rules + 5 Habits to stop repeating corrections and keep your rules file short
 
 ## Rules that come back
@@ -120,50 +120,54 @@ Before each case I held a belief about how coding agents behave. Here it stands 
 
 | Case | Belief | Test | Result |
 | --- | --- | --- | --- |
-| [Case #001: The Empty Wallet](https://jakobchristensen.com/case-files/a-study-in-tokens/) | My rules for the agent lower my usage. | I compared the weeks before and after I added them, and ran a controlled test of the rules. | Only the rule on running long commands in the background moved the way it should, and only with my throwaway test folders left out. The controlled test found no difference in cost or in solved tasks. |
+| [Case #001: The Empty Wallet](https://jakobchristensen.com/case-files/a-study-in-tokens/) | My rules for the agent lower my usage. | I compared the weeks before and after I added them, ran a controlled test of the rules, and later tested single rules and habits in short runs. | Only the rule on running long commands in the background moved the way it should, and only with my throwaway test folders left out. The controlled test found no difference in cost or in solved tasks. The short tests agreed in part: two sessions in one folder lost nothing with or without the worktree rule (12 pairs), and three small tasks cost less in one session than in three fresh ones (0.145 against 0.204 dollars per run). After a break of 73 minutes the first request cost 0.62 to 0.63 dollars in the old session and 0.045 dollars in a fresh one with a handoff, and compacting after the cache had expired cost 0.21 dollars against 0.07 when warm. |
 | [Case #002: The Stopwatch](https://jakobchristensen.com/case-files/rules-for-faster-sessions/) | My agent sessions feel slow. | I measured where the time of my sessions went in October and November. | The agent was working 59 % of the time and waiting for my answer the other 41 %. |
 | [Case #003: The Unsigned Letter](https://jakobchristensen.com/case-files/finish-sessions-cleanly/) | When an agent says "done", its work is merged. | I counted the branches in my repositories that were not merged into main, and ran a controlled test with and without the rules. | 68 branches were not merged. In the test the agent committed and merged in 23 of 23 runs with the rules and in 1 of 24 without them. |
 | [Case #004: The Overturned Chairs](https://jakobchristensen.com/case-files/keep-many-sessions-stable/) | Running many sessions side by side crashes my Claude app. | I counted the Windows low-memory warnings before and after I cleaned up leftover programs, and compared the crashes with the warnings. | About 24 warnings a day before the cleanup and about 2 a day after it. 19 of 20 crash or hang events lay within 30 minutes of a warning, which is a match in time and no proof of cause. |
-| [Case #005: The Overflowing Notebook](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/) | The agent gets worse as the context grows. | I sorted my own messages by the context size at that moment and counted corrections. | In real sessions the share of my messages that corrected the agent rose from 14.0 % below 110k tokens of context to 18.3 % above 150k tokens, then stayed flat. |
+| [Case #005: The Overflowing Notebook](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/) | The agent gets worse as the context grows. | I sorted my own messages by the context size at that moment and counted corrections, then ran a controlled test of the same four tasks at a fresh and at a full context. | In real sessions the share of my messages that corrected the agent rose from 14.0 % below 110k tokens of context to 18.3 % above 150k tokens, then stayed flat. In the controlled test a context of 148k tokens solved as many tasks as a fresh start (22 of 24 against 19 of 24), but each task call cost 0.74 dollars more (1.14 against 0.40 dollars). |
 | [Case #006: The Two Business Cards](https://jakobchristensen.com/case-files/choose-the-smaller-model-first/) | The bigger model saves tokens because it needs fewer attempts. | I ran 22 real coding jobs on four setups, 240 runs first and 80 more on larger jobs. | Opus wrote more output per run than Sonnet (median 11,316 against 8,222 tokens) and sent more requests (median 17 against 11). |
 | [Case #007: The Itemised Receipt](https://jakobchristensen.com/case-files/price-every-line-of-your-rules/) | Rules that the cache holds cost nothing. | I read the price list and ran five bug fixes at four start sizes, from no extra text to about 43,000 extra tokens. | They cost something. A cache read costs a twentieth of the input price on Sonnet 5.5, and each thousand extra tokens cost about 0.55 cents per task. |
-| [Case #008: The Three Hats](https://jakobchristensen.com/case-files/run-claude-code-and-codex-side-by-side/) | Claude Code does not read AGENTS.md. | I read the documentation of the agents on 9 December 2026. | Wrong, with a condition. From version 2.1.277 Claude Code reads AGENTS.md, but only when there is no CLAUDE.md. |
+| [Case #008: The Three Hats](https://jakobchristensen.com/case-files/run-claude-code-and-codex-side-by-side/) | Claude Code does not read AGENTS.md. | I read the documentation of the agents on 9 December 2026 and ran a marker-word test of 6 runs on Haiku. | Wrong, with a condition. From version 2.1.277 Claude Code reads AGENTS.md, but only when there is no CLAUDE.md. The test agreed: with both files Claude Code gave only the CLAUDE.md word (2 of 2 runs), with only AGENTS.md the AGENTS.md word (2 of 2). |
 | [Case #009: The Half-Eaten Dinner](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/) | A hook that blocks the end of a turn fixes early stopping. | I read the log of my stop hook for a week and ran a controlled test of 10 runs. | The hook blocked a stop 331 times. In only 43 of the 175 cases where the agent kept working were the open items gone at its next stop. In the test every run solved every part, so it could not show an effect. |
 | [Case #010: The Broken Record](https://jakobchristensen.com/case-files/write-corrections-down-once/) | A rule in the rules file is enough to stop a repeated correction. | I ran a controlled test of 80 runs with a link rule, a link check, both, and neither. | The rule helps with the first reply but is not enough. In the last reply 9 of 20 runs were fully linked with the rule alone, 12 with the check alone and 15 with both. |
 
 ## Where the skills run
 
-What each skill page says about the agent and the system. Anything the page does not say is shown as not tested.
+Which agents and systems each skill has been used with. Anything I have not tried is shown as not tested.
 
 | Skill | Claude Code CLI | Claude Code Desktop | Codex | Windows | macOS | Linux |
 |---|---|---|---|---|---|---|
-| [/mission-brief](https://jakobchristensen.com/skills/mission-brief/) | marked yes | not tested | marked yes | my system | not tested | not tested |
-| [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/) | marked yes | not tested | marked yes | my system | not tested | not tested |
-| [/lanes](https://jakobchristensen.com/skills/lanes/) | marked yes | not tested | marked yes | needs Windows | no | no |
-| [/fresh](https://jakobchristensen.com/skills/fresh/) | marked yes | not tested | marked yes | my system | not tested | not tested |
-| [/now-and-then](https://jakobchristensen.com/skills/now-and-then/) | marked yes | not tested | marked yes | my system | not tested | not tested |
-| [/touch-grass](https://jakobchristensen.com/skills/touch-grass/) | marked yes | not tested | marked yes | my system | not tested | not tested |
-| [/cold-case](https://jakobchristensen.com/skills/cold-case/) | not tested | marked yes | not tested | my system | not tested | not tested |
-| [/chop-shop](https://jakobchristensen.com/skills/chop-shop/) | marked yes | not tested | marked yes | my system | not tested | not tested |
-| [/sprite-shop](https://jakobchristensen.com/skills/sprite-shop/) | marked yes | not tested | marked yes | my system | not tested | not tested |
-| [/kiln](https://jakobchristensen.com/skills/kiln/) | marked yes | not tested | marked yes | my system | not tested | not tested |
-| [/workaround](https://jakobchristensen.com/skills/workaround/) | marked yes | not tested | marked yes | my system | not tested | not tested |
-| [/reroll](https://jakobchristensen.com/skills/reroll/) | marked yes | not tested | marked yes | my system | not tested | not tested |
-| [/cleanup-crew](https://jakobchristensen.com/skills/cleanup-crew/) | not tested | marked yes | not tested | my system | not tested | not tested |
-| [/strays](https://jakobchristensen.com/skills/strays/) | marked yes | not tested | marked yes | my system | not tested | not tested |
-| [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/) | not tested | marked yes | not tested | my system | not tested | not tested |
-| [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/) | marked yes | not tested | marked yes | my system | not tested | not tested |
-| [/stamped](https://jakobchristensen.com/skills/stamped/) | not tested | marked yes | not tested | my system | not tested | not tested |
-| [/attic](https://jakobchristensen.com/skills/attic/) | not tested | marked yes | not tested | my system | not tested | not tested |
-| [/morning-paper](https://jakobchristensen.com/skills/morning-paper/) | not tested | marked yes | not tested | needs Windows | no | no |
-| [/lost-and-found](https://jakobchristensen.com/skills/lost-and-found/) | marked yes | not tested | not tested | my system | not tested | not tested |
-| [/fingerprints](https://jakobchristensen.com/skills/fingerprints/) | marked yes | not tested | marked yes | my system | not tested | not tested |
-| [/nothing-lost](https://jakobchristensen.com/skills/nothing-lost/) | marked yes | not tested | marked yes | my system | not tested | not tested |
-| [/lie-detector](https://jakobchristensen.com/skills/lie-detector/) | marked yes | not tested | marked yes | my system | not tested | not tested |
-| [/blindfold](https://jakobchristensen.com/skills/blindfold/) | marked yes | not tested | marked yes | my system | not tested | not tested |
-| [/measure-ui](https://jakobchristensen.com/skills/measure-ui/) | marked yes | not tested | marked yes | my system | not tested | not tested |
-| [/media-review](https://jakobchristensen.com/skills/media-review/) | marked yes | not tested | marked yes | my system | not tested | not tested |
-| [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) | not tested | marked yes | not tested | my system | not tested | not tested |
+| [/mission-brief](https://jakobchristensen.com/skills/mission-brief/) | yes | yes | yes | my system | not tested | not tested |
+| [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/) | yes | yes | yes | my system | not tested | not tested |
+| [/lanes](https://jakobchristensen.com/skills/lanes/) | yes | yes | commit failed | needs Windows | no | no |
+| [/fresh](https://jakobchristensen.com/skills/fresh/) | yes | yes | yes | my system | not tested | not tested |
+| [/now-and-then](https://jakobchristensen.com/skills/now-and-then/) | yes | yes | yes | my system | not tested | not tested |
+| [/touch-grass](https://jakobchristensen.com/skills/touch-grass/) | yes | yes | yes | my system | not tested | not tested |
+| [/cold-case](https://jakobchristensen.com/skills/cold-case/) | not tested | yes | not tested | my system | not tested | not tested |
+| [/chop-shop](https://jakobchristensen.com/skills/chop-shop/) | yes | yes | yes | my system | not tested | not tested |
+| [/sprite-shop](https://jakobchristensen.com/skills/sprite-shop/) | yes | yes | yes | my system | not tested | not tested |
+| [/kiln](https://jakobchristensen.com/skills/kiln/) | yes | yes | yes | my system | not tested | not tested |
+| [/workaround](https://jakobchristensen.com/skills/workaround/) | yes | yes | yes | my system | not tested | not tested |
+| [/reroll](https://jakobchristensen.com/skills/reroll/) | yes | yes | yes | my system | not tested | not tested |
+| [/cleanup-crew](https://jakobchristensen.com/skills/cleanup-crew/) | not tested | yes | not tested | my system | not tested | not tested |
+| [/strays](https://jakobchristensen.com/skills/strays/) | yes | yes | yes | my system | not tested | not tested |
+| [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/) | not tested | yes | not tested | my system | not tested | not tested |
+| [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/) | yes | yes | yes | my system | not tested | not tested |
+| [/stamped](https://jakobchristensen.com/skills/stamped/) | not tested | yes | not tested | my system | not tested | not tested |
+| [/attic](https://jakobchristensen.com/skills/attic/) | not tested | yes | not tested | my system | not tested | not tested |
+| [/morning-paper](https://jakobchristensen.com/skills/morning-paper/) | not tested | yes | not tested | needs Windows | no | no |
+| [/lost-and-found](https://jakobchristensen.com/skills/lost-and-found/) | yes | yes | not tested | my system | not tested | not tested |
+| [/fingerprints](https://jakobchristensen.com/skills/fingerprints/) | yes | yes | yes | my system | not tested | not tested |
+| [/nothing-lost](https://jakobchristensen.com/skills/nothing-lost/) | yes | yes | yes | my system | not tested | not tested |
+| [/lie-detector](https://jakobchristensen.com/skills/lie-detector/) | yes | yes | yes | my system | not tested | not tested |
+| [/blindfold](https://jakobchristensen.com/skills/blindfold/) | yes | yes | yes | my system | not tested | not tested |
+| [/measure-ui](https://jakobchristensen.com/skills/measure-ui/) | yes | yes | yes | my system | not tested | not tested |
+| [/media-review](https://jakobchristensen.com/skills/media-review/) | yes | yes | yes | my system | not tested | not tested |
+| [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) | not tested | yes | not tested | my system | not tested | not tested |
+| [/sweep](https://jakobchristensen.com/skills/sweep/) | yes | yes | yes | needs Windows | no | no |
+| [/unrobot](https://jakobchristensen.com/skills/unrobot/) | yes | yes | yes | my system | not tested | not tested |
+
+I tested every skill in Claude Code Desktop on Windows 10, which is the only system I have tried. The CLI and Codex columns show yes where the Skills page tags the skill for those agents. A skill tagged for Claude Code Desktop only is shown as not tested in the CLI and in Codex. For /lanes I ran it in Codex: it created the worktree and the branch, but the sandbox blocked the commit, so the integration script was not run.
 
 ## New since
 

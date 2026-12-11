@@ -1,4 +1,4 @@
-# 4 Rules + 2 Habits against stopping early
+# 4 Rules + 1 Habit against stopping early
 
 Jakob Christensen · 2026-12-11
 
@@ -6,11 +6,11 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured 31 October to 7 December 2026 in Claude Code, plus a stop-hook test on 11 December (10 runs, 1.37 dollars).
 
-**Short finding.** My agents kept ending a job with work still left, and I kept typing a one-word message to get them going again. I counted how often that happened and what the agent had said just before. These 4 rules for your agents and 2 habits for you are what I would set up first. A first controlled test of a stop hook could not show an effect, because Sonnet solved every part in all 10 runs, with the hook and without it, so I do not recommend the hook.
+**Short finding.** My agents kept ending a job with work still left, and I kept typing a one-word message to get them going again. I counted how often that happened and what the agent had said just before. These 4 rules for your agents and 1 habit for you are what I would set up first. A first controlled test of a stop hook could not show an effect, because Sonnet solved every part in all 10 runs, with the hook and without it, so I do not recommend the hook.
 
 **Relevant skills:** [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/strays](https://jakobchristensen.com/skills/strays/)
 
-An agent that stops too early costs me more than a slow one, because I find out only when I look at the screen again. In about five weeks I had to wake an agent 135 times after it had really ended its turn: 84 times with a bare one-word "continue", 36 times with a short order like "done, continue" and 15 times with a longer message asking why it had stopped. Before I typed, the agent had sat finished for a median of 4.7 minutes.
+An agent that stops too early costs me more than a slow one, because I find out only when I look at the screen again. In about five weeks I had to wake an agent 135 times after it had really ended its turn: 84 times with a bare one-word "continue" (the script finds 2 more, see Measurements), 36 times with a short order like "done, continue" and 15 times with a longer message asking why it had stopped. Before I typed, the agent had sat finished for a median of 4.7 minutes.
 
 Rule of thumb: **An agent stops only when the job is done or the next decision is mine.** Everything else is a reason to keep working. The most common wrong stop is waiting for a result.
 
@@ -32,23 +32,15 @@ Counted by hand from what the agent had written just before my message. Of the 1
 
 Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session. Paste the rules into the file your agent reads.
 
-1. **Wait only for what will wake you, and check everything else yourself.** *Evidence: Observed.* You may end your turn to wait for something that reports back and wakes you, such as a background command, a timer or a helper agent. If nothing will report back, for example a run in another window or a file that nobody announces, check it yourself with short checks until the result is there. Report only after you have read the result.
+1. **Wait only for what will wake you, and check everything else yourself.** *Evidence: Observed.* You may end your turn to wait for something that reports back and wakes you, such as a background command, a timer or a helper agent. If nothing will report back, for example a run in another window or a file that nobody announces, check it yourself with one check per tool call and never in a sleep loop, or start the wait with `run_in_background` or follow it with the Monitor tool so that it reports back. Report only after you have read the result.
 
    Why: Of the 104 unplanned stops, 43 happened while the agent waited for a result, mostly a merge of finished work into the main branch. Nothing woke the agent, so the job sat idle for a median of 10 minutes before I noticed, and in 8 of the 43 cases for over 30 minutes. My stop hook, which runs each time the agent ends its turn, also logged 301 stops with open items in one week, and in 163 of them (54 %) a background run was still going. Such a run wakes the agent when it ends, so those 163 are not proof of early stops.
 
-   In Claude Code, a hook can enforce this: the input of a stop hook lists the background tasks and scheduled wake-ups of the session (the fields `background_tasks` and `session_crons`), so the hook can tell a session that waits for a wake-up from one that is simply finished.
-
-   The controlled test could not show whether this hook works, because every run solved every part even without one (see Does the stop hook help in a controlled test?).
-
-   Checked against the Claude Code documentation on 2026-12-11: it names these fields and the limit of 8 blocks in a row, but it does not say in so many words that a finished background command wakes the agent. That part rests on what I saw in my own sessions.
+   Checked against the Claude Code documentation on 2026-12-11: it does not say in so many words that a finished background command wakes the agent. That part rests on what I saw in my own sessions.
 
 2. **At the start of a job with several parts, write the parts into a checklist file and tick them off.** *Evidence: Observed.* Finish only when every part is ticked, and read the list once more before you say you are done.
 
    Why: Of the 301 stops with open items that my hook logged in one week, 203 had a checklist with unticked items, and in 53 the agent's own plan had unfinished steps. A list in a file survives a long conversation and a plain intention does not, but it helps only while it belongs to the job at hand. One list copied from another session inflates the 203 (see How the numbers were measured).
-
-   In Claude Code, a hook can enforce this: a stop hook can block the end of a turn and give the reason "unticked items are left", which makes the agent continue.
-
-   The controlled test could not show whether this hook works, because every run solved every part even without one (see Does the stop hook help in a controlled test?).
 
 3. **Do the routine next step instead of offering it.** *Evidence: Observed.* Ask only when the step is a matter of my taste, cannot be undone, or is not your work.
 
@@ -67,10 +59,6 @@ Every line in a rules file is read on every request. The four rules above, as do
 1. **Mark the stops you want.** *Evidence: Observed.* Where you want a human gate, write the rule so that the agent says in plain words that it is waiting for you, for example "say continue".
 
    Why: 20 of my 135 wake-ups were planned stops. Without a marker I could not tell a planned gate from a stop that cost me time, so I had to read each one.
-
-2. **Count your own wake-up messages once a week.** *Evidence: My preference.* Count only the ones you typed after the agent had really stopped, so you can see whether a new rule helps. The script [count-wakeups.mjs](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/count-wakeups.mjs) does this for Claude Code session files: run `node count-wakeups.mjs` and it prints the count per week.
-
-   Why: The count follows how much parallel work I had to merge into the main branch in each period, so it moves for reasons other than my rules and I cannot say the new rules lowered it.
 
 ## Does the stop hook help in a controlled test?
 
@@ -106,8 +94,8 @@ The hook log points the same way. From 1 to 7 December my hook blocked a stop 33
 
 | What | Value | Where it comes from |
 | --- | --- | --- |
-| Stops in the hook log | 301 in 169 sessions, 1 to 7 December | the hook's log file |
-| Messages I typed | 11,100, 31 October to 7 December | the session files |
+| Stops in the hook log | 301 in 169 sessions, 1 to 7 December (the log has since grown to 308, the page keeps the first count) | the hook's log file |
+| Messages I typed | 11,100, 31 October to 7 December | the session files, counted every message without system blocks and helper sessions, as `count-wakeups.mjs` does. [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) counts 9,979 for the same days from a local copy plus messages recovered from the session logs. I did not reconcile the two counts, so use neither as an exact figure |
 | One-word "continue" after the agent had ended its turn | 126 | the session files |
 | Of those, sent within 2 seconds of the end, so probably typed while it worked | 18 | the time stamps in the session files |
 | Of those, sent after an app restart or into a session that had been silent for a week, and not after a stop | 22 | the session files |

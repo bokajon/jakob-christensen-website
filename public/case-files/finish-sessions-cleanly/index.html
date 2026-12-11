@@ -748,7 +748,7 @@ body > .view-toggle { display: none !important; }
       <ul class="open">
         <li>The hook runs after every answer, not only at the end of a session. So let it check only when the last message ends with your closing word, for example "Done." as its own paragraph (the hook gets the message as <code>last_assistant_message</code>). Otherwise every question to you gets blocked too.</li>
         <li>Let it pass when <code>stop_hook_active</code> is true. Claude Code sets this field when the agent is already continuing because of an earlier block. Otherwise the hook can loop.</li>
-        <li>Each block sends the agent into another round of work, which costs at least one more model call. A <code>SessionEnd</code> hook cannot block at all.</li>
+        <li>Each block sends the agent into another round of work, which costs at least one more model call. A <code>SessionEnd</code> hook cannot block at all. A hook that crashes counts as a block too: in a test of a hook that blocks sleeps (15 runs, Sonnet), the hook crashed on the retries in 1 of 5 runs and the agent never finished the task.</li>
         <li>Claude Code ends the loop itself: after a hook has sent the agent back 8 times in a row, it ends the turn anyway. The count starts again each time the agent calls a tool. The environment variable <code>CLAUDE_CODE_STOP_HOOK_BLOCK_CAP</code> raises the limit.</li>
         <li>The hook also receives <code>background_tasks</code>, the jobs still running in the background, and <code>session_crons</code>, the wake-ups scheduled in this session. If either list has an entry, the session is waiting, not done, so a hook that looks for open work can read them instead of guessing.</li>
       </ul>
@@ -904,7 +904,7 @@ body > .view-toggle { display: none !important; }
             <li>
               <a class="skill-head case-link" href="/case-files/rules-for-faster-sessions/">
                 <h4><span class="case-no">Case #002</span> The Stopwatch</h4>
-                <span class="skill-sum">6 Rules + 3 Habits to <b>speed up</b> Agent Sessions</span>
+                <span class="skill-sum">5 Rules + 3 Habits to <b>speed up</b> Agent Sessions</span>
               </a>
             </li>
             <li>
@@ -946,7 +946,7 @@ body > .view-toggle { display: none !important; }
             <li>
               <a class="skill-head case-link" href="/case-files/keep-an-agent-from-stopping-too-early/" data-skills="am-i-done fresh strays">
                 <h4><span class="case-no">Case #009</span> The Half-Eaten Dinner</h4>
-                <span class="skill-sum">4 Rules + 2 Habits to keep an agent from <b>stopping too early</b></span>
+                <span class="skill-sum">4 Rules + 1 Habit to keep an agent from <b>stopping too early</b></span>
               </a>
             </li>
             <li>

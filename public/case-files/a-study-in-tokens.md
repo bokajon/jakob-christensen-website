@@ -26,7 +26,7 @@ Real conversations look the same, only longer: the median request carried 140k t
 
 Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session. Claude Code reads AGENTS.md only when there is no CLAUDE.md. Paste the rules into the file your agent reads, or download them.
 
-Each rule is one sentence in the file, and where a Claude Code setting can do the same, the rule names it. Anthropic's best-practices page says a rule that must hold every time belongs in a hook, because the agent may decide not to apply a guideline in CLAUDE.md. Only rule 2 has such a hook behind it on my machine. The other three stay plain sentences, because each leaves room for judgement.
+Each rule is one sentence in the file, and where a Claude Code setting can do the same, the rule names it. Anthropic's best-practices page says a rule that must hold every time belongs in a hook, because the agent may decide not to apply a guideline in CLAUDE.md. In my own test of 15 runs on waiting, though, a plain CLAUDE.md line held in 5 of 5 runs, so the hook was a safety net there (see How the numbers were measured). Only rule 2 has such a hook behind it on my machine. The other three stay plain sentences, because each leaves room for judgement.
 
 **What the evidence labels mean.**
 
@@ -35,11 +35,11 @@ Each rule is one sentence in the file, and where a Claude Code setting can do th
 - **Documented:** The official documentation or price list says so, and I did not measure it myself.
 - **My preference:** It is how I like to work, and I have no data that it pays off for you.
 
-1. **Measure layouts, don't screenshot them.** *Evidence: My preference.* When working on a web page's layout, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.
+1. **Measure layouts, don't screenshot them.** *Evidence: My preference.* In a long session of layout work on a web page, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.
 
    Why: A screenshot is large and stays in the conversation. Once too many pile up, Claude Code drops the oldest, and the next request processes the conversation anew from that point instead of reading it from the cache.
 
-   The controlled test did not cover this rule.
+   In a controlled test of 24 runs on three small pages, the agent followed the earlier, broader wording (measuring 3.3 times per run against 1.3, and taking a screenshot in 1 of 12 runs against 8 of 12), but a run cost 0.096 dollars against 0.088 dollars without it, with the interval of the difference from 0.003 to 0.013 dollars more. No run in either group ever opened a screenshot, so I narrowed the rule to long sessions, which the test did not reach.
 
    The [/measure-ui](https://jakobchristensen.com/skills/measure-ui/) skill takes these measurements for you.
 
@@ -55,23 +55,23 @@ Each rule is one sentence in the file, and where a Claude Code setting can do th
 
    Why: Every helper adds requests of its own on top of the main conversation's.
 
-   The controlled test did not cover this rule: no run started a helper (see Did the rules work?).
+   Two controlled tests, one with 47 valid runs (see Did the rules work?) and one with 40 runs of 20 code lookups each, never saw an agent start a helper, with or without the rule, so they say nothing about it. In the second test the runs with the rule cost 0.122 dollars on average against 0.134 dollars without it, and the interval of that difference includes zero.
 
-4. **One worktree per parallel session.** *Evidence: My preference.* If you run several sessions on one repository at the same time, give each its own worktree and branch, and merge one branch at a time into the main branch. In Claude Code, `claude --worktree <name>` starts a session in its own worktree.
+4. **One worktree per parallel session.** *Evidence: Tested.* If you run several sessions on one repository at the same time, give each its own worktree and branch, and merge one branch at a time into the main branch. In Claude Code, `claude --worktree <name>` starts a session in its own worktree.
 
-   Why: Two sessions working in the same folder can overwrite each other's changes, and repairing that costs extra requests.
+   Why: Two sessions working in the same folder can overwrite each other's changes.
 
-   The controlled test did not cover this rule.
+   In a controlled test of 12 pairs of sessions, nothing was lost with or without the rule: both changes ended on the main branch in all 12 pairs and the tests passed there. Without the rule, 3 of 12 sessions made a worktree on their own, and 1 of 12 commits failed the tests because it held the other session's unfinished work. The tasks took 15 to 100 seconds, so the test did not reproduce the overwriting and did not cover long tasks.
 
    The [/lanes](https://jakobchristensen.com/skills/lanes/) skill gives each parallel session its own worktree and branch.
 
 Handing off to a fresh session at a natural break once the context reaches about 120k tokens is the subject of [Case #005](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/), which counts how often I corrected the agent at each context size. A handoff file is a short summary of the state, written so a fresh session can continue. You see the context size with /context in Claude Code, or in the status line, the bar at the bottom. On this page, the share of requests with a context above 150k rose from 17 % to 31 % after I added that rule on 26 November. That shows I did not follow the rule, not that the rule harms (see Did the rules work?). The [/fresh](https://jakobchristensen.com/skills/fresh/) skill notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's [/handoff](https://www.aihero.dev/skills-handoff) skill.
 
-Running long commands in the background and never waiting in a loop is the subject of [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/), which measures where the time of a session goes. It matters here because each check on whether a command has finished sends a new request that carries the whole conversation. Requests whose only action was a sleep in the foreground were 1.2 % of all requests and 0.6 % of my usage. Their share fell after 26 November, when I switched on a hook against such waiting. The fall is beyond chance in both windows (a shorter and a longer span of weeks around 26 November) when I leave out the sessions from my throwaway test folders, and in the longer window when I include them (see Did the rules work?).
+Running long commands in the background and never waiting in a loop is the subject of [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/), which measures where the time of a session goes. It matters here because each check on whether a command has finished sends a new request that carries the whole conversation. Requests whose only action was a sleep in the foreground were 1.2 % of all requests and 0.6 % of my usage. Their share fell after 26 November, when I switched on a hook against such waiting. A test of 15 runs shows that such a hook works, but also that a plain line in CLAUDE.md worked as well, so the fall cannot be attributed to the hook alone. The fall is beyond chance in both windows (a shorter and a longer span of weeks around 26 November) when I leave out the sessions from my throwaway test folders, and in the longer window when I include them (see Did the rules work?).
 
 ## What these rules cost
 
-The four rules come to about 210 tokens (836 characters). Like every line of an always-loaded file, they go out with every request, which is why [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) asks for a short file. To compare them with your own rule file, save the downloaded rules as claude-code-usage-rules.md in your project and give your agent this prompt:
+The four rules come to about 210 tokens (847 characters). Like every line of an always-loaded file, they go out with every request, which is why [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) asks for a short file. To compare them with your own rule file, save the downloaded rules as claude-code-usage-rules.md in your project and give your agent this prompt:
 
 ```
 Read my CLAUDE.md (or AGENTS.md) and the rules in the file claude-code-usage-rules.md. Compare them and give me three lists: which of these rules I already have, which contradict something I wrote, and which are missing. Change nothing.
@@ -83,23 +83,31 @@ My test run in a scratch folder is under Claims checked. Claude Code also has `/
 
 *An agent cannot do these.*
 
-1. **One part, one session.** *Evidence: My preference.* When a task has several separate parts, give each part its own fresh session.
+1. **One part, one session.** *Evidence: My preference.* When a long task has several separate parts and the conversation has grown large, give each part its own fresh session. For small parts, one session is fine.
 
    Why: A new part rarely needs the old conversation, but in the same session every request carries it along.
 
+   In a controlled test of three small independent tasks (5 runs per group), doing them in one session cost 0.145 dollars per run against 0.204 dollars with a fresh session for each, 29 % less, with the interval of the difference from 0.094 to 0.007 dollars less. All 15 tasks were solved in both groups. A fresh session writes its start of about 10,000 tokens into the cache again, and the context stayed under 50,000 tokens, so the habit did not pay for small parts. I did not test long tasks.
+
 2. **After a long break, start fresh.** *Evidence: Tested.* After a break of over an hour in a long conversation, start fresh from a handoff file. What counts as long is your call. I count growth since the start of the session: about 30k tokens of work on top of the roughly 90k tokens my sessions start with, so about 120k tokens in total (see [Case #005](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/)). Check /context in a fresh session first, because a session can already start with tokens of rules, tools and instructions.
 
-   Why: In the controlled test of Case #005, the same task cost almost three times as much at 148k tokens of context as in a fresh session (1.14 dollars against 0.40 dollars), because every step reads the whole context again. On a subscription the cache of the main conversation also expires after one hour (while you use your plan's included usage), so after a longer pause the whole context is written again. Requests after a pause of an hour or more made up 4.9 % of my usage.
+   Why: On a subscription the cache of the main conversation expires after one hour (while you use your plan's included usage), so after a longer pause the whole context is written again. Requests after a pause of an hour or more made up 4.9 % of my usage.
+
+   In a controlled test with a context of about 86k tokens, the first request after a pause of 73 minutes cost 0.62 to 0.63 dollars in 3 runs. The same request 3 minutes after the build cost 0.32 dollars (1 run), and a fresh session with a 12-line handoff cost at most 0.045 dollars (3 runs). All 7 answers were correct. The question was one lookup that the handoff could hold, and a script wrote the handoff.
 
    The [/fresh](https://jakobchristensen.com/skills/fresh/) skill also resumes work from a handoff file after a long pause.
 
-3. **Compact while the cache is still valid.** *Evidence: Documented.* Compact at natural breaks while the cache is still valid, never right after a long pause. Use /rewind to drop a dead end and /clear for an empty conversation.
+3. **Compact while the cache is still valid.** *Evidence: Tested.* Compact at natural breaks while the cache is still valid, never right after a long pause. Use /rewind to drop a dead end and /clear for an empty conversation.
 
    Why: Compacting makes the agent read the whole conversation to summarise it, which is cheap while the cache is valid and expensive once it has expired.
 
-4. **Switch off unused MCP servers.** *Evidence: Documented.* Turn off MCP servers you do not use.
+   In a controlled test with a context of about 99k tokens, compacting right after the last request cost 0.07 dollars (3 sessions) and compacting after the one-hour cache had expired cost 0.21 dollars (2 sessions). Together with the next request it was 0.12 against 0.27 dollars.
+
+4. **Switch off unused MCP servers.** *Evidence: Tested.* Turn off MCP servers you do not use.
 
    Why: On supported models their tools are loaded only when a task needs them, so unused servers cost little. Otherwise the description of every tool goes out with each request.
+
+   In 30 runs with Haiku, tool search on, 3 unused servers added 408 tokens (2 %) to the first request and 8 added 4,408 tokens (25 %). With tool search off they added 9,514 and 31,719 tokens. The 8 servers repeat 4 tool sets, so a real set of 8 could differ.
 
 5. **Watch the cache hit rate.** *Evidence: My preference.* Check the cache hit rate with /usage (Claude Code v2.1.251 or later, main conversation only). The Claude Code setting `statusLine` can run a script that shows it live (see Check your own setup).
 
@@ -109,9 +117,9 @@ Keeping always-loaded rule files short, and how to do it without losing a rule, 
 
 ## Did the rules work?
 
-This page shows where my usage went, not whether a rule fixes it. So I compared the weeks before and after two changes. On 26 November I switched on a rule that tells the agent to hand off to a fresh session at about 120k tokens of context (Case #005) and two hooks, one behind helper-model rule 2 and one against waiting in a loop for background commands (Case #002). On 29 November I trimmed my own rules file (Case #010). For the habits I measured only the problem they address, not their effect.
+This page shows where my usage went, not whether a rule fixes it. So I compared the weeks before and after two changes. On 26 November I switched on a rule that tells the agent to hand off to a fresh session at about 120k tokens of context (Case #005) and two hooks, one behind helper-model rule 2 and one against waiting in a loop for background commands (Case #002). On 29 November I trimmed my own rules file (Case #010). For the habits I compared no weeks, and habits 1 to 4 each have a small controlled test, described under the habit.
 
-Only the rule on waiting in the background (Case #002) moved in the intended direction beyond chance in both windows (a shorter and a longer span of weeks around 26 November), and only with the sessions from my throwaway test folders left out (see How the numbers were measured). With them included, only the longer window holds. The trimmed rules file (29 November) did not lower the median context of a session's first request in either window, so I do not count it. Usage per session and per request showed no difference in seven of the eight comparisons. In the eighth, usage per request rose by about a tenth between the weeks before and after 26 November in the longer window, and the interval of that difference only just excludes zero.
+Only the rule on waiting in the background (Case #002) moved in the intended direction beyond chance in both windows (a shorter and a longer span of weeks around 26 November), and only with the sessions from my throwaway test folders left out (see How the numbers were measured). With them included, only the longer window holds. A test of 15 runs showed that the hook works but also that a CLAUDE.md line against sleeping works as well, so I cannot say that the hook caused the fall. The trimmed rules file (29 November) did not lower the median context of a session's first request in either window, so I do not count it. Usage per session and per request showed no difference in seven of the eight comparisons. In the eighth, usage per request rose by about a tenth between the weeks before and after 26 November in the longer window, and the interval of that difference only just excludes zero.
 
 | Rule or habit | What I counted | Before | After | What it shows |
 | --- | --- | --- | --- | --- |
@@ -130,7 +138,7 @@ A before and after count also cannot rule out chance, so on 10 December I ran a 
 | All rules together | Cost per run | 0.74 dollars | 0.77 dollars | No difference could be shown. The interval of the difference runs from 0.06 dollars less to 0.14 dollars more. |
 | All rules together | Tasks solved | 20 of 24 | 18 of 23 | No difference. Three tasks were solved in every run, and on the hardest one both groups failed the same hidden test. |
 
-In these four tasks the rules neither cost nor saved anything measurable. Rules 1 and 4 were not tested: no task had a web page and every run worked alone.
+In these four tasks the rules neither cost nor saved anything measurable. Rules 1 and 4 were not part of this test, because no task had a web page and every run worked alone. Separate small tests cover them, described under each rule.
 
 ## Check your own setup
 
@@ -228,10 +236,10 @@ Checked against the Claude Code documentation on 2026-12-06, so it can be out of
 
 | What you do | Cache | Why |
 | --- | --- | --- |
-| Switch model with `/model` | Reset | Each model has its own cache. The same goes for plan mode with the `opusplan` setting (Opus for planning, Sonnet for the rest), for a skill that names its own model (for that turn) and for an automatic fallback to another model. |
+| Switch model with `/model` | Reset | Each model has its own cache. The same goes for plan mode with the `opusplan` setting (Opus for planning, Sonnet for the rest), for a skill that names its own model (for that turn) and for an automatic fallback to another model. In one short test session the hit rate of the next request fell to 36 % after a model switch from a cold start, but not on a repeat, because the other model's cache was still warm. |
 | Change the effort level | Depends | Reset on most models. Kept on Fable 5.1 and later, Opus 5.5, Sonnet 5.5 and Haiku 5.5 with an API key or a subscription. |
 | Turn fast mode on or off | Reset | Fast mode and standard speed keep separate caches. |
-| Connect or remove an MCP server, deny a whole tool | Depends | Kept by default on supported models, because tool search loads MCP tools only when needed. Reset when the tools are loaded upfront. |
+| Connect or remove an MCP server, deny a whole tool | Depends | Kept by default on supported models, because tool search loads MCP tools only when needed. Reset when the tools are loaded upfront. In one short test session (one run per cause), adding a server with default loading lowered the hit rate of the next request only to 98 %, and a changed tool list lowered it to 66 %. |
 | Enable or disable a plugin | Depends | Skills, commands, agents, hooks, monitors and themes keep it. A plugin that brings MCP servers follows the MCP rule above. When a reload would force a full re-read, Claude Code warns first. |
 | Compact the conversation | Partial | The history is replaced by a summary. Cheap while the cache is warm. |
 | Many screenshots pile up | Partial | At the size limit Claude Code drops a batch of the oldest images, and the next request reprocesses the conversation from the earliest of them. |
@@ -315,21 +323,21 @@ By token type: cache reads 45.7 %, cache writes 35.1 %, output 19.2 %, input 0.0
 
 ### Method and limitations
 
-- The size of the rules is about 210 tokens (836 characters divided by four), not a measurement.
+- The size of the rules is about 210 tokens (847 characters divided by four), not a measurement.
 - The five-request illustration at the top uses equal steps and is not measured.
 - Anthropic does not document how the subscription limit weighs each kind of token, so a share of usage here is not a share of a weekly limit.
 - These are the sessions of one person, with my kind of work, my projects and my settings.
 - The shares show where usage went, not what a rule would save, which needs the same work done twice. The controlled test of 10 December did that for four tasks. The before and after comparison cannot separate a rule from the other changes of those weeks.
 - The one measured result, on waiting in the background, depends on which sessions are left out: it holds in both windows with `--skip temp` and in one without it. The exclusion is my choice, so treat the result with caution.
-- The worktree rule was not measured, and neither was whether helpers cost less than the same work without them.
+- Whether helpers cost less than the same work without them was not measured. The worktree test used one model, three small task designs and 6 pairs per group, so a difference of one failing commit in 30 cannot be told from chance.
 - The controlled test ran one model on four tasks from one repository, 6 runs per task and group, in throwaway copies without a remote. Its intervals come from 10,000 resamples within each task. One run crashed and is left out. The rules file also held the rules of Case #003, so a difference could not be pinned on a single rule. It also held a rule to keep long output in a log file, which I dropped from this page because the test showed no saving (2.3 million tokens per run with the rules against 2.1 million without, and the interval of the difference includes zero).
 - The shares of tool results (14 %) and images (2 %) among all context tokens sent are less exact, because their sizes are guessed from characters and pixels.
-- The count of requests that only slept covers only sleep commands, not other ways of waiting. A hook that blocks them was not tested.
+- The count of requests that only slept covers only sleep commands, not other ways of waiting. In a test of 15 headless runs (Sonnet 5.5, one task: wait 45 seconds for a background job), the agent waited with a foreground sleep in 5 of 5 runs without a rule. A hook that blocks sleeps stopped all 5, and the agent then waited in the background, but the hook crashed in one run and the task failed. A line in CLAUDE.md alone also stopped it in 5 of 5 runs, so the test does not separate the hook from the line.
 - The table of what resets the cache follows the Claude Code documentation of 6 December 2026 and was not measured.
 
 ### Changes to this page
 
-On 8 and 9 December I rebuilt every number with measure-tokens.mjs, because the first calculation could not be repeated. That changed the counts of sessions and requests, several shares and the result for the short rule file, which no longer shows a fall. On 8 December I added the chapter Did the rules work? and moved the rules on handoff, on waiting in the background and on a short rule file to the cases that measure them (Cases #005, #002 and #010). On 10 December I added the controlled test to that chapter, and the opening now says 5 habits, not 6, and mentions the test. On 11 December I dropped the rule on long output and log files because the test showed no saving, rewrote the helper-model rule from Case #006 and the handoff habit from Case #005, and renumbered the rules. On 11 December I extended the end of the window from 1 December to 11 December and updated every number that depends on it. The before and after comparison keeps its weeks around 26 November.
+On 8 and 9 December I rebuilt every number with measure-tokens.mjs, because the first calculation could not be repeated. That changed the counts of sessions and requests, several shares and the result for the short rule file, which no longer shows a fall. On 8 December I added the chapter Did the rules work? and moved the rules on handoff, on waiting in the background and on a short rule file to the cases that measure them (Cases #005, #002 and #010). On 10 December I added the controlled test to that chapter, and the opening now says 5 habits, not 6, and mentions the test. On 11 December I dropped the rule on long output and log files because the test showed no saving, rewrote the helper-model rule from Case #006 and the handoff habit from Case #005, and renumbered the rules. On 11 December I added the results of the small tests of rules 1, 3 and 4 and habits 1 to 4, narrowed rule 1 and habit 1 to long work because their tests showed no saving on small work, and replaced the figures of habit 2. On 11 December I extended the end of the window from 1 December to 11 December and updated every number that depends on it. The before and after comparison keeps its weeks around 26 November.
 
 ## Sources
 

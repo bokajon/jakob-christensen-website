@@ -22,7 +22,7 @@
   <link rel="icon" href="/favicon_v2.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192_v2.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon_v2.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Case Files","headline":"Case Files","description":"Ten case studies from my work with Claude Code and Codex, the rules that come back across them and the findings that went against what I expected.","datePublished":"2026-12-09","dateModified":"2026-12-09","url":"https://jakobchristensen.com/case-files/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Case Files","headline":"Case Files","description":"Ten case studies from my work with Claude Code and Codex, the rules that come back across them and the findings that went against what I expected.","datePublished":"2026-12-09","dateModified":"2026-12-11","url":"https://jakobchristensen.com/case-files/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --soft:#d3cfca; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --learn:#7b8ec6; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     * { box-sizing: border-box; }
@@ -562,7 +562,7 @@ body > .view-toggle { display: none !important; }
   <!--site-nav:end-->
   <main class="page-card">
     <h1>Case Files</h1>
-    <p class="byline"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a><span class="sep" aria-hidden="true">·</span><time datetime="2026-12-09">2026-12-09</time><span class="sep" aria-hidden="true">·</span><span class="term" data-term="my-setup">One person, Windows 10</span></p>
+    <p class="byline"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a><span class="sep" aria-hidden="true">·</span><time datetime="2026-12-11">2026-12-11</time><span class="sep" aria-hidden="true">·</span><span class="term" data-term="my-setup">One person, Windows 10</span></p>
     <p class="stamp">Compiled on 11 December 2026 from the ten cases below</p>
 
     <p class="lede">Rules for coding agents are easy to write and hard to check. So I measured which of my own rules and habits for Claude Code and Codex actually help, and turned what I found into ten cases you can learn from and copy.</p>
@@ -603,7 +603,7 @@ body > .view-toggle { display: none !important; }
       </article>
       <article class="sh-card" id="sh-parallel">
         <h3>Parallel sessions overwrite each other</h3>
-        <p class="sh-why">Two sessions working in the same folder can overwrite each other's changes.</p>
+        <p class="sh-why">Two sessions working in the same folder could overwrite each other's changes. In my test of 12 pairs of sessions nothing was lost, with or without the rule, but the tasks were short.</p>
         <p class="sh-links"><span class="sh-lab">Case</span><a href="/case-files/a-study-in-tokens/">Case #001</a><span class="sh-name">The Empty Wallet</span></p>
         <p class="sh-links"><span class="sh-lab">Skill</span><a href="/skills/lanes/">/lanes</a><span class="sh-name">Keeps agent sessions from overwriting each other's work in one repo</span></p>
         <div class="sh-rule">
@@ -634,14 +634,14 @@ body > .view-toggle { display: none !important; }
     <h2>The cases</h2>
     <ul class="all">
       <li><a href="/case-files/a-study-in-tokens/">Case #001: The Empty Wallet</a><span class="cs">4 Rules + 5 Habits to reduce Agent Usage</span></li>
-      <li><a href="/case-files/rules-for-faster-sessions/">Case #002: The Stopwatch</a><span class="cs">6 Rules + 3 Habits to speed up Sessions</span></li>
+      <li><a href="/case-files/rules-for-faster-sessions/">Case #002: The Stopwatch</a><span class="cs">5 Rules + 3 Habits to speed up Sessions</span></li>
       <li><a href="/case-files/finish-sessions-cleanly/">Case #003: The Unsigned Letter</a><span class="cs">6 Rules + 3 Habits to finish Sessions cleanly</span></li>
       <li><a href="/case-files/keep-many-sessions-stable/">Case #004: The Overturned Chairs</a><span class="cs">7 Rules to keep parallel Sessions stable</span></li>
       <li><a href="/case-files/the-adventure-of-the-empty-context/">Case #005: The Overflowing Notebook</a><span class="cs">2 Rules to hand off to a fresh chat before the context gets long</span></li>
       <li><a href="/case-files/choose-the-smaller-model-first/">Case #006: The Two Business Cards</a><span class="cs">2 Rules + 2 Habits to choose between the bigger and the smaller model</span></li>
       <li><a href="/case-files/price-every-line-of-your-rules/">Case #007: The Itemised Receipt</a><span class="cs">4 Rules + 2 Habits to price every line of your rules and hooks</span></li>
       <li><a href="/case-files/run-claude-code-and-codex-side-by-side/">Case #008: The Three Hats</a><span class="cs">3 Rules + 4 Habits to run three coding agents with one in charge</span></li>
-      <li><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009: The Half-Eaten Dinner</a><span class="cs">4 Rules + 2 Habits to keep an agent from stopping too early</span></li>
+      <li><a href="/case-files/keep-an-agent-from-stopping-too-early/">Case #009: The Half-Eaten Dinner</a><span class="cs">4 Rules + 1 Habit to keep an agent from stopping too early</span></li>
       <li><a href="/case-files/write-corrections-down-once/">Case #010: The Broken Record</a><span class="cs">7 Rules + 5 Habits to stop repeating corrections and keep your rules file short</span></li>
     </ul>
     <h2>Rules that come back</h2>
@@ -722,8 +722,8 @@ body > .view-toggle { display: none !important; }
         <tr>
           <th scope="row" class="bm-case"><span class="bm-n">Case #001</span><span class="bm-name">The Empty Wallet</span></th>
           <td data-label="Belief">My rules for the agent lower my usage.</td>
-          <td data-label="Test">I compared the weeks before and after I added them, and ran a controlled test of the rules.</td>
-          <td data-label="Result">Only the rule on running long commands in the background moved the way it should, and only with my throwaway test folders left out. The controlled test found no difference in cost or in solved tasks.</td>
+          <td data-label="Test">I compared the weeks before and after I added them, ran a controlled test of the rules, and later tested single rules and habits in short runs.</td>
+          <td data-label="Result">Only the rule on running long commands in the background moved the way it should, and only with my throwaway test folders left out. The controlled test found no difference in cost or in solved tasks. The short tests agreed in part: two sessions in one folder lost nothing with or without the worktree rule (12 pairs), and three small tasks cost less in one session than in three fresh ones (0.145 against 0.204 dollars per run). After a break of 73 minutes the first request cost 0.62 to 0.63 dollars in the old session and 0.045 dollars in a fresh one with a handoff, and compacting after the cache had expired cost 0.21 dollars against 0.07 when warm.</td>
           <td data-label="Link" class="bm-link"><a href="/case-files/a-study-in-tokens/">Case #001</a></td>
         </tr>
         <tr>
@@ -750,8 +750,8 @@ body > .view-toggle { display: none !important; }
         <tr>
           <th scope="row" class="bm-case"><span class="bm-n">Case #005</span><span class="bm-name">The Overflowing Notebook</span></th>
           <td data-label="Belief">The agent gets worse as the context grows.</td>
-          <td data-label="Test">I sorted my own messages by the context size at that moment and counted corrections.</td>
-          <td data-label="Result">In real sessions the share of my messages that corrected the agent rose from 14.0 % below 110k tokens of context to 18.3 % above 150k tokens, then stayed flat.</td>
+          <td data-label="Test">I sorted my own messages by the context size at that moment and counted corrections, then ran a controlled test of the same four tasks at a fresh and at a full context.</td>
+          <td data-label="Result">In real sessions the share of my messages that corrected the agent rose from 14.0 % below 110k tokens of context to 18.3 % above 150k tokens, then stayed flat. In the controlled test a context of 148k tokens solved as many tasks as a fresh start (22 of 24 against 19 of 24), but each task call cost 0.74 dollars more (1.14 against 0.40 dollars).</td>
           <td data-label="Link" class="bm-link"><a href="/case-files/the-adventure-of-the-empty-context/">Case #005</a></td>
         </tr>
         <tr>
@@ -771,8 +771,8 @@ body > .view-toggle { display: none !important; }
         <tr>
           <th scope="row" class="bm-case"><span class="bm-n">Case #008</span><span class="bm-name">The Three Hats</span></th>
           <td data-label="Belief">Claude Code does not read AGENTS.md.</td>
-          <td data-label="Test">I read the documentation of the agents on 9 December 2026.</td>
-          <td data-label="Result">Wrong, with a condition. From version 2.1.277 Claude Code reads AGENTS.md, but only when there is no CLAUDE.md.</td>
+          <td data-label="Test">I read the documentation of the agents on 9 December 2026 and ran a marker-word test of 6 runs on Haiku.</td>
+          <td data-label="Result">Wrong, with a condition. From version 2.1.277 Claude Code reads AGENTS.md, but only when there is no CLAUDE.md. The test agreed: with both files Claude Code gave only the CLAUDE.md word (2 of 2 runs), with only AGENTS.md the AGENTS.md word (2 of 2).</td>
           <td data-label="Link" class="bm-link"><a href="/case-files/run-claude-code-and-codex-side-by-side/">Case #008</a></td>
         </tr>
         <tr>
@@ -810,7 +810,7 @@ body > .view-toggle { display: none !important; }
 <td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td>
 <td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
 <tr><th scope="row"><a href="/skills/lanes/">/lanes</a></th>
-<td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td>
+<td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-no">commit failed</span></td>
 <td><span class="sm-yes">needs Windows</span></td><td><span class="sm-no">no</span></td><td><span class="sm-no">no</span></td></tr>
 <tr><th scope="row"><a href="/skills/fresh/">/fresh</a></th>
 <td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td>
@@ -891,7 +891,7 @@ body > .view-toggle { display: none !important; }
 <td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td>
 <td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
 </tbody></table></div>
-<p class="sm-note">I tested every skill in Claude Code Desktop on Windows 10, which is the only system I have tried. The CLI and Codex columns show yes where the Skills page tags the skill for those agents. A skill tagged for Claude Code Desktop only is shown as not tested in the CLI and in Codex.</p></section>
+<p class="sm-note">I tested every skill in Claude Code Desktop on Windows 10, which is the only system I have tried. The CLI and Codex columns show yes where the Skills page tags the skill for those agents. A skill tagged for Claude Code Desktop only is shown as not tested in the CLI and in Codex. For /lanes I ran it in Codex: it created the worktree and the branch, but the sandbox blocked the commit, so the integration script was not run.</p></section>
 
 
 <section class="sm-panel" id="new-since"><div class="sm-newhead"><div><h2>New since</h2><p class="sm-sub">Changes you can see on this site.</p></div>
@@ -961,7 +961,7 @@ body > .view-toggle { display: none !important; }
             <li>
               <a class="skill-head case-link" href="/case-files/rules-for-faster-sessions/">
                 <h4><span class="case-no">Case #002</span> The Stopwatch</h4>
-                <span class="skill-sum">6 Rules + 3 Habits to <b>speed up</b> Agent Sessions</span>
+                <span class="skill-sum">5 Rules + 3 Habits to <b>speed up</b> Agent Sessions</span>
               </a>
             </li>
             <li>
@@ -1003,7 +1003,7 @@ body > .view-toggle { display: none !important; }
             <li>
               <a class="skill-head case-link" href="/case-files/keep-an-agent-from-stopping-too-early/" data-skills="am-i-done fresh strays">
                 <h4><span class="case-no">Case #009</span> The Half-Eaten Dinner</h4>
-                <span class="skill-sum">4 Rules + 2 Habits to keep an agent from <b>stopping too early</b></span>
+                <span class="skill-sum">4 Rules + 1 Habit to keep an agent from <b>stopping too early</b></span>
               </a>
             </li>
             <li>

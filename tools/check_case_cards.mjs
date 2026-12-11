@@ -26,7 +26,7 @@ function mdCounts(md) {
   });
 }
 
-const cards = [...home.matchAll(/<a class="skill-head case-link" href="case-files\/([^/"]+)\/">((?:(?!<\/li>)[\s\S])*?)(?=<\/li>)/g)].map(([, slug, block]) => [null, slug, (() => { const m = block.match(/<span class="skill-sum">(\d+) Rules(?: \+ (\d+) Habits)?/); return m ? [Number(m[1]), Number(m[2] || 0)] : undefined; })()]);
+const cards = [...home.matchAll(/<a class="skill-head case-link" href="case-files\/([^/"]+)\/">((?:(?!<\/li>)[\s\S])*?)(?=<\/li>)/g)].map(([, slug, block]) => [null, slug, (() => { const m = block.match(/<span class="skill-sum">(\d+) Rules(?: \+ (\d+) Habits?)?/); return m ? [Number(m[1]), Number(m[2] || 0)] : undefined; })()]);
 if (cards.length === 0) fail("no Case File card found in public/index.html");
 
 // The card names rules and habits separately ("6 Rules + 3 Habits"); each group must match on its own.
@@ -34,7 +34,7 @@ for (const [, slug, n] of cards) {
   if (!n) { console.log(`SKIP: ${slug} (card line names no rule count, not checked)`); continue; }
   const [rules, habits] = n;
   const total = rules + habits;
-  const label = habits ? `${rules} Rules + ${habits} Habits` : `${rules} Rules`;
+  const label = habits ? `${rules} Rules + ${habits} Habit${habits === 1 ? "" : "s"}` : `${rules} Rules`;
   const page = join(pub, "case-files", slug, "index.html");
   const h = existsSync(page) ? htmlCounts(readFileSync(page, "utf8")) : null;
   if (!h || h.includes(null)) fail(`${slug}: guide page has no Rules section with both groups`);

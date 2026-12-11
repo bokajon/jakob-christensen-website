@@ -11,7 +11,7 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://jakobchristensen.com/case-files/keep-many-sessions-stable/">
   <meta property="og:title" content="7 Rules to keep parallel Sessions stable">
-  <meta property="og:description" content="Crashes came from what sessions left running, not from the sessions. Rules for your agent.">
+  <meta property="og:description" content="Crashes most likely came from what sessions left running, not from the sessions. Rules for your agent.">
   <meta property="og:image" content="https://jakobchristensen.com/og/case-keep-many-sessions-stable-35130ab1.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
   <link rel="icon" href="/favicon_v2.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192_v2.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon_v2.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"7 Rules to keep parallel Sessions stable","description":"Crashes came from what sessions left running, not from the sessions. Rules for your agent.","datePublished":"2026-11-29","dateModified":"2026-12-06","url":"https://jakobchristensen.com/case-files/keep-many-sessions-stable/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"7 Rules to keep parallel Sessions stable","description":"Crashes most likely came from what sessions left running, not from the sessions. Rules for your agent.","datePublished":"2026-11-29","dateModified":"2026-12-06","url":"https://jakobchristensen.com/case-files/keep-many-sessions-stable/","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --soft:#d3cfca; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --learn:#7b8ec6; --surface:#1c1a19; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     * { box-sizing: border-box; }
@@ -535,15 +535,16 @@ body > .view-toggle { display: none !important; }
     <div class="meta-row"><span class="meta-by"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · <time datetime="2026-11-29">2026-11-29</time></span><span class="meta-dot" aria-hidden="true">·</span><button class="meta-more" type="button" aria-expanded="false" aria-controls="meta-body"><span>How this was measured</span></button></div>
     <div class="meta-body" id="meta-body" hidden><p><span class="term" data-term="my-setup">One person, Windows 10</span></p><p>Measured 20 October to 29 November 2026 in Claude Code 2.1.309 and 2.1.330</p><p class="meta-link"><a href="#ch-claims" data-ch>Claims checked</a></p><p class="meta-link"><a href="#ch-measured" data-ch>How the numbers were measured</a></p><p class="meta-link"><a href="#ch-sources" data-ch>Sources</a></p></div>
     <aside class="sf-box" aria-labelledby="sf-h"><p class="sf-h" id="sf-h">Short finding</p>
-    <p>My Claude app kept crashing whenever I ran many agent sessions side by side. The problem was not the sessions but the programs they left running. After I stopped those leftovers on 13 November, Windows low-memory warnings fell from about 24 a day to about 2 a day. These 7 rules clean up those leftovers.</p></aside>
+    <p>My Claude app kept crashing whenever I ran many agent sessions side by side. The problem was most likely not the sessions but the programs they left running. After I stopped those leftovers on 13 November, Windows low-memory warnings fell from about 24 a day to about 2 a day. These 7 rules clean up those leftovers.</p></aside>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/am-i-done/">/am-i-done</a></p>
 
     <p class="lede">With many <span class="term" data-term="agent">agent</span> <span class="term" data-term="session">sessions</span> open at once, each in its own <span class="term" data-term="worktree">worktree</span>, the Claude app on my Windows computer kept crashing.</p>
     <p class="lede">On the evening of 13 November a session that cleaned up my computer found 42 <span class="term" data-term="node-exe">Node processes</span> before it started and 4 after it had stopped the leftovers.</p>
-    <p class="formula"><span class="label">Rule of thumb</span>Crashes came from what sessions left running, not from the sessions.<small>Dev servers, test workers and browsers that nobody stopped filled up the computer's memory.</small></p>
+    <p class="formula"><span class="label">Rule of thumb</span>Crashes most likely came from what sessions left running, not from the sessions.<small>Dev servers, test workers and browsers that nobody stopped most likely filled up the computer's memory.</small></p>
 
     <nav class="glance" aria-label="The agent rules at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Stop your dev servers after the merge</a></li><li><a href="#rule-2">Clean up leftovers at the start</a></li><li><a href="#rule-3">Give each dev server a fixed port</a></li><li><a href="#rule-4">Keep other sessions' folders out of the watcher</a></li><li><a href="#rule-5">Run tests in few, separate processes</a></li><li><a href="#rule-6">One integration at a time</a></li><li><a href="#rule-7">Retry a red check once with one worker</a></li></ol></nav>
     <p>Three kinds of program piled up: <span class="term" data-term="dev-server">dev servers</span>, <span class="term" data-term="test-worker">test workers</span> and <span class="term" data-term="headless-browser">headless browsers</span>.</p>
+    <p>A second incident points the same way. On 11 December 2026, 194 python <code>http.server</code> processes held 26 GB of memory and the machine ran out of it. The remedy was one shared preview server for all worktrees, a finish script that removes finished worktrees, and a Windows task that runs every 2 hours (StorageGuard) and removes merged worktrees. I take these figures from the project's CLAUDE.md in my worktree and did not measure them again.</p>
 
 
     <figure class="figbox" style="margin-top:1rem">
@@ -791,7 +792,7 @@ body > .view-toggle { display: none !important; }
             <li>
               <a class="skill-head case-link" href="/case-files/rules-for-faster-sessions/">
                 <h4><span class="case-no">Case #002</span> The Stopwatch</h4>
-                <span class="skill-sum">6 Rules + 3 Habits to <b>speed up</b> Agent Sessions</span>
+                <span class="skill-sum">5 Rules + 3 Habits to <b>speed up</b> Agent Sessions</span>
               </a>
             </li>
             <li>
@@ -833,7 +834,7 @@ body > .view-toggle { display: none !important; }
             <li>
               <a class="skill-head case-link" href="/case-files/keep-an-agent-from-stopping-too-early/" data-skills="am-i-done fresh strays">
                 <h4><span class="case-no">Case #009</span> The Half-Eaten Dinner</h4>
-                <span class="skill-sum">4 Rules + 2 Habits to keep an agent from <b>stopping too early</b></span>
+                <span class="skill-sum">4 Rules + 1 Habit to keep an agent from <b>stopping too early</b></span>
               </a>
             </li>
             <li>
