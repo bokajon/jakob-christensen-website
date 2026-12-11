@@ -523,8 +523,8 @@
   .pgrid .card-head .link, .pgrid .card-head .coming { margin-top: 0; font-size: 0.72rem; padding: 0.1rem 0.55rem; }
   /* Smooth scrolling for sidebar clicks, the target lands below the top edge: 28 vh for skills and projects, 14 vh for groups and sections. */
   html { scroll-behavior: smooth; scroll-padding-top: 1.25rem; } /* every other jump lands 1.25rem below the top edge (Jakob, 2026-12-11) */
-  html [id^="s-"], html [id^="p-"] { scroll-margin-top: calc(28vh - 1.25rem); }
-  html [id^="g-"], html #bundles, html #cases, html #projects { scroll-margin-top: calc(14vh - 1.25rem); }
+  html [id^="s-"], html [id^="p-"] { scroll-margin-top: calc(28vh / 0.9 - 1.25rem); } /* / 0.9: html has zoom 0.9 and vh stays unzoomed */
+  html [id^="g-"], html #bundles, html #cases, html #projects { scroll-margin-top: calc(14vh / 0.9 - 1.25rem); }
   /* Installation: exactly one line, copy icon on the right. It wraps only when the card is too narrow. */
   .install { display: flex; align-items: center; gap: 0.6rem; max-width: none; }
   .install > .install-text { flex: 1 1 auto; min-width: 0; }
@@ -1713,13 +1713,14 @@
   var anchor = a;
   function done() {
     note.textContent = "Email copied";
-    var r = anchor.getBoundingClientRect(), half = note.offsetWidth / 2 || 40;
+    var Z = (parseFloat(getComputedStyle(document.documentElement).zoom) || 1);
+    var r = anchor.getBoundingClientRect(), half = note.offsetWidth * Z / 2 || 40; /* zoom 0.9: rects in screen pixels, style in page pixels */
     anchor = a;
     note.style.position = "fixed";
     note.style.margin = "0";
     note.style.transform = "translateY(-100%)";
-    note.style.top = (r.top - 6) + "px";
-    note.style.left = Math.max(8, Math.min(innerWidth - 8 - half * 2, r.left + r.width / 2 - half)) + "px";
+    note.style.top = (r.top - 6) / Z + "px";
+    note.style.left = Math.max(8, Math.min(innerWidth - 8 - half * 2, r.left + r.width / 2 - half)) / Z + "px";
     note.style.whiteSpace = "nowrap";
     note.style.pointerEvents = "none";
     note.classList.add("on");
@@ -1802,9 +1803,9 @@
     var f = hit(e);
     if (!f) { if (current) hide(); return; }
     if (f !== current) { tip.textContent = f.getAttribute('data-tip'); current = f; }
-    var w = tip.offsetWidth;
-    tip.style.left = Math.max(8, Math.min(e.clientX + 12, window.innerWidth - w - 8)) + 'px';
-    tip.style.top = (e.clientY + 18) + 'px';
+    var z = (parseFloat(getComputedStyle(document.documentElement).zoom) || 1), w = tip.offsetWidth * z; /* zoom 0.9: mouse in screen pixels, style in page pixels */
+    tip.style.left = Math.max(8, Math.min(e.clientX + 12, window.innerWidth - w - 8)) / z + 'px';
+    tip.style.top = (e.clientY + 18) / z + 'px';
     /* Shows after half a second like a native tooltip; once shown, the next mark shows at once. */
     if (!tip.classList.contains('is-on') && !wait) wait = setTimeout(function () { wait = null; if (current) tip.classList.add('is-on'); }, 500);
   });

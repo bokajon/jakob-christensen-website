@@ -106,15 +106,17 @@
     /* a term that wraps has one box per line: the card hangs under the first one */
     var r = el.getClientRects()[0] || el.getBoundingClientRect();
     var vw = document.documentElement.clientWidth, vh = window.innerHeight;
-    var w = card.offsetWidth, h = card.offsetHeight;
+    /* html has zoom 0.9: rects and the window come in screen pixels, offsetWidth and style.left in page pixels, so convert once (Jakob, 2026-12-11) */
+    var z = (parseFloat(getComputedStyle(document.documentElement).zoom) || 1);
+    var w = card.offsetWidth * z, h = card.offsetHeight * z;
     var x = Math.max(EDGE, Math.min(r.left, vw - w - EDGE));
     if (vw - w < 4 * EDGE) x = (vw - w) / 2; /* on a phone the card is nearly as wide as the screen: centre it */
     var below = r.bottom + GAP, above = r.top - GAP - h;
     var y = below + h > vh - EDGE && above >= EDGE ? above : below;
     card.style.setProperty("--sll", Math.max(0, Math.min(SLACK, x)) + "px");
     card.style.setProperty("--slr", Math.max(0, Math.min(SLACK, vw - x - w)) + "px");
-    card.style.left = (x + window.scrollX) + "px";
-    card.style.top = (y + window.scrollY) + "px";
+    card.style.left = (x + window.scrollX) / z + "px";
+    card.style.top = (y + window.scrollY) / z + "px";
   }
 
   /* removes the cards from index n upwards */

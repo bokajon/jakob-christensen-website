@@ -18,12 +18,13 @@
     a.insertAdjacentElement("afterend", note);
     function done() {
       note.textContent = "Email copied";
-      var r = a.getBoundingClientRect(), half = note.offsetWidth / 2 || 40;
+      var Z = (parseFloat(getComputedStyle(document.documentElement).zoom) || 1);
+      var r = a.getBoundingClientRect(), half = note.offsetWidth * Z / 2 || 40; /* zoom 0.9: rects in screen pixels, style in page pixels */
       note.style.position = "fixed";
       note.style.margin = "0";
       note.style.transform = "translateY(-100%)";
-      note.style.top = (r.top - 6) + "px";
-      note.style.left = Math.max(8, Math.min(innerWidth - 8 - half * 2, r.left + r.width / 2 - half)) + "px";
+      note.style.top = (r.top - 6) / Z + "px";
+      note.style.left = Math.max(8, Math.min(innerWidth - 8 - half * 2, r.left + r.width / 2 - half)) / Z + "px";
       note.classList.add("on");
       clearTimeout(timer);
       timer = setTimeout(function () { note.classList.remove("on"); }, 1800);
