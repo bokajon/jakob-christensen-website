@@ -12,7 +12,7 @@ Each case ends in rules you can paste into your rules file, and some also end in
 
 ## Start here
 
-Pick the problem that sounds like yours. Each one leads to the case that measured it, a skill that does the work for you, and a rule you can paste into your rules file.
+Pick the problem that sounds like yours. Each one leads to the case that measured it, a skill and a rule to paste.
 
 ### My agent stops too early
 
