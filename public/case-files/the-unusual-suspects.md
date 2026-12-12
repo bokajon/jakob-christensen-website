@@ -1,6 +1,6 @@
 *Case #004: The Unusual Suspects*
 
-# 7 Rules to keep parallel Sessions stable
+# 7 Rules to keep parallel Agent Sessions stable
 
 Jakob Christensen · 2026-11-29
 

@@ -1,6 +1,6 @@
 *Case #003: Unmerged Mysteries*
 
-# 6 Rules + 3 Habits to finish Sessions cleanly
+# 6 Rules + 3 Habits to finish Agent Sessions cleanly
 
 Jakob Christensen · 2026-12-11
 

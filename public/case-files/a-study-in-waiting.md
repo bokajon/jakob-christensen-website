@@ -1,6 +1,6 @@
 *Case #002: A Study in Waiting*
 
-# 5 Rules + 3 Habits to speed up Sessions
+# 5 Rules + 3 Habits to speed up Agent Sessions
 
 Jakob Christensen · 2026-11-29
 
