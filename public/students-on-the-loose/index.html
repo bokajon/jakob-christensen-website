@@ -111,7 +111,6 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;strok
 
 /* banner */
 .banner{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center;padding:clamp(22px,4vw,44px);background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:28px}
-.banner::before{content:"";position:absolute;inset:0 0 auto;height:8px;background:var(--accent)}
 @media (max-width:820px){.banner{grid-template-columns:minmax(0,1fr)}}
 .b-text{display:grid;gap:12px;justify-items:start}
 .b-eyebrow{font-family:var(--f-display);font-weight:600;font-size:1.1rem;color:var(--accent)}
@@ -1687,7 +1686,7 @@ html.mute .egg-prop-layer{display:none}@media print{.egg-prop-layer{display:none
 
 /* Hide page: only Inca on the background (18.10.2026) */
 html.inca-bare .wrap,html.inca-bare .progress,html.inca-bare #pv-bar,html.inca-bare .mbar{visibility:hidden;opacity:0}
-html.inca-nonames #who-to-ask .ask-list dt,html.inca-nonames #who-to-ask .ask-list dd,html.npc-notext #who-to-ask .ask-list dt,html.npc-notext #who-to-ask .ask-list dd{visibility:hidden}   /* Inca's "Hide Names": the names and the tasks (19.10.2026) */
+html.inca-nonames #who-to-ask .ask-list dt,html.inca-nonames #who-to-ask .ask-list dd{visibility:hidden}   /* Inca's "Hide Names": the names and the tasks (19.10.2026) */
 .wrap,.progress{transition:opacity .25s,visibility .25s}
    /* the handbook's own accent, as on its chips (18.10.2026) */
 
@@ -2638,10 +2637,10 @@ html.egg-tpose .egg-npc:not(.egg-animal) .armb,html.egg-tpose .egg-npc:not(.egg-
 html.egg-tpose .egg-npc:not(.egg-animal) .la{animation:none!important;opacity:1!important}html.egg-tpose .egg-npc:not(.egg-animal) .lb{animation:none!important;opacity:0!important}
 html.egg-tpose .egg-npc:not(.egg-animal) .pr{transform:none!important}
 .npc-tfix,.npc-env.sure{border-color:var(--warn)!important;color:var(--warn)!important}.npc-env.bye{opacity:0!important;transition:opacity .25s}.npc-tfix.bye{opacity:0!important;transition:opacity .25s}.npc-tools .npc-btn{margin-left:0}
-.npc-hush::after,.npc-tx::after{content:attr(data-tip);display:none;position:absolute;right:0;bottom:calc(100% + 6px);z-index:5;padding:4px 8px;border-radius:6px;background:var(--ink);color:var(--surface);font:600 .75rem/1.2 var(--f-ui,inherit);white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px #0003}
-.npc-hush:hover::after,.npc-hush:focus-visible::after,.npc-tx:hover::after,.npc-tx:focus-visible::after{display:block}   /* the tooltip, like the copy buttons' (right-aligned, so it stays on the page) */
-.npc-btn.npc-hush,.npc-tx{padding:0;width:30px;height:30px;display:inline-grid;place-items:center;overflow:visible;flex:none}.npc-btn.npc-hush svg,.npc-tx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:600px){.npc-btn.npc-hush,.npc-tx{width:27px;height:27px}}
+.npc-hush::after{content:attr(data-tip);display:none;position:absolute;right:0;bottom:calc(100% + 6px);z-index:5;padding:4px 8px;border-radius:6px;background:var(--ink);color:var(--surface);font:600 .75rem/1.2 var(--f-ui,inherit);white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px #0003}
+.npc-hush:hover::after,.npc-hush:focus-visible::after{display:block}   /* the tooltip, like the copy buttons' (right-aligned, so it stays on the page) */
+.npc-btn.npc-hush{padding:0;width:30px;height:30px;display:inline-grid;place-items:center;overflow:visible;flex:none}.npc-btn.npc-hush svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:600px){.npc-btn.npc-hush{width:27px;height:27px}}
 .npc-btn .s{display:none}
 @media (max-width:600px){.npc-btn{font-size:.74rem;padding:4px 10px}.npc-btn .l{display:none}.npc-btn .s{display:inline}}
 .npc-btn:hover{color:var(--ink);background:var(--surface-2)}
@@ -2651,8 +2650,6 @@ html.egg-tpose .egg-npc:not(.egg-animal) .pr{transform:none!important}
 .npc-tools{gap:0}
 .npc-tools .npc-btn{margin-left:6px;max-width:260px;transition:opacity .8s,max-width .45s ease,margin-left .45s ease,padding .45s ease,border-width .45s ease,visibility 0s}
 .npc-tools .npc-btn:not(.in){max-width:0;margin-left:0;padding-left:0;padding-right:0;border-width:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,max-width .45s ease .3s,margin-left .45s ease .3s,padding .45s ease .3s,border-width .45s ease .3s,visibility 0s .75s}
-.npc-text .tx{display:inline-grid}.npc-text .tx>span{grid-area:1/1;text-align:center;white-space:nowrap}
-.npc-text:not(.on) .tb,.npc-text.on .ta{visibility:hidden}
 @media print{.npc-btn{display:none!important}}
 /* ===== easter eggs, round 4 ===== */
 /* Konami code: an old arcade screen for 12 s */
@@ -2965,9 +2962,19 @@ html.rm .egg-crt-msg{animation:none}
 <style>/* the page header and its two buttons */
 .banner:has(> .ban-tools:only-child){grid-template-columns:minmax(0,1fr);justify-items:center}   /* the big title is gone (Jakob, 06.12.2026): the two buttons sit alone, in the middle of the header */
 .ban-tools{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
-.ban-btn{font:inherit;font-size:1.2rem;padding:11px 26px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
-.ban-btn:hover{background:rgba(127,180,255,.15)}
-.ban-btn:focus-visible{outline:2px solid #7ab4ff;outline-offset:2px}
+.ban-btn{
+  display:inline-flex;align-items:center;gap:12px;min-width:144px;min-height:56px;
+  padding:10px 24px 10px 14px;border:1px solid color-mix(in srgb,var(--program-accent) 32%,var(--line));
+  border-radius:14px;background:color-mix(in srgb,var(--program-accent) 8%,var(--surface));
+  color:var(--ink);font:650 1.1rem/1.2 var(--f-display);cursor:pointer;
+  transition:background-color .2s ease,border-color .2s ease;
+}
+#open-inca{--program-accent:#cc835c}
+#open-pict{--program-accent:#c7af86}
+.ban-btn img{display:block;width:34px;height:34px;flex:none}
+.ban-btn:hover{background:color-mix(in srgb,var(--program-accent) 16%,var(--surface));border-color:color-mix(in srgb,var(--program-accent) 65%,var(--line))}
+.ban-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.ban-btn{transition:none}}
 html.egg-app-open .ban-tools{visibility:hidden}   /* in the middle they would show between Inca's or Pict's top bars (06.12.2026) */
 .ask-list>div{min-height:2.5rem}
 .page-frame{max-width:1000px;margin-inline:auto}
@@ -3018,8 +3025,14 @@ html.egg-app-open .ban-tools{visibility:hidden}   /* in the middle they would sh
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-corridor" viewBox="0 0 24 24"><path d="M3 5h18M3 9.5h18M3 14.5h18M3 19h18"/><circle cx="8" cy="12" r="1.6" fill="currentColor" stroke="none"/></symbol></svg>
 <header class="banner">
   <div class="ban-tools" role="group" aria-label="Programs">
-    <button class="ban-btn" id="open-inca" type="button">Inca</button>
-    <button class="ban-btn" id="open-pict" type="button">Pict</button>
+    <button class="ban-btn" id="open-inca" type="button">
+      <img src="inca-logo.svg" width="34" height="34" alt="">
+      <span>Inca</span>
+    </button>
+    <button class="ban-btn" id="open-pict" type="button">
+      <img src="pict-logo.svg" width="34" height="34" alt="">
+      <span>Pict</span>
+    </button>
   </div>
 </header>
 <main id="main" class="wrap">
@@ -3906,16 +3919,8 @@ html.egg-app-open .ban-tools{visibility:hidden}   /* in the middle they would sh
   var hush=null;
   function hushState(){ if(!hush) return; var q=quiet(), t=q?"Unmute the students":"Mute the students";
     hush.innerHTML='<svg aria-hidden="true"><use href="#'+(q?"i-vol-off":"i-vol")+'"/></svg>'; hush.setAttribute("aria-label",t); hush.setAttribute("data-tip",t); hush.setAttribute("aria-pressed",q?"true":"false"); }
-  /* "Hide Text": the tasks and names on the card go invisible while the students are around (rows keep their size); back on a second click and whenever the buttons go */
-  var txb=null, noText=false;
-  /* an icon button like the mute button (Jakob, 21.10.2026): a serif T, crossed out while the text is hidden */
-  function txState(){ if(!txb) return; var t=noText?"Show the text of the card":"Hide the text of the card";
-    txb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5V5h14v3.5M12 5v14M8.5 19h7"/>'+(noText?'<path d="M3.5 3.5l17 17"/>':'')+'</svg>';   /* the classic text T: serifs on the bar, a foot under the stem (Jakob, 21.10.2026) */
-    txb.classList.toggle("on",noText); txb.setAttribute("aria-pressed",noText?"true":"false"); txb.setAttribute("aria-label",t); txb.setAttribute("data-tip",t); txb.removeAttribute("title"); }
-  function setNoText(v){ noText=!!v; document.documentElement.classList.toggle("npc-notext",noText); txState(); }
   function shooBtn(){ if(shoo||!ask) return shoo; var grp=ask.querySelector(".npc-tools"); if(!grp){ grp=document.createElement("span"); grp.className="npc-tools"; (ask.querySelector(".ask-top")||ask).appendChild(grp); }   /* one group: Delete environment may already be there (18.10.2026) */
     shoo=document.createElement("button"); shoo.type="button"; shoo.className="npc-btn"; grp.appendChild(shoo);
-    txb=document.createElement("button"); txb.type="button"; txb.className="npc-btn npc-text npc-tx"; grp.appendChild(txb); txState(); txb.addEventListener("click",function(){ setNoText(!noText); });   /* "Hide Text" next to the students button (Jakob, 19.10.2026) */
     hush=document.createElement("button"); hush.type="button"; hush.className="npc-btn npc-hush"; grp.appendChild(hush); hushState();
     hush.addEventListener("click",function(){ try{ if(quiet()) localStorage.removeItem("sbh-npc-quiet"); else localStorage.setItem("sbh-npc-quiet","1"); }catch(e){} hushState(); });
     shoo.addEventListener("click",function(){ introRun=false; if(npcOff){ npcOff=false; try{ localStorage.removeItem("sbh-npc-off"); }catch(e){} shooState(true); setTimeout(function(){ npcs(true); },500); }   /* the button already reads "Send the students away" while the first ones are on their way */ else if(!crowd) npcs(true); else panic();
@@ -4420,7 +4425,7 @@ html.egg-app-open .ban-tools{visibility:hidden}   /* in the middle they would sh
           [].forEach.call(b.children,function(k){ k.animate([{opacity:0},{opacity:1}],{duration:660,easing:"ease-out"}); }); },480); }
       else { clearTimeout(b._ft); b._next=null; b.style.width=""; b.innerHTML=html; } }
     b.setAttribute("aria-label",npcOff?"Let the walking students back in":calling?"Let the walking students in":"Send the walking students away");
-    var vis=!off()&&(npcOff||show||crowd>0||npcFound()); b.classList.toggle("in",vis); if(hush) hush.classList.toggle("in",vis); if(txb){ txb.classList.toggle("in",vis); if(!vis&&noText) setNoText(false); } }   /* with or without students, like the other buttons (Jakob, 21.10.2026); the text comes back only when the buttons go */
+    var vis=!off()&&(npcOff||show||crowd>0||npcFound()); b.classList.toggle("in",vis); if(hush) hush.classList.toggle("in",vis); }
   var RUNL=["aaah!","run!","sorry!","!!","we're leaving!","save first!","Ctrl+S!","my render!","wasn't me!","not the mocap suits!","to the Lunar Lab!","grab the hard drives!","I'll email later!","cancel the playblast!","deadline mode!","back to the 3D lab!","my unsaved scene!","every student for themselves!","take the stairs!","I was never here!","close steam!","I'll finish it at home!","scatter!","ok bye!"];
   function panic(){ npcOff=true; try{ localStorage.setItem("sbh-npc-off","1"); }catch(e){}
     var W=ask.clientWidth, ps=[].slice.call(ask.querySelectorAll(".egg-npc")), still=E.calm(), RUN=mix(RUNL.slice());

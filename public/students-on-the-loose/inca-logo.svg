@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <defs>
+    <clipPath id="inca-tile">
+      <rect x="1" y="1" width="38" height="38" rx="9"/>
+    </clipPath>
+  </defs>
+  <rect x="1" y="1" width="38" height="38" rx="9" fill="#9a3f24"/>
+  <g clip-path="url(#inca-tile)">
+    <circle cx="31" cy="9" r="3.6" fill="#f2c14e"/>
+    <path d="M16.5 15.5H23.5V20.1H27.5V25.3H31.5V31.3H35.5V41H4.5V31.3H8.5V25.3H12.5V20.1H16.5z" fill="#f2c14e"/>
+  </g>
+  <rect x="1" y="1" width="38" height="38" rx="9" fill="none" stroke="#5e2414" stroke-width="2"/>
+</svg>
