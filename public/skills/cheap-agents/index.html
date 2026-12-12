@@ -500,9 +500,9 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
       <dt>Reads</dt><dd>It reads the project, <code>git worktree list</code> and <code>git status</code> to see whether a helper already owns the task, and it reads the real files behind every helper report.</dd>
-      <dt>Writes</dt><dd>It writes the brief for each helper. Helpers may change only the files that brief names.</dd>
+      <dt>Writes</dt><dd>It writes the brief for each helper. The brief names the files a helper may change. It does not lock the other files, so helpers that write at the same time get their own copy of the project.</dd>
       <dt>Deletes</dt><dd>It deletes nothing itself. It never lets a helper delete, commit, push or deploy unless you approved that in the conversation.</dd>
-      <dt>Runs scripts</dt><dd>If you have a <code>fremdlesen</code> script, it can use it as a read-only reader and checks the cited lines afterwards.</dd>
+      <dt>Runs scripts</dt><dd>It runs no scripts of its own. It runs the final check command of each brief itself before it trusts a helper's result.</dd>
       <dt>Asks first</dt><dd>It waits for your yes before it starts a helper in the strong role, more than two helpers, or any helper you did not ask for.</dd>
     </dl></section>
     <h2 id="when-the-agent-uses-it">When the agent uses it</h2>

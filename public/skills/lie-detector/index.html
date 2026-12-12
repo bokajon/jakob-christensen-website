@@ -502,7 +502,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <dt>Deletes</dt><dd>It deletes nothing. It stops only processes it started itself, by their process id.</dd>
       <dt>Runs scripts</dt><dd>It has no bundled scripts. It runs measurement commands such as timing loops and load readings.</dd>
       <dt>Network</dt><dd>It never load-tests or repeats a command that calls a shared, remote or paid service.</dd>
-      <dt>Asks first</dt><dd>It asks only when a series would take over 10 minutes and the user is present.</dd>
+      <dt>Asks first</dt><dd>It asks before a repeat only when one run takes over 2 minutes or the whole series over 10 minutes, and only when you are there.</dd>
     </dl></section>
     <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
     <p>When about to report or confirm that something is faster, slower, smaller, under a time limit, the largest, a given share of a folder or bundle, a frame rate, a load time, or unused or dead code. For a single fixed fact that can be read directly (a line count, one file's size) one command is enough and no repetition applies. It does not review other people's claims or reports.</p>

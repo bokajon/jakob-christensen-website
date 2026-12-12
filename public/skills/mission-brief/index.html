@@ -478,7 +478,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
   <main class="page-card">
     <h1 id="top">/mission-brief</h1>
     <p class="sum">Collects small tasks and builds them together in one batch</p>
-    <p class="byline"><span><b>Author</b><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a></span><span><b>Created</b><time datetime="2026-12-03">2026-12-03</time></span><span><b>Updated</b><time datetime="2026-12-07">2026-12-07</time></span></p>
+    <p class="byline"><span><b>Author</b><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a></span><span><b>Created</b><time datetime="2026-12-03">2026-12-03</time></span><span><b>Updated</b><time datetime="2026-12-12">2026-12-12</time></span></p>
     <p class="dl" id="download">
       <a class="btn" href="/agent-skills/mission-brief/SKILL.md" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download SKILL.md</a>
       <a href="/agent-skills/mission-brief/SKILL.md">Read SKILL.md</a>
@@ -500,7 +500,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <dt>Asks first</dt><dd>A gig that needs your taste or an irreversible step stays on the queue marked <code>needs you</code> and is not done.</dd>
     </dl></section>
     <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
-    <p>Keeps one queue of gigs per project (a gig is a small task the user wants made) in a file and works it off as a single package. &quot;/mission-brief &lt;gig&gt;&quot; or &quot;put this on the queue: ...&quot; appends a dated line, &quot;/mission-brief&quot; alone shows the open lines, &quot;/mission-brief go&quot; or &quot;work the queue&quot; does every open line in one run with one check at the end, strikes the finished lines and reports each as done or not possible. Not for a task the user wants done right now, and not for a to-do list the user keeps elsewhere.</p>
+    <p>Keeps one queue of gigs per project (a gig is a small task the user wants made) in a file and works it off as a single package. &quot;/mission-brief &lt;gig&gt;&quot; or &quot;put this on the queue: ...&quot; appends a dated line, &quot;/mission-brief&quot; alone shows the open lines, &quot;/mission-brief go&quot; or &quot;work the queue&quot; does every open line in one run with one check at the end, removes the finished lines and reports each as done, not possible or needs you. Not for a task the user wants done right now, and not for a to-do list the user keeps elsewhere.</p>
     <h2 id="install">Install</h2>
     <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><span></span><a href="/skills/cheap-agents/" title="Decides if a helper agent is worth it, and which model is good enough">/cheap-agents &rarr;</a></p></nav>

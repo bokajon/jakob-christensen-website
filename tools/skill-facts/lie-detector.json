@@ -4,5 +4,5 @@
 ["Deletes","It deletes nothing. It stops only processes it started itself, by their process id."],
 ["Runs scripts","It has no bundled scripts. It runs measurement commands such as timing loops and load readings."],
 ["Network","It never load-tests or repeats a command that calls a shared, remote or paid service."],
-["Asks first","It asks only when a series would take over 10 minutes and the user is present."]
+["Asks first","It asks before a repeat only when one run takes over 2 minutes or the whole series over 10 minutes, and only when you are there."]
 ]
