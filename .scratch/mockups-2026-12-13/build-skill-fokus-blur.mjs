@@ -66,7 +66,7 @@ const ui = `<div class="fx-veil" aria-hidden="true"></div>
     try { localStorage.setItem('fx-v', v); } catch (e) {}
     place();
   }
-  function skip(el) { return el.matches('script, style, link, .fx-bar, .fx-veil'); }
+  function skip(el) { return el.matches('script, style, link, .fx-bar, .fx-veil, .kit-trail'); }
   function mark() {
     document.querySelectorAll('.fx-dim, .fx-row, .fx-focus').forEach(function (e) { e.classList.remove('fx-dim', 'fx-row', 'fx-focus'); e.style.removeProperty('--d'); });
     open = document.querySelector('.skills details[open]:not(.is-closing)');
@@ -109,6 +109,43 @@ const ui = `<div class="fx-veil" aria-hidden="true"></div>
   addEventListener('scroll', place, { passive: true }); addEventListener('resize', place);
   document.querySelector('.fx-bar').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setV(b.dataset.v); });
   addEventListener('keydown', function (e) { if (/^[0-6]$/.test(e.key) && !e.target.closest('input, textarea')) setV(e.key); });
+  // "New here?" links: open the skill in place instead of jumping to it (Jakob, 2026-12-13).
+  // Desktop (wider than 768 px): the page does not move at all. Phone: the skill is often below the fold, so the page glides
+  // only as far as needed to show the open skill, and the back arrow appears as today.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('.start-line a[data-jump]'); if (!a) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var s = document.getElementById(a.dataset.jump); if (!s) return;
+    var g = s.closest('details.group'), wide = matchMedia('(min-width: 769px)').matches, y0 = scrollY;
+    var wait = g && !g.open ? 320 : 0;
+    // __kitNav makes the page's own group opener skip its "scroll down to the last row" step (it checks the flag ~280 ms after the click).
+    window.__kitNav = true; setTimeout(function () { window.__kitNav = false; }, wait + 900);
+    if (g && !g.open) g.querySelector('summary').click();
+    setTimeout(function () { if (!s.open || s.classList.contains('is-closing')) s.querySelector('summary').click(); }, wait);
+    if (wide) {
+      var t0 = performance.now();
+      (function hold() { if (scrollY !== y0) scrollTo({ left: scrollX, top: y0, behavior: "instant" }); if (performance.now() - t0 < wait + 700) setTimeout(hold, 16); })();
+    } else {
+      // Waits until the glides have settled (same position and height for 150 ms, polled by time, not by frames, since a
+      // background tab runs about 1 frame per second), else the scroll aims at a moving target.
+      var last = '', same = 0, t1 = performance.now();
+      setTimeout(function settle() {
+        var r = s.getBoundingClientRect(), key = Math.round(r.top) + '/' + Math.round(r.height);
+        same = key === last ? same + 1 : 0; last = key;
+        if (same < 3 && performance.now() - t1 < 2000) return setTimeout(settle, 50);
+        var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var out = function () { var q = s.getBoundingClientRect(); return q.top < 0 || q.bottom > innerHeight; };
+        var opts = { block: r.height > innerHeight * 0.8 ? 'start' : 'center' };
+        if (out()) {
+          s.scrollIntoView(Object.assign({ behavior: still ? 'auto' : 'smooth' }, opts));
+          // A smooth scroll sometimes does not start (seen at 375 px for /touch-grass), then it lands without the glide.
+          [700, 1400].forEach(function (ms) { setTimeout(function () { if (out()) s.scrollIntoView(Object.assign({ behavior: 'instant' }, opts)); }, ms); });
+        }
+        var trail = document.querySelector('.start-trail');
+        if (trail) { var b = trail.querySelector('.where b'); if (b) b.textContent = a.textContent; trail.classList.add('is-on'); }
+      }, wait + 450);
+    }
+  }, true);
   var saved = null; try { saved = localStorage.getItem('fx-v'); } catch (e) {}
   setV(saved || '3');
   addEventListener('load', function () {
