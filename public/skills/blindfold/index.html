@@ -23,6 +23,14 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192_v4.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon_v4.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/blindfold","description":"Blind-tests whether a changed prompt really is better","url":"https://jakobchristensen.com/skills/blindfold/","codeRepository":"https://jakobchristensen.com/agent-skills/blindfold/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script src="/skills/player.js" defer></script>
+  <style>
+    .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
+    .clip-bar{display:flex;align-items:center;gap:.6rem;font:14px monospace;white-space:nowrap}
+    .clip-bar button{width:50px;height:50px;border:none;background:none;color:inherit;cursor:pointer;font-size:17px}
+    .clip-bar input{flex:1;min-width:0;height:44px;accent-color:var(--accent);cursor:pointer}
+    .clip-bar button:hover{color:var(--accent)}
+  </style>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; }
     * { box-sizing: border-box; }
@@ -572,6 +580,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/blindfold/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/blindfold/skills/blindfold" target="_blank" rel="noopener">GitHub Source</a>
     </p>
+    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/blindfold/demo.webp" aria-label="Two judges compare anonymous answers before learning which prompt produced each one."><source src="/skills/blindfold/demo.webm" type="video/webm"><source src="/skills/blindfold/demo.mp4" type="video/mp4"></video></figure>
     <p>After you rewrite a <span class="term" data-term="prompt">prompt</span>, it is easy to believe it helped but hard to know. A new version feels better almost by default.</p>
     <p><strong>This <span class="term" data-term="skill">skill</span> tests blind whether a changed prompt, skill or <span class="term" data-term="agent">agent</span> really does better than the old version and than using none at all.</strong> Blind means the judges do not know which version wrote which text. It can also let blind readers check many texts, after first testing those readers on examples with known answers.</p>
     <figure class="shot"><img src="/skills/blindfold/workflow_r3_v2.png" width="2172" height="724" alt="Diagram of the blindfold modes. Compare names the setup and asks for your OK, where a no starts nothing. It picks cases, writes down the right answers first, runs fresh contexts, anonymizes the answers and lets blind judges count. If the first case is worse in both runs and with both judges it reports a failed first check, otherwise it goes on with the other cases, spot checks and ends with the verdict and storing it. Writing down the right answers first applies to new cases only. Audit names the setup and asks for your OK, builds a set of texts with known problems, fixes the pass mark and tests the blind readers on it, and adjusts the reader prompt and tests again until the pass mark is met. Then it runs the readers over all texts and checks the findings, and backs up first, then fixes texts, only if you approve the fix list." loading="lazy"><figcaption>In compare mode it asks whether a new version really beats both the old version and no version at all, judged blind and counted, and it stops early when the first case is already worse in both runs and with both judges. In audit mode it first checks that blind readers find known problems (they must reach a pass mark that is fixed in advance) before a clean result over many texts is trusted, and it changes texts only after you approve the list. The picture leaves out the pool of extra findings that readers report beyond the known ones, rejecting findings that the current document does not confirm, the inconclusive verdict, stopping and reporting when readers stay below the pass mark, and your agreement before an open-items list is changed.</figcaption></figure>

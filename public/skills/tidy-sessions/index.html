@@ -23,6 +23,14 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192_v4.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon_v4.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/tidy-sessions","description":"Archives finished sessions in Claude Code Desktop, keeps the rest","url":"https://jakobchristensen.com/skills/tidy-sessions/","codeRepository":"https://jakobchristensen.com/agent-skills/tidy-sessions/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script src="/skills/player.js" defer></script>
+  <style>
+    .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
+    .clip-bar{display:flex;align-items:center;gap:.6rem;font:14px monospace;white-space:nowrap}
+    .clip-bar button{width:50px;height:50px;border:none;background:none;color:inherit;cursor:pointer;font-size:17px}
+    .clip-bar input{flex:1;min-width:0;height:44px;accent-color:var(--accent);cursor:pointer}
+    .clip-bar button:hover{color:var(--accent)}
+  </style>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; }
     * { box-sizing: border-box; }
@@ -572,6 +580,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/tidy-sessions/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/tidy-sessions/skills/tidy-sessions" target="_blank" rel="noopener">GitHub Source</a>
     </p>
+    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/tidy-sessions/demo.webp" aria-label="Two chats report success. The one with uncommitted edits stays open and the settled chat goes to the archive."><source src="/skills/tidy-sessions/demo.webm" type="video/webm"><source src="/skills/tidy-sessions/demo.mp4" type="video/mp4"></video></figure>
     <p>Finished <span class="term" data-term="session">sessions</span> pile up in the sidebar of the Claude desktop app until the list is too long to find anything.</p>
     <p><strong>This <span class="term" data-term="skill">skill</span> archives your finished sessions and keeps every session that still has unfinished work.</strong></p>
     <figure class="shot"><img src="/skills/tidy-sessions/workflow_A_r2_v1.png" width="2172" height="724" alt="First diagram of the tidy-sessions flow: check that the app tools are present or stop, list the sessions and the current one (a cut-off list or a failed lookup sets a dry run), go to the report when the tidy list is empty, otherwise read each ending and for each session check whether the ending is readable, then git and children, and whether it is settled and not live. Settled sessions go on, unclear endings are kept, all other sessions are kept with a reason." loading="lazy"><figcaption>The skill checks that the app tools exist, lists the sessions and reads how each one ended. A session with a final report goes on to the <span class="term" data-term="git">git</span> and sub-session check, and so does an unclear ending idle for 3 days or a direct question idle for 2 days. Sessions with any other ending, a failed or empty read or a git problem are kept and named in the report. Left out: the other settled signs, the extra conditions of the two idle rules (not pinned, not running, no running sub-session), the note about the open question that the 2-day case writes to a file before archiving, asking for a longer session list when the first one is full and the mode that only reports what is waiting and archives nothing.</figcaption></figure>

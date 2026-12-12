@@ -23,6 +23,14 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192_v4.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon_v4.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/lie-detector","description":"Makes your agent measure claims like faster, smaller or unused","url":"https://jakobchristensen.com/skills/lie-detector/","codeRepository":"https://jakobchristensen.com/agent-skills/lie-detector/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script src="/skills/player.js" defer></script>
+  <style>
+    .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
+    .clip-bar{display:flex;align-items:center;gap:.6rem;font:14px monospace;white-space:nowrap}
+    .clip-bar button{width:50px;height:50px;border:none;background:none;color:inherit;cursor:pointer;font-size:17px}
+    .clip-bar input{flex:1;min-width:0;height:44px;accent-color:var(--accent);cursor:pointer}
+    .clip-bar button:hover{color:var(--accent)}
+  </style>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; }
     * { box-sizing: border-box; }
@@ -573,6 +581,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/lie-detector/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/lie-detector/skills/lie-detector" target="_blank" rel="noopener">GitHub Source</a>
     </p>
+    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/lie-detector/demo.webp" aria-label="Two sample test series confirm that the median page load time fell from 500 to 480 milliseconds."><source src="/skills/lie-detector/demo.webm" type="video/webm"><source src="/skills/lie-detector/demo.mp4" type="video/mp4"></video></figure>
     <p><span class="term" data-term="agent">Agents</span> often report that something is now faster, smaller or unused after one run, or without running anything at all. Such a claim sounds certain and is usually not measured.</p>
     <p><strong>This <span class="term" data-term="skill">skill</span> has the agent measure every claim about speed, size, share, ranking or unused code in your software, and mark what it could not measure as "not checked".</strong></p>
     <figure class="shot"><img src="/skills/lie-detector/workflow_r2_v2.png" width="2172" height="724" alt="Diagram of the lie-detector flow: name the claim and unit, then stop with not checked if it cannot be measured here. Otherwise take the value from the running app. A fixed size or count is read once and goes to the verdict table. Anything else gets a machine load check, stops with not checked if it is not safe to repeat, and is warmed up and repeated, with five more runs once if the spread is over 10 percent. After the median and spread, a second series with the same verdict goes to the table, a different verdict ends as not reproduced and a series that is too long to repeat ends as seen once." loading="lazy"><figcaption>The skill measures a claim about software with a warm-up, repeated runs and values taken from the running app, and a fixed size or count is simply read once. A claim counts as confirmed only when a second series gives the same verdict. Otherwise it ends as not reproduced, seen once or not checked. The picture leaves out the mark for a noisy result after the extra runs, the note on machine load, the wait while another <span class="term" data-term="session">session</span> is merging into the main <span class="term" data-term="branch">branch</span>, the rule for <span class="term" data-term="percentile">percentile</span> claims such as p95 and the go-ahead question before a repeat. It also draws the "too long to repeat" case after the first series, although the skill decides that before the series starts.</figcaption></figure>

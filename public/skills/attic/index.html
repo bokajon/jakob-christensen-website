@@ -25,9 +25,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/attic","description":"Archives sessions that have a ✓ check mark in Claude Code Desktop","url":"https://jakobchristensen.com/skills/attic/","codeRepository":"https://jakobchristensen.com/agent-skills/attic/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
   <script src="/skills/player.js" defer></script>
   <style>
-    .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121211;aspect-ratio:16/9}
-    .shot video:has(source[media]){aspect-ratio:auto 1680/946}
-    @media(max-width:700px){.shot video:has(source[media]){aspect-ratio:auto 760/1248}}
+    .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
     .clip-bar{display:flex;align-items:center;gap:.6rem;font:14px monospace;white-space:nowrap}
     .clip-bar button{width:50px;height:50px;border:none;background:none;color:inherit;cursor:pointer;font-size:17px}
     .clip-bar input{flex:1;min-width:0;height:44px;accent-color:var(--accent);cursor:pointer}
@@ -582,7 +580,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/attic/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/attic/skills/attic" target="_blank" rel="noopener">GitHub Source</a>
     </p>
-    <figure class="shot"><video controls muted loop playsinline preload="metadata" aria-label="The release notes and login fix move to the archive. The running review, the unmarked color discussion and the recently active menu chat stay in the sidebar."><source src="/skills/attic/example.mp4" type="video/mp4"></video><figcaption>The color discussion stays because it has no ✓. You can restore either archived chat later.</figcaption></figure>
+    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/attic/demo.webp" aria-label="The release notes and login fix move to the archive. The running review, the unmarked color discussion and the recently active menu chat stay in the sidebar."><source src="/skills/attic/demo.webm" type="video/webm"><source src="/skills/attic/demo.mp4" type="video/mp4"></video><figcaption>The color discussion stays because it has no ✓. You can restore either archived chat later.</figcaption></figure>
     <p>Finished chats pile up in the sidebar of the Claude desktop app.</p>
     <p><strong>This <span class="term" data-term="skill">skill</span> archives an idle <span class="term" data-term="session">session</span> only if its title starts with a ✓ check mark.</strong> Sessions that another session started (its sub-sessions) are kept unless they carry a ✓ check mark too.</p>
     <section class="chain" aria-labelledby="chain-h">

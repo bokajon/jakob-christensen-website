@@ -23,6 +23,14 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192_v4.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon_v4.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/media-review","description":"Checks generated images, audio, video and 3D models against your brief","url":"https://jakobchristensen.com/skills/media-review/","codeRepository":"https://jakobchristensen.com/agent-skills/media-review/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script src="/skills/player.js" defer></script>
+  <style>
+    .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
+    .clip-bar{display:flex;align-items:center;gap:.6rem;font:14px monospace;white-space:nowrap}
+    .clip-bar button{width:50px;height:50px;border:none;background:none;color:inherit;cursor:pointer;font-size:17px}
+    .clip-bar input{flex:1;min-width:0;height:44px;accent-color:var(--accent);cursor:pointer}
+    .clip-bar button:hover{color:var(--accent)}
+  </style>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; }
     * { box-sizing: border-box; }
@@ -568,6 +576,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/media-review/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/media-review/skills/media-review" target="_blank" rel="noopener">GitHub Source</a>
     </p>
+    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/media-review/demo.webp" aria-label="A sample sunset clip meets the resolution and duration requirements. You decide whether the mood feels peaceful."><source src="/skills/media-review/demo.webm" type="video/webm"><source src="/skills/media-review/demo.mp4" type="video/mp4"></video></figure>
     <p>A good <span class="term" data-term="prompt">prompt</span> does not guarantee a good result: a generated image, voice or clip can look or sound right at first and still miss what you asked for.</p>
     <p><strong>This <span class="term" data-term="skill">skill</span> checks images, audio, video and 3D models that another <span class="term" data-term="model">model</span> made against your requirements, measures the actual files where a tool exists, and tells you up front which parts only your eyes or ears can judge.</strong></p>
     <figure class="shot"><img src="/skills/media-review/workflow_r1_v1.png" width="2172" height="724" alt="Flow diagram of the media-review steps: mark each check as measurable or judged, ask the user about cost when the run is billed per unit, generate one sample, check the file, compare a reference if relative, record a verdict per asset, show what passed and wait for the go, or regenerate under a new name and report after the same check failed twice." loading="lazy"><figcaption>The skill turns the request into checks, asks you before a paid run, generates one sample, checks the file itself and shows only what passed together with a verdict table. A failed generation is retried under a new name and reported after two failures of the same check. Left out: what happens when you answer the cost question with anything but a yes, that an unclear cost counts as paid, the sample rule for slow runs, scaling up to the full run after your yes, the case where the compare step is skipped, the full table with failed and unchecked assets, the exact check <span class="term" data-term="script">scripts</span> and their options, the rule to keep prompt and settings with each asset, the stop for a voice or likeness and the ask before downloading a link.</figcaption></figure>

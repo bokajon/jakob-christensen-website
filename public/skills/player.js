@@ -3,7 +3,6 @@ for (const video of document.querySelectorAll(".shot video")) {
   bar.className = "clip-bar";
   bar.innerHTML = '<button type="button"></button><input type="range" min="0" step="0.001" value="0" disabled aria-label="Video position"><span></span>';
   const [toggle, seek, time] = bar.children;
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const clock = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
   let frame = 0;
   function position() {
@@ -21,14 +20,16 @@ for (const video of document.querySelectorAll(".shot video")) {
     frame = video.paused || video.ended ? 0 : requestAnimationFrame(animate);
   }
   function update() {
-    toggle.setAttribute("aria-label", video.paused ? "Play" : "Pause");
-    toggle.textContent = video.paused ? "▶" : "❚❚";
+    const action = video.ended ? "Replay" : video.paused ? "Play" : "Pause";
+    toggle.setAttribute("aria-label", action);
+    toggle.textContent = video.ended ? "↻" : video.paused ? "▶" : "❚❚";
     seek.disabled = !Number.isFinite(video.duration) || video.duration <= 0;
     if (!seek.disabled) seek.max = video.duration;
     cancelAnimationFrame(frame);
     animate();
   }
   function play() {
+    if (video.ended) video.currentTime = 0;
     video.play().catch(update);
   }
   function togglePlay() {
@@ -82,9 +83,4 @@ for (const video of document.querySelectorAll(".shot video")) {
   if (video.readyState >= 2) ensureSeeking();
   else video.addEventListener("loadeddata", ensureSeeking, { once: true });
   update();
-  if (!motion.matches) play();
-  motion.addEventListener("change", event => { if (event.matches) video.pause(); });
-  new MutationObserver(() => {
-    if (document.documentElement.classList.contains("rm")) video.pause();
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 }

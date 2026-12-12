@@ -23,6 +23,14 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192_v4.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon_v4.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/sprite-shop","description":"Turns a 3D model's motion into pixel sprites","url":"https://jakobchristensen.com/skills/sprite-shop/","codeRepository":"https://jakobchristensen.com/agent-skills/sprite-shop/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script src="/skills/player.js" defer></script>
+  <style>
+    .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
+    .clip-bar{display:flex;align-items:center;gap:.6rem;font:14px monospace;white-space:nowrap}
+    .clip-bar button{width:50px;height:50px;border:none;background:none;color:inherit;cursor:pointer;font-size:17px}
+    .clip-bar input{flex:1;min-width:0;height:44px;accent-color:var(--accent);cursor:pointer}
+    .clip-bar button:hover{color:var(--accent)}
+  </style>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; }
     * { box-sizing: border-box; }
@@ -568,6 +576,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/sprite-shop/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/sprite-shop/skills/sprite-shop" target="_blank" rel="noopener">GitHub Source</a>
     </p>
+    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/sprite-shop/demo.webp" aria-label="A walking robot becomes four pixel art poses with a shared palette and outline."><source src="/skills/sprite-shop/demo.webm" type="video/webm"><source src="/skills/sprite-shop/demo.mp4" type="video/mp4"></video></figure>
     <p>A 3D character with an animation looks out of place in a pixel-art game. Rendered small, the model turns into brown mush that shimmers from frame to frame. Redrawing every walk, hit and idle by hand takes days, which is why many small projects give up on animated 3D figures.</p>
     <p><strong>This <span class="term" data-term="skill">skill</span> renders every clip of a 3D model in <span class="term" data-term="blender">Blender</span> as small <span class="term" data-term="sprite">sprites</span>, snaps all of them to one fixed palette with light steps and a 1 px outline, and moves the animation in steps instead of smoothly.</strong></p>
     <p>It reads a GLB or FBX file with clips. That can be the output of <a href="/skills/chop-shop/">/chop-shop</a>, whose clips move parts without a skeleton, or a skinned figure. A Mixamo-rigged figure was tested as GLB and as an FBX exported by Blender, but a fresh Mixamo FBX download was not. A launcher finds Blender, lists the clips and renders them. Every pixel of a sprite is decided by a vote among 36 render samples, so the edges stay calm. The colors of the whole model are reduced to a handful of base colors, and each of them gets a shadow, a middle and a light step, taken from a second render of the white model under a fixed light. A pixel that stands alone in a different color takes the color around it.</p>

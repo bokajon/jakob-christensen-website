@@ -23,6 +23,14 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192_v4.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon_v4.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/strays","description":"Finds commits you never pushed, and pushes them after your OK","url":"https://jakobchristensen.com/skills/strays/","codeRepository":"https://jakobchristensen.com/agent-skills/strays/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script src="/skills/player.js" defer></script>
+  <style>
+    .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
+    .clip-bar{display:flex;align-items:center;gap:.6rem;font:14px monospace;white-space:nowrap}
+    .clip-bar button{width:50px;height:50px;border:none;background:none;color:inherit;cursor:pointer;font-size:17px}
+    .clip-bar input{flex:1;min-width:0;height:44px;accent-color:var(--accent);cursor:pointer}
+    .clip-bar button:hover{color:var(--accent)}
+  </style>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; }
     * { box-sizing: border-box; }
@@ -573,6 +581,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/strays/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/strays/skills/strays" target="_blank" rel="noopener">GitHub Source</a>
     </p>
+    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/strays/demo.webp" aria-label="Two local commits reach the remote branch after approval. A final check confirms both copies match."><source src="/skills/strays/demo.webm" type="video/webm"><source src="/skills/strays/demo.mp4" type="video/mp4"></video></figure>
     <p>Work you have <span class="term" data-term="commit">committed</span> but never <span class="term" data-term="push">pushed</span> is easy to forget. If your computer fails, that work exists nowhere else.</p>
     <p><strong>This <span class="term" data-term="skill">skill</span> finds <span class="term" data-term="git">git</span> commits that exist only on your computer, whether they sit on a side <span class="term" data-term="branch">branch</span>, on the wrong branch or in a <span class="term" data-term="worktree">worktree</span>, and shows them in one table before anything is sent.</strong></p>
     <figure class="shot"><img src="/skills/strays/workflow_r5_v3a.png" width="2172" height="724" alt="Diagram, part A of the strays flow: count the remotes (none stops, several asks which), fetch without pruning and stop with the error if that fails, find the default branch (a failed lookup stops all pushes, no default asks you), sort every branch and show the overview table, then end if there is nothing to push or only a lookup was asked, otherwise skip or ask the push question, and continue in part B." loading="lazy"><figcaption>Part A: the skill first finds the <span class="term" data-term="remote">remote</span> and the default branch, shows one table of what is only on your computer and pushes nothing until you answer.</figcaption></figure>

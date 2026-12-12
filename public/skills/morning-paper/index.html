@@ -23,6 +23,14 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192_v4.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon_v4.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/morning-paper","description":"After a break, shows where your work stands in one report","url":"https://jakobchristensen.com/skills/morning-paper/","codeRepository":"https://jakobchristensen.com/agent-skills/morning-paper/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script src="/skills/player.js" defer></script>
+  <style>
+    .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
+    .clip-bar{display:flex;align-items:center;gap:.6rem;font:14px monospace;white-space:nowrap}
+    .clip-bar button{width:50px;height:50px;border:none;background:none;color:inherit;cursor:pointer;font-size:17px}
+    .clip-bar input{flex:1;min-width:0;height:44px;accent-color:var(--accent);cursor:pointer}
+    .clip-bar button:hover{color:var(--accent)}
+  </style>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; }
     * { box-sizing: border-box; }
@@ -568,6 +576,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/morning-paper/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/morning-paper/skills/morning-paper" target="_blank" rel="noopener">GitHub Source</a>
     </p>
+    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/morning-paper/demo.webp" aria-label="One briefing brings together a question about a cover photo, an unfinished menu and a local commit."><source src="/skills/morning-paper/demo.webm" type="video/webm"><source src="/skills/morning-paper/demo.mp4" type="video/mp4"></video></figure>
     <p>After a break, what is still open is spread over many places: chat <span class="term" data-term="session">sessions</span>, to-do files and <span class="term" data-term="git">git</span> <span class="term" data-term="repository">repositories</span>. Collecting it by hand takes a long time, and you may still miss something.</p>
     <p><strong>This <span class="term" data-term="skill">skill</span> reads all of them and gives you one report: sessions waiting for you, open items in the to-do lists of your projects, git work that exists only on your machine, scheduled tasks and your <span class="term" data-term="token">token</span> usage.</strong></p>
     <figure class="shot"><img src="/skills/morning-paper/workflow_A_r1_v1.png" width="2172" height="724" alt="Flow diagram of the morning-paper report: check for a settings file and ask for the project folder if missing, run the scan script, report lists and git as not checked when the scan did not end with the repos checked, read and sort sessions when the session tools exist or report sessions as not checked, add news when asked, then tasks and usage and the report." loading="lazy"><figcaption>The skill is read-only: it finds the settings, scans the project lists and git state, reads and sorts the coding sessions, adds news when asked and ends in one report. Missing tools or a failed scan are reported as not checked. Left out: the crash mode (the second diagram below), the choice to decline saving the settings, the retry with a relaxed execution policy that needs the user's yes, the question about list file names when no list matches, the checks of session folders outside the roots, the four session blocks, the news flag of the scan, the not-checked lines of the extras, the settings details and what the report holds item by item.</figcaption></figure>

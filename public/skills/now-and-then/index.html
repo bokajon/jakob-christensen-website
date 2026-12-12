@@ -23,6 +23,14 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192_v4.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon_v4.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/now-and-then","description":"Remembers decisions and open points, so every session knows them","url":"https://jakobchristensen.com/skills/now-and-then/","codeRepository":"https://jakobchristensen.com/agent-skills/now-and-then/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script src="/skills/player.js" defer></script>
+  <style>
+    .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
+    .clip-bar{display:flex;align-items:center;gap:.6rem;font:14px monospace;white-space:nowrap}
+    .clip-bar button{width:50px;height:50px;border:none;background:none;color:inherit;cursor:pointer;font-size:17px}
+    .clip-bar input{flex:1;min-width:0;height:44px;accent-color:var(--accent);cursor:pointer}
+    .clip-bar button:hover{color:var(--accent)}
+  </style>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; }
     * { box-sizing: border-box; }
@@ -572,6 +580,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/now-and-then/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/now-and-then/skills/now-and-then" target="_blank" rel="noopener">GitHub Source</a>
     </p>
+    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/now-and-then/demo.webp" aria-label="A new chat recalls the dark background rule and asks before switching to a light background."><source src="/skills/now-and-then/demo.webm" type="video/webm"><source src="/skills/now-and-then/demo.mp4" type="video/mp4"></video></figure>
     <p><span class="term" data-term="agent">Agents</span> forget what you settled last week, so in every new <span class="term" data-term="session">session</span> you explain the same name or rule again.</p>
     <p><strong>This <span class="term" data-term="skill">skill</span> writes down what you decide about a project in a dated log (DECISIONS.md) and keeps the current state and the open points in a short second file (STATE.md). Every session starts by reading both. STATE.md stays under 40 lines and is read in full. DECISIONS.md is read in full up to 300 lines. Above that, only its last 100 lines are read, plus a search for the topic at hand.</strong></p>
     <p>A decision goes into the log the moment you state it. When you later ask for something that contradicts an earlier decision, the agent stops and asks whether the decision has changed. If your message already names the new choice, it records the change and goes ahead. Old entries stay readable, and both files are created or <span class="term" data-term="commit">committed</span> only with your yes. The skill never stores keys or personal data, and an entry in the log never counts as permission to commit, <span class="term" data-term="deploy">deploy</span> or delete.</p>

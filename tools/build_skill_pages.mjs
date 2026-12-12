@@ -237,9 +237,7 @@ for (const s of skills) {
   const player = pageText(s).some(l => l.includes("<video ")) ? `
   <script src="/skills/player.js" defer></script>
   <style>
-    .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121211;aspect-ratio:16/9}
-    .shot video:has(source[media]){aspect-ratio:auto 1680/946}
-    @media(max-width:700px){.shot video:has(source[media]){aspect-ratio:auto 760/1248}}
+    .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
     .clip-bar{display:flex;align-items:center;gap:.6rem;font:14px monospace;white-space:nowrap}
     .clip-bar button{width:50px;height:50px;border:none;background:none;color:inherit;cursor:pointer;font-size:17px}
     .clip-bar input{flex:1;min-width:0;height:44px;accent-color:var(--accent);cursor:pointer}

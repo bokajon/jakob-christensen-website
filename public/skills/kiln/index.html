@@ -23,6 +23,14 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192_v4.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon_v4.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/kiln","description":"Builds a batch of game props end to end","url":"https://jakobchristensen.com/skills/kiln/","codeRepository":"https://jakobchristensen.com/agent-skills/kiln/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script src="/skills/player.js" defer></script>
+  <style>
+    .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
+    .clip-bar{display:flex;align-items:center;gap:.6rem;font:14px monospace;white-space:nowrap}
+    .clip-bar button{width:50px;height:50px;border:none;background:none;color:inherit;cursor:pointer;font-size:17px}
+    .clip-bar input{flex:1;min-width:0;height:44px;accent-color:var(--accent);cursor:pointer}
+    .clip-bar button:hover{color:var(--accent)}
+  </style>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; }
     * { box-sizing: border-box; }
@@ -568,6 +576,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/kiln/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/kiln/skills/kiln" target="_blank" rel="noopener">GitHub Source</a>
     </p>
+    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/kiln/demo.webp" aria-label="Ten painted designs become one 3D model. Kiln separates the props and reduces the mine cart from 128,970 triangles to 6,000."><source src="/skills/kiln/demo.webm" type="video/webm"><source src="/skills/kiln/demo.mp4" type="video/mp4"></video></figure>
     <p>A game needs many small props: barrels, carts, fences, crosses. Each one drawn and modeled by hand takes an afternoon, and ten of them in a matching style take a week. Generators can make each step, but gluing them together by hand (paint a sheet, build a model, cut it apart, make it light enough for a game) is where the time goes.</p>
     <p><strong>This <span class="term" data-term="skill">skill</span> runs that whole chain for one batch of ten props. You type a word or a list, and it picks ten assets from your project's catalog, paints them on one sheet with Codex, builds one 3D model from the sheet with Tripo (a service that generates 3D models from images), cuts the model into ten named parts and thins each part to a game version.</strong></p>
     <figure class="shot"><img src="/skills/kiln/workflow_r2_v1.png" width="2172" height="724" alt="Diagram of the kiln flow: the launcher reads the project config, runs a first-use setup if there is none, stops and says so for an unknown kind, otherwise picks ten assets, writes the sheet prompt and starts one fresh session. That session paints the sheet with Codex, builds the model with Tripo, cuts and thins the parts, writes the closing page, commits and integrates, and files the result in the library." loading="lazy"><figcaption>The skill reads the project config, picks ten assets from the catalog and starts one fresh <span class="term" data-term="session">session</span> that does the work. The picture shows the default kind, props (ten assets per sheet), and leaves out the other kinds (one asset, building modules) and the checks and retries inside that session.</figcaption></figure>

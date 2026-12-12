@@ -23,6 +23,14 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192_v4.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon_v4.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/touch-grass","description":"Works through your plan alone while you are away, then reports back","url":"https://jakobchristensen.com/skills/touch-grass/","codeRepository":"https://jakobchristensen.com/agent-skills/touch-grass/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script src="/skills/player.js" defer></script>
+  <style>
+    .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
+    .clip-bar{display:flex;align-items:center;gap:.6rem;font:14px monospace;white-space:nowrap}
+    .clip-bar button{width:50px;height:50px;border:none;background:none;color:inherit;cursor:pointer;font-size:17px}
+    .clip-bar input{flex:1;min-width:0;height:44px;accent-color:var(--accent);cursor:pointer}
+    .clip-bar button:hover{color:var(--accent)}
+  </style>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; }
     * { box-sizing: border-box; }
@@ -568,6 +576,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/touch-grass/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/touch-grass/skills/touch-grass" target="_blank" rel="noopener">GitHub Source</a>
     </p>
+    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/touch-grass/demo.webp" aria-label="The agent follows the plan, records a reversible layout choice and leaves the portrait choice to you."><source src="/skills/touch-grass/demo.webm" type="video/webm"><source src="/skills/touch-grass/demo.mp4" type="video/mp4"></video></figure>
     <p>When you step away from the computer, an <span class="term" data-term="agent">agent</span> usually stops at its next question, and the <span class="term" data-term="session">session</span> waits for hours until you return.</p>
     <p><strong>This <span class="term" data-term="skill">skill</span> lets the agent work through your existing plan or task list alone, to the end. It answers each open question with its own recommendation, skips what only you can decide and finishes with a color-coded report.</strong></p>
     <p>Every decision becomes its own small <span class="term" data-term="commit">commit</span>, with a log entry that says how to undo it. Outside <span class="term" data-term="git">git</span> it logs which files it changed and how to undo that by hand. Some things always wait for you: deleting what has no backup, <span class="term" data-term="push">pushing</span>, publishing, spending money and signing in. <span class="term" data-term="deploy">Deploys</span> wait as well, unless your project instructions allow them while you are away. When a step fails, the agent tries three different approaches before it reports the step as failed.</p>

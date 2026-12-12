@@ -23,6 +23,14 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192_v4.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon_v4.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/fingerprints","description":"Checks a folder for names, paths and keys before you share it","url":"https://jakobchristensen.com/skills/fingerprints/","codeRepository":"https://jakobchristensen.com/agent-skills/fingerprints/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script src="/skills/player.js" defer></script>
+  <style>
+    .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
+    .clip-bar{display:flex;align-items:center;gap:.6rem;font:14px monospace;white-space:nowrap}
+    .clip-bar button{width:50px;height:50px;border:none;background:none;color:inherit;cursor:pointer;font-size:17px}
+    .clip-bar input{flex:1;min-width:0;height:44px;accent-color:var(--accent);cursor:pointer}
+    .clip-bar button:hover{color:var(--accent)}
+  </style>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; }
     * { box-sizing: border-box; }
@@ -568,6 +576,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/fingerprints/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/fingerprints/skills/fingerprints" target="_blank" rel="noopener">GitHub Source</a>
     </p>
+    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/fingerprints/demo.webp" aria-label="A scan flags an email address and a local folder path without editing the file."><source src="/skills/fingerprints/demo.webm" type="video/webm"><source src="/skills/fingerprints/demo.mp4" type="video/mp4"></video></figure>
     <p>A folder you share can carry your name, a home folder path or a key without you noticing, and once it is published, it is hard to take back.</p>
     <p><strong>This <span class="term" data-term="skill">skill</span> checks a skill, <span class="term" data-term="repository">repository</span>, project or site before you share it and lists what to fix: private words you give it, absolute and home paths, email addresses, keys and <span class="term" data-term="token">tokens</span>.</strong></p>
     <p>It changes nothing unless you ask for fixes. It does not read the <span class="term" data-term="git">git</span> history, so old <span class="term" data-term="commit">commits</span> are not checked, and it does not replace a dedicated secret scanner. For a skill folder it also reports wrong or missing fields in SKILL.md. The option <code>--no-dashes</code> also reports em and en dashes, and <code>--english</code> adds a hint when a file looks partly German.</p>

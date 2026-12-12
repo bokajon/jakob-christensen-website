@@ -23,6 +23,14 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192_v4.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon_v4.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/chop-shop","description":"Cuts a one-piece 3D model into parts that move","url":"https://jakobchristensen.com/skills/chop-shop/","codeRepository":"https://jakobchristensen.com/agent-skills/chop-shop/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script src="/skills/player.js" defer></script>
+  <style>
+    .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
+    .clip-bar{display:flex;align-items:center;gap:.6rem;font:14px monospace;white-space:nowrap}
+    .clip-bar button{width:50px;height:50px;border:none;background:none;color:inherit;cursor:pointer;font-size:17px}
+    .clip-bar input{flex:1;min-width:0;height:44px;accent-color:var(--accent);cursor:pointer}
+    .clip-bar button:hover{color:var(--accent)}
+  </style>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; }
     * { box-sizing: border-box; }
@@ -568,6 +576,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/chop-shop/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/chop-shop/skills/chop-shop" target="_blank" rel="noopener">GitHub Source</a>
     </p>
+    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/chop-shop/demo.webp" aria-label="A cabinet door separates from the model. After you approve the cut, the door swings on its left hinge."><source src="/skills/chop-shop/demo.webm" type="video/webm"><source src="/skills/chop-shop/demo.mp4" type="video/mp4"></video></figure>
     <p>A 3D model often comes as one solid piece, whether it was generated, scanned or downloaded. A car, a turret or a cupboard looks right, but nothing on it can turn, swing or open until it is cut into parts.</p>
     <p><strong>This <span class="term" data-term="skill">skill</span> cuts the model into named parts with their own pivots, gives the parts motion clips that need no skeleton, and exports GLB, FBX for Unreal or Unity, and STL per part for 3D printing.</strong></p>
     <p>It works on anything <span class="term" data-term="blender">Blender</span> can import. It measures the model first (size, loose islands, histograms along each axis). Then you or the <span class="term" data-term="agent">agent</span> writes a small parts file: a name, a parent, a pivot and a role for each part, and rules that say which triangles belong where. The cut <span class="term" data-term="script">script</span> builds the node tree and closes the cut faces. It then renders a color-coded parts sheet with an exploded view and stops, so you can check the cuts before anything is animated.</p>

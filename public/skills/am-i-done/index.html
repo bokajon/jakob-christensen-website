@@ -23,6 +23,14 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192_v4.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon_v4.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/am-i-done","description":"Checks whether the whole task is finished before you close the chat","url":"https://jakobchristensen.com/skills/am-i-done/","codeRepository":"https://jakobchristensen.com/agent-skills/am-i-done/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script src="/skills/player.js" defer></script>
+  <style>
+    .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
+    .clip-bar{display:flex;align-items:center;gap:.6rem;font:14px monospace;white-space:nowrap}
+    .clip-bar button{width:50px;height:50px;border:none;background:none;color:inherit;cursor:pointer;font-size:17px}
+    .clip-bar input{flex:1;min-width:0;height:44px;accent-color:var(--accent);cursor:pointer}
+    .clip-bar button:hover{color:var(--accent)}
+  </style>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; }
     * { box-sizing: border-box; }
@@ -574,6 +582,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/am-i-done/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/am-i-done/skills/am-i-done" target="_blank" rel="noopener">GitHub Source</a>
     </p>
+    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/am-i-done/demo.webp" aria-label="The menu change passes its tests, but a linked chat still needs a decision about the cover photo."><source src="/skills/am-i-done/demo.webm" type="video/webm"><source src="/skills/am-i-done/demo.mp4" type="video/mp4"></video></figure>
     <p>When you close a chat, it is hard to know whether anything is left behind. Work can sit in another <span class="term" data-term="session">session</span>, in a change nobody <span class="term" data-term="commit">committed</span> or in a request that was quietly dropped, and nobody remembers it afterwards.</p>
     <p><strong>This <span class="term" data-term="skill">skill</span> goes through everything the chat set in motion and lists what is still open:</strong> requests you made that were never done, sessions that still run or wait for you, and work that is not yet committed, <span class="term" data-term="merge">merged</span> into the main <span class="term" data-term="branch">branch</span> or <span class="term" data-term="deploy">deployed</span>.</p>
     <p>It answers with a color. Green means you can close the chat, orange means no open item was found but some parts could not be checked, and red comes with a list of what is open. It only reports: it never fixes anything and never archives a session. On green it marks the session finished. It also offers once to add a rule to your <span class="term" data-term="rules-file">instruction file</span> (CLAUDE.md or <span class="term" data-term="agents-md">AGENTS.md</span>) so that every finished chat ends with one short line per thing done, one line for what was suggested but deliberately left out, and then "Done." alone as the last paragraph. The word shows at a glance that the chat is closed.</p>

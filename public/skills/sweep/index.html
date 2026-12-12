@@ -23,6 +23,14 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192_v4.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon_v4.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/sweep","description":"Frees disk space on Windows drives, deletes only what you approve","url":"https://jakobchristensen.com/skills/sweep/","codeRepository":"https://jakobchristensen.com/agent-skills/sweep/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script src="/skills/player.js" defer></script>
+  <style>
+    .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
+    .clip-bar{display:flex;align-items:center;gap:.6rem;font:14px monospace;white-space:nowrap}
+    .clip-bar button{width:50px;height:50px;border:none;background:none;color:inherit;cursor:pointer;font-size:17px}
+    .clip-bar input{flex:1;min-width:0;height:44px;accent-color:var(--accent);cursor:pointer}
+    .clip-bar button:hover{color:var(--accent)}
+  </style>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; }
     * { box-sizing: border-box; }
@@ -568,6 +576,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/sweep/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/sweep/skills/sweep" target="_blank" rel="noopener">GitHub Source</a>
     </p>
+    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/sweep/demo.webp" aria-label="You approve clearing the build cache. The photos stay in place and the free space is measured again."><source src="/skills/sweep/demo.webm" type="video/webm"><source src="/skills/sweep/demo.mp4" type="video/mp4"></video></figure>
     <p>Windows slowly fills the system drive with caches and temp files that programs rebuild on their own, until the drive runs out of room.</p>
     <p><strong>This <span class="term" data-term="skill">skill</span> measures the junk on your drives, shows you a size table and deletes the rows you approve with one yes. In folders you name, it also finds duplicate files, archives that sit next to their extracted folder and the biggest files.</strong></p>
     <p>Caches and temp files that programs rebuild are deleted with that one yes. Your own files are deleted only if you pick their number from the list. Duplicates are proven identical by checksum first. Files that are in use stay.</p>

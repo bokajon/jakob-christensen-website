@@ -23,6 +23,14 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192_v4.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon_v4.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/workaround","description":"Finds another route when the direct one is blocked","url":"https://jakobchristensen.com/skills/workaround/","codeRepository":"https://jakobchristensen.com/agent-skills/workaround/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script src="/skills/player.js" defer></script>
+  <style>
+    .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
+    .clip-bar{display:flex;align-items:center;gap:.6rem;font:14px monospace;white-space:nowrap}
+    .clip-bar button{width:50px;height:50px;border:none;background:none;color:inherit;cursor:pointer;font-size:17px}
+    .clip-bar input{flex:1;min-width:0;height:44px;accent-color:var(--accent);cursor:pointer}
+    .clip-bar button:hover{color:var(--accent)}
+  </style>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; }
     * { box-sizing: border-box; }
@@ -568,6 +576,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/workaround/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/workaround/skills/workaround" target="_blank" rel="noopener">GitHub Source</a>
     </p>
+    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/workaround/demo.webp" aria-label="After a failed retry, the agent prints the report to PDF and checks all three pages."><source src="/skills/workaround/demo.webm" type="video/webm"><source src="/skills/workaround/demo.mp4" type="video/mp4"></video></figure>
     <p><span class="term" data-term="agent">Agents</span> sometimes hit the same obstacle and try the same thing again and again.</p>
     <p><strong>This <span class="term" data-term="skill">skill</span> finds another way to your goal when something outside your control blocks the direct one, such as a failing tool or a missing feature.</strong></p>
     <p>It stops at permission and security checks and never tries to get around them. It also asks before system-wide changes, and before deleting something that cannot be restored.</p>

@@ -23,6 +23,14 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192_v4.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon_v4.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/cold-case","description":"Collects every question your sessions are waiting on into clickable boxes","url":"https://jakobchristensen.com/skills/cold-case/","codeRepository":"https://jakobchristensen.com/agent-skills/cold-case/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script src="/skills/player.js" defer></script>
+  <style>
+    .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
+    .clip-bar{display:flex;align-items:center;gap:.6rem;font:14px monospace;white-space:nowrap}
+    .clip-bar button{width:50px;height:50px;border:none;background:none;color:inherit;cursor:pointer;font-size:17px}
+    .clip-bar input{flex:1;min-width:0;height:44px;accent-color:var(--accent);cursor:pointer}
+    .clip-bar button:hover{color:var(--accent)}
+  </style>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; }
     * { box-sizing: border-box; }
@@ -572,6 +580,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/cold-case/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/cold-case/skills/cold-case" target="_blank" rel="noopener">GitHub Source</a>
     </p>
+    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/cold-case/demo.webp" aria-label="Two questions appear together. Your layout and contact choices go back to their original chats."><source src="/skills/cold-case/demo.webm" type="video/webm"><source src="/skills/cold-case/demo.mp4" type="video/mp4"></video></figure>
     <p>With many <span class="term" data-term="session">sessions</span> open, some of them stop and wait for an answer from you, and in a long sidebar you do not see which ones.</p>
     <p><strong>This <span class="term" data-term="skill">skill</span> reads how each session ended, collects every question that a session is still waiting on and puts them into clickable boxes of up to four questions. Every question carries a link to its session.</strong></p>
     <p>The recommended option comes first in every question, and answering "R" picks it. Your answers go back to the sessions they came from, and the skill never answers on your behalf. Questions that do not fit into a box, such as one that needs you to paste some text or a step that only you can do, go into the report instead.</p>

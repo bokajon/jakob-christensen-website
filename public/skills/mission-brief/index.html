@@ -23,6 +23,14 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192_v4.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon_v4.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/mission-brief","description":"Collects small tasks and builds them together in one batch","url":"https://jakobchristensen.com/skills/mission-brief/","codeRepository":"https://jakobchristensen.com/agent-skills/mission-brief/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script src="/skills/player.js" defer></script>
+  <style>
+    .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
+    .clip-bar{display:flex;align-items:center;gap:.6rem;font:14px monospace;white-space:nowrap}
+    .clip-bar button{width:50px;height:50px;border:none;background:none;color:inherit;cursor:pointer;font-size:17px}
+    .clip-bar input{flex:1;min-width:0;height:44px;accent-color:var(--accent);cursor:pointer}
+    .clip-bar button:hover{color:var(--accent)}
+  </style>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; }
     * { box-sizing: border-box; }
@@ -568,6 +576,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/mission-brief/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/mission-brief/skills/mission-brief" target="_blank" rel="noopener">GitHub Source</a>
     </p>
+    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/mission-brief/demo.webp" aria-label="Two edits share one test run. The cover photo stays on the queue until you choose it."><source src="/skills/mission-brief/demo.webm" type="video/webm"><source src="/skills/mission-brief/demo.mp4" type="video/mp4"></video></figure>
     <p>Small tasks are expensive when each one gets its own <span class="term" data-term="session">session</span>, its own test run and its own <span class="term" data-term="merge">merge</span>. Most of the cost is the overhead around the change, not the change itself.</p>
     <p><strong>This <span class="term" data-term="skill">skill</span> lets you drop each small task on a queue and build them all together later in one run. It calls such a task a gig: a fix or tweak you want made to your project.</strong></p>
     <figure class="shot"><img src="/skills/mission-brief/workflow_r1_v1.png" width="2172" height="724" alt="Flow diagram of the mission-brief modes: add appends a line to the queue file and commits it, show prints the numbered open lines or says the queue is empty, go announces the plan per line, keeps a line that needs taste or is irreversible, does the rest as one package with checks once, then commits each finished line, integrates once and reports per line, keeping a blocked line with its reason." loading="lazy"><figcaption>The skill keeps small gigs in one queue file and has three modes: add a line, show the open lines, or go and build all open lines as one package with checks and integration run once. A line that needs the user or fails stays on the queue and is named in the report. Left out: that the other lines keep running after a needs-you line, the report wordings with the check results, reading the project rules, reading the integration result, the line format, the date and source, a pronoun-only gig, the choice of the cheapest <span class="term" data-term="model">model</span>, the re-read before appending and the project rules that always win.</figcaption></figure>

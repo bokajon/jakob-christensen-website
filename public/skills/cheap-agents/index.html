@@ -23,6 +23,14 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192_v4.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon_v4.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/cheap-agents","description":"Decides if a helper agent is worth it, and which model is good enough","url":"https://jakobchristensen.com/skills/cheap-agents/","codeRepository":"https://jakobchristensen.com/agent-skills/cheap-agents/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script src="/skills/player.js" defer></script>
+  <style>
+    .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
+    .clip-bar{display:flex;align-items:center;gap:.6rem;font:14px monospace;white-space:nowrap}
+    .clip-bar button{width:50px;height:50px;border:none;background:none;color:inherit;cursor:pointer;font-size:17px}
+    .clip-bar input{flex:1;min-width:0;height:44px;accent-color:var(--accent);cursor:pointer}
+    .clip-bar button:hover{color:var(--accent)}
+  </style>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; }
     * { box-sizing: border-box; }
@@ -575,6 +583,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/cheap-agents/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/cheap-agents/skills/cheap-agents" target="_blank" rel="noopener">GitHub Source</a>
     </p>
+    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/cheap-agents/demo.webp" aria-label="The agent handles a small edit directly and checks the search results from one approved helper."><source src="/skills/cheap-agents/demo.webm" type="video/webm"><source src="/skills/cheap-agents/demo.mp4" type="video/mp4"></video></figure>
     <p><span class="term" data-term="agent">Agents</span> can hand part of a job to a helper, a <span class="term" data-term="helper-agent">subagent</span> that takes over that part and reports back. Each helper costs extra <span class="term" data-term="token">tokens</span>, and someone has to check whether its report is true, so a helper is only worth it when it saves more than it costs.</p>
     <p><strong>This <span class="term" data-term="skill">skill</span> makes the agent decide first whether a helper is worth it at all, and then pick the cheapest <span class="term" data-term="model">model</span> that still does the job well.</strong></p>
     <figure class="shot"><img src="/skills/cheap-agents/workflow_r2_v3.png" width="2172" height="724" alt="Diagram of the cheap-agents flow: decide whether delegating is worth it, otherwise do it yourself. If so, pick role and model and ask whether the user's yes is needed because of a strong role, more than two helpers or no request for helpers. Ask and wait: a yes goes on to the brief, a no uses the middle role or does it yourself. Write the brief, start the helper, then if no report comes back or it failed check the real files first, read the files and the diff if edited, run the final command if there is one and report to the user." loading="lazy"><figcaption>The skill hands work to a helper only when that is cheaper or faster than doing it yourself, on the cheapest model that can do it, and it asks before it uses a helper on the strongest model, more than two helpers or any helper you did not ask for. What a helper reports counts as a claim until the real files have been checked. The picture leaves out the stop when the tool offers no helpers, the check whether another helper is already working on the task, stating the count and cost, multi-stage jobs, the check whether a helper's <span class="term" data-term="branch">branch</span> started from an outdated base and what happens when the files contradict the report.</figcaption></figure>
