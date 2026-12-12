@@ -31,6 +31,7 @@
     main { max-width: 52rem; margin:0 auto; padding: 3rem 1rem 2rem; }
     a { color: var(--accent); text-decoration: none; }
     .crumb { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: .875rem; margin:0 0 1.5rem; }
+    .case-kicker { margin:-.6rem 0 .55rem; color:var(--muted); font-size:.95rem; font-style:italic; letter-spacing:.01em; } @media (max-width: 60rem) { .case-kicker { margin-top:0; } } /* the case name above the title, quiet (Jakob, 2026-12-12), pulled into the top padding only where the card has it */
     h1 { font-size: clamp(1.6rem, 6vw, 2rem); margin:0 0 .25rem; letter-spacing:0; word-spacing:.12em; } /* Plus Jakarta Sans has a narrow space, so the words of a bold title touched (Jakob, 2026-12-06) */
     h2 { font-size: 1.4rem; margin: 3.25rem 0 .4rem; letter-spacing:-.01em; line-height: 1.3; }
     h3 { font-size: 1rem; margin: 1.5rem 0 .25rem; }
@@ -553,6 +554,7 @@ body > .view-toggle { display: none !important; }
   <div class="tb-scroll"><div class="shell"><div class="layout-nav">
   <!--site-nav:end-->
   <main class="page-card">
+    <p class="case-kicker">Case #001: Cache Me If You Can</p>
     <h1>5 Rules + 5 Habits to reduce Agent Usage</h1>
     <div class="meta-row"><span class="meta-by"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · <time datetime="2026-12-11">2026-12-11</time></span><span class="meta-dot" aria-hidden="true">·</span><button class="meta-more" type="button" aria-expanded="false" aria-controls="meta-body"><span>How this was measured</span></button></div>
     <div class="meta-body" id="meta-body" hidden><p><span class="term" data-term="my-setup">One person, Windows 10</span></p><p>Measured 7 October to 11 December 2026 with Opus 5.5, Sonnet 5.5, Haiku 5.5 and Fable 5.2 in Claude Code (older models under 2 % of the messages), plus a controlled test on 10 December 2026 with Sonnet 5.5</p><p class="meta-link"><a href="#ch-claims" data-ch>Claims checked</a></p><p class="meta-link"><a href="#ch-measured" data-ch>How the numbers were measured</a></p><p class="meta-link"><a href="#ch-sources" data-ch>Sources</a></p></div>

@@ -1,3 +1,5 @@
+*Case #006: The Talented Mr. Sonnet*
+
 # 2 Rules + 2 Habits to pick the right model
 
 Jakob Christensen · 2026-12-11

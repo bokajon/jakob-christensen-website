@@ -1,3 +1,5 @@
+*Case #005: The Chat That Knew Too Much*
+
 # Start a fresh chat before context gets long
 
 Jakob Christensen · 2026-12-11 · Online: https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/

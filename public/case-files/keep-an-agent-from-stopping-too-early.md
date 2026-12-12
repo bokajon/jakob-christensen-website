@@ -1,3 +1,5 @@
+*Case #009: The Silence of the Agent*
+
 # 4 Rules + 1 Habit against stopping early
 
 Jakob Christensen · 2026-12-11

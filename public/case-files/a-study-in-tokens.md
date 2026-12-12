@@ -1,3 +1,5 @@
+*Case #001: Cache Me If You Can*
+
 # 5 Rules + 5 Habits to reduce Agent Usage
 
 Jakob Christensen · 2026-12-11 · Online: https://jakobchristensen.com/case-files/a-study-in-tokens/

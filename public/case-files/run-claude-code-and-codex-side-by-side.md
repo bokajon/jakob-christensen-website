@@ -1,3 +1,5 @@
+*Case #008: Strangers in a Repo*
+
 # Run three agents with one in charge
 
 Jakob Christensen · 2026-12-11

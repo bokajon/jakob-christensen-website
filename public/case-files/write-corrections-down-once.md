@@ -1,3 +1,5 @@
+*Case #010: The Correction Always Rings Twice*
+
 # 7 Rules + 5 Habits to stop repeating corrections
 
 Jakob Christensen · 2026-12-11
