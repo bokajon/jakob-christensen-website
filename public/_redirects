@@ -13,9 +13,12 @@
 /case-files/keep-your-rules-file-short.md /case-files/write-corrections-down-once.md 301
 
 # Old JC icon URLs, including the browser default.
-/favicon.ico /favicon_v3.ico 302
-/favicon_v2.ico /favicon_v3.ico 302
-/icon-192.png /icon-192_v3.png 302
-/icon-192_v2.png /icon-192_v3.png 302
-/apple-touch-icon.png /apple-touch-icon_v3.png 302
-/apple-touch-icon_v2.png /apple-touch-icon_v3.png 302
+/favicon.ico /favicon_v4.ico 302
+/favicon_v2.ico /favicon_v4.ico 302
+/icon-192.png /icon-192_v4.png 302
+/icon-192_v2.png /icon-192_v4.png 302
+/apple-touch-icon.png /apple-touch-icon_v4.png 302
+/apple-touch-icon_v2.png /apple-touch-icon_v4.png 302
+/favicon_v3.ico /favicon_v4.ico 302
+/icon-192_v3.png /icon-192_v4.png 302
+/apple-touch-icon_v3.png /apple-touch-icon_v4.png 302

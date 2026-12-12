@@ -649,7 +649,7 @@ dialog p { margin: 0 0 var(--at-s-4); color: var(--at-muted); }
     img.addEventListener('error', function () { /* silent: the monogram stays */ });
     try {
       var url = new URL(item.url);
-      img.src = url.origin + (url.hostname === 'jakobchristensen.com' ? '/favicon_v3.ico' : '/favicon_v2.ico');
+      img.src = url.origin + (url.hostname === 'jakobchristensen.com' ? '/favicon_v4.ico' : '/favicon_v2.ico');
     } catch (e) { /* monogram stays */ }
     box.appendChild(img);
     return box;
