@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Startseite ruhiger: 10 Varianten</title>
+<style>
+  @font-face { font-family: "Plus Jakarta Sans"; font-weight: 200 800; src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Figtree"; font-weight: 300 900; src: url("/fonts/figtree-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Figtree"; font-style: italic; font-weight: 300 900; src: url("/fonts/figtree-latin-italic.woff2") format("woff2"); }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 500; src: url("/fonts/jetbrains-mono-latin-500.woff2") format("woff2"); }
+  :root {
+    --bg: #141414; --surface: #1e1e1e; --fg: #f0eeec; --muted: #a29d98; --faint: #6f6a66;
+    --border: #2e2b29; --line: #262321; --gold: #daae46; --sage: #8fb58c; --blue: #7b8ec6; --rose: #cc8aa0;
+    --f-display: "Plus Jakarta Sans", system-ui, sans-serif; --f-body: "Figtree", system-ui, sans-serif;
+    --f-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  html { zoom: 0.9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0b0b0b; color: var(--fg); font-family: var(--f-body); line-height: 1.55; text-wrap: wrap; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--gold); }
+  code { font-family: var(--f-mono); font-size: 0.9em; color: var(--gold); }
+  .sheet-h { max-width: 980px; margin: 0 auto; padding: 40px 24px 8px; }
+  .sheet-h h1 { font-family: var(--f-display); margin: 0 0 8px; font-size: 1.8rem; letter-spacing: -0.02em; text-wrap: balance; }
+  .sheet-h p { margin: 0 0 8px; color: var(--muted); }
+  figure { max-width: 980px; margin: 36px auto 56px; padding: 0 24px; }
+  figcaption { margin-bottom: 14px; }
+  figcaption h2 { font-family: var(--f-display); font-size: 1.25rem; margin: 0 0 6px; letter-spacing: -0.01em; text-wrap: balance; }
+  figcaption h2 span { color: var(--gold); margin-right: 8px; }
+  figcaption p { margin: 0 0 4px; color: var(--muted); }
+  figcaption b { color: var(--fg); font-weight: 600; }
+  .frame { border: 1px solid var(--border); border-radius: 12px; background: var(--bg); padding: 44px 32px 28px; overflow: hidden; }
+
+  /* shared pieces */
+  .ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .hd { text-align: center; margin-bottom: 26px; }
+  .hd h3 { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: 2.3rem; letter-spacing: -0.035em; }
+  .hd .sub { margin: 4px 0 0; font-family: var(--f-display); font-weight: 500; font-size: 1.2rem; color: var(--muted); }
+  .btns { display: flex; gap: 8px; }
+  .btn { width: 32px; height: 32px; border: 1px solid var(--border); border-radius: 8px; display: grid; place-items: center; color: var(--muted); background: transparent; cursor: pointer; padding: 0; }
+  .btn:hover { color: var(--gold); }
+  .btn .ic { width: 17px; height: 17px; }
+  .lead { margin: 0 0 12px; color: #cfcac5; }
+  .muted { color: var(--muted); }
+  .faint { color: var(--faint); }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .row { display: flex; align-items: center; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .row:last-child { border-bottom: 0; }
+  .row .nm { flex: 1; }
+  .row .cnt { font-size: 0.8rem; color: var(--faint); }
+  .plus { width: 14px; height: 14px; position: relative; flex: none; color: var(--muted); }
+  .plus::before, .plus::after { content: ""; position: absolute; background: currentColor; left: 0; right: 0; top: 6px; height: 2px; border-radius: 1px; }
+  .plus::after { transform: rotate(90deg); }
+  .foot { text-align: center; color: var(--faint); font-size: 0.85rem; margin-top: 30px; }
+  .pgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .pcard { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .pcard h5 { margin: 0 0 4px; font-family: var(--f-display); font-size: 1rem; }
+  .pcard .url { font-size: 0.78rem; color: var(--faint); }
+  .pcard p { margin: 6px 0 0; color: var(--muted); font-size: 0.9rem; }
+  @media (max-width: 760px) { .pgrid { grid-template-columns: 1fr; } .frame { padding: 32px 18px 22px; } }
+
+  /* 1 Ohne Zwischenlabels */
+  .v1 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 26px 28px 8px; }
+  .v1 .top { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+  .v1 .top h4 { margin: 0; flex: 1; font-family: var(--f-display); color: var(--gold); letter-spacing: 0.12em; font-size: 1rem; }
+  .v1 .nm { font-family: var(--f-display); font-weight: 700; letter-spacing: 0.14em; font-size: 0.92rem; }
+  .v1 .gap { height: 18px; border-bottom: 1px solid var(--line); }
+  .v1 .row .ic { color: var(--gold); }
+  .v1 .row.kit .ic { color: var(--sage); } .v1 .row.case .ic { color: var(--blue); }
+  .v1 .install { font-size: 0.85rem; color: var(--faint); margin: 10px 0 14px; }
+  .v1 .ptitle { font-family: var(--f-display); color: var(--rose); letter-spacing: 0.12em; font-size: 0.85rem; margin: 30px 0 12px; }
+
+  /* 2 Normale Schreibweise */
+  .v2 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 26px 28px 10px; }
+  .v2 .top { display: flex; align-items: center; margin-bottom: 12px; }
+  .v2 .top h4 { margin: 0; flex: 1; font-family: var(--f-display); font-size: 1.35rem; letter-spacing: -0.02em; }
+  .v2 .row { padding: 13px 0; }
+  .v2 .nm { font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; }
+  .v2 .sec { font-size: 0.85rem; color: var(--faint); margin: 22px 0 2px; }
+  .v2 .ptitle { font-family: var(--f-display); font-size: 1.35rem; margin: 34px 0 12px; letter-spacing: -0.02em; }
+
+  /* 3 Ohne Kasten */
+  .v3 .wrap { max-width: 720px; margin: 0 auto; }
+  .v3 .top { display: flex; align-items: center; margin-bottom: 10px; }
+  .v3 .top h4 { margin: 0; flex: 1; font-family: var(--f-display); color: var(--gold); letter-spacing: 0.12em; font-size: 0.95rem; }
+  .v3 .row { border-bottom-color: #222; }
+  .v3 .nm { font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; }
+  .v3 .row .ic { color: var(--faint); }
+  .v3 .ptitle { font-family: var(--f-display); color: var(--rose); letter-spacing: 0.12em; font-size: 0.95rem; margin: 40px 0 6px; }
+  .v3 .plist .row { cursor: default; align-items: baseline; }
+  .v3 .plist .url { font-size: 0.82rem; color: var(--faint); }
+
+  /* 4 Zwei Spalten */
+  .v4 .cols { display: grid; grid-template-columns: 300px 1fr; gap: 48px; }
+  .v4 .left h3 { margin: 0; font-family: var(--f-display); font-size: 2rem; letter-spacing: -0.035em; line-height: 1.15; text-wrap: balance; }
+  .v4 .left .sub { margin: 6px 0 18px; font-family: var(--f-display); color: var(--muted); font-weight: 500; }
+  .v4 .left .lead { font-size: 0.95rem; }
+  .v4 .left .btns { margin-top: 18px; }
+  .v4 .nm { font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; }
+  .v4 .row .ic { color: var(--gold); } .v4 .row.kit .ic { color: var(--sage); } .v4 .row.case .ic { color: var(--blue); }
+  .v4 .row:first-child { padding-top: 4px; }
+  .v4 .ptitle { font-family: var(--f-display); color: var(--rose); font-size: 0.85rem; letter-spacing: 0.12em; margin: 30px 0 10px; }
+  .v4 .plist .row { cursor: default; align-items: baseline; padding: 11px 0; }
+  .v4 .plist .url { font-size: 0.8rem; color: var(--faint); }
+  @media (max-width: 760px) { .v4 .cols { grid-template-columns: 1fr; gap: 24px; } }
+
+  /* 5 Eine Liste mit Satz */
+  .v5 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 26px 28px 8px; max-width: 760px; margin: 0 auto; }
+  .v5 .top { display: flex; align-items: center; margin-bottom: 10px; }
+  .v5 .top h4 { margin: 0; flex: 1; font-family: var(--f-display); font-size: 1.3rem; letter-spacing: -0.02em; }
+  .v5 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex: none; }
+  .v5 .kit .dot { background: var(--sage); } .v5 .case .dot { background: var(--blue); }
+  .v5 .nm b { font-family: var(--f-display); font-weight: 600; font-size: 1.02rem; margin-right: 10px; }
+  .v5 .nm span { color: var(--faint); font-size: 0.9rem; }
+  .v5 .ptitle { font-family: var(--f-display); font-size: 1.3rem; letter-spacing: -0.02em; margin: 34px auto 12px; max-width: 760px; }
+  .v5 .pwrap { max-width: 760px; margin: 0 auto; }
+
+  /* 6 Projekte als Liste */
+  .v6 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 26px 28px 8px; }
+  .v6 .top { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+  .v6 .top h4 { margin: 0; flex: 1; font-family: var(--f-display); color: var(--gold); letter-spacing: 0.12em; font-size: 1rem; }
+  .v6 .nm { font-family: var(--f-display); font-weight: 700; letter-spacing: 0.14em; font-size: 0.92rem; }
+  .v6 .row .ic { color: var(--gold); } .v6 .row.kit .ic { color: var(--sage); } .v6 .row.case .ic { color: var(--blue); }
+  .v6 .div { display: flex; align-items: center; gap: 14px; color: var(--faint); font-size: 0.68rem; letter-spacing: 0.25em; margin: 8px 0 0; }
+  .v6 .div::before, .v6 .div::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .v6 .ptitle { font-family: var(--f-display); color: var(--rose); letter-spacing: 0.12em; font-size: 0.85rem; margin: 32px 0 6px; }
+  .v6 .plist .row { cursor: default; align-items: baseline; }
+  .v6 .plist .nm { letter-spacing: 0; font-weight: 600; font-size: 1rem; flex: none; }
+  .v6 .plist .row { flex-wrap: wrap; row-gap: 2px; }
+  .v6 .plist .nm { flex: 1; }
+  .v6 .plist .desc { flex-basis: 100%; order: 3; color: var(--faint); font-size: 0.88rem; }
+  .v6 .plist .url { font-size: 0.8rem; color: var(--faint); }
+
+  /* 7 Ein Akzent */
+  .v7 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 26px 28px 8px; }
+  .v7 .top { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+  .v7 .top h4 { margin: 0; flex: 1; font-family: var(--f-display); color: var(--fg); letter-spacing: 0.12em; font-size: 1rem; }
+  .v7 .nm { font-family: var(--f-display); font-weight: 600; letter-spacing: 0.1em; font-size: 0.9rem; color: #dcd8d4; }
+  .v7 .row .ic { color: var(--faint); }
+  .v7 .div { display: flex; align-items: center; gap: 14px; color: var(--faint); font-size: 0.68rem; letter-spacing: 0.25em; margin: 8px 0 0; }
+  .v7 .div::before, .v7 .div::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .v7 .install { font-size: 0.88rem; color: var(--faint); margin: 12px 0 4px; }
+  .v7 .ptitle { font-family: var(--f-display); letter-spacing: 0.12em; font-size: 0.85rem; margin: 32px 0 12px; color: var(--muted); }
+  .v7 .pcard { background: transparent; }
+
+  /* 8 Mehr Luft */
+  .v8 .wrap { max-width: 700px; margin: 0 auto; }
+  .v8 .hd { margin-bottom: 44px; }
+  .v8 .lead { font-size: 1.12rem; line-height: 1.65; color: #d8d3ce; margin-bottom: 18px; }
+  .v8 .row { border: 0; padding: 18px 0; }
+  .v8 .nm { font-family: var(--f-display); font-weight: 600; font-size: 1.2rem; letter-spacing: -0.01em; }
+  .v8 .row .ic { color: var(--gold); width: 22px; height: 22px; } .v8 .row.kit .ic { color: var(--sage); } .v8 .row.case .ic { color: var(--blue); }
+  .v8 .space { height: 26px; }
+  .v8 .ptitle { font-family: var(--f-display); font-size: 1.2rem; margin: 56px 0 16px; color: var(--rose); }
+  .v8 .plist .row { cursor: default; display: block; padding: 12px 0; }
+  .v8 .plist .url { display: block; font-size: 0.82rem; color: var(--faint); }
+  .v8 .btns { justify-content: center; margin-top: 18px; }
+
+  /* 9 Reiter */
+  .v9 .tabs { display: flex; justify-content: center; gap: 6px; margin: 0 auto 26px; }
+  .v9 .tab { font-family: var(--f-display); font-weight: 600; font-size: 0.95rem; color: var(--muted); padding: 7px 16px; border-radius: 999px; border: 1px solid transparent; background: none; cursor: pointer; }
+  .v9 .tab:hover { color: var(--fg); }
+  .v9 .tab.on { color: var(--gold); border-color: rgba(218,174,70,0.45); background: rgba(218,174,70,0.08); }
+  .v9 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px 28px 8px; max-width: 760px; margin: 0 auto; }
+  .v9 .nm { font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; }
+  .v9 .row .ic { color: var(--gold); }
+  .v9 .btns { justify-content: center; margin-top: 14px; }
+
+  /* 10 Brief */
+  .v10 .wrap { max-width: 620px; margin: 0 auto; }
+  .v10 .hd { text-align: left; margin-bottom: 28px; }
+  .v10 .hd h3 { font-size: 1.9rem; }
+  .v10 h4 { font-family: var(--f-display); font-size: 1.1rem; margin: 34px 0 8px; letter-spacing: -0.01em; }
+  .v10 p { margin: 0 0 12px; color: #cfcac5; }
+  .v10 .crew { color: var(--gold); }
+  .v10 .crew:hover { color: #f0cf7a; }
+  .v10 ul { margin: 0; padding: 0; list-style: none; }
+  .v10 li { padding: 6px 0; color: #cfcac5; }
+  .v10 li .faint { font-size: 0.88rem; }
+  .v10 .contact { display: flex; gap: 18px; font-size: 0.92rem; }
+  .v10 .contact a { color: var(--muted); }
+  .v10 .contact a:hover { color: var(--gold); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></symbol>
+  <symbol id="i-a11y" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="7.5" r="1.2"/><path d="M7.5 10h9M12 10v4l-2.5 4M12 14l2.5 4"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 5.5a4 4 0 0 0 5 5l-9.5 9.5a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 5.5 17 3l1.5 1.5"/></symbol>
+  <symbol id="i-broom" viewBox="0 0 24 24"><path d="M12 3v8M7 11h10l2 10H5z"/><path d="M9 15v6M12 15v6M15 15v6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3 20 7v10l-8 4-8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+</svg>
+
+<div class="sheet-h">
+  <h1>Startseite ruhiger: 10 Varianten</h1>
+  <p>Jede Variante zeigt die ganze Startseite im geschlossenen Zustand, mit denselben Inhalten wie live: Name, Agent Skills, die vier Crews, Toolkits, Cases, die sechs Projekte, Footer und die drei Knöpfe Mail, LinkedIn und Barrierefreiheit. Was sich ändert, steht über jeder Variante.</p>
+  <p>Live ist laut, weil vieles gleichzeitig um Aufmerksamkeit bittet: drei gesperrte Zwischenlabels, gesperrte Großbuchstaben in jeder Zeile, vier Akzentfarben, der schräge "10 Files"-Stempel und sechs Projektkarten mit Pillen.</p>
+</div>
+
+<div id="sheet"></div>
+
+<script>
+const crews = [['Handlers', 8, 'headset'], ['Fixers', 6, 'wrench'], ['Cleaners', 7, 'broom'], ['Detectives', 9, 'search']];
+const crewLine = { Handlers: 'run and steer sessions', Fixers: 'repair what broke', Cleaners: 'tidy up after the work', Detectives: 'find out what really happened' };
+const projects = [
+  ['Little Lights: An Alpine Retreat', '', 'Lost lanterns against the mountain dark.', true],
+  ['TinkerLodge', '', 'Where the tinkering happens.', true],
+  ['Niagara Workshop', 'jakobchristensen.com/niagara-workshop', 'Learn Unreal Engine\'s Niagara hands-on, one module at a time, right in your browser.', false],
+  ['Choir · Critique Orchestrator', 'choirtool.com', 'Feedback on a concept from many sides, through an AI like Claude or ChatGPT.', false],
+  ['Students on the Loose', 'jakobchristensen.com/students-on-the-loose', 'Small pixel students walk across the page and react to the objects you place on it.', false],
+  ['Student Handbook', 'studentbenefits.page', 'A guide for animation students at FH Salzburg: equipment, software, events, jobs and discounts.', false],
+];
+const ic = (n) => `<svg class="ic"><use href="#i-${n}"/></svg>`;
+const btns = (extra = '') => `<div class="btns ${extra}">
+  <button class="btn" title="Contact me" aria-label="Contact me">${ic('mail')}</button>
+  <a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">${ic('in')}</a>
+  <button class="btn" title="Accessibility" aria-label="Accessibility">${ic('a11y')}</button></div>`;
+const hd = () => `<div class="hd"><h3>Jakob Christensen</h3><p class="sub">Tools, Toys &amp; Tinkering</p></div>`;
+const lead = `<p class="lead">Each skill grows out of my own workflow, and every project sharpens it. Some run through almost everything I do with AI. Take what fits and make it yours.</p>`;
+const newHere = `<p class="lead">New here? Start with <code>/cheap-agents</code>, <code>/fresh</code> or <code>/touch-grass</code>.</p>`;
+const install = `Installation: download a skill, a crew or a toolkit, drag it into your AI's chat and write "Install this skill."`;
+const foot = `<div class="foot">© 2026 Jakob Christensen · <a href="#">Imprint &amp; Privacy</a></div>`;
+const row = (name, right = '', icon = '', cls = '', nmHtml = null) =>
+  `<li class="row ${cls}">${icon ? ic(icon) : ''}<span class="nm">${nmHtml ?? name}</span>${right}<span class="plus"></span></li>`;
+const crewRows = (opt = {}) => crews.map(([n, c, i]) => row(opt.upper ? n.toUpperCase() : n, opt.noCount ? '' : `<span class="cnt">${opt.short ? c : c + ' skills'}</span>`, opt.noIcon ? '' : i)).join('');
+const kitRow = (opt = {}) => row(opt.upper ? 'TOOLKITS' : 'Toolkits', '', opt.noIcon ? '' : 'box', 'kit');
+const caseRow = (opt = {}) => row(opt.upper ? 'CASES' : 'Cases', opt.noCount ? '' : `<span class="cnt">${opt.short ? 10 : '10 files'}</span>`, opt.noIcon ? '' : 'folder', 'case');
+const pcards = () => `<div class="pgrid">${projects.map(([n, u, d, s]) => `<div class="pcard"><h5>${n}</h5><div class="url">${s ? 'Coming soon' : `<a href="https://${u}" target="_blank" rel="noopener">${u}</a>`}</div><p>${d}</p></div>`).join('')}</div>`;
+const plist = (withDesc = false) => `<ul class="rows plist">${projects.map(([n, u, d, s]) =>
+  `<li class="row"><span class="nm">${n}</span>${withDesc ? `<span class="desc">${d}</span>` : ''}<span class="url">${s ? 'coming soon' : `<a href="https://${u}" target="_blank" rel="noopener">${u.replace('jakobchristensen.com', '…')}</a>`}</span></li>`).join('')}</ul>`;
+
+const variants = [
+  { t: 'Ohne Zwischenlabels', pro: 'Die drei gesperrten Labels "Skills", "Skill Bundles" und "Reading" fallen weg, nur ein etwas größerer Abstand trennt die Gruppen. Die Installationszeile rückt klein unter die Liste.', con: 'Wer nicht weiß, was ein Toolkit oder ein Case ist, verliert den Hinweis, dass das eine Bündel und das andere Lesestoff ist.',
+    html: () => `${hd()}<div class="card"><div class="top"><h4>AGENT SKILLS</h4>${btns()}</div>${lead}${newHere}
+      <ul class="rows">${crewRows({ upper: 1 })}</ul><div class="gap"></div><ul class="rows">${kitRow({ upper: 1 })}${caseRow({ upper: 1 })}</ul>
+      <p class="install">${install}</p></div><div class="ptitle">PROJECTS</div>${pcards()}${foot}` },
+  { t: 'Normale Schreibweise', pro: 'Alle Überschriften in normaler Groß- und Kleinschreibung statt gesperrter Großbuchstaben, keine Symbole vor den Zeilen. Die Seite liest sich wie Text statt wie ein Schaltpult.', con: 'Die Symbole helfen beim schnellen Wiederfinden einer Crew, und die gesperrten Titel sind ein Teil des jetzigen Charakters.',
+    html: () => `${hd()}<div class="card"><div class="top"><h4>Agent Skills</h4>${btns()}</div>${lead}${newHere}
+      <div class="sec">Skills</div><ul class="rows">${crewRows({ noIcon: 1, short: 1 })}</ul>
+      <div class="sec">Bundles and reading</div><ul class="rows">${kitRow({ noIcon: 1 })}${caseRow({ noIcon: 1, short: 1 })}</ul></div>
+      <div class="ptitle">Projects</div>${pcards()}${foot}` },
+  { t: 'Ohne Kasten', pro: 'Der große Rahmen um die Skills fällt weg, der Inhalt steht direkt auf dem dunklen Grund in einer schmaleren Spalte. Projekte werden eine Liste wie die Skills, damit nichts mehr als Box hervorspringt.', con: 'Ohne Rahmen wirkt die Seite offener, aber auch weniger gefasst. Die Projektbeschreibungen sind erst nach dem Klick sichtbar.',
+    html: () => `${hd()}<div class="wrap"><div class="top"><h4>AGENT SKILLS</h4>${btns()}</div>${lead}${newHere}
+      <ul class="rows">${crewRows({ short: 1 })}${kitRow()}${caseRow({ short: 1 })}</ul>
+      <div class="ptitle">PROJECTS</div>${plist()}</div>${foot}` },
+  { t: 'Zwei Spalten', pro: 'Links stehen Name, Einleitung, Startempfehlung und Kontakt fest, rechts nur die Listen. Das Auge hat zwei klare Orte statt einer langen Spalte mit wechselnden Elementen.', con: 'Auf schmalen Bildschirmen wird es wieder eine Spalte, und der zentrierte Name als Bühne fällt weg.',
+    html: () => `<div class="cols"><div class="left"><h3>Jakob Christensen</h3><p class="sub">Tools, Toys &amp; Tinkering</p>${lead}${newHere}${btns()}</div>
+      <div><ul class="rows">${crewRows({ short: 1 })}${kitRow()}${caseRow({ short: 1 })}</ul><div class="ptitle">PROJECTS</div>${plist()}</div></div>${foot}` },
+  { t: 'Eine Liste mit Halbsatz', pro: 'Alle sechs Bereiche stehen in einer gleichförmigen Liste, jede Zeile mit einem leisen Halbsatz, was drin ist. Statt Symbolen zeigt ein kleiner Punkt in der Kategoriefarbe, wohin die Zeile gehört.', con: 'Die Halbsätze sind neuer Text, den du freigeben müsstest. Projekte bleiben Karten, also bleibt unten etwas Gewicht.',
+    html: () => `${hd()}<div class="card"><div class="top"><h4>Agent Skills</h4>${btns()}</div>${lead}${newHere}
+      <ul class="rows">${crews.map(([n, c]) => row(n, `<span class="cnt">${c}</span>`, '', '', `<span class="dot"></span>`).replace('<span class="nm"><span class="dot"></span></span>', `<span class="dot"></span><span class="nm"><b>${n}</b><span>${crewLine[n]}</span></span>`)).join('')}
+      ${row('', '', '', 'kit').replace('<span class="nm"></span>', `<span class="dot"></span><span class="nm"><b>Toolkits</b><span>several skills in one download</span></span>`)}
+      ${row('', '<span class="cnt">10</span>', '', 'case').replace('<span class="nm"></span>', `<span class="dot"></span><span class="nm"><b>Cases</b><span>what I measured and learned</span></span>`)}</ul></div>
+      <div class="ptitle">Projects</div><div class="pwrap">${pcards()}</div>${foot}` },
+  { t: 'Nur die Projekte beruhigt', pro: 'Der Skills-Kasten bleibt fast wie live, nur die sechs Projektkarten werden eine schlichte Liste mit Name, Halbsatz und Adresse. Das ist der kleinste Eingriff mit der größten Wirkung unten auf der Seite.', con: 'Oben bleibt alles Laute stehen: Zwischenlabels, gesperrte Titel, Stempel. Die langen Projekttexte werden gekürzt.',
+    html: () => `${hd()}<div class="card"><div class="top"><h4>AGENT SKILLS</h4>${btns()}</div>${lead}${newHere}
+      <div class="div">SKILLS</div><ul class="rows">${crewRows({ upper: 1 })}</ul><div class="div">SKILL BUNDLES</div><ul class="rows">${kitRow({ upper: 1 })}</ul>
+      <div class="div">READING</div><ul class="rows">${caseRow({ upper: 1 })}</ul></div>
+      <div class="ptitle">PROJECTS</div>${plist(true)}${foot}` },
+  { t: 'Ein Akzent', pro: 'Gold bleibt nur auf den Startbefehlen und beim Hover, Symbole und Titel werden grau. Der "10 Files"-Stempel wird eine leise Zahl. Die Ordnung bleibt genau wie live, nur die Farbe tritt zurück.', con: 'Die Kategoriefarben (Gold, Salbei, Blau, Altrosa) sind erst gestern entschieden worden und verschwinden hier von der Startseite.',
+    html: () => `${hd()}<div class="card"><div class="top"><h4>AGENT SKILLS</h4>${btns()}</div>${lead}${newHere}
+      <div class="div">SKILLS</div><p class="install">${install}</p><ul class="rows">${crewRows({ upper: 1 })}</ul><div class="div">SKILL BUNDLES</div><ul class="rows">${kitRow({ upper: 1 })}</ul>
+      <div class="div">READING</div><ul class="rows">${caseRow({ upper: 1 })}</ul></div>
+      <div class="ptitle">PROJECTS</div>${pcards()}${foot}` },
+  { t: 'Mehr Luft', pro: 'Keine Trennlinien zwischen den Zeilen, kein Kasten, größere Schrift und viel mehr Abstand. Die Ruhe kommt aus dem leeren Raum statt aus weniger Inhalt.', con: 'Die Seite wird deutlich länger, die Projekte rutschen weit nach unten. Ohne Linien ist weniger klar, wo eine Zeile klickbar ist.',
+    html: () => `<div class="wrap">${hd()}${lead}${newHere}<div class="space"></div>
+      <ul class="rows">${crewRows({ noCount: 1 })}</ul><div class="space"></div><ul class="rows">${kitRow()}${caseRow({ noCount: 1 })}</ul>
+      <div class="ptitle">Projects</div>${plist()}${btns()}</div>${foot}` },
+  { t: 'Reiter', pro: 'Oben vier leise Reiter: Skills, Toolkits, Cases, Projects. Es ist immer nur ein Bereich sichtbar, die Seite ist so kurz wie ein Bildschirm.', con: 'Projekte und Cases sind nicht mehr auf einen Blick zu sehen, wer nicht klickt, findet sie nicht. Das ist ein großer Umbau der Seitenlogik.',
+    html: () => `${hd()}<div class="tabs"><button class="tab on">Skills</button><button class="tab">Toolkits</button><button class="tab">Cases</button><button class="tab">Projects</button></div>
+      <div class="card">${lead}${newHere}<ul class="rows">${crewRows({ short: 1 })}</ul></div>${btns()}${foot}` },
+  { t: 'Wie ein Brief', pro: 'Linksbündig, schmal, fast nur Text: die Crews sind Links in einem Satz, Projekte eine einfache Liste, Kontakt als Wörter statt Knöpfe. Am ruhigsten von allen zehn.', con: 'Die aufklappbaren Bereiche müssten anders erreichbar sein, zum Beispiel jede Crew als eigene Seite. Das ist der weiteste Weg weg von der jetzigen Seite.',
+    html: () => `<div class="wrap"><div class="hd"><h3>Jakob Christensen</h3><p class="sub">Tools, Toys &amp; Tinkering</p></div>
+      <h4>Agent Skills</h4>${lead.replace(' class="lead"', '')}<p>New here? Start with <code>/cheap-agents</code>, <code>/fresh</code> or <code>/touch-grass</code>.</p>
+      <p>There are four crews: <a class="crew" href="#">Handlers</a>, <a class="crew" href="#">Fixers</a>, <a class="crew" href="#">Cleaners</a> and <a class="crew" href="#">Detectives</a>, 30 skills in all. <a class="crew" href="#">Toolkits</a> bundle several of them in one download, and the <a class="crew" href="#">ten Cases</a> show what I measured along the way.</p>
+      <h4>Projects</h4><ul>${projects.map(([n, u, d, s]) => `<li>${n} <span class="faint">${s ? ' - coming soon' : ` - <a href="https://${u}" target="_blank" rel="noopener">${u}</a>`}</span></li>`).join('')}</ul>
+      <h4>Contact</h4><div class="contact"><a href="#" title="Contact me" aria-label="Contact me">Mail</a><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a><a href="#">Accessibility</a></div></div>${foot}` },
+];
+document.getElementById('sheet').innerHTML = variants.map((v, i) => `<figure><figcaption><h2><span>${i + 1}</span>${v.t}</h2>
+  <p><b>Was sich ändert:</b> ${v.pro}</p><p><b>Was es kostet:</b> ${v.con}</p></figcaption>
+  <div class="frame v${i + 1}">${v.html()}</div></figure>`).join('');
+</script>
+</body>
+</html>
