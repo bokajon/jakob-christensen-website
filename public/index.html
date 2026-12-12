@@ -767,7 +767,7 @@
                 <a class="download" href="agent-skills/mission-brief/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Collects small tasks and builds them together in one batch</span>
               </summary>
-              <p class="skill-desc"><strong>A small fix costs almost as much as a big task when it needs its own session, tests and merge. <code>/mission-brief</code> lets you queue each task as it comes up, and the agent later works through the queue in one run and tests once at the end.</strong></p>
+              <p class="skill-desc"><strong>A quick fix with its own session, tests and merge costs almost as much as a big job. <code>/mission-brief</code> queues requests as they come up and works through the queue later, tested once.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/mission-brief</code></span> and your task, or say "put this on the queue".</p>
               <p class="skill-desc skill-more"><a href="skills/mission-brief/" aria-label="Open the page for /mission-brief">Full Skill Page →</a></p>
               </details>
@@ -779,7 +779,7 @@
                 <a class="download" href="agent-skills/cheap-agents/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Decides if a helper agent is worth it, and which model is good enough</span>
               </summary>
-              <p class="skill-desc"><strong>Handing part of a job to a second session costs tokens, and you still have to check what comes back. <code>/cheap-agents</code> makes your agent work out first whether delegating pays off, how many helpers it needs and which is the cheapest model for each part.</strong></p>
+              <p class="skill-desc"><strong>Delegating to a second session costs tokens, and you still check the result. <code>/cheap-agents</code> works out whether it pays off, how many helpers it needs and the cheapest model for each part.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/cheap-agents</code></span>, or ask your agent to use helpers.</p>
               <p class="skill-desc skill-more"><a href="skills/cheap-agents/" aria-label="Open the page for /cheap-agents">Full Skill Page →</a></p>
               </details>
@@ -791,7 +791,7 @@
                 <a class="download" href="agent-skills/lanes.zip" download="lanes.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">Keeps agent sessions from overwriting each other's work in one repo</span>
               </summary>
-              <p class="skill-desc"><strong>Sessions that edit the same project folder at once can overwrite one another. <code>/lanes</code> gives every session its own git worktree and branch and merges each finished branch into the main branch one at a time, only if your project's full check passes.</strong></p>
+              <p class="skill-desc"><strong>Sessions editing one project folder at once can overwrite each other. <code>/lanes</code> gives each its own worktree and branch, and merges finished branches one at a time, only when the full check passes.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/lanes</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/lanes/" aria-label="Open the page for /lanes">Full Skill Page →</a></p>
               </details>
@@ -815,7 +815,7 @@
                 <a class="download" href="agent-skills/now-and-then/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Remembers decisions and open points, so every session knows them</span>
               </summary>
-              <p class="skill-desc"><strong>Agents forget what you settled last week. <code>/now-and-then</code> writes each decision into a dated log file the moment you state it and keeps today's state in a short second file, so every new session starts from both and you stop explaining the same rule again.</strong></p>
+              <p class="skill-desc"><strong>Agents forget what you settled last week. <code>/now-and-then</code> logs each decision with its date the moment you state it and keeps today's state in a short file, so every new session starts from both.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/now-and-then</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/now-and-then/" aria-label="Open the page for /now-and-then">Full Skill Page →</a></p>
               </details>
@@ -827,7 +827,7 @@
                 <a class="download" href="agent-skills/touch-grass/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Works through your plan alone while you are away, then reports back</span>
               </summary>
-              <p class="skill-desc"><strong>An agent usually stops at its next question and then waits for hours. <code>/touch-grass</code> lets it carry on with your task, answers its own questions with a recommendation and lists what it decided when you come back.</strong></p>
+              <p class="skill-desc"><strong>An agent usually stops at its next question and waits for hours. <code>/touch-grass</code> lets it carry on, answer its own questions with a recommendation and list what it decided when you come back.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/touch-grass</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/touch-grass/" aria-label="Open the page for /touch-grass">Full Skill Page →</a></p>
               </details>
@@ -839,7 +839,7 @@
                 <a class="download" href="agent-skills/cold-case/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Collects every question your sessions are waiting on into clickable boxes</span>
               </summary>
-              <p class="skill-desc"><strong>Questions from your sessions in the Claude desktop app can sit unseen in the sidebar. <code>/cold-case</code> reads how each session ended and collects the open questions into multiple-choice boxes of up to four, each with a link back to its session.</strong></p>
+              <p class="skill-desc"><strong>Questions from your Claude desktop sessions can sit unseen in the sidebar. <code>/cold-case</code> collects the open questions into multiple-choice boxes of up to four, each with a link back to its session.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/cold-case</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/cold-case/" aria-label="Open the page for /cold-case">Full Skill Page →</a></p>
               </details>
@@ -860,7 +860,7 @@
                 <a class="download" href="agent-skills/chop-shop.zip" download="chop-shop.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">Cuts a one-piece 3D model into parts that move</span>
               </summary>
-              <p class="skill-desc"><strong>A generated or downloaded 3D model is usually one solid lump, and nothing on it can move. <code>/chop-shop</code> separates it into named pieces with a pivot each, adds simple motion clips such as spinning wheels or opening doors and exports GLB, FBX and STL.</strong></p>
+              <p class="skill-desc"><strong>A generated or downloaded 3D model is usually one lump that cannot move. <code>/chop-shop</code> splits it into named pieces with pivots, adds clips like spinning wheels and exports GLB, FBX and STL.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/chop-shop</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/chop-shop/" aria-label="Open the page for /chop-shop">Full Skill Page →</a></p>
               </details>
@@ -872,7 +872,7 @@
                 <a class="download" href="agent-skills/sprite-shop.zip" download="sprite-shop.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">Turns a 3D model's motion into pixel sprites</span>
               </summary>
-              <p class="skill-desc"><strong>A 3D character or machine with animation looks out of place in a pixel game until someone redraws it by hand. <code>/sprite-shop</code> renders each clip in Blender as small frames, snaps them to one fixed palette with a 1 px outline and exports a sheet, frames and an atlas.</strong></p>
+              <p class="skill-desc"><strong>An animated 3D model looks wrong in a pixel game until someone redraws it. <code>/sprite-shop</code> renders each clip in Blender as small frames on one fixed palette with a 1 px outline, as sheet and atlas.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/sprite-shop</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/sprite-shop/" aria-label="Open the page for /sprite-shop">Full Skill Page →</a></p>
               </details>
@@ -884,7 +884,7 @@
                 <a class="download" href="agent-skills/kiln.zip" download="kiln.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">Builds a batch of game props end to end</span>
               </summary>
-              <p class="skill-desc"><strong>A game needs dozens of small props like barrels and carts, and modelling each by hand is slow. <code>/kiln</code> has Codex paint ten assets from your catalogue on one sheet, has Tripo build a 3D model from it and cuts that into named parts, thinned to game versions.</strong></p>
+              <p class="skill-desc"><strong>A game needs dozens of small props, and modelling each by hand is slow. <code>/kiln</code> has Codex paint ten from your catalogue on one sheet, Tripo turns it into 3D and it cuts light game parts.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/kiln</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/kiln/" aria-label="Open the page for /kiln">Full Skill Page →</a></p>
               </details>
@@ -896,7 +896,7 @@
                 <a class="download" href="agent-skills/workaround/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Finds another route when the direct one is blocked</span>
               </summary>
-              <p class="skill-desc"><strong>Agents sometimes run into the same wall again and again. When something outside your control is in the way, such as a failing tool or a bug you cannot fix, <code>/workaround</code> makes your agent look for a different way to the goal.</strong></p>
+              <p class="skill-desc"><strong>Agents sometimes run into the same wall again and again. When a failing tool or a bug you cannot fix is in the way, <code>/workaround</code> makes your agent look for another way to the goal.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/workaround</code></span>, or ask your agent for a workaround.</p>
               <p class="skill-desc skill-more"><a href="skills/workaround/" aria-label="Open the page for /workaround">Full Skill Page →</a></p>
               </details>
@@ -908,7 +908,7 @@
                 <a class="download" href="agent-skills/reroll/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Asks again in a new chat that never saw the first answer</span>
               </summary>
-              <p class="skill-desc"><strong>An agent tends to bend a second attempt towards the answer you just rejected. <code>/reroll</code> passes your request, word for word, to a session that has not seen the earlier answer, so you get a real second try instead of a variation on the first.</strong></p>
+              <p class="skill-desc"><strong>An agent tends to bend a second attempt towards the answer you just rejected. <code>/reroll</code> passes your request word for word to a session that has not seen that answer, so you get a real second try.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/reroll</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/reroll/" aria-label="Open the page for /reroll">Full Skill Page →</a></p>
               </details>
@@ -921,7 +921,7 @@
                 <a class="download" href="agent-skills/unrobot.zip" tabindex="-1" download="unrobot.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">Makes a text read as if a person wrote it</span>
               </summary>
-              <p class="skill-desc"><strong>Machine-written text gives itself away through grand closing lines, inflated claims and em dashes. <code>/unrobot</code> scans a text, folder or site for those marks with a script and rewrites each flagged passage in plainer wording.</strong></p>
+              <p class="skill-desc"><strong>Machine-written text gives itself away through grand closing lines, inflated claims and em dashes. <code>/unrobot</code> scans a text, folder or site for them and rewrites each flagged passage more plainly.</strong></p>
               <p class="skill-desc">It builds on the Wikipedia article "Signs of AI writing". Wording you fixed on purpose stays as it is. The skill is still marked work in progress.</p>
               <p class="skill-desc">The script needs Python 3 and reads English only. Start it <span class="nw">with <code>/unrobot</code></span>, or ask to make a text sound less like AI.</p>
               <p class="skill-desc skill-more"><a href="skills/unrobot/" aria-label="Open the page for /unrobot">Full Skill Page →</a></p>
@@ -943,7 +943,7 @@
                 <a class="download" href="agent-skills/cleanup-crew.zip" download="cleanup-crew.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum"><span class="crew-pill">6 skills in 1</span>Tidies up after agent work, asking all questions at once</span>
               </summary>
-              <p class="skill-desc"><strong>Agent work leaves loose ends. <code>/cleanup-crew</code> clears them in one pass with six skills in a fixed order: it pushes unpushed commits, archives finished sessions, removes merged worktrees and branches and collects the questions your sessions wait on.</strong></p>
+              <p class="skill-desc"><strong>Agent work leaves loose ends. <code>/cleanup-crew</code> runs six skills in order: it pushes unpushed commits, archives finished sessions, removes merged worktrees and branches, collects open questions.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/cleanup-crew</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/cleanup-crew/" aria-label="Open the page for /cleanup-crew">Full Skill Page →</a></p>
               </details>
@@ -955,7 +955,7 @@
                 <a class="download" href="agent-skills/strays/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Finds commits you never pushed, and pushes them after your OK</span>
               </summary>
-              <p class="skill-desc"><strong>Work you committed but did not push is easy to forget, and until then it exists only on your computer. <code>/strays</code> looks on every branch and in every worktree for it, lists it in one table and pushes what you approve, without force.</strong></p>
+              <p class="skill-desc"><strong>Committed but unpushed work is easy to forget and exists only on your computer. <code>/strays</code> finds it on every branch and worktree, lists it in one table and pushes what you approve, without force.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/strays</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/strays/" aria-label="Open the page for /strays">Full Skill Page →</a></p>
               </details>
@@ -967,7 +967,7 @@
                 <a class="download" href="agent-skills/tidy-sessions/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Archives finished sessions in Claude Code Desktop, keeps the rest</span>
               </summary>
-              <p class="skill-desc"><strong>The sidebar fills up with chats that are long done. <code>/tidy-sessions</code> reads how each one ended and archives the finished ones, and for a session with its own git branch it first checks that the branch is merged and nothing is left uncommitted.</strong></p>
+              <p class="skill-desc"><strong>The sidebar fills up with chats that are long done. <code>/tidy-sessions</code> archives the finished ones, and for a session with its own branch it first checks that it is merged and nothing is uncommitted.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/tidy-sessions</code></span>, or ask which sessions would be archived.</p>
               <p class="skill-desc skill-more"><a href="skills/tidy-sessions/" aria-label="Open the page for /tidy-sessions">Full Skill Page →</a></p>
               </details>
@@ -979,7 +979,7 @@
                 <a class="download" href="agent-skills/tidy-worktrees/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Removes merged worktrees and branches, keeps the rest</span>
               </summary>
-              <p class="skill-desc"><strong>Old worktrees and side branches pile up, and nobody dares delete them. <code>/tidy-worktrees</code> deletes a worktree and its branch only when all its commits already sit in the default branch and nothing in it is uncommitted.</strong></p>
+              <p class="skill-desc"><strong>Old worktrees and side branches pile up, and nobody dares delete them. <code>/tidy-worktrees</code> deletes one only when all its commits are in the default branch and nothing in it is uncommitted.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/tidy-worktrees</code></span> and it removes the safe ones without asking.</p>
               <p class="skill-desc skill-more"><a href="skills/tidy-worktrees/" aria-label="Open the page for /tidy-worktrees">Full Skill Page →</a></p>
               </details>
@@ -991,7 +991,7 @@
                 <a class="download" href="agent-skills/stamped/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Puts a ✓ check mark on finished sessions in Claude Code Desktop</span>
               </summary>
-              <p class="skill-desc"><strong>In a long session list you cannot tell which chats are done. <code>/stamped</code> first checks that nothing is open (results shown, no question waiting, no job running, nothing uncommitted) and only then marks the session as finished with a ✓ in its title.</strong></p>
+              <p class="skill-desc"><strong>In a long session list you cannot tell which chats are done. <code>/stamped</code> marks a session finished with a ✓ in its title, but only after checking that no result, question, job or commit is open.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/stamped</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/stamped/" aria-label="Open the page for /stamped">Full Skill Page →</a></p>
               </details>
@@ -1003,7 +1003,7 @@
                 <a class="download" href="agent-skills/attic/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Archives sessions that have a ✓ check mark in Claude Code Desktop</span>
               </summary>
-              <p class="skill-desc"><strong>Finished chats pile up in the sidebar. <code>/attic</code> moves every session whose title starts with a ✓ into the archive in one go and asks nothing, because the ✓ is already your decision. Nothing is deleted, and archived sessions can be restored.</strong></p>
+              <p class="skill-desc"><strong>Finished chats pile up in the sidebar. <code>/attic</code> archives every session whose title starts with a ✓ in one go and asks nothing, because the ✓ was your decision. Archived sessions can be restored.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/attic</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/attic/" aria-label="Open the page for /attic">Full Skill Page →</a></p>
               </details>
@@ -1016,7 +1016,7 @@
                 <a class="download" href="agent-skills/sweep.zip" tabindex="-1" download="sweep.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">Frees disk space on Windows drives, deletes only what you approve</span>
               </summary>
-              <p class="skill-desc"><strong>Windows slowly fills the system drive with caches and temp files that programs rebuild on their own. <code>/sweep</code> measures how much room they take and shows the result in a size table. It also finds duplicate files and the biggest files in folders you name.</strong></p>
+              <p class="skill-desc"><strong>Windows fills the system drive with caches and temp files that programs rebuild anyway. <code>/sweep</code> measures them in a size table and finds duplicates and the biggest files in folders you name.</strong></p>
               <p class="skill-desc">Those caches and temp files are deleted after one yes for the whole table. Your own files are listed with numbers, and only the ones whose number you pick are deleted. Duplicates are proven identical by checksum first. Files in use stay.</p>
               <p class="skill-desc">Windows only. Start it <span class="nw">with <code>/sweep</code></span>, or ask for disk space.</p>
               <p class="skill-desc skill-more"><a href="skills/sweep/" aria-label="Open the page for /sweep">Full Skill Page →</a></p>
@@ -1038,7 +1038,7 @@
                 <a class="download" href="agent-skills/morning-paper.zip" download="morning-paper.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">After a break, shows where your work stands in one report</span>
               </summary>
-              <p class="skill-desc"><strong>Back at your desk, you would have to dig through chats, to-do lists and git repositories to see what is open. <code>/morning-paper</code> reads them for you and lists waiting sessions, open to-do items, git work that exists only on your machine and scheduled tasks.</strong></p>
+              <p class="skill-desc"><strong>Back at your desk, what is open hides in chats, to-do lists and git repositories. <code>/morning-paper</code> lists waiting sessions, open to-do items, unpushed git work and scheduled tasks in one place.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/morning-paper</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/morning-paper/" aria-label="Open the page for /morning-paper">Full Skill Page →</a></p>
               </details>
@@ -1050,7 +1050,7 @@
                 <a class="download" href="agent-skills/lost-and-found.zip" download="lost-and-found.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">Finds the questions and ideas you once typed into a chat</span>
               </summary>
-              <p class="skill-desc"><strong>Somewhere in an old chat you asked the question you now need again, but the app's own search often misses short messages. <code>/lost-and-found</code> keeps a local copy of only the messages you typed and searches it by word, project and period.</strong></p>
+              <p class="skill-desc"><strong>An old chat holds what you need again, and the app's search misses short messages. <code>/lost-and-found</code> keeps a copy of your own messages and searches it by word, project and period.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/lost-and-found</code></span>, or ask where you once asked about something.</p>
               <p class="skill-desc skill-more"><a href="skills/lost-and-found/" aria-label="Open the page for /lost-and-found">Full Skill Page →</a></p>
               </details>
@@ -1062,7 +1062,7 @@
                 <a class="download" href="agent-skills/fingerprints.zip" download="fingerprints.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">Checks a folder for names, paths and keys before you share it</span>
               </summary>
-              <p class="skill-desc"><strong>A folder you publish can carry a name, a home folder path or an API key without you noticing. <code>/fingerprints</code> scans a skill, repository or website and lists what to fix: private words, home folder paths, email addresses, keys and tokens.</strong></p>
+              <p class="skill-desc"><strong>A folder you publish can carry a name, a home folder path or an API key unnoticed. <code>/fingerprints</code> scans a skill, repository or website and lists private words, paths, email addresses, keys and tokens.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/fingerprints</code></span>, or ask whether a folder is safe to share.</p>
               <p class="skill-desc skill-more"><a href="skills/fingerprints/" aria-label="Open the page for /fingerprints">Full Skill Page →</a></p>
               </details>
@@ -1074,7 +1074,7 @@
                 <a class="download" href="agent-skills/nothing-lost.zip" download="nothing-lost.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">Backs up before a big rewrite, then checks that no line got lost</span>
               </summary>
-              <p class="skill-desc"><strong>Rewriting many documents can lose words or numbers unnoticed. <code>/nothing-lost</code> commits the old state first, has the agent move text word for word, and then a script lists every old line it finds in none of the new files.</strong></p>
+              <p class="skill-desc"><strong>Rewriting many documents can lose words or numbers unnoticed. <code>/nothing-lost</code> commits the old state, moves text word for word, then a script lists every old line missing from the new files.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/nothing-lost</code></span>, or ask that nothing gets lost in a rewrite.</p>
               <p class="skill-desc skill-more"><a href="skills/nothing-lost/" aria-label="Open the page for /nothing-lost">Full Skill Page →</a></p>
               </details>
@@ -1086,7 +1086,7 @@
                 <a class="download" href="agent-skills/lie-detector/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Makes your agent measure claims like faster, smaller or unused</span>
               </summary>
-              <p class="skill-desc"><strong>After a single run, or without running anything, an agent often reports that something is quicker, lighter or dead code. <code>/lie-detector</code> makes it back every claim about speed, size or unused code with repeated measurements and mark what it could not measure as "not checked".</strong></p>
+              <p class="skill-desc"><strong>Agents often call something quicker, lighter or dead code after one run or none. <code>/lie-detector</code> makes them back each such claim with repeated measurements and mark the rest as "not checked".</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/lie-detector</code></span>, or ask whether something really got faster.</p>
               <p class="skill-desc skill-more"><a href="skills/lie-detector/" aria-label="Open the page for /lie-detector">Full Skill Page →</a></p>
               </details>
@@ -1098,7 +1098,7 @@
                 <a class="download" href="agent-skills/blindfold.zip" download="blindfold.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">Blind-tests whether a changed prompt really is better</span>
               </summary>
-              <p class="skill-desc"><strong>A rewritten prompt feels better almost by default. <code>/blindfold</code> runs the same tasks with the new prompt, skill or agent, with the old version and with none, and has two judges score the results without knowing which version wrote which.</strong></p>
+              <p class="skill-desc"><strong>A rewritten prompt feels better almost by default. <code>/blindfold</code> runs the same tasks with the new prompt, skill or agent, the old one and none, and two judges score them blind to which wrote which.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/blindfold</code></span>.</p>
               <p class="skill-desc skill-more"><a href="skills/blindfold/" aria-label="Open the page for /blindfold">Full Skill Page →</a></p>
               </details>
@@ -1110,7 +1110,7 @@
                 <a class="download" href="agent-skills/measure-ui/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Checks a web page with measured numbers instead of by eye</span>
               </summary>
-              <p class="skill-desc"><strong>A layout can look fine in one screenshot and still overflow on a phone. <code>/measure-ui</code> sets the browser window to a fixed size, such as a phone's, and reads sizes and positions from the running page as numbers instead of judging by eye.</strong></p>
+              <p class="skill-desc"><strong>A layout can look fine in one screenshot and still overflow on a phone. <code>/measure-ui</code> sets the window to a fixed size and reads sizes and positions from the running page as numbers, not by eye.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/measure-ui</code></span>, or ask whether a layout works on a phone.</p>
               <p class="skill-desc skill-more"><a href="skills/measure-ui/" aria-label="Open the page for /measure-ui">Full Skill Page →</a></p>
               </details>
@@ -1122,7 +1122,7 @@
                 <a class="download" href="agent-skills/media-review.zip" download="media-review.zip" aria-label="Download ZIP" title="Download ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">ZIP</span></a>
                 <span class="skill-sum">Checks generated images, audio, video and 3D models against your brief</span>
               </summary>
-              <p class="skill-desc"><strong>A good prompt does not guarantee a good result. <code>/media-review</code> turns each requirement for a generated image, sound, clip or 3D model into a check it can measure, runs it on the actual files and names each failed file with the requirement it missed.</strong></p>
+              <p class="skill-desc"><strong>A good prompt does not guarantee a good result. <code>/media-review</code> turns each requirement for a generated image, sound, clip or 3D model into a measurable check and names each failed file.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/media-review</code></span>, or ask whether a generated result is good enough.</p>
               <p class="skill-desc skill-more"><a href="skills/media-review/" aria-label="Open the page for /media-review">Full Skill Page →</a></p>
               </details>
