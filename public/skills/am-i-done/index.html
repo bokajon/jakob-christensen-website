@@ -28,9 +28,10 @@
     .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
     .clip-stage{position:relative;overflow:hidden}
     /* Trim empty canvas equally. Two clips slide closer to the edge. */
-    .clip-stage video{transform:scale(1.098);transition:filter .25s ease}
-    .clip-stage video[poster*="/tidy-sessions/"]{transform:scale(1.06)}
-    .clip-stage video[poster*="/mission-brief/"]{transform:scale(1.08)}
+    .clip-stage video{transform:scale(var(--clip-scale,1.098));transition:filter .25s ease}
+    .clip-stage video[poster*="/tidy-sessions/"]{transform:scale(var(--clip-scale,1.06))}
+    .clip-stage video[poster*="/mission-brief/"]{transform:scale(var(--clip-scale,1.08))}
+    html[data-theme="light"] .clip-stage{--clip-scale:1;border-radius:12px;background:#121110}
     .clip-preview video{filter:blur(clamp(3px,.36vw,5px))}
     .clip-start{position:absolute;inset:0;margin:auto;width:clamp(64px,10%,88px);aspect-ratio:1;height:auto;align-self:center;border-radius:50%;border:1px solid #efc47799;background:#171411dc;color:#efc477;box-shadow:0 4px 24px #0006;cursor:pointer;display:grid;place-items:center}
     .clip-start::before{content:"";width:31%;height:34%;margin-left:7%;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
@@ -596,7 +597,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/am-i-done/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/am-i-done/skills/am-i-done" target="_blank" rel="noopener">GitHub Source</a>
     </p>
-    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/am-i-done/demo.webp" aria-label="The menu change passes its tests, but a linked chat still needs a decision about the cover photo."><source src="/skills/am-i-done/demo.webm" type="video/webm"><source src="/skills/am-i-done/demo.mp4" type="video/mp4"></video></figure>
+    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/am-i-done/demo-start.webp" aria-label="The menu change passes its tests, but a linked chat still needs a decision about the cover photo."><source src="/skills/am-i-done/demo.webm" type="video/webm"><source src="/skills/am-i-done/demo.mp4" type="video/mp4"></video></figure>
     <p>When you close a chat, it is hard to know whether anything is left behind. Work can sit in another <span class="term" data-term="session">session</span>, in a change nobody <span class="term" data-term="commit">committed</span> or in a request that was quietly dropped, and nobody remembers it afterwards.</p>
     <p><strong>This <span class="term" data-term="skill">skill</span> goes through everything the chat set in motion and lists what is still open:</strong> requests you made that were never done, sessions that still run or wait for you, and work that is not yet committed, <span class="term" data-term="merge">merged</span> into the main <span class="term" data-term="branch">branch</span> or <span class="term" data-term="deploy">deployed</span>.</p>
     <p>It answers with a color. Green means you can close the chat, orange means no open item was found but some parts could not be checked, and red comes with a list of what is open. It only reports: it never fixes anything and never archives a session. On green it marks the session finished. It also offers once to add a rule to your <span class="term" data-term="rules-file">instruction file</span> (CLAUDE.md or <span class="term" data-term="agents-md">AGENTS.md</span>) so that every finished chat ends with one short line per thing done, one line for what was suggested but deliberately left out, and then "Done." alone as the last paragraph. The word shows at a glance that the chat is closed.</p>

@@ -28,9 +28,10 @@
     .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
     .clip-stage{position:relative;overflow:hidden}
     /* Trim empty canvas equally. Two clips slide closer to the edge. */
-    .clip-stage video{transform:scale(1.098);transition:filter .25s ease}
-    .clip-stage video[poster*="/tidy-sessions/"]{transform:scale(1.06)}
-    .clip-stage video[poster*="/mission-brief/"]{transform:scale(1.08)}
+    .clip-stage video{transform:scale(var(--clip-scale,1.098));transition:filter .25s ease}
+    .clip-stage video[poster*="/tidy-sessions/"]{transform:scale(var(--clip-scale,1.06))}
+    .clip-stage video[poster*="/mission-brief/"]{transform:scale(var(--clip-scale,1.08))}
+    html[data-theme="light"] .clip-stage{--clip-scale:1;border-radius:12px;background:#121110}
     .clip-preview video{filter:blur(clamp(3px,.36vw,5px))}
     .clip-start{position:absolute;inset:0;margin:auto;width:clamp(64px,10%,88px);aspect-ratio:1;height:auto;align-self:center;border-radius:50%;border:1px solid #efc47799;background:#171411dc;color:#efc477;box-shadow:0 4px 24px #0006;cursor:pointer;display:grid;place-items:center}
     .clip-start::before{content:"";width:31%;height:34%;margin-left:7%;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
@@ -590,7 +591,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/morning-paper/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/morning-paper/skills/morning-paper" target="_blank" rel="noopener">GitHub Source</a>
     </p>
-    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/morning-paper/demo.webp" aria-label="One briefing brings together a question about a cover photo, an unfinished menu and a local commit."><source src="/skills/morning-paper/demo.webm" type="video/webm"><source src="/skills/morning-paper/demo.mp4" type="video/mp4"></video></figure>
+    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/morning-paper/demo-start.webp" aria-label="One briefing brings together a question about a cover photo, an unfinished menu and a local commit."><source src="/skills/morning-paper/demo.webm" type="video/webm"><source src="/skills/morning-paper/demo.mp4" type="video/mp4"></video></figure>
     <p>After a break, what is still open is spread over many places: chat <span class="term" data-term="session">sessions</span>, to-do files and <span class="term" data-term="git">git</span> <span class="term" data-term="repository">repositories</span>. Collecting it by hand takes a long time, and you may still miss something.</p>
     <p><strong>This <span class="term" data-term="skill">skill</span> reads all of them and gives you one report: sessions waiting for you, open items in the to-do lists of your projects, git work that exists only on your machine, scheduled tasks and your <span class="term" data-term="token">token</span> usage.</strong></p>
     <figure class="shot"><img src="/skills/morning-paper/workflow_A_r1_v1.png" width="2172" height="724" alt="Flow diagram of the morning-paper report: check for a settings file and ask for the project folder if missing, run the scan script, report lists and git as not checked when the scan did not end with the repos checked, read and sort sessions when the session tools exist or report sessions as not checked, add news when asked, then tasks and usage and the report." loading="lazy"><figcaption>The skill is read-only: it finds the settings, scans the project lists and git state, reads and sorts the coding sessions, adds news when asked and ends in one report. Missing tools or a failed scan are reported as not checked. Left out: the crash mode (the second diagram below), the choice to decline saving the settings, the retry with a relaxed execution policy that needs the user's yes, the question about list file names when no list matches, the checks of session folders outside the roots, the four session blocks, the news flag of the scan, the not-checked lines of the extras, the settings details and what the report holds item by item.</figcaption></figure>

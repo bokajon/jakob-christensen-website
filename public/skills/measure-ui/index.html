@@ -28,9 +28,10 @@
     .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
     .clip-stage{position:relative;overflow:hidden}
     /* Trim empty canvas equally. Two clips slide closer to the edge. */
-    .clip-stage video{transform:scale(1.098);transition:filter .25s ease}
-    .clip-stage video[poster*="/tidy-sessions/"]{transform:scale(1.06)}
-    .clip-stage video[poster*="/mission-brief/"]{transform:scale(1.08)}
+    .clip-stage video{transform:scale(var(--clip-scale,1.098));transition:filter .25s ease}
+    .clip-stage video[poster*="/tidy-sessions/"]{transform:scale(var(--clip-scale,1.06))}
+    .clip-stage video[poster*="/mission-brief/"]{transform:scale(var(--clip-scale,1.08))}
+    html[data-theme="light"] .clip-stage{--clip-scale:1;border-radius:12px;background:#121110}
     .clip-preview video{filter:blur(clamp(3px,.36vw,5px))}
     .clip-start{position:absolute;inset:0;margin:auto;width:clamp(64px,10%,88px);aspect-ratio:1;height:auto;align-self:center;border-radius:50%;border:1px solid #efc47799;background:#171411dc;color:#efc477;box-shadow:0 4px 24px #0006;cursor:pointer;display:grid;place-items:center}
     .clip-start::before{content:"";width:31%;height:34%;margin-left:7%;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
@@ -594,7 +595,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/measure-ui/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/measure-ui/skills/measure-ui" target="_blank" rel="noopener">GitHub Source</a>
     </p>
-    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/measure-ui/demo.webp" aria-label="A button extends 28 pixels past the edge of a 375-pixel viewport."><source src="/skills/measure-ui/demo.webm" type="video/webm"><source src="/skills/measure-ui/demo.mp4" type="video/mp4"></video></figure>
+    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/measure-ui/demo-start.webp" aria-label="A button extends 28 pixels past the edge of a 375-pixel viewport."><source src="/skills/measure-ui/demo.webm" type="video/webm"><source src="/skills/measure-ui/demo.mp4" type="video/mp4"></video></figure>
     <p>A layout can look fine in one screenshot and still overflow on a phone, or break when you switch to another tab and back.</p>
     <p><strong>This <span class="term" data-term="skill">skill</span> has the <span class="term" data-term="agent">agent</span> set the <span class="term" data-term="viewport">viewport</span> first and read sizes and positions from the running page as numbers. It then switches between items such as tabs or list entries in more than one order and reports what it did not check.</strong></p>
     <figure class="shot"><img src="/skills/measure-ui/workflow_r1_v1.png" width="2172" height="724" alt="Flow diagram of the measure-ui steps: stop when there is no browser, report from screenshots when it cannot run JavaScript, set the viewport and read it back, stop when it stays 0 x 0, load and settle the page, check the rect is stable, write wanted numbers, measure, try items in each order, compare in one tab and report a table." loading="lazy"><figcaption>The skill sets the viewport, loads the page and waits until it settles, writes down the expected numbers, measures the size and position of elements, tries items in more than one order and reports a table, or stops when there is no browser or the view stays 0 x 0. Left out: the retries of the viewport read-back and the stability check, the wait for animations, the steps that only run in some cases, the check at a second viewport size, starting the <span class="term" data-term="dev-server">dev server</span>, the wrong-page and login-wall checks, and the not-checked marks in the screenshot report.</figcaption></figure>

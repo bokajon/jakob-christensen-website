@@ -28,9 +28,10 @@
     .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
     .clip-stage{position:relative;overflow:hidden}
     /* Trim empty canvas equally. Two clips slide closer to the edge. */
-    .clip-stage video{transform:scale(1.098);transition:filter .25s ease}
-    .clip-stage video[poster*="/tidy-sessions/"]{transform:scale(1.06)}
-    .clip-stage video[poster*="/mission-brief/"]{transform:scale(1.08)}
+    .clip-stage video{transform:scale(var(--clip-scale,1.098));transition:filter .25s ease}
+    .clip-stage video[poster*="/tidy-sessions/"]{transform:scale(var(--clip-scale,1.06))}
+    .clip-stage video[poster*="/mission-brief/"]{transform:scale(var(--clip-scale,1.08))}
+    html[data-theme="light"] .clip-stage{--clip-scale:1;border-radius:12px;background:#121110}
     .clip-preview video{filter:blur(clamp(3px,.36vw,5px))}
     .clip-start{position:absolute;inset:0;margin:auto;width:clamp(64px,10%,88px);aspect-ratio:1;height:auto;align-self:center;border-radius:50%;border:1px solid #efc47799;background:#171411dc;color:#efc477;box-shadow:0 4px 24px #0006;cursor:pointer;display:grid;place-items:center}
     .clip-start::before{content:"";width:31%;height:34%;margin-left:7%;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
@@ -598,7 +599,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/fresh/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/fresh/skills/fresh" target="_blank" rel="noopener">GitHub Source</a>
     </p>
-    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/fresh/demo.webp" aria-label="The first chat saves the margin decision and the unfinished menu fix. The second chat reads the note, checks the files and resumes the fix."><source src="/skills/fresh/demo.webm" type="video/webm"><source src="/skills/fresh/demo.mp4" type="video/mp4"></video><figcaption>If the menu has changed since the handoff, the new chat flags the difference before it continues.</figcaption></figure>
+    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/fresh/demo-start.webp" aria-label="The first chat saves the margin decision and the unfinished menu fix. The second chat reads the note, checks the files and resumes the fix."><source src="/skills/fresh/demo.webm" type="video/webm"><source src="/skills/fresh/demo.mp4" type="video/mp4"></video><figcaption>If the menu has changed since the handoff, the new chat flags the difference before it continues.</figcaption></figure>
     <p>The longer a <span class="term" data-term="session">session</span> runs, the more <span class="term" data-term="context">context</span> piles up, and the <span class="term" data-term="agent">agent</span> reads all of it again with every request, so it gets more expensive. In a test, the first request after a pause of 73 minutes cost 0.63 dollars in the old session and 0.045 dollars in a fresh session that started from a <span class="term" data-term="handoff">handoff</span>, and both answered correctly.</p>
     <p><strong>This <span class="term" data-term="skill">skill</span> moves your work to a fresh agent session at a natural break, such as after a long conversation, a long pause, a change of topic or a finished task.</strong></p>
     <figure class="shot"><img src="/skills/fresh/workflow-titled.png" width="2172" height="724" alt="Diagram of two flows. Writing a handoff: a check whether context is large or the task is done, then draft, clean and save the file, offer the hook once, close with one message and offer a new session. Resuming from a handoff: ask the user first if another session picked it up, then stamp the handoff, check the real state and name the differences." loading="lazy"><figcaption>Fresh writes a handoff file (a summary of the work so far for the next session) at a natural break and closes the old session with one message. The next session checks the real state before it continues, and asks first if another session already took the handoff.</figcaption></figure>

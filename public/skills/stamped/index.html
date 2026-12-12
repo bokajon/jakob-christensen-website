@@ -28,9 +28,10 @@
     .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
     .clip-stage{position:relative;overflow:hidden}
     /* Trim empty canvas equally. Two clips slide closer to the edge. */
-    .clip-stage video{transform:scale(1.098);transition:filter .25s ease}
-    .clip-stage video[poster*="/tidy-sessions/"]{transform:scale(1.06)}
-    .clip-stage video[poster*="/mission-brief/"]{transform:scale(1.08)}
+    .clip-stage video{transform:scale(var(--clip-scale,1.098));transition:filter .25s ease}
+    .clip-stage video[poster*="/tidy-sessions/"]{transform:scale(var(--clip-scale,1.06))}
+    .clip-stage video[poster*="/mission-brief/"]{transform:scale(var(--clip-scale,1.08))}
+    html[data-theme="light"] .clip-stage{--clip-scale:1;border-radius:12px;background:#121110}
     .clip-preview video{filter:blur(clamp(3px,.36vw,5px))}
     .clip-start{position:absolute;inset:0;margin:auto;width:clamp(64px,10%,88px);aspect-ratio:1;height:auto;align-self:center;border-radius:50%;border:1px solid #efc47799;background:#171411dc;color:#efc477;box-shadow:0 4px 24px #0006;cursor:pointer;display:grid;place-items:center}
     .clip-start::before{content:"";width:31%;height:34%;margin-left:7%;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
@@ -594,7 +595,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/stamped/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/stamped/skills/stamped" target="_blank" rel="noopener">GitHub Source</a>
     </p>
-    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/stamped/demo.webp" aria-label="Finished chats get a check mark. A new request removes it from the active chat."><source src="/skills/stamped/demo.webm" type="video/webm"><source src="/skills/stamped/demo.mp4" type="video/mp4"></video></figure>
+    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/stamped/demo-start.webp" aria-label="Finished chats get a check mark. A new request removes it from the active chat."><source src="/skills/stamped/demo.webm" type="video/webm"><source src="/skills/stamped/demo.mp4" type="video/mp4"></video></figure>
     <p>In a long <span class="term" data-term="session">session</span> list you cannot tell which chats are done and which still hide open work.</p>
     <p><strong>This <span class="term" data-term="skill">skill</span> seals a finished session: it puts a ✓ check mark at the very start of the session's title and marks the session completed. It also ends the chat with a short bullet report and the word "Done."</strong></p>
     <p>It seals a session only after it has checked that nothing is open: everything you asked for was done and shown, no question is waiting, no job is still running and <span class="term" data-term="git">git</span> shows no uncommitted changes. It never archives or deletes a session. A turn that an event started, such as a finished sub-session, is sealed by the same checks without waiting for you. The mark is a signal for the skills /attic and /tidy-sessions, which read a ✓ as one more sign that a session is finished. So when you start new work in a sealed session, the skill first takes the ✓ off again and seals the session once the new work is done.</p>

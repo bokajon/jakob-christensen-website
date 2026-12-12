@@ -28,9 +28,10 @@
     .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
     .clip-stage{position:relative;overflow:hidden}
     /* Trim empty canvas equally. Two clips slide closer to the edge. */
-    .clip-stage video{transform:scale(1.098);transition:filter .25s ease}
-    .clip-stage video[poster*="/tidy-sessions/"]{transform:scale(1.06)}
-    .clip-stage video[poster*="/mission-brief/"]{transform:scale(1.08)}
+    .clip-stage video{transform:scale(var(--clip-scale,1.098));transition:filter .25s ease}
+    .clip-stage video[poster*="/tidy-sessions/"]{transform:scale(var(--clip-scale,1.06))}
+    .clip-stage video[poster*="/mission-brief/"]{transform:scale(var(--clip-scale,1.08))}
+    html[data-theme="light"] .clip-stage{--clip-scale:1;border-radius:12px;background:#121110}
     .clip-preview video{filter:blur(clamp(3px,.36vw,5px))}
     .clip-start{position:absolute;inset:0;margin:auto;width:clamp(64px,10%,88px);aspect-ratio:1;height:auto;align-self:center;border-radius:50%;border:1px solid #efc47799;background:#171411dc;color:#efc477;box-shadow:0 4px 24px #0006;cursor:pointer;display:grid;place-items:center}
     .clip-start::before{content:"";width:31%;height:34%;margin-left:7%;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
@@ -590,7 +591,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/sweep/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/sweep/skills/sweep" target="_blank" rel="noopener">GitHub Source</a>
     </p>
-    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/sweep/demo.webp" aria-label="You approve clearing the build cache. The photos stay in place and the free space is measured again."><source src="/skills/sweep/demo.webm" type="video/webm"><source src="/skills/sweep/demo.mp4" type="video/mp4"></video></figure>
+    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/sweep/demo-start.webp" aria-label="You approve clearing the build cache. The photos stay in place and the free space is measured again."><source src="/skills/sweep/demo.webm" type="video/webm"><source src="/skills/sweep/demo.mp4" type="video/mp4"></video></figure>
     <p>Windows slowly fills the system drive with caches and temp files that programs rebuild on their own, until the drive runs out of room.</p>
     <p><strong>This <span class="term" data-term="skill">skill</span> measures the junk on your drives, shows you a size table and deletes the rows you approve with one yes. In folders you name, it also finds duplicate files, archives that sit next to their extracted folder and the biggest files.</strong></p>
     <p>Caches and temp files that programs rebuild are deleted with that one yes. Your own files are deleted only if you pick their number from the list. Duplicates are proven identical by checksum first. Files that are in use stay.</p>

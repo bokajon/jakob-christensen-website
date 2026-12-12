@@ -28,9 +28,10 @@
     .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
     .clip-stage{position:relative;overflow:hidden}
     /* Trim empty canvas equally. Two clips slide closer to the edge. */
-    .clip-stage video{transform:scale(1.098);transition:filter .25s ease}
-    .clip-stage video[poster*="/tidy-sessions/"]{transform:scale(1.06)}
-    .clip-stage video[poster*="/mission-brief/"]{transform:scale(1.08)}
+    .clip-stage video{transform:scale(var(--clip-scale,1.098));transition:filter .25s ease}
+    .clip-stage video[poster*="/tidy-sessions/"]{transform:scale(var(--clip-scale,1.06))}
+    .clip-stage video[poster*="/mission-brief/"]{transform:scale(var(--clip-scale,1.08))}
+    html[data-theme="light"] .clip-stage{--clip-scale:1;border-radius:12px;background:#121110}
     .clip-preview video{filter:blur(clamp(3px,.36vw,5px))}
     .clip-start{position:absolute;inset:0;margin:auto;width:clamp(64px,10%,88px);aspect-ratio:1;height:auto;align-self:center;border-radius:50%;border:1px solid #efc47799;background:#171411dc;color:#efc477;box-shadow:0 4px 24px #0006;cursor:pointer;display:grid;place-items:center}
     .clip-start::before{content:"";width:31%;height:34%;margin-left:7%;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
@@ -595,7 +596,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/tidy-worktrees/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/tidy-worktrees/skills/tidy-worktrees" target="_blank" rel="noopener">GitHub Source</a>
     </p>
-    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/tidy-worktrees/demo.webp" aria-label="Only the clean, merged worktree is removed. Local edits, unique commits and the current checkout are kept."><source src="/skills/tidy-worktrees/demo.webm" type="video/webm"><source src="/skills/tidy-worktrees/demo.mp4" type="video/mp4"></video></figure>
+    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/tidy-worktrees/demo-start.webp" aria-label="Only the clean, merged worktree is removed. Local edits, unique commits and the current checkout are kept."><source src="/skills/tidy-worktrees/demo.webm" type="video/webm"><source src="/skills/tidy-worktrees/demo.mp4" type="video/mp4"></video></figure>
     <p>Old <span class="term" data-term="worktree">worktrees</span> and <span class="term" data-term="branch">branches</span> pile up, and it is hard to tell which are safe to delete.</p>
     <p><strong>This <span class="term" data-term="skill">skill</span> removes a worktree or branch only when all its <span class="term" data-term="commit">commits</span> are already in the default branch and the worktree has no uncommitted changes. Everything else stays.</strong></p>
     <p>It never <span class="term" data-term="push">pushes</span> and never forces a removal. It also leaves locked worktrees and the one you are working in alone. A worktree that holds local files <span class="term" data-term="git">git</span> ignores, such as notes or a .env settings file, is kept too, because those files exist nowhere else. Ignored <span class="term" data-term="build">build</span> and dependency folders do not count as local files.</p>
