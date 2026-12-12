@@ -5,9 +5,10 @@ for (const video of document.querySelectorAll(".shot video")) {
   const [toggle, seek, time] = bar.children;
   const clock = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
   let frame = 0;
+  let pendingSeek = null;
   function position() {
     if (seek.disabled) return;
-    const seconds = video.currentTime;
+    const seconds = pendingSeek ?? video.currentTime;
     seek.value = seconds;
     const display = clock(seconds) + " / " + clock(video.duration);
     if (time.textContent !== display) {
@@ -52,35 +53,54 @@ for (const video of document.querySelectorAll(".shot video")) {
     resume = false;
   };
   seek.oninput = () => {
-    video.currentTime = Math.min(Number(seek.value), video.duration - 0.05);
+    const target = Math.min(Number(seek.value), video.duration - 0.05);
+    // A non-range stream can silently discard a seek before the local copy is ready.
+    if (video.seekable.length && video.seekable.end(0) >= target) {
+      pendingSeek = null;
+      video.currentTime = target;
+    } else {
+      pendingSeek = target;
+      ensureSeeking();
+    }
     position();
   };
   seek.onkeydown = event => {
     if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
       event.preventDefault();
-      seek.value = video.currentTime + (event.key === "ArrowRight" ? 1 : -1);
+      seek.value = (pendingSeek ?? video.currentTime) + (event.key === "ArrowRight" ? 1 : -1);
       seek.oninput();
     }
   };
   video.after(bar);
   video.controls = false;
   // Some static servers stream without range support. Make these short clips seekable there too.
+  let loading = false;
   async function ensureSeeking() {
-    if (!video.duration || video.seekable.length && video.seekable.end(0) > 0) return;
+    if (loading || !video.duration || video.currentSrc.startsWith("blob:")) return;
+    loading = true;
     try {
       const response = await fetch(video.currentSrc);
       if (!response.ok) return;
       const clip = await response.blob();
       const resume = !video.paused;
-      const position = video.currentTime;
+      const saved = video.currentTime;
+      video.addEventListener("loadedmetadata", () => {
+        const target = pendingSeek ?? saved;
+        pendingSeek = null;
+        if (target > 0) video.currentTime = target;
+        update();
+      }, { once: true });
       video.src = URL.createObjectURL(clip);
-      video.currentTime = position;
       if (resume) play();
     } catch {
       // The original stream is still playable if the second request fails.
+    } finally {
+      loading = false;
+      if (!video.src.startsWith("blob:")) {
+        pendingSeek = null;
+        position();
+      }
     }
   }
-  if (video.readyState >= 2) ensureSeeking();
-  else video.addEventListener("loadeddata", ensureSeeking, { once: true });
   update();
 }
