@@ -8,7 +8,7 @@ My setup: one person on Windows 10, with changes going straight onto the main br
 
 Measured 6 November to 9 December 2026 in the files of Claude Code, Codex and Antigravity, plus their documentation and two tests of how the agents read AGENTS.md.
 
-**Short finding.** Several coding agents on one machine are easy to mix up, and the numbers you read from their files mislead you about who did what. In my setup Claude Code, Codex (OpenAI's coding agent, not the ChatGPT chat app) and Antigravity (Google's coding agent, which runs Gemini models) work side by side. Claude Code leads, and since early December Codex and Antigravity mostly run headless, started by Claude through launchers (small scripts through which one agent starts another). These 3 rules for your agents and 4 habits for you are what I would set up first.
+**Short finding.** Several coding agents on one machine are easy to mix up, and the numbers you read from their files mislead you about who did what. In my setup Claude Code, Codex (OpenAI's coding agent, not the ChatGPT chat app) and Antigravity (Google's coding agent, which runs Gemini models) work side by side. Claude Code leads, and since early December Codex and Antigravity have mostly run headless, started by Claude through launchers (small scripts through which one agent starts another). These 3 rules for your agents and 4 habits for you are what I would set up first.
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/)
 
@@ -36,7 +36,7 @@ Claude Code reads CLAUDE.md, Codex reads AGENTS.md, and Antigravity reads AGENTS
 
    Why: Git lets a branch be checked out in only one place, so agents sharing a folder can get in each other's way. In a test of 12 pairs of Claude Code sessions that worked on one repository at the same time, nothing was lost with or without a worktree, so I did not reproduce that harm. Among the 36 codex/ and 227 claude/ branches in my game repository I found no clash.
 
-   The part about the starter comes from 8 December, when a headless Codex run built nothing: its worktree was behind the main branch, its sandbox could not write git's own data for the worktree and its approval requests were turned down at once. Since then my two code-run launchers merge the main branch into the helper's branch right before the start, and the starting Claude session commits and integrates the result.
+   The part about the starter comes from 8 December, when a headless Codex run built nothing: its worktree was behind the main branch, its sandbox could not write git's own data for the worktree and its approval requests were turned down at once. Since then my two code-run launchers have merged the main branch into the helper's branch right before each start, and the starting Claude session commits and integrates the result.
 
    I run Antigravity on purpose with the flag that approves every tool request. Its sandbox does not block git (tested on 8 December), so only this rule and a launcher warning on a changed branch protect it.
 
@@ -50,7 +50,7 @@ Claude Code reads CLAUDE.md, Codex reads AGENTS.md, and Antigravity reads AGENTS
 
    It matters because of the volume: on 8 December alone Claude started 192 headless Codex runs, and on 1 December Antigravity started 58 conversations in one burst and hit a quota error in 10 of its 71 log files.
 
-Every line in a rule file is read on every request. The three rules above are 1,200 characters, about 300 tokens, and they go into all rule files.
+Every line in a rules file is read on every request. The three rules above are 1,200 characters, about 300 tokens, and they go into all rule files.
 
 ## Habits for you
 
@@ -62,7 +62,7 @@ Every line in a rule file is read on every request. The three rules above are 1,
 
 2. **Keep one rules file that all three read.** *Evidence: Tested.* Keep your rules in AGENTS.md and let CLAUDE.md pull it in with an import line. Check the size against the smallest limit, Antigravity's 24,000 bytes per file. Alternatively, in Claude Code the setting Project instructions in `/config`, set to `claude-md-and-agents-md`, makes it read both files.
 
-   Why: Claude Code reads AGENTS.md on its own only when no CLAUDE.md exists in the folder or above it (from version 2.1.277), so with a CLAUDE.md it needs an import line or the setting. Codex stops adding rule files after 32 KiB in total. Antigravity cuts every rule file at 24,000 bytes and shares a 20,000-token budget between all active rules, above which it replaces the largest files with a pointer. In a test of 6 Haiku runs, Claude Code read AGENTS.md only when no CLAUDE.md was there: with both files only the CLAUDE.md word came back, 2 of 2 runs each way. The test only shows when Claude Code reads AGENTS.md. The recommendation itself rests on documentation, and so does the behaviour of Codex and Antigravity. For Antigravity and Codex I rely on their documentation and a one-run marker test (see Claims checked).
+   Why: Claude Code reads AGENTS.md on its own only when no CLAUDE.md exists in the folder or above it (from version 2.1.277), so with a CLAUDE.md it needs an import line or the setting. Codex stops adding rule files after 32 KiB in total. Antigravity cuts every rules file at 24,000 bytes and shares a 20,000-token budget between all active rules, above which it replaces the largest files with a pointer. In a test of 6 Haiku runs, Claude Code read AGENTS.md only when no CLAUDE.md was there: with both files only the CLAUDE.md word came back, 2 of 2 runs each way. The test only shows when Claude Code reads AGENTS.md. The recommendation itself rests on documentation. For the behavior of Codex and Antigravity I rely on their documentation and a one-run marker test (see Claims checked).
 
    [Case #010](https://jakobchristensen.com/case-files/the-correction-always-rings-twice/) shows how to keep that file short and write each correction into it only once.
 
@@ -80,7 +80,7 @@ Every line in a rule file is read on every request. The three rules above are 1,
 
 | Claim | What I found |
 | --- | --- |
-| "Codex has no hooks and no MCP support." | Wrong on hooks and out of date on MCP. Its documentation lists hook events, supports them on Windows and describes MCP servers. |
+| "Codex has no hooks and no MCP support." | Wrong on hooks and out of date on MCP. Its documentation lists hook events, says they work on Windows and describes MCP servers. |
 | "Gemini CLI is Google's coding agent." | Out of date for private users. Google stopped serving them with Gemini CLI on 2026-06-18, and its successor is the Antigravity command line tool `agy` (Google's announcement of 2026-05-19). |
 | "Antigravity reads AGENTS.md." | Yes. In a test on 11 December 2026 in an empty folder, `agy -p` was asked for the capital of France. With an AGENTS.md saying to begin every answer with KIWI-7 the answer began with KIWI-7, while the same line in a CLAUDE.md changed nothing. Codex did the same in the same test. |
 | "Headless runs started by another agent are free." | Wrong for Codex, whose Claude Code plugin states that usage counts toward Codex limits, and for `claude -p`, which draws from subscription limits according to the help page of 2026-10-30. For `agy -p` the plans page does not say. |
@@ -118,7 +118,7 @@ Each of these traps inflated my first numbers.
 - I concluded that Claude started the headless runs from their working folders and first messages, which are briefs written by an agent, and from the launch calls in Claude Code's logs, which are a lower bound.
 - My own use of Antigravity's desktop app and chats in the Gemini web app cannot be classified from the files.
 - I have used Antigravity since 26 November. Since 4 December it has run only 5 top-level conversations, so its numbers are thin and may age quickly.
-- The job of each agent comes from first messages, tool calls and working folders, not from labelling each session.
+- The job of each agent comes from first messages, tool calls and working folders, not from labeling each session.
 - Who wrote the 556 commits without a co-author line cannot be read from git. Branch counts include remote branches, and deleted branches are not visible.
 - I took the sandbox problems of 8 December from my own rule notes, not from a test.
 - Counts are a snapshot of 9 December. The Codex files cover 6 November to 9 December, the Antigravity files 26 November to 9 December, and the Claude Code launch counts 1 November to 9 December.

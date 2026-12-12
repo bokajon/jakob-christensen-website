@@ -613,7 +613,7 @@ body > .view-toggle { display: none !important; }
         </div></div>
       </article>
       <article class="sh-card" id="sh-usage-limit">
-        <h3 class="sh-h"><button type="button" class="sh-head" aria-expanded="false" aria-controls="sh-usage-limit-body"><span class="sh-title">My usage limit runs out</span><span class="sh-why">Every helper agent has its own context and costs on every request it makes.</span></button></h3>
+        <h3 class="sh-h"><button type="button" class="sh-head" aria-expanded="false" aria-controls="sh-usage-limit-body"><span class="sh-title">My usage limit runs out</span><span class="sh-why">Every helper agent has its own context and uses tokens on every request it makes.</span></button></h3>
         <div class="sh-body" id="sh-usage-limit-body" hidden>
         <p class="sh-links"><span class="sh-lab">Case</span><a href="/case-files/cache-me-if-you-can/">Case #001</a><span class="sh-name">Cache Me If You Can</span></p>
         <p class="sh-links"><span class="sh-lab">Skill</span><a href="/skills/cheap-agents/">/cheap-agents</a><span class="sh-name">Decides if a helper agent is worth it, and which model is good enough</span></p>
@@ -658,7 +658,7 @@ body > .view-toggle { display: none !important; }
     <ul class="all sh-five">
         <li><a href="/skills/fresh/">/fresh</a><span class="cs">This skill moves your work to a fresh agent session at a natural break, such as after a long conversation, a long pause, a change of topic or a finished task.</span></li>
         <li><a href="/skills/lie-detector/">/lie-detector</a><span class="cs">This skill has the agent measure every claim about speed, size, share, ranking or unused code in your software, and mark what it could not measure as &quot;not checked&quot;.</span></li>
-        <li><a href="/skills/am-i-done/">/am-i-done</a><span class="cs">This skill goes through everything the chat set in motion and lists what is still open: requests you made that were never done, sessions that still run or wait for you, and work that is uncommitted, merged into the main branch or deployed.</span></li>
+        <li><a href="/skills/am-i-done/">/am-i-done</a><span class="cs">This skill goes through everything the chat set in motion and lists what is still open: requests you made that were never done, sessions that still run or wait for you, and work that is not yet committed, merged into the main branch or deployed.</span></li>
         <li><a href="/skills/now-and-then/">/now-and-then</a><span class="cs">This skill writes down what you decide about a project in a dated log (DECISIONS.md) and keeps the current state and the open points in a short second file (STATE.md).</span></li>
         <li><a href="/skills/cheap-agents/">/cheap-agents</a><span class="cs">This skill makes the agent decide first whether a helper is worth it at all, and then pick the cheapest model that still does the job well.</span></li>
     </ul>
@@ -760,8 +760,8 @@ body > .view-toggle { display: none !important; }
         <tr>
           <th scope="row" class="bm-case"><span class="bm-n">Case #005</span><span class="bm-name">The Chat That Knew Too Much</span></th>
           <td data-label="Belief">The agent gets worse as the context grows.</td>
-          <td data-label="Test">I sorted my own messages by the context size at that moment and counted corrections, then ran a controlled test of the same four tasks at a fresh and at a full context.</td>
-          <td data-label="Result">In real sessions the share of my messages that corrected the agent rose from 14.0 % below 110k tokens of context to 18.3 % above 150k tokens, then stayed flat. In the controlled test a context of 148k tokens solved no fewer tasks than a fresh start, but each task call cost 0.74 dollars more.</td>
+          <td data-label="Test">I sorted my own messages by the context size at that moment and counted corrections, then ran a controlled test of the same four tasks with a fresh and with a full context.</td>
+          <td data-label="Result">In real sessions the share of my messages that corrected the agent rose from 14.0 % below 110k tokens of context to 18.3 % above 150k tokens, then stayed flat. In the controlled test a context of 148k tokens solved no fewer tasks than a fresh start, but each task cost 0.74 dollars more.</td>
           <td data-label="Link" class="bm-link"><a href="/case-files/the-chat-that-knew-too-much/">Case #005</a></td>
         </tr>
         <tr>
@@ -789,7 +789,7 @@ body > .view-toggle { display: none !important; }
           <th scope="row" class="bm-case"><span class="bm-n">Case #009</span><span class="bm-name">The Silence of the Agent</span></th>
           <td data-label="Belief">A hook that blocks the end of a turn fixes early stopping.</td>
           <td data-label="Test">I read the log of my <span class="term" data-term="stop-hook">stop hook</span> for a week and ran a controlled test of 10 runs.</td>
-          <td data-label="Result">The hook blocked a stop 331 times. In only 43 of the 175 cases where the agent kept working were the open items gone at its next stop. In the test every run solved every part, so it could not show an effect.</td>
+          <td data-label="Result">The hook blocked a stop 331 times. The agent kept working 175 times, and in only 43 of those were the open items gone at its next stop. In the test every run solved every part, so it could not show an effect.</td>
           <td data-label="Link" class="bm-link"><a href="/case-files/the-silence-of-the-agent/">Case #009</a></td>
         </tr>
         <tr>
@@ -904,7 +904,7 @@ body > .view-toggle { display: none !important; }
 <p class="sm-note">I tested every skill in Claude Code Desktop on Windows 10, which is the only system I have tried. The CLI and Codex columns show yes where the Skills page tags the skill for those agents. A skill tagged for Claude Code Desktop only is shown as not tested in the CLI and in Codex. For /lanes I ran it in Codex: it created the worktree and the branch, but the sandbox blocked the commit, so the integration script was not run.</p></section>
 
 
-<section class="sm-panel" id="new-since"><div class="sm-newhead"><div><h2>New since</h2><p class="sm-sub">Changes you can see on this site.</p></div>
+<section class="sm-panel" id="new-since"><div class="sm-newhead"><div><h2>What's new</h2><p class="sm-sub">Changes you can see on this site.</p></div>
 </div>
 <ul class="sm-new">
 <li><time datetime="2026-12-11">2026-12-11</time><span>Case #005 now has a controlled test: the same four tasks with a fresh and with a full context, 72 runs on Sonnet 5.5.</span></li>
@@ -936,7 +936,7 @@ body > .view-toggle { display: none !important; }
             <p class="kit-crews">On this job: 3 Handlers, 2 Fixers</p>
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cheap-agents"><span class="km-name">/cheap-agents</span></button></li><li><button type="button" class="kit-member" data-skill="lanes"><span class="km-name">/lanes</span></button></li><li><button type="button" class="kit-member" data-skill="touch-grass"><span class="km-name">/touch-grass</span></button></li><li><button type="button" class="kit-member" data-skill="workaround"><span class="km-name">/workaround</span></button></li><li><button type="button" class="kit-member" data-skill="reroll"><span class="km-name">/reroll</span></button></li></ul>
           </div><div class="kit-panel" id="kit-evidence" hidden>
-            <div class="kit-top"><p class="kit-when">Before you share: measure claims and layouts, check media, test prompt changes blind, catch lost or private content.</p>
+            <div class="kit-top"><p class="kit-when">Before you share: measure claims and layouts, check media, test prompt changes blind and catch lost or private content.</p>
             <a class="download pack-dl" href="/agent-skills/kit-evidence.zip" download="kit-evidence.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 6</span></a></div>
             <p class="kit-crews">On this job: 6 Detectives</p>
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="fingerprints"><span class="km-name">/fingerprints</span></button></li><li><button type="button" class="kit-member" data-skill="nothing-lost"><span class="km-name">/nothing-lost</span></button></li><li><button type="button" class="kit-member" data-skill="lie-detector"><span class="km-name">/lie-detector</span></button></li><li><button type="button" class="kit-member" data-skill="blindfold"><span class="km-name">/blindfold</span></button></li><li><button type="button" class="kit-member" data-skill="measure-ui"><span class="km-name">/measure-ui</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>

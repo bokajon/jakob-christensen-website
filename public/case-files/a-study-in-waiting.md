@@ -26,7 +26,7 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
 Anthropic's best practices page says a rule without exceptions belongs in a hook. All five rules below depend on judgment (which tests cover a change, which command counts as long, which step is routine), so I wrote them as plain lines.
 
-1. **Test only what changed.** *Evidence: Observed.* Before a commit, run the smallest relevant check for the changed files (for example `vitest related --run <files>`). Run the full check before you merge or open a pull request, and again when related tests cannot be identified.
+1. **Test only what changed.** *Evidence: Observed.* Before a commit, run the smallest relevant check for the changed files (for example `vitest related --run <files>`). Run the full check before you merge or open a pull request, and also when related tests cannot be identified.
 
    Why: The commit waits until the tests are done, so a shorter test run means a shorter wait.
 
@@ -90,7 +90,7 @@ It prints the number of sessions, the median and the 90th percentile of both tim
 
 ## What these rules cost
 
-Every line in a rule file is read on every request, and Anthropic's best practices page says the file works best short. The five rules above are 2,070 characters in the downloaded file, which is about 518 tokens (characters divided by 4).
+Every line in a rules file is read on every request, and Anthropic's best practices page says the file works best short. The five rules above are 2,070 characters in the downloaded file, which is about 518 tokens (characters divided by 4).
 Rules of your own may overlap or disagree with these. Before you paste anything, give your agent this, followed by the downloaded rules:
 
 ```
@@ -120,7 +120,7 @@ Tested in a throwaway project whose file said "run the full test suite before ev
 | `npm run worktree` (a custom script of mine that creates a worktree) | 579 | 8.2 s | 14.2 s |
 | `npm ci` | 477 | 10.7 s | 19.6 s |
 
-All numbers come from my local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects) from 1 October to 30 November 2026, measured with the script from Run it on your own logs. Pauses over 30 minutes are left out of both time rows, otherwise nights would count as waiting.
+All numbers come from my local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects) from 1 October to 30 November 2026, measured with the script from Run it on your own logs. Pauses over 30 minutes are left out of both time rows, because otherwise nights would count as waiting.
 
 The worktree test, run on 2026-12-06 in one npm project (540 MB of packages, 20,370 files) on Windows 10 with Node 24, five fresh worktrees per variant, time for the node_modules step only:
 
@@ -133,7 +133,7 @@ The worktree test, run on 2026-12-06 in one npm project (540 MB of packages, 20,
 ### Method and limitations
 
 - The formula needs averages, not medians: per back-and-forth my agent time averaged 190 s and my reply time 163 s, far above the medians, because a few very long turns carry much of the time.
-- The 59 % is calculated from the sums, because the medians cannot be added up: the agent has the smaller median but the longer outliers. The 823 h are added-up session time, and sessions can run in parallel, so it can be more than the time on the clock.
+- The 59 % is calculated from the sums, because the medians cannot be added up: the agent has the smaller median but the longer outliers. The 823 h are the sum of all session times, and sessions can run in parallel, so the sum can be more than the time on the clock.
 - Times come from the timestamps of the transcript entries. A command's time includes any wait for a permission prompt, so it can be longer than the command itself.
 - Agent time per back-and-forth includes my approvals of permission prompts and any time the agent waited for a background job. Reply time includes everything I did between back-and-forths, not only reading.
 - Only rule 5 (time of link, copy and `npm ci`) and rule 2 (whether the agent waits in the foreground) were tested. How much time any rule saves was not measured, because that would need the same work done twice, with and without the rule.

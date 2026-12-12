@@ -578,7 +578,7 @@ body > .view-toggle { display: none !important; }
       <dl>
         <dt><span class="ev-pill ev-tested">Tested</span></dt><dd>I ran a controlled test that covers this rule. The result is on this page, whichever way it went.</dd>
         <dt><span class="ev-pill ev-observed">Observed</span></dt><dd>I saw it in my own session logs, but no controlled test shows that the rule caused it.</dd>
-        <dt><span class="ev-pill ev-pref">My preference</span></dt><dd>It is how I like to work, and I have no data that it pays off for you.</dd>
+        <dt><span class="ev-pill ev-pref">My preference</span></dt><dd>It is how I like to work, and I have no data showing that it pays off for you.</dd>
       </dl>
     </div>
     <p class="h2sub">Paste the rules into the file your agent reads at the start of every session: <span class="term" data-term="rules-file">CLAUDE.md</span> for Claude Code, <span class="term" data-term="agents-md">AGENTS.md</span> for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. You can also download them.</p>
@@ -591,7 +591,7 @@ body > .view-toggle { display: none !important; }
       <li id="rule-1">
         <div class="what">
           <h3 class="t"><span class="t-text">Test only what changed</span> <span class="ev-pill ev-observed" tabindex="0" data-tip="I saw it in my own session logs, but no controlled test shows that the rule caused it.">Observed</span></h3>
-          <p class="r">Before a <span class="term" data-term="commit">commit</span>, run the smallest relevant check for the changed files (for example <code>vitest related --run &lt;files&gt;</code>). Run the full check before you merge or open a <span class="term" data-term="pull-request">pull request</span>, and again when related tests cannot be identified.</p>
+          <p class="r">Before a <span class="term" data-term="commit">commit</span>, run the smallest relevant check for the changed files (for example <code>vitest related --run &lt;files&gt;</code>). Run the full check before you merge or open a <span class="term" data-term="pull-request">pull request</span>, and also when related tests cannot be identified.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>The commit waits until the tests are done, so a shorter test run means a shorter wait.</p></div></div>
       </li>
@@ -604,14 +604,14 @@ body > .view-toggle { display: none !important; }
       </li>
       <li id="rule-3">
         <div class="what">
-          <h3 class="t"><span class="t-text">No go-ahead questions for routine steps</span> <span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data that it pays off for you.">My preference</span></h3>
+          <h3 class="t"><span class="t-text">No go-ahead questions for routine steps</span> <span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data showing that it pays off for you.">My preference</span></h3>
           <p class="r">Do not ask for a go-ahead on routine steps (a commit of your own work where committing is allowed, a cleanup of your own background job). Ask only when the decision is mine, irreversible, or touches work that is not yours.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-3">Why</button><div class="why-body" id="why-3" hidden><p>Every question that blocks further work stops the session until I answer, even when the answer is a plain "yes".</p></div></div>
       </li>
       <li id="rule-4">
         <div class="what">
-          <h3 class="t"><span class="t-text">Give new scripts a time limit</span> <span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data that it pays off for you.">My preference</span></h3>
+          <h3 class="t"><span class="t-text">Give new scripts a time limit</span> <span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data showing that it pays off for you.">My preference</span></h3>
           <p class="r">Give a new script that runs over a large folder tree a time limit built into the script or your tool's timeout setting, or run it in the background with progress lines and stop it if the lines stop coming. In Claude Code, the same environment variable <code>BASH_DEFAULT_TIMEOUT_MS</code> sets the timeout of a foreground command.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>I cannot know in advance how long a new script takes on a large folder tree. Without a time limit or progress lines, a hanging script looks just like a slow one.</p></div></div>
@@ -637,14 +637,14 @@ body > .view-toggle { display: none !important; }
       </li>
       <li id="habit-2">
         <div class="what">
-          <h3 class="t"><span class="t-text">Write a brief that needs no follow-up</span> <span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data that it pays off for you.">My preference</span></h3>
+          <h3 class="t"><span class="t-text">Write a brief that needs no follow-up</span> <span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data showing that it pays off for you.">My preference</span></h3>
           <p class="r">Give the agent everything it needs to finish the task without asking you anything.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-8">Why</button><div class="why-body" id="why-8" hidden><p>Each follow-up question stops the agent until you answer, so every point you settle in the brief saves a wait.</p></div></div>
       </li>
       <li id="habit-3">
         <div class="what">
-          <h3 class="t"><span class="t-text">Send small changes together</span> <span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data that it pays off for you.">My preference</span></h3>
+          <h3 class="t"><span class="t-text">Send small changes together</span> <span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data showing that it pays off for you.">My preference</span></h3>
           <p class="r">Collect related small requests and send them as one batch. The agent runs the related tests as it goes and the full check once, when the batch is ready to merge, not after every change.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-9">Why</button><div class="why-body" id="why-9" hidden><p>The full check takes the same time however small the change, so running it after every tiny change repeats that wait each time.</p></div></div>
@@ -669,7 +669,7 @@ body > .view-toggle { display: none !important; }
 
     <section class="box" id="rule-cost">
       <h2>What these rules cost</h2>
-      <p>Every line in a rule file is read on every request, and Anthropic's best practices page says the file works best short. The five rules above are 2,070 characters in the downloaded file, which is about 518 <span class="term" data-term="token">tokens</span> (characters divided by 4).</p>
+      <p>Every line in a rules file is read on every request, and Anthropic's best practices page says the file works best short. The five rules above are 2,070 characters in the downloaded file, which is about 518 <span class="term" data-term="token">tokens</span> (characters divided by 4).</p>
       <p>Rules of your own may overlap or disagree with these. Before you paste anything, give your agent this, followed by the downloaded rules:</p>
 <pre id="p-costcheck"><code>Compare my CLAUDE.md with the rules below. For each rule, tell me whether I already have it (even in other words), whether it contradicts something in my file, or whether it is missing. Quote the line of my file you matched it with. Do not change any file.</code></pre>
       <button class="btn copy" type="button" data-copy="p-costcheck">Copy the prompt</button>
@@ -701,7 +701,7 @@ body > .view-toggle { display: none !important; }
           <tr><td><code>npm ci</code></td><td>477</td><td>10.7 s</td><td>19.6 s</td></tr>
         </tbody>
       </table></div>
-      <p>All numbers come from my local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects) from 1 October to 30 November 2026, measured with the script from Run it on your own logs. Pauses over 30 minutes are left out of both time rows, otherwise nights would count as waiting.</p>
+      <p>All numbers come from my local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects) from 1 October to 30 November 2026, measured with the script from Run it on your own logs. Pauses over 30 minutes are left out of both time rows, because otherwise nights would count as waiting.</p>
 
       <p>The worktree test, run on 2026-12-06 in one npm project (540 MB of packages, 20,370 files) on Windows 10 with Node 24, five fresh worktrees per variant, time for the node_modules step only:</p>
       <div class="tw"><table class="wide">
@@ -715,7 +715,7 @@ body > .view-toggle { display: none !important; }
       <h3>Method and limitations</h3>
       <ul class="open">
         <li>The formula needs averages, not medians: per back-and-forth my agent time averaged 190 s and my reply time 163 s, far above the medians, because a few very long turns carry much of the time.</li>
-        <li>The 59 % is calculated from the sums, because the medians cannot be added up: the agent has the smaller median but the longer outliers. The 823 h are added-up session time, and sessions can run in parallel, so it can be more than the time on the clock.</li>
+        <li>The 59 % is calculated from the sums, because the medians cannot be added up: the agent has the smaller median but the longer outliers. The 823 h are the sum of all session times, and sessions can run in parallel, so the sum can be more than the time on the clock.</li>
         <li>Times come from the timestamps of the transcript entries. A command's time includes any wait for a permission prompt, so it can be longer than the command itself.</li>
         <li>Agent time per back-and-forth includes my approvals of permission prompts and any time the agent waited for a background job. Reply time includes everything I did between back-and-forths, not only reading.</li>
         <li>Only rule 5 (time of link, copy and <code>npm ci</code>) and rule 2 (whether the agent waits in the foreground) were tested. How much time any rule saves was not measured, because that would need the same work done twice, with and without the rule.</li>
@@ -766,7 +766,7 @@ body > .view-toggle { display: none !important; }
             <p class="kit-crews">On this job: 3 Handlers, 2 Fixers</p>
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cheap-agents"><span class="km-name">/cheap-agents</span></button></li><li><button type="button" class="kit-member" data-skill="lanes"><span class="km-name">/lanes</span></button></li><li><button type="button" class="kit-member" data-skill="touch-grass"><span class="km-name">/touch-grass</span></button></li><li><button type="button" class="kit-member" data-skill="workaround"><span class="km-name">/workaround</span></button></li><li><button type="button" class="kit-member" data-skill="reroll"><span class="km-name">/reroll</span></button></li></ul>
           </div><div class="kit-panel" id="kit-evidence" hidden>
-            <div class="kit-top"><p class="kit-when">Before you share: measure claims and layouts, check media, test prompt changes blind, catch lost or private content.</p>
+            <div class="kit-top"><p class="kit-when">Before you share: measure claims and layouts, check media, test prompt changes blind and catch lost or private content.</p>
             <a class="download pack-dl" href="/agent-skills/kit-evidence.zip" download="kit-evidence.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 6</span></a></div>
             <p class="kit-crews">On this job: 6 Detectives</p>
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="fingerprints"><span class="km-name">/fingerprints</span></button></li><li><button type="button" class="kit-member" data-skill="nothing-lost"><span class="km-name">/nothing-lost</span></button></li><li><button type="button" class="kit-member" data-skill="lie-detector"><span class="km-name">/lie-detector</span></button></li><li><button type="button" class="kit-member" data-skill="blindfold"><span class="km-name">/blindfold</span></button></li><li><button type="button" class="kit-member" data-skill="measure-ui"><span class="km-name">/measure-ui</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>

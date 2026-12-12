@@ -30,6 +30,9 @@ export function readSiteData(home, skills) {
       id, name,
       when: text(panel.match(/<p class="kit-when">([\s\S]*?)<\/p>/)[1]),
       zip: (panel.match(/class="download pack-dl" href="([^"]+)"/) || [])[1],
+      // The ZIP may hold more skills than the panel lists (Clear Desk: /cleanup-crew plus the six it conducts), so the
+      // button count comes from the homepage button, which check_kits.mjs compares with the ZIP (polish pass 2026-12-12).
+      zipCount: Number((panel.match(/Toolkit ZIP · (\d+)/) || [])[1]) || 0,
       members: [...panel.matchAll(/class="kit-member" data-skill="([a-z0-9-]+)"/g)].map((x) => x[1]).filter((n) => by[n] && !by[n].off),
     };
   });
@@ -87,7 +90,7 @@ function legendBar(data) {
 const foldHead = (id, inner) => `<h3><button class="id-fold" type="button" aria-expanded="true" aria-controls="${id}-body">${inner}<span class="id-chev" aria-hidden="true">&#9662;</span></button></h3>`;
 export function skillsMain(data) {
   const crews = data.crews.map((c, i) => `<section ${c.icon ? 'class="id-has-ic"' : `data-n="${i + 1}"`} id="${c.id}">${c.icon ? `<span class="id-ic">${c.icon}</span>` : ""}${foldHead(c.id, `${esc(c.name)} <span class="muted">${c.skills.length} skills</span>`)}<div class="id-body" id="${c.id}-body">${c.skills.map((s) => skillRow(s, data.marks)).join("")}${c.zip ? `<p class="id-zip"><a class="pj-go" href="${abs(c.zip)}" download>Hire all ${esc(c.name)} · ZIP</a></p>` : ""}</div></section>`).join("");
-  const kits = data.kits.map((k, i) => `<section data-n="${k.id === "3d" ? "3D" : i + 1}" id="kit-${k.id}">${foldHead("kit-" + k.id, esc(k.name))}<div class="id-body" id="kit-${k.id}-body"><p>${esc(k.when)}</p><p class="id-members">${k.members.map((m) => `<a href="/skills/${m}/">/${m}</a>`).join(" · ")}</p>${k.zip ? `<a class="pj-go" href="${abs(k.zip)}" download>Toolkit ZIP · ${k.members.length}</a>` : ""}</div></section>`).join("");
+  const kits = data.kits.map((k, i) => `<section data-n="${k.id === "3d" ? "3D" : i + 1}" id="kit-${k.id}">${foldHead("kit-" + k.id, esc(k.name))}<div class="id-body" id="kit-${k.id}-body"><p>${esc(k.when)}</p><p class="id-members">${k.members.map((m) => `<a href="/skills/${m}/">/${m}</a>`).join(" · ")}</p>${k.zip ? `<a class="pj-go" href="${abs(k.zip)}" download>Toolkit ZIP · ${k.zipCount || k.members.length}</a>` : ""}</div></section>`).join("");
   return `<header class="sn-head"><h1>Skills</h1><p>Tools for coding agents, each one grown out of my own workflow. Take what fits and adjust it to your liking.</p></header>
     ${legendBar(data)}<div class="id-tl">${crews}</div>
     <header class="id-sec" id="toolkits"><h2>Toolkits</h2><p>One set for each stage of work.</p></header>

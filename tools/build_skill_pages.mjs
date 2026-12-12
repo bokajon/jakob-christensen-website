@@ -268,7 +268,7 @@ ${sitePagesCss}
     ${textWithChain(s).join("\n    ")}
     ${factSheet(s.name)}
     <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
-    ${whenParas(full).map(p => `<p>${esc(p)}</p>`).join("\n    ")}
+    ${whenParas(full).map(p => `<p>${esc(p).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>`).join("\n    ")}
     <h2 id="install">Install</h2>
     <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
     ${nextSkillHtml(s)}

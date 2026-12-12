@@ -8,7 +8,7 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured 20 October to 29 November 2026 in Claude Code 2.1.309 and 2.1.330.
 
-**Short finding.** My Claude app kept crashing whenever I ran many agent sessions side by side. The problem was most likely not the sessions but the programs they left running. After I stopped those leftovers on 13 November, Windows low-memory warnings fell from about 24 a day to about 2 a day. These 7 rules clean up those leftovers.
+**Short finding.** My Claude app kept crashing whenever I ran many agent sessions side by side. The problem was most likely not the sessions but the programs they left running. After I stopped those leftovers on 13 November, Windows low-memory warnings fell from about 24 a day (5 to 13 November) to about 2 a day. These 7 rules clean up those leftovers.
 
 **Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/)
 
@@ -18,7 +18,7 @@ The likely cause: **Crashes most likely came from what sessions left running, no
 
 Three kinds of program piled up. Dev servers serve your project on your own computer while you work on it, for example Vite. Test workers each run part of a test suite. Headless browsers are browsers without a window that scripts start in the background.
 
-A second incident points the same way. On 11 December 2026, 194 python `http.server` processes held 26 GB of memory and the machine ran out of it. The remedy was one shared preview server for all worktrees, a script that removes finished worktrees, and a Windows task that removes merged worktrees every 2 hours and warns when more than 5 python servers are running.
+A second incident points the same way. On 11 December 2026, 194 python `http.server` processes held 26 GB of memory and the machine ran out of it. The remedy was one shared preview server for all worktrees, a script that removes finished worktrees, and a Windows task that removes merged worktrees every 2 hours and warns when more than 5 Python servers are running.
 
 **Key numbers**
 
@@ -53,7 +53,7 @@ Paste the rules into the file your agent reads at the start of every session: CL
 
    Why: A test that never touches a page does not need a simulated one. Fewer workers means fewer processes holding memory at once.
 
-6. **One integration at a time.** *Evidence: Observed.* Allow one integration (merging a finished branch into main after the full check) at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when that process no longer exists. The lock file does the enforcing, so the agent does not have to remember the rule.
+6. **One integration at a time.** *Evidence: Observed.* Allow one integration (merging a finished branch into main after the full check) at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when the process that holds it no longer exists. The lock file does the enforcing, so the agent does not have to remember the rule.
 
    Why: A full check starts many processes at once, so two checks at the same time need the memory of both.
 
@@ -61,7 +61,7 @@ Paste the rules into the file your agent reads at the start of every session: CL
 
    Why: Under load a test can fail on timing alone, for example by hitting a time limit because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code.
 
-Letting a small commit test only the files it touches, and running the full check only when you integrate, is measured in [Case #002](https://jakobchristensen.com/case-files/a-study-in-waiting/). The full check is the project's whole run of tests, lint and build. It matters here too, because full test runs on every commit start test workers far more often than needed, and they stack up when several sessions commit at once.
+Letting a small commit test only the files it touches, and running the full check only when you integrate, are measured in [Case #002](https://jakobchristensen.com/case-files/a-study-in-waiting/). The full check is the project's whole run of tests, lint and build. It matters here too, because full test runs on every commit start test workers far more often than needed, and they stack up when several sessions commit at once.
 
 ## Check your own setup
 
@@ -147,7 +147,7 @@ The counts are a snapshot of 2026-11-29. Session numbers come from local transcr
 
 ### Method and limitations
 
-- The cleanup was not repeated on a clean machine, so "the leftovers caused it" is the likely cause, not a proven one. The cleanup and the new rules landed on the same evening, so their effects cannot be separated. The commit figures at the moment of a crash were not recorded, and the crashes match the warnings in time, which is not proof of cause.
+- The cleanup was not repeated on a clean machine, so "the leftovers caused it" is the likely cause, not a proven one. The cleanup and the new rules landed on the same evening, so their effects cannot be separated. The memory commit figures at the moment of a crash were not recorded, and the crashes match the warnings in time, which is not proof of cause.
 - Claude Code changed in the same weeks, from 2.1.309 to 2.1.330. Its changelog lists memory and crash fixes only from 2.1.326 (16 Nov), after the drop on 13 Nov. I did not read the entries for 2.1.300-2.1.322 and 2.1.324.
 - Other memory peaks came from other work: Unreal, Python scripts, Firefox and `claude.exe` itself.
 - How much any single rule helps was not measured, because the rules came in on different days (table above). The numbers on this page show the problem, not whether the rules fixed it.

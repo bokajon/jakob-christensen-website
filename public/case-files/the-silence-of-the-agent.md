@@ -34,7 +34,7 @@ Counted by hand from what the agent had written just before my message. The rule
 
 Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session. Paste the rules into the file your agent reads.
 
-1. **Wait only for what will wake you, and check everything else yourself.** *Evidence: Observed.* You may end your turn to wait for something that reports back and wakes you, such as a background command, a timer or a helper agent. If nothing will report back, for example a run in another window or a file that nobody announces, check it yourself with one check per tool call and never in a sleep loop, or start the wait with `run_in_background` or follow it with the Monitor tool so that it reports back. Report only after you have read the result.
+1. **Wait only for what will wake you, and check everything else yourself.** *Evidence: Observed.* You may end your turn to wait for something that reports back and wakes you, such as a background command, a timer or a helper agent. If nothing will report back, for example a run in another window or a file that nobody announces, check it yourself with one check per tool call and never in a sleep loop. Or start the command with `run_in_background` or follow it with the Monitor tool, so that it reports back. Report only after you have read the result.
 
    Why: Of the 104 unplanned stops, 43 happened while the agent waited for a result, mostly a merge of finished work into the main branch. Nothing woke the agent, so the job sat idle for a median of 10 minutes before I noticed, and in 8 of the 43 cases for over 30 minutes.
 
@@ -96,7 +96,7 @@ The hook log points the same way. From 1 to 7 December my hook blocked a stop 33
 
 ### Counting trap: one-word messages alone give the wrong number
 
-A message typed while the agent works is not a wake-up: it waits in line and is delivered at the next step. Bare one-word messages alone also miss wake-ups, and I came to 135 only after I also counted the messages that the app had prefixed with a note of its own.
+A message typed while the agent works is not a wake-up: it waits in line and is delivered at the next step. Bare one-word messages alone also miss wake-ups, and I reached 135 only after I also counted the messages that the app had prefixed with a note of its own.
 
 ### Method and limitations
 

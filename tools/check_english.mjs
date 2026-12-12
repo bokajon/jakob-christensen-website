@@ -45,6 +45,12 @@ const PATTERNS = [
   [/\b(?:\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten) points\b(?! (?:to|of|on|in|for)\b)/gi,
     'bare "N points" leaves the reader asking points of what (Jakob, 2026-12-11)', 'from 14 % to 18 %, or 4 percentage points'],
   [/\b(?:on the end of|in the internet|explain me|how it looks like|make a photo)\b/gi, 'German phrase', 'at the end of, on the internet, explain to me, what it looks like, take a photo'],
+  // Polish pass 2026-12-12: slips found by ten readers across all pages.
+  [/\bcame in \d+ of \d+\b/gi, '"came in 20 of 20" is German "kam vor"', 'appeared in 20 of 20'],
+  [/\b(?:grows|grew) on\b(?! (?:the|a|an|my|your|its|top)\b)/gi, '"grows on" is German "waechst weiter"', 'keeps growing'],
+  [/\b(?:counts|counted) somewhat too (?:much|many)\b|\bcannot be told\b(?! apart)/gi, 'German phrasing', 'overcounts slightly, I cannot tell'],
+  [/\b(?:it|the rule|the hook|this) harms\.\B|\bthe rule harms\b/gi, '"harm" needs an object', 'does harm'],
+  [/\bfor the \w+ I compared no\b|\bI (?:came|come) to \d/gi, 'German word order or "kam auf"', 'I did not compare ... for, I reached 135'],
 ];
 
 const ATTRS = /\s(?:alt|title|aria-label|content|data-tip)="([^"]*)"/g;

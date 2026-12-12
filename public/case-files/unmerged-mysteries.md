@@ -70,15 +70,15 @@ It prints one line per repository and the totals. Run it before you close a batc
 
 *Paste into CLAUDE.md or AGENTS.md.*
 
-Paste these rules into the file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex. By default Claude Code reads AGENTS.md only when there is no CLAUDE.md, but from version 2.1.277 the setting "Project instructions" in `/config` makes it read both. Anthropic's best-practices page says a rule with no exceptions belongs in a hook.
+Paste these rules into the file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex. By default Claude Code reads AGENTS.md only when there is no CLAUDE.md, but since version 2.1.277 the setting "Project instructions" in `/config` makes it read both. Anthropic's best-practices page says a rule with no exceptions belongs in a hook.
 
-1. **Merge before you say done.** *Evidence: Tested.* Commit your own finished work and, where the project's workflow and the user allow it, merge it into the default branch before you report a session as done. Then push it if a remote exists, otherwise say that it stays local. Where your team reviews pull requests (proposed changes that someone approves before they are merged), open one instead and do not merge it yourself.
+1. **Merge before you say done.** *Evidence: Tested.* Commit your own finished work and, where the project's workflow and the user allow it, merge it into the default branch before you report a session as done. Then push it if a remote exists. Otherwise say that it stays local. Where your team reviews pull requests, open one instead and do not merge it yourself.
 
    Why: Once the chat is closed, it is easy to forget which branch it was working on. An unmerged branch then looks the same whether it is still in progress or simply forgotten.
 
    Effect measured: in the controlled test the agent committed and merged in 23 of 23 runs with the rules and in 1 of 24 without them.
 
-2. **Never say done while something is open.** *Evidence: Tested.* Never report "done" while something is open. Before you report completion, check your task's required checks, open questions and uncommitted changes, and do not change unrelated work to satisfy this. If something is still open, end with what it waits for. In Claude Code, a hook can enforce this: a `Stop` hook that exits with code 2 sends the agent back to work with the script's message.
+2. **Never say done while something is open.** *Evidence: Tested.* Never report "done" while something is open. Before you report completion, check your task's required checks, open questions and uncommitted changes, and do not change unrelated work to satisfy this. If something is still open, end by naming what it waits for. In Claude Code, a hook can enforce this: a `Stop` hook that exits with code 2 sends the agent back to work with the script's message.
 
    Why: A check here means the project's tests, lint and build. "Done" reads like permission to close the chat. If a change or a question is still open at that moment, nobody is looking at it anymore.
 
@@ -86,7 +86,7 @@ Paste these rules into the file your agent reads at the start of every session: 
 
 3. **Check the branch before removing its worktree.** *Evidence: Documented.* Remove a worktree from outside its folder, and only after its branch is in the default branch and the folder holds no uncommitted work: `git merge-base --is-ancestor <branch> <default>` succeeds. After a squash merge that check fails. Then, with Git 2.38 or later, `git merge-tree --write-tree <default> <branch>` exits with 0 and prints the same id as `git rev-parse <default>^{tree}`, which means merging the branch now would add nothing. If anything is unclear, keep the branch and the folder. Delete the branch with `git branch -d`, and use `-D` only after that second check. In Claude Code, a hook can enforce this: a script can run these checks before the agent removes the work folder.
 
-   Why: The second command is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognises the branch as merged. The work folder is the easiest place to finish a branch, because everything the agent worked on is still there. Once it is gone, you have to look the branch up again.
+   Why: The second command is needed after a squash merge, which turns a whole branch into one new commit, so git no longer recognizes the branch as merged. The work folder is the easiest place to finish a branch, because everything the agent worked on is still there. Once it is gone, you have to look the branch up again.
 
 4. **Name the check you ran.** *Evidence: My preference.* End your report with the check you ran and what it showed.
 
@@ -126,9 +126,9 @@ Read its answer before you act on it: it can count a rule as already there on a 
 
    Why: A commit that was never pushed or backed up can be lost if your machine fails.
 
-3. **Let a hook catch a false "done".** *Evidence: Documented.* In Claude Code, ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job still runs. In other agents, ask whether they offer a similar hook. Without a script, you can type `/goal` with a condition such as "everything is committed, merged and pushed": after each answer a model checks the condition and sends the agent back to work until it holds. The /goal condition applies to the current session only.
+3. **Let a hook catch a false "done".** *Evidence: Documented.* In Claude Code, ask your agent to add a Stop hook that sends the agent back when it says "done" while work is uncommitted or a job is still running. In other agents, ask whether they offer a similar hook. Without a script, you can type `/goal` with a condition such as "everything is committed, merged and pushed": after each answer a model checks the condition and sends the agent back to work until it holds. The /goal condition applies to the current session only.
 
-   Why: "Why a hook" below lists what to watch out for. A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time. A hook fits states a script can check, such as unversioned files or a job that is still running. It is not a proof that the work is true. Case #009 explains why: [Keep an agent from stopping too early](https://jakobchristensen.com/case-files/the-silence-of-the-agent/).
+   Why: "Why a hook" below lists what to watch out for. A line in CLAUDE.md is a request, and the agent can forget it. A hook is a script that runs every time. A hook fits states a script can check, such as untracked files or a job that is still running. It does not prove that the work is correct. Case #009 explains why: [Keep an agent from stopping too early](https://jakobchristensen.com/case-files/the-silence-of-the-agent/).
 
 ## Did the rules work?
 
@@ -162,7 +162,7 @@ If a branch is deleted or a chat closed too early, these can still bring the wor
 | Claim | What I found |
 | --- | --- |
 | "The counting prompt finds unfinished work." | I tried the commands this leads to in a practice repository with 2 unmerged branches, one extra work folder holding one uncommitted file, and 3 commits that were not on the remote. They counted exactly that. |
-| "The comparison prompt tells you which rules you already have." | I tried it in a practice repository whose rules file said "never merge anything yourself", "run the tests before you commit" and "write down open to-dos in TODO.md". It found the to-do rule as already there, flagged rule 1 as a contradiction of the merge ban, and listed rules 3, 4 and 5 as missing. It also counted rule 2 as already there because of the test rule, a looser match than I would make. |
+| "The comparison prompt tells you which rules you already have." | I tried it in a practice repository whose rules file said "never merge anything yourself", "run the tests before you commit" and "write down open to-dos in TODO.md". It marked the to-do rule as already there, flagged rule 1 as a contradiction of the merge ban, and listed rules 3, 4 and 5 as missing. It also counted rule 2 as already there because of the test rule, a looser match than I would make. |
 
 ## Why a hook
 
@@ -186,12 +186,12 @@ Five things to get right when your agent sets it up:
 | Worktrees | 146 besides each main checkout, 21 with uncommitted changes (in 3 repositories) |
 | Branches not in the default branch | 68 (38 with a worktree) |
 | Commits on no remote | 45 in 3 of the 9 repositories with a remote, oldest 31 days, and 1,136 in the 5 repositories without a remote, oldest 57 days |
-| Main sessions (sessions I started myself, not helper agents), October and November 2026 | 2,659, of which 1,050 (39 %) whose last agent message has "Fertig." or "Done." as its own paragraph |
+| Main sessions (sessions I started myself, not helper agents), October and November 2026 | 2,659, including 1,050 (39 %) whose last agent message has "Fertig." or "Done." as its own paragraph |
 | Of those 1,050, sessions that created a branch | 349 (33 %) |
 | Of those 349, every branch merged | 295: in 21 the branches still existed and were merged, and for 274 more I found a trace of the merge. In 117 at least one branch rests on `git branch -d` alone |
-| Of those 349, at least one branch not merged | 11: in 10 a branch was deleted with `git branch -D` and I found no trace of a merge, in 1 a branch still exists that git shows as unmerged |
+| Of those 349, at least one branch not merged | 11: in 10 a branch was deleted with `git branch -D` and I found no trace of a merge, and in 1 a branch still exists that git shows as unmerged |
 | Of those 349, cannot tell | 43: for at least one branch I found no trace either way |
-| The 604 branches of those sessions | 529 merged: 203 by a merge commit, 1 by a commit that is in the default branch, 269 by `git branch -d`, 39 by a line in my merge log, 17 still existing and merged. 17 not merged: 16 deleted with `git branch -D`, 1 still existing and not merged. 58 cannot be told. Each branch is counted once, under the first trace found in the order of this list |
+| The 604 branches of those sessions | 529 merged: 203 by a merge commit, 1 by a commit that is in the default branch, 269 by `git branch -d`, 39 by a line in my merge log, 17 still existing and merged. 17 not merged: 16 deleted with `git branch -D`, 1 still existing and not merged. For 58 I cannot tell. Each branch is counted once, under the first trace found in the order of this list |
 
 ### Age of what is open
 

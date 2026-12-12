@@ -1,7 +1,7 @@
 [
 ["Reads","It reads the project, <code>git worktree list</code> and <code>git status</code> to see whether a helper already owns the task, and it reads the real files behind every helper report."],
 ["Writes","It writes the brief for each helper. The brief names the files a helper may change. It does not lock the other files, so helpers that write at the same time get their own copy of the project."],
-["Deletes","It deletes nothing itself. It never lets a helper delete, commit, push or deploy unless you approved that in the conversation."],
+["Deletes","It deletes nothing itself. It never lets a helper delete, commit, push or deploy unless you approve that in the conversation."],
 ["Runs scripts","It runs no scripts of its own. It runs the final check command of each brief itself before it trusts a helper's result."],
-["Asks first","It waits for your yes before it starts a helper in the strong role, more than two helpers, or any helper you did not ask for."]
+["Asks first","It waits for your yes before it starts a helper on the strongest model, more than two helpers, or any helper you did not ask for."]
 ]

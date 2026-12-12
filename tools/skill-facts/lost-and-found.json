@@ -4,5 +4,5 @@
 ["Deletes","It deletes only on request. <code>forget</code> removes messages by id, session or project."],
 ["Runs scripts","It runs <code>scripts/lostfound.py</code>, which uses only the Python standard library."],
 ["Network","The script makes no network requests. Messages handed to a ranking subagent go to the model provider again."],
-["Asks first","It asks for consent before the first <code>collect</code>, and offers a daily schedule only after that."]
+["Asks first","It asks for consent before it copies your messages for the first time, and offers a daily schedule only after that."]
 ]

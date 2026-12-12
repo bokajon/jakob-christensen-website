@@ -557,7 +557,7 @@ body > .view-toggle { display: none !important; }
     <div class="meta-row"><span class="meta-by"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · <time datetime="2026-11-29">2026-11-29</time></span><span class="meta-dot" aria-hidden="true">·</span><button class="meta-more" type="button" aria-expanded="false" aria-controls="meta-body"><span>How this was measured</span></button></div>
     <div class="meta-body" id="meta-body" hidden><p><span class="term" data-term="my-setup">One person, Windows 10</span></p><p>Measured 20 October to 29 November 2026 in Claude Code 2.1.309 and 2.1.330</p><p class="meta-link"><a href="#ch-claims" data-ch>Claims checked</a></p><p class="meta-link"><a href="#ch-measured" data-ch>How the numbers were measured</a></p><p class="meta-link"><a href="#ch-sources" data-ch>Sources</a></p></div>
     <aside class="sf-box" aria-labelledby="sf-h"><p class="sf-h" id="sf-h">Short finding</p>
-    <p>My Claude app kept crashing whenever I ran many agent sessions side by side. The problem was most likely not the sessions but the programs they left running. After I stopped those leftovers on 13 November, Windows low-memory warnings fell from about 24 a day to about 2 a day. These 7 rules clean up those leftovers.</p></aside>
+    <p>My Claude app kept crashing whenever I ran many agent sessions side by side. The problem was most likely not the sessions but the programs they left running. After I stopped those leftovers on 13 November, Windows low-memory warnings fell from about 24 a day (5 to 13 November) to about 2 a day. These 7 rules clean up those leftovers.</p></aside>
     <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/am-i-done/">/am-i-done</a></p>
 
     <p class="lede">On the evening of 13 November a <span class="term" data-term="session">session</span> that cleaned up my computer found 42 <span class="term" data-term="node-exe">Node processes</span> before it started and 4 after it had stopped the leftovers.</p>
@@ -565,7 +565,7 @@ body > .view-toggle { display: none !important; }
 
     <nav class="glance" aria-label="The agent rules at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Stop your dev servers after the merge</a></li><li><a href="#rule-2">Clean up leftovers at the start</a></li><li><a href="#rule-3">Give each dev server a fixed port</a></li><li><a href="#rule-4">Keep other sessions' folders out of the watcher</a></li><li><a href="#rule-5">Run tests in few, separate processes</a></li><li><a href="#rule-6">One integration at a time</a></li><li><a href="#rule-7">Retry a red check once with one worker</a></li></ol></nav>
     <p>Three kinds of program piled up: <span class="term" data-term="dev-server">dev servers</span>, <span class="term" data-term="test-worker">test workers</span> and <span class="term" data-term="headless-browser">headless browsers</span>.</p>
-    <p>A second incident points the same way. On 11 December 2026, 194 python <code>http.server</code> processes held 26 GB of memory and the machine ran out of it. The remedy was one shared preview server for all <span class="term" data-term="worktree">worktrees</span>, a script that removes finished worktrees, and a Windows task that removes merged worktrees every 2 hours and warns when more than 5 python servers are running.</p>
+    <p>A second incident points the same way. On 11 December 2026, 194 python <code>http.server</code> processes held 26 GB of memory and the machine ran out of it. The remedy was one shared preview server for all <span class="term" data-term="worktree">worktrees</span>, a script that removes finished worktrees, and a Windows task that removes merged worktrees every 2 hours and warns when more than 5 Python servers are running.</p>
 
 
     <figure class="figbox" style="margin-top:1rem">
@@ -584,7 +584,7 @@ body > .view-toggle { display: none !important; }
         <dt><span class="ev-pill ev-tested">Tested</span></dt><dd>I ran a controlled test that covers this rule. The result is on this page, whichever way it went.</dd>
         <dt><span class="ev-pill ev-observed">Observed</span></dt><dd>I saw it in my own session logs, but no controlled test shows that the rule caused it.</dd>
         <dt><span class="ev-pill ev-design">Documented</span></dt><dd>The official documentation or price list says so, and I did not measure it myself.</dd>
-        <dt><span class="ev-pill ev-pref">My preference</span></dt><dd>It is how I like to work, and I have no data that it pays off for you.</dd>
+        <dt><span class="ev-pill ev-pref">My preference</span></dt><dd>It is how I like to work, and I have no data showing that it pays off for you.</dd>
       </dl>
     </div>
     <p class="h2sub">Paste the rules into the file your agent reads at the start of every session: <span class="term" data-term="rules-file">CLAUDE.md</span> for Claude Code, <span class="term" data-term="agents-md">AGENTS.md</span> for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. You can also download them. Anthropic's best-practices page advises a hook for rules that can have no exceptions: a script that runs every time instead of relying on the agent to remember.</p>
@@ -631,7 +631,7 @@ body > .view-toggle { display: none !important; }
       <li id="rule-6">
         <div class="what">
           <h3 class="t"><span class="t-text">One integration at a time</span> <span class="ev-pill ev-observed" tabindex="0" data-tip="I saw it in my own session logs, but no controlled test shows that the rule caused it.">Observed</span></h3>
-          <p class="r">Allow one integration (merging a finished branch into main after the full check) at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when that process no longer exists. The lock file does the enforcing, so the agent does not have to remember the rule.</p>
+          <p class="r">Allow one integration (merging a finished branch into main after the full check) at a time and enforce it with a lock file that holds the process id of the running integration. A later process may remove the lock when the process that holds it no longer exists. The lock file does the enforcing, so the agent does not have to remember the rule.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>A full check starts many processes at once, so two checks at the same time need the memory of both.</p></div></div>
       </li>
@@ -643,7 +643,7 @@ body > .view-toggle { display: none !important; }
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-7">Why</button><div class="why-body" id="why-7" hidden><p>Under load a test can fail on timing alone, for example by hitting a time limit because the computer is busy. With a single worker most of that load is gone, so a second failure points at the code.</p></div></div>
       </li>
     </ol>
-    <p>Letting a small <span class="term" data-term="commit">commit</span> test only the files it touches, and running the <span class="term" data-term="full-check">full check</span> only when you integrate, is measured in <a href="/case-files/a-study-in-waiting/">Case #002</a>. It matters here too, because full test runs on every commit start test workers far more often than needed, and they stack up when several sessions commit at once.</p>
+    <p>Letting a small <span class="term" data-term="commit">commit</span> test only the files it touches, and running the <span class="term" data-term="full-check">full check</span> only when you integrate, are measured in <a href="/case-files/a-study-in-waiting/">Case #002</a>. It matters here too, because full test runs on every commit start test workers far more often than needed, and they stack up when several sessions commit at once.</p>
 
     <section class="box" id="check-your-setup">
       <h2>Check your own setup</h2>
@@ -718,7 +718,7 @@ body > .view-toggle { display: none !important; }
 
       <h3>Method and limitations</h3>
       <ul class="open">
-        <li>The cleanup was not repeated on a clean machine, so "the leftovers caused it" is the likely cause, not a proven one. The cleanup and the new rules landed on the same evening, so their effects cannot be separated. The commit figures at the moment of a crash were not recorded, and the crashes match the warnings in time, which is not proof of cause.</li>
+        <li>The cleanup was not repeated on a clean machine, so "the leftovers caused it" is the likely cause, not a proven one. The cleanup and the new rules landed on the same evening, so their effects cannot be separated. The memory commit figures at the moment of a crash were not recorded, and the crashes match the warnings in time, which is not proof of cause.</li>
         <li>Claude Code changed in the same weeks, from 2.1.309 to 2.1.330. Its changelog lists memory and crash fixes only from 2.1.326 (16 Nov), after the drop on 13 Nov. I did not read the entries for 2.1.300-2.1.322 and 2.1.324.</li>
         <li>Other memory peaks came from other work: Unreal, Python scripts, Firefox and <code>claude.exe</code> itself.</li>
         <li>How much any single rule helps was not measured, because the rules came in on different days (table above). The numbers on this page show the problem, not whether the rules fixed it.</li>
@@ -764,7 +764,7 @@ body > .view-toggle { display: none !important; }
             <p class="kit-crews">On this job: 3 Handlers, 2 Fixers</p>
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cheap-agents"><span class="km-name">/cheap-agents</span></button></li><li><button type="button" class="kit-member" data-skill="lanes"><span class="km-name">/lanes</span></button></li><li><button type="button" class="kit-member" data-skill="touch-grass"><span class="km-name">/touch-grass</span></button></li><li><button type="button" class="kit-member" data-skill="workaround"><span class="km-name">/workaround</span></button></li><li><button type="button" class="kit-member" data-skill="reroll"><span class="km-name">/reroll</span></button></li></ul>
           </div><div class="kit-panel" id="kit-evidence" hidden>
-            <div class="kit-top"><p class="kit-when">Before you share: measure claims and layouts, check media, test prompt changes blind, catch lost or private content.</p>
+            <div class="kit-top"><p class="kit-when">Before you share: measure claims and layouts, check media, test prompt changes blind and catch lost or private content.</p>
             <a class="download pack-dl" href="/agent-skills/kit-evidence.zip" download="kit-evidence.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 6</span></a></div>
             <p class="kit-crews">On this job: 6 Detectives</p>
             <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="fingerprints"><span class="km-name">/fingerprints</span></button></li><li><button type="button" class="kit-member" data-skill="nothing-lost"><span class="km-name">/nothing-lost</span></button></li><li><button type="button" class="kit-member" data-skill="lie-detector"><span class="km-name">/lie-detector</span></button></li><li><button type="button" class="kit-member" data-skill="blindfold"><span class="km-name">/blindfold</span></button></li><li><button type="button" class="kit-member" data-skill="measure-ui"><span class="km-name">/measure-ui</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>

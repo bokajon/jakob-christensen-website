@@ -54,7 +54,7 @@ A finished job on Haiku cost 0.38 times as much as on Sonnet (interval 0.27 to 0
 
 ### Where the runs failed
 
-Haiku's five misses on the checker job say more about my test setup than about Haiku. Without that job Haiku solved 53 of 55 runs, and both of its other misses are on the physics job. High effort and Opus solved all four physics runs, but that is the only job where high effort made a difference, which is too thin to call it better than Sonnet in general.
+Haiku's five misses on the checker job say more about my test setup than about Haiku. Without that job Haiku solved 53 of 55 runs, and both of its other misses are on the physics job. High effort and Opus solved all four physics runs, but that is the only job where high effort turned a miss in every run into a pass in every run. On two more jobs it won by a single run (5 of 5 against 4 of 5), which is too thin to call it better than Sonnet in general.
 
 ## Round 2: four larger jobs, 80 more runs
 
@@ -86,7 +86,7 @@ For round 3 I set out to find three jobs that Opus solves in only 30 to 70 % of 
 
 The 11 candidates came in three kinds. Four jobs with long written specifications (several coupled rule changes in one game model) were run on Opus only, and were solved in all 6 of 6 runs. Five jobs came from my game project, where a first fix had been wrong and a second commit repaired it, and the brief named every number the hidden test checks. Sonnet with high effort, the only setup run on them, solved each of the five in a single run, because once the numbers are in the brief the hard part, finding the cause, is gone. For the last two jobs I wrote the brief only in my own words from the time, translated, and replaced the hidden test with one that checks properties with generous limits. Sonnet with high effort solved the roof-stutter job and failed the house-flicker job, because it rebuilt how the houses are painted and left the code that decides front or behind untouched. Opus then solved the house-flicker job in both of its runs.
 
-Only the house-flicker job ran on both setups, so the table counts each job once. With briefs clear enough for a hidden test to judge fairly, I found no job where Opus fails often enough to pay for itself.
+Only the house-flicker job ran on both setups, so the table counts each job once. With briefs clear enough for a hidden test to judge fairly, I found no job where Sonnet fails often enough for Opus to pay for itself.
 
 | Job group | Jobs | Opus, runs passed | Sonnet, high effort, runs passed | Cost of the runs |
 | --- | --- | --- | --- | --- |
@@ -142,9 +142,9 @@ Every line in a rules file is read on every request. The two rules above come to
 
    Why: By the price list Opus 5.5 costs twice as much per token as Sonnet 5.5. In my runs a finished job cost 2.3 times as much on Opus, and per job an Opus run cost between 1.2 and 4.0 times a Sonnet run. Opus also sent more requests (median 17 per run against 11 for Sonnet), so the token price explains only part of the difference. Effort is a second dial. Claude Code offers five levels from low to max, and Sonnet 5.5 runs on medium unless you set another. On high effort Sonnet solved all 60 runs of the first round at 1.2 times its usual cost per finished job (interval 1.1 to 1.4), and all 20 of the second at 1.36 times. That came to about half of what Opus cost in the first round and less than half in the second.
 
-2. **Test a model on a few of your own old jobs before you trust a before and after.** *Evidence: Tested.* To learn whether a model is worth its price for you, run a few finished jobs of your own on both models with the test hidden. Do not compare your sessions from before and after a change.
+2. **Test a model on a few of your own old jobs before you trust a before-and-after comparison.** *Evidence: Tested.* To learn whether a model is worth its price for you, run a few finished jobs of your own on both models with the test hidden. Do not compare your sessions from before and after a change.
 
-   Why: Since 26 November a helper agent needs my permission to run on Opus. In my real sessions the share of helper requests that ran on Opus then fell from 20 % to 6 %, but the interval (minus 23 to plus 10 percentage points) includes zero, so I cannot say the rule did anything.
+   Why: Since 26 November a helper agent has needed my permission to run on Opus. In my real sessions the share of helper requests that ran on Opus then fell from 20 % to 6 %, but the interval (minus 23 to plus 10 percentage points) includes zero, so I cannot say the rule did anything.
 
    Effect measured: the before and after of my real sessions could not tell the models apart, while the 320 controlled runs could for cost and only just for solved runs.
 
@@ -198,7 +198,7 @@ The cost figures are the average cost of the runs of a setup on a job. The 320 c
 - Python commands were not on the list of commands the agent could run, which was written for the game project, so the two website jobs could not run their Python tests. This made all five Haiku runs of job 17 and one Sonnet run of job 18 fail, and I counted them as failures.
 - The cost is the figure Claude Code reports at API list prices, not what my subscription charges. The time includes waiting for the API and for other runs, because three runs were active at once. No counted run ended without a normal finish.
 - I fixed the model versions per run (Claude Haiku 5.5, Sonnet 5.5, Opus 5.5) and read the version Claude Code reported. Only the high-effort setup set an effort level, and every other run used the default of its model.
-- I wrote the briefs from my original changes. The module briefs (jobs 6 to 9) nearly sketch the code, so they test how well a model follows a long description more than how it solves an open problem. My own sessions had already solved every job, with Claude as co-author in the commit lines, which could favour Claude models.
+- I wrote the briefs from my original changes. The module briefs (jobs 6 to 9) nearly sketch the code, so they test how well a model follows a long description more than how it solves an open problem. My own sessions had already solved every job, with Claude as co-author in the commit lines, which could favor Claude models.
 - Opus solved all 30 trial runs on 15 candidate bugs, so no job showed the mixed result I had planned to select by. I took the eight candidates with the highest Opus cost instead, so the bug jobs are selected for effort, not for failure.
 - Runs that failed for a reason outside the model (a session limit, a full disk, a missing shell, broken test dependencies) were run again, and the discarded runs are in no number. One run of Sonnet with high effort on the lit oven bug lost its test result to the full disk. Its saved change passed all 71 hidden tests on a fresh copy of the code, so I count it as solved. Without this correction Sonnet with high effort would stand at 59 of 60. In round 2 the agents ran their commands in PowerShell, not Bash.
 - The intervals come from drawing whole jobs again with replacement (1,000 draws, seed 7), because the runs of one job resemble each other. With 18 jobs they are wide, and a solved-run interval that starts at zero means the difference may be nothing. Round 2 has four jobs and no intervals.
@@ -209,7 +209,7 @@ The cost figures are the average cost of the runs of a setup on a job. The 320 c
 
 ### Changes to this page
 
-On 2026-12-11: shortened the page and took out side results that carry no rule, such as the blind readability rating, the three-step ladder, the usage figures of my own sessions and the trial runs before rounds 2 and 3. No rule changed.
+On 2026-12-11: shortened the page and took out side results that carry no rule, such as the blind readability rating, the three-step ladder, the usage figures of my own sessions and the trial runs before rounds 2 and 3. The shortening changed no rule.
 
 Also on 2026-12-11: added the run time of each setup to the short finding, the text and a new chart, and limited the main box and rules 1 and 2 to coding jobs with a test, naming Sonnet and Opus instead of the smaller and the larger model.
 
