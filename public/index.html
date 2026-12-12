@@ -248,6 +248,7 @@
     .skill-head { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.75rem; padding: 0.55rem 0.65rem; border-radius: 0.7rem; cursor: pointer; list-style: none; transition: background-color 0.15s; }
     .skill-head::-webkit-details-marker { display: none; }
     .skill-head:hover { background: var(--hover); }
+    .skills details[open] > .skill-head:hover { background: transparent; /* an open row already carries the card colour, hover must not stack a second one on it (Jakob, 2026-12-12) */ }
     .skill-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
     .skills h4 { margin: 0 auto 0 0; font-family: var(--f-names); font-size: 0.95rem; font-weight: var(--w-names); line-height: 1.5; white-space: nowrap; }
     /* Jakob's favorites: one mark in front of every name, grey, gold for Jakob's favorites, dot = any agent, star = Claude Code Desktop, explained once at the foot of the card (Jakob, 2026-12-01). */
