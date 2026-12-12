@@ -4,7 +4,7 @@
 // Why: Jakob, 2026-12-11: review features live once in TinkerLodge and cost no usage per mockup. Root-absolute asset paths (/fonts/..., /skills/...)
 // would 404 on the TinkerLodge origin, so they are rewritten to the shared preview server of THIS checkout (needs the `preview` server on port 8790).
 // The copy is named mockup-<date>-<name>.html and never overwrites an existing file (a new version gets _vN, global rule 8).
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const dest = 'D:/NiagaraUI/docs/tinkerlodge/prototypen';
@@ -12,7 +12,10 @@ const args = process.argv.slice(2), dry = args.includes('--dry');
 const files = args.filter(a => !a.startsWith('--'));
 if (!files.length) { console.error('usage: node tools/mockup_to_tinkerlodge.mjs <mockup.html> [...] [--dry]'); process.exit(2); }
 const checkout = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const host = `http://${basename(checkout).toLowerCase()}.localhost:8790`;
+// The main checkout has a .git folder and is served at plain localhost, a worktree (.git file) at <folder>.localhost.
+// Why: run from main, the old <folder>.localhost host gave 404 for every image (2026-12-12).
+const isMain = statSync(join(checkout, '.git')).isDirectory();
+const host = isMain ? 'http://localhost:8790' : `http://${basename(checkout).toLowerCase()}.localhost:8790`;
 for (const f of files) {
   let html = readFileSync(f, 'utf8');
   html = html.replace(/\b(src|href|poster)="\/(?!\/)([^"]*)"/g, (m, a, p) => `${a}="${host}/${p}"`);
