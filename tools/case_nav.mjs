@@ -63,7 +63,8 @@ export const tipEsc = (t) => String(t || "").replace(/&/g, "&amp;").replace(/"/g
 export const LINKEDIN = "https://www.linkedin.com/in/christensenjakob";
 // Mail and LinkedIn icons for the icon-only buttons next to the accessibility button: same stroke (1.6) and scale (24 units = 1.2rem) as its icon (public/a11y.js),
 // and their ink runs from y 1.2 to 22.8 like its circle, so all three icons line up at the top and bottom (Jakob, 2026-12-12).
-const MAIL_ICON = '<svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2h24v20H2zM2 2.6l12 9.4 12-9.4"/></svg>';
+// The envelope is flatter (y 3.2 to 20.8, centred on the same line): as tall as the others it read as a square (Jakob, 2026-12-12).
+const MAIL_ICON = '<svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h24v16H2zM2 4.6l12 8.2 12-8.2"/></svg>';
 export const LINKEDIN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4.5"/><circle cx="7.6" cy="7.2" r="1.15" fill="currentColor" stroke="none"/><path d="M7.6 10.6v6.6M11.6 17.2v-6.6M11.6 13.9c0-2.1 1.3-3.4 3-3.4s2.9 1.2 2.9 3.4v3.3"/></svg>';
 
 // slug = the current case, null on the introduction
