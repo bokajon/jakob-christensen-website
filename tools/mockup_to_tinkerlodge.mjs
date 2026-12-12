@@ -19,6 +19,12 @@ const host = isMain ? 'http://localhost:8790' : `http://${basename(checkout).toL
 for (const f of files) {
   let html = readFileSync(f, 'utf8');
   html = html.replace(/\b(src|href|poster)="\/(?!\/)([^"]*)"/g, (m, a, p) => `${a}="${host}/${p}"`);
+  // Fonts go in as data: URIs. Why: the preview server sends no CORS header, so a font from localhost:8790 never loaded on the
+  // TinkerLodge origin (localhost:5173) and every mockup there showed system fonts (found 2026-12-12).
+  html = html.replace(/url\(\s*(['"]?)\/fonts\/([\w.-]+\.woff2)\1\s*\)/g, (m, q, f) => {
+    const p = join(checkout, 'public', 'fonts', f);
+    return existsSync(p) ? `url("data:font/woff2;base64,${readFileSync(p).toString('base64')}")` : m;
+  });
   html = html.replace(/url\(\s*(['"]?)\/(?!\/)/g, (m, q) => `url(${q}${host}/`);
   const stem = 'mockup-' + new Date().toISOString().slice(0, 10) + '-' + basename(f, '.html');
   let n = 1, out = join(dest, stem + '.html');
