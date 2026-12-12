@@ -122,7 +122,7 @@ const WHICH = [
     ["Push, archive and remove old branches in one go.", "cleanup-crew"]]],
   ["3D and game art", [
     ["I need a batch of finished game props.", "kiln"],
-    ["My 3D model is one solid piece, but its parts should move.", "chop-shop"],
+    ["My 3D model is one solid piece. I want to split it into parts and make those parts move.", "chop-shop"],
     ["I want pixel sprites from a moving 3D model.", "sprite-shop"]]],
 ];
 // one split box: tabs on the left (icon or number, name, count), the panel of the chosen tab on the right
