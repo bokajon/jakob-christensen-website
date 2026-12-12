@@ -26,6 +26,20 @@
   <script src="/skills/player.js" defer></script>
   <style>
     .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121110;aspect-ratio:16/9}
+    .clip-stage{position:relative;overflow:hidden}
+    /* Trim empty canvas equally. Two clips slide closer to the edge. */
+    .clip-stage video{transform:scale(1.098);transition:filter .25s ease}
+    .clip-stage video[poster*="/tidy-sessions/"]{transform:scale(1.06)}
+    .clip-stage video[poster*="/mission-brief/"]{transform:scale(1.08)}
+    .clip-preview video{filter:blur(clamp(3px,.36vw,5px))}
+    .clip-start{position:absolute;inset:0;margin:auto;width:clamp(64px,10%,88px);aspect-ratio:1;height:auto;align-self:center;border-radius:50%;border:1px solid #efc47799;background:#171411dc;color:#efc477;box-shadow:0 4px 24px #0006;cursor:pointer;display:grid;place-items:center}
+    .clip-start::before{content:"";width:31%;height:34%;margin-left:7%;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+    .clip-start:hover,.clip-start:focus-visible{border-color:currentColor;background:#29231d}
+    @media(prefers-reduced-motion:reduce){.clip-stage video{transition:none}}
+    .clip-player:fullscreen{display:flex;flex-direction:column;background:#121110}
+    .clip-player:fullscreen .clip-stage{flex:1;min-height:0}
+    .clip-player:fullscreen .clip-stage video{height:100%;object-fit:contain;transform:none}
+    .clip-bar svg{display:block;margin:auto}
     .clip-bar{display:flex;align-items:center;gap:.6rem;font:14px monospace;white-space:nowrap}
     .clip-bar button{width:50px;height:50px;border:none;background:none;color:inherit;cursor:pointer;font-size:17px}
     .clip-bar input{flex:1;min-width:0;height:44px;accent-color:var(--accent);cursor:pointer}
