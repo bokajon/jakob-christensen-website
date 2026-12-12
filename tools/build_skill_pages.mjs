@@ -196,12 +196,26 @@ function skillCreated(name) {
 const bylineHtml = (name) => { const c = skillCreated(name), u = skillUpdated(name); return `<p class="byline"><span><b>Author</b>${MAIL}</span><span><b>Created</b><time datetime="${c}">${c}</time></span><span><b>Updated</b><time datetime="${u}">${u}</time></span></p>`; };
 // Fact sheet under the skill text (Jakob, 2026-12-11): rows come from tools/skill-facts/<name>.json, [[label, html], ...].
 // A row appears only when it is a checked fact about the skill files; a skill without a file gets no sheet.
+// Skills that are easy to mix up get a last Fact sheet row "Neighbour" with the difference (variant A3, Jakob 2026-12-12).
+// Why: readers could not tell /attic from /tidy-sessions or /fresh from /now-and-then. Only pairs that really overlap get a row.
+const nbLink = (n) => `<a href="/skills/${n}/">/${n}</a>`;
+const NEIGHBOURS = {
+  "attic": `${nbLink("tidy-sessions")} decides by itself which chats are finished. This skill decides nothing and trusts only the ✓.`,
+  "tidy-sessions": `${nbLink("attic")} archives only chats that already carry a ✓. This skill decides by itself which chats are finished.`,
+  "am-i-done": `${nbLink("strays")} finds commits you never pushed and pushes them after your OK. This skill only reports what is open.`,
+  "strays": `${nbLink("am-i-done")} checks the whole task, not only git, and only reports. This skill pushes after your OK.`,
+  "fresh": `${nbLink("now-and-then")} keeps decisions and open points for every future chat. This skill hands one unfinished task to a new chat.`,
+  "now-and-then": `${nbLink("fresh")} hands one unfinished task to a new chat. This skill keeps decisions for every chat.`,
+  "cold-case": `${nbLink("morning-paper")} shows where all your work stands after a break. This skill turns the questions your sessions wait on into clickable boxes.`,
+  "morning-paper": `${nbLink("cold-case")} turns the questions your sessions wait on into clickable boxes. This skill only reports where your work stands.`,
+};
 function factSheet(name) {
   const f = path.join(root, "tools", "skill-facts", `${name}.json`);
   if (!fs.existsSync(f)) return "";
   const rows = JSON.parse(fs.readFileSync(f, "utf8"));
   if (!rows.length) return "";
-  return `<section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>\n    <dl class="fact-list">\n      ${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("\n      ")}\n    </dl></section>`;
+  const nb = NEIGHBOURS[name] ? `\n      <dt class="fact-nb">Neighbour</dt><dd>${NEIGHBOURS[name]}</dd>` : "";
+  return `<section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>\n    <dl class="fact-list">\n      ${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("\n      ")}${nb}\n    </dl></section>`;
 }
 for (const s of skills) {
   const url = `${ORIGIN}/skills/${s.name}/`;

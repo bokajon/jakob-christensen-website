@@ -107,6 +107,19 @@ a.chain-card:hover .chain-name,a.chain-card:focus-visible .chain-name{color:var(
 .chain-tag{font-family:var(--f-body,inherit);font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-left:.45rem}
 @media (max-width:46rem){.chain-track{grid-template-columns:1fr;gap:.9rem}.chain-track>li+li::before{left:1.65rem;top:-.9rem;width:1px;height:.9rem}}
 @media (prefers-reduced-motion:reduce){.chain-card,.chain-name{transition:none}}
+/* Fact sheet row "Neighbour": the skill people mix this one up with, label in the teaching blue (Jakob 2026-12-12) */
+.fact-list dt.fact-nb{color:var(--learn,#7b8ec6)}
+/* "Which skill when?" at the top of /skills/: questions in the reader's words, each with one skill (Jakob 2026-12-12) */
+.which-skill{margin:1.6rem 0 2.4rem}
+.which-skill h2{margin:0 0 .5rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.ws-list{list-style:none;margin:0;padding:0}
+.ws-list li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--border);font-size:.95rem;line-height:1.45}
+.ws-q{min-width:0}
+.ws-go{flex:none;white-space:nowrap}
+.ws-arrow{color:var(--muted);margin-right:.5rem}
+.ws-list a{font-family:var(--f-mono,ui-monospace,Consolas,monospace);font-weight:700;color:var(--fg);text-decoration:none;transition:color .15s ease}
+.ws-list a:hover,.ws-list a:focus-visible{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.ws-list a{transition:none}}
 
     :root { --soft: #d3cfca; --learn: #7b8ec6; --hover: rgba(255, 255, 255, 0.045); } /* term tooltips (terms.js, shared with the Case Files), --hover for the sidebar */
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
@@ -497,6 +510,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <dt>Runs scripts</dt><dd>It runs <code>scripts/scan.ps1</code> with PowerShell to scan lists and git.</dd>
       <dt>Network</dt><dd>It fetches nothing from remotes. Remote state is reported as not checked.</dd>
       <dt>Asks first</dt><dd>It asks before saving settings. Crash mode sends a resume line to a session only after you choose it.</dd>
+      <dt class="fact-nb">Neighbour</dt><dd><a href="/skills/cold-case/">/cold-case</a> turns the questions your sessions wait on into clickable boxes. This skill only reports where your work stands.</dd>
     </dl></section>
     <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
     <p>When the user types /morning-paper, /morning-paper news N (N = hours, for example news 3, news 10, news 24) for the same report plus the important things that happened in the last N hours, /morning-paper crash [N] (N = hours, default 6) to list the sessions a crash interrupted mid-work, with their git state, and resume them only after the user chooses, or when the user asks what is pending or open across projects (&quot;what's pending&quot;, &quot;where was I&quot;, &quot;what's waiting on me&quot;, &quot;catch me up after my break&quot;). Changes nothing, except that crash mode sends a resume line to sessions the user picked.</p>

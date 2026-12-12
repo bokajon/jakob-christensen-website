@@ -88,10 +88,26 @@ function legendBar(data) {
 }
 // Every crew and toolkit section folds shut on a click on its heading and starts open (Jakob, 2026-12-11).
 const foldHead = (id, inner) => `<h3><button class="id-fold" type="button" aria-expanded="true" aria-controls="${id}-body">${inner}<span class="id-chev" aria-hidden="true">&#9662;</span></button></h3>`;
+// "Which skill when?" at the top of /skills/: questions as people type them, each leading to one skill (variant B3, Jakob 2026-12-12).
+// Why: neighbouring skills overlap, and new readers could not tell which one answers their problem.
+const WHICH = [
+  ["Can I close this chat?", "am-i-done"],
+  ["Did I forget to push something?", "strays"],
+  ["This chat is getting slow.", "fresh"],
+  ["Why does every chat forget our decisions?", "now-and-then"],
+  ["What are my sessions waiting for?", "cold-case"],
+  ["Where did I leave off after the break?", "morning-paper"],
+  ["My session list is full of finished chats.", "tidy-sessions"],
+];
+function whichSkill() {
+  const li = WHICH.map(([q, n]) => `<li><span class="ws-q">"${esc(q)}"</span><span class="ws-go"><span class="ws-arrow" aria-hidden="true">→</span><a href="/skills/${n}/">/${n}</a></span></li>`).join("");
+  return `<section class="which-skill" aria-labelledby="ws-h"><h2 id="ws-h">Which skill when?</h2><ul class="ws-list">${li}</ul></section>`;
+}
 export function skillsMain(data) {
   const crews = data.crews.map((c, i) => `<section ${c.icon ? 'class="id-has-ic"' : `data-n="${i + 1}"`} id="${c.id}">${c.icon ? `<span class="id-ic">${c.icon}</span>` : ""}${foldHead(c.id, `${esc(c.name)} <span class="muted">${c.skills.length} skills</span>`)}<div class="id-body" id="${c.id}-body">${c.skills.map((s) => skillRow(s, data.marks)).join("")}${c.zip ? `<p class="id-zip"><a class="pj-go" href="${abs(c.zip)}" download>Hire all ${esc(c.name)} · ZIP</a></p>` : ""}</div></section>`).join("");
   const kits = data.kits.map((k, i) => `<section data-n="${k.id === "3d" ? "3D" : i + 1}" id="kit-${k.id}">${foldHead("kit-" + k.id, esc(k.name))}<div class="id-body" id="kit-${k.id}-body"><p>${esc(k.when)}</p><p class="id-members">${k.members.map((m) => `<a href="/skills/${m}/">/${m}</a>`).join(" · ")}</p>${k.zip ? `<a class="pj-go" href="${abs(k.zip)}" download>Toolkit ZIP · ${k.zipCount || k.members.length}</a>` : ""}</div></section>`).join("");
   return `<header class="sn-head"><h1>Skills</h1><p>Tools for coding agents, each one grown out of my own workflow. Take what fits and adjust it to your liking.</p></header>
+    ${whichSkill()}
     ${legendBar(data)}<div class="id-tl">${crews}</div>
     <header class="id-sec" id="toolkits"><h2>Toolkits</h2><p>One set for each stage of work.</p></header>
     <div class="id-tl">${kits}</div>`;

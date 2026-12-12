@@ -107,6 +107,19 @@ a.chain-card:hover .chain-name,a.chain-card:focus-visible .chain-name{color:var(
 .chain-tag{font-family:var(--f-body,inherit);font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-left:.45rem}
 @media (max-width:46rem){.chain-track{grid-template-columns:1fr;gap:.9rem}.chain-track>li+li::before{left:1.65rem;top:-.9rem;width:1px;height:.9rem}}
 @media (prefers-reduced-motion:reduce){.chain-card,.chain-name{transition:none}}
+/* Fact sheet row "Neighbour": the skill people mix this one up with, label in the teaching blue (Jakob 2026-12-12) */
+.fact-list dt.fact-nb{color:var(--learn,#7b8ec6)}
+/* "Which skill when?" at the top of /skills/: questions in the reader's words, each with one skill (Jakob 2026-12-12) */
+.which-skill{margin:1.6rem 0 2.4rem}
+.which-skill h2{margin:0 0 .5rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.ws-list{list-style:none;margin:0;padding:0}
+.ws-list li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--border);font-size:.95rem;line-height:1.45}
+.ws-q{min-width:0}
+.ws-go{flex:none;white-space:nowrap}
+.ws-arrow{color:var(--muted);margin-right:.5rem}
+.ws-list a{font-family:var(--f-mono,ui-monospace,Consolas,monospace);font-weight:700;color:var(--fg);text-decoration:none;transition:color .15s ease}
+.ws-list a:hover,.ws-list a:focus-visible{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.ws-list a{transition:none}}
 
     :root { --soft: #d3cfca; --learn: #7b8ec6; --hover: rgba(255, 255, 255, 0.045); } /* term tooltips (terms.js, shared with the Case Files), --hover for the sidebar */
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
