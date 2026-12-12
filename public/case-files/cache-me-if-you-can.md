@@ -2,7 +2,7 @@
 
 # 5 Rules + 5 Habits to reduce Agent Usage
 
-Jakob Christensen · 2026-12-11 · Online: https://jakobchristensen.com/case-files/cache-me-if-you-can/
+Jakob Christensen · 2026-12-13 · Online: https://jakobchristensen.com/case-files/cache-me-if-you-can/
 
 My setup: one person on Windows 10, working alone, with changes going straight onto the main branch without a review.
 
@@ -71,7 +71,7 @@ Each rule is one sentence in the file, and where a Claude Code setting can do th
 
    Without the rule, the agent first ran the build bare or read the first 30 lines of the log, which did not contain the error.
 
-Handing off to a fresh session at a natural break once the context reaches about 120k tokens is the subject of [Case #005](https://jakobchristensen.com/case-files/the-chat-that-knew-too-much/). The [/fresh](https://jakobchristensen.com/skills/fresh/) skill notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's [/handoff](https://www.aihero.dev/skills-handoff) skill.
+Handing off to a fresh session at a natural break once the context reaches about 150k tokens is the subject of [Case #005](https://jakobchristensen.com/case-files/the-chat-that-knew-too-much/). The [/fresh](https://jakobchristensen.com/skills/fresh/) skill notices a long session, writes a handoff file and moves the work to a new session. Four of its summary rules come from Matt Pocock's [/handoff](https://www.aihero.dev/skills-handoff) skill.
 
 Running long commands in the background and never waiting in a loop is the subject of [Case #002](https://jakobchristensen.com/case-files/a-study-in-waiting/). It matters here because each check on whether a command has finished sends a new request that carries the whole conversation. Requests whose only action was a sleep in the foreground were 1.2 % of all requests and 0.6 % of my usage.
 
@@ -93,7 +93,7 @@ My test run in a scratch folder is under Claims checked. Claude Code also has `/
 
    In a controlled test of three small independent tasks (5 runs per group), doing them in one session cost 0.145 dollars per run against 0.204 dollars with a fresh session for each, 29 % less, with the interval of the difference from 0.007 to 0.094 dollars less. All 15 tasks were solved in both groups. A fresh session writes its start of about 10,000 tokens into the cache again, and the context stayed under 50,000 tokens, so a fresh session for each small part did not pay off.
 
-2. **After a long break, start fresh.** *Evidence: Tested.* After a break of over an hour in a long conversation, start fresh from a handoff file. What counts as long is your call. I count growth since the start of the session: about 30k tokens of work on top of the roughly 90k tokens my sessions start with, so about 120k tokens in total (see [Case #005](https://jakobchristensen.com/case-files/the-chat-that-knew-too-much/)). Check /context in a fresh session first, because a session can already start with tens of thousands of tokens of rules, tools and instructions.
+2. **After a long break, start fresh.** *Evidence: Tested.* After a break of over an hour in a long conversation, start fresh from a handoff file. What counts as long is your call. I count a context of 60k tokens or more as long after a break, much lower than the handoff point of about 150k tokens without a break (see [Case #005](https://jakobchristensen.com/case-files/the-chat-that-knew-too-much/)), because after a break the whole context is written to the cache again, which costs more than reading it. Check /context in a fresh session first, because a session can already start with tens of thousands of tokens of rules, tools and instructions.
 
    Why: On a subscription the cache of the main conversation expires after one hour (while you use your plan's included usage), so after a longer pause the whole context is written again. Requests after a pause of an hour or more made up 4.9 % of my usage.
 
@@ -275,7 +275,7 @@ Claude Code can also send requests while you are away. The documentation lists t
 
 All numbers are estimated by measure-tokens.mjs from the local transcripts of 2026-10-07 to 2026-12-11 (the .jsonl files Claude Code stores under ~/.claude/projects, one per conversation and per helper agent), with each token priced at the API list price of its model. Shares are not amounts paid. Claude Code writes some requests into the transcript more than once, so I counted each once. Writing to the cache costs more when the cache is kept for one hour than for five minutes, so I priced each write by the kind the transcript records. Uncached input is 0.0 % because nearly all input was served from or written to the cache. For the 1,584 sessions where Claude Code records its own cost above 1 dollar, my estimate matched it at the median.
 
-Two token thresholds on this page are working values, not documented limits: 120k, where the handoff rule from Case #005 says to hand off, and 150k, the line above which the script counts requests, a round number near where Case #005 found my corrections rise.
+Two token thresholds on this page are working values, not documented limits: 120k, where the handoff rule from Case #005 said to hand off during the measured weeks (about 150k since 13 December), and 150k, the line above which the script counts requests, a round number near where Case #005 found my corrections rise.
 
 ### Where the usage went, all sessions
 
@@ -308,6 +308,8 @@ By token type: cache reads 45.7 %, cache writes 35.1 %, output 19.2 %, input 0.0
 2026-12-08: Added the chapter Did the rules work? and moved the rules on handoff, waiting in the background and a short rules file to Cases #005, #002 and #010.
 
 2026-12-09: Rebuilt every number with measure-tokens.mjs, so that the calculation can be repeated.
+
+2026-12-13: Case #005 moved the handoff point to about 150k tokens, habit 2 now names 60k tokens after a break.
 
 2026-12-11: Rewrote rule 2 from Case #006 and habit 2 from Case #005, added the small tests of the rules and habits, narrowed rule 1 and habit 1 to long work, added rule 5 on long output, extended the window to 11 December and shortened the page.
 

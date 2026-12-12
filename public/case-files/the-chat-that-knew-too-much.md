@@ -2,13 +2,13 @@
 
 # Start a fresh chat before the context gets long
 
-Jakob Christensen · 2026-12-11 · Online: https://jakobchristensen.com/case-files/the-chat-that-knew-too-much/
+Jakob Christensen · 2026-12-13 · Online: https://jakobchristensen.com/case-files/the-chat-that-knew-too-much/
 
 My setup: one person on Windows 10, working alone, with changes going straight onto the main branch without a review.
 
 Measured on 7 December 2026 in Claude Code, with two Haiku 5.5 models labeling the messages. The controlled test ran on 11 December 2026 with Sonnet 5.5.
 
-**Short finding.** My agent seemed to get more things wrong late in long sessions, so I counted how often I had to correct it at different context sizes. Above about 150k tokens I corrected it more often (18 % of my messages against 14 % below 110k), but the rise is small and later messages may also be harder. A controlled test of the same four tasks with a fresh and with a full context found no drop in quality, only a higher price per task (0.74 dollars more at 148k tokens). So the handoff rule rests on cost, not on quality.
+**Short finding.** My agent seemed to get more things wrong late in long sessions, so I counted how often I had to correct it at different context sizes. Above about 150k tokens I corrected it more often (18 % of my messages against 14 % below 110k), but the rise is small and later messages may also be harder. A controlled test of the same four tasks with a fresh and with a full context found no drop in quality, only a higher price per task (0.74 dollars more at 148k tokens). So the handoff rule rests mainly on cost, and its point of about 150k tokens sits where my corrections began to rise.
 
 **Relevant skills:** [/fresh](https://jakobchristensen.com/skills/fresh/)
 
@@ -16,7 +16,7 @@ Some blogs say the quality of a long conversation with an agent drops, and I wan
 
 I had two small models label 6,284 of my own messages as a correction or not, because a correction is the plainest sign that the agent's last step was wrong. The context is everything the agent holds in mind at that moment, counted in tokens.
 
-When to hand off: **Hand off to a fresh chat at a natural break once the context has grown by about 30k tokens.**
+When to hand off: **Hand off to a fresh chat at a natural break once the context reaches about 150k tokens.**
 
 ## Does the same task go worse with a full context?
 
@@ -40,15 +40,15 @@ This does not contradict the 18 % against 14 % above. The test holds the task fi
 
 Paste the rules into the file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex.
 
-1. **Hand off at a natural break once the context has grown.** *Evidence: Tested.* Note the context size at the start of the session. At a natural break, once the context has grown by about 30k tokens since then and the current request is done, write a handoff file with the goal, what is done, what is open and the exact paths, then start the next part in a new session. In Claude Code, the command `/context` shows the current size, and the setting `autoCompactWindow` sets how full the context gets before Claude Code summarizes it on its own, which is not a handoff.
+1. **Hand off at a natural break once the context is large.** *Evidence: Tested.* At a natural break, once the context reaches about 150k tokens and the current request is done, write a handoff file with the goal, what is done, what is open and the exact paths, then start the next part in a new session. After a break of over an hour, hand off from about 60k tokens. In Claude Code, the command `/context` shows the current size, and the setting `autoCompactWindow` sets how full the context gets before Claude Code summarizes it on its own, which is not a handoff.
 
-   Why: Every message makes the agent read the whole session again, so a full context costs more. In a controlled test of the same four tasks, a context of 148k tokens solved no fewer tasks than a fresh start, but each task cost 0.74 dollars more (1.14 dollars against 0.40). A separate test of a break of over an hour found that a fresh session started from a handoff cost 0.045 dollars for its first request against 0.63 dollars for resuming the old one (see [Case #001, habit 2](https://jakobchristensen.com/case-files/cache-me-if-you-can/#habit-2)).
+   Why: Every message makes the agent read the whole session again, so a full context costs more. In a controlled test of the same four tasks, a context of 148k tokens solved no fewer tasks than a fresh start, but each task cost 0.74 dollars more (1.14 dollars against 0.40). I put the handoff at about 150k tokens because quality held up to that size in the test, and in my own sessions corrections rose only above it (18 % of my messages above 150k tokens against 14 % below 110k). A separate test of a break of over an hour found that a fresh session started from a handoff cost 0.045 dollars for its first request against 0.63 dollars for resuming the old one (see [Case #001, habit 2](https://jakobchristensen.com/case-files/cache-me-if-you-can/#habit-2)).
 
 2. **Finish the current request first.** *Evidence: My preference.* Do not hand off in the middle of a task. Finish the request, commit, and only then write the handoff.
 
    Why: A handoff file is easiest to write when nothing is half done, and the next session does not inherit a task that stopped in the middle.
 
-These two rules cost about 154 tokens on every request (617 characters as downloaded). The [/fresh](https://jakobchristensen.com/skills/fresh/) skill writes that handoff file in a fixed way.
+These two rules cost about 154 tokens on every request (618 characters as downloaded). The [/fresh](https://jakobchristensen.com/skills/fresh/) skill writes that handoff file in a fixed way.
 
 ## Claims checked
 
@@ -83,8 +83,8 @@ I also compared each session with itself, because sessions differ in how hard th
 - The intervals treat every message as independent, but messages from one session resemble each other, so the true intervals are wider. The sign test under Same session, early against late counts whole sessions, so it does not need that assumption. Only 362 messages (6 %) fall under 90k tokens of context.
 - I did not record which model or window size each session used. The Claude Code docs I read on 9 December 2026 say current models have a 1M window and compact on their own, by default near 400k, and call managing the context aggressively old advice, while still recommending `/clear` between tasks.
 - The controlled test: Sonnet 5.5 only, four tasks from one game repository, 6 runs per task and setup, with intervals from a bootstrap over runs, split by task. Two tasks were solved in every run, so only the other two could show a difference.
-- My rules file states the handoff point as about 120k tokens in total. That figure assumes a session that starts near 90k tokens, because the median first request of my sessions carried 86k to 95k tokens (see [Case #001](https://jakobchristensen.com/case-files/cache-me-if-you-can/)).
-- The test compared 25k, 59k and 148k tokens, so the saving of a handoff at 120k is interpolated, not measured, and the cost of writing the handoff itself is not counted.
+- The handoff point of about 150k tokens counts the whole context, including the rules, tools and instructions a session starts with. When I measured, the median first request of my sessions carried 86k to 95k tokens (see [Case #001](https://jakobchristensen.com/case-files/cache-me-if-you-can/)), so 150k left about 60k tokens of work.
+- The test compared 25k, 59k and 148k tokens, so the saving of a handoff at 150k rests on the measured 148k, and the cost of writing the handoff itself is not counted.
 - The full context was built by letting the agent read and summarize 4-30 KB source files that had nothing to do with the task. It tests the size, not the mess of a long working session with dead ends, corrections and old decisions.
 - Context sizes are the measured start context of the task, not the size during the run. The 16 runs of a first trial count as runs 1 and 2 of the fresh and the 148k cells. Runs that failed because of my machine (a full disk, a crash of the test program) were repeated: 2 trial runs and 5 study runs.
 
@@ -94,4 +94,5 @@ I also compared each session with itself, because sessions differ in how hard th
 - [Drew Breunig, Context Inertia](https://www.dbreunig.com/2026/10/14/context-inertia.html): long-running research loops that were allowed to forget did better, not a coding session
 - [Amp, 200k tokens is plenty](https://ampcode.com/200k-tokens-is-plenty): recommends short single-purpose threads
 
+2026-12-13: Moved the handoff point from 30k tokens of growth to about 150k tokens in total, the size the test covered and where my corrections rose.
 2026-12-11: Shortened the page, no rule or test result removed.

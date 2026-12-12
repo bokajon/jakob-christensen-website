@@ -644,7 +644,7 @@ body > .view-toggle { display: none !important; }
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-r5">Why</button><div class="why-body" id="why-r5" hidden><p>In a controlled test of 18 runs with Sonnet and build logs of 20,000, 50,000 and 100,000 lines, the agent used 156k tokens per run with the rule against 218k without it, cost 0.058 dollars against 0.080 dollars, and needed 5 turns against 6 to 7. The saving was the same at all three log sizes.</p><p class="eff">Without the rule, the agent first ran the build bare or read the first 30 lines of the log, which did not contain the error.</p></div></div>
       </li>
     </ol>
-    <p>Handing off to a fresh session at a natural break once the context reaches about 120k tokens is the subject of <a href="/case-files/the-chat-that-knew-too-much/">Case #005</a>. The <a href="/skills/fresh/">/fresh</a> skill notices a long session, writes a <span class="term" data-term="handoff">handoff file</span> and moves the work to a new session. Four of its summary rules come from Matt Pocock's <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener">/handoff</a> skill.</p>
+    <p>Handing off to a fresh session at a natural break once the context reaches about 150k tokens is the subject of <a href="/case-files/the-chat-that-knew-too-much/">Case #005</a>. The <a href="/skills/fresh/">/fresh</a> skill notices a long session, writes a <span class="term" data-term="handoff">handoff file</span> and moves the work to a new session. Four of its summary rules come from Matt Pocock's <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener">/handoff</a> skill.</p>
     <p>Running long commands in the background and never waiting in a loop is the subject of <a href="/case-files/a-study-in-waiting/">Case #002</a>. It matters here because each check on whether a command has finished sends a new request that carries the whole conversation. Requests whose only action was a sleep in the foreground were 1.2 % of all requests and 0.6 % of my usage.</p>
 
     <section class="box" id="rule-cost">
@@ -667,7 +667,7 @@ body > .view-toggle { display: none !important; }
       <li id="habit-2">
         <div class="what">
           <h3 class="t"><span class="t-text">After a long break, start fresh</span> <span class="ev-pill ev-tested" tabindex="0" data-tip="I ran a controlled test that covers this rule. The result is on this page, whichever way it went.">Tested</span></h3>
-          <p class="r">After a break of over an hour in a long conversation, start fresh from a handoff file. What counts as long is your call. I count growth since the start of the session: about 30k tokens of work on top of the roughly 90k tokens my sessions start with, so about 120k tokens in total (see <a href="/case-files/the-chat-that-knew-too-much/">Case #005</a>). Check /context in a fresh session first, because a session can already start with tens of thousands of tokens of rules, tools and instructions.</p>
+          <p class="r">After a break of over an hour in a long conversation, start fresh from a handoff file. What counts as long is your call. I count a context of 60k tokens or more as long after a break, much lower than the handoff point of about 150k tokens without a break (see <a href="/case-files/the-chat-that-knew-too-much/">Case #005</a>), because after a break the whole context is written to the cache again, which costs more than reading it. Check /context in a fresh session first, because a session can already start with tens of thousands of tokens of rules, tools and instructions.</p>
           <p class="skill"><b>Skill</b>The <a href="/skills/fresh/">/fresh</a> skill also resumes work from a handoff file after a long pause.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>On a subscription the cache of the main conversation expires after one hour (while you use your plan's included usage), so after a longer pause the whole context is written again. Requests after a pause of an hour or more made up 4.9 % of my usage.</p><p class="eff">In a controlled test with a context of about 86k tokens, the first request after a pause of 73 minutes cost 0.62 to 0.63 dollars in 3 runs. The same request 3 minutes after the build cost 0.32 dollars (1 run), and a fresh session with a 12-line handoff cost at most 0.045 dollars (3 runs). All 7 answers were correct.</p></div></div>
@@ -842,7 +842,7 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
         </tbody>
       </table></div>
       <p>All numbers are estimated by measure-tokens.mjs from the local <span class="term" data-term="transcript">transcripts</span> of 2026-10-07 to 2026-12-11 (the .jsonl files Claude Code stores under ~/.claude/projects, one per conversation and per helper agent), with each token priced at the API list price of its model. Shares are not amounts paid. Claude Code writes some requests into the transcript more than once, so I counted each once. Writing to the cache costs more when the cache is kept for one hour than for five minutes, so I priced each write by the kind the transcript records. Uncached input is 0.0 % because nearly all input was served from or written to the cache. For the 1,584 sessions where Claude Code records its own cost above 1 dollar, my estimate matched it at the median.</p>
-      <p>Two token thresholds on this page are working values, not documented limits: 120k, where the handoff rule from Case #005 says to hand off, and 150k, the line above which the script counts requests, a round number near where Case #005 found my corrections rise.</p>
+      <p>Two token thresholds on this page are working values, not documented limits: 120k, where the handoff rule from Case #005 said to hand off during the measured weeks (about 150k since 13 December), and 150k, the line above which the script counts requests, a round number near where Case #005 found my corrections rise.</p>
 
     <figure class="fig">
       <h3>Where the usage went, all sessions</h3>
@@ -894,7 +894,7 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
       <li><a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">Commands</a>, <code>/usage</code> and <code>/doctor</code></li>      <li><a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener">Matt Pocock: /handoff</a></li>
     </ul>
     </details>
-    <p class="changelog"><span>Measured: 7 October to 11 December 2026</span><span>Updated: 2026-12-11</span></p>
+    <p class="changelog"><span>Measured: 7 October to 11 December 2026</span><span>Updated: 2026-12-13</span></p>
     <!--next-card:start--><!--next-card:end-->
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">
