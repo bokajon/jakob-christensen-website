@@ -87,6 +87,26 @@
 .fact-list dd{margin:0;color:var(--fg)}
 .fact-list dd code{font-size:.85em}
 @media (max-width:30rem){.fact-list{grid-template-columns:1fr;gap:.1rem}.fact-list dd{margin-bottom:.5rem}}
+/* chain of skills that follow each other (CHAINS in build_skill_pages.mjs), own step gold, the others link on (Jakob 2026-12-12) */
+.chain{margin:2rem 0 2.2rem}
+.chain-label{margin:0 0 .7rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.chain-track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.chain-track>li{position:relative}
+.chain-track>li+li::before{content:"";position:absolute;left:-1rem;top:1.55rem;width:1rem;height:1px;background:var(--border)}
+.chain-card{display:flex;gap:.7rem;height:100%;box-sizing:border-box;padding:.85rem .8rem .9rem;border:1px solid var(--border);border-radius:.6rem;background:var(--surface);color:var(--fg);text-decoration:none;transition:border-color .15s ease}
+a.chain-card:hover,a.chain-card:focus-visible{border-color:var(--accent)}
+a.chain-card:hover .chain-name,a.chain-card:focus-visible .chain-name{color:var(--accent)}
+.chain-num{flex:none;display:grid;place-items:center;width:1.45rem;height:1.45rem;margin-top:.05rem;border:1px solid var(--border);border-radius:50%;font-size:.75rem;font-weight:700;color:var(--muted)}
+.chain-body{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.chain-name{font-family:var(--f-mono,ui-monospace,Consolas,monospace);font-weight:700;font-size:.95rem;transition:color .15s ease}
+.chain-what{font-size:.88rem;line-height:1.45}
+.chain-when{font-size:.8rem;line-height:1.4;color:var(--muted);margin-top:.2rem}
+.chain-here .chain-card{border-color:var(--accent)}
+.chain-here .chain-num{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.chain-here .chain-name{color:var(--accent)}
+.chain-tag{font-family:var(--f-body,inherit);font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-left:.45rem}
+@media (max-width:46rem){.chain-track{grid-template-columns:1fr;gap:.9rem}.chain-track>li+li::before{left:1.65rem;top:-.9rem;width:1px;height:.9rem}}
+@media (prefers-reduced-motion:reduce){.chain-card,.chain-name{transition:none}}
 
     :root { --soft: #d3cfca; --learn: #7b8ec6; --hover: rgba(255, 255, 255, 0.045); } /* term tooltips (terms.js, shared with the Case Files), --hover for the sidebar */
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
@@ -471,6 +491,14 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <p>In a long <span class="term" data-term="session">session</span> list you cannot tell which chats are done and which still hide open work.</p>
     <p><strong>This skill seals a finished session: it puts a ✓ check mark at the very start of the session's title and marks the session completed. It also ends the chat with a short bullet report and the word "Done."</strong></p>
     <p>It seals a session only after it has checked that nothing is open: everything you asked for was done and shown, no question is waiting, no job is still running and git shows no uncommitted changes. It never archives or deletes a session. A turn that an event started, such as a finished child session, is sealed by the same checks without waiting for you. The mark is a signal for the skills /attic and /tidy-sessions, which read a ✓ as one more sign that a session is finished. So when you give new work in a sealed session, the skill first takes the ✓ off again and seals once the new work is done.</p>
+    <section class="chain" aria-labelledby="chain-h">
+      <p class="chain-label" id="chain-h">Closing a chat in three steps</p>
+      <ol class="chain-track">
+        <li><a class="chain-card" href="/skills/am-i-done/"><span class="chain-num">1</span><span class="chain-body"><span class="chain-name">/am-i-done</span><span class="chain-what">Checks if anything is still&nbsp;open.</span><span class="chain-when">Any time, it changes&nbsp;nothing.</span></span></a></li>
+        <li class="chain-here" aria-current="step"><div class="chain-card"><span class="chain-num">2</span><span class="chain-body"><span class="chain-name">/stamped<span class="chain-tag">This page</span></span><span class="chain-what">Automatically puts a ✓ on this&nbsp;chat.</span><span class="chain-when">When the check is&nbsp;green.</span></span></div></li>
+        <li><a class="chain-card" href="/skills/attic/"><span class="chain-num">3</span><span class="chain-body"><span class="chain-name">/attic</span><span class="chain-what">Archives all ✓&nbsp;chats.</span><span class="chain-when">Now and then, all at&nbsp;once.</span></span></a></li>
+      </ol>
+    </section>
     <figure class="shot"><img src="/skills/stamped/workflow_r2_v1.png" width="2172" height="724" alt="Diagram of the stamped flow: four checks in a row, each failure ends without a seal, then the check mark goes on the title, the session is marked completed and the report ends with Done." loading="lazy"><figcaption>A dated point in the project's open list and a running follow-up of a series part do not block the seal, the git point is skipped when no file changed, and all merged means every requested push, merge or deploy is done. A title that already starts with the check mark, cannot be read or whose rename is refused or not approved keeps its text, and the report names what stayed unchanged.</figcaption></figure>
     <p>Renaming a session needs the Claude desktop app (Code tab). Elsewhere the skill writes only the report. Start it with <code>/stamped</code>, ask it to seal a finished session, or let other skills call it.</p>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>

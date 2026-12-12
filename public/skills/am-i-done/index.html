@@ -87,6 +87,26 @@
 .fact-list dd{margin:0;color:var(--fg)}
 .fact-list dd code{font-size:.85em}
 @media (max-width:30rem){.fact-list{grid-template-columns:1fr;gap:.1rem}.fact-list dd{margin-bottom:.5rem}}
+/* chain of skills that follow each other (CHAINS in build_skill_pages.mjs), own step gold, the others link on (Jakob 2026-12-12) */
+.chain{margin:2rem 0 2.2rem}
+.chain-label{margin:0 0 .7rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.chain-track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.chain-track>li{position:relative}
+.chain-track>li+li::before{content:"";position:absolute;left:-1rem;top:1.55rem;width:1rem;height:1px;background:var(--border)}
+.chain-card{display:flex;gap:.7rem;height:100%;box-sizing:border-box;padding:.85rem .8rem .9rem;border:1px solid var(--border);border-radius:.6rem;background:var(--surface);color:var(--fg);text-decoration:none;transition:border-color .15s ease}
+a.chain-card:hover,a.chain-card:focus-visible{border-color:var(--accent)}
+a.chain-card:hover .chain-name,a.chain-card:focus-visible .chain-name{color:var(--accent)}
+.chain-num{flex:none;display:grid;place-items:center;width:1.45rem;height:1.45rem;margin-top:.05rem;border:1px solid var(--border);border-radius:50%;font-size:.75rem;font-weight:700;color:var(--muted)}
+.chain-body{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.chain-name{font-family:var(--f-mono,ui-monospace,Consolas,monospace);font-weight:700;font-size:.95rem;transition:color .15s ease}
+.chain-what{font-size:.88rem;line-height:1.45}
+.chain-when{font-size:.8rem;line-height:1.4;color:var(--muted);margin-top:.2rem}
+.chain-here .chain-card{border-color:var(--accent)}
+.chain-here .chain-num{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.chain-here .chain-name{color:var(--accent)}
+.chain-tag{font-family:var(--f-body,inherit);font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-left:.45rem}
+@media (max-width:46rem){.chain-track{grid-template-columns:1fr;gap:.9rem}.chain-track>li+li::before{left:1.65rem;top:-.9rem;width:1px;height:.9rem}}
+@media (prefers-reduced-motion:reduce){.chain-card,.chain-name{transition:none}}
 
     :root { --soft: #d3cfca; --learn: #7b8ec6; --hover: rgba(255, 255, 255, 0.045); } /* term tooltips (terms.js, shared with the Case Files), --hover for the sidebar */
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
@@ -473,6 +493,14 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <p>When you close a chat, it is hard to know whether anything is left behind. Work can sit in another <span class="term" data-term="session">session</span>, in a change nobody committed or in a request that was quietly dropped, and nobody remembers it afterwards.</p>
     <p><strong>This skill goes through everything the chat set in motion and lists what is still open:</strong> requests you made that were never done, sessions that still run or wait for you, and work that is uncommitted, <span class="term" data-term="merge">merged</span> into the main <span class="term" data-term="branch">branch</span> or deployed.</p>
     <p>It answers with a colour. Green means you can close the chat, orange means no open item was found but some parts could not be checked, and red comes with a list of what is open. It only reports: it never fixes anything and never archives a session. On green it marks the session finished. It also offers once to add a rule to your instruction file (CLAUDE.md or <span class="term" data-term="agents-md">AGENTS.md</span>) so that every finished chat ends with one short line per thing done, one line for what was suggested but deliberately left out, and then "Done." alone as the last paragraph. The word shows at a glance that the chat is closed.</p>
+    <section class="chain" aria-labelledby="chain-h">
+      <p class="chain-label" id="chain-h">Closing a chat in three steps</p>
+      <ol class="chain-track">
+        <li class="chain-here" aria-current="step"><div class="chain-card"><span class="chain-num">1</span><span class="chain-body"><span class="chain-name">/am-i-done<span class="chain-tag">This page</span></span><span class="chain-what">Checks if anything is still&nbsp;open.</span><span class="chain-when">Any time, it changes&nbsp;nothing.</span></span></div></li>
+        <li><a class="chain-card" href="/skills/stamped/"><span class="chain-num">2</span><span class="chain-body"><span class="chain-name">/stamped</span><span class="chain-what">Automatically puts a ✓ on this&nbsp;chat.</span><span class="chain-when">When the check is&nbsp;green.</span></span></a></li>
+        <li><a class="chain-card" href="/skills/attic/"><span class="chain-num">3</span><span class="chain-body"><span class="chain-name">/attic</span><span class="chain-what">Archives all ✓&nbsp;chats.</span><span class="chain-when">Now and then, all at&nbsp;once.</span></span></a></li>
+      </ol>
+    </section>
     <figure class="shot"><img src="/skills/am-i-done/workflow_r5_v2.png" width="2172" height="724" alt="Diagram of the am-i-done check: six read-only steps inside a frame labelled never fixes (environment, requests, this session, related sessions or a fallback when there are no session tools, git, deploy, to-do file), then a question whether anything is open. Yes leads to not done yet, an offer to fix the open points and no mark. If nothing is open and not everything was checked, it ends orange with no mark. If everything was checked and no rule is to be offered, it ends green with the chat marked completed. If a rule is to be offered, one question comes first and a clear answer writes the rule, or a note that you declined it, and marks the chat completed, otherwise the chat stays open." loading="lazy"><figcaption>The check reads this chat, its related sessions (the ones this chat started, its parent and other parts of the same series), git, the deploy state and your to-do file, and never fixes anything itself. Without session tools it skips only the related-sessions step, and that alone does not turn green into orange. It ends in red with an offer to fix, in orange when something could not be checked, or in green with the chat marked completed. Left out: a failed attempt to mark the chat completed, which is only noted, and the details of the offer to add the rule to your instruction file.</figcaption></figure>
     <p>Start it with <code>/am-i-done</code>, or ask "can I close this chat?". It works with any coding agent: it always checks this conversation, git and your to-do file. Checking your other sessions needs an agent that can list its own sessions, as the Claude desktop app (Code tab) can. Without that, it says the other sessions were not checked and can still answer green for the rest. I ran it in Codex, where it did exactly that. It has not yet been tested with many sessions running at once.</p>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>

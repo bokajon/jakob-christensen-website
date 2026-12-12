@@ -116,6 +116,36 @@ const assigned = (name) => {
   return `<div class="case" id="featured"><p class="case-label">Featured in</p>\n    <ul>\n      ${items}\n    </ul></div>`;
 };
 
+// Skills that follow each other show their order on each of their pages, the own step marked "This page".
+// Why: Jakob, 2026-12-12, new readers could not tell when /am-i-done, /stamped or /attic is the right one.
+// The block goes right above the page's diagram, or after the text when a page has none.
+const CHAINS = [
+  { label: "Closing a chat in three steps", steps: [
+    { name: "am-i-done", what: "Checks if anything is still open.", when: "Any time, it changes nothing." },
+    { name: "stamped", what: "Automatically puts a ✓ on this chat.", when: "When the check is green." },
+    { name: "attic", what: "Archives all ✓ chats.", when: "Now and then, all at once." },
+  ] },
+];
+// The last two words stay together, like noOrphans() on the page, so no card line ends with one lone word.
+const glue = (t) => t.replace(/ (\S+)$/, "&nbsp;$1");
+function chainHtml(name) {
+  const c = CHAINS.find((x) => x.steps.some((st) => st.name === name));
+  if (!c) return "";
+  const li = c.steps.map((st, i) => {
+    const inner = `<span class="chain-num">${i + 1}</span><span class="chain-body"><span class="chain-name">/${esc(st.name)}${st.name === name ? '<span class="chain-tag">This page</span>' : ""}</span><span class="chain-what">${glue(esc(st.what))}</span><span class="chain-when">${glue(esc(st.when))}</span></span>`;
+    return st.name === name
+      ? `<li class="chain-here" aria-current="step"><div class="chain-card">${inner}</div></li>`
+      : `<li><a class="chain-card" href="/skills/${st.name}/">${inner}</a></li>`;
+  }).join("\n        ");
+  return `<section class="chain" aria-labelledby="chain-h">\n      <p class="chain-label" id="chain-h">${esc(c.label)}</p>\n      <ol class="chain-track">\n        ${li}\n      </ol>\n    </section>`;
+}
+function textWithChain(s) {
+  const lines = pageText(s), block = chainHtml(s.name);
+  if (!block) return lines;
+  const at = lines.findIndex((l) => l.startsWith('<figure class="shot"'));
+  lines.splice(at < 0 ? lines.length : at, 0, block);
+  return lines;
+}
 const css = fs.readFileSync(path.join(root, "tools", "skill-page.css"), "utf8");
 const siteData = readSiteData(home, skills);
 const SOFT = ":root { --soft: #d3cfca; --learn: #7b8ec6; --hover: rgba(255, 255, 255, 0.045); } /* term tooltips (terms.js, shared with the Case Files), --hover for the sidebar */";
@@ -235,7 +265,7 @@ ${sitePagesCss}
       <a href="/agent-skills/${s.name}/SKILL.md">Read SKILL.md</a>
       <a href="${GITHUB}/plugins/${s.name}/skills/${s.name}">GitHub Source</a>
     </p>
-    ${pageText(s).join("\n    ")}
+    ${textWithChain(s).join("\n    ")}
     ${factSheet(s.name)}
     <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
     ${whenParas(full).map(p => `<p>${esc(p)}</p>`).join("\n    ")}
