@@ -210,9 +210,9 @@ for (const s of skills) {
   <meta property="og:image:alt" content="${esc(title)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="${ORIGIN}/${ogManifest["skills-" + s.name] ? "og/" + ogManifest["skills-" + s.name] : "og.png"}">
-  <link rel="icon" href="/favicon_v2.ico" sizes="32x32">
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192_v2.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon_v2.png">
+  <link rel="icon" href="/favicon_v3.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192_v3.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon_v3.png">
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
   <style>
 ${css}
@@ -308,9 +308,9 @@ function sitePage({ path: pth, title, desc, label, on, body, main }) {
   <meta property="og:description" content="${esc(desc)}">
   <meta property="og:image" content="${ORIGIN}/og.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/favicon_v2.ico" sizes="32x32">
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192_v2.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon_v2.png">
+  <link rel="icon" href="/favicon_v3.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192_v3.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon_v3.png">
   <style>
 ${css}
     ${SOFT}
