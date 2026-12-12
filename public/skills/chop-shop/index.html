@@ -32,7 +32,13 @@
     .clip-stage video[poster*="/tidy-sessions/"]{transform:scale(var(--clip-scale,1.06))}
     .clip-stage video[poster*="/mission-brief/"]{transform:scale(var(--clip-scale,1.08))}
     html[data-theme="light"] .clip-stage{--clip-scale:1;border-radius:12px;background:#121110}
-    .clip-preview video{filter:blur(clamp(3px,.36vw,5px))}
+    .clip-preview video{filter:blur(clamp(3px,.36vw,5px)) brightness(.7) saturate(.6)}
+    /* Calmer preview (Jakob, 2026-12-12, mockup idea 8): the still is dimmed and the bar shows on hover or focus until the clip plays. */
+    .clip-player:hover .clip-preview video,.clip-player:focus-within .clip-preview video{filter:blur(clamp(3px,.36vw,5px))}
+    .clip-player:has(.clip-preview) .clip-bar{opacity:0;transition:opacity .25s ease}
+    .clip-player:hover .clip-bar,.clip-player:focus-within .clip-bar{opacity:1}
+    @media(hover:none){.clip-player:has(.clip-preview) .clip-bar{opacity:1}}
+    @media(prefers-reduced-motion:reduce){.clip-bar{transition:none}}
     .clip-start{position:absolute;inset:0;margin:auto;transform:translateY(6%);width:clamp(64px,10%,88px);aspect-ratio:1;height:auto;align-self:center;border-radius:50%;border:1px solid #efc47799;background:#171411dc;color:#efc477;box-shadow:0 4px 24px #0006;cursor:pointer;display:grid;place-items:center}
     .clip-start::before{content:"";width:31%;height:34%;margin-left:7%;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
     .clip-start:hover,.clip-start:focus-visible{border-color:currentColor;background:#29231d}
@@ -66,11 +72,17 @@
     .changelog { margin: 3rem 0 0; font-size: .875rem; color: var(--muted); max-width: none; }
     .changelog span + span::before { content: "·"; margin: 0 .6rem; }
     .changelog + .nextcase { margin-top: 1.25rem; }
-    .case { margin: -0.75rem 0 1.5rem; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-    .case p, .case ul { margin: 0; }
-    .case ul { list-style: none; padding: 0; margin-top: .35rem; }
-    .case li { margin: .3rem 0; }
-    .dl { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin: 1.5rem 0; }
+    /* "Featured in" sits in the byline as its last column, pushed right, its first case on the line of the name (Jakob, 2026-12-12, mockup ideas 2 + 13). */
+.byline .feat { margin-left:auto; text-align:right; }
+.byline .feat a { color:#b9b3ad; }
+.byline .feat a + a { margin-top:.3rem; }
+.byline .feat a:hover, .byline .feat a:focus-visible { color:#f0c873; }
+@media (max-width: 40rem) { .byline .feat { margin-left:0; text-align:left; } }
+/* Calmer head (Jakob, 2026-12-12, mockup ideas 5, 6, 12): the button is the one gold thing, the head ends in a thin line. */
+.dl { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin: 1.5rem 0 2.2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+.dl > a:not(.btn) { color: var(--muted); }
+.dl > a:not(.btn):hover, .dl > a:not(.btn):focus-visible { color: #f0c873; }
+.intro { color: var(--muted); }
     .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); text-decoration:none; }
     .btn:hover { border-color: var(--accent); }
     .more-skills { margin: 3.5rem 0 0; padding-top: 1.1rem; border-top: 1px solid var(--border); }
@@ -87,7 +99,11 @@
   .crumb a, .dl > a:not(.btn), .more a, footer a { display: inline-block; padding-block: .75rem; margin-block: -.75rem; }
   .more li { padding: .45rem 0; }
 }
-.shot{margin:1.4rem 0}
+.shot{margin:2.2rem 0}
+/* Diagrams sit dimmed and light up on hover or focus (Jakob, 2026-12-12, mockup idea 9). */
+.shot img{filter:brightness(.72) saturate(.7);transition:filter .25s ease}
+.shot img:hover,.shot img:focus-visible{filter:none}
+@media (prefers-reduced-motion: reduce){.shot img{transition:none}}
 .shot img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid rgba(255,255,255,.12)}
 .shot figcaption{margin-top:.5rem;font-size:.9em;opacity:.75}
 /* Lightbox: click or Enter on a figure image shows it large over a dark backdrop, Esc or a click closes it. */
@@ -591,8 +607,8 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/chop-shop/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/chop-shop/skills/chop-shop" target="_blank" rel="noopener">GitHub Source</a>
     </p>
-    <p>A 3D model often comes as one solid piece, whether it was generated, scanned or downloaded. A car, a turret or a cupboard looks right, but nothing on it can turn, swing or open until it is cut into parts.</p>
-    <p><strong>This <span class="term" data-term="skill">skill</span> cuts the model into named parts with their own pivots, gives the parts motion clips that need no skeleton, and exports GLB, FBX for Unreal or Unity, and STL per part for 3D printing.</strong></p>
+    <p class="intro">A 3D model often comes as one solid piece, whether it was generated, scanned or downloaded. A car, a turret or a cupboard looks right, but nothing on it can turn, swing or open until it is cut into parts.</p>
+    <p class="lead">This <span class="term" data-term="skill">skill</span> cuts the model into named parts with their own pivots, gives the parts motion clips that need no skeleton, and exports GLB, FBX for Unreal or Unity, and STL per part for 3D printing.</p>
     <p>It works on anything <span class="term" data-term="blender">Blender</span> can import. It measures the model first (size, loose islands, histograms along each axis). Then you or the <span class="term" data-term="agent">agent</span> writes a small parts file: a name, a parent, a pivot and a role for each part, and rules that say which triangles belong where. The cut <span class="term" data-term="script">script</span> builds the node tree and closes the cut faces. It then renders a color-coded parts sheet with an exploded view and stops, so you can check the cuts before anything is animated.</p>
     <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/chop-shop/demo-start.webp" aria-label="A cabinet door separates from the model. After you approve the cut, the door swings on its left hinge."><source src="/skills/chop-shop/demo.webm" type="video/webm"><source src="/skills/chop-shop/demo.mp4" type="video/mp4"></video></figure>
     <figure class="shot"><img src="/skills/chop-shop/workflow_r1_v1.png" width="2172" height="724" alt="Flow diagram of the chop-shop steps: keep the raw file, probe and preview, write the parts file, cut, check the cut rules, parts sheet, user confirms the cuts, clips, test animation, export, an STL closed-shell check with PASS and FAIL, repair, and verify in a viewer." loading="lazy"><figcaption>The skill cuts one <span class="term" data-term="mesh">mesh</span> into named parts, asks you to confirm the cuts, then builds clips, exports and verifies the file. Left out: the simulation for soft parts (described below), the notes for game engines, the hint for models from an AI generator, the check of the test animation frames and the choice of which exports to make (without STL the open-edges check is skipped and the GLB goes straight to the viewer).</figcaption></figure>

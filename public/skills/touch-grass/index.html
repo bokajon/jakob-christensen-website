@@ -32,7 +32,13 @@
     .clip-stage video[poster*="/tidy-sessions/"]{transform:scale(var(--clip-scale,1.06))}
     .clip-stage video[poster*="/mission-brief/"]{transform:scale(var(--clip-scale,1.08))}
     html[data-theme="light"] .clip-stage{--clip-scale:1;border-radius:12px;background:#121110}
-    .clip-preview video{filter:blur(clamp(3px,.36vw,5px))}
+    .clip-preview video{filter:blur(clamp(3px,.36vw,5px)) brightness(.7) saturate(.6)}
+    /* Calmer preview (Jakob, 2026-12-12, mockup idea 8): the still is dimmed and the bar shows on hover or focus until the clip plays. */
+    .clip-player:hover .clip-preview video,.clip-player:focus-within .clip-preview video{filter:blur(clamp(3px,.36vw,5px))}
+    .clip-player:has(.clip-preview) .clip-bar{opacity:0;transition:opacity .25s ease}
+    .clip-player:hover .clip-bar,.clip-player:focus-within .clip-bar{opacity:1}
+    @media(hover:none){.clip-player:has(.clip-preview) .clip-bar{opacity:1}}
+    @media(prefers-reduced-motion:reduce){.clip-bar{transition:none}}
     .clip-start{position:absolute;inset:0;margin:auto;transform:translateY(6%);width:clamp(64px,10%,88px);aspect-ratio:1;height:auto;align-self:center;border-radius:50%;border:1px solid #efc47799;background:#171411dc;color:#efc477;box-shadow:0 4px 24px #0006;cursor:pointer;display:grid;place-items:center}
     .clip-start::before{content:"";width:31%;height:34%;margin-left:7%;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
     .clip-start:hover,.clip-start:focus-visible{border-color:currentColor;background:#29231d}
@@ -66,11 +72,17 @@
     .changelog { margin: 3rem 0 0; font-size: .875rem; color: var(--muted); max-width: none; }
     .changelog span + span::before { content: "·"; margin: 0 .6rem; }
     .changelog + .nextcase { margin-top: 1.25rem; }
-    .case { margin: -0.75rem 0 1.5rem; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-    .case p, .case ul { margin: 0; }
-    .case ul { list-style: none; padding: 0; margin-top: .35rem; }
-    .case li { margin: .3rem 0; }
-    .dl { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin: 1.5rem 0; }
+    /* "Featured in" sits in the byline as its last column, pushed right, its first case on the line of the name (Jakob, 2026-12-12, mockup ideas 2 + 13). */
+.byline .feat { margin-left:auto; text-align:right; }
+.byline .feat a { color:#b9b3ad; }
+.byline .feat a + a { margin-top:.3rem; }
+.byline .feat a:hover, .byline .feat a:focus-visible { color:#f0c873; }
+@media (max-width: 40rem) { .byline .feat { margin-left:0; text-align:left; } }
+/* Calmer head (Jakob, 2026-12-12, mockup ideas 5, 6, 12): the button is the one gold thing, the head ends in a thin line. */
+.dl { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin: 1.5rem 0 2.2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+.dl > a:not(.btn) { color: var(--muted); }
+.dl > a:not(.btn):hover, .dl > a:not(.btn):focus-visible { color: #f0c873; }
+.intro { color: var(--muted); }
     .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); text-decoration:none; }
     .btn:hover { border-color: var(--accent); }
     .more-skills { margin: 3.5rem 0 0; padding-top: 1.1rem; border-top: 1px solid var(--border); }
@@ -87,7 +99,11 @@
   .crumb a, .dl > a:not(.btn), .more a, footer a { display: inline-block; padding-block: .75rem; margin-block: -.75rem; }
   .more li { padding: .45rem 0; }
 }
-.shot{margin:1.4rem 0}
+.shot{margin:2.2rem 0}
+/* Diagrams sit dimmed and light up on hover or focus (Jakob, 2026-12-12, mockup idea 9). */
+.shot img{filter:brightness(.72) saturate(.7);transition:filter .25s ease}
+.shot img:hover,.shot img:focus-visible{filter:none}
+@media (prefers-reduced-motion: reduce){.shot img{transition:none}}
 .shot img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid rgba(255,255,255,.12)}
 .shot figcaption{margin-top:.5rem;font-size:.9em;opacity:.75}
 /* Lightbox: click or Enter on a figure image shows it large over a dark backdrop, Esc or a click closes it. */
@@ -591,8 +607,8 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/touch-grass/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/touch-grass/skills/touch-grass" target="_blank" rel="noopener">GitHub Source</a>
     </p>
-    <p>When you step away from the computer, an <span class="term" data-term="agent">agent</span> usually stops at its next question, and the <span class="term" data-term="session">session</span> waits for hours until you return.</p>
-    <p><strong>This <span class="term" data-term="skill">skill</span> lets the agent work through your existing plan or task list alone, to the end. It answers each open question with its own recommendation, skips what only you can decide and finishes with a color-coded report.</strong></p>
+    <p class="intro">When you step away from the computer, an <span class="term" data-term="agent">agent</span> usually stops at its next question, and the <span class="term" data-term="session">session</span> waits for hours until you return.</p>
+    <p class="lead">This <span class="term" data-term="skill">skill</span> lets the agent work through your existing plan or task list alone, to the end. It answers each open question with its own recommendation, skips what only you can decide and finishes with a color-coded report.</p>
     <p>Every decision becomes its own small <span class="term" data-term="commit">commit</span>, with a log entry that says how to undo it. Outside <span class="term" data-term="git">git</span> it logs which files it changed and how to undo that by hand. Some things always wait for you: deleting what has no backup, <span class="term" data-term="push">pushing</span>, publishing, spending money and signing in. <span class="term" data-term="deploy">Deploys</span> wait as well, unless your project instructions allow them while you are away. When a step fails, the agent tries three different approaches before it reports the step as failed.</p>
     <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/touch-grass/demo-start.webp" aria-label="The agent follows the plan, records a reversible layout choice and leaves the portrait choice to you."><source src="/skills/touch-grass/demo.webm" type="video/webm"><source src="/skills/touch-grass/demo.mp4" type="video/mp4"></video></figure>
     <figure class="shot"><img src="/skills/touch-grass/workflow_r2_v1.png" width="2172" height="724" alt="Diagram of the touch-grass loop: write a task list from your plan, stopping if there is none, start a log and note the repository, then for each step skip what only you can do and log it orange, otherwise do the step and decide questions alone, retry a failure with different approaches up to three times before logging it red, commit and merge locally, and after the last step run the full check and write a report sorted by colour." loading="lazy"><figcaption>When you step away, the agent writes a task list from your plan and works through each step alone, skipping only what needs you and logging every real choice. A failing step gets three different tries. Outside git the agent records paths instead of commits, and the steps that hand work to helpers or hand the job over to a fresh session are left out of the picture.</figcaption></figure>

@@ -32,7 +32,13 @@
     .clip-stage video[poster*="/tidy-sessions/"]{transform:scale(var(--clip-scale,1.06))}
     .clip-stage video[poster*="/mission-brief/"]{transform:scale(var(--clip-scale,1.08))}
     html[data-theme="light"] .clip-stage{--clip-scale:1;border-radius:12px;background:#121110}
-    .clip-preview video{filter:blur(clamp(3px,.36vw,5px))}
+    .clip-preview video{filter:blur(clamp(3px,.36vw,5px)) brightness(.7) saturate(.6)}
+    /* Calmer preview (Jakob, 2026-12-12, mockup idea 8): the still is dimmed and the bar shows on hover or focus until the clip plays. */
+    .clip-player:hover .clip-preview video,.clip-player:focus-within .clip-preview video{filter:blur(clamp(3px,.36vw,5px))}
+    .clip-player:has(.clip-preview) .clip-bar{opacity:0;transition:opacity .25s ease}
+    .clip-player:hover .clip-bar,.clip-player:focus-within .clip-bar{opacity:1}
+    @media(hover:none){.clip-player:has(.clip-preview) .clip-bar{opacity:1}}
+    @media(prefers-reduced-motion:reduce){.clip-bar{transition:none}}
     .clip-start{position:absolute;inset:0;margin:auto;transform:translateY(6%);width:clamp(64px,10%,88px);aspect-ratio:1;height:auto;align-self:center;border-radius:50%;border:1px solid #efc47799;background:#171411dc;color:#efc477;box-shadow:0 4px 24px #0006;cursor:pointer;display:grid;place-items:center}
     .clip-start::before{content:"";width:31%;height:34%;margin-left:7%;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
     .clip-start:hover,.clip-start:focus-visible{border-color:currentColor;background:#29231d}
@@ -66,11 +72,17 @@
     .changelog { margin: 3rem 0 0; font-size: .875rem; color: var(--muted); max-width: none; }
     .changelog span + span::before { content: "·"; margin: 0 .6rem; }
     .changelog + .nextcase { margin-top: 1.25rem; }
-    .case { margin: -0.75rem 0 1.5rem; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-    .case p, .case ul { margin: 0; }
-    .case ul { list-style: none; padding: 0; margin-top: .35rem; }
-    .case li { margin: .3rem 0; }
-    .dl { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin: 1.5rem 0; }
+    /* "Featured in" sits in the byline as its last column, pushed right, its first case on the line of the name (Jakob, 2026-12-12, mockup ideas 2 + 13). */
+.byline .feat { margin-left:auto; text-align:right; }
+.byline .feat a { color:#b9b3ad; }
+.byline .feat a + a { margin-top:.3rem; }
+.byline .feat a:hover, .byline .feat a:focus-visible { color:#f0c873; }
+@media (max-width: 40rem) { .byline .feat { margin-left:0; text-align:left; } }
+/* Calmer head (Jakob, 2026-12-12, mockup ideas 5, 6, 12): the button is the one gold thing, the head ends in a thin line. */
+.dl { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin: 1.5rem 0 2.2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+.dl > a:not(.btn) { color: var(--muted); }
+.dl > a:not(.btn):hover, .dl > a:not(.btn):focus-visible { color: #f0c873; }
+.intro { color: var(--muted); }
     .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); text-decoration:none; }
     .btn:hover { border-color: var(--accent); }
     .more-skills { margin: 3.5rem 0 0; padding-top: 1.1rem; border-top: 1px solid var(--border); }
@@ -87,7 +99,11 @@
   .crumb a, .dl > a:not(.btn), .more a, footer a { display: inline-block; padding-block: .75rem; margin-block: -.75rem; }
   .more li { padding: .45rem 0; }
 }
-.shot{margin:1.4rem 0}
+.shot{margin:2.2rem 0}
+/* Diagrams sit dimmed and light up on hover or focus (Jakob, 2026-12-12, mockup idea 9). */
+.shot img{filter:brightness(.72) saturate(.7);transition:filter .25s ease}
+.shot img:hover,.shot img:focus-visible{filter:none}
+@media (prefers-reduced-motion: reduce){.shot img{transition:none}}
 .shot img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid rgba(255,255,255,.12)}
 .shot figcaption{margin-top:.5rem;font-size:.9em;opacity:.75}
 /* Lightbox: click or Enter on a figure image shows it large over a dark backdrop, Esc or a click closes it. */
@@ -585,11 +601,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
   <main class="page-card">
     <h1 id="top">/attic</h1>
     <p class="sum">Archives sessions that have a ✓ check mark in Claude Code Desktop</p>
-    <p class="byline"><span><b>Author</b><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a></span><span><b>Created</b><time datetime="2026-11-26">2026-11-26</time></span><span><b>Updated</b><time datetime="2026-12-07">2026-12-07</time></span></p>
-    <div class="case" id="featured"><p class="case-label">Featured in</p>
-    <ul>
-      <li><a href="/case-files/unmerged-mysteries/">Case #003: Unmerged Mysteries</a></li>
-    </ul></div>
+    <p class="byline"><span><b>Author</b><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a></span><span><b>Created</b><time datetime="2026-11-26">2026-11-26</time></span><span><b>Updated</b><time datetime="2026-12-07">2026-12-07</time></span><span class="feat" id="featured"><b>Featured in</b><a href="/case-files/unmerged-mysteries/">Case #003: Unmerged Mysteries</a></span></p>
     <p class="dl" id="download">
       <a class="btn" href="/agent-skills/attic/SKILL.md" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download SKILL.md</a>
       <a href="/agent-skills/attic/SKILL.md">Read SKILL.md</a>

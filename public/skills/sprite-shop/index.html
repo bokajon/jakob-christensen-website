@@ -32,7 +32,13 @@
     .clip-stage video[poster*="/tidy-sessions/"]{transform:scale(var(--clip-scale,1.06))}
     .clip-stage video[poster*="/mission-brief/"]{transform:scale(var(--clip-scale,1.08))}
     html[data-theme="light"] .clip-stage{--clip-scale:1;border-radius:12px;background:#121110}
-    .clip-preview video{filter:blur(clamp(3px,.36vw,5px))}
+    .clip-preview video{filter:blur(clamp(3px,.36vw,5px)) brightness(.7) saturate(.6)}
+    /* Calmer preview (Jakob, 2026-12-12, mockup idea 8): the still is dimmed and the bar shows on hover or focus until the clip plays. */
+    .clip-player:hover .clip-preview video,.clip-player:focus-within .clip-preview video{filter:blur(clamp(3px,.36vw,5px))}
+    .clip-player:has(.clip-preview) .clip-bar{opacity:0;transition:opacity .25s ease}
+    .clip-player:hover .clip-bar,.clip-player:focus-within .clip-bar{opacity:1}
+    @media(hover:none){.clip-player:has(.clip-preview) .clip-bar{opacity:1}}
+    @media(prefers-reduced-motion:reduce){.clip-bar{transition:none}}
     .clip-start{position:absolute;inset:0;margin:auto;transform:translateY(6%);width:clamp(64px,10%,88px);aspect-ratio:1;height:auto;align-self:center;border-radius:50%;border:1px solid #efc47799;background:#171411dc;color:#efc477;box-shadow:0 4px 24px #0006;cursor:pointer;display:grid;place-items:center}
     .clip-start::before{content:"";width:31%;height:34%;margin-left:7%;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
     .clip-start:hover,.clip-start:focus-visible{border-color:currentColor;background:#29231d}
@@ -66,11 +72,17 @@
     .changelog { margin: 3rem 0 0; font-size: .875rem; color: var(--muted); max-width: none; }
     .changelog span + span::before { content: "·"; margin: 0 .6rem; }
     .changelog + .nextcase { margin-top: 1.25rem; }
-    .case { margin: -0.75rem 0 1.5rem; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-    .case p, .case ul { margin: 0; }
-    .case ul { list-style: none; padding: 0; margin-top: .35rem; }
-    .case li { margin: .3rem 0; }
-    .dl { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin: 1.5rem 0; }
+    /* "Featured in" sits in the byline as its last column, pushed right, its first case on the line of the name (Jakob, 2026-12-12, mockup ideas 2 + 13). */
+.byline .feat { margin-left:auto; text-align:right; }
+.byline .feat a { color:#b9b3ad; }
+.byline .feat a + a { margin-top:.3rem; }
+.byline .feat a:hover, .byline .feat a:focus-visible { color:#f0c873; }
+@media (max-width: 40rem) { .byline .feat { margin-left:0; text-align:left; } }
+/* Calmer head (Jakob, 2026-12-12, mockup ideas 5, 6, 12): the button is the one gold thing, the head ends in a thin line. */
+.dl { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin: 1.5rem 0 2.2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+.dl > a:not(.btn) { color: var(--muted); }
+.dl > a:not(.btn):hover, .dl > a:not(.btn):focus-visible { color: #f0c873; }
+.intro { color: var(--muted); }
     .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); text-decoration:none; }
     .btn:hover { border-color: var(--accent); }
     .more-skills { margin: 3.5rem 0 0; padding-top: 1.1rem; border-top: 1px solid var(--border); }
@@ -87,7 +99,11 @@
   .crumb a, .dl > a:not(.btn), .more a, footer a { display: inline-block; padding-block: .75rem; margin-block: -.75rem; }
   .more li { padding: .45rem 0; }
 }
-.shot{margin:1.4rem 0}
+.shot{margin:2.2rem 0}
+/* Diagrams sit dimmed and light up on hover or focus (Jakob, 2026-12-12, mockup idea 9). */
+.shot img{filter:brightness(.72) saturate(.7);transition:filter .25s ease}
+.shot img:hover,.shot img:focus-visible{filter:none}
+@media (prefers-reduced-motion: reduce){.shot img{transition:none}}
 .shot img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid rgba(255,255,255,.12)}
 .shot figcaption{margin-top:.5rem;font-size:.9em;opacity:.75}
 /* Lightbox: click or Enter on a figure image shows it large over a dark backdrop, Esc or a click closes it. */
@@ -591,8 +607,8 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/sprite-shop/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/sprite-shop/skills/sprite-shop" target="_blank" rel="noopener">GitHub Source</a>
     </p>
-    <p>A 3D character with an animation looks out of place in a pixel-art game. Rendered small, the model turns into brown mush that shimmers from frame to frame. Redrawing every walk, hit and idle by hand takes days, which is why many small projects give up on animated 3D figures.</p>
-    <p><strong>This <span class="term" data-term="skill">skill</span> renders every clip of a 3D model in <span class="term" data-term="blender">Blender</span> as small <span class="term" data-term="sprite">sprites</span>, snaps all of them to one fixed palette with light steps and a 1 px outline, and moves the animation in steps instead of smoothly.</strong></p>
+    <p class="intro">A 3D character with an animation looks out of place in a pixel-art game. Rendered small, the model turns into brown mush that shimmers from frame to frame. Redrawing every walk, hit and idle by hand takes days, which is why many small projects give up on animated 3D figures.</p>
+    <p class="lead">This <span class="term" data-term="skill">skill</span> renders every clip of a 3D model in <span class="term" data-term="blender">Blender</span> as small <span class="term" data-term="sprite">sprites</span>, snaps all of them to one fixed palette with light steps and a 1 px outline, and moves the animation in steps instead of smoothly.</p>
     <p>It reads a GLB or FBX file with clips. That can be the output of <a href="/skills/chop-shop/">/chop-shop</a>, whose clips move parts without a skeleton, or a skinned figure. A Mixamo-rigged figure was tested as GLB and as an FBX exported by Blender, but a fresh Mixamo FBX download was not. A launcher finds Blender, lists the clips and renders them. Every pixel of a sprite is decided by a vote among 36 render samples, so the edges stay calm. The colors of the whole model are reduced to a handful of base colors, and each of them gets a shadow, a middle and a light step, taken from a second render of the white model under a fixed light. A pixel that stands alone in a different color takes the color around it.</p>
     <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/sprite-shop/demo-start.webp" aria-label="A walking robot becomes four pixel art poses with a shared palette and outline."><source src="/skills/sprite-shop/demo.webm" type="video/webm"><source src="/skills/sprite-shop/demo.mp4" type="video/mp4"></video></figure>
     <figure class="shot"><img src="/skills/sprite-shop/rudi-3d-vs-sprite.png" width="600" height="355" style="width:600px;max-width:100%;height:auto" alt="A bearded man in a brown jacket mid-step, once as a smooth 3D render and once as a small pixel figure in flat colours, in the same pose." loading="lazy"><figcaption>The walking man as a 3D model and as a sprite in the same pose. The sprite keeps the outline and the main colors, but the fine detail of the face and cloth is gone.</figcaption></figure>

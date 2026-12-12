@@ -107,13 +107,13 @@ const CASES = [
 { no: "009", title: "The Silence of the Agent", slug: "the-silence-of-the-agent", sum: "4 Rules + 1 Habit against stopping early", skills: ["am-i-done", "fresh", "strays"] },
 { no: "010", title: "The Correction Always Rings Twice", slug: "the-correction-always-rings-twice", sum: "7 Rules + 5 Habits to stop repeating corrections", skills: ["now-and-then", "fresh", "nothing-lost"] },
 ];
+// "Featured in" is the last column of the byline: same label style as Author/Created/Updated, the case titles in the
+// value font, the first title on the line of the name and dates, grey with the gold hover (Jakob, 2026-12-12, mockup idea 13).
 const assigned = (name) => {
   const hits = CASES.filter((c) => c.skills.includes(name));
   if (!hits.length) return "";
-  const items = hits
-    .map((c) => `<li><a href="/case-files/${c.slug}/">Case #${c.no}: ${esc(c.title)}</a></li>`)
-    .join("\n      ");
-  return `<div class="case" id="featured"><p class="case-label">Featured in</p>\n    <ul>\n      ${items}\n    </ul></div>`;
+  const items = hits.map((c) => `<a href="/case-files/${c.slug}/">Case #${c.no}: ${esc(c.title)}</a>`).join("");
+  return `<span class="feat" id="featured"><b>Featured in</b>${items}</span>`;
 };
 
 // Skills that follow each other show their order on each of their pages, the own step marked "This page".
@@ -139,8 +139,17 @@ function chainHtml(name) {
   }).join("\n        ");
   return `<section class="chain" aria-labelledby="chain-h">\n      <p class="chain-label" id="chain-h">${esc(c.label)}</p>\n      <ol class="chain-track">\n        ${li}\n      </ol>\n    </section>`;
 }
+// The lead (the paragraph that is all bold) loses the bold and stays white, the paragraph before it turns grey: emphasis by
+// brightness only (Jakob, 2026-12-12, mockup idea 6, "das wirkt alles sehr laut").
+function markLead(lines) {
+  const i = lines.findIndex((l) => /^<p><strong>[\s\S]*<\/strong><\/p>$/.test(l));
+  if (i < 0) return lines;
+  lines[i] = '<p class="lead">' + lines[i].slice("<p><strong>".length, -"</strong></p>".length) + "</p>";
+  if (i > 0 && lines[i - 1].startsWith("<p>")) lines[i - 1] = '<p class="intro">' + lines[i - 1].slice(3);
+  return lines;
+}
 function textWithChain(s) {
-  const lines = pageText(s), block = chainHtml(s.name);
+  const lines = markLead(pageText(s)), block = chainHtml(s.name);
   if (!block) return lines;
   const at = lines.findIndex((l) => l.startsWith('<figure class="shot"') && !l.includes("<video "));
   lines.splice(at < 0 ? lines.length : at, 0, block);
@@ -193,7 +202,7 @@ function skillCreated(name) {
   const first = git(["log", "--format=%cs", "--", `public/agent-skills/${name}`, `skill-drafts/${name}`]).split("\n").filter(Boolean).pop();
   return first || skillUpdated(name);
 }
-const bylineHtml = (name) => { const c = skillCreated(name), u = skillUpdated(name); return `<p class="byline"><span><b>Author</b>${MAIL}</span><span><b>Created</b><time datetime="${c}">${c}</time></span><span><b>Updated</b><time datetime="${u}">${u}</time></span></p>`; };
+const bylineHtml = (name) => { const c = skillCreated(name), u = skillUpdated(name); return `<p class="byline"><span><b>Author</b>${MAIL}</span><span><b>Created</b><time datetime="${c}">${c}</time></span><span><b>Updated</b><time datetime="${u}">${u}</time></span>${assigned(name)}</p>`; };
 // Fact sheet under the skill text (Jakob, 2026-12-11): rows come from tools/skill-facts/<name>.json, [[label, html], ...].
 // A row appears only when it is a checked fact about the skill files; a skill without a file gets no sheet.
 // Skills that are easy to mix up get a last Fact sheet row "Neighbour" with the difference (variant A3, Jakob 2026-12-12).
@@ -244,7 +253,13 @@ for (const s of skills) {
     .clip-stage video[poster*="/tidy-sessions/"]{transform:scale(var(--clip-scale,1.06))}
     .clip-stage video[poster*="/mission-brief/"]{transform:scale(var(--clip-scale,1.08))}
     html[data-theme="light"] .clip-stage{--clip-scale:1;border-radius:12px;background:#121110}
-    .clip-preview video{filter:blur(clamp(3px,.36vw,5px))}
+    .clip-preview video{filter:blur(clamp(3px,.36vw,5px)) brightness(.7) saturate(.6)}
+    /* Calmer preview (Jakob, 2026-12-12, mockup idea 8): the still is dimmed and the bar shows on hover or focus until the clip plays. */
+    .clip-player:hover .clip-preview video,.clip-player:focus-within .clip-preview video{filter:blur(clamp(3px,.36vw,5px))}
+    .clip-player:has(.clip-preview) .clip-bar{opacity:0;transition:opacity .25s ease}
+    .clip-player:hover .clip-bar,.clip-player:focus-within .clip-bar{opacity:1}
+    @media(hover:none){.clip-player:has(.clip-preview) .clip-bar{opacity:1}}
+    @media(prefers-reduced-motion:reduce){.clip-bar{transition:none}}
     .clip-start{position:absolute;inset:0;margin:auto;transform:translateY(6%);width:clamp(64px,10%,88px);aspect-ratio:1;height:auto;align-self:center;border-radius:50%;border:1px solid #efc47799;background:#171411dc;color:#efc477;box-shadow:0 4px 24px #0006;cursor:pointer;display:grid;place-items:center}
     .clip-start::before{content:"";width:31%;height:34%;margin-left:7%;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
     .clip-start:hover,.clip-start:focus-visible{border-color:currentColor;background:#29231d}
@@ -297,7 +312,7 @@ ${sitePagesCss}
   <main>
     <h1 id="top">/${esc(s.name)}${s.wip ? ' <span class="wip">(WIP)</span>' : ""}</h1>
     <p class="sum">${esc(s.sum)}</p>
-    ${bylineHtml(s.name)}${assigned(s.name) ? "\n    " + assigned(s.name) : ""}
+    ${bylineHtml(s.name)}
     <p class="dl" id="download">
       <a class="btn" href="/${dlPath}" download>${dlIcon} Download ${s.dl.endsWith(".zip") ? "ZIP" : "SKILL.md"}</a>
       <a href="/agent-skills/${s.name}/SKILL.md">Read SKILL.md</a>
