@@ -1,6 +1,6 @@
 // Navigation of the Case File pages and the Case Files introduction (Jakob, 2026-12-10): no topbar, a sidebar on the right with
 // logo, name, mail icon, the three site links and the case list, a thin reading progress line at the very top, and the page
-// scrolling in its own box so the scrollbar sits right of the text and left of the sidebar.
+// scrolling in its own box so the scrollbar sits at the right window edge, right of the sidebar.
 // Mockup it comes from: .scratch/case-topbar/topbar.js (variant 43) and .scratch/site-nav/. Used by tools/apply_site_nav.mjs.
 // Skill pages keep tools/site_nav.mjs only.
 
@@ -166,15 +166,15 @@ body > .view-toggle { display: none !important; }
 @media print { .cs-tip { display: none; } }
 .cs-body { overflow: hidden; }
 @keyframes group-in { from { opacity: 0; transform: translateY(-4px); } }
-/* wide: the page scrolls in its own box, so its scrollbar sits left of the sidebar */
+/* wide: the page scrolls in its own box that reaches the right window edge, so its scrollbar sits right of the sidebar (Jakob, 2026-12-13, reversing 2026-12-10) */
 @media not all and (max-width: 60rem) {
   html, body { height: 100%; overflow: hidden; }
-  /* the text column sits in the middle of the browser window (Jakob, 2026-12-11), the sidebar follows the text at a fixed gap, the scrollbar sits next to the sidebar. Where the window is too narrow to centre the text, it moves left just enough to keep clear of the scrollbar. */
+  /* the text column sits in the middle of the browser window (Jakob, 2026-12-11), the sidebar follows the text at a fixed gap, the scrollbar sits at the right window edge. Where the window is too narrow to centre the text, it moves left just enough to keep clear of the scrollbar. */
   /* --vw: the window width in page pixels. html has zoom 0.9, and 100vw inside it stays the unzoomed width, so without the division the page box ran 10% too wide and its scrollbar sat on top of the sidebar links (Jakob, 2026-12-11). */
-  :root { --vw: calc(100vw / 0.9); --gap: 1.5rem; --col: min(57rem, calc(var(--vw) - var(--sb-w) - var(--gap) - 4rem)); --lft: max(0px, calc(min(calc((var(--vw) - var(--col)) / 2), calc(var(--vw) - var(--sb-w) - var(--gap) - var(--col) - 2rem)) - 1rem)); --sbl: min(calc(var(--lft) + 1rem + var(--col) + 2 * var(--gap)), calc(var(--vw) - var(--sb-w))); } /* --sbl: the sidebar follows the text at a fixed gap instead of sticking to the window edge (Jakob, 2026-12-11) */
+  :root { --vw: calc(100vw / 0.9); --gap: 1.5rem; --col: min(57rem, calc(var(--vw) - var(--sb-w) - var(--gap) - 4rem)); --lft: max(0px, calc(min(calc((var(--vw) - var(--col)) / 2), calc(var(--vw) - var(--sb-w) - var(--gap) - var(--col) - 2rem)) - 1rem)); --sbl: min(calc(var(--lft) + 1rem + var(--col) + var(--gap)), calc(var(--vw) - var(--sb-w) - 0.75rem)); } /* one gap instead of two since the scrollbar left the space between text and sidebar (Jakob, 2026-12-13); 0.75rem keeps the scrollbar at the window edge free */ /* --sbl: the sidebar follows the text at a fixed gap instead of sticking to the window edge (Jakob, 2026-12-11) */
   .layout-nav { grid-template-columns: var(--lft) var(--col) minmax(0, 1fr); }
-  .tb-scroll { position: fixed; top: var(--tb-h); left: 0; bottom: 0; right: calc(var(--vw) - var(--sbl) + var(--gap) * 0.5); overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
-  .cs-side { position: fixed; top: var(--tb-h); left: var(--sbl); bottom: 0; width: var(--sb-w); box-sizing: border-box; overflow-y: auto; padding: 1.6rem 1rem 1.5rem 0.9rem; scrollbar-width: none; }
+  .tb-scroll { position: fixed; top: var(--tb-h); left: 0; bottom: 0; right: 0; overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
+  .cs-side { position: fixed; z-index: 2; top: var(--tb-h); left: var(--sbl); bottom: 0; width: var(--sb-w); box-sizing: border-box; overflow-y: auto; padding: 1.6rem 1rem 1.5rem 0.9rem; scrollbar-width: none; }
   .cs-side::-webkit-scrollbar { display: none; }
   .pg-prog { left: calc(var(--lft) + 1rem); right: calc(var(--vw) - var(--lft) - 1rem - var(--col)); } /* the reading line spans only the text column, not the empty margin left of it, the scrollbar or the sidebar (Jakob, 2026-12-11, twice) */
 }

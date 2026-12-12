@@ -387,15 +387,15 @@ body > .view-toggle { display: none !important; }
 @media print { .cs-tip { display: none; } }
 .cs-body { overflow: hidden; }
 @keyframes group-in { from { opacity: 0; transform: translateY(-4px); } }
-/* wide: the page scrolls in its own box, so its scrollbar sits left of the sidebar */
+/* wide: the page scrolls in its own box that reaches the right window edge, so its scrollbar sits right of the sidebar (Jakob, 2026-12-13, reversing 2026-12-10) */
 @media not all and (max-width: 60rem) {
   html, body { height: 100%; overflow: hidden; }
-  /* the text column sits in the middle of the browser window (Jakob, 2026-12-11), the sidebar follows the text at a fixed gap, the scrollbar sits next to the sidebar. Where the window is too narrow to centre the text, it moves left just enough to keep clear of the scrollbar. */
+  /* the text column sits in the middle of the browser window (Jakob, 2026-12-11), the sidebar follows the text at a fixed gap, the scrollbar sits at the right window edge. Where the window is too narrow to centre the text, it moves left just enough to keep clear of the scrollbar. */
   /* --vw: the window width in page pixels. html has zoom 0.9, and 100vw inside it stays the unzoomed width, so without the division the page box ran 10% too wide and its scrollbar sat on top of the sidebar links (Jakob, 2026-12-11). */
-  :root { --vw: calc(100vw / 0.9); --gap: 1.5rem; --col: min(57rem, calc(var(--vw) - var(--sb-w) - var(--gap) - 4rem)); --lft: max(0px, calc(min(calc((var(--vw) - var(--col)) / 2), calc(var(--vw) - var(--sb-w) - var(--gap) - var(--col) - 2rem)) - 1rem)); --sbl: min(calc(var(--lft) + 1rem + var(--col) + 2 * var(--gap)), calc(var(--vw) - var(--sb-w))); } /* --sbl: the sidebar follows the text at a fixed gap instead of sticking to the window edge (Jakob, 2026-12-11) */
+  :root { --vw: calc(100vw / 0.9); --gap: 1.5rem; --col: min(57rem, calc(var(--vw) - var(--sb-w) - var(--gap) - 4rem)); --lft: max(0px, calc(min(calc((var(--vw) - var(--col)) / 2), calc(var(--vw) - var(--sb-w) - var(--gap) - var(--col) - 2rem)) - 1rem)); --sbl: min(calc(var(--lft) + 1rem + var(--col) + var(--gap)), calc(var(--vw) - var(--sb-w) - 0.75rem)); } /* one gap instead of two since the scrollbar left the space between text and sidebar (Jakob, 2026-12-13); 0.75rem keeps the scrollbar at the window edge free */ /* --sbl: the sidebar follows the text at a fixed gap instead of sticking to the window edge (Jakob, 2026-12-11) */
   .layout-nav { grid-template-columns: var(--lft) var(--col) minmax(0, 1fr); }
-  .tb-scroll { position: fixed; top: var(--tb-h); left: 0; bottom: 0; right: calc(var(--vw) - var(--sbl) + var(--gap) * 0.5); overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
-  .cs-side { position: fixed; top: var(--tb-h); left: var(--sbl); bottom: 0; width: var(--sb-w); box-sizing: border-box; overflow-y: auto; padding: 1.6rem 1rem 1.5rem 0.9rem; scrollbar-width: none; }
+  .tb-scroll { position: fixed; top: var(--tb-h); left: 0; bottom: 0; right: 0; overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
+  .cs-side { position: fixed; z-index: 2; top: var(--tb-h); left: var(--sbl); bottom: 0; width: var(--sb-w); box-sizing: border-box; overflow-y: auto; padding: 1.6rem 1rem 1.5rem 0.9rem; scrollbar-width: none; }
   .cs-side::-webkit-scrollbar { display: none; }
   .pg-prog { left: calc(var(--lft) + 1rem); right: calc(var(--vw) - var(--lft) - 1rem - var(--col)); } /* the reading line spans only the text column, not the empty margin left of it, the scrollbar or the sidebar (Jakob, 2026-12-11, twice) */
 }
@@ -661,11 +661,11 @@ body > .view-toggle { display: none !important; }
     <h2>5 skills for almost everyone</h2>
     <p class="h2sub">If none of the problems above fits, these five help in most setups.</p>
     <ul class="all sh-five">
-        <li><a href="/skills/fresh/">/fresh</a><span class="cs">This skill moves your work to a fresh agent session at a natural break, such as after a long conversation, a long pause, a change of topic or a finished task.</span></li>
-        <li><a href="/skills/lie-detector/">/lie-detector</a><span class="cs">This skill has the agent measure every claim about speed, size, share, ranking or unused code in your software, and mark what it could not measure as &quot;not checked&quot;.</span></li>
-        <li><a href="/skills/am-i-done/">/am-i-done</a><span class="cs">This skill goes through everything the chat set in motion and lists what is still open: requests you made that were never done, sessions that still run or wait for you, and work that is not yet committed, merged into the main branch or deployed.</span></li>
-        <li><a href="/skills/now-and-then/">/now-and-then</a><span class="cs">This skill writes down what you decide about a project in a dated log (DECISIONS.md) and keeps the current state and the open points in a short second file (STATE.md).</span></li>
-        <li><a href="/skills/cheap-agents/">/cheap-agents</a><span class="cs">This skill makes the agent decide first whether a helper is worth it at all, and then pick the cheapest model that still does the job well.</span></li>
+        <li><a href="/skills/fresh/">/fresh</a><span class="cs">This skill moves your work to a fresh agent session at a natural break, such as a long pause or a finished task.</span></li>
+        <li><a href="/skills/lie-detector/">/lie-detector</a><span class="cs">This skill has the agent measure every claim about speed, size or unused code, and mark the rest &quot;not checked&quot;.</span></li>
+        <li><a href="/skills/am-i-done/">/am-i-done</a><span class="cs">This skill lists what the chat left open: undone requests, waiting sessions and work not yet committed or deployed.</span></li>
+        <li><a href="/skills/now-and-then/">/now-and-then</a><span class="cs">This skill logs your project decisions with dates (DECISIONS.md) and keeps the current state in STATE.md.</span></li>
+        <li><a href="/skills/cheap-agents/">/cheap-agents</a><span class="cs">This skill makes the agent decide whether a helper is worth it, then pick the cheapest model that does the job.</span></li>
     </ul>
     <h2>The cases</h2>
     <ul class="all">
