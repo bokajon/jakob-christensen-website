@@ -320,6 +320,29 @@
     .group-divider:has(+ .kits) span { color: var(--bundles-hue); }
     .group-divider:has(+ .group-cases) span { color: var(--cases-hue, #7b8ec6); }
     .group-divider.pd span { color: var(--projects-hue); }
+    /* Projects in their own card below the Agent Skills card (mockup 52, Jakob 2026-12-12): one row per project with an icon, the name, a short line and an arrow,
+       or "Coming soon". The full text (p.desc) and the address (.link) stay in the markup for the Projects page and the side lists, the homepage hides them. */
+    .proj-card { --accent: var(--projects-hue); margin-top: 2.6rem; }
+    .card.card-main.proj-card > h2 { color: var(--projects-hue); }
+    .proj-card .proj-intro { margin: 0 0 0.5rem; }
+    .proj-card .pgrid { display: block; }
+    .proj-card .pgrid .card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "ic name end" "ic sum end"; align-items: center; column-gap: 1rem; row-gap: 0.15rem; height: auto; padding: 0.85rem 0.2rem; background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; box-shadow: none; transform: none; }
+    .proj-card .pgrid li:first-child .card { border-top-color: transparent; }
+    .proj-card .pgrid .card-head { display: contents; }
+    .card.card-main.proj-card .pgrid .card h2 { grid-area: name; display: block; margin: 0; font-family: inherit; font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--fg); text-wrap: wrap; transition: color 0.15s; }
+    .card.card-main.proj-card .pgrid .card h2::after { content: none; }
+    .proj-card .pgrid .card .link, .proj-card .pgrid .card .desc { display: none; }
+    .proj-card .proj-ic { grid-area: ic; width: 28.75px; height: 28.75px; color: var(--projects-hue); stroke-width: 1.13; }
+    .proj-card .proj-sum { grid-area: sum; font-size: 0.875rem; color: var(--muted); }
+    .proj-card .proj-arrow, .proj-card .pgrid .card .coming { grid-area: end; margin: 0; padding: 0; border: 0; background: none; transform: none; }
+    .proj-card .proj-arrow { color: var(--muted); transition: color 0.15s, transform 0.15s; }
+    .proj-card .pgrid .card .coming { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+    .proj-card .pgrid a.card:hover, .proj-card .pgrid a.card:focus-visible { background: none; border-color: var(--border); box-shadow: none; transform: none; }
+    .proj-card .pgrid li:first-child a.card:hover { border-top-color: transparent; }
+    .card.card-main.proj-card .pgrid a.card:hover h2, .card.card-main.proj-card .pgrid a.card:focus-visible h2 { color: var(--projects-hue); }
+    .proj-card .pgrid a.card:hover .proj-arrow, .proj-card .pgrid a.card:focus-visible .proj-arrow { color: var(--projects-hue); transform: translate(1px, -1px); }
+    .card.card-main.proj-card .pgrid .card.is-soon h2 { color: var(--muted); font-weight: 500; }
+    @media (prefers-reduced-motion: reduce) { .proj-card .proj-arrow, .card.card-main.proj-card .pgrid .card h2 { transition: none; } }
     .group-cases .skills h4 { white-space: normal; }
     @media (min-width: 40rem) {
       .group-cases .skill-head { grid-template-columns: minmax(0, 1fr); row-gap: 0.15rem; /* description sits on its own line under the title (Jakob, 2026-12-01) */ }
@@ -716,9 +739,6 @@
   /* The Cases stamp frame wobbles a little too, still 2px (Jakob, 2026-12-09: "auch im border leichtes zittern, subtil"). */
   :root[data-view="classic"] .group-cases .group-count { position: relative; border-color: transparent; }
   :root[data-view="classic"] .group-cases .group-count::before { content: ""; position: absolute; inset: -2px; background-color: var(--stamp); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M2.2 1.7 C 30 0.9, 66 2.3, 97.8 1.3 C 98.9 10, 98.2 20, 98.7 28.3 C 70 29.2, 34 28.1, 1.5 28.8 C 0.9 20, 1.8 10, 2.2 1.7 Z' stroke='%23000' stroke-width='2' stroke-linejoin='round' fill='none' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M2.2 1.7 C 30 0.9, 66 2.3, 97.8 1.3 C 98.9 10, 98.2 20, 98.7 28.3 C 70 29.2, 34 28.1, 1.5 28.8 C 0.9 20, 1.8 10, 2.2 1.7 Z' stroke='%23000' stroke-width='2' stroke-linejoin='round' fill='none' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; pointer-events: none; }
-  /* "Coming soon" labels sit a little crooked, a different angle on each project card (Jakob, 2026-12-10, idea 4: rotation only, colour and size unchanged). */
-  #p-little-lights-an-alpine-retreat .coming { transform: rotate(var(--tilt, -2.2deg)); }
-  #p-tinkerlodge .coming { transform: rotate(var(--tilt, 1.6deg)); }
   /* Hand-cut corners (Jakob, 2026-12-10, idea 1 "Ungleiche Ecken"): every corner of a card has a slightly different radius. --rr comes from the script at the end of the body, the values here are the fallback without script. */
   :root[data-view="classic"] .card { --r: var(--rr, 1.17rem 0.75rem 1.08rem 0.67rem / 0.75rem 1.17rem 0.67rem 1.08rem); }
   :root[data-view="classic"] .pgrid .card { --r: var(--rr, 1.1rem 0.7rem 1.2rem 0.6rem / 0.7rem 1.1rem 0.6rem 1.2rem); }
@@ -1303,63 +1323,82 @@
           </ul>
           </details></template><script>if(window.__classic){var t=document.currentScript.previousElementSibling;t.replaceWith(t.content)}</script><!--cb:piece2:end-->
         </div>
-<!--cb:proj:start--><template id="cb-proj">        <div class="group-divider pd" role="presentation" id="projects"><span>Projects</span></div>
+<!--cb:proj:start--><template id="cb-proj">        <section class="card card-main proj-card" id="projects" aria-labelledby="h-projects">
+          <h2 id="h-projects">Projects</h2>
+          <p class="desc proj-intro">Other things I build: tools for teaching, for feedback and for play.</p>
         <ul class="projects pgrid">
       <li>
         <div class="card is-soon" id="p-little-lights-an-alpine-retreat" aria-disabled="true">
+          <svg class="proj-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5h6M10 3.5v2.5M14 3.5v2.5"/><rect x="7" y="6" width="10" height="12" rx="2"/><path d="M12 9.5c1.3 1.4 1.3 3 0 4.5-1.3-1.5-1.3-3.1 0-4.5z"/><path d="M9 20.5h6"/></svg>
           <div class="card-head">
             <h2>Little Lights: An Alpine Retreat</h2>
             <span class="coming">Coming soon</span>
           </div>
           <p class="desc">Lost lanterns against the mountain dark.</p>
+          <span class="proj-sum">Lost lanterns against the mountain dark</span>
         </div>
       </li>
       <li>
         <div class="card is-soon" id="p-tinkerlodge" aria-disabled="true">
+          <svg class="proj-ic proj-ic-fill" viewBox="660 92 628 628" fill="currentColor" aria-hidden="true"><path d="M670 538 L982 263 Q993 255 1004 263 L1278 538 L1210 538 L993 325 L746 538 Z"/><rect x="930" y="421" width="48" height="47"/><rect x="998" y="421" width="49" height="47"/><rect x="930" y="487" width="48" height="50"/><rect x="998" y="487" width="49" height="50"/></svg>
           <div class="card-head">
             <h2>TinkerLodge</h2>
             <span class="coming">Coming soon</span>
           </div>
           <p class="desc">Where the tinkering happens.</p>
+          <span class="proj-sum">Where the tinkering happens</span>
         </div>
       </li>
       <li>
         <a class="card" id="p-niagara-workshop" href="niagara-workshop/" target="_blank" rel="noopener">
+          <svg class="proj-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>
           <div class="card-head">
             <h2>Niagara Workshop</h2>
             <span class="link">jakobchristensen.com/niagara-workshop</span>
           </div>
           <p class="desc">Learn Unreal Engine's Niagara hands-on, one module at a time, right in your browser. Made for Realtime Art &amp; Visual Effects students at the Salzburg University of Applied Sciences (FH Salzburg).</p>
+          <span class="proj-sum">An online course on Niagara, the effects system of Unreal Engine</span>
+          <span class="proj-arrow" aria-hidden="true">↗</span>
         </a>
       </li>
       <li>
         <a class="card" id="p-choir-critique-orchestrator" href="https://choirtool.com" target="_blank" rel="noopener">
+          <svg class="proj-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h9a2 2 0 0 1 2 2V11a2 2 0 0 1-2 2H8.5L5.5 16v-3H4a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2z"/><path d="M18 8.5h2a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2h-1.5v3l-3-3H13a2 2 0 0 1-2-2v-.5"/></svg>
           <div class="card-head">
             <h2>Choir&nbsp;&nbsp;·&nbsp;&nbsp;Critique Orchestrator</h2>
             <span class="link">choirtool.com</span>
           </div>
           <p class="desc">Feedback on a concept from many sides, through an AI like Claude or ChatGPT. Choir writes the prompts, and a persona plays each side.</p>
+          <span class="proj-sum">Feedback on a concept from many sides, through an AI</span>
+          <span class="proj-arrow" aria-hidden="true">↗</span>
         </a>
       </li>
       <li>
         <a class="card" id="p-students-on-the-loose" href="students-on-the-loose/" target="_blank" rel="noopener">
+          <svg class="proj-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="3" width="4" height="4"/><path d="M12 7v7M8 10h8M12 14l-3 6.5M12 14l3 6.5"/></svg>
           <div class="card-head">
             <h2>Students on the Loose</h2>
             <span class="link">jakobchristensen.com/students-on-the-loose</span>
           </div>
           <p class="desc">Small pixel students walk across the page and react to the objects you place on it. You make those objects with two built-in programs: <b>Inca</b> for 3D and <b>Pict</b> for 2D drawing.</p>
+          <span class="proj-sum">Pixel students react to the objects you place on the page</span>
+          <span class="proj-arrow" aria-hidden="true">↗</span>
         </a>
       </li>
       <li>
         <a class="card" id="p-student-handbook" href="https://studentbenefits.page" target="_blank" rel="noopener">
+          <svg class="proj-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 20.5v-15M9 7.5h6"/></svg>
           <div class="card-head">
             <h2>Student Handbook</h2>
             <span class="link">studentbenefits.page</span>
           </div>
           <p class="desc">A guide for animation students at the Salzburg University of Applied Sciences (FH Salzburg) in Austria: equipment, software, student events, film festivals, jobs and discounts.</p>
+          <span class="proj-sum">A guide for animation students at FH Salzburg</span>
+          <span class="proj-arrow" aria-hidden="true">↗</span>
         </a>
       </li>
-        </ul></template><script>if(window.__classic){var t=document.currentScript.previousElementSibling;t.replaceWith(t.content)}</script><!--cb:proj:end-->
+        </ul>
+        </section></template><script>if(window.__classic){var t=document.currentScript.previousElementSibling;t.replaceWith(t.content)}</script><!--cb:proj:end-->
       </div><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">
         <section class="side-sec" aria-labelledby="sh-kits">

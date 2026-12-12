@@ -136,11 +136,14 @@ export function readPieces(homeSrc) {
   const kits = piece.slice(piece.indexOf('<div class="kits')).trimEnd();
   let cases = piece2.slice(piece2.indexOf('<ul class="skills">'), piece2.lastIndexOf("</ul>") + 5);
   cases = cases.replace(/<h4>(Case #\d+):\s*/g, '<h4><span class="case-no">$1</span> ');
-  let p0 = s.indexOf('<div class="group-divider pd"');
+  // The Projects card (since 2026-12-12 its own card below the Agent Skills card, before that a divider plus tiles): projRaw is the whole card, projects only its list.
+  let p0 = s.indexOf('<section class="card card-main proj-card"');
   p0 = s.lastIndexOf("\n", p0) + 1;
   const pu = s.indexOf('<ul class="projects pgrid">', p0);
-  const p1 = s.indexOf("        </ul>", pu) + "        </ul>".length;
-  let projects = s.slice(pu, p1);
+  const pe = s.indexOf("        </ul>", pu) + "        </ul>".length;
+  const p1 = s.indexOf("</section>", pe) + "</section>".length;
+  // Icon, short line and arrow belong to the homepage rows only: the side lists keep name, address and the full text as before.
+  let projects = s.slice(pu, pe).replace(/\s*<svg class="proj-ic[\s\S]*?<\/svg>/g, "").replace(/\s*<span class="proj-(?:sum|arrow)"[^>]*>[\s\S]*?<\/span>/g, "");
   projects = projects.replace(/<li>[\s\S]*?<\/li>/g, (b) => {
     const d = b.match(/<p class="desc">([\s\S]*?)<\/p>/);
     if (!d) return b;
@@ -228,10 +231,10 @@ export function decorateHome(html) {
   const rawPiece2 = s.slice(pieces.j0, pieces.j1);
   s = s.slice(0, pieces.j0) + "@@PIECE2@@" + s.slice(pieces.j1);
   s = s.slice(0, pieces.i0) + "@@PIECE@@" + s.slice(pieces.i1);
-  let p0 = s.indexOf('<div class="group-divider pd"');
+  let p0 = s.indexOf('<section class="card card-main proj-card"');
   p0 = s.lastIndexOf("\n", p0) + 1;
   const pu = s.indexOf('<ul class="projects pgrid">', p0);
-  const p1 = s.indexOf("        </ul>", pu) + "        </ul>".length;
+  const p1 = s.indexOf("</section>", pu) + "</section>".length;
   const rawProj = s.slice(p0, p1);
   s = s.slice(0, p0) + "@@PROJ@@" + s.slice(p1);
   const k = s.indexOf("\n    <footer>");
