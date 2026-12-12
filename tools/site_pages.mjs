@@ -86,33 +86,74 @@ function legendBar(data) {
   if (golds) rows.push(`<span>${golds}Jakob's favorites</span>`);
   return rows.length ? `<p class="fav-legend">${rows.join("")}</p>` : "";
 }
-// Every crew and toolkit section folds shut on a click on its heading and starts open (Jakob, 2026-12-11).
-const foldHead = (id, inner) => `<h3><button class="id-fold" type="button" aria-expanded="true" aria-controls="${id}-body">${inner}<span class="id-chev" aria-hidden="true">&#9662;</span></button></h3>`;
-// "Which skill when?" at the top of /skills/: questions as people type them, each leading to one skill (variant B3, Jakob 2026-12-12).
-// Why: neighbouring skills overlap, and new readers could not tell which one answers their problem.
+// The Skills page: three sections that fold shut and start closed, only one open at a time. Inside each, a box with groups on the left and the rows of the chosen group on the right (mockup v8, Jakob 2026-12-12).
+// Why: the page was one very long list, "Which skill when?" and the toolkits sat far apart, and with all closed the page is a calm index.
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+// "Which skill when?": situations, each with questions as people type them, each leading to one skill. Jakob 2026-12-12.
 const WHICH = [
-  ["Can I close this chat?", "am-i-done"],
-  ["Did I forget to push something?", "strays"],
-  ["This chat is getting slow.", "fresh"],
-  ["Why does every chat forget our decisions?", "now-and-then"],
-  ["What are my sessions waiting for?", "cold-case"],
-  ["Where did I leave off after the break?", "morning-paper"],
-  ["My session list is full of finished chats.", "tidy-sessions"],
+  ["While you work", [
+    ["I'm away for a while. Finish the plan without me.", "touch-grass"],
+    ["The agent gives up because the direct way is blocked.", "workaround"],
+    ["I have many small tasks and want them built in one go.", "mission-brief"],
+    ["Two sessions in one repo overwrite each other's work.", "lanes"],
+    ["Should a helper agent do this, and on which model?", "cheap-agents"]]],
+  ["Before you trust a result", [
+    ["I want a second answer from a chat that never saw the first.", "reroll"],
+    ["The agent says 'faster' or 'unused'. Did it measure that?", "lie-detector"],
+    ["Does this web page really fit, or does it only look fine?", "measure-ui"],
+    ["I'm about to rewrite many files and nothing may get lost.", "nothing-lost"],
+    ["Is my changed prompt really better, or do I only think so?", "blindfold"],
+    ["Does this generated image, sound or model match my brief?", "media-review"],
+    ["Are my name, paths or keys still in this folder I want to share?", "fingerprints"]]],
+  ["Before you close a chat", [
+    ["This chat is getting long. Time for a fresh one?", "fresh"],
+    ["Is the whole task done, so I can close this chat?", "am-i-done"],
+    ["Did I forget to push a commit?", "strays"]]],
+  ["Across sessions", [
+    ["I'm back from a break. Where does my work stand?", "morning-paper"],
+    ["Which of my sessions wait for an answer from me?", "cold-case"],
+    ["Every new chat forgets what we decided.", "now-and-then"],
+    ["I once typed an idea into some chat. Where is it?", "lost-and-found"]]],
+  ["Tidying up", [
+    ["Mark my finished sessions with a ✓.", "stamped"],
+    ["Archive every session that has a ✓.", "attic"],
+    ["My session list is full of finished chats. Clear them out.", "tidy-sessions"],
+    ["Push, archive and remove old branches in one go.", "cleanup-crew"]]],
+  ["3D and game art", [
+    ["I need a batch of finished game props.", "kiln"],
+    ["My 3D model is one solid piece, but its parts should move.", "chop-shop"],
+    ["I want pixel sprites from a moving 3D model.", "sprite-shop"]]],
 ];
-function whichSkill() {
-  const li = WHICH.map(([q, n]) => `<li><span class="ws-q">"${esc(q)}"</span><span class="ws-go"><span class="ws-arrow" aria-hidden="true">→</span><a href="/skills/${n}/">/${n}</a></span></li>`).join("");
-  return `<section class="which-skill" aria-labelledby="ws-h"><h2 id="ws-h">Which skill when?</h2><ul class="ws-list">${li}</ul></section>`;
+// one split box: tabs on the left (icon or number, name, count), the panel of the chosen tab on the right
+function splitBox(label, tabs) {
+  const nav = tabs.map((t, i) => `<button type="button" class="as-tab" role="tab" id="t-${t.id}" aria-controls="${t.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${t.lead || ""}<span class="as-nm">${esc(t.name)}</span><span class="as-n">${t.n}</span></button>`).join("");
+  const panels = tabs.map((t, i) => `<section class="as-panel" role="tabpanel" id="${t.id}" aria-labelledby="t-${t.id}"${i ? " hidden" : ""}>${t.body}</section>`).join("");
+  return `<div class="as-box as-split"><div class="as-nav" role="tablist" aria-orientation="vertical" aria-label="${esc(label)}">${nav}</div><div class="as-detail">${panels}</div></div>`;
 }
+const secHead = (id, title, sub, cls = "") => `<header class="id-sec${cls}" id="${id}"><h2><button type="button" class="sec-fold" aria-expanded="false" aria-controls="${id}-body"><span class="sec-t">${title}</span><span class="sec-chev" aria-hidden="true">&#9662;</span></button></h2><p>${sub}</p></header>`;
+const secBody = (id, inner) => `<div class="sec-body" id="${id}-body" hidden>${inner}</div>`;
 export function skillsMain(data) {
-  const crews = data.crews.map((c, i) => `<section ${c.icon ? 'class="id-has-ic"' : `data-n="${i + 1}"`} id="${c.id}">${c.icon ? `<span class="id-ic">${c.icon}</span>` : ""}${foldHead(c.id, `${esc(c.name)} <span class="muted">${c.skills.length} skills</span>`)}<div class="id-body" id="${c.id}-body">${c.skills.map((s) => skillRow(s, data.marks)).join("")}${c.zip ? `<p class="id-zip"><a class="pj-go" href="${abs(c.zip)}" download>Hire all ${esc(c.name)} · ZIP</a></p>` : ""}</div></section>`).join("");
-  const kits = data.kits.map((k, i) => `<section data-n="${k.id === "3d" ? "3D" : i + 1}" id="kit-${k.id}">${foldHead("kit-" + k.id, esc(k.name))}<div class="id-body" id="kit-${k.id}-body"><p>${esc(k.when)}</p><p class="id-members">${k.members.map((m) => `<a href="/skills/${m}/">/${m}</a>`).join(" · ")}</p>${k.zip ? `<a class="pj-go" href="${abs(k.zip)}" download>Toolkit ZIP · ${k.zipCount || k.members.length}</a>` : ""}</div></section>`).join("");
+  const total = WHICH.reduce((n, [, r]) => n + r.length, 0);
+  const which = splitBox("Situations", WHICH.map(([name, rows]) => ({
+    id: "ws-" + slug(name), name, n: rows.length,
+    body: `<div class="as-rows">${rows.map(([q, n]) => `<div class="as-row as-qrow"><b><a href="/skills/${n}/">${esc(q)}</a></b><span>/${n}</span></div>`).join("")}</div>`,
+  })));
+  const sums = {};
+  for (const c of data.crews) for (const s of c.skills) sums[s.name] = s.sum;
+  const crews = splitBox("Skill groups", data.crews.map((c) => ({
+    id: c.id, name: c.name, n: c.skills.length, lead: c.icon ? `<span class="as-ic" aria-hidden="true">${c.icon}</span>` : "",
+    body: `<div class="as-rows">${c.skills.map((s) => skillRow(s, data.marks).replace('class="id-sk"', 'class="as-row"')).join("")}</div>${c.zip ? `<p class="id-zip"><a class="pj-go" href="${abs(c.zip)}" download>Hire all ${esc(c.name)} · ZIP</a></p>` : ""}`,
+  })));
+  const kits = splitBox("Toolkits", data.kits.map((k, i) => ({
+    id: "kit-" + k.id, name: k.name, n: k.members.length, lead: `<span class="as-num">${k.id === "3d" ? "3D" : i + 1}</span>`,
+    body: `<p class="as-lead">${esc(k.when)}</p><div class="as-rows">${k.members.map((m) => `<div class="as-row"><b><a href="/skills/${m}/">/${m}</a></b><span>${esc(sums[m] || "")}</span></div>`).join("")}</div>${k.zip ? `<p class="id-zip"><a class="pj-go" href="${abs(k.zip)}" download>Toolkit ZIP · ${k.zipCount || k.members.length}</a></p>` : ""}`,
+  })));
   return `<header class="sn-head"><h1>Skills</h1><p>Tools for coding agents, each one grown out of my own workflow. Take what fits and adjust it to your liking.</p></header>
-    ${whichSkill()}
-    <header class="id-sec id-sec-all" id="all-skills"><h2>All skills</h2><p>Grouped by the kind of job they do.</p></header>
-    ${legendBar(data)}<div class="id-tl">${crews}</div>
-    <header class="id-sec" id="toolkits"><h2>Toolkits</h2><p>One set for each stage of work.</p></header>
-    <div class="id-tl">${kits}</div>`;
+    ${secHead("which-skill", "Which skill when?", `${total} everyday problems, each with the skill that solves it.`)}${secBody("which-skill", which)}
+    ${secHead("all-skills", "All skills", "Grouped by the kind of job they do.", " id-sec-all")}${secBody("all-skills", legendBar(data) + crews)}
+    ${secHead("toolkits", "Toolkits", "One set for each stage of work.")}${secBody("toolkits", kits)}`;
 }
+
 export function projectsMain(data) {
   const rows = data.projects.map((p) => {
     const name = p.href ? `<a href="${abs(p.href)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name);
@@ -166,8 +207,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
 .id-sk b .fav-dot, .id-sk b .fav-square { margin: 0 calc(0.45rem + 0.16875rem) 0 0.16875rem; }
 .fav-legend { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.6rem; row-gap: 0.3rem; margin: -1.2rem 0 1.6rem; padding: 0.55rem 0.9rem; border: 1px solid var(--border); border-radius: 0.6rem; background: color-mix(in srgb, var(--surface) 60%, transparent); font-size: 0.77rem; line-height: 1.4; color: color-mix(in srgb, var(--muted) 75%, transparent); }
 /* Quiet header between Which skill when? and the legend, with more room above it (Jakob 2026-12-12) */
-.which-skill + .id-sec-all { margin-top: 3.6rem; }
-.id-sec-all + .fav-legend { margin-top: 0; }
+
 .fav-legend > span { display: flex; align-items: center; }
 .fav-legend .fav { margin: 0 0.35rem 0 0; flex: none; top: 0; }
 .fav-legend .fav-dot, .fav-legend .fav-square { margin: 0 0.35rem 0 0.16875rem; }
@@ -191,43 +231,36 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
 
 // Skills page: a click on a crew or toolkit heading folds that section (height 250 ms ease), all start open.
 // A jump from the sidebar to a folded section opens it first.
-export const sitePagesJs = `<script>
+export const sitePagesJs = `
+<script>
 (function () {
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-  function glide(el, change) {
-    var from = el.offsetHeight;
-    if (el._glide) el._glide.cancel();
-    change();
-    var to = el.offsetHeight;
-    if (calm.matches || from === to) return;
-    el.style.clipPath = "inset(0 -4rem)"; // clips top and bottom only: the crew icon hangs left of the section and must not vanish while it glides
-    var a = el._glide = el.animate({ height: [from + "px", to + "px"] }, { duration: 250, easing: "ease" });
-    a.onfinish = a.oncancel = function () { if (el._glide !== a) return; el._glide = null; el.style.clipPath = ""; };
+  function glide(el, change) { var from = el.offsetHeight; if (el._glide) el._glide.cancel(); change(); var to = el.offsetHeight; if (calm.matches || from === to) return; el.style.overflow = "hidden"; var a = el._glide = el.animate({ height: [from + "px", to + "px"] }, { duration: 250, easing: "ease" }); a.onfinish = a.oncancel = function () { if (el._glide !== a) return; el._glide = null; el.style.overflow = ""; }; }
+  function pick(t) { if (!t || t.getAttribute("aria-selected") === "true") return; var box = t.closest(".as-box"), ts = box.querySelectorAll(".as-tab");
+    glide(box, function () { ts.forEach(function (o) { o.setAttribute("aria-selected", "false"); o.tabIndex = -1; }); box.querySelectorAll(".as-panel").forEach(function (p) { p.hidden = true; p.classList.remove("as-in"); }); t.setAttribute("aria-selected", "true"); t.tabIndex = 0; var p = document.getElementById(t.getAttribute("aria-controls")); p.hidden = false; p.classList.add("as-in"); }); }
+  document.querySelectorAll(".as-tab").forEach(function (t) { t.addEventListener("click", function () { pick(t); }); });
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) pick(document.getElementById("t-" + a.getAttribute("href").slice(1))); }, true);
+  if (location.hash.length > 1) pick(document.getElementById("t-" + location.hash.slice(1)));
+})();
+</script>
+<script>
+(function () {
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var folds = document.querySelectorAll(".sec-fold");
+  function slide(el, open) {
+    if (el._g) { el._g.cancel(); el._g = null; }
+    if (calm.matches) { el.hidden = !open; return; }
+    el.hidden = false; var h = el.scrollHeight; el.style.overflow = "hidden";
+    var a = el._g = el.animate({ height: open ? ["0px", h + "px"] : [h + "px", "0px"] }, { duration: 250, easing: "ease" });
+    a.onfinish = function () { if (el._g !== a) return; el._g = null; el.style.overflow = ""; if (!open) el.hidden = true; };
   }
   function set(btn, open) {
-    var body = document.getElementById(btn.getAttribute("aria-controls"));
-    if (!body || (btn.getAttribute("aria-expanded") === "true") === open) return;
-    glide(body.parentNode, function () {
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-      body.hidden = !open;
-      body.classList.toggle("is-in", open);
-    });
+    folds.forEach(function (o) { var b = document.getElementById(o.getAttribute("aria-controls")); var want = open && o === btn; if ((o.getAttribute("aria-expanded") === "true") === want) return; o.setAttribute("aria-expanded", want ? "true" : "false"); b.classList.toggle("as-in", want); slide(b, want); });
   }
-  document.querySelectorAll(".id-fold").forEach(function (btn) {
-    btn.addEventListener("click", function () { set(btn, btn.getAttribute("aria-expanded") !== "true"); });
-  });
-  function openTarget() {
-    var sec = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
-    var btn = sec && sec.querySelector && sec.querySelector(":scope > h3 > .id-fold");
-    if (btn) set(btn, true);
-  }
-  window.addEventListener("hashchange", openTarget);
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="#"]');
-    if (!a) return;
-    var sec = document.getElementById(a.getAttribute("href").slice(1));
-    var btn = sec && sec.querySelector(":scope > h3 > .id-fold");
-    if (btn) set(btn, true);
-  }, true);
+  folds.forEach(function (b) { b.addEventListener("click", function () { set(b, b.getAttribute("aria-expanded") !== "true"); }); });
+  // a link to a group or toolkit (sidebar, hash) opens its section first, the tab script then picks the tab
+  function openFor(id) { var el = id && document.getElementById(id); var body = el && (el.classList.contains("sec-body") ? el : el.closest(".sec-body")); var head = el && el.matches && el.matches("header.id-sec") ? el : null; var btn = body ? document.querySelector('[aria-controls="' + body.id + '"]') : head ? head.querySelector(".sec-fold") : null; if (btn && btn.getAttribute("aria-expanded") !== "true") set(btn, true); }
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) openFor(a.getAttribute("href").slice(1)); }, true);
+  if (location.hash.length > 1) openFor(location.hash.slice(1));
 })();
 </script>`;

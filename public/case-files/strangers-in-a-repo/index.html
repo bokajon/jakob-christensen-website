@@ -266,6 +266,7 @@ main details:not(.terms) tr:last-child td { border-bottom: 0; }
 .layout-nav > * { min-width: 0; grid-column: 2; }
 .layout-nav > main, .layout-nav > footer { max-width: none; margin-left: 0; margin-right: 0; }
 .layout-nav > footer { text-align: center; padding-left: 0; padding-right: 0; font-size: 0.875rem; }
+.shell { min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; } .shell > .layout-nav { flex: 1; grid-template-rows: 1fr auto; } /* footer sits at the bottom of the window on short pages (Jakob, 2026-12-12) */
 footer a { text-decoration: none; color: inherit; transition: color 0.15s ease; } /* grey like the footer text, never underlined, gold only on hover (Jakob, 2026-12-11) */
 footer a:hover, footer a:focus-visible { color: var(--accent); }
 .mail-copy, .mail-copy:hover, .mail-copy:focus-visible { text-decoration: none; } .mail-copy { color: inherit; cursor: pointer; transition: color 0.15s ease; } .mail-copy:hover, .mail-copy:focus-visible { color: var(--accent); } /* in the page CSS, not only in mail-copy.js: the name was gold until the script loaded and then faded to grey, which looked like a hover on every page load. Never underlined (Jakob, 2026-12-11) */

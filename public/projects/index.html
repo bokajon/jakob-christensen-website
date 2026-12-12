@@ -104,17 +104,84 @@ a.chain-card:hover .chain-name,a.chain-card:focus-visible .chain-name{color:var(
 @media (prefers-reduced-motion:reduce){.chain-card,.chain-name{transition:none}}
 /* Fact sheet row "Neighbour": the skill people mix this one up with, label in the teaching blue (Jakob 2026-12-12) */
 .fact-list dt.fact-nb{color:var(--learn,#7b8ec6)}
-/* "Which skill when?" at the top of /skills/: questions in the reader's words, each with one skill (Jakob 2026-12-12) */
-.which-skill{margin:1.6rem 0 2.4rem}
-.which-skill h2{margin:0 0 .5rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+/* Which skill when? closed at load, larger, calmer (Jakob 2026-12-12) */
+.which-skill{margin:1.8rem 0 2.6rem}
+.which-skill h2.ws-head{margin:0;font-size:inherit;letter-spacing:normal;text-transform:none;color:inherit;font-weight:inherit}
+.ws-fold{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:1rem;width:100%;margin:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.ws-title{font-size:1.5rem;font-weight:650;color:var(--fg);letter-spacing:-.01em;transition:color .15s ease}
+.ws-sub{grid-column:1;font-size:.92rem;color:var(--muted);margin-top:.2rem}
+.ws-chev{grid-column:2;grid-row:1/span 2;align-self:center;color:var(--muted);font-size:1rem;transition:transform .25s ease,color .15s ease}
+.ws-fold[aria-expanded="false"] .ws-chev{transform:rotate(-90deg)}
+.ws-fold:hover .ws-chev,.ws-fold:focus-visible .ws-chev,.ws-fold:hover .ws-title,.ws-fold:focus-visible .ws-title{color:var(--accent)}
+.is-in{animation:group-in .25s ease}
 .ws-list{list-style:none;margin:0;padding:0}
-.ws-list li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--border);font-size:.95rem;line-height:1.45}
-.ws-q{min-width:0}
-.ws-go{flex:none;white-space:nowrap}
-.ws-arrow{color:var(--muted);margin-right:.5rem}
-.ws-list a{font-family:var(--f-mono,ui-monospace,Consolas,monospace);font-weight:700;color:var(--fg);text-decoration:none;transition:color .15s ease}
-.ws-list a:hover,.ws-list a:focus-visible{color:var(--accent)}
-@media (prefers-reduced-motion:reduce){.ws-list a{transition:none}}
+.ws-skill{font-family:var(--f-mono,ui-monospace,Consolas,monospace);font-size:.82rem;color:var(--muted);transition:color .15s ease}
+.ws-row{text-decoration:none;color:inherit;border-radius:.5rem;transition:background-color .15s ease}
+.ws-row:hover,.ws-row:focus-visible{background:var(--hover)}
+.ws-row:hover .ws-skill,.ws-row:focus-visible .ws-skill{color:var(--accent)}
+.ws-q{color:var(--soft,#d3cfca);font-size:.94rem;line-height:1.4}
+.ws-tab{font:inherit;cursor:pointer;border:0;background:none;color:var(--muted);transition:color .15s ease,background-color .15s ease,border-color .15s ease}
+.ws-tab:hover,.ws-tab:focus-visible{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.ws-chev,.ws-row,.ws-skill,.ws-tab,.ws-title{transition:none}.is-in{animation:none}}
+.which-skill.box{border:1px solid var(--border);border-radius:.9rem}
+.box .ws-fold{padding:1.2rem 1.4rem}
+.ws-body{padding:0 1.4rem 1.3rem}
+.ws-split{display:grid;grid-template-columns:13rem 1fr;column-gap:1.4rem;padding-top:1rem;border-top:1px solid var(--border)}
+.ws-nav{display:flex;flex-direction:column;gap:.15rem}
+.ws-nav .ws-tab{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;padding:.5rem .7rem;border-radius:.5rem;font-size:.9rem;text-align:left}
+.ws-nav .ws-tab[aria-selected="true"]{color:var(--fg);background:var(--hover)}
+.ws-n{font-size:.76rem;color:var(--muted)}
+.ws-detail{min-height:12rem;border-left:1px solid var(--border);padding-left:1.4rem}
+.ws-row{display:block;padding:.45rem .7rem;margin:0 -.7rem}
+.ws-detail .ws-q{display:block}
+.ws-detail .ws-skill{display:block;margin-top:.1rem}
+@media (max-width:46rem){.ws-split{grid-template-columns:1fr;row-gap:.8rem}.ws-nav{flex-direction:row;flex-wrap:wrap}.ws-detail{border-left:0;padding-left:0;min-height:0}}
+
+  
+/* All skills mockup: same calm language as Which skill when? v5-5 (Jakob 2026-12-12) */
+.as-box{border:1px solid var(--border);border-radius:.9rem;padding:1.1rem 1.4rem 1.3rem}
+.as-row{position:relative;padding:.45rem .7rem;margin:0 -.7rem;border-radius:.5rem;transition:background-color .15s ease}
+.as-row:hover,.as-row:focus-within{background:var(--hover)}
+.as-row b{display:flex;align-items:baseline;gap:.45rem;font-weight:500;font-family:var(--f-names);font-size:.92rem}
+.as-row b a{color:var(--fg);text-decoration:none;transition:color .15s ease}
+.as-row b a::after{content:"";position:absolute;inset:0;border-radius:.5rem}
+.as-row b .fav{position:relative;z-index:1}
+.as-row:hover b a,.as-row b a:focus-visible{color:var(--accent)}
+.as-row>span{display:block;margin-top:.1rem;color:var(--muted);font-size:.88rem;line-height:1.4}
+.as-panel .id-zip,.as-grp .id-zip{margin:.9rem 0 0 !important}
+.as-ic{display:inline-flex;width:1.15rem;height:1.15rem;flex:none;color:var(--muted)}
+.as-ic svg{width:100%;height:100%;overflow:visible}
+.as-n{font-size:.76rem;color:var(--muted)}
+.as-tab{font:inherit;cursor:pointer;border:0;background:none;color:var(--muted);transition:color .15s ease,background-color .15s ease}
+.as-tab:hover,.as-tab:focus-visible{color:var(--accent)}
+.as-tab[aria-selected="true"]{color:var(--fg);background:var(--hover)}
+.as-in{animation:group-in .25s ease}
+@media (prefers-reduced-motion:reduce){.as-row,.as-row b a,.as-tab{transition:none}.as-in{animation:none}}
+.as-split{display:grid;grid-template-columns:13rem 1fr;column-gap:1.4rem}
+.as-nav{display:flex;flex-direction:column;gap:.15rem}
+.as-nav .as-tab{display:flex;align-items:center;gap:.6rem;padding:.55rem .7rem;border-radius:.5rem;font-size:.95rem;text-align:left}
+.as-nav .as-n{margin-left:auto}
+.as-tab[aria-selected="true"] .as-ic{color:var(--accent)}
+.as-detail{min-height:22rem;border-left:1px solid var(--border);padding-left:1.4rem}
+@media (max-width:46rem){.as-split{grid-template-columns:1fr;row-gap:.9rem}.as-nav{flex-direction:row;flex-wrap:wrap}.as-detail{border-left:0;padding-left:0;min-height:0}}
+.as-qrow b{font-family:var(--f-body,inherit);font-weight:400;font-size:.95rem}
+.as-qrow b a{color:var(--soft,#d3cfca)}
+.as-qrow>span{font-family:var(--f-names);font-size:.82rem}
+.as-num{display:inline-flex;align-items:center;justify-content:center;min-width:1.3rem;height:1.3rem;padding:0 .3rem;flex:none;border:1px solid var(--border-strong,#423e3b);border-radius:999px;font-size:.72rem;color:var(--muted)}
+.as-tab[aria-selected="true"] .as-num{border-color:var(--accent);color:var(--accent)}
+.as-lead{margin:0 0 .8rem;color:var(--soft,#d3cfca);font-size:.95rem;line-height:1.5}
+#which-skill{margin-top:1.8rem}
+/* v8: the three sections fold, all closed at load, only one open at a time, 250 ms height glide (Jakob 2026-12-12) */
+.id-sec,.id-sec-all,#which-skill{margin:1.2rem 0 0}
+.id-sec h2 .sec-fold{display:flex;align-items:center;gap:1rem;width:100%;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.sec-t{transition:color .15s ease}
+.sec-chev{margin-left:auto;font-size:1rem;font-weight:400;color:var(--muted);transition:transform .25s ease,color .15s ease}
+.sec-fold[aria-expanded="false"] .sec-chev{transform:rotate(-90deg)}
+.sec-fold:hover .sec-t,.sec-fold:focus-visible .sec-t,.sec-fold:hover .sec-chev,.sec-fold:focus-visible .sec-chev{color:var(--accent)}
+.sec-body{padding-top:1.2rem}
+.sec-body+.id-sec{margin-top:2rem}
+.sec-body.as-in{animation:group-in .25s ease}
+@media (prefers-reduced-motion:reduce){.sec-t,.sec-chev{transition:none}.sec-body.as-in{animation:none}}
 
     :root { --soft: #d3cfca; --learn: #7b8ec6; --hover: rgba(255, 255, 255, 0.045); } /* term tooltips (terms.js, shared with the Case Files), --hover for the sidebar */
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
@@ -122,6 +189,7 @@ a.chain-card:hover .chain-name,a.chain-card:focus-visible .chain-name{color:var(
 .layout-nav > * { min-width: 0; grid-column: 2; }
 .layout-nav > main, .layout-nav > footer { max-width: none; margin-left: 0; margin-right: 0; }
 .layout-nav > footer { text-align: center; padding-left: 0; padding-right: 0; font-size: 0.875rem; }
+.shell { min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; } .shell > .layout-nav { flex: 1; grid-template-rows: 1fr auto; } /* footer sits at the bottom of the window on short pages (Jakob, 2026-12-12) */
 footer a { text-decoration: none; color: inherit; transition: color 0.15s ease; } /* grey like the footer text, never underlined, gold only on hover (Jakob, 2026-12-11) */
 footer a:hover, footer a:focus-visible { color: var(--accent); }
 .mail-copy, .mail-copy:hover, .mail-copy:focus-visible { text-decoration: none; } .mail-copy { color: inherit; cursor: pointer; transition: color 0.15s ease; } .mail-copy:hover, .mail-copy:focus-visible { color: var(--accent); } /* in the page CSS, not only in mail-copy.js: the name was gold until the script loaded and then faded to grey, which looked like a hover on every page load. Never underlined (Jakob, 2026-12-11) */
@@ -281,8 +349,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
 .id-sk b .fav-dot, .id-sk b .fav-square { margin: 0 calc(0.45rem + 0.16875rem) 0 0.16875rem; }
 .fav-legend { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.6rem; row-gap: 0.3rem; margin: -1.2rem 0 1.6rem; padding: 0.55rem 0.9rem; border: 1px solid var(--border); border-radius: 0.6rem; background: color-mix(in srgb, var(--surface) 60%, transparent); font-size: 0.77rem; line-height: 1.4; color: color-mix(in srgb, var(--muted) 75%, transparent); }
 /* Quiet header between Which skill when? and the legend, with more room above it (Jakob 2026-12-12) */
-.which-skill + .id-sec-all { margin-top: 3.6rem; }
-.id-sec-all + .fav-legend { margin-top: 0; }
+
 .fav-legend > span { display: flex; align-items: center; }
 .fav-legend .fav { margin: 0 0.35rem 0 0; flex: none; top: 0; }
 .fav-legend .fav-dot, .fav-legend .fav-square { margin: 0 0.35rem 0 0.16875rem; }
