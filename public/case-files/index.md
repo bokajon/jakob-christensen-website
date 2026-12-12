@@ -18,7 +18,7 @@ Pick the problem that sounds like yours. Each one leads to the case that measure
 
 It ends a job with work still left, and I have to type "continue" to get it going again.
 
-- Case: [Case #009](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/) - The Silence of the Agent
+- Case: [Case #009](https://jakobchristensen.com/case-files/the-silence-of-the-agent/) - The Silence of the Agent
 - Skill: [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) - Checks whether the whole task is finished before you close the chat
 
 Rule for your agent: Wait only for what will wake you, and check everything else yourself. You may end your turn to wait for something that reports back and wakes you, such as a background command, a timer or a helper agent. If nothing will report back, for example a run in another window or a file that nobody announces, check it yourself with one check per tool call and never in a sleep loop, or start the wait with `run_in_background` or follow it with the Monitor tool so that it reports back. Report only after you have read the result.
@@ -27,7 +27,7 @@ Rule for your agent: Wait only for what will wake you, and check everything else
 
 Every helper agent has its own context and costs on every request it makes.
 
-- Case: [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/) - Cache Me If You Can
+- Case: [Case #001](https://jakobchristensen.com/case-files/cache-me-if-you-can/) - Cache Me If You Can
 - Skill: [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/) - Decides if a helper agent is worth it, and which model is good enough
 
 Rule for your agent: When you hand a job to a helper agent and the job has a clear brief and a test or check that says whether it worked, start the helper on Sonnet with high effort. Keep open questions, planning and design on Opus, because no test here measured them.
@@ -36,7 +36,7 @@ Rule for your agent: When you hand a job to a helper agent and the job has a cle
 
 A correction I gave last week is gone in the next session, so I give it again.
 
-- Case: [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) - The Correction Always Rings Twice
+- Case: [Case #010](https://jakobchristensen.com/case-files/the-correction-always-rings-twice/) - The Correction Always Rings Twice
 - Skill: [/now-and-then](https://jakobchristensen.com/skills/now-and-then/) - Remembers decisions and open points, so every session knows them
 
 Rule for your agent: When your human gives you the same correction a second time, write it into the rules file in that turn as one short line that says what you do and when. First search the file for a line that already covers the topic, and sharpen that line without making it longer if its trigger fits the moment. Then add a check that runs when you finish, for example a Stop hook that sends you back when a reply names a file without a link.
@@ -45,7 +45,7 @@ Rule for your agent: When your human gives you the same correction a second time
 
 Two sessions working in the same folder could overwrite each other's changes. In my test of 12 pairs of sessions nothing was lost, with or without the rule.
 
-- Case: [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/) - Cache Me If You Can
+- Case: [Case #001](https://jakobchristensen.com/case-files/cache-me-if-you-can/) - Cache Me If You Can
 - Skill: [/lanes](https://jakobchristensen.com/skills/lanes/) - Keeps agent sessions from overwriting each other's work in one repo
 
 Rule for your agent: If you run several sessions on one repository at the same time, give each its own worktree and branch, and merge one branch at a time into the main branch.
@@ -54,7 +54,7 @@ Rule for your agent: If you run several sessions on one repository at the same t
 
 The agent says "done" while work is still unmerged, unpushed or waiting.
 
-- Case: [Case #003](https://jakobchristensen.com/case-files/finish-sessions-cleanly/) - Unmerged Mysteries
+- Case: [Case #003](https://jakobchristensen.com/case-files/unmerged-mysteries/) - Unmerged Mysteries
 - Skill: [/stamped](https://jakobchristensen.com/skills/stamped/) - Puts a ✓ check mark on finished sessions in Claude Code Desktop
 
 Rule for your agent: Never report "done" while something is open. Before you report completion, check your task's required checks, open questions and uncommitted changes, and do not change unrelated work to satisfy this.
@@ -71,34 +71,34 @@ If none of the problems above fits, these five help in most setups.
 
 ## The cases
 
-- [Case #001: Cache Me If You Can](https://jakobchristensen.com/case-files/a-study-in-tokens/): 5 Rules + 5 Habits to reduce Agent Usage
-- [Case #002: A Study in Waiting](https://jakobchristensen.com/case-files/rules-for-faster-sessions/): 5 Rules + 3 Habits to speed up Sessions
-- [Case #003: Unmerged Mysteries](https://jakobchristensen.com/case-files/finish-sessions-cleanly/): 6 Rules + 3 Habits to finish Sessions cleanly
-- [Case #004: The Unusual Suspects](https://jakobchristensen.com/case-files/keep-many-sessions-stable/): 7 Rules to keep parallel Sessions stable
-- [Case #005: The Chat That Knew Too Much](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/): 2 Rules to hand off to a fresh chat before the context gets long
-- [Case #006: The Talented Mr. Sonnet](https://jakobchristensen.com/case-files/choose-the-smaller-model-first/): 2 Rules + 2 Habits to choose between the bigger and the smaller model
-- [Case #007: Burn After Rereading](https://jakobchristensen.com/case-files/price-every-line-of-your-rules/): 4 Rules + 2 Habits to price every line of your rules and hooks
-- [Case #008: Strangers in a Repo](https://jakobchristensen.com/case-files/run-claude-code-and-codex-side-by-side/): 3 Rules + 4 Habits to run three coding agents with one in charge
-- [Case #009: The Silence of the Agent](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/): 4 Rules + 1 Habit to keep an agent from stopping too early
-- [Case #010: The Correction Always Rings Twice](https://jakobchristensen.com/case-files/write-corrections-down-once/): 7 Rules + 5 Habits to stop repeating corrections and keep your rules file short
+- [Case #001: Cache Me If You Can](https://jakobchristensen.com/case-files/cache-me-if-you-can/): 5 Rules + 5 Habits to reduce Agent Usage
+- [Case #002: A Study in Waiting](https://jakobchristensen.com/case-files/a-study-in-waiting/): 5 Rules + 3 Habits to speed up Sessions
+- [Case #003: Unmerged Mysteries](https://jakobchristensen.com/case-files/unmerged-mysteries/): 6 Rules + 3 Habits to finish Sessions cleanly
+- [Case #004: The Unusual Suspects](https://jakobchristensen.com/case-files/the-unusual-suspects/): 7 Rules to keep parallel Sessions stable
+- [Case #005: The Chat That Knew Too Much](https://jakobchristensen.com/case-files/the-chat-that-knew-too-much/): 2 Rules to hand off to a fresh chat before the context gets long
+- [Case #006: The Talented Mr. Sonnet](https://jakobchristensen.com/case-files/the-talented-mr-sonnet/): 2 Rules + 2 Habits to choose between the bigger and the smaller model
+- [Case #007: Burn After Rereading](https://jakobchristensen.com/case-files/burn-after-rereading/): 4 Rules + 2 Habits to price every line of your rules and hooks
+- [Case #008: Strangers in a Repo](https://jakobchristensen.com/case-files/strangers-in-a-repo/): 3 Rules + 4 Habits to run three coding agents with one in charge
+- [Case #009: The Silence of the Agent](https://jakobchristensen.com/case-files/the-silence-of-the-agent/): 4 Rules + 1 Habit to keep an agent from stopping too early
+- [Case #010: The Correction Always Rings Twice](https://jakobchristensen.com/case-files/the-correction-always-rings-twice/): 7 Rules + 5 Habits to stop repeating corrections and keep your rules file short
 
 ## Rules that come back
 
 Seven rules show up in more than one case. Each entry names the case that sets the rule out and the cases that use or mention it.
 
-1. **Test only what changed before a commit.** [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/) sets the rule out. [Case #004](https://jakobchristensen.com/case-files/keep-many-sessions-stable/) points to it because full test runs on every commit stack up when several sessions commit at once.
+1. **Test only what changed before a commit.** [Case #002](https://jakobchristensen.com/case-files/a-study-in-waiting/) sets the rule out. [Case #004](https://jakobchristensen.com/case-files/the-unusual-suspects/) points to it because full test runs on every commit stack up when several sessions commit at once.
 
-2. **Run long commands in the background.** [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/) sets the rule out. [Case #009](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/) adds the other half: the agent must itself check anything that will not wake it when it is done.
+2. **Run long commands in the background.** [Case #002](https://jakobchristensen.com/case-files/a-study-in-waiting/) sets the rule out. [Case #009](https://jakobchristensen.com/case-files/the-silence-of-the-agent/) adds the other half: the agent must itself check anything that will not wake it when it is done.
 
-3. **Hand off to a fresh session at a natural break once the context is large.** [Case #005](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/) sets the rule out, and [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/) links to it and adds the habit of starting fresh from a handoff file after a long break.
+3. **Hand off to a fresh session at a natural break once the context is large.** [Case #005](https://jakobchristensen.com/case-files/the-chat-that-knew-too-much/) sets the rule out, and [Case #001](https://jakobchristensen.com/case-files/cache-me-if-you-can/) links to it and adds the habit of starting fresh from a handoff file after a long break.
 
-4. **Keep the rules file short.** [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/) sets the rule out. [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/) links to it because every line goes out with every request, [Case #003](https://jakobchristensen.com/case-files/finish-sessions-cleanly/) because six pasted rules cost space in every session, and [Case #008](https://jakobchristensen.com/case-files/run-claude-code-and-codex-side-by-side/) because Codex stops reading rules files after 32 KiB in total.
+4. **Keep the rules file short.** [Case #010](https://jakobchristensen.com/case-files/the-correction-always-rings-twice/) sets the rule out. [Case #001](https://jakobchristensen.com/case-files/cache-me-if-you-can/) links to it because every line goes out with every request, [Case #003](https://jakobchristensen.com/case-files/unmerged-mysteries/) because six pasted rules cost space in every session, and [Case #008](https://jakobchristensen.com/case-files/strangers-in-a-repo/) because Codex stops reading rules files after 32 KiB in total.
 
-5. **Give each parallel session its own worktree.** [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/) sets the rule out, and [Case #008](https://jakobchristensen.com/case-files/run-claude-code-and-codex-side-by-side/) applies it to Claude Code, Codex and Antigravity side by side with a branch prefix per agent.
+5. **Give each parallel session its own worktree.** [Case #001](https://jakobchristensen.com/case-files/cache-me-if-you-can/) sets the rule out, and [Case #008](https://jakobchristensen.com/case-files/strangers-in-a-repo/) applies it to Claude Code, Codex and Antigravity side by side with a branch prefix per agent.
 
-6. **Never report done while something is open.** [Case #003](https://jakobchristensen.com/case-files/finish-sessions-cleanly/) sets the rule out. [Case #009](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/) asks for the same in two other forms: a checklist file that the agent ticks off, and a closing report that names what is still open and why.
+6. **Never report done while something is open.** [Case #003](https://jakobchristensen.com/case-files/unmerged-mysteries/) sets the rule out. [Case #009](https://jakobchristensen.com/case-files/the-silence-of-the-agent/) asks for the same in two other forms: a checklist file that the agent ticks off, and a closing report that names what is still open and why.
 
-7. **Do not ask for a go-ahead on a routine step.** [Case #009](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/) sets the rule out. [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/) has the same rule for routine steps such as committing your own work.
+7. **Do not ask for a go-ahead on a routine step.** [Case #009](https://jakobchristensen.com/case-files/the-silence-of-the-agent/) sets the rule out. [Case #002](https://jakobchristensen.com/case-files/a-study-in-waiting/) has the same rule for routine steps such as committing your own work.
 
 
 ## What I believed vs. what I measured
@@ -107,16 +107,16 @@ Before each case I held a belief about how coding agents behave. Here it stands 
 
 | Case | Belief | Test | Result |
 | --- | --- | --- | --- |
-| [Case #001: Cache Me If You Can](https://jakobchristensen.com/case-files/a-study-in-tokens/) | My rules for the agent lower my usage. | I compared the weeks before and after I added them, ran a controlled test of the rules, and later tested single rules and habits in short runs. | Only the rule on running long commands in the background moved the way it should, and only with my throwaway test folders left out. The controlled test found no difference in cost or in solved tasks. |
-| [Case #002: A Study in Waiting](https://jakobchristensen.com/case-files/rules-for-faster-sessions/) | My agent sessions feel slow. | I measured where the time of my sessions went in October and November. | The agent was working 59 % of the time and waiting for my answer the other 41 %. |
-| [Case #003: Unmerged Mysteries](https://jakobchristensen.com/case-files/finish-sessions-cleanly/) | When an agent says "done", its work is merged. | I counted the branches in my repositories that were not merged into main, and ran a controlled test with and without the rules. | 68 branches were not merged. In the test the agent committed and merged in 23 of 23 runs with the rules and in 1 of 24 without them. |
-| [Case #004: The Unusual Suspects](https://jakobchristensen.com/case-files/keep-many-sessions-stable/) | Running many sessions side by side crashes my Claude app. | I counted the Windows low-memory warnings before and after I cleaned up leftover programs, and compared the crashes with the warnings. | About 24 warnings a day before the cleanup and about 2 a day after it. 19 of 20 crash or hang events lay within 30 minutes of a warning, which is a match in time and no proof of cause. |
-| [Case #005: The Chat That Knew Too Much](https://jakobchristensen.com/case-files/the-adventure-of-the-empty-context/) | The agent gets worse as the context grows. | I sorted my own messages by the context size at that moment and counted corrections, then ran a controlled test of the same four tasks at a fresh and at a full context. | In real sessions the share of my messages that corrected the agent rose from 14.0 % below 110k tokens of context to 18.3 % above 150k tokens, then stayed flat. In the controlled test a context of 148k tokens solved no fewer tasks than a fresh start, but each task call cost 0.74 dollars more. |
-| [Case #006: The Talented Mr. Sonnet](https://jakobchristensen.com/case-files/choose-the-smaller-model-first/) | The bigger model saves tokens because it needs fewer attempts. | I ran 22 real coding jobs on four setups, 240 runs first and 80 more on larger jobs. | Opus wrote more output per run than Sonnet (median 11,316 against 8,222 tokens) and sent more requests (median 17 against 11). |
-| [Case #007: Burn After Rereading](https://jakobchristensen.com/case-files/price-every-line-of-your-rules/) | Rules that the cache holds cost nothing. | I read the price list and ran five bug fixes at four start sizes, from no extra text to about 43,000 extra tokens. | They cost something. A cache read costs a twentieth of the input price on Sonnet 5.5, and each thousand extra tokens cost about 0.55 cents per task. |
-| [Case #008: Strangers in a Repo](https://jakobchristensen.com/case-files/run-claude-code-and-codex-side-by-side/) | Claude Code does not read AGENTS.md. | I read the documentation of the agents on 9 December 2026 and ran a marker-word test of 6 runs on Haiku. | Wrong, with a condition. From version 2.1.277 Claude Code reads AGENTS.md, but only when there is no CLAUDE.md. The marker-word test agreed. |
-| [Case #009: The Silence of the Agent](https://jakobchristensen.com/case-files/keep-an-agent-from-stopping-too-early/) | A hook that blocks the end of a turn fixes early stopping. | I read the log of my stop hook for a week and ran a controlled test of 10 runs. | The hook blocked a stop 331 times. In only 43 of the 175 cases where the agent kept working were the open items gone at its next stop. In the test every run solved every part, so it could not show an effect. |
-| [Case #010: The Correction Always Rings Twice](https://jakobchristensen.com/case-files/write-corrections-down-once/) | A rule in the rules file is enough to stop a repeated correction. | I ran a controlled test of 80 runs with a link rule, a link check, both, and neither. | The rule helps with the first reply but is not enough. In the last reply 9 of 20 runs were fully linked with the rule alone, 12 with the check alone and 15 with both. |
+| [Case #001: Cache Me If You Can](https://jakobchristensen.com/case-files/cache-me-if-you-can/) | My rules for the agent lower my usage. | I compared the weeks before and after I added them, ran a controlled test of the rules, and later tested single rules and habits in short runs. | Only the rule on running long commands in the background moved the way it should, and only with my throwaway test folders left out. The controlled test found no difference in cost or in solved tasks. |
+| [Case #002: A Study in Waiting](https://jakobchristensen.com/case-files/a-study-in-waiting/) | My agent sessions feel slow. | I measured where the time of my sessions went in October and November. | The agent was working 59 % of the time and waiting for my answer the other 41 %. |
+| [Case #003: Unmerged Mysteries](https://jakobchristensen.com/case-files/unmerged-mysteries/) | When an agent says "done", its work is merged. | I counted the branches in my repositories that were not merged into main, and ran a controlled test with and without the rules. | 68 branches were not merged. In the test the agent committed and merged in 23 of 23 runs with the rules and in 1 of 24 without them. |
+| [Case #004: The Unusual Suspects](https://jakobchristensen.com/case-files/the-unusual-suspects/) | Running many sessions side by side crashes my Claude app. | I counted the Windows low-memory warnings before and after I cleaned up leftover programs, and compared the crashes with the warnings. | About 24 warnings a day before the cleanup and about 2 a day after it. 19 of 20 crash or hang events lay within 30 minutes of a warning, which is a match in time and no proof of cause. |
+| [Case #005: The Chat That Knew Too Much](https://jakobchristensen.com/case-files/the-chat-that-knew-too-much/) | The agent gets worse as the context grows. | I sorted my own messages by the context size at that moment and counted corrections, then ran a controlled test of the same four tasks at a fresh and at a full context. | In real sessions the share of my messages that corrected the agent rose from 14.0 % below 110k tokens of context to 18.3 % above 150k tokens, then stayed flat. In the controlled test a context of 148k tokens solved no fewer tasks than a fresh start, but each task call cost 0.74 dollars more. |
+| [Case #006: The Talented Mr. Sonnet](https://jakobchristensen.com/case-files/the-talented-mr-sonnet/) | The bigger model saves tokens because it needs fewer attempts. | I ran 22 real coding jobs on four setups, 240 runs first and 80 more on larger jobs. | Opus wrote more output per run than Sonnet (median 11,316 against 8,222 tokens) and sent more requests (median 17 against 11). |
+| [Case #007: Burn After Rereading](https://jakobchristensen.com/case-files/burn-after-rereading/) | Rules that the cache holds cost nothing. | I read the price list and ran five bug fixes at four start sizes, from no extra text to about 43,000 extra tokens. | They cost something. A cache read costs a twentieth of the input price on Sonnet 5.5, and each thousand extra tokens cost about 0.55 cents per task. |
+| [Case #008: Strangers in a Repo](https://jakobchristensen.com/case-files/strangers-in-a-repo/) | Claude Code does not read AGENTS.md. | I read the documentation of the agents on 9 December 2026 and ran a marker-word test of 6 runs on Haiku. | Wrong, with a condition. From version 2.1.277 Claude Code reads AGENTS.md, but only when there is no CLAUDE.md. The marker-word test agreed. |
+| [Case #009: The Silence of the Agent](https://jakobchristensen.com/case-files/the-silence-of-the-agent/) | A hook that blocks the end of a turn fixes early stopping. | I read the log of my stop hook for a week and ran a controlled test of 10 runs. | The hook blocked a stop 331 times. In only 43 of the 175 cases where the agent kept working were the open items gone at its next stop. In the test every run solved every part, so it could not show an effect. |
+| [Case #010: The Correction Always Rings Twice](https://jakobchristensen.com/case-files/the-correction-always-rings-twice/) | A rule in the rules file is enough to stop a repeated correction. | I ran a controlled test of 80 runs with a link rule, a link check, both, and neither. | The rule helps with the first reply but is not enough. In the last reply 9 of 20 runs were fully linked with the rule alone, 12 with the check alone and 15 with both. |
 
 ## Where the skills run
 
@@ -170,9 +170,9 @@ Changes you can see.
 
 Four cases come with the script that produced their numbers. Run one on your own computer to see whether that case's problem shows up in your own work with Claude Code. Each script only reads your session logs or git repositories and changes nothing, and the case page has the command to copy.
 
-- [Case #001](https://jakobchristensen.com/case-files/a-study-in-tokens/#run-on-your-logs): Where do your tokens go? Requests, context size, which models used them, and whether a rule you added changed anything.
-- [Case #002](https://jakobchristensen.com/case-files/rules-for-faster-sessions/#run-on-your-logs): Where does the time go? How long the agent works, how long it waits for you, and which commands take longest.
-- [Case #003](https://jakobchristensen.com/case-files/finish-sessions-cleanly/#run-on-your-logs): What did your agents leave behind? Extra worktrees, branches that were never merged and commits that were never pushed.
-- [Case #010](https://jakobchristensen.com/case-files/write-corrections-down-once/#run-on-your-logs): How often did an agent change your rules file, and on which days?
+- [Case #001](https://jakobchristensen.com/case-files/cache-me-if-you-can/#run-on-your-logs): Where do your tokens go? Requests, context size, which models used them, and whether a rule you added changed anything.
+- [Case #002](https://jakobchristensen.com/case-files/a-study-in-waiting/#run-on-your-logs): Where does the time go? How long the agent works, how long it waits for you, and which commands take longest.
+- [Case #003](https://jakobchristensen.com/case-files/unmerged-mysteries/#run-on-your-logs): What did your agents leave behind? Extra worktrees, branches that were never merged and commits that were never pushed.
+- [Case #010](https://jakobchristensen.com/case-files/the-correction-always-rings-twice/#run-on-your-logs): How often did an agent change your rules file, and on which days?
 
 2026-12-11: Shortened, no rule or test result removed.

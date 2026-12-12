@@ -157,7 +157,7 @@ Für eine Mod-Karte bräuchte die Website wohl einen Abschnitt "Mods" neben "Jak
 
 ## I. Case Files (2026-11-27), Ideen für später
 
-1. **Leak Tracer** (2026-11-27, Session "Case #001: A Study in Tokens", von Jakob zurückgestellt): eine interaktive Seite zu Case #001, auf der man die Kosten einer Session Schritt für Schritt nachverfolgt (welcher Verdächtige wie viel Nutzung nimmt). Erst bauen, wenn Jakob es will; Case #001 selbst ist eine statische Akte unter `public/case-files/a-study-in-tokens/`.
+1. **Leak Tracer** (2026-11-27, Session "Case #001: A Study in Tokens", von Jakob zurückgestellt): eine interaktive Seite zu Case #001, auf der man die Kosten einer Session Schritt für Schritt nachverfolgt (welcher Verdächtige wie viel Nutzung nimmt). Erst bauen, wenn Jakob es will; Case #001 selbst ist eine statische Akte unter `public/case-files/cache-me-if-you-can/`.
 
 ## J. Aufräumen (2026-11-29)
 

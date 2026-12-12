@@ -5,12 +5,44 @@
 /skills/take-a-number /skills/mission-brief/ 301
 /skills/take-a-number/ /skills/mission-brief/ 301
 /agent-skills/take-a-number/SKILL.md /agent-skills/mission-brief/SKILL.md 301
-/case-files/stop-correcting-your-agent-twice /case-files/write-corrections-down-once/ 301
-/case-files/stop-correcting-your-agent-twice/ /case-files/write-corrections-down-once/ 301
-/case-files/stop-correcting-your-agent-twice.md /case-files/write-corrections-down-once.md 301
-/case-files/keep-your-rules-file-short /case-files/write-corrections-down-once/ 301
-/case-files/keep-your-rules-file-short/ /case-files/write-corrections-down-once/ 301
-/case-files/keep-your-rules-file-short.md /case-files/write-corrections-down-once.md 301
+/case-files/stop-correcting-your-agent-twice /case-files/the-correction-always-rings-twice/ 301
+/case-files/stop-correcting-your-agent-twice/ /case-files/the-correction-always-rings-twice/ 301
+/case-files/stop-correcting-your-agent-twice.md /case-files/the-correction-always-rings-twice.md 301
+/case-files/keep-your-rules-file-short /case-files/the-correction-always-rings-twice/ 301
+/case-files/keep-your-rules-file-short/ /case-files/the-correction-always-rings-twice/ 301
+/case-files/keep-your-rules-file-short.md /case-files/the-correction-always-rings-twice.md 301
+
+# Case Files renamed to their crime titles (Jakob 2026-12-12).
+/case-files/a-study-in-tokens /case-files/cache-me-if-you-can/ 301
+/case-files/a-study-in-tokens/ /case-files/cache-me-if-you-can/ 301
+/case-files/a-study-in-tokens.md /case-files/cache-me-if-you-can.md 301
+/case-files/rules-for-faster-sessions /case-files/a-study-in-waiting/ 301
+/case-files/rules-for-faster-sessions/ /case-files/a-study-in-waiting/ 301
+/case-files/rules-for-faster-sessions.md /case-files/a-study-in-waiting.md 301
+/case-files/finish-sessions-cleanly /case-files/unmerged-mysteries/ 301
+/case-files/finish-sessions-cleanly/ /case-files/unmerged-mysteries/ 301
+/case-files/finish-sessions-cleanly.md /case-files/unmerged-mysteries.md 301
+/case-files/keep-many-sessions-stable /case-files/the-unusual-suspects/ 301
+/case-files/keep-many-sessions-stable/ /case-files/the-unusual-suspects/ 301
+/case-files/keep-many-sessions-stable.md /case-files/the-unusual-suspects.md 301
+/case-files/the-adventure-of-the-empty-context /case-files/the-chat-that-knew-too-much/ 301
+/case-files/the-adventure-of-the-empty-context/ /case-files/the-chat-that-knew-too-much/ 301
+/case-files/the-adventure-of-the-empty-context.md /case-files/the-chat-that-knew-too-much.md 301
+/case-files/choose-the-smaller-model-first /case-files/the-talented-mr-sonnet/ 301
+/case-files/choose-the-smaller-model-first/ /case-files/the-talented-mr-sonnet/ 301
+/case-files/choose-the-smaller-model-first.md /case-files/the-talented-mr-sonnet.md 301
+/case-files/price-every-line-of-your-rules /case-files/burn-after-rereading/ 301
+/case-files/price-every-line-of-your-rules/ /case-files/burn-after-rereading/ 301
+/case-files/price-every-line-of-your-rules.md /case-files/burn-after-rereading.md 301
+/case-files/run-claude-code-and-codex-side-by-side /case-files/strangers-in-a-repo/ 301
+/case-files/run-claude-code-and-codex-side-by-side/ /case-files/strangers-in-a-repo/ 301
+/case-files/run-claude-code-and-codex-side-by-side.md /case-files/strangers-in-a-repo.md 301
+/case-files/keep-an-agent-from-stopping-too-early /case-files/the-silence-of-the-agent/ 301
+/case-files/keep-an-agent-from-stopping-too-early/ /case-files/the-silence-of-the-agent/ 301
+/case-files/keep-an-agent-from-stopping-too-early.md /case-files/the-silence-of-the-agent.md 301
+/case-files/write-corrections-down-once /case-files/the-correction-always-rings-twice/ 301
+/case-files/write-corrections-down-once/ /case-files/the-correction-always-rings-twice/ 301
+/case-files/write-corrections-down-once.md /case-files/the-correction-always-rings-twice.md 301
 
 # Old JC icon URLs, including the browser default.
 /favicon.ico /favicon_v4.ico 302
