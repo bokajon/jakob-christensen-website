@@ -770,9 +770,9 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     change();
     var to = el.offsetHeight;
     if (calm.matches || from === to) return;
-    el.style.overflow = "hidden";
+    el.style.clipPath = "inset(0 -4rem)"; // clips top and bottom only: the crew icon hangs left of the section and must not vanish while it glides
     var a = el._glide = el.animate({ height: [from + "px", to + "px"] }, { duration: 250, easing: "ease" });
-    a.onfinish = a.oncancel = function () { if (el._glide !== a) return; el._glide = null; el.style.overflow = ""; };
+    a.onfinish = a.oncancel = function () { if (el._glide !== a) return; el._glide = null; el.style.clipPath = ""; };
   }
   function set(btn, open) {
     var body = document.getElementById(btn.getAttribute("aria-controls"));

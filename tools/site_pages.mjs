@@ -95,7 +95,7 @@ export function skillsMain(data) {
 }
 export function projectsMain(data) {
   const rows = data.projects.map((p) => {
-    const name = p.href ? `<a href="${abs(p.href)}">${esc(p.name)}</a>` : esc(p.name);
+    const name = p.href ? `<a href="${abs(p.href)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name);
     return `<li id="${p.id}"><h2>${name}${p.soon ? ' <span class="pj-soon">Coming soon</span>' : ""}</h2><p>${p.descHtml}</p>${p.soon ? "" : `<span class="pj-link">${esc(p.link)}</span>`}</li>`;
   }).join("");
   return `<header class="sn-head"><h1>Projects</h1><p>Things I make.</p></header>
@@ -177,9 +177,9 @@ export const sitePagesJs = `<script>
     change();
     var to = el.offsetHeight;
     if (calm.matches || from === to) return;
-    el.style.overflow = "hidden";
+    el.style.clipPath = "inset(0 -4rem)"; // clips top and bottom only: the crew icon hangs left of the section and must not vanish while it glides
     var a = el._glide = el.animate({ height: [from + "px", to + "px"] }, { duration: 250, easing: "ease" });
-    a.onfinish = a.oncancel = function () { if (el._glide !== a) return; el._glide = null; el.style.overflow = ""; };
+    a.onfinish = a.oncancel = function () { if (el._glide !== a) return; el._glide = null; el.style.clipPath = ""; };
   }
   function set(btn, open) {
     var body = document.getElementById(btn.getAttribute("aria-controls"));
