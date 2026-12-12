@@ -275,10 +275,15 @@
     .skills details.skill-off .skill-open { visibility: hidden; /* no ZIP/MD pill and no page button on a greyed-out row, the column keeps its width so the summary stays in line (Jakob, 2026-12-10) */ }
     .skill-head .wip { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.07em; color: var(--muted); line-height: 1; /* WIP sits in the ZIP/MD column instead of after the name, tooltip "Work in Progress" (Jakob, 2026-12-11) */ }
     .skills details.skill-off .download { display: none; }
-    .skills details { transition: opacity 250ms ease; }
-    .skills:has(details[open]:not(.is-closing)) details:not([open]):not(.skill-off) { opacity: 0.4; /* an open skill greys out the other rows of its group, they stay clickable and brighten on hover (Jakob, 2026-12-12) */ }
-    .skills:has(details[open]:not(.is-closing)) details:not([open]):not(.skill-off):hover { opacity: 1; /* hover on a greyed row shows it as normal, with its usual hover effect (Jakob, 2026-12-12) */ }
-    @media (prefers-reduced-motion: reduce) { .skills details { transition: none; } }
+    /* Depth of field (Jakob picked variant 2 of the blur mockup, 2026-12-13): an open skill stays sharp, the other rows of its group blur more the further
+       away they are (--d = rows apart, set by the skill-focus script), the rest of the page blurs most. filter opacity() multiplies with an element's own
+       opacity, so a hidden element (the .fav-tip tooltip) stays hidden. Why: the mockup set plain opacity on every sibling and showed the hidden tooltip as a
+       blurred white line above /kiln. Only the listed areas blur, never body-level helpers. Hover on a blurred area shows it sharp again. */
+    .fx-area { transition: filter 420ms ease; }
+    body.skill-focus .fx-group > .skills > li:not(.fx-li) { filter: blur(calc(min(var(--d, 4), 4) * 0.75px)) opacity(calc(1 - min(var(--d, 4), 4) * 0.12)); }
+    body.skill-focus .fx-rest { filter: blur(3.5px) opacity(0.45); }
+    body.skill-focus .fx-group > .skills > li:not(.fx-li):hover, body.skill-focus .fx-rest:hover { filter: none; }
+    @media (prefers-reduced-motion: reduce) { .fx-area { transition: none; } }
     .skill-sum { flex-basis: 100%; margin-left: 0; font-size: 0.9rem; line-height: 1.45; color: var(--muted); }
     @media (min-width: 40rem) {
       .skill-head { display: grid; grid-template-columns: 12.25rem 5.5rem minmax(0, 1fr); gap: 0; align-items: baseline; padding-block: 0.675rem; }
@@ -2235,6 +2240,43 @@
   });
 })();
 </script>
+<script>
+(function () {
+  // Skill focus (depth of field): marks the open skill's group, the distance of every other row and the areas that blur. The focus holds only while the
+  // skill AND its group are open and not closing. Why: with /fresh open, a click on Fixers closes Handlers but leaves /fresh [open] inside the closed
+  // group, and the whole page stayed blurred (Jakob, 2026-12-13). The same check covers Toolkits, Cases and every other section that closes the group.
+  var nav = document.querySelector(".layout-nav"), main = document.querySelector(".card-main"); if (!nav || !main) return;
+  function live(d) { return d && d.open && !d.classList.contains("is-closing"); }
+  function rest(focusGroup) {
+    var list = [document.querySelector(".frame > header"), document.querySelector(".frame > footer")];
+    Array.prototype.forEach.call(main.children, function (c) { if (c !== focusGroup && !c.matches("script, template, style")) list.push(c); });
+    Array.prototype.forEach.call(nav.children, function (c) { if (!c.contains(main) && !c.matches("script, template, style")) list.push(c); });
+    var content = main.parentNode; if (content !== nav) Array.prototype.forEach.call(content.children, function (c) { if (c !== main && !c.matches("script, template, style")) list.push(c); });
+    Array.prototype.forEach.call(focusGroup.children, function (c) { if (!c.matches(".skills, script, template, style")) list.push(c); });
+    return list.filter(Boolean);
+  }
+  function update() {
+    document.querySelectorAll(".fx-rest, .fx-group, .fx-li").forEach(function (e) { e.classList.remove("fx-rest", "fx-group", "fx-li"); });
+    var open = null;
+    main.querySelectorAll(".group > .skills > li > details[open]").forEach(function (d) { if (!open && live(d) && live(d.closest("details.group"))) open = d; });
+    document.body.classList.toggle("skill-focus", !!open);
+    if (!open) return;
+    var li = open.parentNode, group = open.closest("details.group"), rows = Array.prototype.slice.call(li.parentNode.children), at = rows.indexOf(li);
+    group.classList.add("fx-group"); li.classList.add("fx-li");
+    rows.forEach(function (r, i) { r.classList.add("fx-area"); r.style.setProperty("--d", Math.abs(i - at)); });
+    rest(group).forEach(function (e) { e.classList.add("fx-area", "fx-rest"); });
+  }
+  // React only to the page's own open/close (the open attribute, the is-closing class), never to the fx-* classes set here.
+  new MutationObserver(function (recs) {
+    if (recs.some(function (r) {
+      if (r.target.tagName !== "DETAILS") return false;
+      if (r.attributeName === "open") return true;
+      return /\bis-closing\b/.test(r.oldValue || "") !== r.target.classList.contains("is-closing");
+    })) update();
+  }).observe(nav, { subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ["open", "class"] });
+  update();
+})();
+</script>
 <script src="/case-files/terms.js" defer></script>
 <script>
 (function () {
@@ -2249,14 +2291,47 @@
     var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     line.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
   };
+  // A start link opens its skill in place. Wider than 768 px the page does not move at all (Jakob, 2026-12-13: "darf nicht scrollen/springen").
+  // On a phone the skill is usually below the fold, so the page glides only as far as needed to show it, and the back arrow appears.
   line.querySelectorAll("a[data-jump]").forEach(function (a) {
     a.addEventListener("click", function (e) {
       e.preventDefault();
-      var id = a.getAttribute("data-jump");
-      if (location.hash === "#" + id) history.replaceState(null, "", location.pathname + location.search);
-      location.hash = id;
-      trail.querySelector(".where b").textContent = a.textContent;
-      trail.classList.add("is-on");
+      var s = document.getElementById(a.getAttribute("data-jump")); if (!s) return;
+      var g = s.closest("details.group"), wide = window.matchMedia("(min-width: 769px)").matches, y0 = window.scrollY;
+      var wait = g && !g.open ? 320 : 0;
+      // __kitNav makes the group opener skip its own "scroll down to the last row" step.
+      // It stays on until this handler has placed the page, so a late timer of the opener cannot scroll after it.
+      window.__kitNav = true;
+      var release = function (ms) { setTimeout(function () { window.__kitNav = false; }, ms); };
+      // With __kitNav on, the opener leaves Toolkits alone, so close it here (one section open at a time).
+      var kits = document.getElementById("bundles"), kitsToggle = document.getElementById("bundles-toggle");
+      if (kits && kitsToggle && !kits.classList.contains("is-collapsed")) kitsToggle.click();
+      if (g && !g.open) g.querySelector("summary").click();
+      setTimeout(function () { if (!s.open || s.classList.contains("is-closing")) s.querySelector("summary").click(); }, wait);
+      if (wide) {
+        var t0 = performance.now();
+        (function hold() { if (window.scrollY !== y0) window.scrollTo({ left: window.scrollX, top: y0, behavior: "instant" }); if (performance.now() - t0 < wait + 700) setTimeout(hold, 16); else release(0); })();
+        return;
+      }
+      // Waits until the glides have settled (same place and height for 150 ms, polled by time since a background tab runs about one frame per second).
+      var last = "", same = 0, t1 = performance.now();
+      setTimeout(function settle() {
+        var r = s.getBoundingClientRect(), key = Math.round(r.top) + "/" + Math.round(r.height);
+        same = key === last ? same + 1 : 0; last = key;
+        if (same < 3 && performance.now() - t1 < 2000) return setTimeout(settle, 50);
+        var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var out = function () { var q = s.getBoundingClientRect(); return q.top < 0 || q.bottom > window.innerHeight; };
+        if (out()) {
+          // One absolute target (scrollY and the rect use the same pixels here, measured): a relative scrollIntoView ran twice in a background tab and overshot.
+          var top = Math.round(window.scrollY + (r.height > window.innerHeight * 0.8 ? r.top - 16 : r.top - (window.innerHeight - r.height) / 2));
+          window.scrollTo({ top: top, behavior: still ? "auto" : "smooth" });
+          // A smooth scroll sometimes does not start, then it lands without the glide.
+          [700, 1400].forEach(function (ms) { setTimeout(function () { if (out()) window.scrollTo({ top: top, behavior: "instant" }); }, ms); });
+        }
+        release(1500);
+        trail.querySelector(".where b").textContent = a.textContent;
+        trail.classList.add("is-on");
+      }, wait + 450);
     });
   });
 })();
