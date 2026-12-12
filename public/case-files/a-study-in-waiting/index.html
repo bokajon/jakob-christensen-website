@@ -570,7 +570,7 @@ body > .view-toggle { display: none !important; }
       <div class="bar" role="img" aria-label="Agent working 59 %, waiting for my reply 41 %"><span class="s1" style="width:59%"></span><span class="s3" style="width:41%"></span></div>
       <ul class="legend"><li><i class="sw s1"></i>Agent working 59 %</li><li><i class="sw s3"></i>Waiting for my reply 41 %</li></ul>
     </figure>
-    <p>The <span class="term" data-term="check">checks</span> are the biggest block of agent time that I could name, but not most of it: calls of the full check took 14 % of the agent time (69 of 487 h), and the other test and lint calls another 7 %. The agent often needs only the related tests, which cover the changed files. The related tests typically took 24 s, the full check 62 s.</p>
+    <p>The <span class="term" data-term="check">checks</span> are the biggest block of agent time that I could name, but not most of it: calls of the full check took 14 % of the agent time (69 of 487 h), and the other test and <span class="term" data-term="lint">lint</span> calls another 7 %. The agent often needs only the related tests, which cover the changed files. The related tests typically took 24 s, the full check 62 s.</p>
 
     <div class="rules-head"><h2>Rules for your agent <button type="button" class="ev-help" id="ev-help" aria-expanded="false" aria-controls="ev-pop"><span class="ev-q" aria-hidden="true">?</span> What do these labels mean?</button><span class="h2-note">Paste into CLAUDE.md or AGENTS.md.</span></h2></div>
     <div class="ev-pop" id="ev-pop" role="region" aria-label="What the evidence labels mean" hidden>
@@ -581,7 +581,7 @@ body > .view-toggle { display: none !important; }
       </dl>
     </div>
     <p class="h2sub">Paste the rules into the file your agent reads at the start of every session: <span class="term" data-term="rules-file">CLAUDE.md</span> for Claude Code, <span class="term" data-term="agents-md">AGENTS.md</span> for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md. You can also download them.</p>
-    <p class="h2sub">Anthropic's best practices page says a rule without exceptions belongs in a hook. All five rules below depend on judgment (which tests cover a change, which command counts as long, which step is routine), so I wrote them as plain lines.</p>
+    <p class="h2sub">Anthropic's best practices page says a rule without exceptions belongs in a <span class="term" data-term="hook">hook</span>. All five rules below depend on judgment (which tests cover a change, which command counts as long, which step is routine), so I wrote them as plain lines.</p>
     <p class="dl">
       <button class="btn" type="button" id="dlrules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg> Download the agent rules (MD)</button>
       <a class="btn quiet" href="#" id="readrules">Read the agent rules (MD)</a>
@@ -590,7 +590,7 @@ body > .view-toggle { display: none !important; }
       <li id="rule-1">
         <div class="what">
           <h3 class="t"><span class="t-text">Test only what changed</span> <span class="ev-pill ev-observed" tabindex="0" data-tip="I saw it in my own session logs, but no controlled test shows that the rule caused it.">Observed</span></h3>
-          <p class="r">Before a <span class="term" data-term="commit">commit</span>, run the smallest relevant check for the changed files (for example <code>vitest related --run &lt;files&gt;</code>). Run the full check before you merge or open a <span class="term" data-term="pull-request">pull request</span>, and also when related tests cannot be identified.</p>
+          <p class="r">Before a <span class="term" data-term="commit">commit</span>, run the smallest relevant check for the changed files (for example <code>vitest related --run &lt;files&gt;</code>). Run the full check before you <span class="term" data-term="merge">merge</span> or open a <span class="term" data-term="pull-request">pull request</span>, and also when related tests cannot be identified.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>The commit waits until the tests are done, so a shorter test run means a shorter wait.</p></div></div>
       </li>
@@ -599,7 +599,7 @@ body > .view-toggle { display: none !important; }
           <h3 class="t"><span class="t-text">Long commands go to the background</span> <span class="ev-pill ev-tested" tabindex="0" data-tip="I ran a controlled test that covers this rule. The result is on this page, whichever way it went.">Tested</span></h3>
           <p class="r">Run any command that may take more than about two minutes in the background. While it runs, keep doing independent work. End your reply only when nothing else is left to do, or when the command will wake you as soon as it ends. When the notification arrives, check the result before you report the work as done. Never wait in a loop. In Claude Code, a foreground command that reaches its timeout moves to the background by itself, and the environment variable <code>BASH_DEFAULT_TIMEOUT_MS</code> sets that timeout (default two minutes).</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>While the agent waits for a foreground command, it cannot move on.</p><p>Claude Code moves the command to the background only at the timeout, so the rule saves up to those two minutes and lets the agent choose what to do meanwhile.</p><p class="eff"><b>Effect measured:</b> in 15 headless runs (Sonnet, one task: wait 45 s for a background job), 5 of 5 runs without a rule waited with a sleep in the foreground, and 0 of 5 did with a line against it in CLAUDE.md. With a hook that blocks it, all 5 tried, were blocked and then waited in the background. The task was solved in 5 of 5 runs without a rule, 5 of 5 with the line and 4 of 5 with the hook, because the hook itself crashed on the retries in one run. So the plain line was enough and the hook was a safety net.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>While the agent waits for a foreground command, it cannot move on.</p><p>Claude Code moves the command to the background only at the timeout, so the rule saves up to those two minutes and lets the agent choose what to do meanwhile.</p><p class="eff"><b>Effect measured:</b> in 15 <span class="term" data-term="headless-run">headless runs</span> (Sonnet, one task: wait 45 s for a background job), 5 of 5 runs without a rule waited with a sleep in the foreground, and 0 of 5 did with a line against it in CLAUDE.md. With a hook that blocks it, all 5 tried, were blocked and then waited in the background. The task was solved in 5 of 5 runs without a rule, 5 of 5 with the line and 4 of 5 with the hook, because the hook itself crashed on the retries in one run. So the plain line was enough and the hook was a safety net.</p></div></div>
       </li>
       <li id="rule-3">
         <div class="what">
@@ -611,14 +611,14 @@ body > .view-toggle { display: none !important; }
       <li id="rule-4">
         <div class="what">
           <h3 class="t"><span class="t-text">Give new scripts a time limit</span> <span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data showing that it pays off for you.">My preference</span></h3>
-          <p class="r">Give a new script that runs over a large folder tree a time limit built into the script or your tool's timeout setting, or run it in the background with progress lines and stop it if the lines stop coming. In Claude Code, the same environment variable <code>BASH_DEFAULT_TIMEOUT_MS</code> sets the timeout of a foreground command.</p>
+          <p class="r">Give a new <span class="term" data-term="script">script</span> that runs over a large folder tree a time limit built into the script or your tool's timeout setting, or run it in the background with progress lines and stop it if the lines stop coming. In Claude Code, the same environment variable <code>BASH_DEFAULT_TIMEOUT_MS</code> sets the timeout of a foreground command.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>I cannot know in advance how long a new script takes on a large folder tree. Without a time limit or progress lines, a hanging script looks just like a slow one.</p></div></div>
       </li>
       <li id="rule-5">
         <div class="what">
           <h3 class="t"><span class="t-text">Link node_modules into a new worktree</span> <span class="ev-pill ev-tested" tabindex="0" data-tip="I ran a controlled test that covers this rule. The result is on this page, whichever way it went.">Tested</span></h3>
-          <p class="r">In an npm project without workspaces, create a <span class="term" data-term="worktree">worktree</span> by linking <code>node_modules</code> from the main checkout when the lockfile and the Node version match (on Windows a junction, which is a link to a folder). If they do not match, or the worktree needs different dependencies, remove the link first (<code>rmdir node_modules</code> removes only the link) and then run <code>npm ci</code> inside the new worktree. Never run <code>npm ci</code> through the link, because it empties the main checkout's <code>node_modules</code>. In Claude Code, the setting <code>worktree.symlinkDirectories</code> links the folders you list into every worktree that Claude Code creates. It does not check the lockfile or the Node version, and it does not apply to worktrees made by your own script.</p>
+          <p class="r">In an npm project without workspaces, create a <span class="term" data-term="worktree">worktree</span> by linking <code>node_modules</code> from the main checkout when the <span class="term" data-term="lockfile">lockfile</span> and the Node version match (on Windows a junction, which is a link to a folder). If they do not match, or the worktree needs different dependencies, remove the link first (<code>rmdir node_modules</code> removes only the link) and then run <code>npm ci</code> inside the new worktree. Never run <code>npm ci</code> through the link, because it empties the main checkout's <code>node_modules</code>. In Claude Code, the setting <code>worktree.symlinkDirectories</code> links the folders you list into every worktree that Claude Code creates. It does not check the lockfile or the Node version, and it does not apply to worktrees made by your own script.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-5">Why</button><div class="why-body" id="why-5" hidden><p>The two checks, the lockfile and the Node version, guard against using packages that do not fit the project. Because a link shares one folder, what npm does inside the worktree can reach the main checkout. In a test in a tiny throwaway project, <code>npm install</code> replaced the link with the worktree's own folder and left the main checkout alone, but <code>npm ci</code> emptied the main checkout's <code>node_modules</code> before it installed into the worktree. After I had removed the link with <code>rmdir</code>, <code>npm ci</code> left the main checkout alone.</p><p class="eff"><b>Effect measured:</b> linking took 0.02 s, a copy 4.4 s and <code>npm ci</code> 8.6 s for the same worktree (<span class="term" data-term="median">median</span> of five runs).</p></div></div>
       </li>
@@ -700,7 +700,7 @@ body > .view-toggle { display: none !important; }
           <tr><td><code>npm ci</code></td><td>477</td><td>10.7 s</td><td>19.6 s</td></tr>
         </tbody>
       </table></div>
-      <p>All numbers come from my local transcripts (the .jsonl files Claude Code stores under ~/.claude/projects) from 1 October to 30 November 2026, measured with the script from Run it on your own logs. Pauses over 30 minutes are left out of both time rows, because otherwise nights would count as waiting.</p>
+      <p>All numbers come from my local <span class="term" data-term="transcript">transcripts</span> (the .jsonl files Claude Code stores under ~/.claude/projects) from 1 October to 30 November 2026, measured with the script from Run it on your own logs. Pauses over 30 minutes are left out of both time rows, because otherwise nights would count as waiting.</p>
 
       <p>The worktree test, run on 2026-12-06 in one npm project (540 MB of packages, 20,370 files) on Windows 10 with Node 24, five fresh worktrees per variant, time for the node_modules step only:</p>
       <div class="tw"><table class="wide">
@@ -718,11 +718,11 @@ body > .view-toggle { display: none !important; }
         <li>Times come from the timestamps of the transcript entries. A command's time includes any wait for a permission prompt, so it can be longer than the command itself.</li>
         <li>Agent time per back-and-forth includes my approvals of permission prompts and any time the agent waited for a background job. Reply time includes everything I did between back-and-forths, not only reading.</li>
         <li>Only rule 5 (time of link, copy and <code>npm ci</code>) and rule 2 (whether the agent waits in the foreground) were tested. How much time any rule saves was not measured, because that would need the same work done twice, with and without the rule.</li>
-        <li>The test of rule 2 is small: one task, one model, 5 runs per arm.</li>
+        <li>The test of rule 2 is small: one task, one <span class="term" data-term="model">model</span>, 5 runs per arm.</li>
         <li>The related tests and the full check ran on different changes, so the gap between their times is not a saving per change.</li>
         <li>Only my own work was measured: two main projects and a website on one machine.</li>
         <li>The worktree test ran in one project on one machine, without timing a full check through the link. The test of <code>npm install</code> and <code>npm ci</code> through a link used one tiny project with one package. I did not test tools that write a cache into the shared <code>node_modules</code>, nor the setting <code>worktree.symlinkDirectories</code> itself, because I made the link by hand.</li>
-        <li>The check-your-own-setup prompt was tested with one run per number, so it is a rough comparison.</li>
+        <li>The check-your-own-setup <span class="term" data-term="prompt">prompt</span> was tested with one run per number, so it is a rough comparison.</li>
         <li>The cost of the rules is a size estimate in tokens, not a measured cost.</li>
       </ul>
 
@@ -735,7 +735,7 @@ body > .view-toggle { display: none !important; }
     <details id="ch-sources">
       <summary>Sources</summary>
     <ul class="open">
-      <li><a href="https://code.claude.com/docs/en/settings-reference#worktree-symlinkdirectories" target="_blank" rel="noopener">Settings reference: <code>worktree.symlinkDirectories</code></a>, an array of directory paths relative to the repository root, default unset, so no directory is linked</li>
+      <li><a href="https://code.claude.com/docs/en/settings-reference#worktree-symlinkdirectories" target="_blank" rel="noopener">Settings reference: <code>worktree.symlinkDirectories</code></a>, an array of directory paths relative to the <span class="term" data-term="repository">repository</span> root, default unset, so no directory is linked</li>
       <li><a href="https://code.claude.com/docs/en/worktrees" target="_blank" rel="noopener">Worktrees</a>, removing a worktree deletes only the link when a folder inside it is an NTFS junction or a directory symlink</li>
       <li><a href="https://code.claude.com/docs/en/interactive-mode#background-bash-commands" target="_blank" rel="noopener">Interactive mode: Background Bash commands</a></li>
       <li><a href="https://code.claude.com/docs/en/tools-reference" target="_blank" rel="noopener">Tools reference</a>, <code>run_in_background</code>, the default Bash timeout of two minutes, foreground commands that move to the background at the timeout, and the Monitor tool</li>
