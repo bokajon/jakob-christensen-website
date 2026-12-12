@@ -277,7 +277,7 @@ ${sitePagesCss}
     <p class="dl" id="download">
       <a class="btn" href="/${dlPath}" download>${dlIcon} Download ${s.dl.endsWith(".zip") ? "ZIP" : "SKILL.md"}</a>
       <a href="/agent-skills/${s.name}/SKILL.md">Read SKILL.md</a>
-      ${s.name === "badge" ? '<a href="/agent-skills/badge/LICENSE" download>MIT License</a>' : `<a href="${GITHUB}/plugins/${s.name}/skills/${s.name}" target="_blank" rel="noopener">GitHub Source</a>`}
+      <a href="${GITHUB}/plugins/${s.name}/skills/${s.name}" target="_blank" rel="noopener">GitHub Source</a>${s.name === "badge" ? '\n      <a href="/agent-skills/badge/LICENSE" download>MIT License</a>' : ""}
     </p>
     ${textWithChain(s).join("\n    ")}
     ${factSheet(s.name)}
