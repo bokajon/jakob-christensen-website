@@ -591,10 +591,10 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <a href="/agent-skills/workaround/SKILL.md">Read SKILL.md</a>
       <a href="https://github.com/bokajon/skills/tree/main/plugins/workaround/skills/workaround" target="_blank" rel="noopener">GitHub Source</a>
     </p>
-    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/workaround/demo-start.webp" aria-label="After a failed retry, the agent prints the report to PDF and checks all three pages."><source src="/skills/workaround/demo.webm" type="video/webm"><source src="/skills/workaround/demo.mp4" type="video/mp4"></video></figure>
     <p><span class="term" data-term="agent">Agents</span> sometimes hit the same obstacle and try the same thing again and again.</p>
     <p><strong>This <span class="term" data-term="skill">skill</span> finds another way to your goal when something outside your control blocks the direct one, such as a failing tool or a missing feature.</strong></p>
     <p>It stops at permission and security checks and never tries to get around them. It also asks before system-wide changes, and before deleting something that cannot be restored.</p>
+    <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/workaround/demo-start.webp" aria-label="After a failed retry, the agent prints the report to PDF and checks all three pages."><source src="/skills/workaround/demo.webm" type="video/webm"><source src="/skills/workaround/demo.mp4" type="video/mp4"></video></figure>
     <figure class="shot"><img src="/skills/workaround/workflow_r1_v1.png" width="2172" height="724" alt="Diagram of the workaround flow: name the blocker, stop and ask at a guard, collect and pick routes, ask before a route beyond the project, verify, and report or stop." loading="lazy"><figcaption>Left out are the single retry of a failure that looks transient, which comes only after the safety check, and the early end of the search once one route is clearly safe. When the user refuses a route and none is left, the skill also stops and reports what it tried.</figcaption></figure>
     <p>Start it with <code>/workaround</code>.</p>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
