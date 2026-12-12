@@ -14,7 +14,7 @@ const fail = (msg) => { console.error("FAIL: " + msg); errors++; };
 function htmlCounts(html) {
   return groups.map((g) => {
     const esc = g.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace("'", "(?:'|&#39;|&rsquo;|’)");
-    const m = html.match(new RegExp(`<h2[^>]*>${esc}(?:<span class="h2-note">[^<]*</span>)?</h2>(?:(?!<h2)[\\s\\S])*?<ol[^>]*>([\\s\\S]*?)</ol>`));
+    const m = html.match(new RegExp(`<h2[^>]*>${esc}(?: <button[^>]*>[\\s\\S]*?</button>)?(?:<span class="h2-note">[^<]*</span>)?</h2>(?:(?!<h2)[\\s\\S])*?<ol[^>]*>([\\s\\S]*?)</ol>`));
     return m ? (m[1].match(/<li/g) || []).length : (g === groups[1] ? 0 : null);
   });
 }
