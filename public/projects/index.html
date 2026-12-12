@@ -280,6 +280,9 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
 .id-sk b .fav { margin: 0 0.45rem 0 0; }
 .id-sk b .fav-dot, .id-sk b .fav-square { margin: 0 calc(0.45rem + 0.16875rem) 0 0.16875rem; }
 .fav-legend { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.6rem; row-gap: 0.3rem; margin: -1.2rem 0 1.6rem; padding: 0.55rem 0.9rem; border: 1px solid var(--border); border-radius: 0.6rem; background: color-mix(in srgb, var(--surface) 60%, transparent); font-size: 0.77rem; line-height: 1.4; color: color-mix(in srgb, var(--muted) 75%, transparent); }
+/* Quiet header between Which skill when? and the legend, with more room above it (Jakob 2026-12-12) */
+.which-skill + .id-sec-all { margin-top: 3.6rem; }
+.id-sec-all + .fav-legend { margin-top: 0; }
 .fav-legend > span { display: flex; align-items: center; }
 .fav-legend .fav { margin: 0 0.35rem 0 0; flex: none; top: 0; }
 .fav-legend .fav-dot, .fav-legend .fav-square { margin: 0 0.35rem 0 0.16875rem; }

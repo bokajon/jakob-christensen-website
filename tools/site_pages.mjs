@@ -108,6 +108,7 @@ export function skillsMain(data) {
   const kits = data.kits.map((k, i) => `<section data-n="${k.id === "3d" ? "3D" : i + 1}" id="kit-${k.id}">${foldHead("kit-" + k.id, esc(k.name))}<div class="id-body" id="kit-${k.id}-body"><p>${esc(k.when)}</p><p class="id-members">${k.members.map((m) => `<a href="/skills/${m}/">/${m}</a>`).join(" · ")}</p>${k.zip ? `<a class="pj-go" href="${abs(k.zip)}" download>Toolkit ZIP · ${k.zipCount || k.members.length}</a>` : ""}</div></section>`).join("");
   return `<header class="sn-head"><h1>Skills</h1><p>Tools for coding agents, each one grown out of my own workflow. Take what fits and adjust it to your liking.</p></header>
     ${whichSkill()}
+    <header class="id-sec id-sec-all" id="all-skills"><h2>All skills</h2><p>Grouped by the kind of job they do.</p></header>
     ${legendBar(data)}<div class="id-tl">${crews}</div>
     <header class="id-sec" id="toolkits"><h2>Toolkits</h2><p>One set for each stage of work.</p></header>
     <div class="id-tl">${kits}</div>`;
@@ -164,6 +165,9 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
 .id-sk b .fav { margin: 0 0.45rem 0 0; }
 .id-sk b .fav-dot, .id-sk b .fav-square { margin: 0 calc(0.45rem + 0.16875rem) 0 0.16875rem; }
 .fav-legend { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.6rem; row-gap: 0.3rem; margin: -1.2rem 0 1.6rem; padding: 0.55rem 0.9rem; border: 1px solid var(--border); border-radius: 0.6rem; background: color-mix(in srgb, var(--surface) 60%, transparent); font-size: 0.77rem; line-height: 1.4; color: color-mix(in srgb, var(--muted) 75%, transparent); }
+/* Quiet header between Which skill when? and the legend, with more room above it (Jakob 2026-12-12) */
+.which-skill + .id-sec-all { margin-top: 3.6rem; }
+.id-sec-all + .fav-legend { margin-top: 0; }
 .fav-legend > span { display: flex; align-items: center; }
 .fav-legend .fav { margin: 0 0.35rem 0 0; flex: none; top: 0; }
 .fav-legend .fav-dot, .fav-legend .fav-square { margin: 0 0.35rem 0 0.16875rem; }
