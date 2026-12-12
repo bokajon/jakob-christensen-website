@@ -23,6 +23,16 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192_v4.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon_v4.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/attic","description":"Archives sessions that have a ✓ check mark in Claude Code Desktop","url":"https://jakobchristensen.com/skills/attic/","codeRepository":"https://jakobchristensen.com/agent-skills/attic/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script src="/skills/player.js" defer></script>
+  <style>
+    .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121211;aspect-ratio:16/9}
+    .shot video:has(source[media]){aspect-ratio:auto 1680/658}
+    @media(max-width:700px){.shot video:has(source[media]){aspect-ratio:auto 760/1028}}
+    .clip-bar{display:flex;align-items:center;gap:.6rem;font:14px monospace;white-space:nowrap}
+    .clip-bar button{width:50px;height:50px;border:none;background:none;color:inherit;cursor:pointer;font-size:17px}
+    .clip-bar input{flex:1;min-width:0;height:44px;accent-color:var(--accent);cursor:pointer}
+    .clip-bar button:hover{color:var(--accent)}
+  </style>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; }
     * { box-sizing: border-box; }
@@ -586,7 +596,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <p>The ✓ check mark is your decision, so the skill does not judge the work and asks nothing. A pinned session with a ✓ is unpinned first. A session with a ✓ stays if one of its sub-sessions has no ✓ or is still running, because the app archives a parent together with its sub-sessions. The skill also skips sessions that are running or were active in the last 20 minutes. It never deletes anything, and archived sessions can be restored.</p>
     <h2>Which chats stay in the sidebar?</h2>
     <p>Four of these five chats have a ✓. Only two are ready to archive. One marked chat is still running, and another was active just four minutes ago.</p>
-    <figure class="shot"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/skills/attic/example-reduced.webp"><img src="/skills/attic/example.webp" width="1440" height="810" loading="lazy" alt="The release notes and login fix move to the archive. The running review, the unmarked color discussion and the recently active menu chat stay in the sidebar."></picture><figcaption>The color discussion stays because it has no ✓. You can restore either archived chat later.</figcaption></figure>
+    <figure class="shot"><video controls muted loop playsinline preload="metadata" aria-label="The release notes and login fix move to the archive. The running review, the unmarked color discussion and the recently active menu chat stay in the sidebar."><source src="/skills/attic/example.mp4" type="video/mp4"></video><figcaption>The color discussion stays because it has no ✓. You can restore either archived chat later.</figcaption></figure>
     <h2>How to start</h2>
     <p>It needs the Claude desktop app (Code tab). Start it with <code>/attic</code>, or ask it to archive all sessions marked with ✓. It pairs with /stamped, which sets the ✓ check mark.</p>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>

@@ -23,6 +23,16 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192_v4.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon_v4.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"/badge","description":"Marks Codex chats by role in the sidebar","url":"https://jakobchristensen.com/skills/badge/","codeRepository":"https://jakobchristensen.com/agent-skills/badge/SKILL.md","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Jakob Christensen","url":"https://jakobchristensen.com/"}}</script>
+  <script src="/skills/player.js" defer></script>
+  <style>
+    .shot video{display:block;width:100%;height:auto;border-radius:8px;cursor:pointer;background:#121211;aspect-ratio:16/9}
+    .shot video:has(source[media]){aspect-ratio:auto 1680/658}
+    @media(max-width:700px){.shot video:has(source[media]){aspect-ratio:auto 760/1028}}
+    .clip-bar{display:flex;align-items:center;gap:.6rem;font:14px monospace;white-space:nowrap}
+    .clip-bar button{width:50px;height:50px;border:none;background:none;color:inherit;cursor:pointer;font-size:17px}
+    .clip-bar input{flex:1;min-width:0;height:44px;accent-color:var(--accent);cursor:pointer}
+    .clip-bar button:hover{color:var(--accent)}
+  </style>
   <style>
     :root { color-scheme: dark; --bg:#121110; --fg:#f0eeec; --muted:#a29d98; --border:#2e2b29; --accent:#daae46; --surface:#1c1a19; }
     * { box-sizing: border-box; }
@@ -577,7 +587,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <p>A finished chat keeps its check mark. For example, “✓ Fix login crash” becomes “✓ 🐛 Fix login crash”. That keeps the first character where <a href="/skills/stamped/">/stamped</a>, <a href="/skills/attic/">/attic</a> and <a href="/skills/tidy-sessions/">/tidy-sessions</a> expect it. Those skills use Claude desktop tools. Badge never decides whether work is finished.</p>
     <h2>Preview the sidebar</h2>
     <p>Run <code>$badge preview</code> to see proposed changes without saving them. Run <code>$badge all</code> or say “Badge All” to apply the basic emoji rule to a fresh snapshot, including pinned Codex chats. Neither command adds optional details. Badge skips ChatGPT and archived chats and reports how much of the sidebar it could see. It never searches your whole history.</p>
-    <figure class="shot"><picture><source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="/skills/badge/sidebar-mobile-reduced.webp" width="760" height="1028"><source media="(prefers-reduced-motion: reduce)" srcset="/skills/badge/sidebar-reduced.webp"><source media="(max-width: 700px)" srcset="/skills/badge/sidebar-mobile.webp" width="760" height="1028"><img src="/skills/badge/sidebar.webp" width="1680" height="658" loading="lazy" alt="After $badge all, Fix login crash gains a bug emoji, New chat becomes Compare databases, the check mark stays first in Write release notes and Choose colors keeps its palette."></picture><figcaption>In this fictional sidebar, only “New chat” gets new wording. Its task was to compare databases.</figcaption></figure>
+    <figure class="shot"><video controls muted loop playsinline preload="metadata" aria-label="After $badge all, Fix login crash gains a bug emoji, New chat becomes Compare databases, the check mark stays first in Write release notes and Choose colors keeps its palette."><source media="(max-width: 700px)" src="/skills/badge/sidebar-mobile.mp4" type="video/mp4"><source src="/skills/badge/sidebar.mp4" type="video/mp4"></video><figcaption>In this fictional sidebar, only “New chat” gets new wording. Its task was to compare databases.</figcaption></figure>
     <p>Badge checks the title again just before saving and reads it back afterwards. A simultaneous edit can still slip between those steps. Without native Codex chat tools, you get suggestions only.</p>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
