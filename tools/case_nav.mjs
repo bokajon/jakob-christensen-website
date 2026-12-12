@@ -60,7 +60,7 @@ const ADDR = "jak.christensen@gmail.com";
 export const SITE = [["Skills", "/skills/"], ["Cases", "/case-files/"], ["Projects", "/projects/"]];
 // No tooltips on the name and on Skills, Cases, Projects (Jakob, 2026-12-11).
 export const tipEsc = (t) => String(t || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-export const LINKEDIN = "https://www.linkedin.com/in/TODO";
+export const LINKEDIN = "https://www.linkedin.com/in/christensenjakob";
 // Mail and LinkedIn icons for the icon-only buttons next to the accessibility button: same stroke (1.6) and scale (24 units = 1.2rem) as its icon (public/a11y.js),
 // and their ink runs from y 1.2 to 22.8 like its circle, so all three icons line up at the top and bottom (Jakob, 2026-12-12).
 const MAIL_ICON = '<svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2h24v20H2zM2 2.6l12 9.4 12-9.4"/></svg>';
