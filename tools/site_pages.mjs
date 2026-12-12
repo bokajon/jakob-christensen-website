@@ -77,11 +77,11 @@ export const projectsSideBody = () => "";
 const mark = (k) => (k ? `<span class="fav fav-${k.kind}${k.gold ? "" : " fav-off"}" role="img" aria-label="${esc(k.title)}" title="${esc(k.title)}"></span>` : "");
 const skillRow = (s, marks = {}) => `<div class="id-sk"><b>${mark(marks[s.name])}<a href="/skills/${s.name}/">/${s.name}</a></b><span>${esc(s.sum)}</span></div>`;
 // The homepage legend as a bar above the list, showing only the marks the list uses (Jakob, 2026-12-11: mockup D).
-const LEGEND_ROWS = [["dot", "for any coding agent"], ["square", "for Claude Code"], ["diamond", "for Claude Code Desktop"], ["codex", "for the Codex app"]];
+const LEGEND_ROWS = [["dot", "for any coding agent"], ["square", "for Claude Code"], ["diamond", "for Claude Code Desktop"], ["codex", "for Codex Desktop"]];
 function legendBar(data) {
   const all = {}, gold = {};
   for (const c of data.crews) for (const s of c.skills) { const k = data.marks[s.name]; if (k) { all[k.kind] = true; if (k.gold) gold[k.kind] = true; } }
-  const rows = LEGEND_ROWS.filter(([k]) => all[k]).map(([k, t]) => `<span><span class="fav fav-${k} fav-off" aria-hidden="true"></span>${t}</span>`);
+  const rows = LEGEND_ROWS.filter(([k]) => all[k]).map(([k, t]) => `<span><span class="fav fav-${k} fav-off" aria-hidden="true"${k === "codex" ? ` title="${esc(t)}"` : ""}></span>${t}</span>`);
   const golds = LEGEND_ROWS.filter(([k]) => gold[k]).map(([k]) => `<span class="fav fav-${k}" aria-hidden="true"></span>`).join("");
   if (golds) rows.push(`<span>${golds}Jakob's favorites</span>`);
   return rows.length ? `<p class="fav-legend">${rows.join("")}</p>` : "";
