@@ -272,6 +272,10 @@
     .skills details.skill-off .skill-open { visibility: hidden; /* no ZIP/MD pill and no page button on a greyed-out row, the column keeps its width so the summary stays in line (Jakob, 2026-12-10) */ }
     .skill-head .wip { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.07em; color: var(--muted); line-height: 1; /* WIP sits in the ZIP/MD column instead of after the name, tooltip "Work in Progress" (Jakob, 2026-12-11) */ }
     .skills details.skill-off .download { display: none; }
+    .skills details { transition: opacity 250ms ease; }
+    .skills:has(details[open]:not(.is-closing)) details:not([open]):not(.skill-off) { opacity: 0.4; /* an open skill greys out the other rows of its group, they stay clickable and brighten on hover (Jakob, 2026-12-12) */ }
+    .skills:has(details[open]:not(.is-closing)) details:not([open]):not(.skill-off):hover { opacity: 0.8; }
+    @media (prefers-reduced-motion: reduce) { .skills details { transition: none; } }
     .skill-sum { flex-basis: 100%; margin-left: 0; font-size: 0.9rem; line-height: 1.45; color: var(--muted); }
     @media (min-width: 40rem) {
       .skill-head { display: grid; grid-template-columns: 12.25rem 5.5rem minmax(0, 1fr); gap: 0; align-items: baseline; padding-block: 0.675rem; }
