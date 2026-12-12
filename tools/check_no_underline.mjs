@@ -1,6 +1,6 @@
 // No link on the site is underlined, not at rest and not on hover (Jakob, 2026-11-28, repeated 2026-12-11).
 // Fails on every CSS rule that sets an underline, in tools/ sources and hand-written public/ files.
-// Allowed: the dotted tooltip marker on .term and .tl (not links, a learning cue).
+// Allowed: the dotted tooltip marker on .term and .tl (not links, a learning cue), and html.ul from public/a11y.js: "Underline all links" is a choice the reader makes in the accessibility menu (Jakob, 2026-12-12).
 // Usage: node tools/check_no_underline.mjs
 import fs from "node:fs";
 import path from "node:path";
@@ -9,7 +9,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace
 // build output of other repos or bundled third-party code: not written here
 const SKIP = new Set(["node_modules", ".git", "niagara-workshop", "niagara-tutor-ui", "students-on-the-loose", "art", "little-lights", "tinkerlodge", "assets", "vendor"]);
 const EXT = new Set([".html", ".css", ".js", ".mjs"]);
-const ALLOW = /^\s*\.(term|tl)\b/;
+const ALLOW = /^\s*(\.(term|tl)\b|html\.ul\b)/;
 
 const files = [];
 function walk(dir) {

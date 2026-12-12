@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+<script src="/a11y.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jakob Christensen - Tools, Toys &amp; Tinkering</title>
   <meta name="description" content="Tools, toys and tinkering by Jakob Christensen: free agent skills, case studies and other tools and projects.">
@@ -740,8 +741,10 @@
   :root[data-view="classic"] .group-cases .group-icon { rotate: var(--tilt, 3.5deg); }
   /* "Contact me" at the end of the gold line next to "Agent Skills" (Jakob, 2026-12-12, idea 7 of 15 in .scratch/contact-ideen/): the outlined button of the Case page sidebar (tools/case_nav.mjs .cs-contact).
      A click copies the address, then a card says "Email copied" and offers "Open mail app" (mailto) for about 4 s. Ctrl, Shift or Cmd click and pages without JS use the mailto href. */
-  .h2-row { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.5rem; }
-  .h2-row h2 { flex: 1; margin-bottom: 0 !important; }
+  .h2-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; margin-bottom: 0.5rem; }
+  .h2-row h2 { flex: 1 0 auto; white-space: nowrap; } /* on a phone the heading keeps one line and the two buttons move to their own line, right-aligned (mobile pass 2026-12-12) */
+  .h2-tools { display: flex; align-items: center; gap: 0.45rem; margin-left: auto; } /* Contact me and the accessibility button (public/a11y.js) stay together, on a phone on their own line (Jakob, 2026-12-12) */
+  .h2-row h2 { margin-bottom: 0 !important; }
   .contact { position: relative; display: inline-block; flex: none; }
   .contact-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; padding: .35rem .8rem; border: 1px solid var(--border); border-radius: .5rem; font-size: .88rem; line-height: 1.4; color: var(--muted); white-space: nowrap; transition: color .15s ease, border-color .15s ease; }
   .contact-btn:hover, .contact-btn:focus-visible, .contact.is-copied .contact-btn { color: var(--accent); border-color: var(--accent); outline: none; }
@@ -756,7 +759,7 @@
   .contact-copied a { color: var(--accent); transition: color .15s ease; }
   .contact-copied a:hover, .contact-copied a:focus-visible { color: var(--fg); }
   .contact-copied span.is-ok::before { content: ""; display: inline-block; width: .85em; height: .85em; margin-right: .4em; vertical-align: -.08em; background: #8fb58c; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center / contain no-repeat; }
-  @media (pointer: coarse) { .contact-btn { padding-block: .55rem; } }
+  @media (pointer: coarse) { .contact-btn { min-height: 2.75rem; } } /* as high as the accessibility button next to it */
   @media (prefers-reduced-motion: reduce) { .contact-btn, .contact-btn::after, .contact-copied, .contact-copied a { transition: none; } }
 </style>
 </head>
@@ -769,7 +772,7 @@
     <div class="layout-nav">
       <div class="content">
         <div class="card card-main">
-          <div class="h2-row"><h2>Agent Skills</h2><span class="contact"><a class="contact-btn" href="mailto:jak.christensen@gmail.com" data-act="mail" aria-label="Contact me: copy email address jak.christensen@gmail.com" data-tip="jak.christensen@gmail.com"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span>Contact me</span></a><span class="contact-copied" role="status" aria-live="polite"><span>Email copied</span><a href="mailto:jak.christensen@gmail.com">Open mail app</a></span></span></div>
+          <div class="h2-row"><h2>Agent Skills</h2><span class="h2-tools"><span class="contact"><a class="contact-btn" href="mailto:jak.christensen@gmail.com" data-act="mail" aria-label="Contact me: copy email address jak.christensen@gmail.com" data-tip="jak.christensen@gmail.com"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span>Contact me</span></a><span class="contact-copied" role="status" aria-live="polite"><span>Email copied</span><a href="mailto:jak.christensen@gmail.com">Open mail app</a></span></span><button type="button" class="a11y-open" data-a11y-open aria-label="Accessibility settings" data-tip="Accessibility settings"></button></span></div>
           <p class="desc">Each skill grew out of my own workflow, and every project sharpens it. Some run through almost everything I do with AI. Take what fits and make it yours.</p>
           <p class="start-line">New here? Start with <a class="start-skill" href="#s-cheap-agents" data-jump="s-cheap-agents" data-skills="cheap-agents">/cheap-agents</a>, <a class="start-skill" href="#s-fresh" data-jump="s-fresh" data-skills="fresh">/fresh</a> or <a class="start-skill" href="#s-touch-grass" data-jump="s-touch-grass" data-skills="touch-grass">/touch-grass</a>.</p>
           <div class="group-divider" role="presentation"><span>Skills</span></div>

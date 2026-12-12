@@ -194,6 +194,7 @@ for (const s of skills) {
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script src="/a11y.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(desc)}">
@@ -296,6 +297,7 @@ function sitePage({ path: pth, title, desc, label, on, body, main }) {
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script src="/a11y.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(desc)}">
