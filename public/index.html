@@ -1823,12 +1823,10 @@
 (function () {
   var a = document.querySelector("footer .mail-copy"), note = document.querySelector("footer .mail-copied"), timer;
   if (!a) return;
-  var anchor = a;
   function done() {
     note.textContent = "Email copied";
     var Z = (parseFloat(getComputedStyle(document.documentElement).zoom) || 1);
-    var r = anchor.getBoundingClientRect(), half = note.offsetWidth * Z / 2 || 40; /* zoom 0.9: rects in screen pixels, style in page pixels */
-    anchor = a;
+    var r = a.getBoundingClientRect(), half = note.offsetWidth * Z / 2 || 40; /* zoom 0.9: rects in screen pixels, style in page pixels */
     note.style.position = "fixed";
     note.style.margin = "0";
     note.style.transform = "translateY(-100%)";
@@ -1854,17 +1852,6 @@
     ta.remove();
     if (ok) done(); else openMail();
   });
-  /* A click on the header (name and tagline) copies the address too, like the name in the footer. */
-  var head = document.querySelector("header");
-  if (head) {
-    head.style.cursor = "pointer";
-    head.addEventListener("click", function (e) {
-      if (e.target.closest("a, button")) return;
-      if (window.getSelection && String(window.getSelection())) return;
-      anchor = e.target.closest("h1, .subtitle") || head;
-      a.click();
-    });
-  }
 })();
 </script>
 <script>
