@@ -75,8 +75,6 @@ Many Node processes are normal, because editors start some too, for example thei
 
 I tested this prompt in a scratch project. The result is under Claims checked.
 
-## What these rules cost
-
 The seven agent rules above are 1,195 characters, about 300 tokens. Your agent reads them in every session and Anthropic advises keeping that file short, so the rules should replace lines you already have, not add to them. This prompt compares them with your file:
 
 ```

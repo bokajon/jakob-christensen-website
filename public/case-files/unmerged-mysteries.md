@@ -102,8 +102,6 @@ Paste these rules into the file your agent reads at the start of every session: 
 
    Effect measured: in the controlled test the agent changed the to-do file in 6 of 23 runs with the rules and in none of 24 without them.
 
-## What these rules cost
-
 Every line in the rules file is read on every request. These six rules come to about 480 tokens. That is small, but [Case #010](https://jakobchristensen.com/case-files/the-correction-always-rings-twice/) recommends a short rules file, so do not paste them blindly. Give your agent this prompt first and paste the six rules below it:
 
 ```

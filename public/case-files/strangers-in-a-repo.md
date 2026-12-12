@@ -50,7 +50,7 @@ Claude Code reads CLAUDE.md, Codex reads AGENTS.md, and Antigravity reads AGENTS
 
    It matters because of the volume: on 8 December alone Claude started 192 headless Codex runs, and on 1 December Antigravity started 58 conversations in one burst and hit a quota error in 10 of its 71 log files.
 
-Every line in a rules file is read on every request. The three rules above are 1,200 characters, about 300 tokens, and they go into all rule files.
+These three rules cost about 300 tokens on every request (1,200 characters), and they go into every rules file.
 
 ## Habits for you
 

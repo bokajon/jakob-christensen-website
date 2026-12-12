@@ -50,7 +50,7 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    Why: 27 of the 104 stops ended on a report with parts left unbuilt. A report that sounds finished makes me believe the job is done, so I find the open part late.
 
-Every line in a rules file is read on every request. The four rules above, as downloaded, are 652 characters, about 163 tokens (characters divided by 4).
+These four rules cost about 163 tokens on every request (652 characters as downloaded).
 
 ## Habits for you
 

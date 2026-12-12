@@ -130,9 +130,7 @@ Paste the rules into the file your agent reads at the start of every session: CL
 
    The saving is calculated from the first 60 Sonnet runs, but the price of the reruns is measured, because I ran all four.
 
-### What these rules cost
-
-Every line in a rules file is read on every request. The two rules above come to 496 characters as downloaded, about 124 tokens.
+These two rules cost about 124 tokens on every request (496 characters as downloaded).
 
 ## Habits for you
 

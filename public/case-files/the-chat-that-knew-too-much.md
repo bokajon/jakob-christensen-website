@@ -48,9 +48,7 @@ Paste the rules into the file your agent reads at the start of every session: CL
 
    Why: A handoff file is easiest to write when nothing is half done, and the next session does not inherit a task that stopped in the middle.
 
-## What these rules cost
-
-Every line in a rules file is read on every request. The two rules above, as you download them, are 617 characters, which is roughly 154 tokens. The [/fresh](https://jakobchristensen.com/skills/fresh/) skill writes that handoff file in a fixed way.
+These two rules cost about 154 tokens on every request (617 characters as downloaded). The [/fresh](https://jakobchristensen.com/skills/fresh/) skill writes that handoff file in a fixed way.
 
 ## Claims checked
 

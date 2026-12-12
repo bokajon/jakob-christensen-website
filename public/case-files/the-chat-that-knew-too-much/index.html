@@ -192,6 +192,7 @@
     @media (prefers-reduced-motion: reduce) { .rules .why .why-body, .rules .why .lab::after { animation: none; transition: none; } }
     .rules .why .eff { margin-top: .5rem; font-size: .8125rem; color: var(--learn); }
     .box { margin: 2.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+    #rule-cost.box { margin: 1.25rem 0 0; padding: 0; border: 0; background: none; } #rule-cost p { color: var(--muted); font-size: .875rem; } #rule-cost > p:first-child { margin-top: 0; }
     .box h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
     .box p, .box ul { max-width: none; margin: .5rem 0 0; }
     .box ul { padding-left: 1.2rem; } .box li + li { margin-top: .4rem; }
@@ -637,8 +638,7 @@ body > .view-toggle { display: none !important; }
     </ol>
 
     <section class="box" id="rule-cost">
-      <h2>What these rules cost</h2>
-      <p>Every line in a rules file is read on every request. The two rules above, as you download them, are 617 characters, which is roughly 154 tokens. The <a href="/skills/fresh/">/fresh</a> <span class="term" data-term="skill">skill</span> writes that handoff file in a fixed way.</p>
+      <p>These two rules cost about 154 tokens on every request (617 characters as downloaded). The <a href="/skills/fresh/">/fresh</a> <span class="term" data-term="skill">skill</span> writes that handoff file in a fixed way.</p>
     </section>
 
     <p class="more">Details</p>

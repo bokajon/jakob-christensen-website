@@ -190,6 +190,7 @@
     /* Content pass 2026-12-06: rule labels, boxes, prompts */
     .rules .skill > b:first-child { margin-right: .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
     .box { margin: 2.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+    #rule-cost.box { margin: 1.25rem 0 0; padding: 0; border: 0; background: none; } #rule-cost p { color: var(--muted); font-size: .875rem; } #rule-cost > p:first-child { margin-top: 0; }
     .box h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
     .box p, .box ul { max-width: none; margin: .5rem 0 0; }
     .box ul { padding-left: 1.2rem; } .box li + li { margin-top: .4rem; }
@@ -647,7 +648,6 @@ body > .view-toggle { display: none !important; }
     <p>Running long commands in the background and never waiting in a loop is the subject of <a href="/case-files/a-study-in-waiting/">Case #002</a>. It matters here because each check on whether a command has finished sends a new request that carries the whole conversation. Requests whose only action was a sleep in the foreground were 1.2 % of all requests and 0.6 % of my usage.</p>
 
     <section class="box" id="rule-cost">
-      <h2>What these rules cost</h2>
       <p>The five rules come to about 240 tokens (945 characters). Like every line of an always-loaded file, they go out with every request, which is why <a href="/case-files/the-correction-always-rings-twice/">Case #010</a> asks for a short file. To compare them with your own rules file, save the downloaded rules as claude-code-usage-rules.md in your project and give your agent this <span class="term" data-term="prompt">prompt</span>:</p>
       <pre id="p-costcheck"><code>Read my CLAUDE.md (or AGENTS.md) and the rules in the file claude-code-usage-rules.md. Compare them and give me three lists: which of these rules I already have, which contradict something I wrote, and which are missing. Change nothing.</code></pre>
       <button class="btn copy" type="button" data-copy="p-costcheck">Copy the prompt</button>

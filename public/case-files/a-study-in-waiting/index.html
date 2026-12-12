@@ -180,6 +180,7 @@
     @media (prefers-reduced-motion: reduce) { .rules .why .why-body, .rules .why .lab::after { animation: none; transition: none; } }
     .rules .why .eff { margin-top: .5rem; font-size: .8125rem; color: var(--learn); }
     .box { margin: 2.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+    #rule-cost.box { margin: 1.25rem 0 0; padding: 0; border: 0; background: none; } #rule-cost p { color: var(--muted); font-size: .875rem; } #rule-cost > p:first-child { margin-top: 0; }
     .box h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
     .box p, .box ul { max-width: none; margin: .5rem 0 0; }
     .box ul { padding-left: 1.2rem; } .box li + li { margin-top: .4rem; }
@@ -669,7 +670,6 @@ body > .view-toggle { display: none !important; }
     </section>
 
     <section class="box" id="rule-cost">
-      <h2>What these rules cost</h2>
       <p>Every line in a rules file is read on every request, and Anthropic's best practices page says the file works best short. The five rules above are 2,070 characters in the downloaded file, which is about 518 <span class="term" data-term="token">tokens</span> (characters divided by 4).</p>
       <p>Rules of your own may overlap or disagree with these. Before you paste anything, give your agent this, followed by the downloaded rules:</p>
 <pre id="p-costcheck"><code>Compare my CLAUDE.md with the rules below. For each rule, tell me whether I already have it (even in other words), whether it contradicts something in my file, or whether it is missing. Quote the line of my file you matched it with. Do not change any file.</code></pre>

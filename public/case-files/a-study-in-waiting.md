@@ -88,8 +88,6 @@ node measure-session-time.mjs --from 2026-10-01 --to 2026-11-30 --cmd "npm run c
 
 It prints the number of sessions, the median and the 90th percentile of both times, the share of agent time and one line per command. Replace the five `--cmd` values with the commands of your own project, such as `npm test`. The order of the `--cmd` values matters, because a call that matches several of them, such as `npm run lint && vitest related`, counts once, under the first one given. It can only count session files that still exist, and Claude Code deletes them after 30 days by default, so a two-month window finds only the last month. You can raise that with the setting `cleanupPeriodDays` in your settings file.
 
-## What these rules cost
-
 Every line in a rules file is read on every request, and Anthropic's best practices page says the file works best short. The five rules above are 2,070 characters in the downloaded file, which is about 518 tokens (characters divided by 4).
 Rules of your own may overlap or disagree with these. Before you paste anything, give your agent this, followed by the downloaded rules:
 

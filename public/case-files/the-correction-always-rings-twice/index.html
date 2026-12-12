@@ -192,6 +192,7 @@
     @keyframes why-in { from { opacity: 0; transform: translateY(-4px); } }
     @media (prefers-reduced-motion: reduce) { .rules .why .why-body, .rules .why .lab::after { animation: none; transition: none; } }
     .box { margin: 2.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+    #rule-cost.box { margin: 1.25rem 0 0; padding: 0; border: 0; background: none; } #rule-cost p { color: var(--muted); font-size: .875rem; } #rule-cost > p:first-child { margin-top: 0; }
     .box h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
     .box p, .box ul { max-width: none; margin: .5rem 0 0; }
     .box ul { padding-left: 1.2rem; } .box li + li { margin-top: .4rem; }
@@ -676,8 +677,7 @@ body > .view-toggle { display: none !important; }
     </ol>
 
     <section class="box" id="rule-cost">
-      <h2>What these rules cost</h2>
-      <p>The seven rules above are 2,212 characters as downloaded, which is about 550 tokens by the rough rule of four characters per token. My own file cost 9,221 tokens at the start of each session before the fourth trim and 7,817 tokens after it.</p>
+      <p>These seven rules cost about 550 tokens on every request (2,212 characters as downloaded, four characters per token). My own file cost 9,221 tokens at the start of each session before the fourth trim and 7,817 tokens after it.</p>
     </section>
 
     <section class="box" id="built-in">

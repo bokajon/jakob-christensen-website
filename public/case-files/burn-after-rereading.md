@@ -97,9 +97,7 @@ Paste the rules into the file your agent reads at the start of every session: CL
 
    Why: By the docs, a rule with a path loads when matching files are used, and a skill loads its full text only when it is called. A called skill stays in the context for the rest of the session, so a long skill has a price too.
 
-### What these rules cost
-
-The four rules above are 1,167 characters as you download them, which is about 290 tokens (characters divided by four).
+These four rules cost about 290 tokens on every request (1,167 characters as downloaded).
 
 ## Habits for you
 

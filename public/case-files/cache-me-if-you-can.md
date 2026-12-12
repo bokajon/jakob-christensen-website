@@ -75,8 +75,6 @@ Handing off to a fresh session at a natural break once the context reaches about
 
 Running long commands in the background and never waiting in a loop is the subject of [Case #002](https://jakobchristensen.com/case-files/a-study-in-waiting/). It matters here because each check on whether a command has finished sends a new request that carries the whole conversation. Requests whose only action was a sleep in the foreground were 1.2 % of all requests and 0.6 % of my usage.
 
-## What these rules cost
-
 The five rules come to about 240 tokens (945 characters). Like every line of an always-loaded file, they go out with every request, which is why [Case #010](https://jakobchristensen.com/case-files/the-correction-always-rings-twice/) asks for a short file. To compare them with your own rules file, save the downloaded rules as claude-code-usage-rules.md in your project and give your agent this prompt:
 
 ```

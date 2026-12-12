@@ -179,6 +179,7 @@
     @media (prefers-reduced-motion: reduce) { .rules .why .why-body, .rules .why .lab::after { animation: none; transition: none; } }
     .rules .why .eff { margin-top: .5rem; font-size: .8125rem; color: var(--learn); }
     .box { margin: 2.5rem 0 0; padding: 1rem 1.2rem 1.1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); }
+    #rule-cost.box { margin: 1.25rem 0 0; padding: 0; border: 0; background: none; } #rule-cost p { color: var(--muted); font-size: .875rem; } #rule-cost > p:first-child { margin-top: 0; }
     .box h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
     .box p, .box ul { max-width: none; margin: .5rem 0 0; }
     .box ul { padding-left: 1.2rem; } .box li + li { margin-top: .4rem; }
@@ -656,7 +657,6 @@ body > .view-toggle { display: none !important; }
     </section>
 
     <section class="box" id="rule-cost">
-      <h2>What these rules cost</h2>
       <p>The seven agent rules above are 1,195 characters, about 300 <span class="term" data-term="token">tokens</span>. Your agent reads them in every session and Anthropic advises keeping that file short, so the rules should replace lines you already have, not add to them. This prompt compares them with your file:</p>
       <pre id="p-costcheck"><code>Compare my rules file (CLAUDE.md in this folder) with the rules in claude-code-stability-rules.md. For each rule in the second file, tell me whether my file already has it, contradicts it, or lacks it, and give the matching line of my file where there is one. Change nothing.</code></pre>
       <button class="btn copy" type="button" data-copy="p-costcheck">Copy the prompt</button>
