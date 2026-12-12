@@ -60,7 +60,11 @@ const ADDR = "jak.christensen@gmail.com";
 export const SITE = [["Skills", "/skills/"], ["Cases", "/case-files/"], ["Projects", "/projects/"]];
 // No tooltips on the name and on Skills, Cases, Projects (Jakob, 2026-12-11).
 export const tipEsc = (t) => String(t || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-const MAIL_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5"/></svg>';
+export const LINKEDIN = "https://www.linkedin.com/in/TODO";
+// Mail and LinkedIn icons for the icon-only buttons next to the accessibility button: same stroke (1.6) and scale (24 units = 1.2rem) as its icon (public/a11y.js),
+// and their ink runs from y 1.2 to 22.8 like its circle, so all three icons line up at the top and bottom (Jakob, 2026-12-12).
+const MAIL_ICON = '<svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2h24v20H2zM2 2.6l12 9.4 12-9.4"/></svg>';
+export const LINKEDIN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4.5"/><circle cx="7.6" cy="7.2" r="1.15" fill="currentColor" stroke="none"/><path d="M7.6 10.6v6.6M11.6 17.2v-6.6M11.6 13.9c0-2.1 1.3-3.4 3-3.4s2.9 1.2 2.9 3.4v3.3"/></svg>';
 
 // slug = the current case, null on the introduction
 export function caseNavHtml(slug) {
@@ -77,11 +81,12 @@ export function caseNavHtml(slug) {
 // Opens <div class="tb-scroll">: the caller closes it after the footer.
 export function navHtml({ on, label, bar, body, progress, toggle }) {
   const who = `<div class="cs-who"><a class="tb-home" href="/"><img src="${LOGO}" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a></div>`;
-  // "Contact me" under the site links, as wide as name and links: the mail icon next to the name looked like an orphan (Jakob, 2026-12-11).
+  // Mail, LinkedIn and accessibility as three icon-only buttons under the site links (Jakob, 2026-12-12, was a "Contact me" button with text).
+  // Earlier: the mail icon next to the name looked like an orphan (Jakob, 2026-12-11).
   // Below, not between name and links: Jakob compared both on real pages and chose below (2026-12-11).
   // A click copies the address (mailto was always annoying to him), then a small card offers "Open mail app" for those who want mailto (Jakob, 2026-12-11).
   // The href stays mailto, so right-click "Copy email address", middle or Ctrl click and pages without JS open the mail program.
-  const contact = `<div class="cs-mail"><a class="cs-contact" href="mailto:${ADDR}" data-act="mail" aria-label="Contact me: copy email address ${ADDR}" data-tb-tip="${ADDR}">${MAIL_ICON}<span>Contact me</span></a><div class="cs-copied" role="status" aria-live="polite"><span>Email copied</span><a href="mailto:${ADDR}">Open mail app</a></div><button type="button" class="a11y-open" data-a11y-open aria-label="Accessibility settings" data-tip="Accessibility settings"></button></div>`;
+  const contact = `<div class="cs-mail"><a class="cs-contact" href="mailto:${ADDR}" data-act="mail" aria-label="Contact me: copy email address ${ADDR}" data-tb-tip="${ADDR}">${MAIL_ICON}</a><a class="cs-li" href="${LINKEDIN}" target="_blank" rel="noopener" aria-label="LinkedIn profile" data-tb-tip="LinkedIn">${LINKEDIN_ICON}</a><div class="cs-copied" role="status" aria-live="polite"><span>Email copied</span><a href="mailto:${ADDR}">Open mail app</a></div><button type="button" class="a11y-open" data-a11y-open aria-label="Accessibility settings" data-tip="Accessibility settings"></button></div>`;
   const row = `<nav class="cs-site" aria-label="Site">${SITE.map(([t, h]) => `<a href="${h}"${t === on ? ' class="is-on"' : ""}>${t}</a>`).join("")}</nav>`;
   return `${progress ? '<div class="pg-prog" aria-hidden="true"><span></span></div>\n  ' : ""}<aside class="cs-side" aria-label="${label}"><div class="cs-top">${who}${row}${contact}</div>${body ? `<button class="cs-toggle" type="button" aria-expanded="false" aria-label="${toggle}" title="${toggle}">${bar}<span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body">${body}</div>` : ""}</aside>
   <div class="tb-scroll">`;
@@ -110,17 +115,16 @@ body > .view-toggle { display: none !important; }
 /* logo + name and the three site links are exactly the same width (Jakob, 2026-12-11): the wrapper is as wide as the wider of the two, the links spread over it, "Contact me" below spans the same width */
 .cs-top { display: grid; width: max-content; margin: 0 0 1.5rem 0.6rem; }
 .cs-who { display: flex; align-items: center; margin: 0 0 0.6rem; position: relative; }
-.cs-side a.cs-contact { position: relative; display: flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.35rem 0.6rem; border: 1px solid var(--border); border-radius: 0.5rem; font-size: 0.88rem; color: var(--muted); transition: color 0.15s ease, border-color 0.15s ease; }
-.cs-side a.cs-contact:hover, .cs-side a.cs-contact:focus-visible { color: var(--accent); border-color: var(--accent); }
-.cs-contact svg { flex: none; transform: translateY(0.5px); }
+.cs-side a.cs-contact, .cs-side a.cs-li { position: relative; display: inline-grid; place-items: center; flex: none; box-sizing: border-box; width: 2.1rem; height: 2.1rem; padding: 0; border: 1px solid var(--border); border-radius: 0.5rem; color: var(--muted); transition: color 0.15s ease, border-color 0.15s ease; } /* the size of the accessibility button */
+.cs-side a.cs-contact:hover, .cs-side a.cs-contact:focus-visible, .cs-side a.cs-li:hover, .cs-side a.cs-li:focus-visible { color: var(--accent); border-color: var(--accent); }
+.cs-contact svg { width: 1.4rem; height: 1.2rem; }
+.cs-li svg { width: 1.2rem; height: 1.2rem; }
 .cs-top.is-copied a.cs-contact { color: var(--accent); border-color: var(--accent); }
-.cs-contact::after { content: attr(data-tb-tip); position: absolute; top: calc(100% + 0.4rem); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 0.75rem; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 0.4rem; padding: 0.2rem 0.5rem; opacity: 0; pointer-events: none; transition: opacity 0.15s ease; z-index: 5; }
-.cs-contact:hover::after, .cs-contact:focus-visible::after { opacity: 1; }
-.cs-mail { position: relative; margin: 0.85rem 0 0; display: flex; align-items: stretch; gap: 0.45rem; } /* the accessibility button (public/a11y.js) sits right of "Contact me" (Jakob, 2026-12-12) */
-.cs-mail .cs-contact { flex: 1; min-width: 0; }
-.cs-mail .a11y-open { width: auto; height: auto; aspect-ratio: 1; }
+.cs-contact::after, .cs-li::after { content: attr(data-tb-tip); position: absolute; top: calc(100% + 0.4rem); left: 0; white-space: nowrap; font-size: 0.75rem; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 0.4rem; padding: 0.2rem 0.5rem; opacity: 0; pointer-events: none; transition: opacity 0.15s ease; z-index: 5; }
+.cs-contact:hover::after, .cs-contact:focus-visible::after, .cs-li:hover::after, .cs-li:focus-visible::after { opacity: 1; }
+.cs-mail { position: relative; margin: 0.85rem 0 0; display: flex; align-items: center; gap: 0.45rem; } /* mail, LinkedIn, then the accessibility button (public/a11y.js) (Jakob, 2026-12-12) */
 .cs-mail .a11y-open::after { right: auto; left: 0; }
-@media (pointer: coarse) { .cs-mail .a11y-open { min-width: 2.75rem; } .cs-side a.cs-contact { min-height: 2.75rem; } }
+@media (pointer: coarse) { .cs-mail .a11y-open, .cs-side a.cs-contact, .cs-side a.cs-li { width: 2.75rem; height: 2.75rem; } }
 .cs-top.is-copied .cs-contact::after { opacity: 0; }
 /* after a click: the card under the button stays about 4 s, longer while the mouse or focus is on it */
 .cs-copied span { user-select: all; }
