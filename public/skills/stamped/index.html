@@ -36,8 +36,11 @@
     /* Calmer preview (Jakob, 2026-12-12, mockup idea 8): the still is dimmed and the bar shows on hover or focus until the clip plays. */
     .clip-player:hover .clip-preview video,.clip-player:focus-within .clip-preview video{filter:blur(clamp(3px,.36vw,5px))}
     .clip-player:has(.clip-preview) .clip-bar{opacity:0;transition:opacity .25s ease}
-    .clip-player:hover .clip-bar,.clip-player:focus-within .clip-bar{opacity:1}
-    @media(hover:none){.clip-player:has(.clip-preview) .clip-bar{opacity:1}}
+    .clip-player:has(.clip-preview):hover .clip-bar,.clip-player:has(.clip-preview):focus-within .clip-bar{opacity:1}
+    /* Once the clip has started, the bar stays quiet and turns fully opaque only while the pointer is on the bar itself (Jakob, 2026-12-13). */
+    .clip-player:not(:has(.clip-preview)) .clip-bar{opacity:.4;transition:opacity .25s ease}
+    .clip-player .clip-bar:hover,.clip-player .clip-bar:focus-within{opacity:1}
+    @media(hover:none){.clip-player .clip-bar,.clip-player:has(.clip-preview) .clip-bar{opacity:1}}
     @media(prefers-reduced-motion:reduce){.clip-bar{transition:none}}
     .clip-start{position:absolute;inset:0;margin:auto;transform:translateY(6%);width:clamp(64px,10%,88px);aspect-ratio:1;height:auto;align-self:center;border-radius:50%;border:1px solid #efc47799;background:#171411dc;color:#efc477;box-shadow:0 4px 24px #0006;cursor:pointer;display:grid;place-items:center}
     .clip-start::before{content:"";width:31%;height:34%;margin-left:7%;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
@@ -620,8 +623,8 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
         <li><a class="chain-card" href="/skills/attic/"><span class="chain-num">3</span><span class="chain-body"><span class="chain-name">/attic</span><span class="chain-what">Archives all ✓&nbsp;chats.</span><span class="chain-when">Now and then, all at&nbsp;once.</span></span></a></li>
       </ol>
     </section>
-    <figure class="shot"><img src="/skills/stamped/workflow_r2_v1.png" width="2172" height="724" alt="Diagram of the stamped flow: four checks in a row, each failure ends without a seal, then the check mark goes on the title, the session is marked completed and the report ends with Done." loading="lazy"><figcaption>A dated line in the project's to-do file and a follow-up session that still runs do not block the seal. The git check is skipped when no file changed, and all <span class="term" data-term="merge">merged</span> means every requested <span class="term" data-term="push">push</span>, merge or <span class="term" data-term="deploy">deploy</span> is done. A title that already starts with the check mark, cannot be read or whose rename is refused or not approved keeps its text, and the report names what stayed unchanged.</figcaption></figure>
     <p>Renaming a session needs the Claude desktop app (Code tab). Elsewhere the skill writes only the report. Start it with <code>/stamped</code>, ask it to seal a finished session, or let other skills call it.</p>
+    <figure class="shot"><img src="/skills/stamped/workflow_r2_v1.png" width="2172" height="724" alt="Diagram of the stamped flow: four checks in a row, each failure ends without a seal, then the check mark goes on the title, the session is marked completed and the report ends with Done." loading="lazy"><figcaption>A dated line in the project's to-do file and a follow-up session that still runs do not block the seal. The git check is skipped when no file changed, and all <span class="term" data-term="merge">merged</span> means every requested <span class="term" data-term="push">push</span>, merge or <span class="term" data-term="deploy">deploy</span> is done. A title that already starts with the check mark, cannot be read or whose rename is refused or not approved keeps its text, and the report names what stayed unchanged.</figcaption></figure>
     <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
     <p>When the user asks to mark a session as finished, done, sealed or ticked off, or says wrap up, finish or sign off for the session, or when another skill says to seal the session. The skill still checks every condition below itself before it seals.</p>
     <p>Not for a session that still has open work that is not written down with a date, pending operations, unresolved failures or open questions, not for archiving sessions (that is attic) or deleting them, and not for deciding whether the work is finished (that is a separate check).</p>

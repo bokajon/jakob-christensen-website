@@ -36,8 +36,11 @@
     /* Calmer preview (Jakob, 2026-12-12, mockup idea 8): the still is dimmed and the bar shows on hover or focus until the clip plays. */
     .clip-player:hover .clip-preview video,.clip-player:focus-within .clip-preview video{filter:blur(clamp(3px,.36vw,5px))}
     .clip-player:has(.clip-preview) .clip-bar{opacity:0;transition:opacity .25s ease}
-    .clip-player:hover .clip-bar,.clip-player:focus-within .clip-bar{opacity:1}
-    @media(hover:none){.clip-player:has(.clip-preview) .clip-bar{opacity:1}}
+    .clip-player:has(.clip-preview):hover .clip-bar,.clip-player:has(.clip-preview):focus-within .clip-bar{opacity:1}
+    /* Once the clip has started, the bar stays quiet and turns fully opaque only while the pointer is on the bar itself (Jakob, 2026-12-13). */
+    .clip-player:not(:has(.clip-preview)) .clip-bar{opacity:.4;transition:opacity .25s ease}
+    .clip-player .clip-bar:hover,.clip-player .clip-bar:focus-within{opacity:1}
+    @media(hover:none){.clip-player .clip-bar,.clip-player:has(.clip-preview) .clip-bar{opacity:1}}
     @media(prefers-reduced-motion:reduce){.clip-bar{transition:none}}
     .clip-start{position:absolute;inset:0;margin:auto;transform:translateY(6%);width:clamp(64px,10%,88px);aspect-ratio:1;height:auto;align-self:center;border-radius:50%;border:1px solid #efc47799;background:#171411dc;color:#efc477;box-shadow:0 4px 24px #0006;cursor:pointer;display:grid;place-items:center}
     .clip-start::before{content:"";width:31%;height:34%;margin-left:7%;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
@@ -612,8 +615,8 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <p class="lead">This <span class="term" data-term="skill">skill</span> finds another way to your goal when something outside your control blocks the direct one, such as a failing tool or a missing feature.</p>
     <p>It stops at permission and security checks and never tries to get around them. It also asks before system-wide changes, and before deleting something that cannot be restored.</p>
     <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/workaround/demo-start.webp" aria-label="After a failed retry, the agent prints the report to PDF and checks all three pages."><source src="/skills/workaround/demo.webm" type="video/webm"><source src="/skills/workaround/demo.mp4" type="video/mp4"></video></figure>
-    <figure class="shot"><img src="/skills/workaround/workflow_r1_v1.png" width="2172" height="724" alt="Diagram of the workaround flow: name the blocker, stop and ask at a guard, collect and pick routes, ask before a route beyond the project, verify, and report or stop." loading="lazy"><figcaption>Left out are the single retry of a failure that looks transient, which comes only after the safety check, and the early end of the search once one route is clearly safe. When the user refuses a route and none is left, the skill also stops and reports what it tried.</figcaption></figure>
     <p>Start it with <code>/workaround</code>.</p>
+    <figure class="shot"><img src="/skills/workaround/workflow_r1_v1.png" width="2172" height="724" alt="Diagram of the workaround flow: name the blocker, stop and ask at a guard, collect and pick routes, ask before a route beyond the project, verify, and report or stop." loading="lazy"><figcaption>Left out are the single retry of a failure that looks transient, which comes only after the safety check, and the early end of the search once one route is clearly safe. When the user refuses a route and none is left, the skill also stops and reports what it tried.</figcaption></figure>
     <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
     <p>When the user asks for a workaround or to get around a blocker, or when the direct route has failed for such a reason.</p>
     <p>Not for ordinary errors you can simply debug, and never for getting around a permission, an approval or a security check.</p>

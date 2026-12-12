@@ -36,8 +36,11 @@
     /* Calmer preview (Jakob, 2026-12-12, mockup idea 8): the still is dimmed and the bar shows on hover or focus until the clip plays. */
     .clip-player:hover .clip-preview video,.clip-player:focus-within .clip-preview video{filter:blur(clamp(3px,.36vw,5px))}
     .clip-player:has(.clip-preview) .clip-bar{opacity:0;transition:opacity .25s ease}
-    .clip-player:hover .clip-bar,.clip-player:focus-within .clip-bar{opacity:1}
-    @media(hover:none){.clip-player:has(.clip-preview) .clip-bar{opacity:1}}
+    .clip-player:has(.clip-preview):hover .clip-bar,.clip-player:has(.clip-preview):focus-within .clip-bar{opacity:1}
+    /* Once the clip has started, the bar stays quiet and turns fully opaque only while the pointer is on the bar itself (Jakob, 2026-12-13). */
+    .clip-player:not(:has(.clip-preview)) .clip-bar{opacity:.4;transition:opacity .25s ease}
+    .clip-player .clip-bar:hover,.clip-player .clip-bar:focus-within{opacity:1}
+    @media(hover:none){.clip-player .clip-bar,.clip-player:has(.clip-preview) .clip-bar{opacity:1}}
     @media(prefers-reduced-motion:reduce){.clip-bar{transition:none}}
     .clip-start{position:absolute;inset:0;margin:auto;transform:translateY(6%);width:clamp(64px,10%,88px);aspect-ratio:1;height:auto;align-self:center;border-radius:50%;border:1px solid #efc47799;background:#171411dc;color:#efc477;box-shadow:0 4px 24px #0006;cursor:pointer;display:grid;place-items:center}
     .clip-start::before{content:"";width:31%;height:34%;margin-left:7%;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
@@ -619,8 +622,8 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
         <li class="chain-here" aria-current="step"><div class="chain-card"><span class="chain-num">3</span><span class="chain-body"><span class="chain-name">/attic<span class="chain-tag">This page</span></span><span class="chain-what">Archives all ✓&nbsp;chats.</span><span class="chain-when">Now and then, all at&nbsp;once.</span></span></div></li>
       </ol>
     </section>
-    <figure class="shot"><img src="/skills/attic/workflow_r1_v1.png" width="2172" height="724" alt="Diagram of the attic checks: titles that start with a check mark, idle for 20 minutes, sub-sessions that also carry a check mark, pinned sessions, archiving the deepest sub-sessions first, and keeping a session whose parent stays, ending in a report." loading="lazy"><figcaption>The skill archives only sessions whose title starts with a check mark, deepest sub-sessions first, and keeps a session that is running, recently active or has an open sub-session. Kept and unpinned sessions go into the report. Left out: the note that older sessions were not checked when the list holds exactly 500 sessions, the short message when no session has a ✓, the single retry when a <span class="term" data-term="hook">hook</span> changed an archive call, the error list and archiving a ✓ sub-session of a kept parent on its own.</figcaption></figure>
     <p>The ✓ check mark is your decision, so the skill does not judge the work and asks nothing. A pinned session with a ✓ is unpinned first. A session with a ✓ stays if one of its sub-sessions has no ✓ or is still running, because the app archives a parent together with its sub-sessions. The skill also skips sessions that are running or were active in the last 20 minutes. It never deletes anything, and archived sessions can be restored.</p>
+    <figure class="shot"><img src="/skills/attic/workflow_r1_v1.png" width="2172" height="724" alt="Diagram of the attic checks: titles that start with a check mark, idle for 20 minutes, sub-sessions that also carry a check mark, pinned sessions, archiving the deepest sub-sessions first, and keeping a session whose parent stays, ending in a report." loading="lazy"><figcaption>The skill archives only sessions whose title starts with a check mark, deepest sub-sessions first, and keeps a session that is running, recently active or has an open sub-session. Kept and unpinned sessions go into the report. Left out: the note that older sessions were not checked when the list holds exactly 500 sessions, the short message when no session has a ✓, the single retry when a <span class="term" data-term="hook">hook</span> changed an archive call, the error list and archiving a ✓ sub-session of a kept parent on its own.</figcaption></figure>
     <h2>Which chats stay in the sidebar?</h2>
     <p>Four of the five chats in the video have a ✓. Only two are ready to archive. One marked chat is still running, and another was active just four minutes ago.</p>
     <h2>How to start</h2>

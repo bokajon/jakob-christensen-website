@@ -36,8 +36,11 @@
     /* Calmer preview (Jakob, 2026-12-12, mockup idea 8): the still is dimmed and the bar shows on hover or focus until the clip plays. */
     .clip-player:hover .clip-preview video,.clip-player:focus-within .clip-preview video{filter:blur(clamp(3px,.36vw,5px))}
     .clip-player:has(.clip-preview) .clip-bar{opacity:0;transition:opacity .25s ease}
-    .clip-player:hover .clip-bar,.clip-player:focus-within .clip-bar{opacity:1}
-    @media(hover:none){.clip-player:has(.clip-preview) .clip-bar{opacity:1}}
+    .clip-player:has(.clip-preview):hover .clip-bar,.clip-player:has(.clip-preview):focus-within .clip-bar{opacity:1}
+    /* Once the clip has started, the bar stays quiet and turns fully opaque only while the pointer is on the bar itself (Jakob, 2026-12-13). */
+    .clip-player:not(:has(.clip-preview)) .clip-bar{opacity:.4;transition:opacity .25s ease}
+    .clip-player .clip-bar:hover,.clip-player .clip-bar:focus-within{opacity:1}
+    @media(hover:none){.clip-player .clip-bar,.clip-player:has(.clip-preview) .clip-bar{opacity:1}}
     @media(prefers-reduced-motion:reduce){.clip-bar{transition:none}}
     .clip-start{position:absolute;inset:0;margin:auto;transform:translateY(6%);width:clamp(64px,10%,88px);aspect-ratio:1;height:auto;align-self:center;border-radius:50%;border:1px solid #efc47799;background:#171411dc;color:#efc477;box-shadow:0 4px 24px #0006;cursor:pointer;display:grid;place-items:center}
     .clip-start::before{content:"";width:31%;height:34%;margin-left:7%;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
@@ -612,8 +615,8 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <p class="lead">This <span class="term" data-term="skill">skill</span> checks a skill, <span class="term" data-term="repository">repository</span>, project or site before you share it and lists what to fix: private words you give it, absolute and home paths, email addresses, keys and <span class="term" data-term="token">tokens</span>.</p>
     <p>It changes nothing unless you ask for fixes. It does not read the <span class="term" data-term="git">git</span> history, so old <span class="term" data-term="commit">commits</span> are not checked, and it does not replace a dedicated secret scanner. For a skill folder it also reports wrong or missing fields in SKILL.md. The option <code>--no-dashes</code> also reports em and en dashes, and <code>--english</code> adds a hint when a file looks partly German.</p>
     <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/fingerprints/demo-start.webp" aria-label="A scan flags an email address and a local folder path without editing the file."><source src="/skills/fingerprints/demo.webm" type="video/webm"><source src="/skills/fingerprints/demo.mp4" type="video/mp4"></video></figure>
-    <figure class="shot"><img src="/skills/fingerprints/workflow_r1_v1.png" width="2172" height="724" alt="Flow diagram of the fingerprints steps: find Python 3, find the folder, ask once for private words, run the script, a question whether fixes were asked, fix and run again in a loop of at most three runs, read the hints by hand and report. Python or folder missing ends the run." loading="lazy"><figcaption>The skill finds Python and the folder, asks once for your private words, runs the <span class="term" data-term="script">script</span> and reads the remaining hints by hand. If you ask for fixes, it applies them and runs again, at most three runs in all.</figcaption></figure>
     <p>It needs Python 3. Start it with <code>/fingerprints</code>, or ask whether a folder is safe to share.</p>
+    <figure class="shot"><img src="/skills/fingerprints/workflow_r1_v1.png" width="2172" height="724" alt="Flow diagram of the fingerprints steps: find Python 3, find the folder, ask once for private words, run the script, a question whether fixes were asked, fix and run again in a loop of at most three runs, read the hints by hand and report. Python or folder missing ends the run." loading="lazy"><figcaption>The skill finds Python and the folder, asks once for your private words, runs the <span class="term" data-term="script">script</span> and reads the remaining hints by hand. If you ask for fixes, it applies them and runs again, at most three runs in all.</figcaption></figure>
     <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
     <p>When the user is about to share, publish, zip or push a skill, repository, project or site folder, or asks whether it is safe to release.</p>
     <p>Not a replacement for a dedicated secret scanner, and not for judging whether the content is any good.</p>
