@@ -597,6 +597,11 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/reroll/demo-start.webp" aria-label="Two fresh chats get the same request for a bookshop name without seeing the rejected answer."><source src="/skills/reroll/demo.webm" type="video/webm"><source src="/skills/reroll/demo.mp4" type="video/mp4"></video></figure>
     <figure class="shot"><img src="/skills/reroll/workflow_r1_v1.png" width="2172" height="724" alt="Diagram of the reroll flow: copy the user's words, ask once whether to add quoted assistant text, list answer files, build the prompt, then start blind sessions or copy the prompt, and reply." loading="lazy"><figcaption>One session starts unless the user typed 2 or 3, and the arguments for a model, the word different and an extra note as well as the handling of earlier <span class="term" data-term="context">context</span>, bare reactions such as yes, attachments and old footers are left out. A requested stronger model or a failed start call also falls back to copying the prompt, and a message lost to <span class="term" data-term="compaction">compaction</span> is recovered from the <span class="term" data-term="transcript">transcript</span> or the user is asked to paste it.</figcaption></figure>
     <p>Outside the Claude desktop app (Code tab), you paste the prompt into a new chat yourself. Start it with <code>/reroll</code>, or say "reroll" or "ask a fresh chat".</p>
+    <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
+    <p>When the user types /reroll, or when the user says &quot;reroll&quot;, &quot;ask a fresh chat&quot; or &quot;try again without seeing your answer&quot;, or wants an unanchored second attempt at an answer they disliked (ideas, brainstorm, tips, a plan).</p>
+    <p>Not for fixing a factual error in the answer (just fix it) and not for continuing work.</p>
+    <h2 id="install">Install</h2>
+    <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
       <dt>Reads</dt><dd>It reads your last request from this chat, and <code>git status</code> to list files the rejected answer changed.</dd>
@@ -605,11 +610,6 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <dt>Runs scripts</dt><dd>It has no bundled scripts. On the copy route it runs the system clipboard command.</dd>
       <dt>Asks first</dt><dd>It asks only when your request cannot be understood without the assistant's text.</dd>
     </dl></section>
-    <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
-    <p>When the user types /reroll, or when the user says &quot;reroll&quot;, &quot;ask a fresh chat&quot; or &quot;try again without seeing your answer&quot;, or wants an unanchored second attempt at an answer they disliked (ideas, brainstorm, tips, a plan).</p>
-    <p>Not for fixing a factual error in the answer (just fix it) and not for continuing work.</p>
-    <h2 id="install">Install</h2>
-    <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/workaround/" title="Finds another route when the direct one is blocked">&larr; /workaround</a><a href="/skills/cleanup-crew/" title="Tidies up after agent work, asking all questions at once">/cleanup-crew &rarr;</a></p></nav>
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">

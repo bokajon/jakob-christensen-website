@@ -612,6 +612,11 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <p>Four of the five chats in the video have a ✓. Only two are ready to archive. One marked chat is still running, and another was active just four minutes ago.</p>
     <h2>How to start</h2>
     <p>It needs the Claude desktop app (Code tab). Start it with <code>/attic</code>, or ask it to archive all sessions marked with ✓. It pairs with /stamped, which sets the ✓ check mark.</p>
+    <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
+    <p>When the user types /attic, or when the user explicitly asks to archive all ticked or check-marked sessions.</p>
+    <p>Not for judging whether a session is really finished and never for deleting.</p>
+    <h2 id="install">Install</h2>
+    <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
       <dt>Reads</dt><dd>It reads the session list and the system clock.</dd>
@@ -620,11 +625,6 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <dt>Asks first</dt><dd>It asks nothing. The check mark in the title counts as your decision.</dd>
       <dt class="fact-nb">Neighbour</dt><dd><a href="/skills/tidy-sessions/">/tidy-sessions</a> decides by itself which chats are finished. This skill decides nothing and trusts only the ✓.</dd>
     </dl></section>
-    <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
-    <p>When the user types /attic, or when the user explicitly asks to archive all ticked or check-marked sessions.</p>
-    <p>Not for judging whether a session is really finished and never for deleting.</p>
-    <h2 id="install">Install</h2>
-    <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/stamped/" title="Puts a ✓ check mark on finished sessions in Claude Code Desktop">&larr; /stamped</a><a href="/skills/morning-paper/" title="After a break, shows where your work stands in one report">/morning-paper &rarr;</a></p></nav>
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">

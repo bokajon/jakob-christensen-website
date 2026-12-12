@@ -601,6 +601,11 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <figure class="shot"><img src="/skills/nothing-lost/workflow_r6_v1.png" width="2172" height="724" alt="Diagram of the nothing-lost flow: save the old state, list changes and deletions, allow only confirmed deletions and move the text verbatim. Then run the loss check. If any line is lost and it was not lost after two fixes, restore the line and run the check again. If it was lost after two fixes, ask the user whether it goes: yes allows the line, no restores it, and the check runs again. If no line is lost and a rewritten line changed meaning, fix that line and run the check again. Otherwise commit after OK and report the counts." loading="lazy"><figcaption>Before a big rewrite the skill saves the old state, drops only text the user confirmed, moves text verbatim and lets a script check line by line that nothing disappeared. A lost line is restored, or after two failed fixes the user decides whether it goes. A rewritten line that changed its meaning is fixed, and only a clean check allows the <span class="term" data-term="commit">commit</span>. The picture leaves out how the old state is saved for each kind of git state, the check that the new file paths exist before asking the user, the shortcut for reading more than 50 changed lines, deleting the list of allowed drops after the commit, that the step about confirmed drops only applies when something is dropped, the error code for a script call with wrong arguments and the report of skipped files.</figcaption></figure>
     <p>The script lists every old line found in none of the new files and marks lines that changed on purpose. It does not check the order of lines or how often a line appears.</p>
     <p>Use it when a rewrite touches roughly 5 or more files or 100 or more lines of text. It needs Python 3 and git. Start it with <code>/nothing-lost</code>, or ask that nothing gets lost in a rewrite.</p>
+    <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
+    <p>When restructuring, shortening, splitting, merging or reformatting documents, rule files, content or data across many files (rough guide: 5 or more files, or a rewrite touching 100 or more lines), or when the user asks that nothing gets lost.</p>
+    <p>Not for smaller edits.</p>
+    <h2 id="install">Install</h2>
+    <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
       <dt>Reads</dt><dd>It reads the old files from a git snapshot commit and the new files, line by line.</dd>
@@ -610,11 +615,6 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <dt>Network</dt><dd>The script makes no network requests.</dd>
       <dt>Asks first</dt><dd>It asks you to confirm every piece of text that is meant to be dropped.</dd>
     </dl></section>
-    <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
-    <p>When restructuring, shortening, splitting, merging or reformatting documents, rule files, content or data across many files (rough guide: 5 or more files, or a rewrite touching 100 or more lines), or when the user asks that nothing gets lost.</p>
-    <p>Not for smaller edits.</p>
-    <h2 id="install">Install</h2>
-    <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/fingerprints/" title="Checks a folder for names, paths and keys before you share it">&larr; /fingerprints</a><a href="/skills/lie-detector/" title="Makes your agent measure claims like faster, smaller or unused">/lie-detector &rarr;</a></p></nav>
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">

@@ -304,11 +304,11 @@ ${sitePagesCss}
       <a href="${GITHUB}/plugins/${s.name}/skills/${s.name}" target="_blank" rel="noopener">GitHub Source</a>
     </p>
     ${textWithChain(s).join("\n    ")}
-    ${factSheet(s.name)}
     <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
     ${whenParas(full).map(p => `<p>${esc(p).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>`).join("\n    ")}
     <h2 id="install">Install</h2>
     ${s.name === "badge" ? '<p>Save the download as <code>~/.agents/skills/badge/SKILL.md</code> and run <code>$badge</code> in the Codex app. To run it at the first clear task in each new project chat, accept the optional line for <code>AGENTS.md</code>. You can remove that line at any time.</p>' : `<p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>`}
+    ${factSheet(s.name)}
     ${nextSkillHtml(s)}
   </main>
   <footer>&copy; 2026 <a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> &middot; <a href="/legal/">Imprint &amp; Privacy</a></footer>

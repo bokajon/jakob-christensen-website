@@ -605,6 +605,11 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <p>Before it starts a helper you did not ask for, more than two helpers, or a helper on the strongest model, the agent waits for your yes. It first tells you how many helpers it wants, which models they will use and a rough cost class (small, medium or large). When a helper reports back, the agent checks the report against the real files before relying on it.</p>
     <p>In Case #006, Sonnet with high <span class="term" data-term="effort">effort</span> cost 0.59 dollars per solved run against 1.14 dollars for Opus on 18 jobs, and 1.42 against 3.21 dollars on four larger jobs.</p>
     <p>Start it with <code>/cheap-agents</code>, or name it in your agent's <span class="term" data-term="rules-file">rules file</span>, such as <code>CLAUDE.md</code> or <code>AGENTS.md</code>, so every handoff uses it.</p>
+    <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
+    <p>When a task has independent parts, a long search or read, work that should run in parallel or in the background, or when the user asks for agents, sub-sessions or lower token or model cost.</p>
+    <p>Not for small tasks that can be finished in a few tool calls.</p>
+    <h2 id="install">Install</h2>
+    <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
       <dt>Reads</dt><dd>It reads the project, <code>git worktree list</code> and <code>git status</code> to see whether a helper already owns the task, and it reads the real files behind every helper report.</dd>
@@ -613,11 +618,6 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <dt>Runs scripts</dt><dd>It runs no scripts of its own. It runs the final check command of each brief itself before it trusts a helper's result.</dd>
       <dt>Asks first</dt><dd>It waits for your yes before it starts a helper on the strongest model, more than two helpers, or any helper you did not ask for.</dd>
     </dl></section>
-    <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
-    <p>When a task has independent parts, a long search or read, work that should run in parallel or in the background, or when the user asks for agents, sub-sessions or lower token or model cost.</p>
-    <p>Not for small tasks that can be finished in a few tool calls.</p>
-    <h2 id="install">Install</h2>
-    <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/badge/" title="Marks Codex chats by role in the sidebar">&larr; /badge</a><a href="/skills/lanes/" title="Keeps agent sessions from overwriting each other's work in one repo">/lanes &rarr;</a></p></nav>
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">

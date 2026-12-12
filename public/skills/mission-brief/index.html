@@ -599,6 +599,10 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <p>Finished lines are removed from the file, and the <span class="term" data-term="commit">commit</span> that removes a line names it, so the history stays in <span class="term" data-term="git">git</span>. For every line the agent reports one of three results: done, not possible (with the reason), or needs you (with its question). A line that needs your taste or an irreversible step stays on the queue.</p>
     <p>Your project's own rules always come first. If your <span class="term" data-term="rules-file">instruction file</span> says where changes are committed or how small tasks are batched, the skill follows that. A task in the queue never grants permission to <span class="term" data-term="push">push</span>, <span class="term" data-term="deploy">deploy</span> or delete.</p>
     <p>Start it with <code>/mission-brief</code> followed by your task, or say "put this on the queue: ...". To build the batch, send <code>/mission-brief go</code> or say "work the queue".</p>
+    <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
+    <p>Keeps one queue of gigs per project (a gig is a small task the user wants made) in a file and works it off as a single package. &quot;/mission-brief &lt;gig&gt;&quot; or &quot;put this on the queue: ...&quot; appends a dated line, &quot;/mission-brief&quot; alone shows the open lines, &quot;/mission-brief go&quot; or &quot;work the queue&quot; does every open line in one run with one check at the end, removes the finished lines and reports each as done, not possible or needs you. Not for a task the user wants done right now, and not for a to-do list the user keeps elsewhere.</p>
+    <h2 id="install">Install</h2>
+    <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
       <dt>Reads</dt><dd>It reads <code>QUEUE.md</code> and the project's instruction file.</dd>
@@ -607,10 +611,6 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <dt>Runs scripts</dt><dd>It has no bundled scripts. When working the queue it runs the checks the project requires once for the whole package.</dd>
       <dt>Asks first</dt><dd>A gig that needs your taste or an irreversible step stays on the queue marked <code>needs you</code> and is not done.</dd>
     </dl></section>
-    <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
-    <p>Keeps one queue of gigs per project (a gig is a small task the user wants made) in a file and works it off as a single package. &quot;/mission-brief &lt;gig&gt;&quot; or &quot;put this on the queue: ...&quot; appends a dated line, &quot;/mission-brief&quot; alone shows the open lines, &quot;/mission-brief go&quot; or &quot;work the queue&quot; does every open line in one run with one check at the end, removes the finished lines and reports each as done, not possible or needs you. Not for a task the user wants done right now, and not for a to-do list the user keeps elsewhere.</p>
-    <h2 id="install">Install</h2>
-    <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><span></span><a href="/skills/badge/" title="Marks Codex chats by role in the sidebar">/badge &rarr;</a></p></nav>
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">

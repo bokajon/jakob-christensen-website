@@ -603,6 +603,11 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <figure class="shot"><img src="/skills/strays/workflow_r5_v3b.png" width="2172" height="724" alt="Diagram, part B of the strays flow: for each branch cleared for pushing read the remote tip, skip the branch and name it if the tip is not in your history, otherwise push by exact commit. A hook failure reports the error, another error goes on to the next entry, an auth or network error stops all pushes. If the default branch was cleared for pushing, look up the tips again, show the commits and push only when the tip is in your history, then verify, suggest a pull request when it is protected or stop on auth or network errors. A five-line report closes it." loading="lazy"><figcaption>Part B: every approved commit goes up by its exact hash without force, and the default branch is only fast-forwarded, and only after your yes. Left out on purpose: a remote you named in the request, the shortcut to push only that entry when there is just one, the choice per branch between next, all and stop, the report when a lookup fails, a failed default-branch push for any reason other than protection or auth, and the details of the five-line report.</figcaption></figure>
     <p>It pushes only after your OK and never by force. Branches that have also changed on the remote, and changes you have not committed, are left to you.</p>
     <p>Start it with <code>/strays</code>. If you add "push everything", it skips the question.</p>
+    <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
+    <p>When the user asks to push their already committed work, to find unpushed commits or branches, or to check what is only local.</p>
+    <p>Not for staging or committing changes, opening pull requests, merging or resolving diverged branches.</p>
+    <h2 id="install">Install</h2>
+    <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
       <dt>Reads</dt><dd>It reads your local branches, worktrees and the remote's branch list, and runs <code>git fetch</code> to update remote-tracking refs.</dd>
@@ -612,11 +617,6 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <dt>Asks first</dt><dd>It shows an overview and pushes nothing until you approve it. An explicit "push everything" in your request counts as the approval.</dd>
       <dt class="fact-nb">Neighbour</dt><dd><a href="/skills/am-i-done/">/am-i-done</a> checks the whole task, not only git, and only reports. This skill pushes after your OK.</dd>
     </dl></section>
-    <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
-    <p>When the user asks to push their already committed work, to find unpushed commits or branches, or to check what is only local.</p>
-    <p>Not for staging or committing changes, opening pull requests, merging or resolving diverged branches.</p>
-    <h2 id="install">Install</h2>
-    <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/cleanup-crew/" title="Tidies up after agent work, asking all questions at once">&larr; /cleanup-crew</a><a href="/skills/tidy-sessions/" title="Archives finished sessions in Claude Code Desktop, keeps the rest">/tidy-sessions &rarr;</a></p></nav>
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">

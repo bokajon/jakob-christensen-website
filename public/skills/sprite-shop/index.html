@@ -607,6 +607,11 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <p>It renders flat colors from the base color <span class="term" data-term="texture">texture</span> of the materials. Cast shadows, glow and transparency are not rendered, and the light does not move with the figure. Whether the animation reads well is your call. The skill measures the colors and the empty background.</p>
     <figure class="shot"><img src="/skills/sprite-shop/workflow_r1_v1.png" width="2172" height="724" alt="Diagram of the sprite-shop flow: without Blender it says so and stops, a file without clips is pointed to a rigger, otherwise it bakes twice to pick the facing, fits the cell, bakes all clips with one palette, looks and names the fault, holds the head if the face flickers, tunes the look if needed, measures the colours and hands over the sheets." loading="lazy"><figcaption>Every bake and every pixel run writes into a new, empty folder, so the model, the raw passes and earlier bakes stay untouched, and holding the head or tuning the look re-runs only the pixel step. Tuning is optional (fewer light steps, more samples, another outline), and clips that do not loop get their last pose. Measuring uses /media-review when it is installed, or else the color count in report.json, and whether the motion reads well is left to the user. Facing, cell size and the held head rows are tried again with other numbers until the first frame and the flicker figures look right, a clip whose head turns stays out of the hold, and report.json confirms the color count stays within the palette. The hand-over holds the sheets, single frames, a WebP per clip, atlas.json and palette.json, and later directions or clips reuse the first run's palette file.</figcaption></figure>
     <p>It needs Blender 4.4 or newer and Python 3 with Pillow and numpy. Set <code>SPRITE_SHOP_BLENDER</code> if Blender is not found. Start it with <code>/sprite-shop</code>, or ask to turn the clips of a model into sprites.</p>
+    <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
+    <p>When a 3D character, vehicle or prop with clips must become 2D game sprites, when a 3D walk cycle should look hand-drawn, or when a pixel figure flickers from frame to frame.</p>
+    <p>Not for modelling, rigging or making the clips (use an auto-rigger or chop-shop), not for photoreal renders, not for hand-painted pixel art.</p>
+    <h2 id="install">Install</h2>
+    <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
       <dt>Reads</dt><dd>It reads your <code>.glb</code>, <code>.gltf</code> or <code>.fbx</code> model and, for a re-run of the pixel step, the raw passes of an earlier bake.</dd>
@@ -614,11 +619,6 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <dt>Deletes</dt><dd>It deletes nothing. The scripts refuse to write into a folder that already has files in it.</dd>
       <dt>Runs scripts</dt><dd>It runs <code>scripts/bake.py</code>, which starts Blender in the background and a Python pixel step.</dd>
     </dl></section>
-    <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
-    <p>When a 3D character, vehicle or prop with clips must become 2D game sprites, when a 3D walk cycle should look hand-drawn, or when a pixel figure flickers from frame to frame.</p>
-    <p>Not for modelling, rigging or making the clips (use an auto-rigger or chop-shop), not for photoreal renders, not for hand-painted pixel art.</p>
-    <h2 id="install">Install</h2>
-    <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/chop-shop/" title="Cuts a one-piece 3D model into parts that move">&larr; /chop-shop</a><a href="/skills/kiln/" title="Builds a batch of game props end to end">/kiln &rarr;</a></p></nav>
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">

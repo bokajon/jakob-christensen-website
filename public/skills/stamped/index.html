@@ -609,6 +609,11 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     </section>
     <figure class="shot"><img src="/skills/stamped/workflow_r2_v1.png" width="2172" height="724" alt="Diagram of the stamped flow: four checks in a row, each failure ends without a seal, then the check mark goes on the title, the session is marked completed and the report ends with Done." loading="lazy"><figcaption>A dated line in the project's to-do file and a follow-up session that still runs do not block the seal. The git check is skipped when no file changed, and all <span class="term" data-term="merge">merged</span> means every requested <span class="term" data-term="push">push</span>, merge or <span class="term" data-term="deploy">deploy</span> is done. A title that already starts with the check mark, cannot be read or whose rename is refused or not approved keeps its text, and the report names what stayed unchanged.</figcaption></figure>
     <p>Renaming a session needs the Claude desktop app (Code tab). Elsewhere the skill writes only the report. Start it with <code>/stamped</code>, ask it to seal a finished session, or let other skills call it.</p>
+    <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
+    <p>When the user asks to mark a session as finished, done, sealed or ticked off, or says wrap up, finish or sign off for the session, or when another skill says to seal the session. The skill still checks every condition below itself before it seals.</p>
+    <p>Not for a session that still has open work that is not written down with a date, pending operations, unresolved failures or open questions, not for archiving sessions (that is attic) or deleting them, and not for deciding whether the work is finished (that is a separate check).</p>
+    <h2 id="install">Install</h2>
+    <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
       <dt>Reads</dt><dd>It reads the current session title and the state of the work. For another session it reads that session's last messages.</dd>
@@ -617,11 +622,6 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <dt>Runs scripts</dt><dd>It runs no scripts. It only calls the app's session tools.</dd>
       <dt>Asks first</dt><dd>It does not ask first. If the app asks you to approve the new title, it waits for your answer.</dd>
     </dl></section>
-    <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
-    <p>When the user asks to mark a session as finished, done, sealed or ticked off, or says wrap up, finish or sign off for the session, or when another skill says to seal the session. The skill still checks every condition below itself before it seals.</p>
-    <p>Not for a session that still has open work that is not written down with a date, pending operations, unresolved failures or open questions, not for archiving sessions (that is attic) or deleting them, and not for deciding whether the work is finished (that is a separate check).</p>
-    <h2 id="install">Install</h2>
-    <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/tidy-worktrees/" title="Removes merged worktrees and branches, keeps the rest">&larr; /tidy-worktrees</a><a href="/skills/attic/" title="Archives sessions that have a ✓ check mark in Claude Code Desktop">/attic &rarr;</a></p></nav>
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">

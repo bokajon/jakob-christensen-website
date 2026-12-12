@@ -601,6 +601,10 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <h2>Preview the sidebar</h2>
     <p>Run <code>$badge preview</code> to see proposed changes without saving them. Run <code>$badge all</code> or say “Badge All” to apply the basic emoji rule to a fresh snapshot, including pinned Codex chats. Neither command adds optional details. Badge skips ChatGPT and archived chats and reports how much of the sidebar it could see. It never searches your whole history.</p>
     <p>Badge checks the title again just before saving and reads it back afterwards. A simultaneous edit can still slip between those steps. Without native Codex chat tools, you get suggestions only.</p>
+    <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
+    <p>When the user asks for a role emoji on this chat, runs $badge, or has opted into a first-task rule. Only explicit $badge preview, $badge all or Badge All may target the sidebar. Only $badge name followed by a label or $badge auto (Badge Auto) may extend a meaningful title.</p>
+    <h2 id="install">Install</h2>
+    <p>Save the download as <code>~/.agents/skills/badge/SKILL.md</code> and run <code>$badge</code> in the Codex app. To run it at the first clear task in each new project chat, accept the optional line for <code>AGENTS.md</code>. You can remove that line at any time.</p>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
       <dt>Reads</dt><dd>Badge reads chat titles and checks active status. It can read a short task excerpt to name a placeholder.</dd>
@@ -609,10 +613,6 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <dt>Runs scripts</dt><dd>It uses native chat tools. It runs no scripts.</dd>
       <dt>Asks first</dt><dd>It asks before adding the optional startup rule. A direct request to run Badge All authorizes changes across the available sidebar.</dd>
     </dl></section>
-    <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
-    <p>When the user asks for a role emoji on this chat, runs $badge, or has opted into a first-task rule. Only explicit $badge preview, $badge all or Badge All may target the sidebar. Only $badge name followed by a label or $badge auto (Badge Auto) may extend a meaningful title.</p>
-    <h2 id="install">Install</h2>
-    <p>Save the download as <code>~/.agents/skills/badge/SKILL.md</code> and run <code>$badge</code> in the Codex app. To run it at the first clear task in each new project chat, accept the optional line for <code>AGENTS.md</code>. You can remove that line at any time.</p>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/mission-brief/" title="Collects small tasks and builds them together in one batch">&larr; /mission-brief</a><a href="/skills/cheap-agents/" title="Decides if a helper agent is worth it, and which model is good enough">/cheap-agents &rarr;</a></p></nav>
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">

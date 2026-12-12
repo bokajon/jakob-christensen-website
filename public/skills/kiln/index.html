@@ -602,6 +602,11 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <figure class="shot"><img src="/skills/kiln/set2-game.webp" width="1320" height="1070" alt="The ten thinned game parts pulled apart on a dark background, each in its own colour, next to the same colour legend." loading="lazy"><figcaption>The game version: the ten parts pulled apart, each thinned to a few thousand triangles and checked.</figcaption></figure>
     <p>It never overwrites anything: every new result gets a new version number next to the old one. The Codex and Tripo steps cost credits. One Tripo run is about 50 credits per set, a reference estimate from the Tripo Studio page (the charge through the API was not checked), and the skill names the cost before it starts.</p>
     <p>Besides the ten-prop set it also builds one asset per sheet (<code>/kiln one</code>, optionally cut into breakable parts) and ten building modules on a 2 m grid (<code>/kiln modul</code>). In the first real run with Tripo, the modules were painted as flat front views, and Tripo turned them into chunky volumes. Widths and heights came out close, but the skill's own check flagged the thin modules (wall, door_wall, window_wall, plank_wall, fence and beam) with a BAD proportion, because they came out several times too thick. The chimney and the stair were fine. Whether the corner and the roof came out well was not recorded. The skill's snap step, which sets size, pivot and edges, then makes the sizes exact by squashing the depth. It does not build rigged figures. It needs Blender, Python 3 with Pillow and numpy, the Codex CLI and the Tripo <span class="term" data-term="mcp-server">MCP server</span> connected. Start it with <code>/kiln</code>, or <code>/kiln props barrel, bell, well</code> to name the assets.</p>
+    <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
+    <p>When the user types /kiln, /kiln props, /kiln props barrel, bell, well or /kiln props 2 (two sets in parallel), when the user wants a batch of game props made end to end. Game-neutral: everything project-specific lives in .claude/kiln.json.</p>
+    <p>Not for single hand-made assets, rigged figures (a kind <code>figur</code>, German for figure, is not built yet), or editing existing art.</p>
+    <h2 id="install">Install</h2>
+    <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
       <dt>Reads</dt><dd>It reads <code>.claude/kiln.json</code>, your asset catalog and the project rules the config names.</dd>
@@ -611,11 +616,6 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <dt>Network</dt><dd>It uploads the painted sheet to Tripo and downloads the finished model.</dd>
       <dt>Asks first</dt><dd>It asks nothing while it runs. On first use it asks only for config values the project docs do not answer.</dd>
     </dl></section>
-    <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
-    <p>When the user types /kiln, /kiln props, /kiln props barrel, bell, well or /kiln props 2 (two sets in parallel), when the user wants a batch of game props made end to end. Game-neutral: everything project-specific lives in .claude/kiln.json.</p>
-    <p>Not for single hand-made assets, rigged figures (a kind <code>figur</code>, German for figure, is not built yet), or editing existing art.</p>
-    <h2 id="install">Install</h2>
-    <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/sprite-shop/" title="Turns a 3D model's motion into pixel sprites">&larr; /sprite-shop</a><a href="/skills/workaround/" title="Finds another route when the direct one is blocked">/workaround &rarr;</a></p></nav>
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">

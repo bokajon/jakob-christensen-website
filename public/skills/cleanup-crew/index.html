@@ -600,6 +600,11 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <p>Two modes are for when you do not want it to act right away. Say "show only" and it changes nothing and lists what it would do. Say you are away from the computer and it skips pushes, deletions and questions, and puts the questions into its final report.</p>
     <p>It runs them in this order: <a href="/skills/strays/">/strays</a> &rarr; <a href="/skills/attic/">/attic</a> &rarr; <a href="/skills/tidy-sessions/">/tidy-sessions</a> &rarr; <a href="/skills/tidy-worktrees/">/tidy-worktrees</a> &rarr; /tidy-worktrees again &rarr; <a href="/skills/cold-case/">/cold-case</a> &rarr; <a href="/skills/stamped/">/stamped</a> &rarr; /attic again</p>
     <p>It works only in the Claude desktop app (Code tab). The ZIP holds this skill and the six it calls, so unzip it into your skills folder. Start it with <code>/cleanup-crew</code>, or ask for the whole clean-up at once.</p>
+    <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
+    <p>When the user types /cleanup-crew, or when the user asks to clean up everything at once. Modes &quot;show only&quot; (changes nothing) and away mode.</p>
+    <p>Not a replacement for the single skills and not for one clean-up alone.</p>
+    <h2 id="install">Install</h2>
+    <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
       <dt>Reads</dt><dd>It reads every session in the sidebar and the git state of the repositories you name before it asks anything.</dd>
@@ -608,11 +613,6 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       <dt>Network</dt><dd>It pushes only after one yes for all repositories. In show-only and away mode it pushes nothing.</dd>
       <dt>Asks first</dt><dd>It bundles its questions into one box of at most 4 questions after it has read everything.</dd>
     </dl></section>
-    <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
-    <p>When the user types /cleanup-crew, or when the user asks to clean up everything at once. Modes &quot;show only&quot; (changes nothing) and away mode.</p>
-    <p>Not a replacement for the single skills and not for one clean-up alone.</p>
-    <h2 id="install">Install</h2>
-    <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/reroll/" title="Asks again in a new chat that never saw the first answer">&larr; /reroll</a><a href="/skills/strays/" title="Finds commits you never pushed, and pushes them after your OK">/strays &rarr;</a></p></nav>
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">
