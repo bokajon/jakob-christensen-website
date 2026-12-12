@@ -274,7 +274,7 @@
     .skills details.skill-off .download { display: none; }
     .skills details { transition: opacity 250ms ease; }
     .skills:has(details[open]:not(.is-closing)) details:not([open]):not(.skill-off) { opacity: 0.4; /* an open skill greys out the other rows of its group, they stay clickable and brighten on hover (Jakob, 2026-12-12) */ }
-    .skills:has(details[open]:not(.is-closing)) details:not([open]):not(.skill-off):hover { opacity: 0.8; }
+    .skills:has(details[open]:not(.is-closing)) details:not([open]):not(.skill-off):hover { opacity: 1; /* hover on a greyed row shows it as normal, with its usual hover effect (Jakob, 2026-12-12) */ }
     @media (prefers-reduced-motion: reduce) { .skills details { transition: none; } }
     .skill-sum { flex-basis: 100%; margin-left: 0; font-size: 0.9rem; line-height: 1.45; color: var(--muted); }
     @media (min-width: 40rem) {
