@@ -143,7 +143,7 @@
    Built as a module (E.pict: open, close, toggle, fromCode) so it can move inside Inca later. */
 (function(){
   /* every browser-storage key Pict uses, in one place (the project file .json uses these names, so they never change) */
-  var SK={main:"sbh-pict",gallery:"sbh-pict-gallery",hello:"sbh-pict-hello",set:"sbh-pict-set"};
+  var SK={main:"sbh-pict",gallery:"sbh-pict-gallery",set:"sbh-pict-set"};
   var E=window.sbhEgg; if(!E) return; var root=document.documentElement, wrap=null, cv, ov, g, og, W=720, H=450, tool="draw", shape="line", size=8, col="#f2c14e", undo=[], redo=[], stroke=null, carry=null, wbT=0, wbSig="";
   var SW=["#f2c14e","#e2574c","#4a8fe7","#5bb46a","#f4f1ea","#1b1f2a","#a86a34","#9aa3b2"];
   try{ var st=JSON.parse(localStorage.getItem(SK.set)||"null"); if(st){ size=st.size||size; col=st.col||col; tool=st.tool||tool; shape=st.shape||shape; pick=st.pick||null; } }catch(e){}
@@ -320,14 +320,26 @@
     else if(mod&&kk==="z"){ e.preventDefault(); if(e.shiftKey) doRedo(); else doUndo(); tick(); } else if(mod&&kk==="y"){ e.preventDefault(); doRedo(); tick(); }
     else if(!mod&&!e.altKey){ if(kk==="b"){ setTool("draw"); tick(); } else if(kk==="e"){ setTool("erase"); tick(); } else if(kk==="l"){ setTool("shape"); tick(); } else if(kk==="g"){ setTool("bucket"); tick(); } else if(kk==="i"){ setTool("pick"); tick(); } else if(e.key==="["||e.key==="]"){ size=Math.max(1,Math.min(60,size+(e.key==="]"?2:-2))); q(".pt-size input").value=size; q(".pt-size output").textContent=size; saveSet(); } else if(e.key==="Escape"){ close(); } else return; e.preventDefault(); } }
   function eggTop(){ if(!wrap) return; var hd=q(".pt-head"); if(!hd) return; root.classList.add("egg-app-open"); root.style.setProperty("--egg-top",Math.round(hd.getBoundingClientRect().bottom+10)+"px"); }   /* an egg pop-up appears below Pict's title bar */
-  /* the first time: Pict is in very, very early alpha (Jakob, 18.10.2026) */
-  var helloSeen=false;   /* also remembered here, so a browser that does not keep localStorage shows the note once per page load, not at every opening; an egg reset loads Pict fresh, so it comes back then (19.10.2026) */
-  function hello(force){ if(!force){ if(helloSeen) return; try{ if(localStorage.getItem(SK.hello)) return; }catch(e){} } var st=q(".pt-stage"); if(!st||st.querySelector(".pt-hello")) return; helloSeen=true;   /* force: the WIP pill shows it again (Jakob, 19.10.2026) */ var c=document.createElement("div"); c.className="pt-hello"; c.setAttribute("role","dialog"); c.setAttribute("aria-label","Pict");
+  /* Only the Students on the Loose host opts into this first-open notice. */
+  var helloKey="students-on-the-loose-pict-alpha-seen", helloSeen=false;
+  function hello(){
+    if(!E.showPictAlphaNotice||helloSeen) return;
+    helloSeen=true;
+    try{ if(localStorage.getItem(helloKey)) return; }catch(e){}
+    var c=document.createElement("div");
+    c.className="pt-hello"; c.setAttribute("role","dialog"); c.setAttribute("aria-label","Pict");
     c.innerHTML='<p class="pt-hh">Pict is in very, very early alpha.</p><p>It can draw, erase, fill and turn drawings into 2D objects. Layers, text and everything else are not implemented yet.</p><p>If something breaks, call it a happy accident.</p><p class="pt-hc">If you have ideas for this tool, contact <a class="mail" href="mailto:jakob.christensen@fh-salzburg.ac.at">Jakob Christensen</a></p><button type="button" class="pt-hok">Draw anyway</button>';   /* the contact line like Inca's card (Jakob, 20.10.2026) */
-    st.appendChild(c); if(window.sbhMailCopy) window.sbhMailCopy(c); try{ lsSet(SK.hello,"1"); }catch(e){}   /* counted as seen the moment it shows: only the first opening of Pict (Jakob, 19.10.2026) */ var ok=c.querySelector(".pt-hok"); ok.disabled=true; ok.addEventListener("click",function(){ try{ lsSet(SK.hello,"1"); }catch(e){} c.remove(); });
-    setTimeout(function(){ ok.disabled=false; ok.classList.add("on"); ok.focus({preventScroll:true}); },force?50:3000); }
-  document.addEventListener("click",function(e){ var wp=e.target&&e.target.closest&&e.target.closest(".egg-pict .pt-wip"); if(wp) hello(true); });   /* a click on WIP: the alpha note again, its button right away */   /* the button after three seconds, fading in slowly, so the note gets read (18.10.2026; 3 s and the slow fade since 19.10.2026, Jakob) */
-  document.addEventListener("sbh-eggs",function(e){ var f=(e.detail&&e.detail.found)||[]; if(f.indexOf("pict")<0) try{ localStorage.removeItem(SK.hello); }catch(x){} });
+    q(".pt-stage").appendChild(c);
+    if(window.sbhMailCopy) window.sbhMailCopy(c);
+    try{ localStorage.setItem(helloKey,"1"); }catch(e){}
+    var ok=c.querySelector(".pt-hok");
+    ok.disabled=true;
+    ok.addEventListener("click",function(){ c.remove(); });
+    setTimeout(function(){
+      if(c.closest(".egg-pict")!==wrap) return;
+      ok.disabled=false; ok.classList.add("on"); ok.focus({preventScroll:true});
+    },3000);
+  }
   function open(){ if(wrap) return; if(document.querySelector(".egg-cube")&&E.cubeClose) E.cubeClose(true); build(); hello(); eggTop(); requestAnimationFrame(function(){ wrap.classList.add("in"); eggTop(); }); window.addEventListener("resize",eggTop); }
   function close(){ if(!wrap) return; if(carry){ carry.sn=null; endCarry({}); } window.removeEventListener("pointerup",up); window.removeEventListener("pointercancel",up); window.removeEventListener("keydown",key,true); var w=wrap; wrap=null; w.classList.remove("in"); setTimeout(function(){ w.remove(); },300); window.removeEventListener("resize",eggTop); root.classList.remove("egg-app-open"); root.style.removeProperty("--egg-top"); }
   /* a drawing shaken back from Who to Ask: its pixels, enlarged, in the middle */
