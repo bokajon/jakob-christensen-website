@@ -75,12 +75,12 @@ If none of the problems above fits, these five help in most setups.
 - [Case #002: A Study in Waiting](https://jakobchristensen.com/case-files/a-study-in-waiting/): 5 Rules + 3 Habits to speed up Agent Sessions
 - [Case #003: Unmerged Mysteries](https://jakobchristensen.com/case-files/unmerged-mysteries/): 6 Rules + 3 Habits to finish Agent Sessions cleanly
 - [Case #004: The Unusual Suspects](https://jakobchristensen.com/case-files/the-unusual-suspects/): 7 Rules to keep parallel Agent Sessions stable
-- [Case #005: The Chat That Knew Too Much](https://jakobchristensen.com/case-files/the-chat-that-knew-too-much/): 2 Rules to hand off to a fresh chat before the context gets long
-- [Case #006: The Talented Mr. Sonnet](https://jakobchristensen.com/case-files/the-talented-mr-sonnet/): 2 Rules + 2 Habits to choose between the bigger and the smaller model
+- [Case #005: The Chat That Knew Too Much](https://jakobchristensen.com/case-files/the-chat-that-knew-too-much/): 2 Rules to start a fresh chat before the context gets long
+- [Case #006: The Talented Mr. Sonnet](https://jakobchristensen.com/case-files/the-talented-mr-sonnet/): 2 Rules + 2 Habits to pick the right model
 - [Case #007: Burn After Rereading](https://jakobchristensen.com/case-files/burn-after-rereading/): 4 Rules + 2 Habits to price every line of your rules and hooks
-- [Case #008: Strangers in a Repo](https://jakobchristensen.com/case-files/strangers-in-a-repo/): 3 Rules + 4 Habits to run three coding agents with one in charge
-- [Case #009: The Silence of the Agent](https://jakobchristensen.com/case-files/the-silence-of-the-agent/): 4 Rules + 1 Habit to keep an agent from stopping too early
-- [Case #010: The Correction Always Rings Twice](https://jakobchristensen.com/case-files/the-correction-always-rings-twice/): 7 Rules + 5 Habits to stop repeating corrections and keep your rules file short
+- [Case #008: Strangers in a Repo](https://jakobchristensen.com/case-files/strangers-in-a-repo/): 3 Rules + 4 Habits to run three agents with one in charge
+- [Case #009: The Silence of the Agent](https://jakobchristensen.com/case-files/the-silence-of-the-agent/): 4 Rules + 1 Habit against stopping early
+- [Case #010: The Correction Always Rings Twice](https://jakobchristensen.com/case-files/the-correction-always-rings-twice/): 7 Rules + 5 Habits to stop repeating corrections
 
 ## Rules that come back
 

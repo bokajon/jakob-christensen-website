@@ -100,12 +100,12 @@ const CASES = [
   { no: "002", title: "A Study in Waiting", slug: "a-study-in-waiting", sum: "5 Rules + 3 Habits to speed up Agent Sessions", skills: ["lanes", "cheap-agents", "cold-case", "lie-detector"] },
   { no: "003", title: "Unmerged Mysteries", slug: "unmerged-mysteries", sum: "6 Rules + 3 Habits to finish Agent Sessions cleanly", skills: ["strays", "am-i-done", "stamped", "tidy-worktrees", "lanes", "fresh", "tidy-sessions", "attic"] },
   { no: "004", title: "The Unusual Suspects", slug: "the-unusual-suspects", sum: "7 Rules to keep parallel Agent Sessions stable", skills: ["lanes", "tidy-worktrees", "am-i-done"] },
-  { no: "005", title: "The Chat That Knew Too Much", slug: "the-chat-that-knew-too-much", sum: "2 Rules to hand off to a fresh chat before the context gets long", skills: ["fresh"] },
-{ no: "006", title: "The Talented Mr. Sonnet", slug: "the-talented-mr-sonnet", sum: "2 Rules + 2 Habits to choose between the bigger and the smaller model", skills: ["cheap-agents"] },
+  { no: "005", title: "The Chat That Knew Too Much", slug: "the-chat-that-knew-too-much", sum: "2 Rules to start a fresh chat before the context gets long", skills: ["fresh"] },
+{ no: "006", title: "The Talented Mr. Sonnet", slug: "the-talented-mr-sonnet", sum: "2 Rules + 2 Habits to pick the right model", skills: ["cheap-agents"] },
 { no: "007", title: "Burn After Rereading", slug: "burn-after-rereading", sum: "4 Rules + 2 Habits to price every line of your rules and hooks", skills: [] },
-{ no: "008", title: "Strangers in a Repo", slug: "strangers-in-a-repo", sum: "3 Rules + 4 Habits to run three coding agents with one in charge", skills: ["lanes", "cheap-agents"] },
-{ no: "009", title: "The Silence of the Agent", slug: "the-silence-of-the-agent", sum: "4 Rules + 1 Habit to keep an agent from stopping too early", skills: ["am-i-done", "fresh", "strays"] },
-{ no: "010", title: "The Correction Always Rings Twice", slug: "the-correction-always-rings-twice", sum: "7 Rules + 5 Habits to stop repeating corrections and keep your rules file short", skills: ["now-and-then", "fresh", "nothing-lost"] },
+{ no: "008", title: "Strangers in a Repo", slug: "strangers-in-a-repo", sum: "3 Rules + 4 Habits to run three agents with one in charge", skills: ["lanes", "cheap-agents"] },
+{ no: "009", title: "The Silence of the Agent", slug: "the-silence-of-the-agent", sum: "4 Rules + 1 Habit against stopping early", skills: ["am-i-done", "fresh", "strays"] },
+{ no: "010", title: "The Correction Always Rings Twice", slug: "the-correction-always-rings-twice", sum: "7 Rules + 5 Habits to stop repeating corrections", skills: ["now-and-then", "fresh", "nothing-lost"] },
 ];
 const assigned = (name) => {
   const hits = CASES.filter((c) => c.skills.includes(name));
