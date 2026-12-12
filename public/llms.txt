@@ -11,6 +11,7 @@
 - [/now-and-then](https://jakobchristensen.com/skills/now-and-then/): Remembers decisions and open points, so every session knows them
 - [/touch-grass](https://jakobchristensen.com/skills/touch-grass/): Works through your plan alone while you are away, then reports back
 - [/cold-case](https://jakobchristensen.com/skills/cold-case/): Collects every question your sessions are waiting on into clickable boxes
+- [/badge](https://jakobchristensen.com/skills/badge/): Marks Codex chats by role in the sidebar
 - [/chop-shop](https://jakobchristensen.com/skills/chop-shop/): Cuts a one-piece 3D model into parts that move
 - [/sprite-shop](https://jakobchristensen.com/skills/sprite-shop/): Turns a 3D model's motion into pixel sprites
 - [/kiln](https://jakobchristensen.com/skills/kiln/): Builds a batch of game props end to end

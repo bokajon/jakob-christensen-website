@@ -49,7 +49,7 @@ export function readSiteData(home, skills) {
   if (crews.length < 4 || !kits.length || !projects.length) throw new Error("site data: crews, toolkits or projects not found on the homepage");
   // Mark of every skill (dot, square, star; gold = Jakob's favorite), taken from the homepage rows (Jakob, 2026-12-11).
   const marks = {};
-  for (const m of home.matchAll(/<h4><span class="fav fav-(dot|square|diamond)( fav-off)?"[^>]*title="([^"]*)"><\/span>\/([a-z0-9-]+)/g)) marks[m[4]] = { kind: m[1], gold: !m[2], title: m[3] };
+  for (const m of home.matchAll(/<h4><span class="fav fav-(dot|square|diamond|codex)( fav-off)?"[^>]*title="([^"]*)"><\/span>\/([a-z0-9-]+)/g)) marks[m[4]] = { kind: m[1], gold: !m[2], title: m[3] };
   return { crews, kits, projects, by, marks };
 }
 
@@ -77,7 +77,7 @@ export const projectsSideBody = () => "";
 const mark = (k) => (k ? `<span class="fav fav-${k.kind}${k.gold ? "" : " fav-off"}" role="img" aria-label="${esc(k.title)}" title="${esc(k.title)}"></span>` : "");
 const skillRow = (s, marks = {}) => `<div class="id-sk"><b>${mark(marks[s.name])}<a href="/skills/${s.name}/">/${s.name}</a></b><span>${esc(s.sum)}</span></div>`;
 // The homepage legend as a bar above the list, showing only the marks the list uses (Jakob, 2026-12-11: mockup D).
-const LEGEND_ROWS = [["dot", "for any coding agent"], ["square", "for Claude Code"], ["diamond", "for Claude Code Desktop"]];
+const LEGEND_ROWS = [["dot", "for any coding agent"], ["square", "for Claude Code"], ["diamond", "for Claude Code Desktop"], ["codex", "for the Codex app"]];
 function legendBar(data) {
   const all = {}, gold = {};
   for (const c of data.crews) for (const s of c.skills) { const k = data.marks[s.name]; if (k) { all[k.kind] = true; if (k.gold) gold[k.kind] = true; } }
@@ -112,6 +112,7 @@ const WHICH = [
   ["Across sessions", [
     ["I'm back from a break. Where does my work stand?", "morning-paper"],
     ["Which of my sessions wait for an answer from me?", "cold-case"],
+    ["How can I tell Codex chats with the same title apart?", "badge"],
     ["Every new chat forgets what we decided.", "now-and-then"],
     ["I once typed an idea into some chat. Where is it?", "lost-and-found"]]],
   ["Tidying up", [
@@ -201,6 +202,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
 .fav { display: inline-block; width: 0.4125rem; height: 0.4125rem; vertical-align: middle; position: relative; top: -0.055em; background: var(--accent); }
 .fav-dot { border-radius: 50%; }
 .fav-square { border-radius: 0.07rem; }
+.fav-codex { width: 0.75rem; height: 0.75rem; clip-path: polygon(50% 8%, 92% 82%, 8% 82%); }
 .fav-diamond { width: 0.75rem; height: 0.75rem; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
 .fav-off { background: color-mix(in srgb, var(--muted) 60%, transparent); }
 .id-sk b .fav { margin: 0 0.45rem 0 0; }

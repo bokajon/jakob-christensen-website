@@ -116,7 +116,7 @@ a.chain-card:hover .chain-name,a.chain-card:focus-visible .chain-name{color:var(
 .ws-detail .ws-skill{display:block;margin-top:.1rem}
 @media (max-width:46rem){.ws-split{grid-template-columns:1fr;row-gap:.8rem}.ws-nav{flex-direction:row;flex-wrap:wrap}.ws-detail{border-left:0;padding-left:0;min-height:0}}
 
-  
+
 /* All skills mockup: same calm language as Which skill when? v5-5 (Jakob 2026-12-12) */
 .as-box{border:1px solid var(--border);border-radius:.9rem;padding:1.1rem 1.4rem 1.3rem}
 .as-row{position:relative;padding:.45rem .7rem;margin:0 -.7rem;border-radius:.5rem;transition:background-color .15s ease}

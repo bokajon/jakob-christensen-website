@@ -317,3 +317,12 @@ Released by Jakob on 2026-11-26 ("veröffentlichen"); the skill was called done 
 ## 8r. attic release (2026-11-26)
 
 Released by Jakob on 2026-11-26 ("Veröffentlichen"), single SKILL.md, group Cleaners, placed after case-closed. Checks: two external reviews (Gemini, Copilot) worked in, a real run on the author's own session list (archived ticked sessions, kept parents of unticked sub-sessions, unpinned and archived pinned ticked ones, restored one sub-session with unarchive_session). No headless run tests, no Codex, no Cursor. Not checked: whether unarchive restores the pin.
+
+## 8s. Badge (2026-12-12)
+
+- Origin: existing personal Codex skill. No entry on the third-party list, no Git history for the installed source. Searches for "Never retry over a manual edit" and "Never guess based on a folder name" with Codex sidebar terms and a comparison with the local mattpocock plugin found no matching Badge implementation. This does not prove authorship.
+- The private source and its policy file were backed up with matching SHA-256 before synchronization. Private role mappings and the existing start rule remain local.
+- Two passes of `node tools/test_badge.mjs` on synthetic chats. These check a reference model and selected wording only. They cover a disabled baseline, natural and explicit single requests, preview, pinned and duplicate rows, partial coverage, archive checks, ✓, joined emoji, repeated naming, manual and automatic details, concurrent edits and failed verification. They do not measure model compliance or trigger rates.
+- Native read-only checks in Codex confirmed the current ID, an existing emoji and active list membership. No other chat was edited. Independent model runs with and without the skill and external text reviews were outside the authorized scope. The two independent image reviews concerned only the layout and the painting.
+- Chromium at 375, 650, 1024 and 1280 CSS pixels selected the intended WebP. Desktop and mobile files each have 89 frames, 7000 ms duration and infinite looping. Reduced motion selects a single frame. The project checks at 650 and 1280 found no accordion or text wrapping errors. An additional 375 px check flagged Case cards 005, 008, 009 and 010 on the homepage, outside the Badge card. The Badge detail page passed at each width.
+- The local marketplace includes the skill. No GitHub push authorized. The page links to the readable source and license on this site.

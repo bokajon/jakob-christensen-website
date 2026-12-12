@@ -113,7 +113,7 @@ ${names.length} free skills for people who run several coding agent sessions at 
 
 ## Install
 
-Each skill is its own plugin, so you install only the ones you want.
+Each skill is its own plugin, so you install only the ones you want. Badge needs native Codex app tools to change titles. In other tools it can only suggest titles.
 
 ### Claude Code
 
