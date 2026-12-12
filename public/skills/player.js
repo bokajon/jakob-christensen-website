@@ -1,19 +1,32 @@
 for (const video of document.querySelectorAll(".shot video")) {
   const bar = document.createElement("div");
   bar.className = "clip-bar";
-  bar.innerHTML = '<button type="button"></button><input type="range" min="0" step="0.01" value="0" disabled aria-label="Video position"><span></span>';
+  bar.innerHTML = '<button type="button"></button><input type="range" min="0" step="0.001" value="0" disabled aria-label="Video position"><span></span>';
   const [toggle, seek, time] = bar.children;
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const clock = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+  let frame = 0;
+  function position() {
+    if (seek.disabled) return;
+    const seconds = video.currentTime;
+    seek.value = seconds;
+    const display = clock(seconds) + " / " + clock(video.duration);
+    if (time.textContent !== display) {
+      time.textContent = display;
+      seek.setAttribute("aria-valuetext", display);
+    }
+  }
+  function animate() {
+    position();
+    frame = video.paused || video.ended ? 0 : requestAnimationFrame(animate);
+  }
   function update() {
     toggle.setAttribute("aria-label", video.paused ? "Play" : "Pause");
     toggle.textContent = video.paused ? "▶" : "❚❚";
-    if (!Number.isFinite(video.duration)) return;
-    seek.disabled = false;
-    seek.max = video.duration;
-    seek.value = video.currentTime;
-    time.textContent = clock(video.currentTime) + " / " + clock(video.duration);
-    seek.setAttribute("aria-valuetext", time.textContent);
+    seek.disabled = !Number.isFinite(video.duration) || video.duration <= 0;
+    if (!seek.disabled) seek.max = video.duration;
+    cancelAnimationFrame(frame);
+    animate();
   }
   function play() {
     video.play().catch(update);
@@ -22,9 +35,10 @@ for (const video of document.querySelectorAll(".shot video")) {
     if (video.paused) play();
     else video.pause();
   }
-  for (const event of ["play", "pause", "durationchange", "timeupdate"]) {
+  for (const event of ["play", "pause", "durationchange", "emptied", "ended"]) {
     video.addEventListener(event, update);
   }
+  video.addEventListener("seeked", position);
   toggle.onclick = video.onclick = togglePlay;
   let resume = false;
   seek.onpointerdown = event => {
@@ -38,7 +52,7 @@ for (const video of document.querySelectorAll(".shot video")) {
   };
   seek.oninput = () => {
     video.currentTime = Math.min(Number(seek.value), video.duration - 0.05);
-    update();
+    position();
   };
   seek.onkeydown = event => {
     if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
