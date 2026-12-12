@@ -2980,7 +2980,18 @@ html.egg-app-open .ban-tools{visibility:hidden}   /* in the middle they would sh
 .page-frame{max-width:1000px;margin-inline:auto}
 .ask-list{column-gap:0}
 .page-frame{background:none;border:0;box-shadow:none;padding:0;border-radius:0}
+@media screen{
+  body{min-height:100vh;display:flex;flex-direction:column}
+  body > main.wrap{width:100%}
+}
+body > .page-footer{display:block;margin:auto 0 0;padding:16px 16px 24px;border:0;text-align:center}
+.page-footer .mail-copy{color:inherit;text-decoration:none;transition:color .15s ease}
+.page-footer .mail-copy:hover,.page-footer .mail-copy:focus-visible{color:var(--accent)}
+@media (pointer:coarse){.page-footer .mail-copy{display:inline-block;padding-block:0.6rem;margin-block:-0.6rem}}
+@media (prefers-reduced-motion:reduce){.page-footer .mail-copy{transition:none}}
 </style>
+<link rel="stylesheet" href="../contact-popover.css">
+<script src="../contact-popover.js" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -3073,6 +3084,7 @@ html.egg-app-open .ban-tools{visibility:hidden}   /* in the middle they would sh
   </aside>
 </section>
 </main>
+<footer class="page-footer">© 2026 <span class="footer-contact" data-contact-popover><a class="mail-copy" href="mailto:jak.christensen@gmail.com" data-act="mail" aria-controls="footer-mail-card" aria-expanded="false">Jakob Christensen</a><span class="contact-copied" id="footer-mail-card"><span role="status" aria-live="polite"></span><a href="mailto:jak.christensen@gmail.com" target="_blank" rel="noopener">Open mail app</a></span></span></footer>
 <script>
 /* sound and small helpers for Students on the Loose (copied from the handbook's sound engine) */
 (function(){
