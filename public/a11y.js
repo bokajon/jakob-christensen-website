@@ -1,5 +1,5 @@
 /* Accessibility settings for the whole site (Jakob, 2026-12-12). Taken over from the Student Handbook panel (D:\Projects\StudentHandbook, "sbh-a11y"),
-   adapted to the dark site: text size, high contrast, black and white, underline links, easier reading, reduce motion, reset.
+   adapted to the dark site: text size, light mode, high contrast, black and white, underline links, easier reading, reduce motion, reset.
    Loaded as a plain blocking <script src="/a11y.js"> right after <meta charset> on every page, so the saved choice is applied before the page paints.
    The settings live in localStorage "jc-a11y" and follow the reader to every page. The panel opens from any button with data-a11y-open
    (the homepage has one right of "Contact me"). Without a saved choice, "more contrast" and "reduce motion" of the system are followed. */
@@ -34,6 +34,15 @@
     "html.hc body{background:#000!important;color:#fff!important}",
     "html.hc .card,html.hc .cs-side,html.hc .kit-trail button,html.hc .a11y-panel{background:#000!important;border-color:#c8c8c8!important}",
     "html.hc *{text-shadow:none!important}",
+    /* light mode: the pages carry their own light colours under data-theme="light"; the panel follows it (the panel colours are fixed dark otherwise) */
+    "html[data-theme=light]{color-scheme:light;--bg:#fafaf9;--fg:#1c1917;--soft:#44403c;--muted:#6b6560;--border:#e7e5e4;--border-strong:#d6d3d1;--surface:#fff;--surface-2:#fff;--accent:#915806;--gold:#915806;--learn:#4a5fa0;--hover:rgba(28,25,23,.05)}",
+    "html[data-theme=light] .group-divider:has(+ .kits) span{color:#4f7a4c!important}html[data-theme=light] .group-divider.pd span{color:#a04f6c!important}",
+    "html[data-theme=light] p.sum{color:var(--muted)!important}",
+    "html[data-theme=light] .a11y-panel{background:#fff;color:#1c1917;border-color:#d6d3d1;box-shadow:0 .8rem 2.4rem rgba(28,25,23,.25)}",
+    "html[data-theme=light] .a11y-x:hover,html[data-theme=light] .a11y-x:focus-visible,html[data-theme=light] .a11y-seg button:hover{background:rgba(28,25,23,.06)}",
+    "html[data-theme=light] .a11y-sw input::after{border-color:#fff}",
+    "html[data-theme=light] .a11y-seg button[aria-pressed=true]{color:#fff;background:var(--accent,#915806)}",
+    "html[data-theme=light] .a11y-sw input:checked{background:var(--accent,#915806);border-color:var(--accent,#915806)}",
     "html.hc :focus-visible{outline:3px solid #ffd75e!important;outline-offset:2px}",
     /* black and white */
     "html.bw body>*:not(.a11y-panel){filter:grayscale(1)}",
@@ -84,6 +93,7 @@
     ["fs1", "fs2", "fs3"].forEach(function (c) { de.classList.remove(c); });
     if (st.fs) de.classList.add("fs" + st.fs);
     ["hc", "bw", "ul", "easy", "rm"].forEach(function (k) { de.classList.toggle(k, !!st[k]); });
+    if (st.light && !st.hc) de.setAttribute("data-theme", "light"); else if (de.getAttribute("data-theme") === "light") de.removeAttribute("data-theme");
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   apply();
@@ -105,6 +115,7 @@
       '<button type="button" class="s1" data-fs="1" aria-label="Larger text" title="Larger text">A</button>' +
       '<button type="button" class="s2" data-fs="2" aria-label="Large text" title="Large text">A</button>' +
       '<button type="button" class="s3" data-fs="3" aria-label="Largest text" title="Largest text">A</button></div></div>' +
+      '<label class="a11y-sw"><input type="checkbox" data-opt="light"><span>Light mode</span></label>' +
       '<label class="a11y-sw"><input type="checkbox" data-opt="hc"><span>High contrast</span></label>' +
       '<label class="a11y-sw"><input type="checkbox" data-opt="bw"><span>Black and white</span></label>' +
       '<label class="a11y-sw"><input type="checkbox" data-opt="ul"><span>Underline all links</span></label>' +

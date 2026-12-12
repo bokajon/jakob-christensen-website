@@ -81,7 +81,7 @@ export function navHtml({ on, label, bar, body, progress, toggle }) {
   // Below, not between name and links: Jakob compared both on real pages and chose below (2026-12-11).
   // A click copies the address (mailto was always annoying to him), then a small card offers "Open mail app" for those who want mailto (Jakob, 2026-12-11).
   // The href stays mailto, so right-click "Copy email address", middle or Ctrl click and pages without JS open the mail program.
-  const contact = `<div class="cs-mail"><a class="cs-contact" href="mailto:${ADDR}" data-act="mail" aria-label="Contact me: copy email address ${ADDR}" data-tb-tip="${ADDR}">${MAIL_ICON}<span>Contact me</span></a><div class="cs-copied" role="status" aria-live="polite"><span>Email copied</span><a href="mailto:${ADDR}">Open mail app</a></div></div>`;
+  const contact = `<div class="cs-mail"><a class="cs-contact" href="mailto:${ADDR}" data-act="mail" aria-label="Contact me: copy email address ${ADDR}" data-tb-tip="${ADDR}">${MAIL_ICON}<span>Contact me</span></a><div class="cs-copied" role="status" aria-live="polite"><span>Email copied</span><a href="mailto:${ADDR}">Open mail app</a></div><button type="button" class="a11y-open" data-a11y-open aria-label="Accessibility settings" data-tip="Accessibility settings"></button></div>`;
   const row = `<nav class="cs-site" aria-label="Site">${SITE.map(([t, h]) => `<a href="${h}"${t === on ? ' class="is-on"' : ""}>${t}</a>`).join("")}</nav>`;
   return `${progress ? '<div class="pg-prog" aria-hidden="true"><span></span></div>\n  ' : ""}<aside class="cs-side" aria-label="${label}"><div class="cs-top">${who}${row}${contact}</div>${body ? `<button class="cs-toggle" type="button" aria-expanded="false" aria-label="${toggle}" title="${toggle}">${bar}<span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body">${body}</div>` : ""}</aside>
   <div class="tb-scroll">`;
@@ -116,7 +116,11 @@ body > .view-toggle { display: none !important; }
 .cs-top.is-copied a.cs-contact { color: var(--accent); border-color: var(--accent); }
 .cs-contact::after { content: attr(data-tb-tip); position: absolute; top: calc(100% + 0.4rem); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 0.75rem; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 0.4rem; padding: 0.2rem 0.5rem; opacity: 0; pointer-events: none; transition: opacity 0.15s ease; z-index: 5; }
 .cs-contact:hover::after, .cs-contact:focus-visible::after { opacity: 1; }
-.cs-mail { position: relative; margin: 0.85rem 0 0; }
+.cs-mail { position: relative; margin: 0.85rem 0 0; display: flex; align-items: stretch; gap: 0.45rem; } /* the accessibility button (public/a11y.js) sits right of "Contact me" (Jakob, 2026-12-12) */
+.cs-mail .cs-contact { flex: 1; min-width: 0; }
+.cs-mail .a11y-open { width: auto; height: auto; aspect-ratio: 1; }
+.cs-mail .a11y-open::after { right: auto; left: 0; }
+@media (pointer: coarse) { .cs-mail .a11y-open { min-width: 2.75rem; } .cs-side a.cs-contact { min-height: 2.75rem; } }
 .cs-top.is-copied .cs-contact::after { opacity: 0; }
 /* after a click: the card under the button stays about 4 s, longer while the mouse or focus is on it */
 .cs-copied span { user-select: all; }
