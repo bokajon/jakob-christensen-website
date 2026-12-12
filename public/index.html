@@ -282,16 +282,16 @@
     .skill-sum { flex-basis: 100%; margin-left: 0; font-size: 0.9rem; line-height: 1.45; color: var(--muted); }
     @media (min-width: 40rem) {
       .skill-head { display: grid; grid-template-columns: 12.25rem 5.5rem minmax(0, 1fr); gap: 0; align-items: baseline; padding-block: 0.675rem; }
-      .skills h4 { margin: 0; }
-      .skill-sum { margin-left: 0; }
+      .skills h4 { margin: 0; grid-column: 1; grid-row: 1; }
+      .skill-sum { margin-left: 0; grid-column: 3; grid-row: 1; }
       /* The negative margin keeps the pill out of the row height, so it centres on the text. */
-      .skill-head .download { align-self: center; justify-self: start; margin-block: -0.5rem; }
+      .skill-head .download { grid-column: 2; grid-row: 1; align-self: center; justify-self: start; margin-block: -0.5rem; }
       .skill-head .wip { grid-column: 2; justify-self: start; align-self: center; margin-block: -0.5rem; display: inline-flex; align-items: center; justify-content: center; width: 3.81rem; /* as wide as the ZIP/MD pill above (67 px, measured): WIP centred under it and centred on the row the same way (Jakob, 2026-12-11) */ }
     }
     /* Hover-only icon button right after the skill name that opens the skill's own page (Jakob, 2026-12-08, moved next to the name 2026-12-09). The name column is 1rem wider for it, so even the longest names keep 7 px of air before its hover circle and 15 px before the ZIP/MD pill (Jakob, 2026-12-09: "damit der hover kreis nicht direkt an den skillnamen overlappt"). */
     .skill-open { display: none; }
     @media (min-width: 40rem) {
-      .skill-open { display: inline-flex; position: relative; vertical-align: middle; margin: -0.5rem 0 -0.5rem 0.7rem; align-items: center; justify-content: center; width: 1.9rem; height: 1.9rem; border: 1px solid transparent; background: var(--hover); border-radius: 999px; color: var(--muted); opacity: 0; pointer-events: none; transition: opacity 0.15s, color 0.15s, border-color 0.15s, background-color 0.15s; }
+      .skill-open { display: inline-flex; position: relative; grid-column: 1; grid-row: 1; justify-self: end; align-self: center; margin: -0.5rem 0.3rem -0.5rem 0; /* sits left of the ZIP/MD pill at the end of the name column, so all page buttons line up (Jakob, 2026-12-12) */ align-items: center; justify-content: center; width: 1.9rem; height: 1.9rem; border: 1px solid transparent; background: var(--hover); border-radius: 999px; color: var(--muted); opacity: 0; pointer-events: none; transition: opacity 0.15s, color 0.15s, border-color 0.15s, background-color 0.15s; }
       .skill-open svg { width: 1rem; height: 1rem; }
       .skill-head:hover .skill-open, .skill-open:focus-visible { opacity: 1; pointer-events: auto; }
       .skill-open:hover, .skill-open:focus-visible { color: var(--accent); border-color: var(--accent); }
@@ -2089,7 +2089,7 @@
     a.setAttribute('aria-label', t);
     a.setAttribute('data-tip', t);
     a.innerHTML = icon;
-    h4.appendChild(a);
+    head.appendChild(a);
   });
   /* Coming back with the browser's back button restores focus on the link that was clicked: drop it, so the button only shows on hover. */
   window.addEventListener('pageshow', function () { var f = document.activeElement; if (f && f.classList && f.classList.contains('skill-open')) f.blur(); });
