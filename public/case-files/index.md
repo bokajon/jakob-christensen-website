@@ -1,4 +1,4 @@
-# Case Files
+# Cases
 
 Jakob Christensen · 2026-12-11 · Online: https://jakobchristensen.com/case-files/
 
@@ -159,7 +159,7 @@ I tested every skill in Claude Code Desktop on Windows 10, which is the only sys
 Changes you can see.
 
 - 2026-12-11: Case #005 now has a controlled test: the same four tasks with a fresh and with a full context, 72 runs on Sonnet 5.5.
-- 2026-12-11: The Case Files list starts with five common problems, each with the case that measured it, a skill and a rule to paste.
+- 2026-12-11: The Cases list starts with five common problems, each with the case that measured it, a skill and a rule to paste.
 - 2026-12-11: Every skill page has a fact sheet that says what the skill reads, writes and deletes.
 - 2026-12-11: Case #006 opens with a short finding box, and its chart titles state the result.
 - 2026-12-11: Skill pages got process diagrams, for example for /mission-brief, /morning-paper, /reroll, /workaround, /stamped, /sweep and /sprite-shop.

@@ -1,5 +1,5 @@
 // Case pages: puts the details chapter style (tools/case-details.css) before </head> and the open/close script (tools/details-anim.js)
-// in place of the old "Smooth open/close for every <details>" script, on the Case Files overview and every case page. Idempotent.
+// in place of the old "Smooth open/close for every <details>" script, on the Cases overview and every case page. Idempotent.
 // Run it after tools/apply_case_meta.mjs whenever either source file changes.
 // Usage: node tools/apply_case_details.mjs [--check]
 import fs from 'node:fs';

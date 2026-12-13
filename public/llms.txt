@@ -35,7 +35,7 @@
 
 ## Cases
 
-- [Case Files overview](https://jakobchristensen.com/case-files/): all cases, the rules that come back across them and the findings that contradicted my assumptions
+- [Cases overview](https://jakobchristensen.com/case-files/): all cases, the rules that come back across them and the findings that contradicted my assumptions
 - [Case #001: Cache Me If You Can](https://jakobchristensen.com/case-files/cache-me-if-you-can/): 5 Rules + 5 Habits to reduce Agent Usage
 - [Case #002: A Study in Waiting](https://jakobchristensen.com/case-files/a-study-in-waiting/): 5 Rules + 3 Habits to speed up Agent Sessions
 - [Case #003: Unmerged Mysteries](https://jakobchristensen.com/case-files/unmerged-mysteries/): 6 Rules + 3 Habits to finish Agent Sessions cleanly

@@ -164,7 +164,7 @@ function flowFigures(s) {
 }
 const css = fs.readFileSync(path.join(root, "tools", "skill-page.css"), "utf8");
 const siteData = readSiteData(home, skills);
-const SOFT = ":root { --soft: #d3cfca; --learn: #7b8ec6; --hover: rgba(255, 255, 255, 0.045); } /* term tooltips (terms.js, shared with the Case Files), --hover for the sidebar */";
+const SOFT = ":root { --soft: #d3cfca; --learn: #7b8ec6; --hover: rgba(255, 255, 255, 0.045); } /* term tooltips (terms.js, shared with the Cases), --hover for the sidebar */";
 const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg>';
 
 // order of the sidebar (crews in order), then any published skill in no crew; the last skill leads back to /skills/ (Jakob, 2026-12-11)
@@ -182,7 +182,7 @@ function nextSkillHtml(s) {
   const next = i >= 0 && i < skillOrder.length - 1 ? `<a href="/skills/${skillOrder[i + 1].name}/" title="${esc(skillOrder[i + 1].sum)}">${name(skillOrder[i + 1])} &rarr;</a>` : `<a href="/skills/">All skills &rarr;</a>`;
   return `<nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row">${prev}${next}</p></nav>`;
 }
-// byline under the summary, like on the Case Files: name copies the mail address, date = when the original skill was made
+// byline under the summary, like on the Cases: name copies the mail address, date = when the original skill was made
 // (Jakob, 2026-12-11). The byline reads "Jakob Christensen · Created: <date> · Updated: <date>", the update date being the last
 // change of the published SKILL.md; there is no Updated line at the end of the page any more (Jakob, 2026-12-11).
 const MAIL = '<a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a>';
@@ -456,7 +456,7 @@ out(
   path.join(pub, "llms.txt"),
   `# Jakob Christensen\n\n> Tools, toys and tinkering: free skills for coding agents, case studies and other tools and projects.\n\n## Agent skills\n\n` +
     skills.filter((s) => !s.off).map((s) => `- [/${s.name}](${ORIGIN}/skills/${s.name}/)${s.wip ? " (WIP)" : ""}: ${s.sum}`).join("\n") +
-    `\n\n## Cases\n\n- [Case Files overview](${ORIGIN}/case-files/): all cases, the rules that come back across them and the findings that contradicted my assumptions\n` +
+    `\n\n## Cases\n\n- [Cases overview](${ORIGIN}/case-files/): all cases, the rules that come back across them and the findings that contradicted my assumptions\n` +
     CASES.map((c) => `- [Case #${c.no}: ${c.title}](${ORIGIN}/case-files/${c.slug}/): ${c.sum}`).join("\n") +
     `\n\n## Overview pages\n\n- [Skills](${ORIGIN}/skills/): all skills by crew, with the toolkits that bundle them\n- [Projects](${ORIGIN}/projects/): games, tools and guides\n\n## Optional\n\n- [Home](${ORIGIN}/): overview of all projects\n`
 );

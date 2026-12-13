@@ -1,7 +1,7 @@
 // Fails when reader pages break lines too early (Jakob, 2026-12-06: "endlich aufhoeren eine zeilenumbruch zu frueh zu begehen").
 // Rule (project CLAUDE.md, "Line wrapping on every page"): body text uses text-wrap: wrap. `pretty` is never allowed,
 // `balance` only on headings (h1-h6, .subtitle). Scans every rule `selectors { ... text-wrap: X ... }` in public/**/*.html and *.css
-// of the homepage, Case Files and skill pages (not the separate apps).
+// of the homepage, Cases and skill pages (not the separate apps).
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 const root = new URL('../public/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');

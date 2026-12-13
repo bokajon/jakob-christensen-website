@@ -3,7 +3,7 @@
 // The "Classic" view (the page as it was before, no side section) stays one click away: the switch at the top right
 // stores the choice in localStorage "sh-view", and the head script applies it before the first paint.
 //
-// Used by tools/apply_casebook.mjs (homepage and the four Case Files) and tools/build_skill_pages.mjs (skill pages).
+// Used by tools/apply_casebook.mjs (homepage and the four Cases) and tools/build_skill_pages.mjs (skill pages).
 // Everything is idempotent: decorate() first removes what an earlier run added (blocks between <!--cb:...--> markers).
 import fs from "node:fs";
 import path from "node:path";
@@ -196,7 +196,7 @@ export function kitCss(homeSrc) {
     .join("\n");
 }
 
-// Case Files and their introduction have no view switch since 2026-12-10 (Jakob: the Sherlock/Classic toggle is parked, the code stays): they always render Classic.
+// Cases and their introduction have no view switch since 2026-12-10 (Jakob: the Sherlock/Classic toggle is parked, the code stays): they always render Classic.
 const CLASSIC_ONLY_JS = '<script>window.__classic=true;document.documentElement.setAttribute("data-view","classic")</script>';
 const headBlock = (extraCss, classicOnly) => block("head", `\n${classicOnly ? CLASSIC_ONLY_JS : HEAD_JS}<style id="sk">${extraCss}${CB_CSS}</style><script>if(window.__classic)document.getElementById("sk").media="not all"</script>${VIEW_CSS}\n`);
 
@@ -204,7 +204,7 @@ const headBlock = (extraCss, classicOnly) => block("head", `\n${classicOnly ? CL
 export function decoratePage(html, homeSrc, page) {
   let s = undecorate(html);
   const pieces = readPieces(homeSrc);
-  // skill pages and Case Files have no header: leave room above the page for the view switch
+  // skill pages and Cases have no header: leave room above the page for the view switch
   const classicOnly = true; // the view switch is parked everywhere since 2026-12-11 (Jakob: "sherlock view soll weg erstmal"), skill pages were `!page.skill`
   const hb = headBlock(kitCss(homeSrc) + (classicOnly ? "\n" : "\n  .shell { padding-top: 3.4rem; }\n  .view-toggle { right: 1rem; }\n"), classicOnly);
   s = s.replace("</head>", () => `${hb}\n</head>`);

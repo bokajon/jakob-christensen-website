@@ -1,4 +1,4 @@
-// Navigation of the Case File pages and the Case Files introduction (Jakob, 2026-12-10): no topbar, a sidebar on the right with
+// Navigation of the Case File pages and the Cases introduction (Jakob, 2026-12-10): no topbar, a sidebar on the right with
 // logo, name, mail icon, the three site links and the case list, a thin reading progress line at the very top, and the page
 // scrolling in its own box so the scrollbar sits at the right window edge, right of the sidebar.
 // Mockup it comes from: .scratch/case-topbar/topbar.js (variant 43) and .scratch/site-nav/. Used by tools/apply_site_nav.mjs.
@@ -74,7 +74,7 @@ export function caseNavHtml(slug) {
   const ALL = [["000", "", "Introduction", "", "Ten case studies from my work with Claude Code and Codex, the rules that come back across them and the findings that went against what I expected."], ...CASES];
   const items = ALL.map((c, i) => i === ci + 1 ? `<li><a href="/case-files/${c[1] ? c[1] + "/" : ""}" aria-current="page"><span class="cs-lab">${c[2].replace(/ (\S+)$/, "&nbsp;$1")}</span><span class="cs-no">${c[0]}</span></a><ol class="cs-toc" aria-label="On this page"></ol></li>` : `<li><a href="/case-files/${c[1] ? c[1] + "/" : ""}"><span class="cs-lab">${c[2].replace(/ (\S+)$/, "&nbsp;$1")}</span><span class="cs-no">${c[0]}</span></a></li>`).join("");
   const bar = ci < 0 ? `<span><span class="cs-no">000</span>&nbsp; Introduction</span>` : `<span><span class="cs-no">${CASES[ci][0]}</span>&nbsp; ${CASES[ci][2]}</span>`;
-  return navHtml({ on: "Cases", label: "Case Files and site", bar, body: `<ol>${items}</ol>`, progress: true, toggle: "All cases" });
+  return navHtml({ on: "Cases", label: "Cases and site", bar, body: `<ol>${items}</ol>`, progress: true, toggle: "All cases" });
 }
 
 // The shared sidebar of every page with the new navigation. on = the current row-2 link, bar = what the closed bar shows on narrow

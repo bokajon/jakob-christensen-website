@@ -1,4 +1,4 @@
-// Puts the Casebook view (tools/casebook.mjs) into the homepage and the four Case Files, idempotent.
+// Puts the Casebook view (tools/casebook.mjs) into the homepage and the four Cases, idempotent.
 // The skill pages get it from tools/build_skill_pages.mjs.
 // node tools/apply_casebook.mjs          writes the pages
 // node tools/apply_casebook.mjs --check  writes nothing, exit 1 when a page is out of date

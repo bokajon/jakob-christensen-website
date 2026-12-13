@@ -1,5 +1,5 @@
-// Checks the term tooltips of the Case Files: every marked term has an explanation in
-// public/case-files/terms.js (Case Files and skill pages), a term is marked at most once per page, no explanation is
+// Checks the term tooltips of the Cases: every marked term has an explanation in
+// public/case-files/terms.js (Cases and skill pages), a term is marked at most once per page, no explanation is
 // unused, a page with marked terms loads the script, and no explanation holds a semicolon.
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'

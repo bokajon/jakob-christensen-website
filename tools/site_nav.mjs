@@ -1,4 +1,4 @@
-// The card width of the homepage as page CSS for the skill pages and the four Case Files, so they cannot drift away from it
+// The card width of the homepage as page CSS for the skill pages and the four Cases, so they cannot drift away from it
 // (Jakob, 2026-12-07: separate pages with the card width of the start page; the right-hand navigation was removed the same day:
 // "einfach weg mit der sidebar"). Pages keep their own look. The name of the file stays, other tools import it.
 

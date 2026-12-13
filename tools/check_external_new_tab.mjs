@@ -1,6 +1,6 @@
 // Fails when a link to another site (http or https) on a published page opens in the same tab: every external link carries target="_blank",
 // and so does every "Open mail app" (mailto) link. Why: Jakob, 2026-12-12, "sollte seite in neuem tab öffnen, wie alle externen links auf der website (auch open mailprogram)";
-// a pass that day found 107 such links on Case Files (76), the legal page (2) and skill pages (29).
+// a pass that day found 107 such links on Cases (76), the legal page (2) and skill pages (29).
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 const root = new URL("../public/", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");

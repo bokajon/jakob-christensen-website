@@ -1,4 +1,4 @@
-/* Term tooltips of the Case Files (Jakob, 2026-12-06): common terms carry a short explanation at the word (what it does for you, an everyday image, what it concretely does, an example) instead of a sentence in the text.
+/* Term tooltips of the Cases (Jakob, 2026-12-06): common terms carry a short explanation at the word (what it does for you, an everyday image, what it concretely does, an example) instead of a sentence in the text.
    Markup in a page: <span class="term" data-term="token">tokens</span>, once per term and page (tools/check_case_terms.mjs).
    The list below is the one place a term is explained, so every Case File and skill page says the same. Terms an article is about stay as sentences in its text. */
 (function () {

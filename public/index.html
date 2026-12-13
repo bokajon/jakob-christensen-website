@@ -236,7 +236,7 @@
     /* The legend closes the list from below, right-aligned, and takes over the gap that the list kept before. */
     .group > .skills:has(+ .fav-legend) { padding-bottom: 0.7rem; }
     .group.is-closing > .skills, .group.is-closing > .fav-legend, .group.is-closing > .cases-all { opacity: 0; }
-    /* Link to the Case Files overview under the list of cases: it closes the list from below and takes over the gap the list kept before (same glide as the list). */
+    /* Link to the Cases overview under the list of cases: it closes the list from below and takes over the gap the list kept before (same glide as the list). */
     .group > .skills:has(+ .cases-all) { padding-bottom: 0.7rem; }
     .group > .cases-all { margin: 0 0 1.85rem; padding-left: 0.65rem; transition: opacity 0.2s ease; }
     .group:last-of-type > .cases-all { margin-bottom: calc(var(--pad) + 0.3rem); }
@@ -306,7 +306,7 @@
       .skill-open:hover::after, .skill-open:focus-visible::after { opacity: 1; }
       .skill-open:hover::after { transition-delay: 0.5s; }
     }
-    /* Case Files stand apart from the four skill groups: a little more air above, a stronger rule, and a wider title column for the long case titles. */
+    /* Cases stand apart from the four skill groups: a little more air above, a stronger rule, and a wider title column for the long case titles. */
     .group.group-cases { margin-top: 0.3rem; }
     .group-cases .group-head { border-top: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
     /* Labelled dividers Bundles / Reading (Jakob, 2026-12-06): the row right after a divider drops its own top border, so there is one line. */
@@ -365,7 +365,7 @@
     @media (min-width: 40rem) { .group-cases .cases-intro { margin-bottom: 1.6rem; } }
     .group-cases > .skills:last-child { margin-bottom: calc(var(--pad) + 0.3rem); }
     .case-link .skill-sum b { color: var(--cases-hue, #7b8ec6); font-weight: 400; }
-    /* Cases head (Jakob, 2026-12-07: lively folder icon + stamp counter): on hover the icon tilts, the folder flap folds forward and a sheet slides out; the counter is a slightly turned frame stamp in the second colour of the Case Files (--learn #4fb3a5, Jakob 2026-12-07) that straightens a little. */
+    /* Cases head (Jakob, 2026-12-07: lively folder icon + stamp counter): on hover the icon tilts, the folder flap folds forward and a sheet slides out; the counter is a slightly turned frame stamp in the second colour of the Cases (--learn #4fb3a5, Jakob 2026-12-07) that straightens a little. */
     .group-cases .f-front { fill: var(--surface); transform-origin: 3px 19.5px; transition: transform 300ms ease; }
     .group-cases .f-sheet { fill: var(--surface); transition: transform 300ms ease; }
     /* Cases icon and stamp colour (Jakob, 2026-12-07: terracotta #d9774a, between gold 42 deg and ice blue 195 deg; the word CASES stays white; replaces the ice blue stamp above). */
@@ -412,7 +412,7 @@
     .skill-more a { color: var(--accent); font-weight: 700; transition: color 0.15s; }
     .skill-more a:hover, .skill-more a:focus-visible { text-decoration: none; }
     /* The overview link sits at the end of the Cases intro line (Jakob, 2026-12-11). */
-    /* In Case Files the case page is the main part, so its link is yellow and larger, unlike the grey skill links. */
+    /* In Cases the case page is the main part, so its link is yellow and larger, unlike the grey skill links. */
     .group-cases .skill-more { font-size: 1.0625rem; }
     .group-cases .skill-more a { color: var(--accent); font-weight: 600; }
     .video { margin: 3rem auto 0; width: 100%; max-width: 640px; aspect-ratio: 16 / 9; position: relative; overflow: hidden; border-radius: 8px; }

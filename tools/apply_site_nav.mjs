@@ -1,4 +1,4 @@
-// Puts the homepage card width (tools/site_nav.mjs) into the Case Files and the Case Files overview (public/case-files/index.html) and removes the old right-hand navigation, idempotent.
+// Puts the homepage card width (tools/site_nav.mjs) into the Cases and the Cases overview (public/case-files/index.html) and removes the old right-hand navigation, idempotent.
 // node tools/apply_site_nav.mjs          writes the pages
 // node tools/apply_site_nav.mjs --check  writes nothing, exit 1 when a page is out of date
 import fs from "node:fs";
