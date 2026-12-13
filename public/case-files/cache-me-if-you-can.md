@@ -51,7 +51,7 @@ Each rule is one sentence in the file, and where a Claude Code setting can do th
 
 2. **Use a smaller helper model when a test verifies the result.** *Evidence: Tested.* When you hand a job to a helper agent and the job has a clear brief and a test or check that says whether it worked, start the helper on the smaller model. In Claude Code, the `model` field in a subagent's definition sets its model, and the `effort` field its effort level.
 
-   Why: In [Case #006](https://jakobchristensen.com/case-files/the-talented-mr-sonnet/), 320 runs on 22 real coding jobs showed that Sonnet at high effort cost about half of Opus per finished job or less (0.59 dollars against 1.14 on the first 18 jobs and 1.42 against 3.21 on the four larger jobs), and it solved every run, like Opus. Each helper runs on its own model, so a big one costs more on every request it makes. All helpers together made up 11.9 % of my usage.
+   Why: In [Case #006](https://jakobchristensen.com/case-files/the-talented-mr-sonnet/), 320 runs on 22 coding jobs showed that Sonnet at high effort cost about half of Opus per finished job or less (0.59 dollars against 1.14 on the first 18 jobs and 1.42 against 3.21 on the four larger jobs), and it solved every run, like Opus. Each helper runs on its own model, so a big one costs more on every request it makes. All helpers together made up 11.9 % of my usage.
 
    The [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/) skill decides whether a helper is worth starting and picks the cheapest model that does its job.
 
