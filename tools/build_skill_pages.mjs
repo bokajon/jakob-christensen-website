@@ -268,11 +268,11 @@ for (const s of skills) {
     .clip-preview video{filter:blur(clamp(3px,.36vw,5px)) brightness(.7) saturate(.6)}
     /* Calmer preview (Jakob, 2026-12-12, mockup idea 8): the still is dimmed and the bar shows on hover or focus until the clip plays. */
     .clip-player:hover .clip-preview video,.clip-player:focus-within .clip-preview video{filter:blur(clamp(3px,.36vw,5px))}
-    .clip-player:has(.clip-preview) .clip-bar{opacity:0;transition:opacity .25s ease}
-    .clip-player:has(.clip-preview):hover .clip-bar,.clip-player:has(.clip-preview):focus-within .clip-bar{opacity:1}
+    .clip-player:has(.clip-preview) .clip-bar{opacity:.4;transition:opacity .25s ease}
+    .clip-player:has(.clip-preview):hover .clip-bar,.clip-player:has(.clip-preview):has(:focus-visible) .clip-bar{opacity:1}
     /* Once the clip has started, the bar stays quiet and turns fully opaque only while the pointer is on the bar itself (Jakob, 2026-12-13). */
     .clip-player:not(:has(.clip-preview)) .clip-bar{opacity:.4;transition:opacity .25s ease}
-    .clip-player .clip-bar:hover,.clip-player .clip-bar:focus-within{opacity:1}
+    .clip-player .clip-bar:hover,.clip-player .clip-bar:has(:focus-visible){opacity:1}
     @media(hover:none){.clip-player .clip-bar,.clip-player:has(.clip-preview) .clip-bar{opacity:1}}
     @media(prefers-reduced-motion:reduce){.clip-bar{transition:none}}
     .clip-start{position:absolute;inset:0;margin:auto;transform:translateY(6%);width:clamp(64px,10%,88px);aspect-ratio:1;height:auto;align-self:center;border-radius:50%;border:1px solid #efc47799;background:#171411dc;color:#efc477;box-shadow:0 4px 24px #0006;cursor:pointer;display:grid;place-items:center}
