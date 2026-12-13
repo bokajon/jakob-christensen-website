@@ -41,13 +41,16 @@
     a { color: var(--accent); text-decoration: none; }
     a:hover, a:focus-visible { text-decoration: none; }
     body { min-height: calc(100vh / 0.9); display: flex; flex-direction: column; } /* footer at the bottom of the window (Jakob, 2026-12-12): 100vh divided by the page zoom */
-    footer { box-sizing: border-box; width: 100%; max-width: 42rem; margin: auto auto 0; padding: 1.25rem 1.5rem 1.5rem; border-top: 1px solid var(--hair); color: var(--muted); font-size: 0.78rem; text-align: center; }
+    footer { box-sizing: border-box; width: 100%; max-width: 42rem; margin: auto auto 0; padding: 1.25rem 1.5rem 1.5rem; border-top: 1px solid var(--hair); --muted: #a29d98; --soft: var(--fg); color: var(--muted); font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.875rem; text-align: center; }
+    :root[data-theme="light"] footer { --muted: #6b6560; }
     footer a { color: inherit; }
     footer a:hover, footer a:focus-visible { color: var(--accent); text-decoration: none; }
     .mail-copy, .mail-copy:hover, .mail-copy:focus-visible { text-decoration: none; } .mail-copy { color: inherit; cursor: pointer; transition: color 0.15s ease; } .mail-copy:hover, .mail-copy:focus-visible { color: var(--accent); } /* in the page CSS so the name does not fade on load, never underlined (Jakob, 2026-12-11) */
     @media (prefers-reduced-motion: reduce) { .back { transition: none; } }
     @media (pointer: coarse) { .back { padding-block: 0.7rem; margin-block: -0.7rem clamp(1.3rem, calc(6vw - 0.7rem), 1.8rem); } a.mail-copy { display: inline-block; padding-block: 0.6rem; margin-block: -0.6rem; } } /* touch: finger-sized tap area, same spacing below (mobile pass 2026-12-11) */
   </style>
+  <link rel="stylesheet" href="/contact-popover.css">
+  <script src="/contact-popover.js" defer></script>
 </head>
 <body>
   <main data-reader>
@@ -73,7 +76,7 @@
       <p><b>Your rights.</b> You have the right to access, correct and delete your data, to restrict or object to its processing and to data portability. You can complain to the Austrian Data Protection Authority&nbsp;(<a href="https://www.dsb.gv.at" target="_blank" rel="noopener">dsb.gv.at</a>).</p>
     </section>
   </main>
-  <footer>&copy; 2026 <a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a></footer>
+  <footer>&copy; 2026 <span class="footer-contact" data-contact-popover><a class="mail-copy" href="mailto:jak.christensen@gmail.com" data-act="mail" aria-controls="footer-mail-card" aria-expanded="false">Jakob Christensen</a><span class="contact-copied" id="footer-mail-card"><span role="status" aria-live="polite"></span><a href="mailto:jak.christensen@gmail.com" target="_blank" rel="noopener">Open mail app</a></span></span></footer>
 <script src="/mail-copy.js" defer></script>
 </body>
 </html>

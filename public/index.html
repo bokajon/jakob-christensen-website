@@ -1775,7 +1775,8 @@
       // One skill is open at a time, and one group.
       skills.forEach(function (d) { bind(d, skills); });
       groups.forEach(function (g) {
-        var n = g.querySelectorAll("ul.skills > li:not(.case-intro)").length;
+        var rows = g.classList.contains("group-cases") ? "li:not(.case-intro)" : "li > details:not(.skill-off)";
+        var n = g.querySelectorAll("ul.skills > " + rows).length;
         var unit = g.dataset.unit || "skill";
         g.querySelector(".group-count").textContent = n + " " + unit + (n === 1 ? "" : "s");
         // The top-level sections are Skills groups, Bundles and Cases: one is open at a time. Bundles is not a <details>, so both sides talk through this event.
