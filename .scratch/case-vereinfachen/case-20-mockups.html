@@ -45,6 +45,10 @@ iframe.live{display:block;width:100%;border:0;zoom:1.1112;height:calc(100vh - 40
 .site .who{display:flex;gap:9px;align-items:center;font-weight:600;font-family:var(--f-head);font-size:16px}
 .site .logo{width:22px;height:15px;border-radius:7px;background:#d9d5d0;color:#121110;font:800 9px/15px var(--f-head);text-align:center}
 .site .nav{display:flex;gap:20px;margin:12px 0 18px;color:#d6d2ce}.site .nav .c{color:var(--accent)}
+.site .icons{display:flex;gap:.45rem;margin:-4px 0 22px}
+.site .icons a,.site .icons button{display:inline-grid;place-items:center;width:2.75rem;height:2.75rem;box-sizing:border-box;border:1px solid var(--border);border-radius:.5rem;background:transparent;color:var(--muted);cursor:pointer;padding:0;transition:color .15s ease,border-color .15s ease}
+.site .icons a:hover,.site .icons button:hover{color:var(--accent);border-color:var(--accent)}
+.site .icons svg{width:1.3rem;height:1.3rem}
 .site .cf{font-size:11px;letter-spacing:.14em;color:var(--dim);margin:4px 0 10px}
 .site ul{list-style:none;margin:0;padding:0}
 .site li{display:grid;grid-template-columns:34px 1fr;font-size:14.5px;line-height:1.35;padding:5px 0;color:#d6d2ce}
@@ -310,6 +314,11 @@ h3.s.hab,h4.s.hab{margin-top:30px}
   <aside class="site" aria-label="Case Files">
     <div class="who"><span class="logo">JC</span>Jakob Christensen</div>
     <div class="nav"><span>Skills</span><span class="c">Cases</span><span>Projects</span></div>
+    <div class="icons">
+      <a href="mailto:jak.christensen@gmail.com" target="_blank" rel="noopener" aria-label="Contact me" title="Contact me"><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h24v16H2zM2 4.6l12 8.2 12-8.2"/></svg></a>
+      <a href="https://www.linkedin.com/in/christensenjakob" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4.5"/><circle cx="7.6" cy="7.2" r="1.15" fill="currentColor" stroke="none"/><path d="M7.6 10.6v6.6M11.6 17.2v-6.6M11.6 13.9c0-2.1 1.3-3.4 3-3.4s2.9 1.2 2.9 3.4v3.3"/></svg></a>
+      <button type="button" aria-label="Accessibility settings" title="Accessibility settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="6.6" r="1.35" fill="currentColor" stroke="none"/><path d="M7 9.6l5 1 5-1M12 10.6v3.4M12 14l-2.6 4.4M12 14l2.6 4.4"/></svg></button>
+    </div>
     <div class="cf">CASE FILES</div>
     <ul id="cases"></ul>
   </aside>
