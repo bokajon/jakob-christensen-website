@@ -557,7 +557,7 @@
   .group-divider:has(+ .kits) { margin-top: -0.66rem; margin-bottom: 0.086rem; }
   .group-divider:has(+ .group-cases) { margin-top: 0.304rem; margin-bottom: -0.96rem; }
   .card-main { margin-bottom: 0; padding-bottom: calc(28px + 10px); }
-  footer { margin-top: 5.5rem; } /* footer sits low, just above the bottom edge of the window at the end of the page (Jakob, 2026-12-13) */
+  footer { margin-top: 2rem; }
   /* Layout: the content card sits in the middle of the page. */
   /* Card width: min(62rem, 44.5% + 20.75rem), 913 px at 1280 as before, but 799 px instead of 657 px at 1024 (Jakob, 2026-12-10: the intro wrapped to 3 + 2 lines on medium windows; the longest skill description needs 490 px of column room). */
   .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(62rem, calc(44.5% + 20.75rem))) minmax(0, 1fr); align-items: start; }
@@ -1410,6 +1410,8 @@
       </div>
     </div>
 
+    <footer>© 2026 <span class="footer-contact" data-contact-popover><a class="mail-copy" href="mailto:jak.christensen@gmail.com" data-act="mail" aria-controls="footer-mail-card" aria-expanded="false">Jakob Christensen</a><span class="contact-copied" id="footer-mail-card"><span role="status" aria-live="polite"></span><a href="mailto:jak.christensen@gmail.com" target="_blank" rel="noopener">Open mail app</a></span></span> &middot; <a class="legal-link" href="/legal/">Imprint &amp; Privacy</a></footer>
+
     <div class="video">
       <iframe id="clip" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe>
       <div id="hit" class="hit"></div>
@@ -1593,7 +1595,6 @@
       <button type="button" id="clip-next" aria-label="Next clip" title="Next clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
 
-    <footer>© 2026 <span class="footer-contact" data-contact-popover><a class="mail-copy" href="mailto:jak.christensen@gmail.com" data-act="mail" aria-controls="footer-mail-card" aria-expanded="false">Jakob Christensen</a><span class="contact-copied" id="footer-mail-card"><span role="status" aria-live="polite"></span><a href="mailto:jak.christensen@gmail.com" target="_blank" rel="noopener">Open mail app</a></span></span> &middot; <a class="legal-link" href="/legal/">Imprint &amp; Privacy</a></footer>
   </main>
 <script>
 (function () {
