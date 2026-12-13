@@ -269,8 +269,7 @@ for (const s of skills) {
     /* Calmer preview (Jakob, 2026-12-12, mockup idea 8): the still is dimmed and the bar shows on hover or focus until the clip plays. */
     .clip-player:hover .clip-preview video,.clip-player:focus-within .clip-preview video{filter:blur(clamp(3px,.36vw,5px))}
     .clip-player:has(.clip-preview) .clip-bar{opacity:.4;transition:opacity .25s ease}
-    .clip-player:has(.clip-preview):hover .clip-bar,.clip-player:has(.clip-preview):has(:focus-visible) .clip-bar{opacity:1}
-    /* Once the clip has started, the bar stays quiet and turns fully opaque only while the pointer is on the bar itself (Jakob, 2026-12-13). */
+    /* Before and after the clip starts, the bar stays quiet and turns fully opaque only while the pointer is on the bar itself, never on hover over the video (Jakob, 2026-12-13). */
     .clip-player:not(:has(.clip-preview)) .clip-bar{opacity:.4;transition:opacity .25s ease}
     .clip-player .clip-bar:hover,.clip-player .clip-bar:has(:focus-visible){opacity:1}
     @media(hover:none){.clip-player .clip-bar,.clip-player:has(.clip-preview) .clip-bar{opacity:1}}
