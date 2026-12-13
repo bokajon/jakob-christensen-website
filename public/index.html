@@ -123,7 +123,7 @@
       margin: 0;
       font-family: var(--f-display);
       font-weight: var(--w-display);
-      font-size: clamp(1.527rem, 5.454vw, 2.473rem); /* 10% page zoom (html 110%) cancelled, the title keeps its size */
+      font-size: calc(0.8 * clamp(1.527rem, 5.454vw, 2.473rem)); /* Keeps the page zoom compensation while reducing the title by 20%. */
       line-height: 1.08;
       letter-spacing: var(--ls-display);
       text-wrap: balance;
