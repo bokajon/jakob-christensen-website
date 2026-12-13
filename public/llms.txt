@@ -14,15 +14,15 @@
 - [/cold-case](https://jakobchristensen.com/skills/cold-case/): Collects every question your sessions are waiting on into clickable boxes
 - [/chop-shop](https://jakobchristensen.com/skills/chop-shop/): Cuts a one-piece 3D model into parts that move
 - [/sprite-shop](https://jakobchristensen.com/skills/sprite-shop/): Turns a 3D model's motion into pixel sprites
-- [/kiln](https://jakobchristensen.com/skills/kiln/): Builds a batch of 3D game props end to end
+- [/kiln](https://jakobchristensen.com/skills/kiln/): Creates a batch of 3D game props end to end
 - [/workaround](https://jakobchristensen.com/skills/workaround/): Finds another route when the direct one is blocked
 - [/reroll](https://jakobchristensen.com/skills/reroll/): Asks again in a new chat that never saw the first answer
 - [/cleanup-crew](https://jakobchristensen.com/skills/cleanup-crew/): Tidies up after agent work, asking all questions at once
 - [/strays](https://jakobchristensen.com/skills/strays/): Finds commits you never pushed, and pushes them after your OK
 - [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/): Archives finished sessions in Claude Code Desktop, keeps the rest
 - [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/): Removes merged worktrees and branches, keeps the rest
-- [/stamped](https://jakobchristensen.com/skills/stamped/): Puts a ✓ check mark on finished sessions in Claude Code Desktop
-- [/attic](https://jakobchristensen.com/skills/attic/): Archives sessions that have a ✓ check mark in Claude Code Desktop
+- [/stamped](https://jakobchristensen.com/skills/stamped/): Puts a ✓ check mark on finished sessions
+- [/attic](https://jakobchristensen.com/skills/attic/): Archives sessions that have a ✓ check mark
 - [/morning-paper](https://jakobchristensen.com/skills/morning-paper/): After a break, shows where your work stands in one report
 - [/lost-and-found](https://jakobchristensen.com/skills/lost-and-found/): Finds the questions and ideas you once typed into a chat
 - [/fingerprints](https://jakobchristensen.com/skills/fingerprints/): Checks a folder for names, paths and keys before you share it
