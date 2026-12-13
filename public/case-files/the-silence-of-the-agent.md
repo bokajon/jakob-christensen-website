@@ -16,7 +16,7 @@ These 4 rules for your agents and 1 habit for you are what I would set up first.
 
 A first controlled test of a stop hook could not show an effect, because Sonnet solved every part in all 10 runs, with the hook and without it, so I do not recommend the hook.
 
-An agent that stops too early costs me more than a slow one, because I find out only when I look at the screen again. In about five weeks I had to wake an agent 135 times after it had really ended its turn: 84 times with a bare one-word "continue", 36 times with a short order like "done, continue" and 15 times with a longer message asking why it had stopped.
+An agent that stops too early costs me more than a slow one, because I find out only when I look at the screen again. In about five weeks I had to wake an agent 135 times after it had ended its turn: 84 times with a bare one-word "continue", 36 times with a short order like "done, continue" and 15 times with a longer message asking why it had stopped.
 
 Before I typed, the agent had sat finished for a median of 4.7 minutes.
 

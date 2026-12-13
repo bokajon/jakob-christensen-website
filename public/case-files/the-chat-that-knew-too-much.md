@@ -24,7 +24,7 @@ When to hand off: **Hand off to a fresh chat at a natural break once the context
 
 ## Does the same task go worse with a full context?
 
-The correction rate above compares different messages, and later ones may be harder. So on 11 December I ran a controlled test. Sonnet 5.5 did four tasks from my game repository, six times each, in three ways. In the first the agent got the task right away, a fresh start. In the other two it first read real files from another corner of the repository and summarized them, and only then got the task in the same session. That made the context about 59k tokens in the second setup and about 148k in the third, measured from the transcript (a fresh start was about 25k). Hidden tests that the agent never saw decided whether a task was solved. All 72 runs were valid.
+The correction rate above compares different messages, and later ones may be harder. So on 11 December I ran a controlled test. Sonnet 5.5 did four tasks from my game repository, six times each, in three ways. In the first the agent got the task right away, a fresh start. In the other two it first read files from another corner of the repository and summarized them, and only then got the task in the same session. That made the context about 59k tokens in the second setup and about 148k in the third, measured from the transcript (a fresh start was about 25k). Hidden tests that the agent never saw decided whether a task was solved. All 72 runs were valid.
 
 | What I counted | Fresh (25k) | Full 59k | Full 148k | What it shows |
 | --- | --- | --- | --- | --- |

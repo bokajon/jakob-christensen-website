@@ -18,7 +18,7 @@ Every line you always load is sent again with every request, so it costs somethi
 
 This case measures what extra text costs, not whether your rules work: [Case #010](https://jakobchristensen.com/case-files/the-correction-always-rings-twice/) and [Case #001](https://jakobchristensen.com/case-files/cache-me-if-you-can/) cover that.
 
-What a line costs: **Every line you always load is paid for on every request.** A line has to prevent a real mistake to earn its place.
+What a line costs: **Every line you always load is paid for on every request.** A line has to prevent a mistake to earn its place.
 
 ## What extra start text costs
 
@@ -93,7 +93,7 @@ Ask the questions from the top and stop at the first yes.
 
 Paste the rules into the file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md.
 
-1. **Name the cost of each rule and the mistake it prevents.** *Evidence: Tested.* Before you add a line to CLAUDE.md or AGENTS.md, write down how many tokens it adds (characters divided by four) and the one real mistake it prevents. If you cannot name a mistake that happened, do not add the line.
+1. **Name the cost of each rule and the mistake it prevents.** *Evidence: Tested.* Before you add a line to CLAUDE.md or AGENTS.md, write down how many tokens it adds (characters divided by four) and one mistake it prevents. If you cannot name a mistake that happened, do not add the line.
 
    Why: In my experiment, every thousand extra start tokens cost about 0.55 cents per task. At that rate a line of 200 characters, about 50 tokens, costs about 0.03 cents per task. The extra text bought no extra solved runs. Separate research ([Chroma, context rot](https://www.trychroma.com/research/context-rot)) found that results fall as the input gets longer, on models up to mid 2025, so long text may cost quality as well as money. [Case #010](https://jakobchristensen.com/case-files/the-correction-always-rings-twice/) counts what my rules did.
 

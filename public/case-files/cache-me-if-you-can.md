@@ -24,7 +24,7 @@ Simplified formula: **Usage ≈ number of requests × average conversation lengt
 
 Each time the agent sends the whole conversation so far to the model, that is one request. It happens for every reply and every tool step. The model service keeps the conversation in a cache, which makes re-reading cheaper until the cache expires. Five requests in a row add up like this, with equal steps: each request sends everything before it again plus one new block.
 
-Real conversations look the same, only longer: the median request carried 140k tokens of context, and one in ten carried more than 294k.
+In my sessions, the median request carried 140k tokens of context, and one in ten carried more than 294k.
 
 ## Rules for your agent
 

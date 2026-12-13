@@ -16,7 +16,7 @@ Claude Code leads, and since early December Codex and Antigravity have mostly ru
 
 These 3 rules for your agents and 4 habits for you are what I would set up first.
 
-The comparisons I found online asked which agent is better, and none counted what a person does with several agents over weeks, so I counted my own use.
+I tracked how I used the three agents over several weeks.
 
 The setup: **One agent leads, the others work as tools whose results it checks.**
 
