@@ -57,16 +57,6 @@ The agent says "done" while work is still unmerged, unpushed or waiting.
 
 Rule for your agent: Never report "done" while something is open. Before you report completion, check your task's required checks, open questions and uncommitted changes, and do not change unrelated work to satisfy this.
 
-## 5 skills for almost everyone
-
-If none of the problems above fits, these five help in most setups.
-
-- [/fresh](https://jakobchristensen.com/skills/fresh/) - This skill moves your work to a fresh agent session at a natural break, such as after a long conversation, a long pause, a change of topic or a finished task.
-- [/lie-detector](https://jakobchristensen.com/skills/lie-detector/) - This skill has the agent measure every claim about speed, size, share, ranking or unused code in your software, and mark what it could not measure as "not checked".
-- [/am-i-done](https://jakobchristensen.com/skills/am-i-done/) - This skill goes through everything the chat set in motion and lists what is still open: requests you made that were never done, sessions that still run or wait for you, and work that is not yet committed, merged into the main branch or deployed.
-- [/now-and-then](https://jakobchristensen.com/skills/now-and-then/) - This skill writes down what you decide about a project in a dated log (DECISIONS.md) and keeps the current state and the open points in a short second file (STATE.md).
-- [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/) - This skill makes the agent decide first whether a helper is worth it at all, and then pick the cheapest model that still does the job well.
-
 ## The cases
 
 - [Case #001: Cache Me If You Can](https://jakobchristensen.com/case-files/cache-me-if-you-can/): 5 Rules + 5 Habits to reduce Agent Usage
@@ -82,7 +72,7 @@ If none of the problems above fits, these five help in most setups.
 
 ## Rules that come back
 
-Seven rules show up in more than one case. Each entry names the case that sets the rule out and the cases that use or mention it.
+Seven recurring rules, with the case that explains each one and where else it appears.
 
 1. **Test only what changed before a commit.** [Case #002](https://jakobchristensen.com/case-files/a-study-in-waiting/) sets the rule out. [Case #004](https://jakobchristensen.com/case-files/the-unusual-suspects/) points to it because full test runs on every commit stack up when several sessions commit at once.
 
