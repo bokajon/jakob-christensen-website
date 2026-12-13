@@ -334,8 +334,7 @@
     .card.card-main.proj-card > h2 { color: var(--projects-hue); }
     .proj-card .proj-intro { margin: 0 0 0.5rem; }
     .proj-card .pgrid { display: block; }
-    .proj-card .pgrid .card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "ic name end" "ic sum end"; align-items: center; column-gap: 1rem; row-gap: 0.15rem; height: auto; padding: 0.85rem 0.2rem; background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; box-shadow: none; transform: none; }
-    .proj-card .pgrid .card.is-soon { grid-template-columns: auto minmax(0, max-content) auto; justify-content: start; }
+    .proj-card .pgrid .card { display: grid; grid-template-columns: auto minmax(0, max-content) auto; justify-content: start; grid-template-areas: "ic name end" "ic sum end"; align-items: center; column-gap: 1rem; row-gap: 0.15rem; height: auto; padding: 0.85rem 0.2rem; background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; box-shadow: none; transform: none; }
     .proj-card .pgrid li:first-child .card { border-top-color: transparent; }
     .proj-card .pgrid .card-head { display: contents; }
     .card.card-main.proj-card .pgrid .card h2 { grid-area: name; display: block; margin: 0; font-family: inherit; font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--fg); text-wrap: wrap; transition: color 0.15s; }
