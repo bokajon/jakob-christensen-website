@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Case Files: 20 Wege zu weniger Elementen</title>
+<title>Case Files: 20 Wege zu weniger Elementen, 3 Cases</title>
 <style>
 @font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;src:url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2")}
 @font-face{font-family:"Figtree";font-style:normal;font-weight:300 900;font-display:swap;src:url("/fonts/figtree-latin.woff2") format("woff2")}
@@ -230,7 +230,7 @@ ul.plain{margin:0 0 1em;padding-left:20px}ul.plain li{margin:4px 0}
 .m16 .card{border:1px solid var(--border);border-radius:12px;padding:18px 22px;margin:20px 0;background:var(--card)}
 .m16 .card .lab{display:block;margin-bottom:6px}
 .m16 .card .big{font:700 21px/1.35 var(--f-head);margin:0 0 6px}
-.m16 .card ol{margin:6px 0 0;padding-left:22px;columns:2;column-gap:28px}
+.m16 .card ol:not(.steps){margin:6px 0 0;padding-left:22px;columns:2;column-gap:28px}
 .m16 .card ol li{margin:2px 0}.m16 .card ol li::marker{color:var(--accent);font:600 12.5px var(--f-mono)}
 .m16 .rule{display:grid;grid-template-columns:40px 1fr;padding:16px 0;border-top:1px solid var(--border)}
 .m16 .rule .no{color:var(--accent);font:600 14px var(--f-mono);padding-top:3px}
@@ -267,15 +267,29 @@ ul.plain{margin:0 0 1em;padding-left:20px}ul.plain li{margin:4px 0}
 .m20 .slide .big{font-size:21px;line-height:1.5}
 .m20 .rule{padding:8px 0}.m20 .rule h3{font-size:16.5px}.m20 .rule h3 span{color:var(--accent);font:600 13px var(--f-mono);margin-right:8px}
 
+/* case picker, hbars, steps */
+.cpick{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.cpick button{all:unset;cursor:pointer;font:600 13px var(--f-mono);padding:5px 10px;border:1px solid var(--border-strong);border-radius:7px;color:var(--muted)}
+.cpick button:hover{color:var(--fg);border-color:var(--muted)}
+.cpick button:focus-visible{outline:2px solid var(--accent)}
+.cpick button.on{color:var(--accent);border-color:var(--accent)}
+.cpick .ctag{flex-basis:100%;font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:4px}
+.hbars{margin:14px 0 4px}
+.hb{display:grid;grid-template-columns:170px 1fr 130px;gap:12px;align-items:center;font-size:14px;margin:7px 0}
+.hb .l{color:#d6d2ce}.hb .v{color:var(--muted);font-size:13px}
+.hb .track{height:14px}.hb .b{display:block;height:100%;background:#8a837c;border-radius:2px}
+ol.steps{padding-left:22px;margin:8px 0 12px}ol.steps li{margin:6px 0}ol.steps li::marker{color:var(--accent);font:600 13px var(--f-mono)}
+h3.s.hab,h4.s.hab{margin-top:30px}
 @media (max-width:1100px){.frame{grid-template-columns:minmax(0,1fr);padding-left:290px}.site{display:none}}
 @media (max-width:760px){
   .frame{grid-template-columns:1fr;padding:0 16px}.switch{display:none}
   .mobile-switch{display:flex;gap:8px;align-items:center;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--border)}
   .mobile-switch select{flex:1;background:#1c1a19;color:var(--fg);border:1px solid var(--border-strong);border-radius:8px;padding:8px;font:inherit}
-  .m4 .sum ol,.m16 .card ol{columns:1}.m4 .sum .row,.m5 .f{grid-template-columns:1fr;gap:6px}
+  .m4 .sum ol,.m16 .card ol:not(.steps){columns:1}.m4 .sum .row,.m5 .f{grid-template-columns:1fr;gap:6px}
   .m7 .row{grid-template-columns:1fr;gap:6px}.m8 .grid{grid-template-columns:1fr}
   .title{font-size:28px}.m10 .hero .num{font-size:56px}.m15 table.rt td.w{width:auto}
   .m20 .slide{padding:24px 20px}
+  .hb{grid-template-columns:96px 1fr 84px;gap:8px;font-size:13px}.mobile-switch select{min-width:0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -284,12 +298,13 @@ ul.plain{margin:0 0 1em;padding-left:20px}ul.plain li{margin:4px 0}
 <div class="frame">
   <nav class="switch" aria-label="Mockups">
     <h2>20 Mockups + Referenz</h2>
+    <div class="cpick" role="group" aria-label="Case wählen" id="cpick"></div>
     <div class="now">Heute: 16 Box- und Texttypen auf einer Case-Seite. Die Zahl rechts sagt, wie viele dieses Mockup noch hat.</div>
     <ol id="list"></ol>
-    <div class="keys">Pfeil links/rechts oder J/K schaltet um.</div>
+    <div class="keys">J/K oder Pfeil links/rechts: Mockup. C: nächster Case.</div>
   </nav>
   <div>
-    <div class="mobile-switch"><select id="sel" aria-label="Mockup wählen"></select></div>
+    <div class="mobile-switch"><select id="sel" aria-label="Mockup wählen"></select><select id="csel" aria-label="Case wählen"></select></div>
     <main id="main" data-reader></main>
   </div>
   <aside class="site" aria-label="Case Files">
@@ -301,20 +316,24 @@ ul.plain{margin:0 0 1em;padding-left:20px}ul.plain li{margin:4px 0}
 </div>
 <script>
 const T = w => `<span class="term" title="Tooltip wie auf der echten Seite">${w}</span>`;
-const D = {
-  kick: 'Case #004: The Unusual Suspects',
-  title: '7 Rules to keep parallel Agent Sessions stable',
-  by: 'Jakob Christensen · 2026-11-29',
+const CASES = {
+'004': {
+  slug: 'the-unusual-suspects', tag: 'Parallele Sessions: Tages-Chart, Prompts, nur Regeln',
+  kick: 'Case #004: The Unusual Suspects', title: '7 Rules to keep parallel Agent Sessions stable', by: 'Jakob Christensen · 2026-11-29',
   finding: 'My Claude app kept crashing whenever I ran many agent sessions side by side. The problem was most likely not the sessions but the programs they left running. After I stopped those leftovers on 13 November, Windows low-memory warnings fell from about 24 a day (5 to 13 November) to about 2 a day. These 7 rules clean up those leftovers.',
   findShort: 'My Claude app kept crashing whenever I ran many agent sessions side by side.',
-  cause: 'Crashes most likely came from what sessions left running, not from the sessions.',
+  causeLabel: 'The likely cause', cause: 'Crashes most likely came from what sessions left running, not from the sessions.',
   causeSub: 'Dev servers, test workers and browsers that nobody stopped most likely filled up the computer\'s memory.',
   lede: `On the evening of 13 November a ${T('session')} that cleaned up my computer found 42 ${T('Node processes')} before it started and 4 after it had stopped the leftovers.`,
-  kinds: `Three kinds of program piled up: ${T('dev servers')}, ${T('test workers')} and ${T('headless browsers')}.`,
-  incident: `A second incident points the same way. On 11 December 2026, 194 python <code>http.server</code> processes held 26 GB of memory and the machine ran out of it. The remedy was one shared preview server for all ${T('worktrees')}, a script that removes finished worktrees, and a Windows task that removes merged worktrees every 2 hours.`,
+  more: `Three kinds of program piled up: ${T('dev servers')}, ${T('test workers')} and ${T('headless browsers')}.`,
+  extra: `A second incident points the same way. On 11 December 2026, 194 python <code>http.server</code> processes held 26 GB of memory and the machine ran out of it. The remedy was one shared preview server for all ${T('worktrees')}, a script that removes finished worktrees, and a Windows task that removes merged worktrees every 2 hours.`,
   skills: ['lanes', 'tidy-worktrees', 'am-i-done'],
+  chart: {kind: 'days', title: 'Warnings fell sharply after the 13 November cleanup', sub: 'Windows low-memory warnings per day, 20 Oct to 29 Nov 2026', from: '20 Oct', to: '29 Nov', cut: 24, cutLabel: '13 Nov, evening: cleanup', cap: 'One bar is one day. The line marks the evening of 13 November.',
+    bars: [20.6,0,2.9,2.9,2.9,8.8,11.8,5.9,0,0,47.1,97.1,50,8.8,8.8,14.7,64.7,70.6,100,94.1,79.4,50,55.9,32.4,70.6,8.8,5.9,0,5.9,2.9,0,0,0,0,0,11.8,14.7,26.5,11.8,2.9,2.9]},
   stats: [['24 → 2', 'Windows low-memory warnings a day, before and after the cleanup. More sessions were active per day afterwards.'], ['19 of 20', 'crashes or hangs of the Claude app came within 30 minutes of a warning.']],
-  bars: [20.6,0,2.9,2.9,2.9,8.8,11.8,5.9,0,0,47.1,97.1,50,8.8,8.8,14.7,64.7,70.6,100,94.1,79.4,50,55.9,32.4,70.6,8.8,5.9,0,5.9,2.9,0,0,0,0,0,11.8,14.7,26.5,11.8,2.9,2.9],
+  statsText: 'Windows low-memory warnings fell from <b>24 a day to 2 a day</b> after the cleanup, while more sessions were active per day. <b>19 of the 20</b> crashes or hangs of the Claude app came within 30 minutes of a warning.',
+  hero: {num: '24<span> → </span>2', text: 'Windows low-memory warnings a day, before and after I stopped what my agent sessions had left running.'},
+  result: 'Warnings fell from 24 a day to 2.',
   rules: [
     {t: 'Stop your dev servers after the merge', ev: 'Observed', txt: `After a branch is ${T('merged')}, stop the dev servers that its worktree started, and no others. In Claude Code, a ${T('hook')} that runs after the merge command can stop those dev servers.`, why: 'A dev server is a node.exe process, and it keeps its memory until someone stops it, even after the branch it served is merged.'},
     {t: 'Clean up leftovers at the start', ev: 'Observed', txt: 'At the start of a session, check running dev servers and headless browsers for paths that point to a worktree folder that no longer exists, and stop only those. In Claude Code, a hook that runs when a session starts can do the cleanup.', why: 'A server whose folder is gone has nothing left to serve but still holds its memory, so stopping it disturbs no other session.'},
@@ -324,106 +343,207 @@ const D = {
     {t: 'One integration at a time', ev: 'Observed', txt: 'Allow one integration (merging a finished branch into main after the full check) at a time and enforce it with a lock file that holds the process id of the running integration.', why: 'A full check starts many processes at once, so two checks at the same time need the memory of both.'},
     {t: 'Retry a red check once with one worker', ev: 'Observed', txt: 'If a check fails under load, repeat it once with a single worker. If it fails again, the failure counts. If the retry passes, name the test in your merge report as a possible flaky test.', why: 'Under load a test can fail on timing alone. With a single worker most of that load is gone, so a second failure points at the code.'},
   ],
-  prompt1: 'Check what my agent sessions may have left running on this computer. List every Node process with its start time and the project folder named in its command line, and every program that is listening on a network port, with the port number. Say which ones look like a dev server, a test worker or a browser without a window. Stop nothing, only report.',
-  prompt2: 'Compare my rules file (CLAUDE.md in this folder) with the rules in claude-code-stability-rules.md. For each rule in the second file, tell me whether my file already has it, contradicts it, or lacks it. Change nothing.',
-  claims: [
+  habits: [],
+  check: {title: 'Check your own setup', intro: 'This prompt shows what your sessions have left running. It only reports and stops nothing.', code: 'Check what my agent sessions may have left running on this computer. List every Node process with its start time and the project folder named in its command line, and every program that is listening on a network port, with the port number. Say which ones look like a dev server, a test worker or a browser without a window. Stop nothing, only report.', note: 'Tested once in a scratch project with Haiku.'},
+  table: {title: 'Claims checked', head: ['Claim', 'Measured'], rows: [
     ['"I work less, so there is less to crash."', 'No. Active sessions per day: 39-98 from 5 to 13 Nov, 85-295 from 22 to 29 Nov.'],
     ['"The crashes happen close to the warnings."', 'Only 16.8 % of all minutes lie within 30 minutes of a warning, yet 19 of the 20 crash or hang events do.'],
-    ['"The cleanup freed the memory."', 'The session that ran it reported 10.9 GB commit free instead of 2.1 GB (13 Nov, 19:37).'],
-  ],
-  whyfree: 'Windows is limited by the memory it has promised to programs (its commit charge), which cannot exceed the RAM plus the page file. When a program asks for more, the request fails, even if Task Manager shows RAM that nobody is using. Windows also does not end a process\'s child processes when it ends the process, so a dev server can outlive the session that started it.',
+    ['"The cleanup freed the memory."', 'The session that ran it reported 10.9 GB commit free instead of 2.1 GB (13 Nov, 19:37).']]},
+  md: {head: ['Period', 'Warnings a day', 'Sessions a day'], rows: [['5 to 13 Nov', 'about 24', '39-98'], ['22 to 29 Nov', 'about 2', '85-295']]},
   method: ['The cleanup was not repeated on a clean machine, so "the leftovers caused it" is the likely cause, not a proven one.', 'Claude Code changed in the same weeks, from 2.1.309 to 2.1.330.', 'How much any single rule helps was not measured, because the rules came in on different days.'],
   sources: [['Microsoft: Event ID 2004', 'https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-r2-and-2008/cc774731(v=ws.10)'], ['Vitest: pool', 'https://vitest.dev/config/pool'], ['Vite: server options', 'https://vite.dev/config/server-options'], ['Claude Code: changelog', 'https://code.claude.com/docs/en/changelog']],
   changes: 'On 2026-12-11: noted the memory incident of that day and shortened the page. Rule text is unchanged.',
+  titleCause: 'My crashes came from what agent sessions left running',
+  subCause: 'Not from the sessions themselves. After I stopped the leftovers, low-memory warnings fell from <span class="inl">24 a day to 2</span>, while I ran more sessions than before.',
+  oneLiner: 'Seven rules that stopped my Claude app from crashing when many agent sessions ran side by side.',
+  rulesWord: 'Seven rules for your agent', rulesSub: 'Seven lines for CLAUDE.md or AGENTS.md.',
+  doLine: 'Stop what it started, and start less at once.', sureLine: 'Likely, not proven.', checkAnswer: 'Ask your agent. This prompt only reports.', checkOne: 'One prompt that only reports what is left running.', srcShort: 'Microsoft, Vitest, Vite, Claude Code.',
+},
+'006': {
+  slug: 'the-talented-mr-sonnet', tag: 'Modellvergleich: Kosten-Balken, große Tabellen, Schritt-Anleitung, 2 + 2',
+  kick: 'Case #006: The Talented Mr. Sonnet', title: '2 Rules + 2 Habits to pick the right model', by: 'Jakob Christensen · 2026-12-11',
+  finding: 'Across 320 runs on 22 real coding jobs, Opus and Sonnet with high effort solved every run, Sonnet solved 76 of 80 and Haiku 73 of 80. Sonnet with high effort cost about half of Opus per solved run or less, 0.59 dollars against 1.14 on the first 18 jobs and 1.42 against 3.21 on the four larger jobs. It was also faster, with a median of 123 seconds per run against 149 on the first 18 jobs.',
+  findShort: 'I wanted to know whether the bigger model is worth twice the price on my coding jobs.',
+  causeLabel: 'For coding jobs with a test', cause: 'Start on Sonnet with high effort and move up to Opus only when the test fails.',
+  causeSub: 'Asking good questions, planning and judging a design were not measured, and for those I still use Opus.',
+  lede: `A model that costs twice as much per ${T('token')} is only worth it if it finishes more of my jobs or needs less work per job. I compared four setups on 22 real coding jobs from my game project and this website, each checked by a ${T('hidden test')} the agent never saw.`,
+  more: 'One belief did not hold up: the bigger model did not need fewer attempts to save tokens, because Opus wrote a median of 11,316 output tokens per run against 8,222 for Sonnet.',
+  extra: 'For a third round I searched for jobs that Opus solves in only 30 to 70 % of its runs, to compare the two where the choice matters. The search ended without a single such job.',
+  skills: ['cheap-agents'],
+  chart: {kind: 'hbars', title: 'What a finished job cost, all 22 jobs', sub: 'Dollars per solved run at API list prices, failed runs included', unit: ' $', cap: 'Each bar is one setup over 80 runs. All bars share one scale.',
+    rows: [['Haiku', 0.31, '0.31 $ · 73 of 80'], ['Sonnet', 0.63, '0.63 $ · 76 of 80'], ['Sonnet, high effort', 0.80, '0.80 $ · 80 of 80'], ['Opus', 1.66, '1.66 $ · 80 of 80']]},
+  stats: [['0.80 vs 1.66', 'dollars per finished job for Sonnet with high effort and for Opus, over all 22 jobs.'], ['0 of 160', 'runs failed on Opus and on Sonnet with high effort. Sonnet and Haiku together failed 11 of their 160.']],
+  statsText: 'A finished job cost <b>0.80 dollars on Sonnet with high effort and 1.66 on Opus</b>. Both setups solved all 80 of their runs, while <b>Sonnet and Haiku together failed 11 of their 160</b>.',
+  hero: {num: '1.66<span> → </span>0.80', text: 'dollars per finished coding job, Opus against Sonnet with high effort. Both solved all 80 of their runs.'},
+  result: 'Sonnet with high effort solved every run for about half the price.',
+  rules: [
+    {t: 'Give a helper agent Sonnet, not Opus, when a test decides whether it worked', ev: 'Tested', txt: 'When you hand a job to a helper agent and the job has a clear brief and a test that says whether it worked, start the helper on Sonnet with high effort. Keep open questions, planning and design on Opus. In Claude Code, the <code>model</code> and <code>effort</code> fields in a subagent\'s definition set both.', why: 'In my first 240 runs a finished job cost 2.3 times as much with Opus as with Sonnet, and 3.1 times as much in the 80 runs of round 2.'},
+    {t: 'Rerun a coding job on Opus after Sonnet failed its test', ev: 'Tested', txt: 'If the test still fails after Sonnet\'s attempt, start a new run of the same job on Opus and tell it what the test showed. Do not switch models in the middle of a run.', why: 'Starting every job on Sonnet and rerunning only the failures on Opus would have cost about 0.56 dollars per finished job instead of 1.14. All four reruns passed.'},
+  ],
+  habits: [
+    {t: 'Compare models by what a finished job costs, not by the price per token', ev: 'Tested', txt: 'Before you change a default model, count what a finished job cost with each model, including the runs that failed.', why: 'By the price list Opus costs twice as much per token as Sonnet. In my runs a finished job cost 2.3 times as much, because Opus also sent more requests.'},
+    {t: 'Test a model on a few of your own old jobs', ev: 'Tested', txt: 'Run a few finished jobs of your own on both models with the test hidden. Do not compare your sessions from before and after a change.', why: 'After a helper needed my permission to run on Opus, its share fell from 20 % to 6 %, but the interval includes zero, so I cannot say the rule did anything.'},
+  ],
+  check: {title: 'Reproduce it on your repo', intro: 'My numbers come from one person\'s game project. Run the same test on your own code and compare.', steps: ['<b>Pick jobs you have already finished.</b> Some small ones and some bugs that took more than one try.', '<b>Let it run on your repo.</b> The kit starts each job in a fresh folder with the code as it was before your change, once per setup.', '<b>Read the table.</b> The kit checks every run against hidden tests from your original change and prints the cost per finished job.'], note: 'The kit is a download on the real page.'},
+  table: {title: 'Claims checked', head: ['Claim', 'Measured'], rows: [
+    ['"Opus is always better for code."', 'Not what I found on these jobs. Sonnet solved every run on 15 of the 18 jobs of the first round, and in round 2 Opus and Sonnet both solved 20 of 20 runs.'],
+    ['"Opus costs five times as much as Sonnet."', 'Out of date for the current pair. The price list shows twice as much for Opus 5.5.']]},
+  md: {head: ['Setup', 'Runs solved', 'Cost of a finished job'], rows: [['Haiku', '73 of 80', '0.31 dollars'], ['Sonnet', '76 of 80', '0.63 dollars'], ['Sonnet, high effort', '80 of 80', '0.80 dollars'], ['Opus', '80 of 80', '1.66 dollars']]},
+  method: ['A run counts as solved when all hidden tests of my original change pass. The agent never saw them.', 'The cost is the figure Claude Code reports at API list prices, not what my subscription charges.', 'My own sessions had already solved every job with Claude as co-author, which could favor Claude models.'],
+  sources: [['Anthropic, pricing', 'https://platform.claude.com/docs/en/about-claude/pricing'], ['Claude Code, model configuration', 'https://code.claude.com/docs/en/model-config'], ['Claude Code, costs', 'https://code.claude.com/docs/en/costs'], ['Anthropic, effort', 'https://platform.claude.com/docs/en/build-with-claude/effort']],
+  changes: 'On 2026-12-11: shortened the page and took out side results that carry no rule. The shortening changed no rule.',
+  titleCause: 'Sonnet with high effort did my coding jobs as well as Opus for half the price',
+  subCause: 'Across 320 runs on 22 real jobs both solved every run. A finished job cost <span class="inl">0.80 dollars against 1.66</span>. Planning and design were not tested.',
+  oneLiner: 'Two rules and two habits for choosing between Haiku, Sonnet and Opus, from 320 measured runs.',
+  rulesWord: 'Two rules and two habits', rulesSub: 'Two lines for CLAUDE.md or AGENTS.md, two habits for you.',
+  doLine: 'Start on Sonnet with high effort, rerun on Opus only after a failed test.', sureLine: 'Measured on coding jobs with a test, not on planning or design.', checkAnswer: 'Run the same test on a few of your own finished jobs.', checkOne: 'Three steps with the kit, on jobs you have already finished.', srcShort: 'Anthropic pricing, Claude Code docs.',
+},
+'010': {
+  slug: 'the-correction-always-rings-twice', tag: 'Korrekturen: 7 + 5, Größen-Verlauf, Testtabelle, Skript',
+  kick: 'Case #010: The Correction Always Rings Twice', title: '7 Rules + 5 Habits to stop repeating corrections', by: 'Jakob Christensen · 2026-12-11',
+  finding: 'I gave my agents the same corrections again and again. Writing each one into my rules file made the file grow until I had trimmed it five times in eleven days, the last time by 86 percent, and two days later the file was 19 percent bigger again. These 7 rules and 5 habits make a correction get written down once with a check, stay one short line, and keep the file short without losing a rule.',
+  findShort: 'I gave my agents the same corrections again and again.',
+  causeLabel: 'When to write it down', cause: 'Write a correction down the second time, as one short line.',
+  causeSub: 'Keep its story in a second file, add a check where a script can, and trim at a size set in advance.',
+  lede: 'I searched five weeks of my own messages for things I knew I had said more than once. I told the agent eight times in 17 days to hand me a link I can click, and six times that a line of text should not break early.',
+  more: `Writing each of them into my ${T('rules file')} has a cost of its own. The agent reads the whole file at the start of every session, so every rule is paid for on every request. My global file went from 8.3 KB on 7 November to 29.0 KB on 29 November.`,
+  extra: 'The third repeat is a permission, not a correction: the agent may publish finished work without asking, and I answered at least 46 times with a one-line yes.',
+  skills: ['now-and-then', 'fresh', 'nothing-lost'],
+  chart: {kind: 'hbars', title: 'Size of my global rules file', sub: 'Kilobytes, 7 November to 11 December 2026', cap: 'Sizes from saved copies of the file. All bars share one scale.',
+    rows: [['7 Nov', 8.3, '8.3 KB'], ['29 Nov, before trim 1', 29.0, '29.0 KB'], ['7 Dec, before trim 4', 28.0, '28.0 KB'], ['9 Dec, before trim 5', 24.5, '24.5 KB'], ['9 Dec, after trim 5', 3.4, '3.4 KB'], ['11 Dec', 4.1, '4.1 KB']]},
+  stats: [['25.6 % → 13.0 %', 'of replies named a file without a link, before and after the rule and the check.'], ['46', 'times at least I answered the same permission with a one-line yes.']],
+  statsText: 'Replies that named a file without a link fell from <b>25.6 % to 13.0 %</b> once the rule and the check were in place. I had answered the same permission <b>at least 46 times</b> with a one-line yes.',
+  hero: {num: '29.0<span> → </span>3.4', text: 'kilobytes of my global rules file, before the first trim and after the fifth. Two days later it was 19 % bigger again.'},
+  result: 'Replies without a link fell from 25.6 % to 13.0 %.',
+  rules: [
+    {t: 'When your human gives you the same correction a second time, write it as a rule with a trigger and add a check', ev: 'Tested', txt: 'Write it into the rules file in that turn as one short line that says what you do and when. First search the file for a line that already covers the topic and sharpen that line. Then add a check that runs when you finish.', why: 'A rule alone was not enough in the controlled test. The old link rule never matched the moment and nothing enforced it.'},
+    {t: 'Do not turn every correction into a rule', ev: 'Observed', txt: 'A correction stays out of the rules file when it is about one task or one file, when it is a taste that may change next week, or when an existing line already covers it.', why: 'Writing everything down more than tripled my global file in three weeks. Of the 85 edits that month, 79 made it longer.'},
+    {t: 'Start every rule with the moment it applies', ev: 'Tested', txt: 'Name the moment by what you do, for example "whenever you name a file", not by what you were told to do.', why: 'The old link rule applied only when the agent was told to point me at something. A result list with bare file names never matched, so it never fired.'},
+    {t: 'Where a script can check the rule, add a check that runs when you finish', ev: 'Tested', txt: `A rule says what to do and a check notices when you did not. In Claude Code, a Stop ${T('hook')} runs a script when the agent finishes and can send it back to work.`, why: 'The link rule had nothing that enforced it, which is why I had to repeat it. Even with the check, the agent still forgot the link in about one reply in eight.'},
+    {t: 'Write down where permissions are logged, and ask only for what the log does not cover', ev: 'Tested', txt: 'Name the file where permissions are logged in your rules file. Write a permission that applies every time into that file as a standing one, and look there before you ask.', why: 'Before 1 December my only message to an agent was a yes to push or deploy 36 times, in 33 sessions.'},
+    {t: 'Keep a rule as a short instruction and move its history to a second file', ev: 'Observed', txt: 'Put the date, the incident and the reasoning into a detail file that you read only when you act on that rule. In Claude Code, name the detail file by its path and do not import it with <code>@path</code>.', why: 'Every trim kept the old wording in a second file, which grew from 98 KB to 173 KB while the rules file stayed short.'},
+    {t: 'Write down the size at which you trim, back up the old text, and trim when the file crosses that size', ev: 'Observed', txt: 'Pick a size in bytes for the rules file, check it at the end of a session that changed it, and trim at once when it is above that size. Copy the whole file to a dated backup first.', why: 'The reason is cost and nothing else. Each of my later trims started when the file was already above 27 KB.'},
+  ],
+  habits: [
+    {t: 'Say a correction so that it fits in a rule', ev: 'Observed', txt: 'Name the thing, the moment it applies and what should happen, for example "when you point me at a result, give me the link".', why: 'A correction like "remember this" has no moment in it, so neither the agent nor I can put it into a file.'},
+    {t: 'When the same correction comes a second time, ask why the agent missed it', ev: 'Observed', txt: 'Ask the agent to find where the rule is, what triggers it and why that did not fire, before you ask it to try harder.', why: 'After my eighth message about links the answer was a rule hidden in a long line with a narrow trigger.'},
+    {t: 'Once a week, count your repeats and weigh the file', ev: 'Observed', txt: 'Search your own messages for the words you use when you repeat yourself, and print the size of the rules file in bytes.', why: 'Check the tool you count with. My copy of the messages showed three line-break corrections, and the real count was six.'},
+    {t: 'Put the rules file under version control', ev: 'Observed', txt: 'Keep the file in a folder that git tracks, so each change has a date and a size.', why: 'The tracked file gave me an exact curve in minutes. For the untracked one the same question took a scan of about 3,000 transcripts.'},
+    {t: 'Keep a copy for a second tool identical', ev: 'Observed', txt: 'When a second tool reads a copy of the file, compare the two after each change and fix any difference at once.', why: 'On 7 December my Codex copy was 25.7 KB against 23.5 KB for the Claude file, and I found that only by measuring.'},
+  ],
+  check: {title: 'Run it on your own logs', intro: 'This script counts how often an agent wrote or edited one file in your own Claude Code session files. It reads but never changes anything.', code: 'node count-rule-file-edits.mjs <path to your rules file>', note: 'It prints the total, the number of session files and a count per month.'},
+  table: {title: 'Did the rule or the check work?', head: ['Group, 20 runs each', 'File names without a link, last reply', 'Last reply fully linked'], rows: [
+    ['No rule, no check', '489 of 489 (100 %)', '0 of 20'], ['Rule only', '150 of 638 (24 %)', '9 of 20'], ['Check only', '23 of 908 (3 %)', '12 of 20'], ['Rule and check', '26 of 502 (5 %)', '15 of 20']]},
+  md: {head: ['Date', 'Size of the rules file'], rows: [['7 Nov', '8.3 KB'], ['29 Nov, before the first trim', '29.0 KB'], ['9 Dec, after the fifth trim', '3.4 KB'], ['11 Dec', '4.1 KB']]},
+  method: ['A search finds only the wording I searched for, so a correction in other words is not counted and the numbers are a floor.', 'The rule and the check arrived together in my sessions, so the drop from 25.6 % to 13.0 % cannot separate them. That is why I ran the controlled test.', 'Unless a rule says it was tested, its numbers show the problem, not whether the rule fixed it.'],
+  sources: [['How Claude remembers your project', 'https://code.claude.com/docs/en/memory'], ['Hooks reference', 'https://code.claude.com/docs/en/hooks']],
+  changes: '2026-12-11: shortened twice, side measurements cut, no rule or test result removed.',
+  titleCause: 'Write a correction down the second time, as one short line',
+  subCause: 'I repeated the same corrections, and my rules file grew from <span class="inl">8.3 KB to 29.0 KB</span> in three weeks. These rules keep each correction to one line with a check.',
+  oneLiner: 'Seven rules and five habits that make a correction stick without growing your rules file.',
+  rulesWord: 'Seven rules and five habits', rulesSub: 'Seven lines for CLAUDE.md or AGENTS.md, five habits for you.',
+  doLine: 'Write it once, as one line with a trigger, and add a check.', sureLine: 'The rule and the check were tested in 80 runs. The rest is observed.', checkAnswer: 'Count how often your agent edits your rules file.', checkOne: 'One script that counts the edits to your rules file.', srcShort: 'Claude Code docs on memory and hooks.',
+},
 };
-const cases = [['000','Introduction'],['001','Cut token usage'],['002','Speed up slow sessions'],['003','Finish sessions cleanly'],['004','Keep parallel sessions stable'],['005','Start a fresh chat in time'],['006','Pick the right model'],['007','Price your rules and hooks'],['008','Run three agents together'],['009','Let the agent finish the job'],['010','Make corrections stick']];
+let D = CASES['004'], CID = '004';
+const caseList = [['000','Introduction'],['001','Cut token usage'],['002','Speed up slow sessions'],['003','Finish sessions cleanly'],['004','Keep parallel sessions stable'],['005','Start a fresh chat in time'],['006','Pick the right model'],['007','Price your rules and hooks'],['008','Run three agents together'],['009','Let the agent finish the job'],['010','Make corrections stick']];
 const ext = (t, u) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const no = i => String(i + 1).padStart(2, '0');
 const skills = () => D.skills.map(s => ext('/' + s, 'https://jakobchristensen.com/skills/' + s + '/')).join(', ');
-const head = (extra = '') => `<div class="kick">${D.kick}</div><h1 class="title">${D.title}</h1><div class="by">${D.by} · <a href="#how">How this was measured</a>${extra}</div>`;
-const chart = (title = 'Warnings fell sharply after the 13 November cleanup') => `${title ? `<h3>${title}</h3><div class="mut small">Windows low-memory warnings per day, 20 Oct to 29 Nov 2026</div>` : ''}
-  <div class="chart" role="img" aria-label="Bar chart of warnings per day">${D.bars.map(h => `<i style="height:${h}%"></i>`).join('')}<div class="cut" style="left:${24 / 41 * 100}%"><span>13 Nov, evening: cleanup</span></div></div><div class="axis"><span>20 Oct</span><span>29 Nov</span></div>`;
-const statsLine = () => `<p>Windows low-memory warnings fell from <b>24 a day to 2 a day</b> after the cleanup, while more sessions were active per day. <b>19 of the 20</b> crashes or hangs of the Claude app came within 30 minutes of a warning.</p>`;
-const ruleText = (r, opt = {}) => `<p>${r.txt}</p>${opt.noWhy ? '' : `<p class="why"><b>Why:</b> ${r.why}</p>`}`;
+const head = () => `<div class="kick">${D.kick}</div><h1 class="title">${D.title}</h1><div class="by">${D.by} · <a href="#how">How this was measured</a></div>`;
+const firstSentence = s => { const k = s.indexOf('. '); return k < 0 ? [s, ''] : [s.slice(0, k + 1), s.slice(k + 2)]; };
+function chart(withTitle = true) {
+  const c = D.chart;
+  const t = withTitle ? `<h3>${c.title}</h3><div class="mut small">${c.sub}</div>` : '';
+  if (c.kind === 'days') return `${t}<div class="chart" role="img" aria-label="${c.title}">${c.bars.map(h => `<i style="height:${h}%"></i>`).join('')}<div class="cut" style="left:${c.cut / c.bars.length * 100}%"><span>${c.cutLabel}</span></div></div><div class="axis"><span>${c.from}</span><span>${c.to}</span></div>`;
+  const max = Math.max(...c.rows.map(r => r[1]));
+  return `${t}<div class="hbars" role="img" aria-label="${c.title}">${c.rows.map(r => `<div class="hb"><span class="l">${r[0]}</span><span class="track"><span class="b" style="width:${r[1] / max * 100}%"></span></span><span class="v">${r[2]}</span></div>`).join('')}</div>`;
+}
+const cap = () => `<p class="mut small" style="margin-top:8px">${D.chart.cap}</p>`;
+const ruleText = r => `<p>${r.txt}</p><p class="why"><b>Why:</b> ${r.why}</p>`;
+const habHead = (tag = 'h3') => `<${tag} class="s hab" id="habits">Habits for you</${tag}><p class="mut small">An agent cannot do these.</p>`;
+const both = (fn, tag) => fn(D.rules, 'r') + (D.habits.length ? habHead(tag) + fn(D.habits, 'h') : '');
 const sources = () => `<ul class="plain">${D.sources.map(s => `<li>${ext(s[0], s[1])}</li>`).join('')}</ul>`;
-const claimsTable = () => `<table class="t"><tr><th>Claim</th><th>Measured</th></tr>${D.claims.map(c => `<tr><td>${c[0]}</td><td>${c[1]}</td></tr>`).join('')}</table>`;
+const table = (t = D.table) => `<table class="t"><tr>${t.head.map(h => `<th>${h}</th>`).join('')}</tr>${t.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
 const methodList = () => `<ul class="plain">${D.method.map(m => `<li>${m}</li>`).join('')}</ul>`;
-const pasteLine = '<p class="mut small">Paste the rules into CLAUDE.md (Claude Code) or AGENTS.md (Codex), the file your agent reads at the start of every session.</p>';
-const dl = () => `<div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 20px"><a class="btn gold" href="#">↓ Download the rules (MD)</a><button class="btn copy">Copy all 7</button></div>`;
+const pasteLine = () => '<p class="mut small">Paste the rules into CLAUDE.md (Claude Code) or AGENTS.md (Codex), the file your agent reads at the start of every session.</p>';
+const dl = () => `<div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 20px"><a class="btn gold" href="#">↓ Download the rules (MD)</a><button class="btn copy">Copy all ${D.rules.length}</button></div>`;
 const H2 = (id, t, sub) => `<h2 class="s" id="${id}">${t}</h2>${sub ? `<p class="mut small">${sub}</p>` : ''}`;
 const changes = () => `<p class="mut small" style="margin-top:40px">${D.changes}</p>`;
-const pr = p => `<pre class="prompt">${p}</pre>`;
+const checkBody = (withIntro = true) => `${withIntro ? `<p>${D.check.intro}</p>` : ''}${D.check.steps ? `<ol class="steps">${D.check.steps.map(s => `<li>${s}</li>`).join('')}</ol>` : ''}${D.check.code ? `<pre class="prompt">${D.check.code.replace(/</g, '&lt;')}</pre>` : ''}`;
+const stats = (sep = ' ') => D.stats.map(s => `<b>${s[0]}</b> ${s[1]}`).join(sep);
 
 const M = [];
 const add = (name, n, types, idea, toc, fn, ref) => M.push({name, n, types, idea, toc, fn, ref});
 
 /* 0 */
-add('Heute (Referenz)', 16, 'die heutige Live-Seite', 'Die echte Seite von Case #004, wie sie heute live ist, in einem Rahmen geladen. Zum Vergleichen mit den 20 Vorschlägen.',
- [], () => `<div class="refnote">00 ist die echte Seite aus diesem Branch, nichts nachgebaut. Sie scrollt in ihrem Rahmen.</div><iframe class="live" title="Case 004 heute" src="/case-files/the-unusual-suspects/"></iframe>`, true);
+add('Heute (Referenz)', 16, 'die heutige Live-Seite', 'Die echte Seite des gewählten Cases, wie sie heute live ist, in einem Rahmen geladen. Zum Vergleichen mit den 20 Vorschlägen.',
+ [], () => `<div class="refnote">00 ist die echte Seite aus diesem Branch, nichts nachgebaut. Sie scrollt in ihrem Rahmen.</div><iframe class="live" title="${D.kick} heute" src="/case-files/${D.slug}/"></iframe>`, true);
 
 /* 1 */
 add('Drei Bausteine', 3, 'Text, Regel, Abbildung', 'Alles ist entweder Fließtext, eine Regel oder eine Abbildung. Finding und Ursache werden zum ersten Absatz, Zahlen gehen in den Text.',
- [['rules','Rules for your agent'],['proof','Did it help?'],['check','Check your own setup'],['how','How this was measured'],['src','Sources']], () => `<article class="m1">${head()}
- <p class="lede"><b>My Claude app kept crashing whenever I ran many agent sessions side by side.</b> The cause was most likely not the sessions but the programs they left running. After I stopped those leftovers on 13 November, low-memory warnings fell from about 24 a day to about 2.</p>
- <p>${D.lede} ${D.kinds}</p>
- ${H2('rules','Rules for your agent')}${pasteLine}${dl()}
- ${D.rules.map((r,i) => `<div class="rule"><span class="no">0${i+1}</span><div><h3>${r.t}</h3>${ruleText(r)}</div></div>`).join('')}
+ [['rules','Rules for your agent'],['proof','Did it help?'],['check',''],['how','How this was measured'],['src','Sources']], () => { const [a, b] = firstSentence(D.finding); return `<article class="m1">${head()}
+ <p class="lede"><b>${a}</b> ${b}</p>
+ <p>${D.lede} ${D.more}</p><p><b>${D.cause}</b> ${D.causeSub}</p>
+ ${H2('rules','Rules for your agent')}${pasteLine()}${dl()}
+ ${both(l => l.map((r,i) => `<div class="rule"><span class="no">${no(i)}</span><div><h3>${r.t}</h3>${ruleText(r)}</div></div>`).join(''))}
  ${H2('proof','Did it help?')}
- <figure>${chart()}<figcaption>One bar is one day. ${D.stats[0][0]} ${D.stats[0][1]}</figcaption></figure>
- <p>${D.incident}</p>
- ${H2('check','Check your own setup')}<p>This prompt shows what your sessions have left running. It only reports and stops nothing.</p>
- <figure>${pr(D.prompt1)}<figcaption>Tested once in a scratch project with Haiku.</figcaption></figure>
- ${H2('how','How this was measured')}<p>${D.claims.map(c => c[1]).join(' ')}</p>${methodList()}
- ${H2('src','Sources')}${sources()}${changes()}</article>`);
+ <figure>${chart()}<figcaption>${D.chart.cap} ${D.stats[0][0]} ${D.stats[0][1]}</figcaption></figure>
+ <p>${D.extra}</p>
+ ${H2('check', D.check.title)}<figure>${checkBody()}<figcaption>${D.check.note}</figcaption></figure>
+ ${H2('how','How this was measured')}${table()}${methodList()}
+ ${H2('src','Sources')}${sources()}${changes()}</article>`; });
 
 /* 2 */
 add('Nur eine Box', 4, 'Text, Überschrift, Regel-Box, Grafik', 'Genau eine Box auf der Seite: die Regeln. Alles andere ist Text unter Überschriften. Das Auge weiß sofort, wo das Wichtigste liegt.',
- [['what','What went wrong'],['rules','Rules for your agent'],['proof','The numbers'],['check','Check your own setup'],['how','How this was measured']], () => `<article class="m2">${head()}
+ [['what','What went wrong'],['rules','Rules for your agent'],['proof','The numbers'],['check',''],['how','How this was measured']], () => `<article class="m2">${head()}
  ${H2('what','What went wrong')}
  <p class="lede">${D.finding}</p><p>${D.lede}</p><p><b>${D.cause}</b> ${D.causeSub}</p>
  <div class="box" id="rules"><div class="head"><h2 style="font-size:22px">Rules for your agent</h2><a class="btn gold" href="#">↓ Download (MD)</a></div>
- <ol>${D.rules.map(r => `<li><div><h3>${r.t}</h3>${ruleText(r)}</div></li>`).join('')}</ol></div>
- ${H2('proof','The numbers')}${chart('')}<p class="mut small">Warnings per day, 20 Oct to 29 Nov. The line marks the cleanup.</p>${statsLine()}<p>${D.incident}</p>
- ${H2('check','Check your own setup')}<p>This prompt only reports and stops nothing.</p>${pr(D.prompt1)}
- ${H2('how','How this was measured')}${methodList()}<p class="mut small">Skills that help: ${skills()}</p>${changes()}</article>`);
+ ${both(l => `<ol>${l.map(r => `<li><div><h3>${r.t}</h3>${ruleText(r)}</div></li>`).join('')}</ol>`)}</div>
+ ${H2('proof','The numbers')}${chart(false)}${cap()}<p>${D.statsText}</p><p>${D.extra}</p>
+ ${H2('check', D.check.title)}${checkBody()}
+ ${H2('how','How this was measured')}${table()}${methodList()}<p class="mut small">Skills that help: ${skills()}</p>${changes()}</article>`);
 
 /* 3 */
 add('Essay', 2, 'Text, Grafik', 'Keine Box, kein Label, keine Pille. Ein ruhiger Text wie ein guter Blogartikel. Regeln sind nummerierte Absätze, die Grafik ist das einzige Bild.',
- [['rules','The seven rules'],['check','Check your own setup'],['how','How this was measured']], () => `<article class="m3">${head()}
- <p>${D.finding}</p><p>${D.lede} ${D.kinds} ${D.cause}</p>
- ${chart('')}<p class="mut small" style="margin-top:8px">Low-memory warnings per day. The line marks the evening of 13 November.</p>
- <p>The drop was sharp. ${D.stats[0][0]} warnings a day, while more sessions were active afterwards, and 19 of the 20 crashes came within 30 minutes of a warning.</p>
- <hr><h2 class="s" id="rules" style="margin-top:0">The seven rules</h2>${pasteLine}
- ${D.rules.map((r,i) => `<p class="r"><b class="n">${i+1}.</b><b class="t">${r.t}.</b> ${r.txt} <span class="why">Why: ${r.why}</span></p>`).join('')}
+ [['rules', ''],['check',''],['how','How this was measured']], () => `<article class="m3">${head()}
+ <p>${D.finding}</p><p>${D.lede} ${D.more}</p><p>${D.cause} ${D.causeSub}</p>
+ ${chart(false)}${cap()}
+ <p>${D.statsText}</p>
+ <hr><h2 class="s" id="rules" style="margin-top:0">${D.rulesWord}</h2>${pasteLine()}
+ ${both(l => l.map((r,i) => `<p class="r"><b class="n">${i+1}.</b><b class="t">${r.t}.</b> ${r.txt} <span class="why">Why: ${r.why}</span></p>`).join(''))}
  <p><a href="#">Download the rules as one file.</a></p>
- <hr><h2 class="s" id="check" style="margin-top:0">Check your own setup</h2><p>Paste this into a session. It only reports.</p>${pr(D.prompt1)}
+ <hr><h2 class="s" id="check" style="margin-top:0">${D.check.title}</h2>${checkBody()}
  <hr><h2 class="s" id="how" style="margin-top:0">How this was measured</h2><p>${D.method.join(' ')}</p><p class="mut small">Sources: ${D.sources.map(s => ext(s[0], s[1])).join(', ')}.</p>${changes()}</article>`);
 
 /* 4 */
 add('Alles Wichtige in einer Karte', 4, 'Übersichtskarte, Text, Regel, Grafik', 'Kurzbefund, Ursache, Regeln auf einen Blick und Skills verschmelzen zu einer einzigen Karte oben. Wer nur die liest, hat alles.',
- [['rules','Rules in full'],['proof','The numbers'],['check','Check your own setup'],['how','How this was measured']], () => `<article class="m4">${head()}
+ [['rules','Rules in full'],['proof','The numbers'],['check',''],['how','How this was measured']], () => `<article class="m4">${head()}
  <div class="sum">
   <div class="row"><span class="lab">Problem</span><div>${D.findShort}</div></div>
-  <div class="row"><span class="lab">Likely cause</span><div><b>${D.cause}</b></div></div>
-  <div class="row"><span class="lab">Result</span><div>Warnings fell from 24 a day to 2 after the cleanup.</div></div>
-  <div class="row"><span class="lab">Rules</span><ol>${D.rules.map(r => `<li><a href="#r${D.rules.indexOf(r)}">${r.t}</a></li>`).join('')}</ol></div>
+  <div class="row"><span class="lab">${D.causeLabel}</span><div><b>${D.cause}</b></div></div>
+  <div class="row"><span class="lab">Result</span><div>${D.result}</div></div>
+  <div class="row"><span class="lab">Rules</span><ol>${D.rules.map((r,i) => `<li><a href="#r${i}">${r.t}</a></li>`).join('')}</ol></div>
+  ${D.habits.length ? `<div class="row"><span class="lab">Habits</span><ol>${D.habits.map((r,i) => `<li><a href="#h${i}">${r.t}</a></li>`).join('')}</ol></div>` : ''}
   <div class="row"><span class="lab">Skills</span><div>${skills()}</div></div>
  </div>
- <p>${D.lede} ${D.kinds}</p>
- ${H2('rules','Rules in full')}${pasteLine}${dl()}
- ${D.rules.map((r,i) => `<div class="rule" id="r${i}"><h3><span>0${i+1}</span>${r.t}</h3>${ruleText(r)}</div>`).join('')}
- ${H2('proof','The numbers')}${chart('')}${statsLine()}<p>${D.incident}</p>
- ${H2('check','Check your own setup')}${pr(D.prompt1)}
- ${H2('how','How this was measured')}${methodList()}${changes()}</article>`);
+ <p>${D.lede} ${D.more}</p>
+ ${H2('rules','Rules in full')}${pasteLine()}${dl()}
+ ${both((l,k) => l.map((r,i) => `<div class="rule" id="${k}${i}"><h3><span>${no(i)}</span>${r.t}</h3>${ruleText(r)}</div>`).join(''))}
+ ${H2('proof','The numbers')}${chart(false)}${cap()}<p>${D.statsText}</p><p>${D.extra}</p>
+ ${H2('check', D.check.title)}${checkBody()}
+ ${H2('how','How this was measured')}${table()}${methodList()}${changes()}</article>`);
 
 /* 5 */
 add('Akte', 1, 'Feld-Zeile (Label links, Inhalt rechts)', 'Die ganze Seite ist ein Formular einer Fallakte: Symptom, Ursache, Beweis, Maßnahmen, Selbst prüfen, Methode. Ein einziger Zeilentyp, immer gleich.',
  [['f-sym','Symptom'],['f-cause','Cause'],['f-proof','Evidence'],['f-rules','Measures'],['f-check','Check yourself'],['how','Method']], () => `<article class="m5">${head()}
  <div class="file">
  <div class="f" id="f-sym"><span class="lab">Symptom</span><div><p>${D.finding}</p></div></div>
- <div class="f" id="f-cause"><span class="lab">Cause</span><div><p class="big">${D.cause}</p><p class="mut">${D.lede} ${D.kinds}</p></div></div>
- <div class="f" id="f-proof"><span class="lab">Evidence</span><div>${chart('')}<p style="margin-top:12px">${D.stats.map(s => `<b>${s[0]}</b> ${s[1]}`).join(' ')}</p></div></div>
- <div class="f" id="f-rules"><span class="lab">Measures</span><div>${pasteLine}<ol class="rl">${D.rules.map((r,i) => `<li><span class="n">0${i+1}</span><b>${r.t}.</b> ${r.txt}<div class="why small"><b>Why:</b> ${r.why}</div></li>`).join('')}</ol><a class="btn gold" href="#">↓ Download (MD)</a></div></div>
- <div class="f" id="f-check"><span class="lab">Check yourself</span><div>${pr(D.prompt1)}</div></div>
+ <div class="f" id="f-cause"><span class="lab">${D.causeLabel}</span><div><p class="big">${D.cause}</p><p class="mut">${D.causeSub} ${D.lede}</p></div></div>
+ <div class="f" id="f-proof"><span class="lab">Evidence</span><div>${chart(false)}<p style="margin-top:12px">${stats()}</p>${table()}</div></div>
+ <div class="f" id="f-rules"><span class="lab">Measures</span><div>${pasteLine()}${both(l => `<ol class="rl">${l.map((r,i) => `<li><span class="n">${no(i)}</span><b>${r.t}.</b> ${r.txt}<div class="why small"><b>Why:</b> ${r.why}</div></li>`).join('')}</ol>`, 'h4')}<a class="btn gold" href="#">↓ Download (MD)</a></div></div>
+ <div class="f" id="f-check"><span class="lab">Check yourself</span><div>${checkBody()}</div></div>
  <div class="f" id="how"><span class="lab">Method</span><div>${methodList()}<p class="small">Skills: ${skills()}</p></div></div>
  <div class="f"><span class="lab">Sources</span><div>${sources()}</div></div>
  </div>${changes()}</article>`);
@@ -432,145 +552,146 @@ add('Akte', 1, 'Feld-Zeile (Label links, Inhalt rechts)', 'Die ganze Seite ist e
 add('Fragen als Überschriften', 3, 'Frage, Antwortsatz, Regel', 'Jede Überschrift ist eine Frage, die ein Leser wirklich hat. Darunter immer zuerst ein fetter Antwortsatz, dann der Rest. Ein Muster für alles.',
  [['q1','What went wrong?'],['q2','Why?'],['q3','What should my agent do?'],['q4','Did it help?'],['q5','Does this happen to me too?'],['how','How sure is this?']], () => `<article class="m6">${head()}
  <h2 class="q" id="q1">What went wrong?</h2><p class="a1">${D.findShort}</p><p>${D.lede}</p>
- <h2 class="q" id="q2">Why?</h2><p class="a1">${D.cause}</p><p>${D.kinds} ${D.causeSub}</p>
- <h2 class="q" id="q3">What should my agent do?</h2><p class="a1">Stop what it started, and start less at once.</p>${pasteLine}
- ${D.rules.map((r,i) => `<div class="rule"><h3><span class="no">0${i+1}</span>${r.t}</h3>${ruleText(r)}</div>`).join('')}<p><a class="btn gold" href="#">↓ Download the rules (MD)</a></p>
- <h2 class="q" id="q4">Did it help?</h2><p class="a1">Warnings fell from 24 a day to 2.</p>${chart('')}<p style="margin-top:12px">${D.stats[1][0]} ${D.stats[1][1]}</p>
- <h2 class="q" id="q5">Does this happen to me too?</h2><p class="a1">Ask your agent. This prompt only reports.</p>${pr(D.prompt1)}
- <h2 class="q" id="how">How sure is this?</h2><p class="a1">Likely, not proven.</p>${methodList()}${changes()}</article>`);
+ <h2 class="q" id="q2">Why?</h2><p class="a1">${D.cause}</p><p>${D.causeSub} ${D.more}</p>
+ <h2 class="q" id="q3">What should my agent do?</h2><p class="a1">${D.doLine}</p>${pasteLine()}
+ ${both(l => l.map((r,i) => `<div class="rule"><h3><span class="no">${no(i)}</span>${r.t}</h3>${ruleText(r)}</div>`).join(''))}<p><a class="btn gold" href="#">↓ Download the rules (MD)</a></p>
+ <h2 class="q" id="q4">Did it help?</h2><p class="a1">${D.result}</p>${chart(false)}<p style="margin-top:12px">${D.stats[1][0]} ${D.stats[1][1]}</p>${table()}
+ <h2 class="q" id="q5">Does this happen to me too?</h2><p class="a1">${D.checkAnswer}</p>${checkBody(false)}
+ <h2 class="q" id="how">How sure is this?</h2><p class="a1">${D.sureLine}</p>${methodList()}${changes()}</article>`);
 
 /* 7 */
 add('Randnotizen', 3, 'Text, Randnotiz, Regel', 'Der Haupttext bleibt schlicht. Zahlen, Why-Zeilen und Belege wandern in eine schmale Spalte rechts daneben, wie in einem Fachbuch.',
- [['rules','Rules for your agent'],['check','Check your own setup'],['how','How this was measured']], () => `<article class="m7">${head()}
- <div class="row"><div><p style="font-size:19px">${D.finding}</p></div><div class="note"><b>24 → 2</b>warnings a day before and after the cleanup</div></div>
- <div class="row"><div><p>${D.lede} ${D.kinds}</p><p><b>${D.cause}</b></p></div><div class="note"><b>19 of 20</b>crashes came within 30 minutes of a warning</div></div>
- <div class="row"><div>${chart('')}</div><div class="note">One bar is one day, 20 Oct to 29 Nov. The line marks the cleanup.</div></div>
- ${H2('rules','Rules for your agent')}${pasteLine}
- ${D.rules.map((r,i) => `<div class="row rule"><div><h3><span>0${i+1}</span>${r.t}</h3><p>${r.txt}</p></div><div class="note">Why: ${r.why}</div></div>`).join('')}
+ [['rules','Rules for your agent'],['check',''],['how','How this was measured']], () => `<article class="m7">${head()}
+ <div class="row"><div><p style="font-size:19px">${D.finding}</p></div><div class="note"><b>${D.stats[0][0]}</b>${D.stats[0][1]}</div></div>
+ <div class="row"><div><p>${D.lede} ${D.more}</p><p><b>${D.cause}</b></p></div><div class="note"><b>${D.stats[1][0]}</b>${D.stats[1][1]}</div></div>
+ <div class="row"><div>${chart(false)}</div><div class="note">${D.chart.cap}</div></div>
+ ${H2('rules','Rules for your agent')}${pasteLine()}
+ ${both(l => l.map((r,i) => `<div class="row rule"><div><h3><span>${no(i)}</span>${r.t}</h3><p>${r.txt}</p></div><div class="note">Why: ${r.why}</div></div>`).join(''))}
  <p><a class="btn gold" href="#">↓ Download the rules (MD)</a></p>
- ${H2('check','Check your own setup')}<div class="row"><div>${pr(D.prompt1)}</div><div class="note">Only reports, stops nothing. Tested once with Haiku.</div></div>
- ${H2('how','How this was measured')}<div class="row"><div>${methodList()}</div><div class="note">Sources: ${D.sources.slice(0,2).map(s => ext(s[0], s[1])).join(', ')}</div></div>${changes()}</article>`);
+ ${H2('check', D.check.title)}<div class="row"><div>${checkBody()}</div><div class="note">${D.check.note}</div></div>
+ ${H2('how','How this was measured')}<div class="row"><div>${table()}${methodList()}</div><div class="note">Sources: ${D.sources.slice(0,2).map(s => ext(s[0], s[1])).join(', ')}</div></div>${changes()}</article>`);
 
 /* 8 */
 add('Jede Regel eine Karte', 3, 'Text, Regel-Karte, Grafik', 'Statt Liste plus Langfassung gibt es nur Karten. Jede Karte trägt Titel, Text, Beleg-Label und Why. Die Übersicht "at a glance" entfällt.',
- [['rules','Rules for your agent'],['proof','The numbers'],['check','Check your own setup'],['how','How this was measured']], () => `<article class="m8">${head()}
+ [['rules','Rules for your agent'],['proof','The numbers'],['check',''],['how','How this was measured']], () => `<article class="m8">${head()}
  <p style="font-size:19px">${D.finding}</p><p>${D.lede} ${D.cause}</p>
- ${H2('rules','Rules for your agent')}${pasteLine}${dl()}
- ${D.rules.map((r,i) => `<div class="card"><div class="top"><h3><span>0${i+1}</span>${r.t}</h3><span class="ev">${r.ev}</span></div><p style="margin:0">${r.txt}</p><div class="why"><b>Why:</b> ${r.why}</div></div>`).join('')}
- ${H2('proof','The numbers')}<div class="card">${chart('')}</div><div class="grid">${D.stats.map(s => `<div class="card" style="margin:0"><div style="font:800 30px var(--f-head);color:var(--learn)">${s[0]}</div><div class="mut small">${s[1]}</div></div>`).join('')}</div>
- ${H2('check','Check your own setup')}<div class="card">${pr(D.prompt1)}</div>
- ${H2('how','How this was measured')}${methodList()}${changes()}</article>`);
+ ${H2('rules','Rules for your agent')}${pasteLine()}${dl()}
+ ${both(l => l.map((r,i) => `<div class="card"><div class="top"><h3><span>${no(i)}</span>${r.t}</h3><span class="ev">${r.ev}</span></div><p style="margin:0">${r.txt}</p><div class="why"><b>Why:</b> ${r.why}</div></div>`).join(''))}
+ ${H2('proof','The numbers')}<div class="card">${chart()}</div><div class="grid">${D.stats.map(s => `<div class="card" style="margin:0"><div style="font:800 30px var(--f-head);color:var(--learn)">${s[0]}</div><div class="mut small">${s[1]}</div></div>`).join('')}</div>
+ ${H2('check', D.check.title)}<div class="card">${checkBody()}</div>
+ ${H2('how','How this was measured')}${table()}${methodList()}${changes()}</article>`);
 
 /* 9 */
 add('Checkliste', 3, 'Text, Haken-Regel, Grafik', 'Die Regeln sind Häkchen, die der Leser für seine eigene Datei abhakt. Oben ein Fortschrittsbalken. Die Seite wird zum Werkzeug statt zum Bericht.',
- [['rules','Your checklist'],['proof','Why these seven'],['check','Check your own setup'],['how','How this was measured']], () => `<article class="m9">${head()}
+ [['rules','Your checklist'],['proof',''],['check',''],['how','How this was measured']], () => `<article class="m9">${head()}
  <p style="font-size:19px">${D.finding}</p>
- ${H2('rules','Your checklist','Tick what your CLAUDE.md or AGENTS.md already says. What stays open is what to add.')}
- <div class="prog"><span id="ckn">0 of 7</span><span class="bar"><i id="ckb"></i></span></div>
- ${D.rules.map((r,i) => `<label class="ck"><input type="checkbox" aria-label="${r.t}"><div><h3>${r.t}</h3>${ruleText(r)}</div></label>`).join('')}
+ ${H2('rules','Your checklist','Tick what your CLAUDE.md or AGENTS.md already says, and what you already do. What stays open is what to add.')}
+ <div class="prog"><span id="ckn">0 of ${D.rules.length + D.habits.length}</span><span class="bar"><i id="ckb"></i></span></div>
+ ${both(l => l.map(r => `<label class="ck"><input type="checkbox" aria-label="${r.t}"><div><h3>${r.t}</h3>${ruleText(r)}</div></label>`).join(''))}
  <p><a class="btn gold" href="#">↓ Download the open ones (MD)</a></p>
- ${H2('proof','Why these seven')}<p>${D.lede} <b>${D.cause}</b></p>${chart('')}${statsLine()}
- ${H2('check','Check your own setup')}${pr(D.prompt1)}
- ${H2('how','How this was measured')}${methodList()}${changes()}</article>`);
+ ${H2('proof','Why these ' + (D.rules.length + D.habits.length))}<p>${D.lede} <b>${D.cause}</b></p>${chart(false)}<p style="margin-top:12px">${D.statsText}</p>
+ ${H2('check', D.check.title)}${checkBody()}
+ ${H2('how','How this was measured')}${table()}${methodList()}${changes()}</article>`);
 
 /* 10 */
 add('Zahl zuerst', 3, 'Große Zahl, Text, Regel', 'Der Einstieg ist der Befund als eine große Zahl mit Grafik. Danach ein Satz Ursache, dann die Regeln. Keine Boxen.',
- [['rules','Rules for your agent'],['check','Check your own setup'],['how','How this was measured']], () => `<article class="m10">${head()}
- <div class="hero"><div class="num">24<span> → </span>2</div><p>Windows low-memory warnings a day, before and after I stopped what my agent sessions had left running.</p></div>
- ${chart('')}<p style="margin-top:22px">${D.findShort} ${D.lede} <b>${D.cause}</b> ${D.stats[1][0]} ${D.stats[1][1]}</p>
- ${H2('rules','Rules for your agent')}${pasteLine}${dl()}
- ${D.rules.map((r,i) => `<div class="rule"><span class="no">0${i+1}</span><div><h3>${r.t}</h3>${ruleText(r)}</div></div>`).join('')}
- ${H2('check','Check your own setup')}${pr(D.prompt1)}
- ${H2('how','How this was measured')}${methodList()}${changes()}</article>`);
+ [['rules','Rules for your agent'],['check',''],['how','How this was measured']], () => `<article class="m10">${head()}
+ <div class="hero"><div class="num">${D.hero.num}</div><p>${D.hero.text}</p></div>
+ ${chart(false)}<p style="margin-top:22px">${D.findShort} ${D.lede} <b>${D.cause}</b> ${D.stats[1][0]} ${D.stats[1][1]}</p>
+ ${H2('rules','Rules for your agent')}${pasteLine()}${dl()}
+ ${both(l => l.map((r,i) => `<div class="rule"><span class="no">${no(i)}</span><div><h3>${r.t}</h3>${ruleText(r)}</div></div>`).join(''))}
+ ${H2('check', D.check.title)}${checkBody()}
+ ${H2('how','How this was measured')}${table()}${methodList()}${changes()}</article>`);
 
 /* 11 */
 add('Regeln zuerst', 3, 'Einfüge-Block, Text, Regel', 'Wer kommt, will die Regeln. Ganz oben steht der fertige Block zum Kopieren. Die Geschichte dahinter folgt darunter für alle, die wissen wollen warum.',
- [['paste','The 7 rules'],['story','Why these rules'],['rules','Each rule explained'],['check','Check your own setup'],['how','How this was measured']], () => `<article class="m11">${head()}
- <p>Seven rules that stopped my Claude app from crashing when many agent sessions ran side by side.</p>
+ [['paste','The rules'],['story','Why these rules'],['rules','Each rule explained'],['check',''],['how','How this was measured']], () => `<article class="m11">${head()}
+ <p>${D.oneLiner}</p>
  <div class="paste" id="paste"><div class="bar"><span>Paste into CLAUDE.md or AGENTS.md</span><span style="display:flex;gap:8px"><button class="btn copy">Copy</button><a class="btn gold" href="#">↓ MD</a></span></div>
  <ol>${D.rules.map(r => `<li>${r.t}.</li>`).join('')}</ol></div>
- ${H2('story','Why these rules')}<p>${D.finding}</p>${chart('')}<p style="margin-top:12px">${D.lede} <b>${D.cause}</b></p>
- ${H2('rules','Each rule explained')}${D.rules.map((r,i) => `<div class="rule"><h3>${i+1}. ${r.t}</h3>${ruleText(r)}</div>`).join('')}
- ${H2('check','Check your own setup')}${pr(D.prompt1)}
- ${H2('how','How this was measured')}${methodList()}${changes()}</article>`);
+ ${D.habits.length ? `<p class="mut small">Plus ${D.habits.length} habits for you, explained below.</p>` : ''}
+ ${H2('story','Why these rules')}<p>${D.finding}</p>${chart(false)}<p style="margin-top:12px">${D.lede} <b>${D.cause}</b></p>
+ ${H2('rules','Each rule explained')}${both(l => l.map((r,i) => `<div class="rule"><h3>${i+1}. ${r.t}</h3>${ruleText(r)}</div>`).join(''))}
+ ${H2('check', D.check.title)}${checkBody()}
+ ${H2('how','How this was measured')}${table()}${methodList()}${changes()}</article>`);
 
 /* 12 */
 add('Reiter', 3, 'Text, Reiter, Regel', 'Oben eine kurze Geschichte. Darunter vier Reiter: Regeln, Beleg, Selbst prüfen, Methode. Man sieht immer nur einen Teil, die Seite wird kurz.',
  [['intro','Introduction'],['tabs','Rules · Evidence · Check · Method']], () => `<article class="m12">${head()}
  <div id="intro"><p style="font-size:19px">${D.finding}</p><p>${D.lede} <b>${D.cause}</b></p></div>
  <div class="tabs" role="tablist" id="tabs">${['Rules','Evidence','Check yourself','Method'].map((t,i) => `<button role="tab" aria-selected="${i==0}" data-t="${i}">${t}</button>`).join('')}</div>
- <div class="pane" data-p="0">${pasteLine}${dl()}${D.rules.map((r,i) => `<div class="rule"><h3><span>0${i+1}</span>${r.t}</h3>${ruleText(r)}</div>`).join('')}</div>
- <div class="pane" data-p="1" hidden>${chart()}${statsLine()}${claimsTable()}</div>
- <div class="pane" data-p="2" hidden><p>This prompt only reports and stops nothing.</p>${pr(D.prompt1)}<p>This one compares the rules with your file.</p>${pr(D.prompt2)}</div>
+ <div class="pane" data-p="0">${pasteLine()}${dl()}${both(l => l.map((r,i) => `<div class="rule"><h3><span>${no(i)}</span>${r.t}</h3>${ruleText(r)}</div>`).join(''))}</div>
+ <div class="pane" data-p="1" hidden>${chart()}<p style="margin-top:12px">${D.statsText}</p>${table()}</div>
+ <div class="pane" data-p="2" hidden>${checkBody()}</div>
  <div class="pane" data-p="3" hidden>${methodList()}${sources()}</div>${changes()}</article>`);
 
 /* 13 */
 add('Ruhige Zeilen', 2, 'Text, aufklappbare Zeile', 'Nach der Einleitung ist jeder Abschnitt eine gleich aussehende Zeile mit Titel und einem Satz. Nur eine ist offen. Die Seite passt fast auf einen Bildschirm.',
- [['acc-rules','Rules for your agent'],['acc-proof','The numbers'],['acc-check','Check your own setup'],['how','How this was measured'],['acc-src','Sources']], () => `<article class="m13">${head()}
+ [['acc-rules','Rules for your agent'],['acc-proof','The numbers'],['acc-check',''],['how','How this was measured'],['acc-src','Sources']], () => `<article class="m13">${head()}
  <p style="font-size:19px">${D.finding}</p><p>${D.lede} <b>${D.cause}</b></p>
- ${[['acc-rules','Rules for your agent','Seven lines for CLAUDE.md or AGENTS.md.', `${dl()}${D.rules.map((r,i) => `<div class="rule"><h3><span>0${i+1}</span>${r.t}</h3>${ruleText(r)}</div>`).join('')}`, true],
-   ['acc-proof','The numbers','Warnings fell from 24 a day to 2.', chart('') + statsLine() + claimsTable()],
-   ['acc-check','Check your own setup','One prompt that only reports what is left running.', pr(D.prompt1)],
-   ['how','How this was measured','Likely cause, not a proven one.', methodList()],
-   ['acc-src','Sources','Microsoft, Vitest, Vite, Claude Code.', sources()]]
+ ${[['acc-rules','Rules for your agent', D.rulesSub, `${dl()}${both(l => l.map((r,i) => `<div class="rule"><h3><span>${no(i)}</span>${r.t}</h3>${ruleText(r)}</div>`).join(''))}`, true],
+   ['acc-proof','The numbers', D.result, chart(false) + `<p style="margin-top:12px">${D.statsText}</p>` + table()],
+   ['acc-check', D.check.title, D.checkOne, checkBody()],
+   ['how','How this was measured', D.sureLine, methodList()],
+   ['acc-src','Sources', D.srcShort, sources()]]
    .map(([id,t,s,body,open]) => `<details class="acc" id="${id}"${open ? ' open' : ''}><summary><h2>${t}</h2><span class="mut">${s}</span></summary><div class="in">${body}</div></details>`).join('')}
  ${changes()}</article>`);
 
 /* 14 */
 add('Kapitel-Leiste', 3, 'Kapitel, Text, Regel', 'Fünf nummerierte Kapitel an einer senkrechten Linie: Problem, Ursache, Regeln, Selbst prüfen, Methode. Jedes Kapitel hat dasselbe Muster: Titel, ein Satz, Inhalt.',
  [['c1','The problem'],['c2','The cause'],['c3','The rules'],['c4','Check yourself'],['how','How sure']], () => `<article class="m14">${head()}
- ${[['c1','The problem', D.findShort, `<p>${D.finding}</p>${chart('')}`],
-   ['c2','The cause', D.cause, `<p>${D.lede} ${D.kinds}</p>${statsLine()}`],
-   ['c3','The rules', 'Seven lines for CLAUDE.md or AGENTS.md.', `${dl()}${D.rules.map((r,i) => `<div class="rule"><h3>${i+1}. ${r.t}</h3>${ruleText(r)}</div>`).join('')}`],
-   ['c4','Check yourself', 'One prompt that only reports.', pr(D.prompt1)],
-   ['how','How sure', 'Likely, not proven.', methodList() + sources()]]
+ ${[['c1','The problem', D.findShort, `<p>${D.finding}</p>${chart(false)}`],
+   ['c2', D.causeLabel, D.cause, `<p>${D.causeSub} ${D.lede}</p><p>${D.statsText}</p>`],
+   ['c3','The rules', D.rulesSub, `${dl()}${both(l => l.map((r,i) => `<div class="rule"><h3>${i+1}. ${r.t}</h3>${ruleText(r)}</div>`).join(''))}`],
+   ['c4','Check yourself', D.checkOne, checkBody()],
+   ['how','How sure', D.sureLine, table() + methodList() + sources()]]
    .map(([id,t,one,body],i) => `<section class="ch"><div class="dot">${i+1}</div><div class="body"><h2 id="${id}">${t}</h2><p class="one">${one}</p>${body}</div></section>`).join('')}
  ${changes()}</article>`);
 
 /* 15 */
 add('Regel-Tabelle', 3, 'Text, Tabelle, Grafik', 'Die Regeln stehen in einer Tabelle: Regel links, Why rechts. Kompakt, scannbar, und dieselbe Tabelle trägt auch Belege und Methode.',
- [['rules','Rules for your agent'],['proof','The numbers'],['check','Check your own setup'],['how','How this was measured']], () => `<article class="m15">${head()}
+ [['rules','Rules for your agent'],['proof','The numbers'],['check',''],['how','How this was measured']], () => `<article class="m15">${head()}
  <p style="font-size:19px">${D.finding}</p><p>${D.lede} <b>${D.cause}</b></p>
- ${H2('rules','Rules for your agent')}${pasteLine}${dl()}
- <table class="rt"><tr><th></th><th>Rule</th><th>Why</th></tr>${D.rules.map((r,i) => `<tr><td>0${i+1}</td><td><b>${r.t}</b>${r.txt}</td><td class="w">${r.why}</td></tr>`).join('')}</table>
- ${H2('proof','The numbers')}${chart('')}${claimsTable()}
- ${H2('check','Check your own setup')}${pr(D.prompt1)}
+ ${H2('rules','Rules for your agent')}${pasteLine()}${dl()}
+ ${both(l => `<table class="rt"><tr><th></th><th>${l === D.habits ? 'Habit' : 'Rule'}</th><th>Why</th></tr>${l.map((r,i) => `<tr><td>${no(i)}</td><td><b>${r.t}</b>${r.txt}</td><td class="w">${r.why}</td></tr>`).join('')}</table>`)}
+ ${H2('proof','The numbers')}${chart(false)}${cap()}${table()}
+ ${H2('check', D.check.title)}${checkBody()}
  ${H2('how','How this was measured')}${methodList()}${changes()}</article>`);
 
 /* 16 */
 add('Heutige Seite, aufgeräumt', 6, 'Karte, Label, Text, Regel, Grafik, Knopf', 'Die kleinste Änderung: Aufbau bleibt, aber alle Boxen teilen eine Kartenform und ein Label. Finding, Ursache und Übersicht werden eine Karte. Gold nur für Aktionen, Blau nur für Belege.',
- [['rules','Rules for your agent'],['proof','The numbers'],['check','Check your own setup'],['how','How this was measured']], () => `<article class="m16">${head()}
+ [['rules','Rules for your agent'],['proof','The numbers'],['check',''],['how','How this was measured']], () => `<article class="m16">${head()}
  <div class="card"><span class="lab blue">Short finding</span><p class="big">${D.cause}</p><p class="mut" style="margin:0">${D.finding}</p></div>
- <p style="font-size:18px">${D.lede}</p><p>${D.kinds}</p>
- <div class="card"><span class="lab">The 7 rules at a glance</span><ol>${D.rules.map(r => `<li>${r.t}</li>`).join('')}</ol></div>
- ${H2('rules','Rules for your agent')}${pasteLine}${dl()}
- ${D.rules.map((r,i) => `<div class="rule"><span class="no">0${i+1}</span><div><h3>${r.t}</h3>${ruleText(r)}</div></div>`).join('')}
- ${H2('proof','The numbers')}<div class="card">${chart()}</div>${statsLine()}
- ${H2('check','Check your own setup')}<div class="card"><span class="lab">Prompt</span>${pr(D.prompt1)}</div>
+ <p style="font-size:18px">${D.lede}</p><p>${D.more}</p>
+ <div class="card"><span class="lab">At a glance</span><ol>${D.rules.map(r => `<li>${r.t}</li>`).join('')}</ol>${D.habits.length ? `<span class="lab" style="margin-top:12px">Habits for you</span><ol>${D.habits.map(r => `<li>${r.t}</li>`).join('')}</ol>` : ''}</div>
+ ${H2('rules','Rules for your agent')}${pasteLine()}${dl()}
+ ${both(l => l.map((r,i) => `<div class="rule"><span class="no">${no(i)}</span><div><h3>${r.t}</h3>${ruleText(r)}</div></div>`).join(''))}
+ ${H2('proof','The numbers')}<div class="card">${chart()}</div><p>${D.statsText}</p>${table()}
+ ${H2('check', D.check.title)}<div class="card"><span class="lab">Try it</span>${checkBody()}</div>
  ${H2('how','How this was measured')}${methodList()}<p class="small">Relevant skills: ${skills()}</p>${changes()}</article>`);
 
 /* 17 */
 add('Markdown pur', 4, 'Text, Zitat, Liste, Tabelle', 'Die Seite sieht aus wie ihre eigene MD-Kopie, nur schön gesetzt. Nichts, was ein Markdown-Leser nicht kennt. Die Grafik wird eine kleine Tabelle.',
- [['rules','Rules for your agent'],['proof','Numbers'],['check','Check your own setup'],['how','How this was measured'],['src','Sources']], () => `<article class="m17">${head()}
- <blockquote><p>${D.finding}</p></blockquote><p>${D.lede} ${D.kinds}</p><p><b>${D.cause}</b></p>
- ${H2('rules','Rules for your agent')}${pasteLine}
- <ol class="md">${D.rules.map(r => `<li><b>${r.t}.</b> <p style="margin:0">${r.txt}</p><p class="why" style="margin:4px 0 0">Why: ${r.why}</p></li>`).join('')}</ol>
- ${H2('proof','Numbers')}<table class="t"><tr><th>Period</th><th>Warnings a day</th><th>Sessions a day</th></tr><tr><td>5 to 13 Nov</td><td>about 24</td><td>39-98</td></tr><tr><td>22 to 29 Nov</td><td>about 2</td><td>85-295</td></tr></table>
- ${H2('check','Check your own setup')}${pr(D.prompt1)}
+ [['rules','Rules for your agent'],['proof','Numbers'],['check',''],['how','How this was measured'],['src','Sources']], () => `<article class="m17">${head()}
+ <blockquote><p>${D.finding}</p></blockquote><p>${D.lede} ${D.more}</p><p><b>${D.cause}</b></p>
+ ${H2('rules','Rules for your agent')}${pasteLine()}
+ ${both(l => `<ol class="md">${l.map(r => `<li><p style="margin:0"><b>${r.t}.</b> ${r.txt}</p><p class="why" style="margin:4px 0 0">Why: ${r.why}</p></li>`).join('')}</ol>`)}
+ ${H2('proof','Numbers')}${table(D.md)}${table()}
+ ${H2('check', D.check.title)}${checkBody()}
  ${H2('how','How this was measured')}${methodList()}
  ${H2('src','Sources')}${sources()}${changes()}</article>`);
 
 /* 18 */
 add('Ursache als Titel', 3, 'Text, Regel, Grafik', 'Die Kernaussage wird zur Überschrift, der Kurzbefund zur Unterzeile. Damit fallen Finding-Box und Ursachen-Box weg, ohne dass Inhalt fehlt.',
- [['rules','The 7 rules'],['proof','The numbers'],['check','Check your own setup'],['how','How this was measured']], () => `<article class="m18"><div class="kick">${D.kick} · 7 rules to keep parallel Agent Sessions stable</div>
- <h1 class="title">My crashes came from what agent sessions left running</h1>
- <p class="sub">Not from the sessions themselves. After I stopped the leftovers, low-memory warnings fell from <span class="inl">24 a day to 2</span>, while I ran more sessions than before.</p>
+ [['rules',''],['proof','The numbers'],['check',''],['how','How this was measured']], () => `<article class="m18"><div class="kick">${D.kick} · ${D.title}</div>
+ <h1 class="title">${D.titleCause}</h1>
+ <p class="sub">${D.subCause}</p>
  <div class="by">${D.by} · <a href="#how">How this was measured</a></div>
- <p>${D.lede} ${D.kinds}</p>
- ${H2('rules','The 7 rules')}${pasteLine}${dl()}
- ${D.rules.map((r,i) => `<div class="rule"><span class="no">0${i+1}</span><div><h3>${r.t}</h3>${ruleText(r)}</div></div>`).join('')}
- ${H2('proof','The numbers')}${chart('')}${statsLine()}<p>${D.incident}</p>
- ${H2('check','Check your own setup')}${pr(D.prompt1)}
+ <p>${D.lede} ${D.more}</p>
+ ${H2('rules', D.rulesWord)}${pasteLine()}${dl()}
+ ${both(l => l.map((r,i) => `<div class="rule"><span class="no">${no(i)}</span><div><h3>${r.t}</h3>${ruleText(r)}</div></div>`).join(''))}
+ ${H2('proof','The numbers')}${chart(false)}${cap()}<p>${D.statsText}</p><p>${D.extra}</p>${table()}
+ ${H2('check', D.check.title)}${checkBody()}
  ${H2('how','How this was measured')}${methodList()}${changes()}</article>`);
 
 /* 19 */
@@ -578,26 +699,31 @@ add('Fünf Typen mit Legende', 5, 'Befund, Regel, Beleg, Ausprobieren, Methode',
  [['b-find','Finding'],['rules','Rules'],['b-proof','Evidence'],['b-try','Try it'],['how','Method']], () => `<article class="m19">${head()}
  <div class="legend"><span class="t-find">Finding</span><span class="t-rule">Rule</span><span class="t-proof">Evidence</span><span class="t-try">Try it</span><span class="t-meth">Method</span></div>
  <div class="blk t-find" id="b-find"><span class="lab">Finding</span><p><b>${D.cause}</b></p><p>${D.finding}</p></div>
- <p>${D.lede} ${D.kinds}</p>
- <div class="blk t-rule" id="rules"><span class="lab">Rules for your agent</span>${pasteLine}${dl()}${D.rules.map((r,i) => `<div class="rule"><h3><span>0${i+1}</span>${r.t}</h3>${ruleText(r)}</div>`).join('')}</div>
- <div class="blk t-proof" id="b-proof"><span class="lab">Evidence</span>${chart()}${statsLine()}</div>
- <div class="blk t-try" id="b-try"><span class="lab">Try it</span><p>This prompt only reports and stops nothing.</p>${pr(D.prompt1)}</div>
+ <p>${D.lede} ${D.more}</p>
+ <div class="blk t-rule" id="rules"><span class="lab">Rules for your agent</span>${pasteLine()}${dl()}${both(l => l.map((r,i) => `<div class="rule"><h3><span>${no(i)}</span>${r.t}</h3>${ruleText(r)}</div>`).join(''))}</div>
+ <div class="blk t-proof" id="b-proof"><span class="lab">Evidence</span>${chart()}<p style="margin-top:12px">${D.statsText}</p>${table()}</div>
+ <div class="blk t-try" id="b-try"><span class="lab">Try it</span>${checkBody()}</div>
  <div class="blk t-meth" id="how"><span class="lab">Method</span>${methodList()}${sources()}</div>${changes()}</article>`);
 
 /* 20 */
-add('Folien', 2, 'Folie, Regel', 'Ein Gedanke pro Bildschirm, wie Folien zum Scrollen. Problem, Ursache, Beweis, jede Regel, Selbst prüfen. Zwingt jeden Abschnitt auf seine Kernaussage.',
+add('Folien', 2, 'Folie, Regel', 'Ein Gedanke pro Bildschirm, wie Folien zum Scrollen. Problem, Ursache, Beweis, Regeln, Selbst prüfen. Zwingt jeden Abschnitt auf seine Kernaussage.',
  [['s1','Problem'],['s2','Cause'],['s3','Evidence'],['s4','Rules'],['s5','Check yourself'],['how','How sure']], () => `<article class="m20">${head()}
  ${[['s1','The problem', `<p class="big">${D.findShort}</p><p class="mut">${D.lede}</p>`],
-   ['s2','The cause', `<p class="big">${D.cause}</p><p class="mut">${D.kinds}</p>`],
-   ['s3','The evidence', `${chart('')}<p style="margin-top:14px">${D.stats.map(s => `<b>${s[0]}</b> ${s[1]}`).join(' ')}</p>`],
-   ['s4','Seven rules for your agent', `${pasteLine}${D.rules.map((r,i) => `<div class="rule"><h3><span>0${i+1}</span>${r.t}</h3><p class="why small" style="margin:0"><b>Why:</b> ${r.why}</p></div>`).join('')}<p style="margin-top:12px"><a class="btn gold" href="#">↓ Download with full text (MD)</a></p>`],
-   ['s5','Check your own setup', pr(D.prompt1)],
-   ['how','How sure is this', methodList()]]
+   ['s2', D.causeLabel, `<p class="big">${D.cause}</p><p class="mut">${D.causeSub}</p>`],
+   ['s3','The evidence', `${chart(false)}<p style="margin-top:14px">${stats()}</p>`],
+   ['s4', D.rulesWord, `${pasteLine()}${both(l => l.map((r,i) => `<div class="rule"><h3><span>${no(i)}</span>${r.t}</h3><p class="why small" style="margin:0"><b>Why:</b> ${r.why}</p></div>`).join(''))}<p style="margin-top:12px"><a class="btn gold" href="#">↓ Download with full text (MD)</a></p>`],
+   ['s5', D.check.title, checkBody()],
+   ['how','How sure is this', `<p class="big">${D.sureLine}</p>` + methodList()]]
    .map(([id,t,b],i,a) => `<section class="slide" id="${id}"><div class="pg">${i+1} / ${a.length}</div><h2>${t}</h2>${b}</section>`).join('')}
  ${changes()}</article>`);
 
 /* wiring */
-const list = document.getElementById('list'), sel = document.getElementById('sel'), main = document.getElementById('main'), casesEl = document.getElementById('cases');
+const list = document.getElementById('list'), sel = document.getElementById('sel'), csel = document.getElementById('csel'), main = document.getElementById('main'), casesEl = document.getElementById('cases'), cpick = document.getElementById('cpick');
+const CIDS = Object.keys(CASES);
+cpick.innerHTML = CIDS.map(c => `<button type="button" data-c="${c}" title="${CASES[c].tag}" aria-label="Case ${c}: ${CASES[c].tag}">#${c}</button>`).join('') + '<div class="ctag" id="ctag"></div>';
+cpick.querySelectorAll('button').forEach(b => b.onclick = () => setCase(b.dataset.c));
+CIDS.forEach(c => csel.add(new Option('Case #' + c, c)));
+csel.onchange = () => setCase(csel.value);
 M.forEach((m, i) => {
   const li = document.createElement('li');
   li.innerHTML = `<button type="button" title="${m.types}"><span class="no">${String(i).padStart(2,'0')}</span><span>${m.name}</span><span class="n" title="Element-Typen">${m.n}</span></button><div class="idea">${m.idea}<br><b>Typen:</b> ${m.types}</div>`;
@@ -606,16 +732,20 @@ M.forEach((m, i) => {
   sel.add(new Option(`${String(i).padStart(2,'0')} ${m.name} (${m.n})`, i));
 });
 sel.onchange = () => show(+sel.value, true);
-let cur = 0;
+let cur = 1;
+function setCase(c) { CID = c; D = CASES[c]; show(cur, true); }
 function show(i, scroll) {
   cur = (i + M.length) % M.length;
   const m = M[cur];
-  main.innerHTML = m.fn() + (m.ref ? "" : `<footer>© 2026 Jakob Christensen · Imprint · Privacy</footer>`);
+  main.innerHTML = m.fn() + (m.ref ? '' : `<footer>© 2026 Jakob Christensen · Imprint · Privacy</footer>`);
   [...list.children].forEach((li, k) => li.classList.toggle('on', k === cur));
-  sel.value = cur;
-  casesEl.innerHTML = cases.map(([k, t]) => `<li class="${k === '004' ? 'here' : ''}"><span class="k">${k}</span><span>${t}</span>${k === '004' ? `<div class="sub">${m.toc.map(([id, l]) => `<a href="#${id}">${l}</a>`).join('')}</div>` : ''}</li>`).join('');
-  history.replaceState(null, '', '#m' + cur);
+  sel.value = cur; csel.value = CID;
+  cpick.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.c === CID));
+  document.getElementById('ctag').textContent = D.tag;
+  const toc = m.toc.map(([id, l]) => [id, l || (id.includes('check') ? D.check.title : id === 'rules' ? D.rulesWord : id === 'proof' ? 'Why these ' + (D.rules.length + D.habits.length) : l)]);
+  casesEl.innerHTML = caseList.map(([k, t]) => `<li class="${k === CID ? 'here' : ''}"><span class="k">${k}</span><span>${t}</span>${k === CID && toc.length ? `<div class="sub">${toc.map(([id, l]) => `<a href="#${id}">${l}</a>`).join('')}</div>` : ''}</li>`).join('');
   document.querySelector('.frame').classList.toggle('ref', !!m.ref);
+  history.replaceState(null, '', `#m${cur}c${CID}`);
   if (scroll) window.scrollTo({top: 0});
   wire();
 }
@@ -629,18 +759,20 @@ function wire() {
   const cks = [...main.querySelectorAll('.ck input')];
   cks.forEach(c => c.onchange = () => {
     const n = cks.filter(x => x.checked).length;
-    document.getElementById('ckn').textContent = n + ' of 7';
-    document.getElementById('ckb').style.width = (n / 7 * 100) + '%';
+    document.getElementById('ckn').textContent = n + ' of ' + cks.length;
+    document.getElementById('ckb').style.width = (n / cks.length * 100) + '%';
   });
-  main.querySelectorAll('.btn.copy').forEach(b => b.onclick = () => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1200); });
+  main.querySelectorAll('.btn.copy').forEach(b => b.onclick = () => { const t = b.textContent; b.textContent = 'Copied'; setTimeout(() => b.textContent = t, 1200); });
   main.querySelectorAll('a[href="#"]').forEach(a => a.onclick = e => e.preventDefault());
 }
 document.addEventListener('keydown', e => {
   if (e.target.closest && e.target.closest('input,select,textarea')) return;
   if (e.key === 'ArrowRight' || e.key === 'j') { e.preventDefault(); show(cur + 1, true); }
   if (e.key === 'ArrowLeft' || e.key === 'k') { e.preventDefault(); show(cur - 1, true); }
+  if (e.key === 'c') setCase(CIDS[(CIDS.indexOf(CID) + 1) % CIDS.length]);
 });
-const h = location.hash.match(/^#m(\d+)$/);
+const h = location.hash.match(/^#m(\d+)(?:c(\d{3}))?$/);
+if (h && h[2] && CASES[h[2]]) { CID = h[2]; D = CASES[CID]; }
 show(h ? +h[1] : 1, false);
 </script>
 </body>
