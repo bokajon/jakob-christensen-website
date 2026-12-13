@@ -244,6 +244,10 @@ main details:not(.terms) tr:last-child td { border-bottom: 0; }
 @media (prefers-reduced-motion: reduce) { .jump-back, .jump-back::after { transition: none; } }
 /* touch: the Why toggle, "How this was measured" and the way-back arrow get a finger-sized tap area without moving the text (mobile pass 2026-12-11) */
 @media (pointer: coarse) { .rules .why .lab { padding-block: .65rem; margin-block: -.65rem; } .meta-more { padding-block: .6rem; margin-block: -.6rem; } .jump-back::before { content: ""; position: absolute; inset: -.4rem; } }
+/* Keep the current scroll offset while the bottom chapters change height. */
+.case-fold-reserve { flex: 0 0 auto; pointer-events: none; }
+html:has(body > .case-fold-reserve), .tb-scroll:has(> .case-fold-reserve) { overflow-anchor: none; }
+html:has(body > .case-fold-reserve.is-animating), .tb-scroll:has(> .case-fold-reserve.is-animating) { scrollbar-color: transparent transparent; }
 </style>
 <style id="ev-tags">
 .ev-pill{display:inline-block;padding:.12rem .55rem;border:1px solid color-mix(in srgb,var(--learn) 60%,transparent);border-radius:999px;font-size:.6875rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;line-height:1.3;color:var(--learn);background:color-mix(in srgb,var(--learn) 10%,transparent);white-space:nowrap}
@@ -944,11 +948,23 @@ body > .view-toggle { display: none !important; }
       });
     })();
   </script>
-<script>/* Smooth open/close for every <details>: one open at a time, height glides 250 ms ease. The clicked title stays where it is on screen while the sections above and below change height, so the reader never loses their place (Jakob, 2026-12-11). Reduced motion: the same, without the glide. */
+<script>/* Smooth open/close for every <details>: one open at a time, height glides 250 ms ease. Folding leaves the reader’s scroll position alone. Reduced motion skips the glide. */
 (function () {
-  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)");
   var MS = 250, box = document.querySelector(".tb-scroll"), narrow = matchMedia("(max-width: 60rem)");
   function scroller() { return narrow.matches || !box ? document.scrollingElement : box; }
+  var reserve, active;
+  function trimReserve() {
+    if (!reserve || active) return;
+    var sc = scroller();
+    var size = sc === document.scrollingElement ? reserve.getBoundingClientRect().height : reserve.offsetHeight;
+    var required = sc.scrollTop + sc.clientHeight - (sc.scrollHeight - size);
+    if (required <= 0 || !size) { reserve.remove(); reserve = null; return; }
+    reserve.style.height = Math.ceil(required * reserve.offsetHeight / size) + 1 + "px";
+  }
+  window.addEventListener("scroll", trimReserve, { passive: true });
+  if (box) box.addEventListener("scroll", trimReserve, { passive: true });
+  window.addEventListener("resize", trimReserve);
   function isFold(o) { return o.tagName === "DETAILS" && !o.classList.contains("terms"); }
   document.addEventListener("click", function (e) {
     var s = e.target.closest && e.target.closest("summary");
@@ -968,26 +984,27 @@ body > .view-toggle { display: none !important; }
     var host = win ? document.body : box;
     // measure first (a glide still running counts at its current height), then stop it
     items.forEach(function (it) { it.start = it.el.getBoundingClientRect().height; });
+    var change = active = {};
+    // Space below the footer prevents scroll clamping while the page shrinks.
+    if (reserve && reserve.parentNode !== host) { reserve.remove(); reserve = null; }
+    if (!reserve) {
+      reserve = document.createElement("div");
+      reserve.className = "case-fold-reserve";
+      reserve.setAttribute("aria-hidden", "true");
+      host.appendChild(reserve);
+    }
+    reserve.classList.add("is-animating");
+    reserve.style.height = Math.ceil(Math.max(reserve.offsetHeight, window.innerHeight + items.reduce(function (n, it) { return n + it.start; }, 0))) + "px";
     items.forEach(function (it) { if (it.el._anim) { var a = it.el._anim; it.el._anim = null; a.cancel(); } });
-    // a spacer at the end keeps the browser from clamping the scroll position while the page is shorter for a moment
-    var spacer = document.createElement("div"); spacer.setAttribute("aria-hidden", "true");
-    spacer.style.cssText = "height:" + Math.ceil(window.innerHeight + items.reduce(function (n, it) { return n + it.start; }, 0)) + "px;pointer-events:none";
-    host.appendChild(spacer);
-    var oldBehave = sc.style.scrollBehavior, oldAnchor = sc.style.overflowAnchor;
-    var oldBar = sc.style.scrollbarColor;
-    sc.style.scrollBehavior = "auto"; sc.style.overflowAnchor = "none"; sc.style.scrollbarColor = "transparent transparent"; /* the spacer makes the page briefly much taller: the thumb is hidden for the glide so it does not jump (Jakob, 2026-12-11) */
-    var top0 = s.getBoundingClientRect().top, st0 = sc.scrollTop;
     items.forEach(function (it) { it.el.open = it.open; it.el._closing = false; });
     items.forEach(function (it) { it.end = it.el.getBoundingClientRect().height; });
-    var shift = s.getBoundingClientRect().top - top0;
-    var max = sc.scrollHeight - spacer.offsetHeight - sc.clientHeight;
-    var target = Math.max(0, Math.min(st0 + shift, Math.max(0, max)));
-    function finish(snap) {
-      if (spacer.parentNode) spacer.parentNode.removeChild(spacer);
-      if (snap) sc.scrollTop = target;
-      sc.style.scrollBehavior = oldBehave; sc.style.overflowAnchor = oldAnchor; sc.style.scrollbarColor = oldBar;
+    function finish() {
+      if (active !== change) return;
+      active = null;
+      reserve.classList.remove("is-animating");
+      trimReserve();
     }
-    if (reduce) { finish(true); return; }
+    if (reduce.matches) { finish(); return; }
     // closing sections stay open until their glide ends
     items.forEach(function (it) { if (!it.open) { it.el.open = true; it.el._closing = true; } it.el.classList.toggle("is-closing", !it.open); });
     var anims = items.map(function (it) {
@@ -997,16 +1014,8 @@ body > .view-toggle { display: none !important; }
       return a;
     });
     var lead = anims[0], over = false;
-    function frame() {
-      if (over) return;
-      var p = lead.effect && lead.effect.getComputedTiming().progress;
-      if (p != null) sc.scrollTop = st0 + (target - st0) * p;
-      if (lead.playState === "running") requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-    function done(ev) {
+    function done() {
       if (over) return; over = true;
-      var cut = ev && ev.type === "cancel"; /* a new click took over: it measures and scrolls from here */
       items.forEach(function (it, i) {
         var el = it.el;
         if (el._anim !== anims[i]) return;
@@ -1015,7 +1024,7 @@ body > .view-toggle { display: none !important; }
         el._closing = false; el.classList.remove("is-closing"); el.style.overflow = ""; el.style.boxSizing = "";
         anims[i].cancel();
       });
-      finish(!cut);
+      finish();
     }
     lead.onfinish = done; lead.oncancel = done;
     setTimeout(done, MS + 150); /* a background tab may not tick animations */
