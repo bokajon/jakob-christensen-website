@@ -88,6 +88,22 @@ In 43 of the 175 (13 % of all blocks) the open items did not come back at a late
 
 Even with the hook, stops with open items got through, 43 of them after the hook had used up its blocks. A hook cannot decide whether the job is really done, so I do not recommend a stop hook here.
 
+## Run both scripts on your own logs
+
+Save the scripts in one folder and run them there with Node.js 18 or later. Both only read your local Claude Code logs. Replace the dates with a period that has already ended so active sessions do not look like stops.
+
+[count-wakeups.mjs](https://jakobchristensen.com/case-files/the-silence-of-the-agent/count-wakeups.mjs) counts one-word messages such as “continue” or “weiter” after the agent stopped.
+
+```sh
+node count-wakeups.mjs --from 2026-12-01 --to 2026-12-07
+```
+
+[count-silent-stops.mjs](https://jakobchristensen.com/case-files/the-silence-of-the-agent/count-silent-stops.mjs) counts sessions that ended with open tasks and no further reply from you. It needs the task lists recorded by the Claude desktop app.
+
+```sh
+node count-silent-stops.mjs --from 2026-12-01 --to 2026-12-07
+```
+
 ## How the numbers were measured
 
 ### Measurements
