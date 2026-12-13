@@ -20,7 +20,7 @@ One belief did not hold up: the bigger model did not need fewer attempts to save
 
 A model that costs twice as much per token is only worth it if it finishes more of my jobs or needs less work per job. I wanted to see whether either happens.
 
-I compared four setups: Haiku, Sonnet, Sonnet with high effort, and Opus. The jobs are real changes from the history of my game project and of this website. Each has a test that decides whether the result is right, and the agent never saw it.
+I compared four setups: Haiku, Sonnet, Sonnet with high effort, and Opus. I took 20 jobs from my game project and two from this website. Each has a test that decides whether the result is right, and the agent never saw it.
 
 Ten jobs ran twice per setup: five small ones (one function or one rule) and five where the brief describes a whole module or a change across several files. Eight further jobs are bugs that took me more than one try to fix, each run five times per setup, with a brief that says what goes wrong but not where.
 
