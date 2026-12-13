@@ -339,9 +339,12 @@
     .proj-card .pgrid .card .link, .proj-card .pgrid .card .desc { display: none; }
     .proj-card .proj-ic { grid-area: ic; width: 28.75px; height: 28.75px; color: var(--projects-hue); stroke-width: 1.13; }
     .proj-card .proj-sum { grid-area: sum; font-size: 0.875rem; color: var(--muted); }
-    .proj-card .proj-arrow, .proj-card .pgrid .card .coming { grid-area: end; margin: 0; padding: 0; border: 0; background: none; transform: none; }
+    .proj-card .proj-arrow { grid-area: end; margin: 0; padding: 0; border: 0; background: none; transform: none; }
+    /* The Coming soon tags are back as before: sentence case, slightly crooked (random tilt per load, -2.2 and 1.6 degrees without script), but a square frame so it does not clash with the rounded "10 FILES" stamp (Jakob, 2026-12-13). */
+    .proj-card .pgrid .card .coming { grid-area: end; margin: 0; padding: 0.14rem 0.7rem; border: 1px solid var(--border-strong); border-radius: 0; background: none; color: var(--muted); white-space: nowrap; }
+    .proj-card .pgrid #p-little-lights-an-alpine-retreat .coming { transform: rotate(var(--tilt, -2.2deg)); }
+    .proj-card .pgrid #p-tinkerlodge .coming { transform: rotate(var(--tilt, 1.6deg)); }
     .proj-card .proj-arrow { color: var(--muted); transition: color 0.15s, transform 0.15s; }
-    .proj-card .pgrid .card .coming { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
     .proj-card .pgrid a.card:hover, .proj-card .pgrid a.card:focus-visible { background: none; border-color: var(--border); box-shadow: none; transform: none; }
     .proj-card .pgrid li:first-child a.card:hover { border-top-color: transparent; }
     .card.card-main.proj-card .pgrid a.card:hover h2, .card.card-main.proj-card .pgrid a.card:focus-visible h2 { color: var(--projects-hue); }
@@ -1362,7 +1365,7 @@
             <span class="link">jakobchristensen.com/niagara-workshop</span>
           </div>
           <p class="desc">Learn Unreal Engine's Niagara hands-on, one module at a time, right in your browser. Made for Realtime Art &amp; Visual Effects students at the Salzburg University of Applied Sciences (FH Salzburg).</p>
-          <span class="proj-sum">An online course on Niagara, the effects system of Unreal Engine</span>
+          <span class="proj-sum">Unreal Engine's Niagara modules as cards you unlock, read and try out</span>
           <span class="proj-arrow" aria-hidden="true">↗</span>
         </a>
       </li>
