@@ -70,6 +70,9 @@
     @keyframes ch-flash { 0%, 35% { background:color-mix(in srgb, var(--accent) 22%, transparent); } 100% { background:transparent; } }
     details > summary.ch-flash { animation:ch-flash 1.6s ease-out; border-radius:4px; }
     @media (prefers-reduced-motion: reduce) { details > summary.ch-flash { animation:none; background:color-mix(in srgb, var(--accent) 22%, transparent); } }
+    /* Relevant skills sits right under the byline row (and its fold), in the byline's type: muted, .875rem, label not bold (Jakob, 2026-12-13) */
+    main > p.skills { margin:-.6rem 0 1.4rem; color:var(--muted); font-size:.875rem; }
+    main > p.skills strong { font-weight:inherit; color:inherit; }
     /* the way back after a jump is .jump-back in tools/case-details.css (Jakob, 2026-12-11: a quiet arrow, no pill) *//*meta-end*/
     .crumb a, .crumb a.cases { color:var(--muted); } .crumb a:hover, .crumb a:focus-visible { color:var(--accent); }
     .casenav { margin-left:.9rem; font-family:var(--mono); font-size: .875rem; } .casenav a, .casenav span { margin-right:.55rem; } .casenav a { color:var(--muted); } .casenav a:hover, .casenav a:focus-visible { color:var(--accent); } .casenav span { color:var(--fg); } .casenav .casename { font-family:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .875rem; font-style:italic; color:var(--soft); margin-left:-.1rem; }
@@ -572,9 +575,9 @@ body > .view-toggle { display: none !important; }
     <h1>4 Rules + 1 Habit against stopping early</h1>
     <div class="meta-row"><span class="meta-by"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · <time datetime="2026-12-11">2026-12-11</time></span><span class="meta-dot" aria-hidden="true">·</span><button class="meta-more" type="button" aria-expanded="false" aria-controls="meta-body"><span>How this was measured</span></button></div>
     <div class="meta-body" id="meta-body" hidden><p><span class="term" data-term="my-setup">One person, Windows 10</span></p><p>Measured 31 October to 7 December 2026 in Claude Code, plus a stop-hook test on 11 December (10 runs, 1.37 dollars)</p><p class="meta-link"><a href="#ch-measured" data-ch>How the numbers were measured</a></p><p class="meta-link"><a href="#ch-sources" data-ch>Sources</a></p></div>
+    <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/am-i-done/">/am-i-done</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/strays/">/strays</a></p>
     <aside class="sf-box" aria-labelledby="sf-h"><p class="sf-h" id="sf-h">Short finding</p>
     <p>My agents kept ending a job with work still left, and I kept typing a one-word message to get them going again. I counted how often that happened and what the agent had said just before. These 4 rules for your agents and 1 habit for you are what I would set up first. A first controlled test of a stop hook could not show an effect, because Sonnet solved every part in all 10 runs, with the hook and without it, so I do not recommend the hook.</p></aside>
-    <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/am-i-done/">/am-i-done</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/strays/">/strays</a></p>
 
     <p class="lede">An <span class="term" data-term="agent">agent</span> that stops too early costs me more than a slow one, because I find out only when I look at the screen again. In about five weeks I had to wake an agent 135 times after it had really ended its turn: 84 times with a bare one-word "continue", 36 times with a short order like "done, continue" and 15 times with a longer message asking why it had stopped. Before I typed, the agent had sat finished for a <span class="term" data-term="median">median</span> of 4.7 minutes.</p>
     <p class="formula"><span class="label">When an agent may stop</span>An agent stops only when the job is done or the next decision is mine.<small>Everything else is a reason to keep working. The most common wrong stop is waiting for a result.</small></p>

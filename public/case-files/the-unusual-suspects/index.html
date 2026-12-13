@@ -70,6 +70,9 @@
     @keyframes ch-flash { 0%, 35% { background:color-mix(in srgb, var(--accent) 22%, transparent); } 100% { background:transparent; } }
     details > summary.ch-flash { animation:ch-flash 1.6s ease-out; border-radius:4px; }
     @media (prefers-reduced-motion: reduce) { details > summary.ch-flash { animation:none; background:color-mix(in srgb, var(--accent) 22%, transparent); } }
+    /* Relevant skills sits right under the byline row (and its fold), in the byline's type: muted, .875rem, label not bold (Jakob, 2026-12-13) */
+    main > p.skills { margin:-.6rem 0 1.4rem; color:var(--muted); font-size:.875rem; }
+    main > p.skills strong { font-weight:inherit; color:inherit; }
     /* the way back after a jump is .jump-back in tools/case-details.css (Jakob, 2026-12-11: a quiet arrow, no pill) *//*meta-end*/
     .crumb a, .crumb a.cases { color:var(--muted); } .crumb a:hover, .crumb a:focus-visible { color:var(--accent); }
     .casenav { margin-left:.9rem; font-family:var(--mono); font-size: .875rem; } .casenav a, .casenav span { margin-right:.55rem; } .casenav a { color:var(--muted); } .casenav a:hover, .casenav a:focus-visible { color:var(--accent); } .casenav span { color:var(--fg); } .casenav .casename { font-family:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .875rem; font-style:italic; color:var(--soft); margin-left:-.1rem; }
@@ -559,9 +562,9 @@ body > .view-toggle { display: none !important; }
     <h1>7 Rules to keep parallel Agent Sessions stable</h1>
     <div class="meta-row"><span class="meta-by"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · <time datetime="2026-11-29">2026-11-29</time></span><span class="meta-dot" aria-hidden="true">·</span><button class="meta-more" type="button" aria-expanded="false" aria-controls="meta-body"><span>How this was measured</span></button></div>
     <div class="meta-body" id="meta-body" hidden><p><span class="term" data-term="my-setup">One person, Windows 10</span></p><p>Measured 20 October to 29 November 2026 in Claude Code 2.1.309 and 2.1.330</p><p class="meta-link"><a href="#ch-claims" data-ch>Claims checked</a></p><p class="meta-link"><a href="#ch-measured" data-ch>How the numbers were measured</a></p><p class="meta-link"><a href="#ch-sources" data-ch>Sources</a></p></div>
+    <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/am-i-done/">/am-i-done</a></p>
     <aside class="sf-box" aria-labelledby="sf-h"><p class="sf-h" id="sf-h">Short finding</p>
     <p>My Claude app kept crashing whenever I ran many agent sessions side by side. The problem was most likely not the sessions but the programs they left running. After I stopped those leftovers on 13 November, Windows low-memory warnings fell from about 24 a day (5 to 13 November) to about 2 a day. These 7 rules clean up those leftovers.</p></aside>
-    <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/tidy-worktrees/">/tidy-worktrees</a>, <a href="/skills/am-i-done/">/am-i-done</a></p>
 
     <p class="lede">On the evening of 13 November a <span class="term" data-term="session">session</span> that cleaned up my computer found 42 <span class="term" data-term="node-exe">Node processes</span> before it started and 4 after it had stopped the leftovers.</p>
     <p class="formula"><span class="label">The likely cause</span>Crashes most likely came from what sessions left running, not from the sessions.<small>Dev servers, test workers and browsers that nobody stopped most likely filled up the computer's memory.</small></p>

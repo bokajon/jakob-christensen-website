@@ -4,13 +4,13 @@
 
 Jakob Christensen · 2026-12-11
 
+**Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/)
+
 My setup: one person on Windows 10, with changes going straight onto the main branch without a review.
 
 Measured 6 November to 9 December 2026 in the files of Claude Code, Codex and Antigravity, plus their documentation and two tests of how the agents read AGENTS.md.
 
 **Short finding.** Several coding agents on one machine are easy to mix up, and the numbers you read from their files mislead you about who did what. In my setup Claude Code, Codex (OpenAI's coding agent, not the ChatGPT chat app) and Antigravity (Google's coding agent, which runs Gemini models) work side by side. Claude Code leads, and since early December Codex and Antigravity have mostly run headless, started by Claude through launchers (small scripts through which one agent starts another). These 3 rules for your agents and 4 habits for you are what I would set up first.
-
-**Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/)
 
 The comparisons I found online asked which agent is better, and none counted what a person does with several agents over weeks, so I counted my own use.
 

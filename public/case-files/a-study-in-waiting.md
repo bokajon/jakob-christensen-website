@@ -4,13 +4,13 @@
 
 Jakob Christensen · 2026-11-29
 
+**Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/cold-case](https://jakobchristensen.com/skills/cold-case/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/)
+
 My setup: one person on Windows 10, with changes going straight onto the main branch without a review.
 
 Measured 1 October to 30 November 2026 in Claude Code.
 
 **Short finding.** My agent sessions felt slow, so I measured where the time went. The agent was working 59 % of the time and waiting for me to answer the other 41 %. These 5 rules and 3 habits shorten both.
-
-**Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/cold-case](https://jakobchristensen.com/skills/cold-case/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/)
 
 Every session is made of back-and-forths: you send a message, the agent works, and it replies.
 

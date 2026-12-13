@@ -4,13 +4,13 @@
 
 Jakob Christensen · 2026-12-11
 
+**Relevant skills:** [/strays](https://jakobchristensen.com/skills/strays/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/stamped](https://jakobchristensen.com/skills/stamped/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/lanes](https://jakobchristensen.com/skills/lanes/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/), [/attic](https://jakobchristensen.com/skills/attic/)
+
 My setup: one person on Windows 10, working alone, with no review by anyone else before work is merged.
 
 Measured on 7 December 2026, over the sessions of October and November, in Claude Code, plus a controlled test on 10 December 2026 with Sonnet 5.5.
 
 **Short finding.** Agents say "done" while work is still unmerged, unpushed or waiting, and in my repositories dozens of unmerged branches were left behind. These 6 rules and 3 habits are meant to make your agent finish everything before it says "done". In a controlled test the agent committed and merged in nearly every run with the rules and almost never without them (see Did the rules work?).
-
-**Relevant skills:** [/strays](https://jakobchristensen.com/skills/strays/), [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/stamped](https://jakobchristensen.com/skills/stamped/), [/tidy-worktrees](https://jakobchristensen.com/skills/tidy-worktrees/), [/lanes](https://jakobchristensen.com/skills/lanes/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/tidy-sessions](https://jakobchristensen.com/skills/tidy-sessions/), [/attic](https://jakobchristensen.com/skills/attic/)
 
 Archiving a chat does not mean its work has landed.
 

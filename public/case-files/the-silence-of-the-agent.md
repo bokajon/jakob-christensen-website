@@ -4,13 +4,13 @@
 
 Jakob Christensen · 2026-12-11
 
+**Relevant skills:** [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/strays](https://jakobchristensen.com/skills/strays/)
+
 My setup: one person on Windows 10, working alone, with changes going straight onto the main branch without a review.
 
 Measured 31 October to 7 December 2026 in Claude Code, plus a stop-hook test on 11 December (10 runs, 1.37 dollars).
 
 **Short finding.** My agents kept ending a job with work still left, and I kept typing a one-word message to get them going again. I counted how often that happened and what the agent had said just before. These 4 rules for your agents and 1 habit for you are what I would set up first. A first controlled test of a stop hook could not show an effect, because Sonnet solved every part in all 10 runs, with the hook and without it, so I do not recommend the hook.
-
-**Relevant skills:** [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/strays](https://jakobchristensen.com/skills/strays/)
 
 An agent that stops too early costs me more than a slow one, because I find out only when I look at the screen again. In about five weeks I had to wake an agent 135 times after it had really ended its turn: 84 times with a bare one-word "continue", 36 times with a short order like "done, continue" and 15 times with a longer message asking why it had stopped. Before I typed, the agent had sat finished for a median of 4.7 minutes.
 

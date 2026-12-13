@@ -4,13 +4,13 @@
 
 Jakob Christensen · 2026-12-13 · Online: https://jakobchristensen.com/case-files/the-chat-that-knew-too-much/
 
+**Relevant skills:** [/fresh](https://jakobchristensen.com/skills/fresh/)
+
 My setup: one person on Windows 10, working alone, with changes going straight onto the main branch without a review.
 
 Measured on 7 December 2026 in Claude Code, with two Haiku 5.5 models labeling the messages. The controlled test ran on 11 December 2026 with Sonnet 5.5.
 
 **Short finding.** My agent seemed to get more things wrong late in long sessions, so I counted how often I had to correct it at different context sizes. Above about 150k tokens I corrected it more often (18 % of my messages against 14 % below 110k), but the rise is small and later messages may also be harder. A controlled test of the same four tasks with a fresh and with a full context found no drop in quality, only a higher price per task (0.74 dollars more at 148k tokens). So the handoff rule rests mainly on cost, and its point of about 150k tokens sits where my corrections began to rise.
-
-**Relevant skills:** [/fresh](https://jakobchristensen.com/skills/fresh/)
 
 Some blogs say the quality of a long conversation with an agent drops, and I wanted to know whether my own sessions show that.
 

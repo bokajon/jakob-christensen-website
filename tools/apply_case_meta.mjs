@@ -26,6 +26,9 @@ const CSS = ` .meta-row { display:flex; justify-content:flex-start; align-items:
     @keyframes ch-flash { 0%, 35% { background:color-mix(in srgb, var(--accent) 22%, transparent); } 100% { background:transparent; } }
     details > summary.ch-flash { animation:ch-flash 1.6s ease-out; border-radius:4px; }
     @media (prefers-reduced-motion: reduce) { details > summary.ch-flash { animation:none; background:color-mix(in srgb, var(--accent) 22%, transparent); } }
+    /* Relevant skills sits right under the byline row (and its fold), in the byline's type: muted, .875rem, label not bold (Jakob, 2026-12-13) */
+    main > p.skills { margin:-.6rem 0 1.4rem; color:var(--muted); font-size:.875rem; }
+    main > p.skills strong { font-weight:inherit; color:inherit; }
     /* the way back after a jump is .jump-back in tools/case-details.css (Jakob, 2026-12-11: a quiet arrow, no pill) *//*meta-end*/`;
 const JS = `<script>/* How this was measured: one fold under the title, height glides 250 ms ease, reduced motion switches it off. Its chapter links open the chapter, scroll to it and offer the way back. */
 (function () {
@@ -107,6 +110,9 @@ for (const d of fs.readdirSync(dir, { withFileTypes: true }).filter(e => e.isDir
   for (const c of found) s = s.replace(c.re, (m, ws) => '<details id="' + c.id + '">' + ws + '<summary>' + c.title + '</summary>');
   const links = found.map(c => '<p class="meta-link"><a href="#' + c.id + '" data-ch>' + c.title + '</a></p>').join('');
   s = s.replace(/(<div class="meta-body" id="meta-body" hidden>[\s\S]*?)(?:<p class="meta-link">[\s\S]*?<\/p>)*<\/div>/, (m, head) => head + links + '</div>');
+  // Relevant skills moves to right after the byline row and its fold (Jakob, 2026-12-13). Idempotent: taken out and put back at the same place.
+  const sk = s.match(/\n[ \t]*<p class="skills">[\s\S]*?<\/p>/);
+  if (sk) { s = s.replace(sk[0], ''); s = s.replace(/<div class="meta-body" id="meta-body" hidden>[\s\S]*?<\/div>/, m => m + sk[0]); }
   const out = crlf ? s.replace(/\n/g, '\r\n') : s;
   console.log(d.name + ': ' + (found.map(c => c.title).join(', ') || 'no links'));
   if (out !== raw) { changed++; if (!check) fs.writeFileSync(f, out); }

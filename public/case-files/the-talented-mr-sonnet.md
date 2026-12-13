@@ -4,6 +4,8 @@
 
 Jakob Christensen · 2026-12-11
 
+**Relevant skills:** [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/)
+
 My setup: one person on Windows 10, working alone, with changes going straight onto the main branch without a review.
 
 Measured 5 to 11 December 2026 with Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5 in Claude Code.
@@ -11,8 +13,6 @@ Measured 5 to 11 December 2026 with Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5 in
 **Short finding.** Across 320 runs on 22 real coding jobs, Opus and Sonnet with high effort solved every run, Sonnet solved 76 of 80 and Haiku 73 of 80. Sonnet with high effort cost about half of Opus per solved run or less, 0.59 dollars against 1.14 on the first 18 jobs and 1.42 against 3.21 on the four larger jobs. Sonnet with high effort was also faster than Opus, with a median of 123 seconds per run against 149 on the first 18 jobs and 296 against 417 on the four larger jobs.
 
 One belief did not hold up: the bigger model did not need fewer attempts to save tokens, because Opus wrote a median of 11,316 output tokens per run against 8,222 for Sonnet.
-
-**Relevant skills:** [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/)
 
 A model that costs twice as much per token is only worth it if it finishes more of my jobs or needs less work per job. I wanted to see whether either happens.
 
