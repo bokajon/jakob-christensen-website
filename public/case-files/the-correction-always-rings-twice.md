@@ -10,10 +10,6 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured 31 October to 7 December 2026 with Claude Sonnet 5 in Claude Code, file sizes up to 11 December 2026, plus a controlled test of the link rule and the link check on 10 December (80 runs) and two small tests of rules 1 and 5 (10 and 31 runs).
 
-**Short finding.** I gave my agents the same corrections again and again. Writing each one into my rules file made the file grow until I had trimmed it five times in eleven days, the last time by 86 percent, and two days later the file was 19 percent bigger again.
-
-These 7 rules for your agents and 5 habits for you are what I would set up so that a correction is written down once with a check, stays one short line, and the file stays short without losing a rule.
-
 A correction I have to give a second time costs me more than the first one, because by then I believed the problem was solved. I searched five weeks of my own messages for three things I knew I had said more than once.
 
 I told the agent eight times between 10 and 27 November to hand me a link I can click whenever it points me at a result. I told it six times between 25 November and 6 December that a line of text should not break early.

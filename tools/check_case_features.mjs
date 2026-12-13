@@ -1,4 +1,4 @@
-// Every case page carries the same features: the Short finding box, an evidence chip on every rule and habit (HTML and MD), the chip legend.
+// Check Case features in HTML and Markdown. Short finding is temporarily hidden.
 // Why: Jakob, 2026-12-11: evidence chips and the short finding existed on one case only and were missing on the others.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,7 +8,7 @@ const bad = [];
 for (const e of fs.readdirSync(dir, { withFileTypes: true }).filter(e => e.isDirectory())) {
   const f = path.join(dir, e.name, 'index.html'); if (!fs.existsSync(f)) continue;
   const h = fs.readFileSync(f, 'utf8');
-  if (!/<aside class="sf-box"/.test(h)) bad.push(e.name + ': no Short finding box');
+  if (!/<aside class="sf-box"[^>]*\bhidden(?=[\s>])/.test(h)) bad.push(e.name + ': Short finding box must be hidden');
   if (/class="tldr"/.test(h)) bad.push(e.name + ': old tldr paragraph still there');
   const titles = h.match(/<h3 class="t">[\s\S]*?<\/h3>/g) || [];
   const plain = titles.filter(t => !/class="ev-pill /.test(t));
@@ -20,7 +20,7 @@ for (const e of fs.readdirSync(dir, { withFileTypes: true }).filter(e => e.isDir
   const mf = path.join(dir, e.name + '.md');
   if (fs.existsSync(mf)) {
     const m = fs.readFileSync(mf, 'utf8');
-    if (!m.includes('**Short finding.**')) bad.push(e.name + '.md: no Short finding');
+    if (/^\*\*Short finding\.\*\*/m.test(m)) bad.push(e.name + '.md: Short finding must be absent');
     // The chip needs a nonbreaking space after the last word, even on a phone.
     // The overview and the Markdown copy should use the same short title.
     for (const title of titles) {

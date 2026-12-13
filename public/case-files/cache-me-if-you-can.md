@@ -10,12 +10,6 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured 7 October to 11 December 2026 with Opus 5.5, Sonnet 5.5, Haiku 5.5 and Fable 5.2 in Claude Code (older models under 2 % of the messages), plus a controlled test on 10 December 2026 with Sonnet 5.5.
 
-**Short finding.** My usage limit ran out faster than I expected, so I measured where it went. The main driver is the conversation itself: every request sends the whole conversation to the model again, so each request costs more the longer a session runs.
-
-These 5 rules for your agent and 5 habits for you are meant to make the limit last longer. I compared the weeks before and after some of them, and a controlled test of the rules found no difference in cost or in solved tasks.
-
-In small tests of single rules the agent followed them, but only the rules on a smaller helper model and on long logs saved anything I could measure. The others may pay off in long sessions, which none of my tests reached.
-
 To see where my subscription limit went, I had a script read the 3,290 Claude Code sessions on my computer from 7 October to 11 December 2026. By usage I mean how much of the limit a conversation uses up.
 
 Simplified formula: **Usage ≈ number of requests × average conversation length**, because every request re-reads the whole conversation.

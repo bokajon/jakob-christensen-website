@@ -10,10 +10,6 @@ My setup: one person on Windows 10, working alone, with no review by anyone else
 
 Measured on 7 December 2026, over the sessions of October and November, in Claude Code, plus a controlled test on 10 December 2026 with Sonnet 5.5.
 
-**Short finding.** Agents say "done" while work is still unmerged, unpushed or waiting, and in my repositories dozens of unmerged branches were left behind. These 6 rules and 3 habits are meant to make your agent finish everything before it says "done".
-
-In a controlled test the agent committed and merged in nearly every run with the rules and almost never without them (see Did the rules work?).
-
 Archiving a chat does not mean its work has landed.
 
 I learned this from an agent that told me its work was merged and then deleted its work folder. The check was still running, and the commit it had reported did not exist. The branch was still there, so nothing was lost. Then I counted what else was lying around.

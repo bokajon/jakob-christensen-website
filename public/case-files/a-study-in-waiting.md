@@ -10,8 +10,6 @@ My setup: one person on Windows 10, with changes going straight onto the main br
 
 Measured 1 October to 30 November 2026 in Claude Code.
 
-**Short finding.** My agent sessions felt slow, so I measured where the time went. The agent was working 59 % of the time and waiting for me to answer the other 41 %. These 5 rules and 3 habits aim to reduce both.
-
 Every session is made of back-and-forths: you send a message, the agent works, and it replies.
 
 The formula: **Session time ≈ back-and-forths × (agent time + your reply time).** Commands run inside the agent time.
