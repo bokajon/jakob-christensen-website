@@ -282,8 +282,8 @@
        opacity, so a hidden element (the .fav-tip tooltip) stays hidden. Why: the mockup set plain opacity on every sibling and showed the hidden tooltip as a
        blurred white line above /kiln. Only the listed areas blur, never body-level helpers. Hover on a blurred area shows it sharp again. */
     .fx-area { transition: filter 420ms ease; }
-    body.skill-focus .fx-group > .skills > li:not(.fx-li) { filter: blur(calc(min(var(--d, 4), 4) * 0.3px)) opacity(calc(1 - min(var(--d, 4), 4) * 0.07)); }
-    body.skill-focus .fx-rest { filter: blur(1.4px) opacity(0.7); /* softer again, Jakob 2026-12-13: was 0.6px and 0.1 per step, 2.8px and 0.55 */ }
+    body.skill-focus .fx-group > .skills > li:not(.fx-li) { filter: blur(calc(min(var(--d, 4), 4) * 0.38px)) opacity(calc(1 - min(var(--d, 4), 4) * 0.08)); }
+    body.skill-focus .fx-rest { filter: blur(1.8px) opacity(0.65); /* softer again, Jakob 2026-12-13: was 0.6px and 0.1 per step, 2.8px and 0.55 */ }
     body.skill-focus .fx-group > .skills > li:not(.fx-li):hover, body.skill-focus .fx-rest:hover { filter: none; }
     @media (prefers-reduced-motion: reduce) { .fx-area { transition: none; } }
     .skill-sum { flex-basis: 100%; margin-left: 0; font-size: 0.9rem; line-height: 1.45; color: var(--muted); }
