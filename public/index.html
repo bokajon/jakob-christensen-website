@@ -316,12 +316,12 @@
     .group-divider::before, .group-divider::after { content: ""; flex: 1; height: 0; border-top: 1px solid var(--rule-line, var(--border-strong)); /* a border never rounds down to 0 device pixels at browser zoom, a 1px background can (Jakob, 2026-12-06: line missing at Reading) */ }
     .group-divider span { font-size: 0.66rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--accent); opacity: 0.85; }
     .group-divider + .kits, .group-divider + .group-cases .group-head, .group-divider + #g-handlers .group-head, .install + #g-handlers .group-head { border-top-color: transparent; }
-    /* Divider and icon colours next to the gold (Jakob, 2026-12-11, the two swapped on 2026-12-13): old rose #cc8aa0 for Skill Bundles and the Toolkits icon, dove blue for the Reading divider like the Cases, sage #8fb58c for the Projects card. */
-    :root { --bundles-hue: #cc8aa0; --projects-hue: #8fb58c; --gold: var(--accent); }
-    /* Inside the Toolkits everything that reacts is old rose, only the role words ("1 Cleaner") stay gold because they point at the gold-framed role group heads. */
+    /* Divider and icon colours next to the gold (Jakob, 2026-12-11, the two swapped on 2026-12-13): muted copper orange #d38a60 for Skill Bundles and the Toolkits icon, dove blue for the Reading divider like the Cases, sage #8fb58c for the Projects card. */
+    :root { --bundles-hue: #d38a60; --projects-hue: #8fb58c; --gold: var(--accent); }
+    /* Inside the Toolkits everything that reacts is copper orange, only the role words ("1 Cleaner") stay gold because they point at the gold-framed role group heads. */
     :root .kits .role-hl { color: var(--gold); }
     .kits .group-icon { color: var(--bundles-hue); }
-    /* Everything that reacts to hover in a project card (frame, address pill, arrow, focus ring) uses the Projects colour (sage), like the Toolkits use old rose. */
+    /* Everything that reacts to hover in a project card (frame, address pill, arrow, focus ring) uses the Projects colour (sage), like the Toolkits use copper orange. */
     .projects.pgrid { --accent: var(--projects-hue); --accent-soft: color-mix(in srgb, var(--projects-hue) 50%, transparent); --accent-tint: color-mix(in srgb, var(--projects-hue) 10%, transparent); }
     .kits { --accent: var(--bundles-hue); --accent-soft: color-mix(in srgb, var(--bundles-hue) 50%, transparent); --accent-tint: color-mix(in srgb, var(--bundles-hue) 10%, transparent); }
     .group-cases { --accent: var(--cases-hue); --accent-soft: color-mix(in srgb, var(--cases-hue) 50%, transparent); --accent-tint: color-mix(in srgb, var(--cases-hue) 10%, transparent); }
