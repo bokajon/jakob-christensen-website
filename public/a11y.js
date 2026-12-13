@@ -59,10 +59,6 @@
     "html.easy body,html.easy body *:not(code):not(pre):not(kbd):not(svg *){font-family:'Atkinson Hyperlegible','Figtree',system-ui,sans-serif!important}",
     "html.easy body{letter-spacing:.05em!important;word-spacing:.16em!important;line-height:1.8!important;font-variant-ligatures:none!important}",
     "html.easy p,html.easy li,html.easy dd{line-height:1.8!important}",
-    /* no depth of field (Jakob, 2026-12-13): the homepage greys the other skill rows out as before the blur, no blur */
-    "html.nb body.skill-focus .fx-group > .skills > li:not(.fx-li){filter:opacity(calc(1 - min(var(--d, 4), 4) * 0.12))}",
-    "html.nb body.skill-focus .fx-rest{filter:opacity(0.45)}",
-    "html.nb body.skill-focus .fx-group > .skills > li:not(.fx-li):hover,html.nb body.skill-focus .fx-rest:hover{filter:none}",
     /* reduce motion */
     "html.rm{scroll-behavior:auto!important}",
     "html.rm *,html.rm *::before,html.rm *::after{animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}",
@@ -131,7 +127,7 @@
       '<label class="a11y-sw"><input type="checkbox" data-opt="ul"><span>Underline all links</span></label>' +
       '<label class="a11y-sw"><input type="checkbox" data-opt="easy"><span>Easier reading <small>(clearer letters, more spacing)</small></span></label>' +
       '<label class="a11y-sw"><input type="checkbox" data-opt="rm"><span>Reduce motion</span></label>' +
-      '<label class="a11y-sw"><input type="checkbox" data-opt="nb"><span>No blur on the start page <small>(other skills are only greyed out)</small></span></label>' +
+      '<label class="a11y-sw"><input type="checkbox" data-opt="nb"><span>No blur on the start page</span></label>' +
       '<button type="button" class="a11y-reset">Reset</button>';
     document.body.appendChild(p);
     var opener = null;
