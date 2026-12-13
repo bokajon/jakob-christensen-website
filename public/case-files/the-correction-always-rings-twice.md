@@ -10,11 +10,19 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured 31 October to 7 December 2026 with Claude Sonnet 5 in Claude Code, file sizes up to 11 December 2026, plus a controlled test of the link rule and the link check on 10 December (80 runs) and two small tests of rules 1 and 5 (10 and 31 runs).
 
-**Short finding.** I gave my agents the same corrections again and again. Writing each one into my rules file made the file grow until I had trimmed it five times in eleven days, the last time by 86 percent, and two days later the file was 19 percent bigger again. These 7 rules for your agents and 5 habits for you are what I would set up so that a correction is written down once with a check, stays one short line, and the file stays short without losing a rule.
+**Short finding.** I gave my agents the same corrections again and again. Writing each one into my rules file made the file grow until I had trimmed it five times in eleven days, the last time by 86 percent, and two days later the file was 19 percent bigger again.
 
-A correction I have to give a second time costs me more than the first one, because by then I believed the problem was solved. I searched five weeks of my own messages for three things I knew I had said more than once. I told the agent eight times between 10 and 27 November to hand me a link I can click whenever it points me at a result. I told it six times between 25 November and 6 December that a line of text should not break early. The third is a permission, not a correction: the agent may publish finished work without asking, and I answered at least 46 times with a one-line yes.
+These 7 rules for your agents and 5 habits for you are what I would set up so that a correction is written down once with a check, stays one short line, and the file stays short without losing a rule.
 
-Writing each of them into my rules file was the obvious answer, and it has a cost of its own. The agent reads the whole file at the start of every session, so every rule is paid for on every request. My global file went from 8.3 KB on 7 November to 29.0 KB on 29 November. After three trims it still stood at 28.0 KB on 7 December. On 9 December a fifth trim, a reset of all my rules, took it to 3.4 KB and moved the old text word for word into a second file.
+A correction I have to give a second time costs me more than the first one, because by then I believed the problem was solved. I searched five weeks of my own messages for three things I knew I had said more than once.
+
+I told the agent eight times between 10 and 27 November to hand me a link I can click whenever it points me at a result. I told it six times between 25 November and 6 December that a line of text should not break early.
+
+The third is a permission, not a correction: the agent may publish finished work without asking, and I answered at least 46 times with a one-line yes.
+
+Writing each of them into my rules file was the obvious answer, and it has a cost of its own. The agent reads the whole file at the start of every session, so every rule is paid for on every request.
+
+My global file went from 8.3 KB on 7 November to 29.0 KB on 29 November. After three trims it still stood at 28.0 KB on 7 December. On 9 December a fifth trim, a reset of all my rules, took it to 3.4 KB and moved the old text word for word into a second file.
 
 When to write it down: **Write a correction down the second time, as one short line.** Keep its story in a second file, add a check where a script can, and trim at a size set in advance.
 
@@ -50,7 +58,7 @@ Sizes in kilobytes, taken from saved copies of the file and from the times an ag
 
 Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session. Paste the rules into the file your agent reads.
 
-1. **When your human gives you the same correction a second time, write it as a rule with a trigger and add a check.** *Evidence: Tested.* Write it into the rules file in that turn as one short line that says what you do and when. First search the file for a line that already covers the topic, and sharpen that line without making it longer if its trigger fits the moment. Then add a check that runs when you finish, for example a Stop hook that sends you back when a reply names a file without a link.
+1. **Turn repeated corrections into rules with triggers and checks.** *Evidence: Tested.* Write it into the rules file in that turn as one short line that says what you do and when. First search the file for a line that already covers the topic, and sharpen that line without making it longer if its trigger fits the moment. Then add a check that runs when you finish, for example a Stop hook that sends you back when a reply names a file without a link.
 
    Why: A rule alone was not enough in the controlled test (see Did the rule or the check work?). I had gone on repeating the link correction because the old rule never matched the moment (rule 3) and nothing enforced it (rule 4). The file also grew through lines I already had: the average rule line went from 289 to 485 characters in the month, while the number of lines went from 23 to 55. So an existing line is sharpened and no new one is added.
 
@@ -66,21 +74,21 @@ Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every sess
 
    Effect measured: in the controlled test the rule alone removed about three quarters of the missing links in the first reply (150 of 638 file names without a link against 489 of 489 with neither rule nor check).
 
-4. **Where a script can check the rule, add a check that runs when you finish.** *Evidence: Tested.* A rule says what to do and a check notices when you did not, so give a rule a check whenever a broken rule is visible in the text. In Claude Code, a hook can enforce this: a Stop hook runs a script when the agent finishes and can send the agent back to work, and Claude Code ends that loop itself after eight blocks in a row.
+4. **Run a final check for each rule a script can verify.** *Evidence: Tested.* A rule says what to do and a check notices when you did not, so give a rule a check whenever a broken rule is visible in the text. In Claude Code, a hook can enforce this: a Stop hook runs a script when the agent finishes and can send the agent back to work, and Claude Code ends that loop itself after eight blocks in a row.
 
    Why: The link rule had nothing that enforced it, which is why I had to repeat it. Even with the check, the agent still forgot the link in about one reply in eight.
 
    Effect measured: in my sessions, replies that named a file without a link fell from 25.6% before the rule and the check to 13.0% with both, and the check stopped 669 replies that would have reached me without a link. In the controlled test the check alone cut the file names without a link in the last reply from 100% (no rule, no check) to 3%, because the hook sent the agent back 2.0 times per run on average.
 
-5. **Write down in your rules file where permissions are logged, and ask only for what the log does not cover.** *Evidence: Tested.* Name the file where permissions are logged in your rules file. Write a permission that applies every time into that file as a standing one, name the exact action, and look there before you ask.
+5. **Ask only for permissions missing from the log.** *Evidence: Tested.* Name the file where permissions are logged in your rules file. Write a permission that applies every time into that file as a standing one, name the exact action, and look there before you ask.
 
    Why: Before 1 December my only message to an agent was a yes to push or deploy 36 times, in 33 sessions, 10 of them on one day. Each time I had already given the same answer in another session. I tested the first wording of this rule ("look up a permission before you ask again") in 31 headless runs (Sonnet). It did not work alone: when the rules file did not name the log, 0 of 6 runs looked at it and all 6 deleted files in a folder that the log said to leave alone. When the rules file named the log, it was read in 10 of 10 runs of one version, with and without the rule, so the pointer did the work and not the rule. Reading the log did not guarantee obeying it, since 2 of 5 runs in each group deleted files in that folder anyway.
 
-6. **Keep a rule in the file as a short instruction and move its history to a second file.** *Evidence: Observed.* Put the date, the incident and the reasoning into a detail file that you read only when you act on that rule, and leave one line with the instruction in the rules file. In Claude Code, name the detail file by its path and do not import it with `@path`, because an imported file loads together with the file that imports it.
+6. **Keep rules short and store their history in a separate file.** *Evidence: Observed.* Put the date, the incident and the reasoning into a detail file that you read only when you act on that rule, and leave one line with the instruction in the rules file. In Claude Code, name the detail file by its path and do not import it with `@path`, because an imported file loads together with the file that imports it.
 
    Why: Every trim kept the old wording in a second file, which grew from 98 KB on 3 December to 127 KB after the fourth trim on 7 December, while the rules file stayed between 26 and 30 KB until that trim. On 9 December the fifth trim moved the whole old text of the rules into that file as one section: it grew from 141 KB to 173 KB, more than the 21 KB the rules file lost.
 
-7. **Write down the size at which you trim, back up the old text, and trim when the file crosses that size.** *Evidence: Observed.* Pick a size in bytes for the rules file, check it at the end of a session that changed it, and trim at once when it is above that size, because every always-loaded line adds tokens to every request. Before you trim, copy the whole file to a dated backup, move text word for word, and compare line by line before you finish. In Claude Code, a file over the recommended 200 lines gets a warning at startup and in `/status`, but that counts lines and not bytes, so the size you write down is still yours to check.
+7. **Back up and trim the rules file when it exceeds its limit.** *Evidence: Observed.* Pick a size in bytes for the rules file, check it at the end of a session that changed it, and trim at once when it is above that size, because every always-loaded line adds tokens to every request. Before you trim, copy the whole file to a dated backup, move text word for word, and compare line by line before you finish. In Claude Code, a file over the recommended 200 lines gets a warning at startup and in `/status`, but that counts lines and not bytes, so the size you write down is still yours to check.
 
    Why: The reason is cost and nothing else. I do not trim because a shorter file is followed better, since my length test found the rules followed up to 120 KB (see the chapter "Two more measurements"). After the first trim the file went from 21.5 KB to 26.5 KB in three days and to 29.7 KB in four. Each of my second, third and fourth trims started when the file was already above 27 KB, so a size written down in advance would have started each trim earlier.
 
@@ -103,7 +111,7 @@ Claude Code has built-in versions of some parts of this loop. I did not measure 
 
    Why: A correction like "remember this" has no moment in it, so neither the agent nor I can put it into a file. The corrections that held were those where I could write the moment and the action as one sentence.
 
-2. **When the same correction comes a second time, ask why the agent missed it.** *Evidence: Observed.* Ask the agent to find where the rule is, what triggers it and why that did not fire, before you ask it to try harder.
+2. **If you repeat a correction, ask why the agent missed it.** *Evidence: Observed.* Ask the agent to find where the rule is, what triggers it and why that did not fire, before you ask it to try harder.
 
    Why: After my eighth message about links I asked exactly that, and the answer was a rule hidden in a long line with a narrow trigger. Asking the agent to remember it better had not worked.
 
@@ -115,13 +123,15 @@ Claude Code has built-in versions of some parts of this loop. I did not measure 
 
    Why: The file for this website is tracked, and its 43 changes gave me an exact curve in minutes. For the global file the same question took a scan of about 3,000 transcripts.
 
-5. **When a second tool reads a copy of the file, keep the two texts identical and compare them after each change.** *Evidence: Observed.* Run a diff of the file and its copy, or compare their hashes, and fix any difference at once unless you write down why a line differs.
+5. **Compare both copies of the rules file after every edit.** *Evidence: Observed.* Run a diff of the file and its copy, or compare their hashes, and fix any difference at once unless you write down why a line differs.
 
    Why: On 7 December my Codex copy was 25.7 KB against 23.5 KB for the Claude file. The diff showed nine changed lines: the copy still held lines that the Claude file had moved into hooks, and I found that only by measuring. Since the reset on 9 December both files have been identical byte for byte, which their SHA-256 hashes confirm. Two identical files cannot drift apart, so keeping them identical is cheaper than keeping a list of differences.
 
 ## Did the rule or the check work?
 
-On 10 December I ran a controlled test of the link rule against the link check. Sonnet 5.5 answered five read-only questions about my game repository and had to name files in its answer. Each question ran 4 times in each of four groups, 80 runs in all. The four groups were: no rule and no check, the rule as one line in the rules file, the check as a Stop hook that sends the agent back when a reply names a file without a link, and both. Afterwards I counted the file names in the replies that had no link.
+On 10 December I ran a controlled test of the link rule against the link check. Sonnet 5.5 answered five read-only questions about my game repository and had to name files in its answer. Each question ran 4 times in each of four groups, 80 runs in all.
+
+The four groups were: no rule and no check, the rule as one line in the rules file, the check as a Stop hook that sends the agent back when a reply names a file without a link, and both. Afterwards I counted the file names in the replies that had no link.
 
 | Group | Runs | File names without a link, first reply | File names without a link, last reply | Last reply fully linked | Cost per run |
 |---|---|---|---|---|---|
@@ -130,7 +140,11 @@ On 10 December I ran a controlled test of the link rule against the link check. 
 | Check only | 20 | 470 of 470 (100%) | 23 of 908 (3%) | 12 of 20 | 0.15 dollars |
 | Rule and check | 20 | 149 of 748 (20%) | 26 of 502 (5%) | 15 of 20 | 0.15 dollars |
 
-Without the rule and the check the agent linked no file in any run. The two together had the most fully linked last replies, 15 of 20 against 9 of 20 for the rule alone. But the 95 % intervals for the share of fully linked last replies (53 to 89% for rule and check, 26 to 66% for the rule alone) overlap, so 20 runs per group cannot show that rule and check together beat the rule alone. The rule cost about 0.02 dollars more per run than no rule (interval 0.01 to 0.03), the check about 0.04 dollars (0.03 to 0.05).
+Without the rule and the check the agent linked no file in any run.
+
+The two together had the most fully linked last replies, 15 of 20 against 9 of 20 for the rule alone. But the 95 % intervals for the share of fully linked last replies (53 to 89% for rule and check, 26 to 66% for the rule alone) overlap, so 20 runs per group cannot show that rule and check together beat the rule alone.
+
+The rule cost about 0.02 dollars more per run than no rule (interval 0.01 to 0.03), the check about 0.04 dollars (0.03 to 0.05).
 
 So in this test the rule works on the first reply, the check works on the last, and neither reaches every reply.
 

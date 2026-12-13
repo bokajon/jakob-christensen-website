@@ -10,7 +10,11 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured 7 October to 11 December 2026 with Opus 5.5, Sonnet 5.5, Haiku 5.5 and Fable 5.2 in Claude Code (older models under 2 % of the messages), plus a controlled test on 10 December 2026 with Sonnet 5.5.
 
-**Short finding.** My usage limit ran out faster than I expected, so I measured where it went. The main driver is the conversation itself: every request sends the whole conversation to the model again, so each request costs more the longer a session runs. These 5 rules for your agent and 5 habits for you are meant to make the limit last longer. I compared the weeks before and after some of them, and a controlled test of the rules found no difference in cost or in solved tasks. In small tests of single rules the agent followed them, but only the rules on a smaller helper model and on long logs saved anything I could measure. The others may pay off in long sessions, which none of my tests reached.
+**Short finding.** My usage limit ran out faster than I expected, so I measured where it went. The main driver is the conversation itself: every request sends the whole conversation to the model again, so each request costs more the longer a session runs.
+
+These 5 rules for your agent and 5 habits for you are meant to make the limit last longer. I compared the weeks before and after some of them, and a controlled test of the rules found no difference in cost or in solved tasks.
+
+In small tests of single rules the agent followed them, but only the rules on a smaller helper model and on long logs saved anything I could measure. The others may pay off in long sessions, which none of my tests reached.
 
 To see where my subscription limit went, I had a script read the 3,290 Claude Code sessions on my computer from 7 October to 11 December 2026. By usage I mean how much of the limit a conversation uses up.
 
@@ -45,7 +49,7 @@ Each rule is one sentence in the file, and where a Claude Code setting can do th
 
    The [/measure-ui](https://jakobchristensen.com/skills/measure-ui/) skill takes these measurements for you.
 
-2. **Give a helper agent the smaller model when a test decides whether it worked.** *Evidence: Tested.* When you hand a job to a helper agent and the job has a clear brief and a test or check that says whether it worked, start the helper on the smaller model. In Claude Code, the `model` field in a subagent's definition sets its model, and the `effort` field its effort level.
+2. **Use a smaller helper model when a test verifies the result.** *Evidence: Tested.* When you hand a job to a helper agent and the job has a clear brief and a test or check that says whether it worked, start the helper on the smaller model. In Claude Code, the `model` field in a subagent's definition sets its model, and the `effort` field its effort level.
 
    Why: In [Case #006](https://jakobchristensen.com/case-files/the-talented-mr-sonnet/), 320 runs on 22 real coding jobs showed that Sonnet at high effort cost about half of Opus per finished job or less (0.59 dollars against 1.14 on the first 18 jobs and 1.42 against 3.21 on the four larger jobs), and it solved every run, like Opus. Each helper runs on its own model, so a big one costs more on every request it makes. All helpers together made up 11.9 % of my usage.
 
@@ -121,9 +125,13 @@ Keeping always-loaded rule files short, and how to do it without losing a rule, 
 
 ## Did the rules work?
 
-This page shows where my usage went, not whether a rule fixes it. So I compared the weeks before and after two changes. On 26 November I switched on a rule that tells the agent to hand off to a fresh session at about 120k tokens of context (Case #005) and two hooks, one behind helper-model rule 2 and one against waiting in a loop for background commands (Case #002). On 29 November I trimmed my own rules file (Case #010). I did not compare weeks for the habits.
+This page shows where my usage went, not whether a rule fixes it. So I compared the weeks before and after two changes.
 
-Only the rule on waiting in the background (Case #002) moved in the intended direction beyond chance in both windows (a shorter and a longer span of weeks around 26 November), and only with my throwaway test folders left out. Usage per session and per request showed no difference in seven of the eight comparisons. In the eighth, usage per request rose by about a tenth between the weeks before and after 26 November in the longer window, and the interval of that difference only just excludes zero.
+On 26 November I switched on a rule that tells the agent to hand off to a fresh session at about 120k tokens of context (Case #005) and two hooks, one behind helper-model rule 2 and one against waiting in a loop for background commands (Case #002). On 29 November I trimmed my own rules file (Case #010). I did not compare weeks for the habits.
+
+Only the rule on waiting in the background (Case #002) moved in the intended direction beyond chance in both windows (a shorter and a longer span of weeks around 26 November), and only with my throwaway test folders left out.
+
+Usage per session and per request showed no difference in seven of the eight comparisons. In the eighth, usage per request rose by about a tenth between the weeks before and after 26 November in the longer window, and the interval of that difference only just excludes zero.
 
 | Rule or habit | What I counted | Before | After | What it shows |
 | --- | --- | --- | --- | --- |
@@ -132,7 +140,11 @@ Only the rule on waiting in the background (Case #002) moved in the intended dir
 | Background commands (Case #002) | Share of requests that only waited with a sleep in the foreground | 1.6 % | 1.0 % | It fell, and the interval of the difference excludes zero, in both windows (1.7 % before and 1.0 % after in the longer one). |
 | Short rules file (Case #010) | Median context of a session's first request | 89k | 95k | It rose. Over a longer window it did not change (86k before and 86k after), so the two windows disagree. |
 
-The rules and hooks all arrived within a few days, and the weeks differ in more than the rules, for example in the number of sessions and the share of Sonnet. A before-and-after count can neither separate those changes from the rules nor rule out chance, so on 10 December I ran a controlled test. Sonnet 5.5 did four tasks from my game repository, each 6 times without a rules file and 6 times with one that held the rules of this page and of [Case #003](https://jakobchristensen.com/case-files/unmerged-mysteries/). Hidden tests the agent never saw decided whether a task was solved. 47 of the 48 runs were valid.
+The rules and hooks all arrived within a few days, and the weeks differ in more than the rules, for example in the number of sessions and the share of Sonnet. A before-and-after count can neither separate those changes from the rules nor rule out chance, so on 10 December I ran a controlled test.
+
+Sonnet 5.5 did four tasks from my game repository, each 6 times without a rules file and 6 times with one that held the rules of this page and of [Case #003](https://jakobchristensen.com/case-files/unmerged-mysteries/). Hidden tests the agent never saw decided whether a task was solved.
+
+47 of the 48 runs were valid.
 
 | Rule | What I counted | Without rules | With rules | What it shows |
 |---|---|---|---|---|

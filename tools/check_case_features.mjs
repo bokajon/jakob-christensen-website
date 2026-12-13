@@ -21,6 +21,15 @@ for (const e of fs.readdirSync(dir, { withFileTypes: true }).filter(e => e.isDir
   if (fs.existsSync(mf)) {
     const m = fs.readFileSync(mf, 'utf8');
     if (!m.includes('**Short finding.**')) bad.push(e.name + '.md: no Short finding');
+    // The chip needs a nonbreaking space after the last word, even on a phone.
+    // The overview and the Markdown copy should use the same short title.
+    for (const title of titles) {
+      const match = title.match(/<span class="t-text">([^<]+)<\/span>&nbsp;<span class="ev-pill /);
+      if (!match) { bad.push(e.name + ': evidence chip not attached to its title'); continue; }
+      const text = match[1];
+      if (!h.includes('>' + text + '</a>')) bad.push(e.name + ': missing overview title: ' + text);
+      if (!m.includes('**' + text + '.**')) bad.push(e.name + '.md: missing title: ' + text);
+    }
     const n = (m.match(/\*Evidence: /g) || []).length;
     if (n !== titles.length) bad.push(e.name + '.md: ' + n + ' evidence lines for ' + titles.length + ' rules');
   }

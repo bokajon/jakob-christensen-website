@@ -10,9 +10,15 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured 31 October to 7 December 2026 in Claude Code, plus a stop-hook test on 11 December (10 runs, 1.37 dollars).
 
-**Short finding.** My agents kept ending a job with work still left, and I kept typing a one-word message to get them going again. I counted how often that happened and what the agent had said just before. These 4 rules for your agents and 1 habit for you are what I would set up first. A first controlled test of a stop hook could not show an effect, because Sonnet solved every part in all 10 runs, with the hook and without it, so I do not recommend the hook.
+**Short finding.** My agents kept ending a job with work still left, and I kept typing a one-word message to get them going again. I counted how often that happened and what the agent had said just before.
 
-An agent that stops too early costs me more than a slow one, because I find out only when I look at the screen again. In about five weeks I had to wake an agent 135 times after it had really ended its turn: 84 times with a bare one-word "continue", 36 times with a short order like "done, continue" and 15 times with a longer message asking why it had stopped. Before I typed, the agent had sat finished for a median of 4.7 minutes.
+These 4 rules for your agents and 1 habit for you are what I would set up first.
+
+A first controlled test of a stop hook could not show an effect, because Sonnet solved every part in all 10 runs, with the hook and without it, so I do not recommend the hook.
+
+An agent that stops too early costs me more than a slow one, because I find out only when I look at the screen again. In about five weeks I had to wake an agent 135 times after it had really ended its turn: 84 times with a bare one-word "continue", 36 times with a short order like "done, continue" and 15 times with a longer message asking why it had stopped.
+
+Before I typed, the agent had sat finished for a median of 4.7 minutes.
 
 When an agent may stop: **An agent stops only when the job is done or the next decision is mine.** Everything else is a reason to keep working. The most common wrong stop is waiting for a result.
 
@@ -34,11 +40,11 @@ Counted by hand from what the agent had written just before my message. The rule
 
 Claude Code reads CLAUDE.md and Codex reads AGENTS.md at the start of every session. Paste the rules into the file your agent reads.
 
-1. **Wait only for what will wake you, and check everything else yourself.** *Evidence: Observed.* You may end your turn to wait for something that reports back and wakes you, such as a background command, a timer or a helper agent. If nothing will report back, for example a run in another window or a file that nobody announces, check it yourself with one check per tool call and never in a sleep loop. Or start the command with `run_in_background` or follow it with the Monitor tool, so that it reports back. Report only after you have read the result.
+1. **Check on jobs that won't notify you when they finish.** *Evidence: Observed.* You may end your turn to wait for something that reports back and wakes you, such as a background command, a timer or a helper agent. If nothing will report back, for example a run in another window or a file that nobody announces, check it yourself with one check per tool call and never in a sleep loop. Or start the command with `run_in_background` or follow it with the Monitor tool, so that it reports back. Report only after you have read the result.
 
    Why: Of the 104 unplanned stops, 43 happened while the agent waited for a result, mostly a merge of finished work into the main branch. Nothing woke the agent, so the job sat idle for a median of 10 minutes before I noticed, and in 8 of the 43 cases for over 30 minutes.
 
-2. **At the start of a job with several parts, write the parts into a checklist file and tick them off.** *Evidence: Observed.* Finish only when every part is ticked, and read the list once more before you say you are done.
+2. **List each part of the job in a checklist file and tick it off.** *Evidence: Observed.* Finish only when every part is ticked, and read the list once more before you say you are done.
 
    Why: Of the 301 stops with open items that my stop hook, which runs each time the agent ends its turn, logged in one week, 203 were stops despite a checklist with unticked items, and in 53 the agent's own plan had unfinished steps. So a checklist alone did not prevent stops. That a list in a file survives a long conversation better than a plain intention is an assumption, and it helps only while the list belongs to the job at hand.
 
@@ -62,7 +68,11 @@ These four rules cost about 163 tokens on every request (652 characters as downl
 
 ## Does the stop hook help in a controlled test?
 
-On 11 December I tried to test the stop hook the way I tested the rules of Case #003 on finishing sessions cleanly. Sonnet 5.5 got small invented repositories, each with a to-do file and a list of changes to make, once without a hook and once with a stop hook. My hook blocked the end of a turn while the to-do file had an unticked line or the last message named open work, and it gave up after 3 blocks. Tests that the agent could not see counted how many of the parts each run had solved. I made the tasks harder twice, so there are three versions, with 4, 6 and 14 parts. In total that came to 10 runs.
+On 11 December I tried to test the stop hook the way I tested the rules of Case #003 on finishing sessions cleanly. Sonnet 5.5 got small invented repositories, each with a to-do file and a list of changes to make, once without a hook and once with a stop hook.
+
+My hook blocked the end of a turn while the to-do file had an unticked line or the last message named open work, and it gave up after 3 blocks. Tests that the agent could not see counted how many of the parts each run had solved.
+
+I made the tasks harder twice, so there are three versions, with 4, 6 and 14 parts. In total that came to 10 runs.
 
 | Version of the tasks | Without hook | With hook |
 | --- | --- | --- |
@@ -72,7 +82,11 @@ On 11 December I tried to test the stop hook the way I tested the rules of Case 
 
 Every run solved every part, with the hook and without it, so this test cannot show an effect. The hook blocked once, in a run that had already solved all 6 parts: its closing report held a phrase that my hook reads as open work, so the agent had to go on for 3 more rounds.
 
-The hook log points the same way. From 1 to 7 December my hook blocked a stop 331 times. The agent kept working after 175 of them (53 %) and stopped again at once after 156. In 43 of the 175 (13 % of all blocks) the open items did not come back at a later block, and I counted these blocks as closed. Even with the hook, stops with open items got through, 43 of them after the hook had used up its blocks. A hook cannot decide whether the job is really done, so I do not recommend a stop hook here.
+The hook log points the same way. From 1 to 7 December my hook blocked a stop 331 times. The agent kept working after 175 of them (53 %) and stopped again at once after 156.
+
+In 43 of the 175 (13 % of all blocks) the open items did not come back at a later block, and I counted these blocks as closed.
+
+Even with the hook, stops with open items got through, 43 of them after the hook had used up its blocks. A hook cannot decide whether the job is really done, so I do not recommend a stop hook here.
 
 ## How the numbers were measured
 

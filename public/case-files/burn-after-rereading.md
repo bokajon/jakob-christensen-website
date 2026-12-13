@@ -8,9 +8,13 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured 11 December 2026 with Claude Sonnet 5.5 in Claude Code, plus the logs of my own sessions up to 7 December.
 
-**Short finding.** I never asked what my rules and hooks cost, so I ran the same five bug fixes from my game project at four start sizes, from no extra text to about 43,000 extra tokens. Nearly every run was solved at every size, but the cost per task rose almost in a straight line with the extra text. My hooks added text of their own, most of it at session start.
+**Short finding.** I never asked what my rules and hooks cost, so I ran the same five bug fixes from my game project at four start sizes, from no extra text to about 43,000 extra tokens. Nearly every run was solved at every size, but the cost per task rose almost in a straight line with the extra text.
 
-Up to 7 December I kept a global rules file of about 5,400 tokens and a set of hooks. Since a reset on 9 December the file has been about 1,020 tokens (4,076 bytes divided by four). Every line you always load is sent again with every request, so it costs something each time the agent works. A hook that prints text adds to that cost without appearing in any rules file.
+My hooks added text of their own, most of it at session start.
+
+Up to 7 December I kept a global rules file of about 5,400 tokens and a set of hooks. Since a reset on 9 December the file has been about 1,020 tokens (4,076 bytes divided by four).
+
+Every line you always load is sent again with every request, so it costs something each time the agent works. A hook that prints text adds to that cost without appearing in any rules file.
 
 This case measures what extra text costs, not whether your rules work: [Case #010](https://jakobchristensen.com/case-files/the-correction-always-rings-twice/) and [Case #001](https://jakobchristensen.com/case-files/cache-me-if-you-can/) cover that.
 
@@ -18,7 +22,11 @@ What a line costs: **Every line you always load is paid for on every request.** 
 
 ## What extra start text costs
 
-I ran five bug fixes from my game project on Claude Sonnet 5.5 in Claude Code, each with hidden tests taken from the original fix. Each task ran four times at each of four start sizes, so 5 tasks x 4 start sizes x 4 repeats make 80 runs, 20 per start size, in shuffled order. One start had no extra text. The other three added project documentation unrelated to the task to the project's CLAUDE.md. I name the stages after the extra tokens at the first request, rounded: none, +11k, +23k and +43k. Everything else was the same: the five tasks, the brief and the settings.
+I ran five bug fixes from my game project on Claude Sonnet 5.5 in Claude Code, each with hidden tests taken from the original fix. Each task ran four times at each of four start sizes, so 5 tasks x 4 start sizes x 4 repeats make 80 runs, 20 per start size, in shuffled order.
+
+One start had no extra text. The other three added project documentation unrelated to the task to the project's CLAUDE.md. I name the stages after the extra tokens at the first request, rounded: none, +11k, +23k and +43k.
+
+Everything else was the same: the five tasks, the brief and the settings.
 
 79 of 80 runs were solved, and the one failure (task 1 at +11k) shows no pattern with start size. The cost per task rose with every stage, while the median time of a run hardly moved.
 
@@ -34,7 +42,9 @@ I ran five bug fixes from my game project on Claude Sonnet 5.5 in Claude Code, e
 
 At +43k all five tasks cost more than with no extra text, by 0.175 to 0.430 dollars each, so the average rise does not come from a single task.
 
-The extra cost per task grows almost in a straight line with the extra tokens, slightly flatter at the small end. A straight-line fit through all four sizes gives 0.55 cents per thousand tokens (interval 0.42 to 0.79). The price list predicts a little less. One extra token is written once and read again by each of the other requests, so at 6.7 to 8.7 requests per run the price list gives about 0.46 to 0.48 cents per thousand tokens.
+The extra cost per task grows almost in a straight line with the extra tokens, slightly flatter at the small end. A straight-line fit through all four sizes gives 0.55 cents per thousand tokens (interval 0.42 to 0.79).
+
+The price list predicts a little less. One extra token is written once and read again by each of the other requests, so at 6.7 to 8.7 requests per run the price list gives about 0.46 to 0.48 cents per thousand tokens.
 
 The price list explains about 85 percent of the measured price. The rest comes from the runs themselves: with more start text the agent made more requests and wrote more output (see Measurements).
 
@@ -42,7 +52,9 @@ As a worked example, the cost per task is the tokens of rules text / 1,000 x 0.5
 
 ## What my hooks add
 
-Hooks run at fixed moments such as session start or before the agent stops. A hook that prints nothing adds nothing to the conversation. One that prints text adds it to the context just as a line of rules does, and so does the message of a hook that blocks the agent. I counted what mine wrote into my own session files.
+Hooks run at fixed moments such as session start or before the agent stops. A hook that prints nothing adds nothing to the conversation. One that prints text adds it to the context just as a line of rules does, and so does the message of a hook that blocks the agent.
+
+I counted what mine wrote into my own session files.
 
 The count covers the 3,683 main sessions that started up to 7 December (subagents not counted), 1,908 of them with hook text.
 
@@ -57,7 +69,9 @@ The count covers the 3,683 main sessions that started up to 7 December (subagent
 
 SessionStart hooks wrote more than all other hook events together, about 1.35 million tokens (characters divided by four).
 
-A SessionStart hook runs not only when a session starts but also when it is resumed, cleared with /clear or compacted. In my logs it ran about 2.1 times in each session that has one (2,236 runs with hook text in 1,047 sessions). One run adds about 2,400 characters, or about 600 tokens, so per session the hook adds about 5,140 characters, or about 1,285 tokens. If all of that were carried on every request like rules text, it would cost about 0.7 cents per task at the price measured above.
+A SessionStart hook runs not only when a session starts but also when it is resumed, cleared with /clear or compacted. In my logs it ran about 2.1 times in each session that has one (2,236 runs with hook text in 1,047 sessions).
+
+One run adds about 2,400 characters, or about 600 tokens, so per session the hook adds about 5,140 characters, or about 1,285 tokens. If all of that were carried on every request like rules text, it would cost about 0.7 cents per task at the price measured above.
 
 The Stop hook costs time as well as text: it ran 19,481 times at an average of 0.28 seconds, 1.5 hours in all. Case #009 no longer recommends a stop hook after its own test.
 
@@ -79,21 +93,21 @@ Ask the questions from the top and stop at the first yes.
 
 Paste the rules into the file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex. Claude Code reads AGENTS.md only when there is no CLAUDE.md.
 
-1. **Name the cost and the real mistake before a line goes into the rules file.** *Evidence: Tested.* Before you add a line to CLAUDE.md or AGENTS.md, write down how many tokens it adds (characters divided by four) and the one real mistake it prevents. If you cannot name a mistake that happened, do not add the line.
+1. **Name the cost of each rule and the mistake it prevents.** *Evidence: Tested.* Before you add a line to CLAUDE.md or AGENTS.md, write down how many tokens it adds (characters divided by four) and the one real mistake it prevents. If you cannot name a mistake that happened, do not add the line.
 
    Why: In my experiment, every thousand extra start tokens cost about 0.55 cents per task. At that rate a line of 200 characters, about 50 tokens, costs about 0.03 cents per task. The extra text bought no extra solved runs. Separate research ([Chroma, context rot](https://www.trychroma.com/research/context-rot)) found that results fall as the input gets longer, on models up to mid 2025, so long text may cost quality as well as money. [Case #010](https://jakobchristensen.com/case-files/the-correction-always-rings-twice/) counts what my rules did.
 
-2. **Turn a rule that must always hold and that a script can check into a hook.** *Evidence: Tested.* If a rule has to hold every time and a script can check it, such as running the tests before a commit, and one line is not enough or you want to save the tokens, move it into a hook, and check that the hook itself does not fail. In Claude Code, a PreToolUse hook on the Bash tool can run the tests before a commit and block it with exit code 2 when they fail.
+2. **Use a hook for rules a script must enforce every time.** *Evidence: Tested.* If a rule has to hold every time and a script can check it, such as running the tests before a commit, and one line is not enough or you want to save the tokens, move it into a hook, and check that the hook itself does not fail. In Claude Code, a PreToolUse hook on the Bash tool can run the tests before a commit and block it with exit code 2 when they fail.
 
    Why: The docs call CLAUDE.md context, not enforced configuration, and describe a hook as deterministic. A hook that checks something and prints nothing adds no text to the conversation, so by the docs the deleted line cost tokens on every task and the hook costs none. A hook costs time instead (see What my hooks add).
 
    Effect measured: In a small test (Case #001, 15 headless runs on Sonnet, one task: wait 45 s for a background job), a hook that blocks sleeping in the foreground stopped all 5 attempts, and no foreground sleep ran. A plain line in CLAUDE.md worked just as well there: 0 of 5 runs with the line tried a foreground sleep, against 5 of 5 runs with no rule. So the line worked as well as the hook, but in 1 of the 5 runs the hook itself crashed when the agent retried, so the task failed. A hook is code that can fail too. The gain from moving a line into a hook is the saved line, and that gain is computed from the documentation, not measured.
 
-3. **Keep hook output short: silent when it passes, one sentence when it blocks.** *Evidence: Documented.* Let a hook print nothing on success. When it blocks, give one sentence that says what is wrong and what to do, because the agent reads that message and it adds to the context.
+3. **Let hooks print one sentence only when they block.** *Evidence: Documented.* Let a hook print nothing on success. When it blocks, give one sentence that says what is wrong and what to do, because the agent reads that message and it adds to the context.
 
    Why: Text a hook returns as additional context is added to the conversation, capped at 10,000 characters per string. The message of a hook that blocks goes to the agent too, so it is paid for the same way. In my logs, hooks returned 6.86 million characters of context over 1,908 sessions, about 1.71 million tokens. The Stop hook blocked 1,808 times, with messages of about 553 characters each.
 
-4. **Put text that only matters for some folders in a path rule, and rare procedures in a skill.** *Evidence: Documented.* If a line only applies to one folder or file type, put it into a rules file that names those paths. If it describes a procedure you need rarely, make it a skill. Neither is then loaded on every task. In Claude Code, a rules file in the folder .claude/rules with a `paths:` list at its top loads only when matching files are used, and a skill is a folder with a SKILL.md file of which only the description is loaded at the start.
+4. **Use path rules for folders and skills for rare tasks.** *Evidence: Documented.* If a line only applies to one folder or file type, put it into a rules file that names those paths. If it describes a procedure you need rarely, make it a skill. Neither is then loaded on every task. In Claude Code, a rules file in the folder .claude/rules with a `paths:` list at its top loads only when matching files are used, and a skill is a folder with a SKILL.md file of which only the description is loaded at the start.
 
    Why: By the docs, a rule with a path loads when matching files are used, and a skill loads its full text only when it is called. A called skill stays in the context for the rest of the session, so a long skill has a price too.
 

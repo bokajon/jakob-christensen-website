@@ -10,7 +10,11 @@ My setup: one person on Windows 10, with changes going straight onto the main br
 
 Measured 6 November to 9 December 2026 in the files of Claude Code, Codex and Antigravity, plus their documentation and two tests of how the agents read AGENTS.md.
 
-**Short finding.** Several coding agents on one machine are easy to mix up, and the numbers you read from their files mislead you about who did what. In my setup Claude Code, Codex (OpenAI's coding agent, not the ChatGPT chat app) and Antigravity (Google's coding agent, which runs Gemini models) work side by side. Claude Code leads, and since early December Codex and Antigravity have mostly run headless, started by Claude through launchers (small scripts through which one agent starts another). These 3 rules for your agents and 4 habits for you are what I would set up first.
+**Short finding.** Several coding agents on one machine are easy to mix up, and the numbers you read from their files mislead you about who did what. In my setup Claude Code, Codex (OpenAI's coding agent, not the ChatGPT chat app) and Antigravity (Google's coding agent, which runs Gemini models) work side by side.
+
+Claude Code leads, and since early December Codex and Antigravity have mostly run headless, started by Claude through launchers (small scripts through which one agent starts another).
+
+These 3 rules for your agents and 4 habits for you are what I would set up first.
 
 The comparisons I found online asked which agent is better, and none counted what a person does with several agents over weeks, so I counted my own use.
 
@@ -32,7 +36,7 @@ These are differences I measured in my own folders, not a ranking. The time wind
 
 Claude Code reads CLAUDE.md, Codex reads AGENTS.md, and Antigravity reads AGENTS.md or GEMINI.md at the start of every session. Paste the rules into the file your agent reads.
 
-1. **Work in your own worktree on a branch with your own prefix.** *Evidence: Observed.* When one agent starts another, the starter first brings the helper's worktree up to date with the main branch and afterwards commits the helper's result itself. As a precaution, do not work in the main checkout. Create a worktree for your task and a branch whose name starts with your own prefix, for example claude/<topic> or codex/<topic>, and never touch a branch with another agent's prefix. In Claude Code, `claude --worktree <name>` creates the worktree under `.claude/worktrees/` on a branch named `worktree-<name>`, so to get your own prefix create the worktree with `git worktree add` instead.
+1. **Use your own worktree and branch prefix.** *Evidence: Observed.* When one agent starts another, the starter first brings the helper's worktree up to date with the main branch and afterwards commits the helper's result itself. As a precaution, do not work in the main checkout. Create a worktree for your task and a branch whose name starts with your own prefix, for example claude/<topic> or codex/<topic>, and never touch a branch with another agent's prefix. In Claude Code, `claude --worktree <name>` creates the worktree under `.claude/worktrees/` on a branch named `worktree-<name>`, so to get your own prefix create the worktree with `git worktree add` instead.
 
    Why: Git lets a branch be checked out in only one place, so agents sharing a folder can get in each other's way. In a test of 12 pairs of Claude Code sessions that worked on one repository at the same time, nothing was lost with or without a worktree, so I did not reproduce that harm. Among the 36 codex/ and 227 claude/ branches in my game repository I found no clash.
 
@@ -44,7 +48,7 @@ Claude Code reads CLAUDE.md, Codex reads AGENTS.md, and Antigravity reads AGENTS
 
    Why: Antigravity's documentation says that in headless mode an action that needs approval is turned down quietly: the run goes on, exits with 0 and leaves only a note in the error output. Two reports on its GitHub page describe exit 0 with empty output, or a hang on Windows, when another program starts it. Both were closed by September, but reports kept coming until late October, so a closed report does not mean fixed.
 
-3. **Give every headless run a budget, a lock, a time limit and its own output folder.** *Evidence: Observed.* The launcher that one agent uses to start another must cap the number of runs, allow only one painting or editing run at a time, stop a run after a set time and send its output to a folder that no other run writes to.
+3. **Set a budget, lock, timeout and folder per headless run.** *Evidence: Observed.* The launcher that one agent uses to start another must cap the number of runs, allow only one painting or editing run at a time, stop a run after a set time and send its output to a folder that no other run writes to.
 
    Why: None of my five launchers sets all four limits itself. The one for skill images allows at most 7 runs per image and one painting session at a time but sets no time limit. The one for art stops a run after 900 seconds and never overwrites a picture but has no budget or lock. The two for code runs have no time limit, budget or lock, and the Antigravity one sets its print timeout to 0 seconds, which means none.
 

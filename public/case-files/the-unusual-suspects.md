@@ -10,7 +10,9 @@ My setup: one person on Windows 10, working alone, with changes going straight o
 
 Measured 20 October to 29 November 2026 in Claude Code 2.1.309 and 2.1.330.
 
-**Short finding.** My Claude app kept crashing whenever I ran many agent sessions side by side. The problem was most likely not the sessions but the programs they left running. After I stopped those leftovers on 13 November, Windows low-memory warnings fell from about 24 a day (5 to 13 November) to about 2 a day. These 7 rules clean up those leftovers.
+**Short finding.** My Claude app kept crashing whenever I ran many agent sessions side by side. The problem was most likely not the sessions but the programs they left running.
+
+After I stopped those leftovers on 13 November, Windows low-memory warnings fell from about 24 a day (5 to 13 November) to about 2 a day. These 7 rules clean up those leftovers.
 
 On the evening of 13 November a session that cleaned up my computer found 42 Node processes (JavaScript programs such as dev servers) before it started and 4 after it had stopped the leftovers.
 
@@ -18,7 +20,9 @@ The likely cause: **Crashes most likely came from what sessions left running, no
 
 Three kinds of program piled up. Dev servers serve your project on your own computer while you work on it, for example Vite. Test workers each run part of a test suite. Headless browsers are browsers without a window that scripts start in the background.
 
-A second incident points the same way. On 11 December 2026, 194 python `http.server` processes held 26 GB of memory and the machine ran out of it. The remedy was one shared preview server for all worktrees, a script that removes finished worktrees, and a Windows task that removes merged worktrees every 2 hours and warns when more than 5 Python servers are running.
+A second incident points the same way. On 11 December 2026, 194 python `http.server` processes held 26 GB of memory and the machine ran out of it.
+
+The remedy was one shared preview server for all worktrees, a script that removes finished worktrees, and a Windows task that removes merged worktrees every 2 hours and warns when more than 5 Python servers are running.
 
 **Key numbers**
 

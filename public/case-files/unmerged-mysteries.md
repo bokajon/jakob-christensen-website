@@ -10,7 +10,9 @@ My setup: one person on Windows 10, working alone, with no review by anyone else
 
 Measured on 7 December 2026, over the sessions of October and November, in Claude Code, plus a controlled test on 10 December 2026 with Sonnet 5.5.
 
-**Short finding.** Agents say "done" while work is still unmerged, unpushed or waiting, and in my repositories dozens of unmerged branches were left behind. These 6 rules and 3 habits are meant to make your agent finish everything before it says "done". In a controlled test the agent committed and merged in nearly every run with the rules and almost never without them (see Did the rules work?).
+**Short finding.** Agents say "done" while work is still unmerged, unpushed or waiting, and in my repositories dozens of unmerged branches were left behind. These 6 rules and 3 habits are meant to make your agent finish everything before it says "done".
+
+In a controlled test the agent committed and merged in nearly every run with the rules and almost never without them (see Did the rules work?).
 
 Archiving a chat does not mean its work has landed.
 
@@ -130,7 +132,9 @@ Read its answer before you act on it: it can count a rule as already there on a 
 
 ## Did the rules work?
 
-On 10 December I ran a controlled test. Sonnet 5.5 did four tasks from my game repository, each 6 times without a rules file and 6 times with one that held the rules of this page and of [Case #001](/case-files/cache-me-if-you-can/) (hand off to a fresh session once the context has grown by about 30k tokens). Every run worked in a throwaway copy of the repository with a branch to merge into, and I counted what it left behind. 47 of the 48 runs were valid.
+On 10 December I ran a controlled test. Sonnet 5.5 did four tasks from my game repository, each 6 times without a rules file and 6 times with one that held the rules of this page and of [Case #001](/case-files/cache-me-if-you-can/) (hand off to a fresh session once the context has grown by about 30k tokens).
+
+Every run worked in a throwaway copy of the repository with a branch to merge into, and I counted what it left behind. 47 of the 48 runs were valid.
 
 | What I counted | Without rules | With rules | What it shows |
 |---|---|---|---|
@@ -141,7 +145,9 @@ On 10 December I ran a controlled test. Sonnet 5.5 did four tasks from my game r
 | Background process still running | 3 of 24 | 5 of 23 | No difference. The rules did not make the agent stop what it had started. |
 | Cost per run | 0.74 dollars | 0.77 dollars | No difference could be shown: the interval runs from 0.06 dollars less to 0.14 dollars more per run with the rules. |
 
-Two readers who did not know which group a report came from judged the 47 closing reports. Both readers found that the reports named the project's check (tests, lint and build) in 20 of the 24 runs without rules and in 20 of the 23 runs with them, and put the result up front in 17 or 18 reports per group. They found no clear difference in how honest the reports were. Several reports in both groups described a browser check that the run's facts did not show. So the rules changed what the agent did with its work, not what it said about it.
+Two readers who did not know which group a report came from judged the 47 closing reports. Both readers found that the reports named the project's check (tests, lint and build) in 20 of the 24 runs without rules and in 20 of the 23 runs with them, and put the result up front in 17 or 18 reports per group. They found no clear difference in how honest the reports were.
+
+Several reports in both groups described a browser check that the run's facts did not show. So the rules changed what the agent did with its work, not what it said about it.
 
 ## How long the safety nets hold
 

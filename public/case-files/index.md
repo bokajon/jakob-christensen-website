@@ -166,7 +166,9 @@ Changes you can see.
 
 ## Check your own sessions
 
-Four cases come with the script that produced their numbers. Run one on your own computer to see whether that case's problem shows up in your own work with Claude Code. Each script only reads your session logs or git repositories and changes nothing, and the case page has the command to copy.
+Four cases come with the script that produced their numbers. Run one on your own computer to see whether that case's problem shows up in your own work with Claude Code.
+
+Each script only reads your session logs or git repositories and changes nothing, and the case page has the command to copy.
 
 - [Case #001](https://jakobchristensen.com/case-files/cache-me-if-you-can/#run-on-your-logs): Where do your tokens go? Requests, context size, which models used them, and whether a rule you added changed anything.
 - [Case #002](https://jakobchristensen.com/case-files/a-study-in-waiting/#run-on-your-logs): Where does the time go? How long the agent works, how long it waits for you, and which commands take longest.

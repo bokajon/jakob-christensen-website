@@ -72,10 +72,44 @@ export function caseNavHtml(slug) {
   const ci = CASES.findIndex((c) => c[1] === slug);
   // the introduction is case 000: the first row of the same list
   const ALL = [["000", "", "Introduction", "", "Ten case studies from my work with Claude Code and Codex, the rules that come back across them and the findings that went against what I expected."], ...CASES];
-  const items = ALL.map((c, i) => i === ci + 1 ? `<li><a href="/case-files/${c[1] ? c[1] + "/" : ""}" aria-current="page"><span class="cs-lab">${c[2].replace(/ (\S+)$/, "&nbsp;$1")}</span><span class="cs-no">${c[0]}</span></a><ol class="cs-toc" aria-label="On this page"></ol></li>` : `<li><a href="/case-files/${c[1] ? c[1] + "/" : ""}"><span class="cs-lab">${c[2].replace(/ (\S+)$/, "&nbsp;$1")}</span><span class="cs-no">${c[0]}</span></a></li>`).join("");
+  const items = ALL.map((c, i) => i === ci + 1 ? `<li><a href="/case-files/${c[1] ? c[1] + "/" : ""}" aria-current="page"><span class="cs-lab">${c[2].replace(/ (\S+)$/, "&nbsp;$1")}</span><span class="cs-no">${c[0]}</span></a><button type="button" class="cs-sections" aria-expanded="false" aria-controls="cs-chapters" hidden></button><div class="cs-chapters" id="cs-chapters" inert><div><ol class="cs-toc" aria-label="On this page"></ol></div></div></li>` : `<li><a href="/case-files/${c[1] ? c[1] + "/" : ""}"><span class="cs-lab">${c[2].replace(/ (\S+)$/, "&nbsp;$1")}</span><span class="cs-no">${c[0]}</span></a></li>`).join("");
   const bar = ci < 0 ? `<span><span class="cs-no">000</span>&nbsp; Introduction</span>` : `<span><span class="cs-no">${CASES[ci][0]}</span>&nbsp; ${CASES[ci][2]}</span>`;
   return navHtml({ on: "Cases", label: "Cases and site", bar, body: `<ol>${items}</ol>`, progress: true, toggle: "All cases" });
 }
+
+// Only Case articles have a chapter list. Leave the shared navigation on Skills and Projects alone.
+export const caseSectionsCss = `
+.cs-sections { align-items: center; gap: .55rem; max-width: 100%; padding: .12rem .45rem .42rem 1.38rem; background: none; border: 0; border-left: 2px solid var(--accent); color: var(--muted); font: inherit; font-size: .86rem; font-weight: 500; line-height: 1.55; cursor: pointer; }
+.cs-sections:not([hidden]) { display: flex; }
+.cs-sections:hover, .cs-sections:focus-visible { color: var(--fg); }
+.cs-sections:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cs-sections::after { content: ""; width: .44rem; height: .44rem; flex: none; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-.1rem) rotate(45deg); }
+.cs-sections[aria-expanded=true]::after { transform: translateY(.12rem) rotate(225deg); }
+.cs-chapters { display: grid; grid-template-rows: 0fr; }
+.cs-chapters > div { overflow: hidden; }
+.cs-chapters:not([inert]) { grid-template-rows: 1fr; }
+@media (prefers-reduced-motion: no-preference) {
+  .cs-chapters { transition: grid-template-rows .25s ease; }
+  .cs-chapters:not([inert]) .cs-toc { animation: group-in .25s ease; }
+}
+@media (pointer: coarse) { .cs-sections { min-height: 2.75rem; } }`;
+
+// The shared navigation script has populated the list from the actual chapter headings.
+export const caseSectionsJs = `<script>
+(function () {
+  var button = document.querySelector(".cs-sections");
+  var chapters = document.getElementById("cs-chapters");
+  var count = chapters.querySelectorAll(".cs-toc a").length;
+  if (!count) return;
+  button.textContent = count + (count === 1 ? " section" : " sections");
+  button.hidden = false;
+  button.addEventListener("click", function () {
+    var open = button.getAttribute("aria-expanded") !== "true";
+    button.setAttribute("aria-expanded", String(open));
+    chapters.toggleAttribute("inert", !open);
+  });
+})();
+</script>`;
 
 // The shared sidebar of every page with the new navigation. on = the current row-2 link, bar = what the closed bar shows on narrow
 // screens, body = the list under the two rows (empty: no list and no bar, Projects page, Jakob 2026-12-11), progress = the reading line (Case articles only, Jakob 2026-12-11).
