@@ -102,6 +102,7 @@
   .more li { padding: .45rem 0; }
 }
 .shot{margin:2.2rem 0}
+.shot.flow-shot{margin:2.6rem 0} /* same gap above and below as Install to Fact sheet (Jakob, 2026-12-13) */
 /* Diagrams sit dimmed and light up on hover or focus (Jakob, 2026-12-12, mockup idea 9). */
 .shot img{filter:brightness(.72) saturate(.7);transition:filter .25s ease}
 .shot img:hover,.shot img:focus-visible{filter:none}
@@ -616,12 +617,12 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <p>It changes nothing unless you ask for fixes. It does not read the <span class="term" data-term="git">git</span> history, so old <span class="term" data-term="commit">commits</span> are not checked, and it does not replace a dedicated secret scanner. For a skill folder it also reports wrong or missing fields in SKILL.md. The option <code>--no-dashes</code> also reports em and en dashes, and <code>--english</code> adds a hint when a file looks partly German.</p>
     <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/fingerprints/demo-start_v2.webp" aria-label="A scan flags an email address and a local folder path without editing the file."><source src="/skills/fingerprints/demo_v2.webm" type="video/webm"><source src="/skills/fingerprints/demo_v2.mp4" type="video/mp4"></video></figure>
     <p>It needs Python 3. Start it with <code>/fingerprints</code>, or ask whether a folder is safe to share.</p>
-    <figure class="shot"><img src="/skills/fingerprints/workflow_r1_v1.png" width="2172" height="724" alt="Flow diagram of the fingerprints steps: find Python 3, find the folder, ask once for private words, run the script, a question whether fixes were asked, fix and run again in a loop of at most three runs, read the hints by hand and report. Python or folder missing ends the run." loading="lazy"><figcaption>The skill finds Python and the folder, asks once for your private words, runs the <span class="term" data-term="script">script</span> and reads the remaining hints by hand. If you ask for fixes, it applies them and runs again, at most three runs in all.</figcaption></figure>
     <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
     <p>When the user is about to share, publish, zip or push a skill, repository, project or site folder, or asks whether it is safe to release.</p>
     <p>Not a replacement for a dedicated secret scanner, and not for judging whether the content is any good.</p>
     <h2 id="install">Install</h2>
     <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
+    <figure class="shot flow-shot"><img src="/skills/fingerprints/workflow_r1_v1.png" width="2172" height="724" alt="Flow diagram of the fingerprints steps: find Python 3, find the folder, ask once for private words, run the script, a question whether fixes were asked, fix and run again in a loop of at most three runs, read the hints by hand and report. Python or folder missing ends the run." loading="lazy"><figcaption>The skill finds Python and the folder, asks once for your private words, runs the <span class="term" data-term="script">script</span> and reads the remaining hints by hand. If you ask for fixes, it applies them and runs again, at most three runs in all.</figcaption></figure>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
       <dt>Reads</dt><dd>It reads the working files of the folder you want to share. It never reads the git history. It also reads <code>git config</code> and your user and machine name to suggest private words.</dd>

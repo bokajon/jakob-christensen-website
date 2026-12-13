@@ -45,6 +45,7 @@
   .more li { padding: .45rem 0; }
 }
 .shot{margin:2.2rem 0}
+.shot.flow-shot{margin:2.6rem 0} /* same gap above and below as Install to Fact sheet (Jakob, 2026-12-13) */
 /* Diagrams sit dimmed and light up on hover or focus (Jakob, 2026-12-12, mockup idea 9). */
 .shot img{filter:brightness(.72) saturate(.7);transition:filter .25s ease}
 .shot img:hover,.shot img:focus-visible{filter:none}

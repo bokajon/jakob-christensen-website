@@ -154,18 +154,13 @@ function textWithChain(s) {
     const at = lines.findIndex((l) => l.startsWith('<figure class="shot"') && !l.includes("<video "));
     lines.splice(at < 0 ? lines.length : at, 0, block);
   }
-  return workflowLast(lines);
+  return lines.filter((l) => !isFlow(l));
 }
-// The process image (workflow*) with its caption closes the opening block: it moves from under the video to just above the
-// first heading, or to the end of the text on a page without one (Jakob, 2026-12-13).
-function workflowLast(lines) {
-  let h = lines.findIndex((l) => l.startsWith("<h2"));
-  if (h < 0) h = lines.length;
-  const isFlow = (l) => l.startsWith('<figure class="shot"><img') && /src="\/skills\/[^"]*\/workflow/.test(l);
-  const moved = lines.slice(0, h).filter(isFlow);
-  if (!moved.length) return lines;
-  const rest = lines.slice(0, h).filter((l) => !isFlow(l));
-  return [...rest, ...moved, ...lines.slice(h)];
+// The process image (workflow*) with its caption sits between the Install text and the Fact sheet, with the same gap above
+// and below as Install had to the Fact sheet before (Jakob, 2026-12-13; before that it closed the opening block).
+const isFlow = (l) => l.startsWith('<figure class="shot"><img') && /src="\/skills\/[^"]*\/workflow/.test(l);
+function flowFigures(s) {
+  return pageText(s).filter(isFlow).map((l) => l.replace('<figure class="shot">', '<figure class="shot flow-shot">'));
 }
 const css = fs.readFileSync(path.join(root, "tools", "skill-page.css"), "utf8");
 const siteData = readSiteData(home, skills);
@@ -337,6 +332,7 @@ ${sitePagesCss}
     ${whenParas(full).map(p => `<p>${esc(p).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>`).join("\n    ")}
     <h2 id="install">Install</h2>
     ${s.name === "badge" ? '<p>Save the download as <code>~/.agents/skills/badge/SKILL.md</code> and run <code>$badge</code> in the Codex app. To run it at the first clear task in each new project chat, accept the optional line for <code>AGENTS.md</code>. You can remove that line at any time.</p>' : `<p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>`}
+    ${flowFigures(s).join("\n    ")}
     ${factSheet(s.name)}
     ${nextSkillHtml(s)}
   </main>

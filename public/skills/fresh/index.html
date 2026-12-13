@@ -102,6 +102,7 @@
   .more li { padding: .45rem 0; }
 }
 .shot{margin:2.2rem 0}
+.shot.flow-shot{margin:2.6rem 0} /* same gap above and below as Install to Fact sheet (Jakob, 2026-12-13) */
 /* Diagrams sit dimmed and light up on hover or focus (Jakob, 2026-12-12, mockup idea 9). */
 .shot img{filter:brightness(.72) saturate(.7);transition:filter .25s ease}
 .shot img:hover,.shot img:focus-visible{filter:none}
@@ -616,7 +617,6 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/fresh/demo-start_v2.webp" aria-label="The first chat saves the margin decision and the unfinished menu fix. The second chat reads the note, checks the files and resumes the fix."><source src="/skills/fresh/demo_v2.webm" type="video/webm"><source src="/skills/fresh/demo_v2.mp4" type="video/mp4"></video><figcaption>If the menu has changed since the handoff, the new chat flags the difference before it continues.</figcaption></figure>
     <p>Before you switch chats, <code>/fresh</code> writes a handoff, a short summary for the next session. It also recommends a <span class="term" data-term="model">model</span> and an <span class="term" data-term="effort">effort</span> level for the next session and offers to start it. Four of its rules for the summary come from <a href="https://www.aihero.dev/" target="_blank" rel="noopener"><strong>Matt Pocock</strong></a>'s fantastic <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener"><code>/handoff</code></a> skill.</p>
     <p>It also works the other way round. When you continue from a handoff file, or after a crash or a stop, it first checks the real state of the files and lists everything that differs from the summary. When it saves the handoff, it puts a ✓ check mark on the old session, if your app lets it rename sessions. The next session adds the mark if it is still missing.</p>
-    <figure class="shot"><img src="/skills/fresh/workflow-titled.png" width="2172" height="724" alt="Diagram of two flows. Writing a handoff: a check whether context is large or the task is done, then draft, clean and save the file, offer the hook once, close with one message and offer a new session. Resuming from a handoff: ask the user first if another session picked it up, then stamp the handoff, check the real state and name the differences." loading="lazy"><figcaption>Fresh writes a handoff file (a summary of the work so far for the next session) at a natural break and closes the old session with one message. The next session checks the real state before it continues, and asks first if another session already took the handoff.</figcaption></figure>
     <h2>What the next chat needs</h2>
     <p>You chose wider margins for a portfolio site, but the mobile menu still needs work. The handoff records both facts so the next chat knows which decision to keep and which task to resume.</p>
     <h2>When to switch chats</h2>
@@ -627,6 +627,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <p>Not for sessions with nothing to carry over, and never before the current request is done.</p>
     <h2 id="install">Install</h2>
     <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
+    <figure class="shot flow-shot"><img src="/skills/fresh/workflow-titled.png" width="2172" height="724" alt="Diagram of two flows. Writing a handoff: a check whether context is large or the task is done, then draft, clean and save the file, offer the hook once, close with one message and offer a new session. Resuming from a handoff: ask the user first if another session picked it up, then stamp the handoff, check the real state and name the differences." loading="lazy"><figcaption>Fresh writes a handoff file (a summary of the work so far for the next session) at a natural break and closes the old session with one message. The next session checks the real state before it continues, and asks first if another session already took the handoff.</figcaption></figure>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
       <dt>Reads</dt><dd>It reads <code>git status</code>, the branch, the worktrees and the last commit, and on a resume the handoff file.</dd>

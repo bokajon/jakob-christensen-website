@@ -102,6 +102,7 @@
   .more li { padding: .45rem 0; }
 }
 .shot{margin:2.2rem 0}
+.shot.flow-shot{margin:2.6rem 0} /* same gap above and below as Install to Fact sheet (Jakob, 2026-12-13) */
 /* Diagrams sit dimmed and light up on hover or focus (Jakob, 2026-12-12, mockup idea 9). */
 .shot img{filter:brightness(.72) saturate(.7);transition:filter .25s ease}
 .shot img:hover,.shot img:focus-visible{filter:none}
@@ -616,12 +617,12 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <p>It builds on the Wikipedia article "Signs of AI writing", blader/humanizer v4.0.0 and BooleSystems/BooleOS (the last two MIT licensed), and leaves wording you chose on purpose alone. Its scanner needs Python 3 and reads English only.</p>
     <figure class="shot"><video controls muted playsinline preload="metadata" width="1440" height="810" poster="/skills/unrobot/demo-start_v2.webp" aria-label="An opening announcement loses the sales pitch and keeps the day and time."><source src="/skills/unrobot/demo_v2.webm" type="video/webm"><source src="/skills/unrobot/demo_v2.mp4" type="video/mp4"></video></figure>
     <p>Start it with <code>/unrobot</code>, or ask to make a text "sound less like AI".</p>
-    <figure class="shot"><img src="/skills/unrobot/workflow_r1_v1.png" width="2172" height="724" alt="Diagram of the unrobot flow: find the copy source or report and stop, scan and mark each sign, list hits for a check, or rewrite keeping every fact, compare and fix once, then report before and after." loading="lazy"><figcaption>When the mode is unclear, the check report comes first and offers the rewrite. A request that does not mention AI tells gets a one-line note that only those are checked, and without Python the signs are marked by reading alone. Wording the author chose on purpose, quotations and code stay unchanged and are named in the report, and pasted text comes back rewritten in the reply without any file written. A check changes no file, and generated output with no source found ends in a report as well.</figcaption></figure>
     <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
     <p>When text should be de-AI'd, humanised, made &quot;less robotic&quot;, or checked for AI tells before publishing: blog posts, web copy, emails, docs, game text, whole sites. Also when the user asks to make text &quot;sound less like AI&quot; or to &quot;remove the AI tells&quot;, or says a draft sounds like AI.</p>
     <p>Not for proofreading, grammar fixes, translation or tone changes unless AI tells are the stated concern.</p>
     <h2 id="install">Install</h2>
     <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
+    <figure class="shot flow-shot"><img src="/skills/unrobot/workflow_r1_v1.png" width="2172" height="724" alt="Diagram of the unrobot flow: find the copy source or report and stop, scan and mark each sign, list hits for a check, or rewrite keeping every fact, compare and fix once, then report before and after." loading="lazy"><figcaption>When the mode is unclear, the check report comes first and offers the rewrite. A request that does not mention AI tells gets a one-line note that only those are checked, and without Python the signs are marked by reading alone. Wording the author chose on purpose, quotations and code stay unchanged and are named in the report, and pasted text comes back rewritten in the reply without any file written. A check changes no file, and generated output with no source found ends in a report as well.</figcaption></figure>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
       <dt>Reads</dt><dd>It reads the text, file or folder you give it and its catalog <code>references/signs.md</code>.</dd>

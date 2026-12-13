@@ -102,6 +102,7 @@
   .more li { padding: .45rem 0; }
 }
 .shot{margin:2.2rem 0}
+.shot.flow-shot{margin:2.6rem 0} /* same gap above and below as Install to Fact sheet (Jakob, 2026-12-13) */
 /* Diagrams sit dimmed and light up on hover or focus (Jakob, 2026-12-12, mockup idea 9). */
 .shot img{filter:brightness(.72) saturate(.7);transition:filter .25s ease}
 .shot img:hover,.shot img:focus-visible{filter:none}
@@ -623,7 +624,6 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
       </ol>
     </section>
     <p>The ✓ check mark is your decision, so the skill does not judge the work and asks nothing. A pinned session with a ✓ is unpinned first. A session with a ✓ stays if one of its sub-sessions has no ✓ or is still running, because the app archives a parent together with its sub-sessions. The skill also skips sessions that are running or were active in the last 20 minutes. It never deletes anything, and archived sessions can be restored.</p>
-    <figure class="shot"><img src="/skills/attic/workflow_r1_v1.png" width="2172" height="724" alt="Diagram of the attic checks: titles that start with a check mark, idle for 20 minutes, sub-sessions that also carry a check mark, pinned sessions, archiving the deepest sub-sessions first, and keeping a session whose parent stays, ending in a report." loading="lazy"><figcaption>The skill archives only sessions whose title starts with a check mark, deepest sub-sessions first, and keeps a session that is running, recently active or has an open sub-session. Kept and unpinned sessions go into the report. Left out: the note that older sessions were not checked when the list holds exactly 500 sessions, the short message when no session has a ✓, the single retry when a <span class="term" data-term="hook">hook</span> changed an archive call, the error list and archiving a ✓ sub-session of a kept parent on its own.</figcaption></figure>
     <h2>Which chats stay in the sidebar?</h2>
     <p>Four of the five chats in the video have a ✓. Only two are ready to archive. One marked chat is still running, and another was active just four minutes ago.</p>
     <h2>How to start</h2>
@@ -633,6 +633,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <p>Not for judging whether a session is really finished and never for deleting.</p>
     <h2 id="install">Install</h2>
     <p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>
+    <figure class="shot flow-shot"><img src="/skills/attic/workflow_r1_v1.png" width="2172" height="724" alt="Diagram of the attic checks: titles that start with a check mark, idle for 20 minutes, sub-sessions that also carry a check mark, pinned sessions, archiving the deepest sub-sessions first, and keeping a session whose parent stays, ending in a report." loading="lazy"><figcaption>The skill archives only sessions whose title starts with a check mark, deepest sub-sessions first, and keeps a session that is running, recently active or has an open sub-session. Kept and unpinned sessions go into the report. Left out: the note that older sessions were not checked when the list holds exactly 500 sessions, the short message when no session has a ✓, the single retry when a <span class="term" data-term="hook">hook</span> changed an archive call, the error list and archiving a ✓ sub-session of a kept parent on its own.</figcaption></figure>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
       <dt>Reads</dt><dd>It reads the session list and the system clock.</dd>
