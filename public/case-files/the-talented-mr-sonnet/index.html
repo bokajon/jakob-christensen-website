@@ -258,6 +258,9 @@ main details:not(.terms) tr:last-child td { border-bottom: 0; }
 .case-fold-reserve { flex: 0 0 auto; pointer-events: none; }
 html:has(body > .case-fold-reserve), .tb-scroll:has(> .case-fold-reserve) { overflow-anchor: none; }
 html:has(body > .case-fold-reserve.is-animating), .tb-scroll:has(> .case-fold-reserve.is-animating) { scrollbar-color: transparent transparent; }
+@media not all and (max-width: 60rem) {
+  .case-kicker + h1 { font-size: clamp(1.6rem, calc((var(--col) - 2rem) / 25), 2rem); }
+}
 </style>
 <style id="sf-box">
 .sf-box{margin:1.8rem 0;padding:.3rem 0 .3rem 1.2rem;border-inline-start:2px solid var(--learn)}
