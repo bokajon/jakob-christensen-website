@@ -12,7 +12,7 @@ Measured 11 December 2026 with Claude Sonnet 5.5 in Claude Code, plus the logs o
 
 My hooks added text of their own, most of it at session start.
 
-Up to 7 December I kept a global rules file of about 5,400 tokens and a set of hooks. Since a reset on 9 December the file has been about 1,020 tokens (4,076 bytes divided by four).
+Up to 7 December I kept a global rules file of about 5,400 tokens and a set of hooks. Since a reset on 9 December the file has been about 1,020 tokens.
 
 Every line you always load is sent again with every request, so it costs something each time the agent works. A hook that prints text adds to that cost without appearing in any rules file.
 
