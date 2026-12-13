@@ -38,6 +38,9 @@ button{font:inherit;color:inherit}
 .mobile-switch{display:none}
 
 main{padding:30px 0 0;min-width:0;max-width:780px}
+.frame.ref{grid-template-columns:minmax(0,1100px)}.frame.ref .site{display:none}.frame.ref main{max-width:none;padding-top:0}
+.refnote{font-size:13px;color:var(--dim);padding:10px 0}
+iframe.live{display:block;width:100%;border:0;zoom:1.1112;height:calc(100vh - 40px);background:var(--bg)}
 .site{position:sticky;top:0;height:calc(100vh / .9);overflow:auto;padding:26px 0;font-size:15px}
 .site .who{display:flex;gap:9px;align-items:center;font-weight:600;font-family:var(--f-head);font-size:16px}
 .site .logo{width:22px;height:15px;border-radius:7px;background:#d9d5d0;color:#121110;font:800 9px/15px var(--f-head);text-align:center}
@@ -280,7 +283,7 @@ ul.plain{margin:0 0 1em;padding-left:20px}ul.plain li{margin:4px 0}
 <body>
 <div class="frame">
   <nav class="switch" aria-label="Mockups">
-    <h2>20 Mockups</h2>
+    <h2>20 Mockups + Referenz</h2>
     <div class="now">Heute: 16 Box- und Texttypen auf einer Case-Seite. Die Zahl rechts sagt, wie viele dieses Mockup noch hat.</div>
     <ol id="list"></ol>
     <div class="keys">Pfeil links/rechts oder J/K schaltet um.</div>
@@ -351,7 +354,11 @@ const changes = () => `<p class="mut small" style="margin-top:40px">${D.changes}
 const pr = p => `<pre class="prompt">${p}</pre>`;
 
 const M = [];
-const add = (name, n, types, idea, toc, fn) => M.push({name, n, types, idea, toc, fn});
+const add = (name, n, types, idea, toc, fn, ref) => M.push({name, n, types, idea, toc, fn, ref});
+
+/* 0 */
+add('Heute (Referenz)', 16, 'die heutige Live-Seite', 'Die echte Seite von Case #004, wie sie heute live ist, in einem Rahmen geladen. Zum Vergleichen mit den 20 Vorschlägen.',
+ [], () => `<div class="refnote">00 ist die echte Seite aus diesem Branch, nichts nachgebaut. Sie scrollt in ihrem Rahmen.</div><iframe class="live" title="Case 004 heute" src="/case-files/the-unusual-suspects/"></iframe>`, true);
 
 /* 1 */
 add('Drei Bausteine', 3, 'Text, Regel, Abbildung', 'Alles ist entweder Fließtext, eine Regel oder eine Abbildung. Finding und Ursache werden zum ersten Absatz, Zahlen gehen in den Text.',
@@ -593,21 +600,22 @@ add('Folien', 2, 'Folie, Regel', 'Ein Gedanke pro Bildschirm, wie Folien zum Scr
 const list = document.getElementById('list'), sel = document.getElementById('sel'), main = document.getElementById('main'), casesEl = document.getElementById('cases');
 M.forEach((m, i) => {
   const li = document.createElement('li');
-  li.innerHTML = `<button type="button" title="${m.types}"><span class="no">${String(i+1).padStart(2,'0')}</span><span>${m.name}</span><span class="n" title="Element-Typen">${m.n}</span></button><div class="idea">${m.idea}<br><b>Typen:</b> ${m.types}</div>`;
+  li.innerHTML = `<button type="button" title="${m.types}"><span class="no">${String(i).padStart(2,'0')}</span><span>${m.name}</span><span class="n" title="Element-Typen">${m.n}</span></button><div class="idea">${m.idea}<br><b>Typen:</b> ${m.types}</div>`;
   li.querySelector('button').onclick = () => show(i, true);
   list.appendChild(li);
-  sel.add(new Option(`${String(i+1).padStart(2,'0')} ${m.name} (${m.n})`, i));
+  sel.add(new Option(`${String(i).padStart(2,'0')} ${m.name} (${m.n})`, i));
 });
 sel.onchange = () => show(+sel.value, true);
 let cur = 0;
 function show(i, scroll) {
   cur = (i + M.length) % M.length;
   const m = M[cur];
-  main.innerHTML = m.fn() + `<footer>© 2026 Jakob Christensen · Imprint · Privacy</footer>`;
+  main.innerHTML = m.fn() + (m.ref ? "" : `<footer>© 2026 Jakob Christensen · Imprint · Privacy</footer>`);
   [...list.children].forEach((li, k) => li.classList.toggle('on', k === cur));
   sel.value = cur;
   casesEl.innerHTML = cases.map(([k, t]) => `<li class="${k === '004' ? 'here' : ''}"><span class="k">${k}</span><span>${t}</span>${k === '004' ? `<div class="sub">${m.toc.map(([id, l]) => `<a href="#${id}">${l}</a>`).join('')}</div>` : ''}</li>`).join('');
-  history.replaceState(null, '', '#m' + (cur + 1));
+  history.replaceState(null, '', '#m' + cur);
+  document.querySelector('.frame').classList.toggle('ref', !!m.ref);
   if (scroll) window.scrollTo({top: 0});
   wire();
 }
@@ -628,12 +636,12 @@ function wire() {
   main.querySelectorAll('a[href="#"]').forEach(a => a.onclick = e => e.preventDefault());
 }
 document.addEventListener('keydown', e => {
-  if (e.target.closest('input,select,textarea')) return;
+  if (e.target.closest && e.target.closest('input,select,textarea')) return;
   if (e.key === 'ArrowRight' || e.key === 'j') { e.preventDefault(); show(cur + 1, true); }
   if (e.key === 'ArrowLeft' || e.key === 'k') { e.preventDefault(); show(cur - 1, true); }
 });
 const h = location.hash.match(/^#m(\d+)$/);
-show(h ? +h[1] - 1 : 0, false);
+show(h ? +h[1] : 1, false);
 </script>
 </body>
 </html>
