@@ -810,7 +810,7 @@
         <div class="card card-main">
           <div class="h2-row"><h2>Agent Skills</h2><span class="h2-tools"><span class="contact" data-contact-popover><a class="contact-btn" href="mailto:jak.christensen@gmail.com" data-act="mail" aria-controls="contact-mail-card" aria-expanded="false" aria-label="Contact me: copy email address jak.christensen@gmail.com" data-tip="Contact me:&#10;jak.christensen@gmail.com"><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h24v16H2zM2 4.6l12 8.2 12-8.2"/></svg></a><span class="contact-copied" id="contact-mail-card"><span role="status" aria-live="polite"></span><a href="mailto:jak.christensen@gmail.com" target="_blank" rel="noopener">Open mail app</a></span></span><a class="li-btn" href="https://www.linkedin.com/in/christensenjakob" target="_blank" rel="noopener" aria-label="LinkedIn profile" data-tip="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4.5"/><circle cx="7.6" cy="7.2" r="1.15" fill="currentColor" stroke="none"/><path d="M7.6 10.6v6.6M11.6 17.2v-6.6M11.6 13.9c0-2.1 1.3-3.4 3-3.4s2.9 1.2 2.9 3.4v3.3"/></svg></a><button type="button" class="a11y-open" data-a11y-open aria-label="Accessibility settings" data-tip="Accessibility settings"></button></span></div>
           <p class="desc">Each skill grows out of my own workflow, and every project sharpens it. Some run through almost everything I do with AI. Take what fits and make it yours.</p>
-          <p class="start-line">New here? Start with <a class="start-skill" href="#s-cheap-agents" data-jump="s-cheap-agents" data-skills="cheap-agents">/cheap-agents</a>, <a class="start-skill" href="#s-touch-grass" data-jump="s-touch-grass" data-skills="touch-grass">/touch-grass</a> or <a class="start-skill" href="#s-morning-paper" data-jump="s-morning-paper" data-skills="morning-paper">/morning-paper</a>. <button type="button" class="howto" data-tip="Download a skill, a crew or a toolkit, drag it into your AI's chat and write &quot;Install this skill.&quot;" aria-label="How to install: Download a skill, a crew or a toolkit, drag it into your AI's chat and write &quot;Install this skill.&quot;">How to install</button></p>
+          <p class="start-line">New here? Start with <a class="start-skill" href="#s-cheap-agents" data-jump="s-cheap-agents" data-skills="cheap-agents">/cheap-agents</a>, <a class="start-skill" href="#s-touch-grass" data-jump="s-touch-grass" data-skills="touch-grass">/touch-grass</a> or <a class="start-skill" href="#s-morning-paper" data-jump="s-morning-paper" data-skills="morning-paper">/morning-paper</a>. <button type="button" class="howto" data-tip="Check the symbols on each skill card before downloading. Crews and toolkits can mix skills for different apps. Drag the download into a supported app and ask it to install the skill." aria-label="How to install: Check the symbols on each skill card before downloading. Crews and toolkits can mix skills for different apps. Drag the download into a supported app and ask it to install the skill.">How to install</button></p>
           <div class="group-divider" role="presentation"><span>Skills</span></div>
           <details class="group" id="g-handlers">
           <summary class="group-head">
@@ -875,6 +875,7 @@
               </summary>
               <p class="skill-desc"><strong>Long conversations get expensive, because every request reads the whole chat again. At a natural break <code>/fresh</code> writes a handoff, suggests a model for the next session and offers to start it.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/fresh</code></span>. Four of its handoff rules come from <a href="https://www.aihero.dev/" target="_blank" rel="noopener"><strong>Matt Pocock</strong></a>'s <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener"><code>/handoff</code></a> skill.</p>
+              <p class="skill-desc">The handoff works in Codex. The optional context-size hook is for Claude Code.</p>
               <p class="skill-desc skill-more"><a href="skills/fresh/" aria-label="Open the page for /fresh">Full Skill Page →</a></p>
               </details>
             </li>
@@ -899,6 +900,7 @@
               </summary>
               <p class="skill-desc"><strong>An agent usually stops at its next question and waits for hours. <code>/touch-grass</code> lets it carry on, answer its own questions with a recommendation and list what it decided when you come back.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/touch-grass</code></span>.</p>
+              <p class="skill-desc">Keep-awake, notifications and automatic handoffs depend on your app.</p>
               <p class="skill-desc skill-more"><a href="skills/touch-grass/" aria-label="Open the page for /touch-grass">Full Skill Page →</a></p>
               </details>
             </li>
@@ -980,6 +982,7 @@
               </summary>
               <p class="skill-desc"><strong>An agent tends to bend a second attempt towards the answer you just rejected. <code>/reroll</code> passes your request word for word to a session that has not seen that answer, so you get a real second try.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/reroll</code></span>.</p>
+              <p class="skill-desc">Codex copies the prompt for a fresh chat. Claude Code Desktop can open that chat for you.</p>
               <p class="skill-desc skill-more"><a href="skills/reroll/" aria-label="Open the page for /reroll">Full Skill Page →</a></p>
               </details>
             </li>
@@ -1015,6 +1018,7 @@
               </summary>
               <p class="skill-desc"><strong>Agent work leaves loose ends. <code>/cleanup-crew</code> runs six skills in order: it pushes unpushed commits, archives finished sessions, removes merged worktrees and branches and collects open questions.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/cleanup-crew</code></span>.</p>
+              <p class="skill-desc">Codex can check git and preview worktree cleanup. Archiving and session questions need Claude Code Desktop.</p>
               <p class="skill-desc skill-more"><a href="skills/cleanup-crew/" aria-label="Open the page for /cleanup-crew">Full Skill Page →</a></p>
               </details>
             </li>
@@ -1057,7 +1061,7 @@
             <li>
               <details id="s-stamped">
               <summary class="skill-head">
-                <h4><span class="fav fav-diamond fav-off" role="img" aria-label="for Claude Code Desktop" title="for Claude Code Desktop"></span>/stamped</h4>
+                <h4><span class="fav fav-diamond fav-off" role="img" aria-label="for Claude Code Desktop" title="for Claude Code Desktop"></span><span class="fav fav-codex fav-off" role="img" aria-label="for Codex Desktop" title="for Codex Desktop"></span>/stamped</h4>
                 <a class="download" href="agent-skills/stamped/SKILL.md" download="SKILL.md" aria-label="Download MD" title="Download MD"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">MD</span></a>
                 <span class="skill-sum">Puts a ✓ check mark on finished sessions in Claude Code Desktop</span>
               </summary>
@@ -1109,7 +1113,8 @@
                 <span class="skill-sum">After a break, shows where your work stands in one report</span>
               </summary>
               <p class="skill-desc"><strong>Back at your desk, what is open hides in chats, to-do lists and git repositories. <code>/morning-paper</code> lists waiting sessions, open to-do items, unpushed git work and scheduled tasks in one place.</strong></p>
-              <p class="skill-desc">Windows only. Start it <span class="nw">with <code>/morning-paper</code></span>, or ask "where was I?".</p>
+              <p class="skill-desc">Start with <code>$morning-paper</code> in Codex or <code>/morning-paper</code> in Claude Code.</p>
+              <p class="skill-desc">Chat reports in Codex Desktop and Claude Code Desktop. The project scan needs Windows.</p>
               <p class="skill-desc skill-more"><a href="skills/morning-paper/" aria-label="Open the page for /morning-paper">Full Skill Page →</a></p>
               </details>
             </li>
@@ -1206,6 +1211,7 @@
               </summary>
               <p class="skill-desc"><strong>Closing a chat can leave work behind. Before you close one, <code>/am-i-done</code> lists what is still open: requests never done, sessions still running and work not yet committed, merged or deployed.</strong></p>
               <p class="skill-desc">Start it <span class="nw">with <code>/am-i-done</code></span>.</p>
+              <p class="skill-desc">Codex can check chats named in the task. Claude Code Desktop can also find linked sessions.</p>
               <p class="skill-desc skill-more"><a href="skills/am-i-done/" aria-label="Open the page for /am-i-done">Full Skill Page →</a></p>
               </details>
             </li>
@@ -1219,7 +1225,7 @@
             <p class="kit-intro">Six bundles, each as a single ZIP: five follow the stages of a job with coding agents and one covers 3D workflows.</p>
             <div class="kit-row"><div class="kit-track"><button class="kit-step" type="button" data-kit="opened" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Case Opened</span></button><button class="kit-step" type="button" data-kit="investigation" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Investigation</span></button><button class="kit-step" type="button" data-kit="evidence" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Evidence</span></button><button class="kit-step" type="button" data-kit="closed" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Case Closed</span></button><button class="kit-step" type="button" data-kit="storage" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Clear Desk</span></button></div><div class="kit-track kit-track-extra"><button class="kit-step" type="button" data-kit="3d" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">3D</span></button></div></div>
             <div class="kit-panel" id="kit-opened" hidden>
-            <div class="kit-top"><p class="kit-when">Starting a work day: see where your projects stand and what your sessions are waiting on, recall what was decided, find a question you once typed, and queue small tasks.</p>
+            <div class="kit-top"><p class="kit-when">Start the day by checking projects, chats and open decisions. Cold Case and Lost and Found use Claude sessions or logs.</p>
             <a class="download pack-dl" href="agent-skills/kit-case-opened.zip" download="kit-case-opened.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 6</span></a></div>
             <p class="kit-crews">On this job: 4 Handlers, 2 Detectives</p>
             <ul class="kit-members"><li><a class="kit-member" data-skill="mission-brief" href="/skills/mission-brief/"><span class="km-name">/mission-brief</span></a></li><li><a class="kit-member" data-skill="badge" href="/skills/badge/"><span class="km-name">/badge</span></a></li><li><a class="kit-member" data-skill="now-and-then" href="/skills/now-and-then/"><span class="km-name">/now-and-then</span></a></li><li><a class="kit-member" data-skill="cold-case" href="/skills/cold-case/"><span class="km-name">/cold-case</span></a></li><li><a class="kit-member" data-skill="morning-paper" href="/skills/morning-paper/"><span class="km-name">/morning-paper</span></a></li><li><a class="kit-member" data-skill="lost-and-found" href="/skills/lost-and-found/"><span class="km-name">/lost-and-found</span></a></li></ul>
@@ -1239,7 +1245,7 @@
             <p class="kit-crews">On this job: 1 Handler, 2 Cleaners, 1 Detective</p>
             <ul class="kit-members"><li><a class="kit-member" data-skill="fresh" href="/skills/fresh/"><span class="km-name">/fresh</span></a></li><li><a class="kit-member" data-skill="strays" href="/skills/strays/"><span class="km-name">/strays</span></a></li><li><a class="kit-member" data-skill="stamped" href="/skills/stamped/"><span class="km-name">/stamped</span></a></li><li><a class="kit-member" data-skill="am-i-done" href="/skills/am-i-done/"><span class="km-name">/am-i-done</span></a></li></ul>
           </div><div class="kit-panel" id="kit-storage" hidden>
-            <div class="kit-top"><p class="kit-when">When things pile up: archive finished chats and remove merged worktrees and branches.</p>
+            <div class="kit-top"><p class="kit-when">Check finished worktrees and branches. The toolkit’s chat cleanup needs Claude Code Desktop.</p>
             <a class="download pack-dl" href="agent-skills/kit-clear-desk.zip" download="kit-clear-desk.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 7</span></a></div>
             <p class="kit-crews">On this job: 1 Cleaner</p>
             <ul class="kit-members"><li><a class="kit-member" data-skill="cleanup-crew" href="/skills/cleanup-crew/"><span class="km-name">/cleanup-crew</span><span class="crew-pill">6 skills in 1</span></a></li></ul>
@@ -1418,7 +1424,7 @@
             <p class="kit-intro">Six bundles, each as a single ZIP: five follow the stages of a job with coding agents and one covers 3D workflows.</p>
             <div class="kit-row"><div class="kit-track"><button class="kit-step" type="button" data-kit="opened" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Case Opened</span></button><button class="kit-step" type="button" data-kit="investigation" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Investigation</span></button><button class="kit-step" type="button" data-kit="evidence" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Evidence</span></button><button class="kit-step" type="button" data-kit="closed" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Case Closed</span></button><button class="kit-step" type="button" data-kit="storage" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">Clear Desk</span></button></div><div class="kit-track kit-track-extra"><button class="kit-step" type="button" data-kit="3d" aria-expanded="false"><span class="kit-icon" aria-hidden="true"></span><span class="kit-name">3D</span></button></div></div>
             <div class="kit-panel" id="kit-opened" hidden>
-            <div class="kit-top"><p class="kit-when">Starting a work day: see where your projects stand and what your sessions are waiting on, recall what was decided, find a question you once typed, and queue small tasks.</p>
+            <div class="kit-top"><p class="kit-when">Start the day by checking projects, chats and open decisions. Cold Case and Lost and Found use Claude sessions or logs.</p>
             <a class="download pack-dl" href="agent-skills/kit-case-opened.zip" download="kit-case-opened.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 6</span></a></div>
             <p class="kit-crews">On this job: 4 Handlers, 2 Detectives</p>
             <ul class="kit-members"><li><a class="kit-member" data-skill="mission-brief" href="/skills/mission-brief/"><span class="km-name">/mission-brief</span></a></li><li><a class="kit-member" data-skill="badge" href="/skills/badge/"><span class="km-name">/badge</span></a></li><li><a class="kit-member" data-skill="now-and-then" href="/skills/now-and-then/"><span class="km-name">/now-and-then</span></a></li><li><a class="kit-member" data-skill="cold-case" href="/skills/cold-case/"><span class="km-name">/cold-case</span></a></li><li><a class="kit-member" data-skill="morning-paper" href="/skills/morning-paper/"><span class="km-name">/morning-paper</span></a></li><li><a class="kit-member" data-skill="lost-and-found" href="/skills/lost-and-found/"><span class="km-name">/lost-and-found</span></a></li></ul>
@@ -1438,7 +1444,7 @@
             <p class="kit-crews">On this job: 1 Handler, 2 Cleaners, 1 Detective</p>
             <ul class="kit-members"><li><a class="kit-member" data-skill="fresh" href="/skills/fresh/"><span class="km-name">/fresh</span></a></li><li><a class="kit-member" data-skill="strays" href="/skills/strays/"><span class="km-name">/strays</span></a></li><li><a class="kit-member" data-skill="stamped" href="/skills/stamped/"><span class="km-name">/stamped</span></a></li><li><a class="kit-member" data-skill="am-i-done" href="/skills/am-i-done/"><span class="km-name">/am-i-done</span></a></li></ul>
           </div><div class="kit-panel" id="kit-storage" hidden>
-            <div class="kit-top"><p class="kit-when">When things pile up: archive finished chats and remove merged worktrees and branches.</p>
+            <div class="kit-top"><p class="kit-when">Check finished worktrees and branches. The toolkit’s chat cleanup needs Claude Code Desktop.</p>
             <a class="download pack-dl" href="agent-skills/kit-clear-desk.zip" download="kit-clear-desk.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 7</span></a></div>
             <p class="kit-crews">On this job: 1 Cleaner</p>
             <ul class="kit-members"><li><a class="kit-member" data-skill="cleanup-crew" href="/skills/cleanup-crew/"><span class="km-name">/cleanup-crew</span><span class="crew-pill">6 skills in 1</span></a></li></ul>

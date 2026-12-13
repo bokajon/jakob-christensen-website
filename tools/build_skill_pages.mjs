@@ -165,6 +165,19 @@ function flowFigures(s) {
 const css = fs.readFileSync(path.join(root, "tools", "skill-page.css"), "utf8");
 const siteData = readSiteData(home, skills);
 const SOFT = ":root { --soft: #d3cfca; --learn: #7b8ec6; --hover: rgba(255, 255, 255, 0.045); } /* term tooltips (terms.js, shared with the Cases), --hover for the sidebar */";
+const installNotes = {
+  "cold-case": "This skill requires Claude Code Desktop. Install it there to collect and send answers to other sessions.",
+  "attic": "This skill requires Claude Code Desktop to archive finished sessions.",
+  "tidy-sessions": "This skill requires Claude Code Desktop and git to verify and archive sessions.",
+  "lost-and-found": "This skill searches Claude Code logs. You can run it wherever Python and those local logs are available.",
+  "stamped": "Codex Desktop can change the title tick. Claude Code Desktop can also set a separate completion marker.",
+  "cleanup-crew": "Codex can check git and preview worktree cleanup. The full cleanup needs Claude Code Desktop.",
+  "am-i-done": "Codex can check chats named in the task. Claude Code Desktop also offers session genealogy and transcript search.",
+  "fresh": "The handoff works across agents. The bundled token-counter hook is for Claude Code.",
+  "reroll": "In Codex, paste the copied prompt into a new chat. Claude Code Desktop can open it for you.",
+  "touch-grass": "Keep-awake, notifications and automatic handoffs depend on the app."
+};
+const claudeDesktopOnly = new Set(["cold-case", "attic", "tidy-sessions"]);
 const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg>';
 
 // order of the sidebar (crews in order), then any published skill in no crew; the last skill leads back to /skills/ (Jakob, 2026-12-11)
@@ -331,7 +344,7 @@ ${siteSkillDetailCss}
     <h2 id="when-the-agent-uses-it">When the agent uses it</h2>
     ${whenParas(full).map(p => `<p>${esc(p).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>`).join("\n    ")}
     <h2 id="install">Install</h2>
-    ${s.name === "badge" ? '<p>Save the download as <code>~/.agents/skills/badge/SKILL.md</code> and run <code>$badge</code> in the Codex app. To run it at the first clear task in each new project chat, accept the optional line for <code>AGENTS.md</code>. You can remove that line at any time.</p>' : `<p>Download the skill, drag it into your AI's chat and write "Install this skill." In Codex or Gemini CLI, copy the unzipped skill folder into <code>~/.agents/skills</code>. In Antigravity, copy it into <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.</p>`}
+    ${s.name === "badge" ? '<p>Save the download as <code>~/.agents/skills/badge/SKILL.md</code> and run <code>$badge</code> in the Codex app. To run it at the first clear task in each new project chat, accept the optional line for <code>AGENTS.md</code>. You can remove that line at any time.</p>' : `<p>Download the skill, drag it into a supported app and write "Install this skill."${claudeDesktopOnly.has(s.name) ? "" : ` For agents that support this skill, you can also install it manually. In Codex or Gemini CLI, copy the skill folder into <code>~/.agents/skills</code>. In Antigravity, use <code>~/.gemini/config/skills</code>. Restart the app if the skill does not show up.`}</p>${installNotes[s.name] ? `<p>${esc(installNotes[s.name])}</p>` : ""}`}
     ${flowFigures(s).join("\n    ")}
     ${factSheet(s.name)}
     ${nextSkillHtml(s)}
