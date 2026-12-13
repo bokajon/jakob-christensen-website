@@ -89,44 +89,44 @@ function legendBar(data) {
   if (golds) rows.push(`<span>${golds}Jakob's favorites</span>`);
   return rows.length ? `<p class="fav-legend">${rows.join("")}</p>` : "";
 }
-// The Skills page: three sections that fold shut and start closed, only one open at a time. Inside each, a box with groups on the left and the rows of the chosen group on the right (mockup v8, Jakob 2026-12-12).
-// Why: the page was one very long list, "Which skill when?" and the toolkits sat far apart, and with all closed the page is a calm index.
+// The Skills page: three collapsible sections, only one open at a time. Which skill when? starts open (Jakob, 2026-12-13). Inside each, a box with groups on the left and the rows of the chosen group on the right (mockup v8, Jakob 2026-12-12).
+// Why: the page was one very long list, "Which skill when?" and the toolkits sat far apart, and the guide now greets readers before the longer lists.
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 // "Which skill when?": situations, each with questions as people type them, each leading to one skill. Jakob 2026-12-12.
 const WHICH = [
   ["While you work", [
-    ["I'm away for a while. Finish the plan without me.", "touch-grass"],
-    ["The agent gives up because the direct way is blocked.", "workaround"],
     ["I have many small tasks and want them built in one go.", "mission-brief"],
+    ["Should a helper agent do this, and on which model?", "cheap-agents"],
     ["Two sessions in one repo overwrite each other's work.", "lanes"],
-    ["Should a helper agent do this, and on which model?", "cheap-agents"]]],
+    ["I'm away for a while. Finish the plan without me.", "touch-grass"],
+    ["The agent gives up because the direct way is blocked.", "workaround"]]],
   ["Before you trust a result", [
-    ["I want a second answer from a chat that never saw the first.", "reroll"],
+    ["I'm about to rewrite many files and nothing may get lost.", "nothing-lost"],
     ["The agent says 'faster' or 'unused'. Did it measure that?", "lie-detector"],
     ["Does this web page really fit, or does it only look fine?", "measure-ui"],
-    ["I'm about to rewrite many files and nothing may get lost.", "nothing-lost"],
-    ["Is my changed prompt really better, or do I only think so?", "blindfold"],
     ["Does this generated image, sound or model match my brief?", "media-review"],
+    ["I want a second answer from a chat that never saw the first.", "reroll"],
+    ["Is my changed prompt really better, or do I only think so?", "blindfold"],
     ["Are my name, paths or keys still in this folder I want to share?", "fingerprints"]]],
   ["Before you close a chat", [
-    ["This chat is getting long. Time for a fresh one?", "fresh"],
     ["Is the whole task done, so I can close this chat?", "am-i-done"],
-    ["Did I forget to push a commit?", "strays"]]],
+    ["Did I forget to push a commit?", "strays"],
+    ["This chat is getting long. Time for a fresh one?", "fresh"]]],
   ["Across sessions", [
     ["I'm back from a break. Where does my work stand?", "morning-paper"],
     ["Which of my sessions wait for an answer from me?", "cold-case"],
-    ["How can I tell Codex chats with the same title apart?", "badge"],
     ["Every new chat forgets what we decided.", "now-and-then"],
-    ["I once typed an idea into some chat. Where is it?", "lost-and-found"]]],
+    ["I once typed an idea into some chat. Where is it?", "lost-and-found"],
+    ["How can I tell Codex chats with the same title apart?", "badge"]]],
   ["Tidying up", [
+    ["My session list is full of finished chats. Clear them out.", "tidy-sessions"],
     ["Mark my finished sessions with a ✓.", "stamped"],
     ["Archive every session that has a ✓.", "attic"],
-    ["My session list is full of finished chats. Clear them out.", "tidy-sessions"],
     ["Push, archive and remove old branches in one go.", "cleanup-crew"]]],
   ["3D and game art", [
-    ["I need a batch of finished game props.", "kiln"],
     ["My 3D model is one solid piece. I want to split it into parts and make those parts move.", "chop-shop"],
-    ["I want pixel sprites from a moving 3D model.", "sprite-shop"]]],
+    ["I want pixel sprites from a moving 3D model.", "sprite-shop"],
+    ["I need a batch of finished game props.", "kiln"]]],
 ];
 // one split box: tabs on the left (icon or number, name, count), the panel of the chosen tab on the right
 function splitBox(label, tabs) {
@@ -134,8 +134,8 @@ function splitBox(label, tabs) {
   const panels = tabs.map((t, i) => `<section class="as-panel" role="tabpanel" id="${t.id}" aria-labelledby="t-${t.id}"${i ? " hidden" : ""}>${t.body}</section>`).join("");
   return `<div class="as-box as-split"><div class="as-nav" role="tablist" aria-orientation="vertical" aria-label="${esc(label)}">${nav}</div><div class="as-detail">${panels}</div></div>`;
 }
-const secHead = (id, title, sub, cls = "") => `<header class="id-sec${cls}" id="${id}"><h2><button type="button" class="sec-fold" aria-expanded="false" aria-controls="${id}-body"><span class="sec-t">${title}</span><span class="sec-chev" aria-hidden="true">&#9662;</span></button></h2><p>${sub}</p></header>`;
-const secBody = (id, inner) => `<div class="sec-body" id="${id}-body" hidden>${inner}</div>`;
+const skillSection = (id, title, sub, inner, { className = "", open = false } = {}) =>
+  `<header class="id-sec${className ? " " + className : ""}" id="${id}"><h2><button type="button" class="sec-fold" aria-expanded="${open}" aria-controls="${id}-body"><span class="sec-t">${title}</span><span class="sec-chev" aria-hidden="true">&#9662;</span></button></h2><p>${sub}</p></header><div class="sec-body" id="${id}-body"${open ? "" : " hidden"}>${inner}</div>`;
 export function skillsMain(data) {
   const total = WHICH.reduce((n, [, r]) => n + r.length, 0);
   const which = splitBox("Situations", WHICH.map(([name, rows]) => ({
@@ -153,9 +153,9 @@ export function skillsMain(data) {
     body: `<p class="as-lead">${esc(k.when)}</p><div class="as-rows">${k.members.map((m) => `<div class="as-row"><b><a href="/skills/${m}/">/${m}</a></b><span>${esc(sums[m] || "")}</span></div>`).join("")}</div>${k.zip ? `<p class="id-zip"><a class="pj-go" href="${abs(k.zip)}" download>Toolkit ZIP · ${k.zipCount || k.members.length}</a></p>` : ""}`,
   })));
   return `<header class="sn-head"><h1>Skills</h1><p>Tools for coding agents, each one grown out of my own workflow. Take what fits and adjust it to your liking.</p></header>
-    ${secHead("which-skill", "Which skill when?", `${total} everyday problems, each with the skill that solves it.`)}${secBody("which-skill", which)}
-    ${secHead("all-skills", "All skills", "Grouped by the kind of job they do.", " id-sec-all")}${secBody("all-skills", legendBar(data) + crews)}
-    ${secHead("toolkits", "Toolkits", "One set for each stage of work.")}${secBody("toolkits", kits)}`;
+    ${skillSection("which-skill", "Which skill when?", `${total} everyday problems, each with the skill that solves it.`, which, { open: true })}
+    ${skillSection("all-skills", "All skills", "Grouped by the kind of job they do.", legendBar(data) + crews, { className: "id-sec-all" })}
+    ${skillSection("toolkits", "Toolkits", "One set for each stage of work.", kits)}`;
 }
 
 export function projectsMain(data) {
@@ -237,7 +237,7 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
 .layout-nav > main { padding: 2.6rem 0.5rem 2rem; } /* 0.5rem keeps the one-line-wrap check green on all skill pages at 650 and 1280 px */`;
 
 
-// Skills page: a click on a crew or toolkit heading folds that section (height 250 ms ease), all start open.
+// Skills page: a click on a crew or toolkit heading folds that section (height 250 ms ease). Which skill when? starts open.
 // A jump from the sidebar to a folded section opens it first.
 export const sitePagesJs = `
 <script>

@@ -132,8 +132,8 @@ export function readPieces(homeSrc) {
   const pu = s.indexOf('<ul class="projects pgrid">', p0);
   const pe = s.indexOf("        </ul>", pu) + "        </ul>".length;
   const p1 = s.indexOf("</section>", pe) + "</section>".length;
-  // Icon, short line and arrow belong to the homepage rows only: the side lists keep name, address and the full text as before.
-  let projects = s.slice(pu, pe).replace(/\s*<svg class="proj-ic[\s\S]*?<\/svg>/g, "").replace(/\s*<span class="proj-(?:sum|arrow)"[^>]*>[\s\S]*?<\/span>/g, "");
+  // Icon and short line belong to the homepage rows only: the side lists keep name, address and the full text as before.
+  let projects = s.slice(pu, pe).replace(/\s*<svg class="proj-ic[\s\S]*?<\/svg>/g, "").replace(/\s*<span class="proj-sum"[^>]*>[\s\S]*?<\/span>/g, "");
   projects = projects.replace(/<li>[\s\S]*?<\/li>/g, (b) => {
     const d = b.match(/<p class="desc">([\s\S]*?)<\/p>/);
     if (!d) return b;
