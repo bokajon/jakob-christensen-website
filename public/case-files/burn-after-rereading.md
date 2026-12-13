@@ -1,6 +1,6 @@
 *Case #007: Burn After Rereading*
 
-# 4 Rules + 2 Habits to price every line of your rules and hooks
+# 4 Rules + 2 Habits to price each rule and hook
 
 Jakob Christensen · 2026-12-09
 

@@ -65,7 +65,7 @@ Rule for your agent: Never report "done" while something is open. Before you rep
 - [Case #004: The Unusual Suspects](https://jakobchristensen.com/case-files/the-unusual-suspects/): 7 Rules to keep parallel Agent Sessions stable
 - [Case #005: The Chat That Knew Too Much](https://jakobchristensen.com/case-files/the-chat-that-knew-too-much/): 2 Rules to start a fresh chat before the context gets long
 - [Case #006: The Talented Mr. Sonnet](https://jakobchristensen.com/case-files/the-talented-mr-sonnet/): 2 Rules + 2 Habits to pick the right model
-- [Case #007: Burn After Rereading](https://jakobchristensen.com/case-files/burn-after-rereading/): 4 Rules + 2 Habits to price every line of your rules and hooks
+- [Case #007: Burn After Rereading](https://jakobchristensen.com/case-files/burn-after-rereading/): 4 Rules + 2 Habits to price each rule and hook
 - [Case #008: Strangers in a Repo](https://jakobchristensen.com/case-files/strangers-in-a-repo/): 3 Rules + 4 Habits to run three agents with one in charge
 - [Case #009: The Silence of the Agent](https://jakobchristensen.com/case-files/the-silence-of-the-agent/): 4 Rules + 1 Habit against stopping early
 - [Case #010: The Correction Always Rings Twice](https://jakobchristensen.com/case-files/the-correction-always-rings-twice/): 7 Rules + 5 Habits to stop repeating corrections

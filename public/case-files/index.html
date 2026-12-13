@@ -248,20 +248,6 @@ main details:not(.terms) tr:last-child td { border-bottom: 0; }
 @media (prefers-reduced-motion:reduce){.sh-title,.sh-head::after{transition:none}.sh-body>*{animation:none}}
 @media (max-width:40rem){.sh-lab{min-width:0;flex-basis:100%}}
 
-.sm-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:1.6rem;margin:2.2rem 0}
-.sm-panel{border-top:1px solid var(--border);padding:1.35rem 0 0}
-.sm-panel h2{margin:0 0 .3rem;font-size:1.4rem}
-.sm-sub{margin:0 0 .9rem;color:var(--muted)}
-.sm-scroll{overflow:auto;max-height:24rem;border:1px solid var(--border);border-radius:8px}
-.sm-tab{border-collapse:collapse;width:100%;font-size:.9rem}
-.sm-tab th,.sm-tab td{padding:.35rem .6rem;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
-.sm-tab thead th{position:sticky;top:0;background:#1c1a19;color:var(--muted);font-weight:600;z-index:1}
-.sm-tab tbody th a{color:var(--accent);text-decoration:none;font-weight:500}
-@media (pointer:coarse){.sm-tab tbody th a{display:inline-block;padding-block:.6rem;margin-block:-.6rem}} /* touch: finger-sized tap area on the skill links (mobile pass 2026-12-11) */
-.sm-yes{color:var(--fg)}
-.sm-nt{color:var(--muted);opacity:.7}
-.sm-no{color:var(--fg);font-weight:600}
-.sm-note{margin:.7rem 0 0;font-size:.85rem;color:var(--muted)}
 .sm-rule{border-top:1px solid var(--border);padding:1rem 0 .2rem;display:grid;grid-template-columns:2.2rem minmax(0,1fr);column-gap:.8rem}
 .sm-rule::before{content:"01";font-weight:700;color:var(--accent);line-height:1.5rem}
 .sm-rule h3{margin:0 0 .4rem;font-size:1.1rem}
@@ -661,7 +647,7 @@ body > .view-toggle { display: none !important; }
       <li><a href="/case-files/the-unusual-suspects/">Case #004: The Unusual Suspects</a><span class="cs">7 Rules to keep parallel Agent Sessions stable</span></li>
       <li><a href="/case-files/the-chat-that-knew-too-much/">Case #005: The Chat That Knew Too Much</a><span class="cs">2 Rules to start a fresh chat before the context gets long</span></li>
       <li><a href="/case-files/the-talented-mr-sonnet/">Case #006: The Talented Mr. Sonnet</a><span class="cs">2 Rules + 2 Habits to pick the right model</span></li>
-      <li><a href="/case-files/burn-after-rereading/">Case #007: Burn After Rereading</a><span class="cs">4 Rules + 2 Habits to price every line of your rules and hooks</span></li>
+      <li><a href="/case-files/burn-after-rereading/">Case #007: Burn After Rereading</a><span class="cs">4 Rules + 2 Habits to price each rule and hook</span></li>
       <li><a href="/case-files/strangers-in-a-repo/">Case #008: Strangers in a Repo</a><span class="cs">3 Rules + 4 Habits to run three agents with one in charge</span></li>
       <li><a href="/case-files/the-silence-of-the-agent/">Case #009: The Silence of the Agent</a><span class="cs">4 Rules + 1 Habit against stopping early</span></li>
       <li><a href="/case-files/the-correction-always-rings-twice/">Case #010: The Correction Always Rings Twice</a><span class="cs">7 Rules + 5 Habits to stop repeating corrections</span></li>
@@ -723,101 +709,6 @@ body > .view-toggle { display: none !important; }
       <li><a href="/case-files/the-correction-always-rings-twice/#run-on-your-logs">Case #010</a><span class="cs">How often did an agent change your rules file, and on which days?</span></li>
     </ul>
     <p><a href="/case-files/the-talented-mr-sonnet/#reproduce">Case #006</a> also offers a test kit to compare models on your own code. It starts new Claude Code runs that count toward your usage.</p>
-    <div class="sm-wrap">
-<section class="sm-panel" id="compat"><h2>Where the skills run</h2>
-<p class="sm-sub">Which agents and systems each skill has been used with. Anything I have not tried is shown as not tested.</p>
-<div class="sm-scroll"><table class="sm-tab"><thead><tr><th>Skill</th><th>Claude Code CLI</th><th>Claude Code Desktop</th><th>Codex</th><th>Windows</th><th>macOS</th><th>Linux</th></tr></thead><tbody>
-<tr><th scope="row"><a href="/skills/mission-brief/">/mission-brief</a></th>
-<td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td>
-<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
-<tr><th scope="row"><a href="/skills/cheap-agents/">/cheap-agents</a></th>
-<td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td>
-<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
-<tr><th scope="row"><a href="/skills/lanes/">/lanes</a></th>
-<td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-no">commit failed</span></td>
-<td><span class="sm-yes">needs Windows</span></td><td><span class="sm-no">no</span></td><td><span class="sm-no">no</span></td></tr>
-<tr><th scope="row"><a href="/skills/fresh/">/fresh</a></th>
-<td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td>
-<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
-<tr><th scope="row"><a href="/skills/now-and-then/">/now-and-then</a></th>
-<td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td>
-<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
-<tr><th scope="row"><a href="/skills/touch-grass/">/touch-grass</a></th>
-<td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td>
-<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
-<tr><th scope="row"><a href="/skills/cold-case/">/cold-case</a></th>
-<td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-nt">not tested</span></td>
-<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
-<tr><th scope="row"><a href="/skills/chop-shop/">/chop-shop</a></th>
-<td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td>
-<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
-<tr><th scope="row"><a href="/skills/sprite-shop/">/sprite-shop</a></th>
-<td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td>
-<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
-<tr><th scope="row"><a href="/skills/kiln/">/kiln</a></th>
-<td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td>
-<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
-<tr><th scope="row"><a href="/skills/workaround/">/workaround</a></th>
-<td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td>
-<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
-<tr><th scope="row"><a href="/skills/reroll/">/reroll</a></th>
-<td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td>
-<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
-<tr><th scope="row"><a href="/skills/cleanup-crew/">/cleanup-crew</a></th>
-<td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-nt">not tested</span></td>
-<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
-<tr><th scope="row"><a href="/skills/strays/">/strays</a></th>
-<td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td>
-<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
-<tr><th scope="row"><a href="/skills/tidy-sessions/">/tidy-sessions</a></th>
-<td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-nt">not tested</span></td>
-<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
-<tr><th scope="row"><a href="/skills/tidy-worktrees/">/tidy-worktrees</a></th>
-<td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td>
-<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
-<tr><th scope="row"><a href="/skills/stamped/">/stamped</a></th>
-<td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-nt">not tested</span></td>
-<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
-<tr><th scope="row"><a href="/skills/attic/">/attic</a></th>
-<td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-nt">not tested</span></td>
-<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
-<tr><th scope="row"><a href="/skills/morning-paper/">/morning-paper</a></th>
-<td><span class="sm-nt">not tested</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-nt">not tested</span></td>
-<td><span class="sm-yes">needs Windows</span></td><td><span class="sm-no">no</span></td><td><span class="sm-no">no</span></td></tr>
-<tr><th scope="row"><a href="/skills/lost-and-found/">/lost-and-found</a></th>
-<td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-nt">not tested</span></td>
-<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
-<tr><th scope="row"><a href="/skills/fingerprints/">/fingerprints</a></th>
-<td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td>
-<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
-<tr><th scope="row"><a href="/skills/nothing-lost/">/nothing-lost</a></th>
-<td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td>
-<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
-<tr><th scope="row"><a href="/skills/lie-detector/">/lie-detector</a></th>
-<td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td>
-<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
-<tr><th scope="row"><a href="/skills/blindfold/">/blindfold</a></th>
-<td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td>
-<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
-<tr><th scope="row"><a href="/skills/measure-ui/">/measure-ui</a></th>
-<td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td>
-<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
-<tr><th scope="row"><a href="/skills/media-review/">/media-review</a></th>
-<td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td>
-<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
-<tr><th scope="row"><a href="/skills/am-i-done/">/am-i-done</a></th>
-<td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td>
-<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
-<tr><th scope="row"><a href="/skills/sweep/">/sweep</a></th>
-<td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td>
-<td><span class="sm-yes">needs Windows</span></td><td><span class="sm-no">no</span></td><td><span class="sm-no">no</span></td></tr>
-<tr><th scope="row"><a href="/skills/unrobot/">/unrobot</a></th>
-<td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td><td><span class="sm-yes">yes</span></td>
-<td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
-</tbody></table></div>
-<p class="sm-note">I tested every skill in Claude Code Desktop on Windows 10, which is the only system I have tried. The CLI and Codex columns show yes where the Skills page tags the skill for those agents. A skill tagged for Claude Code Desktop only is shown as not tested in the CLI and in Codex. For /lanes I ran it in Codex: it created the worktree and the branch, but the sandbox blocked the commit, so the integration script was not run.</p></section>
-
-</div>
     <p class="changelog"><span>Updated: 2026-12-11</span><span>2026-12-11: Shortened, no rule or test result removed.</span></p>
   </main><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">
@@ -910,7 +801,7 @@ body > .view-toggle { display: none !important; }
             <li>
               <a class="skill-head case-link" href="/case-files/burn-after-rereading/">
                 <h4><span class="case-no">Case #007</span> Burn After Rereading</h4>
-                <span class="skill-sum">4 Rules + 2 Habits to <b>price every line</b> of your rules and hooks</span>
+                <span class="skill-sum">4 Rules + 2 Habits to <b>price each rule</b> and hook</span>
               </a>
             </li>
             <li>

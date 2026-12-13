@@ -1,6 +1,7 @@
 // Sidebar content and page bodies for the Skills pages, the new /skills/ and /projects/ pages (Jakob, 2026-12-11).
 // The sidebar frame and all its CSS come from tools/case_nav.mjs (shared, not copied). Used by tools/build_skill_pages.mjs.
 // Skills and Projects read like the article pages, not like the homepage: big left-aligned title with a line below, no cards.
+import { readFileSync } from "node:fs";
 import { readPieces } from "./casebook.mjs";
 import { tipEsc } from "./case_nav.mjs";
 
@@ -136,6 +137,8 @@ function splitBox(label, tabs) {
 }
 const skillSection = (id, title, sub, inner, { className = "", open = false } = {}) =>
   `<header class="id-sec${className ? " " + className : ""}" id="${id}"><h2><button type="button" class="sec-fold" aria-expanded="${open}" aria-controls="${id}-body"><span class="sec-t">${title}</span><span class="sec-chev" aria-hidden="true">&#9662;</span></button></h2><p>${sub}</p></header><div class="sec-body" id="${id}-body"${open ? "" : " hidden"}>${inner}</div>`;
+const skillCompatibility = readFileSync(new URL("./skill-compatibility.html", import.meta.url), "utf8").trim();
+
 export function skillsMain(data) {
   const total = WHICH.reduce((n, [, r]) => n + r.length, 0);
   const which = splitBox("Situations", WHICH.map(([name, rows]) => ({
@@ -155,7 +158,8 @@ export function skillsMain(data) {
   return `<header class="sn-head"><h1>Skills</h1><p>Tools for coding agents, built for my workflow. Take what fits and make it yours.</p></header>
     ${skillSection("which-skill", "Which skill when?", `${total} everyday problems, each with the skill that solves it.`, which, { open: true })}
     ${skillSection("all-skills", "All skills", "Grouped by the kind of job they do.", legendBar(data) + crews, { className: "id-sec-all" })}
-    ${skillSection("toolkits", "Toolkits", "One set for each stage of work.", kits)}`;
+    ${skillSection("toolkits", "Toolkits", "One set for each stage of work.", kits)}
+    ${skillSection("compat", "Where the skills run", "Which agents and systems each skill has been used with. Anything I have not tried is shown as not tested.", skillCompatibility)}`;
 }
 
 export function projectsMain(data) {
@@ -238,7 +242,18 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
 export const siteSkillDetailCss = `${sitePagesCss}
 .layout-nav > main { padding: 2.6rem 0.5rem 2rem; } /* 0.5rem keeps the one-line-wrap check green on all skill pages at 650 and 1280 px */`;
 
-export const siteIndexCss = `${sitePagesCss}
+export const siteIndexCss = `
+.sm-scroll{overflow:auto;max-height:24rem;border:1px solid var(--border);border-radius:8px}
+.sm-tab{border-collapse:collapse;width:100%;font-size:.9rem}
+.sm-tab th,.sm-tab td{padding:.35rem .6rem;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
+.sm-tab thead th{position:sticky;top:0;background:#1c1a19;color:var(--muted);font-weight:600;z-index:1}
+.sm-tab tbody th a{color:var(--accent);text-decoration:none;font-weight:500}
+@media (pointer:coarse){.sm-tab tbody th a{display:inline-block;padding-block:.6rem;margin-block:-.6rem}} /* touch: finger-sized tap area on the skill links (mobile pass 2026-12-11) */
+.sm-yes{color:var(--fg)}
+.sm-nt{color:var(--muted);opacity:.7}
+.sm-no{color:var(--fg);font-weight:600}
+.sm-note{margin:.7rem 0 0;font-size:.85rem;color:var(--muted)}
+${sitePagesCss}
 .layout-nav > main { padding: 3rem 1rem 2rem; } /* Match the main column on Cases. */
 @media (max-width: 60rem) {
   .layout-nav > main { padding: 0.5rem 0 2rem; }
