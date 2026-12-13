@@ -74,7 +74,7 @@ export function caseNavHtml(slug) {
   const ALL = [["000", "", "Introduction", "", "Ten case studies from my work with Claude Code and Codex, the rules that come back across them and the findings that went against what I expected."], ...CASES];
   const items = ALL.map((c, i) => i === ci + 1 ? `<li><a href="/case-files/${c[1] ? c[1] + "/" : ""}" aria-current="page"><span class="cs-lab">${c[2].replace(/ (\S+)$/, "&nbsp;$1")}</span><span class="cs-no">${c[0]}</span></a><ol class="cs-toc" aria-label="On this page"></ol></li>` : `<li><a href="/case-files/${c[1] ? c[1] + "/" : ""}"><span class="cs-lab">${c[2].replace(/ (\S+)$/, "&nbsp;$1")}</span><span class="cs-no">${c[0]}</span></a></li>`).join("");
   const bar = ci < 0 ? `<span><span class="cs-no">000</span>&nbsp; Introduction</span>` : `<span><span class="cs-no">${CASES[ci][0]}</span>&nbsp; ${CASES[ci][2]}</span>`;
-  return navHtml({ on: "Cases", label: "Case Files and site", bar, body: `<p class="cs-h cs-first">Case Files</p><ol>${items}</ol>`, progress: true, toggle: "All cases" });
+  return navHtml({ on: "Cases", label: "Case Files and site", bar, body: `<ol>${items}</ol>`, progress: true, toggle: "All cases" });
 }
 
 // The shared sidebar of every page with the new navigation. on = the current row-2 link, bar = what the closed bar shows on narrow
@@ -84,12 +84,13 @@ export function navHtml({ on, label, bar, body, progress, toggle }) {
   const who = `<div class="cs-who"><a class="tb-home" href="/"><img src="${LOGO}" alt="" width="26" height="26"><span class="tb-name">Jakob Christensen</span></a></div>`;
   // Mail, LinkedIn and accessibility as three icon-only buttons under the site links (Jakob, 2026-12-12, was a "Contact me" button with text).
   // Earlier: the mail icon next to the name looked like an orphan (Jakob, 2026-12-11).
-  // Below, not between name and links: Jakob compared both on real pages and chose below (2026-12-11).
+  // Below the whole list since 2026-12-13 (Jakob picked mockup 17 of 20): the site links become the header of the list, the icons sit under it
+  // in their own .cs-top (the copy script looks for closest(".cs-top")), so on narrow screens they stay visible under the closed bar.
   // A click copies the address (mailto was always annoying to him), then a small card offers "Open mail app" for those who want mailto (Jakob, 2026-12-11).
   // The href stays mailto, so right-click "Copy email address", middle or Ctrl click and pages without JS open the mail program.
   const contact = `<div class="cs-mail"><a class="cs-contact" href="mailto:${ADDR}" data-act="mail" aria-label="Contact me: copy email address ${ADDR}" data-tb-tip="Contact me:&#10;${ADDR}">${MAIL_ICON}</a><a class="cs-li" href="${LINKEDIN}" target="_blank" rel="noopener" aria-label="LinkedIn profile" data-tb-tip="LinkedIn">${LINKEDIN_ICON}</a><div class="cs-copied" role="status" aria-live="polite"><span>Email copied</span><a href="mailto:${ADDR}" target="_blank" rel="noopener">Open mail app</a></div><button type="button" class="a11y-open" data-a11y-open aria-label="Accessibility settings" data-tip="Accessibility settings"></button></div>`;
   const row = `<nav class="cs-site" aria-label="Site">${SITE.map(([t, h]) => `<a href="${h}"${t === on ? ' class="is-on"' : ""}>${t}</a>`).join("")}</nav>`;
-  return `${progress ? '<div class="pg-prog" aria-hidden="true"><span></span></div>\n  ' : ""}<aside class="cs-side" aria-label="${label}"><div class="cs-top">${who}${row}${contact}</div>${body ? `<button class="cs-toggle" type="button" aria-expanded="false" aria-label="${toggle}" title="${toggle}">${bar}<span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body">${body}</div>` : ""}</aside>
+  return `${progress ? '<div class="pg-prog" aria-hidden="true"><span></span></div>\n  ' : ""}<aside class="cs-side" aria-label="${label}"><div class="cs-top">${who}${row}</div>${body ? `<button class="cs-toggle" type="button" aria-expanded="false" aria-label="${toggle}" title="${toggle}">${bar}<span class="cs-chev" aria-hidden="true">&#9662;</span></button><div class="cs-body">${body}</div>` : ""}<div class="cs-top cs-foot">${contact}</div></aside>
   <div class="tb-scroll">`;
 }
 
@@ -114,7 +115,10 @@ body > .view-toggle { display: none !important; }
 .cs-side a:hover, .cs-side a:focus-visible { color: var(--fg); }
 .cs-side a[aria-current="page"], .cs-side a.is-on { color: var(--accent); }
 /* logo + name and the three site links are exactly the same width (Jakob, 2026-12-11): the wrapper is as wide as the wider of the two, the links spread over it, "Contact me" below spans the same width */
-.cs-top { display: grid; width: max-content; margin: 0 0 1.5rem 0.6rem; }
+/* --sb-x: one left edge for everything in the sidebar (Jakob, 2026-12-13): logo, site links, both lines, the icons, the group headings and the
+   left edge of the case numbers 000-010, which hang 0.55rem + their own width left of the list line (1.9rem in). Measured: 0.6rem put the numbers 8 page px left of the rest. */
+.cs-side { --sb-x: 0.1rem; }
+.cs-top { display: grid; width: max-content; margin: 0 0 1.5rem var(--sb-x); }
 .cs-who { display: flex; align-items: center; margin: 0 0 0.6rem; position: relative; }
 .cs-side a.cs-contact, .cs-side a.cs-li { position: relative; display: inline-grid; place-items: center; flex: none; box-sizing: border-box; width: 2.1rem; height: 2.1rem; padding: 0; border: 1px solid var(--border); border-radius: 0.5rem; color: var(--muted); transition: color 0.15s ease, border-color 0.15s ease; } /* the size of the accessibility button */
 .cs-side a.cs-contact:hover, .cs-side a.cs-contact:focus-visible, .cs-side a.cs-li:hover, .cs-side a.cs-li:focus-visible { color: var(--accent); border-color: var(--accent); }
@@ -139,11 +143,16 @@ body > .view-toggle { display: none !important; }
 .cs-side .cs-copied a { color: var(--accent); }
 .cs-side .cs-copied a:hover, .cs-side .cs-copied a:focus-visible { color: var(--fg); }
 .cs-who .tb-home { display: flex; align-items: center; gap: 0.5rem; color: var(--fg); font-weight: 600; font-size: 1.05rem; letter-spacing: 0.01em; white-space: nowrap; }
-.cs-who .tb-home img { width: 1.6rem; height: 1.6rem; border-radius: 0.35rem; display: block; filter: grayscale(1); transition: filter 0.15s ease; transform: translateY(1.5px) scale(0.93); transform-origin: right center; } /* Enlarge the logo around its vertical center and keep the gap to the name. */
+.cs-who .tb-home img { width: 1.6rem; height: 1.6rem; border-radius: 0.35rem; display: block; filter: grayscale(1); transition: filter 0.15s ease; transform: translateY(1.5px) scale(0.93); transform-origin: right center; margin-left: calc(-0.07 * 1.6rem); } /* Enlarge the logo around its vertical center and keep the gap to the name. */
 .cs-who .tb-home:hover img, .cs-who .tb-home:focus-visible img { filter: none; } /* hover shows the original logo colours (Jakob, 2026-12-11) */
 .cs-who .tb-home:hover .tb-name { color: var(--accent); }
 .cs-who .tb-name { color: var(--soft); transition: color 0.15s ease; position: relative; top: 0.04em; } /* top: the box was centred but the capitals sat 0.6 px above the logo centre (measured 2026-12-11), dimmed one step, full white read too bright (Jakob, 2026-12-11) */
-.cs-site { display: flex; justify-content: space-between; gap: 1.1rem; margin: 0; }
+.cs-site { display: flex; justify-content: space-between; gap: 1.1rem; margin: 0.9rem 0 0; padding-top: 0.9rem; border-top: 1px solid var(--border); } /* a line between the name and the site links, which head the list below (Jakob, 2026-12-13, mockup 12) */
+.cs-top { margin-bottom: 0.9rem; }
+/* mail, LinkedIn, accessibility under the list: a line as wide as the one above (--cs-top-w, set by the script), icons without frames (Jakob, 2026-12-13, mockup 17) */
+.cs-side .cs-foot { display: block; width: var(--cs-top-w, max-content); margin: 1.6rem 0 0 var(--sb-x); padding-top: 0.8rem; border-top: 1px solid var(--border); }
+.cs-foot .cs-mail { margin: 0 0 0 -0.41rem; gap: 0.15rem; } /* -0.41rem: the mail glyph starts 0.41rem inside its button (0.35rem centring + the stroke), so its left stroke sits on the edge */
+.cs-side .cs-foot a.cs-contact, .cs-side .cs-foot a.cs-li, .cs-foot .a11y-open, .cs-side .cs-foot a.cs-contact:hover, .cs-side .cs-foot a.cs-li:hover, .cs-foot .a11y-open:hover, .cs-foot .a11y-open[aria-expanded=true], .cs-foot.is-copied a.cs-contact { border-color: transparent; }
 .cs-site a { padding: 0.1rem 0; }
 .cs-side ol { list-style: none; margin: 0; padding: 0 0 0 1.9rem; }
 .cs-side li a { position: relative; display: block; padding: 0.32rem 0 0.32rem 0.75rem; border-left: 2px solid var(--border); }
@@ -151,8 +160,8 @@ body > .view-toggle { display: none !important; }
 .cs-no { font-family: var(--f-names); font-size: 0.8rem; opacity: 0.75; }
 .cs-side li .cs-no { position: absolute; right: calc(100% + 0.55rem); top: 0.5rem; opacity: 0.5; }
 .cs-side li a[aria-current="page"] .cs-no { opacity: 0.9; }
-.cs-side .cs-h { margin: 1.3rem 0 0.4rem 0.6rem; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); opacity: 0.8; }
-.cs-side ol.cs-flat { padding-left: 0.6rem; }
+.cs-side .cs-h { margin: 1.3rem 0 0.4rem var(--sb-x); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); opacity: 0.8; }
+.cs-side ol.cs-flat { padding-left: var(--sb-x); }
 .cs-side ol.cs-flat li a { padding: 0.2rem 0 0.2rem 0.75rem; }
 .cs-side .cs-n { font-size: 0.74rem; opacity: 0.55; margin-left: 0.35rem; }
 .cs-side .cs-first { margin-top: 0; }
@@ -185,6 +194,7 @@ body > .view-toggle { display: none !important; }
   .layout-nav > * { grid-column: 1; }
   .cs-side { padding: 1rem 1rem 0; }
   .cs-top { margin-left: 0; }
+  .cs-side .cs-foot { margin: 1rem 0; }
   .cs-toggle { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 0.8rem; font: inherit; color: var(--fg); background: var(--hover); border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.6rem 0.9rem; cursor: pointer; text-align: left; }
   .cs-toggle .cs-chev { transition: transform 0.25s ease; color: var(--muted); }
   .cs-side.is-open .cs-toggle .cs-chev { transform: rotate(180deg); }
@@ -206,6 +216,10 @@ export const caseNavJs = `<script>
 (function () {
   var ADDR = "${ADDR}", side = document.querySelector(".cs-side"), box = document.querySelector(".tb-scroll"), line = document.querySelector(".pg-prog span");
   var narrow = window.matchMedia("(max-width: 60rem)"), calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  // The line over the icons at the bottom is as wide as the name block on top (Jakob, 2026-12-13). offsetWidth is in page pixels, like the CSS.
+  var head = side && side.querySelector(".cs-top:not(.cs-foot)");
+  function topWidth() { if (head) side.style.setProperty("--cs-top-w", head.offsetWidth + "px"); }
+  topWidth(); if (document.fonts) document.fonts.ready.then(topWidth);
   // "Contact me" copies the address, then a card says so and offers "Open mail app". Ctrl, Shift or Cmd click behave like a normal mailto link.
   // Without clipboard access the card shows the address to select by hand instead of "Email copied".
   document.querySelectorAll('[data-act="mail"]').forEach(function (b) {
