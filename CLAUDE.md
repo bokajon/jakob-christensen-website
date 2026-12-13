@@ -33,6 +33,7 @@ Short version since 2026-12-09. The full old text with every date and Jakob quot
 - Homepage, 2026-12-14 (Jakob). The Coming Soon labels draw their angles on each load, always in opposite directions and within the previous upper label's maximum angle.
 - Homepage, 2026-12-14 (Jakob). No blur on the start page turns off both blur and dimming.
 - Homepage, 2026-12-14 (Jakob). Blur starts a little stronger on the neighbouring skill rows.
+- Homepage, 2026-12-14 (Jakob). The subtitle Tools, Toys & Tinkering is 5 percent smaller.
 - Body text wraps greedily: `text-wrap: wrap`, never `pretty`, `balance` only on headings, no `max-width` on paragraphs inside cards. `noOrphans()` glues the last two words once.
 - All bars of a chart look the same: no bar brighter, dimmer or in another colour to point at it (Jakob, 2026-12-11). `tools/check_equal_bars.mjs` fails on a `-hi` row or a `mark` bar.
 - An open skill is the focus (depth of field): the other rows of its group blur by distance, the rest of the page most, only while the skill and its group are open. Blur only named areas with `filter: blur() opacity()`, never plain `opacity` on siblings, and never body-level helpers. "New here?" links open the skill in place, no scroll above 768 px. Why: Jakob, 2026-12-13, the mockup stayed blurred after a click on Fixers and showed the hidden dot tooltip as a white line above /kiln.
