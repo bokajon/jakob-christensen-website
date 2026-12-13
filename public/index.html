@@ -483,7 +483,7 @@
   .kit-when { margin: 0; flex: 1 1 18rem; font-size: 1rem; color: var(--fg); text-wrap: wrap; }
   .kit-crews { margin: 0.35rem 0 0.7rem; font-size: 0.8rem; color: var(--muted); }
   .kit-members { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
-  .kit-member { display: inline-flex; align-items: baseline; gap: 0.5rem; padding: 0.3rem 0.65rem; border: 1px solid var(--border-strong); border-radius: 0.5rem; background: transparent; color: var(--fg); font: inherit; cursor: pointer; }
+  .kit-member { display: inline-flex; align-items: baseline; gap: 0.5rem; padding: 0.3rem 0.65rem; border: 1px solid var(--border-strong); border-radius: 0.5rem; background: transparent; color: var(--fg); font: inherit; text-decoration: none; }
   .kit-member:hover { border-color: var(--accent); }
   .km-name { font-family: var(--f-names); font-size: 0.9rem; }
   /* Hire all ZIP pill looks like the ZIP pill of a single skill: muted at rest, gold on hover (Jakob, 2026-12-10) */
@@ -501,16 +501,13 @@
   @media (prefers-reduced-motion: reduce) { .group[open] .crew-zip { animation: none; transition: none; } }
   @media (max-width: 40rem) { .group-head { flex-wrap: wrap; } .group-meta { display: contents; } .group-count { margin-left: auto; } .crew-zip { order: 3; flex: 1 0 100%; margin: 0.7rem 0 0; } }
   .skills details { transition: box-shadow .6s ease; }
-  .skills details.kit-flash { box-shadow: 0 0 0 2px var(--accent), 0 0 28px -4px var(--accent-soft); }
-  .kit-chip-flash { animation: chip-flash 1.4s ease; }
-  @keyframes chip-flash { 30% { box-shadow: 0 0 0 2px var(--accent); } }
   .kit-trail { position: fixed; left: 50%; bottom: 1.25rem; z-index: 30; display: flex; align-items: center; gap: .85rem; max-width: calc(100vw - 1.5rem); padding: .5rem .5rem .5rem 1rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface); color: var(--fg); box-shadow: var(--rest); font-size: .9rem; opacity: 0; transform: translate(-50%, .75rem); pointer-events: none; transition: opacity .35s ease, transform .35s ease; }
   .kit-trail.is-on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
   .kit-trail .where { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .kit-trail .where b { color: var(--fg); font-weight: 600; }
   .kit-trail button { flex: none; display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .85rem; border: 1px solid var(--accent-soft); border-radius: 999px; background: var(--accent-tint); color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; transition: background .2s ease; }
   .kit-trail button:hover, .kit-trail button:focus-visible { background: var(--accent-soft); color: var(--fg); outline: none; }
-  @media (prefers-reduced-motion: reduce) { .kit-trail, .skills details { transition: none; } .kit-chip-flash { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .kit-trail, .skills details { transition: none; } }
   /* Quiet polish (Jakob, 2026-12-06: direction 1 chosen). The connector between kit steps stays short, as before. */
   :root .group-text { display: inline-flex; flex-direction: column; min-width: 0; }
   :root .skill-group { display: flex; flex: 0 1 auto; align-self: center; min-width: 0; }
@@ -1226,32 +1223,32 @@
             <div class="kit-top"><p class="kit-when">Starting a work day: see where your projects stand and what your sessions are waiting on, recall what was decided, find a question you once typed, and queue small tasks.</p>
             <a class="download pack-dl" href="agent-skills/kit-case-opened.zip" download="kit-case-opened.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 6</span></a></div>
             <p class="kit-crews">On this job: 4 Handlers, 2 Detectives</p>
-            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="mission-brief"><span class="km-name">/mission-brief</span></button></li><li><button type="button" class="kit-member" data-skill="badge"><span class="km-name">/badge</span></button></li><li><button type="button" class="kit-member" data-skill="now-and-then"><span class="km-name">/now-and-then</span></button></li><li><button type="button" class="kit-member" data-skill="cold-case"><span class="km-name">/cold-case</span></button></li><li><button type="button" class="kit-member" data-skill="morning-paper"><span class="km-name">/morning-paper</span></button></li><li><button type="button" class="kit-member" data-skill="lost-and-found"><span class="km-name">/lost-and-found</span></button></li></ul>
+            <ul class="kit-members"><li><a class="kit-member" data-skill="mission-brief" href="/skills/mission-brief/"><span class="km-name">/mission-brief</span></a></li><li><a class="kit-member" data-skill="badge" href="/skills/badge/"><span class="km-name">/badge</span></a></li><li><a class="kit-member" data-skill="now-and-then" href="/skills/now-and-then/"><span class="km-name">/now-and-then</span></a></li><li><a class="kit-member" data-skill="cold-case" href="/skills/cold-case/"><span class="km-name">/cold-case</span></a></li><li><a class="kit-member" data-skill="morning-paper" href="/skills/morning-paper/"><span class="km-name">/morning-paper</span></a></li><li><a class="kit-member" data-skill="lost-and-found" href="/skills/lost-and-found/"><span class="km-name">/lost-and-found</span></a></li></ul>
           </div><div class="kit-panel" id="kit-investigation" hidden>
             <div class="kit-top"><p class="kit-when">While agents are working: pick helper agents, keep parallel sessions apart, get around a blocker, retry an answer, or let agents run on their own while you are away.</p>
             <a class="download pack-dl" href="agent-skills/kit-investigation.zip" download="kit-investigation.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 5</span></a></div>
             <p class="kit-crews">On this job: 3 Handlers, 2 Fixers</p>
-            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cheap-agents"><span class="km-name">/cheap-agents</span></button></li><li><button type="button" class="kit-member" data-skill="lanes"><span class="km-name">/lanes</span></button></li><li><button type="button" class="kit-member" data-skill="touch-grass"><span class="km-name">/touch-grass</span></button></li><li><button type="button" class="kit-member" data-skill="workaround"><span class="km-name">/workaround</span></button></li><li><button type="button" class="kit-member" data-skill="reroll"><span class="km-name">/reroll</span></button></li></ul>
+            <ul class="kit-members"><li><a class="kit-member" data-skill="cheap-agents" href="/skills/cheap-agents/"><span class="km-name">/cheap-agents</span></a></li><li><a class="kit-member" data-skill="lanes" href="/skills/lanes/"><span class="km-name">/lanes</span></a></li><li><a class="kit-member" data-skill="touch-grass" href="/skills/touch-grass/"><span class="km-name">/touch-grass</span></a></li><li><a class="kit-member" data-skill="workaround" href="/skills/workaround/"><span class="km-name">/workaround</span></a></li><li><a class="kit-member" data-skill="reroll" href="/skills/reroll/"><span class="km-name">/reroll</span></a></li></ul>
           </div><div class="kit-panel" id="kit-evidence" hidden>
             <div class="kit-top"><p class="kit-when">Before you share: measure claims and layouts, check media, test prompt changes blind and catch lost or private content.</p>
             <a class="download pack-dl" href="agent-skills/kit-evidence.zip" download="kit-evidence.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 6</span></a></div>
             <p class="kit-crews">On this job: 6 Detectives</p>
-            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="fingerprints"><span class="km-name">/fingerprints</span></button></li><li><button type="button" class="kit-member" data-skill="nothing-lost"><span class="km-name">/nothing-lost</span></button></li><li><button type="button" class="kit-member" data-skill="lie-detector"><span class="km-name">/lie-detector</span></button></li><li><button type="button" class="kit-member" data-skill="blindfold"><span class="km-name">/blindfold</span></button></li><li><button type="button" class="kit-member" data-skill="measure-ui"><span class="km-name">/measure-ui</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
+            <ul class="kit-members"><li><a class="kit-member" data-skill="fingerprints" href="/skills/fingerprints/"><span class="km-name">/fingerprints</span></a></li><li><a class="kit-member" data-skill="nothing-lost" href="/skills/nothing-lost/"><span class="km-name">/nothing-lost</span></a></li><li><a class="kit-member" data-skill="lie-detector" href="/skills/lie-detector/"><span class="km-name">/lie-detector</span></a></li><li><a class="kit-member" data-skill="blindfold" href="/skills/blindfold/"><span class="km-name">/blindfold</span></a></li><li><a class="kit-member" data-skill="measure-ui" href="/skills/measure-ui/"><span class="km-name">/measure-ui</span></a></li><li><a class="kit-member" data-skill="media-review" href="/skills/media-review/"><span class="km-name">/media-review</span></a></li></ul>
           </div><div class="kit-panel" id="kit-closed" hidden>
             <div class="kit-top"><p class="kit-when">Ending a chat: check the task is really finished, push forgotten work, mark the chat as done, and hand over to a fresh session.</p>
             <a class="download pack-dl" href="agent-skills/kit-case-closed.zip" download="kit-case-closed.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 4</span></a></div>
             <p class="kit-crews">On this job: 1 Handler, 2 Cleaners, 1 Detective</p>
-            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="fresh"><span class="km-name">/fresh</span></button></li><li><button type="button" class="kit-member" data-skill="strays"><span class="km-name">/strays</span></button></li><li><button type="button" class="kit-member" data-skill="stamped"><span class="km-name">/stamped</span></button></li><li><button type="button" class="kit-member" data-skill="am-i-done"><span class="km-name">/am-i-done</span></button></li></ul>
+            <ul class="kit-members"><li><a class="kit-member" data-skill="fresh" href="/skills/fresh/"><span class="km-name">/fresh</span></a></li><li><a class="kit-member" data-skill="strays" href="/skills/strays/"><span class="km-name">/strays</span></a></li><li><a class="kit-member" data-skill="stamped" href="/skills/stamped/"><span class="km-name">/stamped</span></a></li><li><a class="kit-member" data-skill="am-i-done" href="/skills/am-i-done/"><span class="km-name">/am-i-done</span></a></li></ul>
           </div><div class="kit-panel" id="kit-storage" hidden>
             <div class="kit-top"><p class="kit-when">When things pile up: archive finished chats and remove merged worktrees and branches.</p>
             <a class="download pack-dl" href="agent-skills/kit-clear-desk.zip" download="kit-clear-desk.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 7</span></a></div>
             <p class="kit-crews">On this job: 1 Cleaner</p>
-            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cleanup-crew"><span class="km-name">/cleanup-crew</span><span class="crew-pill">6 skills in 1</span></button></li></ul>
+            <ul class="kit-members"><li><a class="kit-member" data-skill="cleanup-crew" href="/skills/cleanup-crew/"><span class="km-name">/cleanup-crew</span><span class="crew-pill">6 skills in 1</span></a></li></ul>
           </div><div class="kit-panel" id="kit-3d" hidden>
             <div class="kit-top"><p class="kit-when">Making 3D models usable: build a batch of game props from one word, cut a generated model into parts that move, bake it into pixel sprites for a 2D game, and check the result before you spend more on it.</p>
             <a class="download pack-dl" href="agent-skills/kit-3d.zip" download="kit-3d.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 4</span></a></div>
             <p class="kit-crews">On this job: 3 Fixers, 1 Detective</p>
-            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="chop-shop"><span class="km-name">/chop-shop</span></button></li><li><button type="button" class="kit-member" data-skill="sprite-shop"><span class="km-name">/sprite-shop</span></button></li><li><button type="button" class="kit-member" data-skill="kiln"><span class="km-name">/kiln</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
+            <ul class="kit-members"><li><a class="kit-member" data-skill="chop-shop" href="/skills/chop-shop/"><span class="km-name">/chop-shop</span></a></li><li><a class="kit-member" data-skill="sprite-shop" href="/skills/sprite-shop/"><span class="km-name">/sprite-shop</span></a></li><li><a class="kit-member" data-skill="kiln" href="/skills/kiln/"><span class="km-name">/kiln</span></a></li><li><a class="kit-member" data-skill="media-review" href="/skills/media-review/"><span class="km-name">/media-review</span></a></li></ul>
           </div>
           </div>
           </div>
@@ -1409,7 +1406,14 @@
       </li>
         </ul>
         </section></template><script>if(window.__classic){var t=document.currentScript.previousElementSibling;t.replaceWith(t.content)}</script><!--cb:proj:end-->
-      </div><!--cb:aside:start-->
+      </div>
+    </div>
+
+    <div class="video">
+      <iframe id="clip" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <div id="hit" class="hit"></div>
+      <img id="cover" class="cover" alt="" src="https://i.ytimg.com/vi/Ix6WHKxFWNw/maxresdefault.jpg">
+    </div><!--cb:aside:start-->
       <aside class="side side-a" aria-label="Toolkits, cases and projects">
         <section class="side-sec" aria-labelledby="sh-kits">
           <h3 class="side-h" id="sh-kits">Toolkits</h3>
@@ -1422,32 +1426,32 @@
             <div class="kit-top"><p class="kit-when">Starting a work day: see where your projects stand and what your sessions are waiting on, recall what was decided, find a question you once typed, and queue small tasks.</p>
             <a class="download pack-dl" href="agent-skills/kit-case-opened.zip" download="kit-case-opened.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 6</span></a></div>
             <p class="kit-crews">On this job: 4 Handlers, 2 Detectives</p>
-            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="mission-brief"><span class="km-name">/mission-brief</span></button></li><li><button type="button" class="kit-member" data-skill="badge"><span class="km-name">/badge</span></button></li><li><button type="button" class="kit-member" data-skill="now-and-then"><span class="km-name">/now-and-then</span></button></li><li><button type="button" class="kit-member" data-skill="cold-case"><span class="km-name">/cold-case</span></button></li><li><button type="button" class="kit-member" data-skill="morning-paper"><span class="km-name">/morning-paper</span></button></li><li><button type="button" class="kit-member" data-skill="lost-and-found"><span class="km-name">/lost-and-found</span></button></li></ul>
+            <ul class="kit-members"><li><a class="kit-member" data-skill="mission-brief" href="/skills/mission-brief/"><span class="km-name">/mission-brief</span></a></li><li><a class="kit-member" data-skill="badge" href="/skills/badge/"><span class="km-name">/badge</span></a></li><li><a class="kit-member" data-skill="now-and-then" href="/skills/now-and-then/"><span class="km-name">/now-and-then</span></a></li><li><a class="kit-member" data-skill="cold-case" href="/skills/cold-case/"><span class="km-name">/cold-case</span></a></li><li><a class="kit-member" data-skill="morning-paper" href="/skills/morning-paper/"><span class="km-name">/morning-paper</span></a></li><li><a class="kit-member" data-skill="lost-and-found" href="/skills/lost-and-found/"><span class="km-name">/lost-and-found</span></a></li></ul>
           </div><div class="kit-panel" id="kit-investigation" hidden>
             <div class="kit-top"><p class="kit-when">While agents are working: pick helper agents, keep parallel sessions apart, get around a blocker, retry an answer, or let agents run on their own while you are away.</p>
             <a class="download pack-dl" href="agent-skills/kit-investigation.zip" download="kit-investigation.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 5</span></a></div>
             <p class="kit-crews">On this job: 3 Handlers, 2 Fixers</p>
-            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cheap-agents"><span class="km-name">/cheap-agents</span></button></li><li><button type="button" class="kit-member" data-skill="lanes"><span class="km-name">/lanes</span></button></li><li><button type="button" class="kit-member" data-skill="touch-grass"><span class="km-name">/touch-grass</span></button></li><li><button type="button" class="kit-member" data-skill="workaround"><span class="km-name">/workaround</span></button></li><li><button type="button" class="kit-member" data-skill="reroll"><span class="km-name">/reroll</span></button></li></ul>
+            <ul class="kit-members"><li><a class="kit-member" data-skill="cheap-agents" href="/skills/cheap-agents/"><span class="km-name">/cheap-agents</span></a></li><li><a class="kit-member" data-skill="lanes" href="/skills/lanes/"><span class="km-name">/lanes</span></a></li><li><a class="kit-member" data-skill="touch-grass" href="/skills/touch-grass/"><span class="km-name">/touch-grass</span></a></li><li><a class="kit-member" data-skill="workaround" href="/skills/workaround/"><span class="km-name">/workaround</span></a></li><li><a class="kit-member" data-skill="reroll" href="/skills/reroll/"><span class="km-name">/reroll</span></a></li></ul>
           </div><div class="kit-panel" id="kit-evidence" hidden>
             <div class="kit-top"><p class="kit-when">Before you share: measure claims and layouts, check media, test prompt changes blind and catch lost or private content.</p>
             <a class="download pack-dl" href="agent-skills/kit-evidence.zip" download="kit-evidence.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 6</span></a></div>
             <p class="kit-crews">On this job: 6 Detectives</p>
-            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="fingerprints"><span class="km-name">/fingerprints</span></button></li><li><button type="button" class="kit-member" data-skill="nothing-lost"><span class="km-name">/nothing-lost</span></button></li><li><button type="button" class="kit-member" data-skill="lie-detector"><span class="km-name">/lie-detector</span></button></li><li><button type="button" class="kit-member" data-skill="blindfold"><span class="km-name">/blindfold</span></button></li><li><button type="button" class="kit-member" data-skill="measure-ui"><span class="km-name">/measure-ui</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
+            <ul class="kit-members"><li><a class="kit-member" data-skill="fingerprints" href="/skills/fingerprints/"><span class="km-name">/fingerprints</span></a></li><li><a class="kit-member" data-skill="nothing-lost" href="/skills/nothing-lost/"><span class="km-name">/nothing-lost</span></a></li><li><a class="kit-member" data-skill="lie-detector" href="/skills/lie-detector/"><span class="km-name">/lie-detector</span></a></li><li><a class="kit-member" data-skill="blindfold" href="/skills/blindfold/"><span class="km-name">/blindfold</span></a></li><li><a class="kit-member" data-skill="measure-ui" href="/skills/measure-ui/"><span class="km-name">/measure-ui</span></a></li><li><a class="kit-member" data-skill="media-review" href="/skills/media-review/"><span class="km-name">/media-review</span></a></li></ul>
           </div><div class="kit-panel" id="kit-closed" hidden>
             <div class="kit-top"><p class="kit-when">Ending a chat: check the task is really finished, push forgotten work, mark the chat as done, and hand over to a fresh session.</p>
             <a class="download pack-dl" href="agent-skills/kit-case-closed.zip" download="kit-case-closed.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 4</span></a></div>
             <p class="kit-crews">On this job: 1 Handler, 2 Cleaners, 1 Detective</p>
-            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="fresh"><span class="km-name">/fresh</span></button></li><li><button type="button" class="kit-member" data-skill="strays"><span class="km-name">/strays</span></button></li><li><button type="button" class="kit-member" data-skill="stamped"><span class="km-name">/stamped</span></button></li><li><button type="button" class="kit-member" data-skill="am-i-done"><span class="km-name">/am-i-done</span></button></li></ul>
+            <ul class="kit-members"><li><a class="kit-member" data-skill="fresh" href="/skills/fresh/"><span class="km-name">/fresh</span></a></li><li><a class="kit-member" data-skill="strays" href="/skills/strays/"><span class="km-name">/strays</span></a></li><li><a class="kit-member" data-skill="stamped" href="/skills/stamped/"><span class="km-name">/stamped</span></a></li><li><a class="kit-member" data-skill="am-i-done" href="/skills/am-i-done/"><span class="km-name">/am-i-done</span></a></li></ul>
           </div><div class="kit-panel" id="kit-storage" hidden>
             <div class="kit-top"><p class="kit-when">When things pile up: archive finished chats and remove merged worktrees and branches.</p>
             <a class="download pack-dl" href="agent-skills/kit-clear-desk.zip" download="kit-clear-desk.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 7</span></a></div>
             <p class="kit-crews">On this job: 1 Cleaner</p>
-            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="cleanup-crew"><span class="km-name">/cleanup-crew</span><span class="crew-pill">6 skills in 1</span></button></li></ul>
+            <ul class="kit-members"><li><a class="kit-member" data-skill="cleanup-crew" href="/skills/cleanup-crew/"><span class="km-name">/cleanup-crew</span><span class="crew-pill">6 skills in 1</span></a></li></ul>
           </div><div class="kit-panel" id="kit-3d" hidden>
             <div class="kit-top"><p class="kit-when">Making 3D models usable: build a batch of game props from one word, cut a generated model into parts that move, bake it into pixel sprites for a 2D game, and check the result before you spend more on it.</p>
             <a class="download pack-dl" href="agent-skills/kit-3d.zip" download="kit-3d.zip" aria-label="Download toolkit ZIP" title="Download toolkit ZIP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span class="ext">Toolkit ZIP · 4</span></a></div>
             <p class="kit-crews">On this job: 3 Fixers, 1 Detective</p>
-            <ul class="kit-members"><li><button type="button" class="kit-member" data-skill="chop-shop"><span class="km-name">/chop-shop</span></button></li><li><button type="button" class="kit-member" data-skill="sprite-shop"><span class="km-name">/sprite-shop</span></button></li><li><button type="button" class="kit-member" data-skill="kiln"><span class="km-name">/kiln</span></button></li><li><button type="button" class="kit-member" data-skill="media-review"><span class="km-name">/media-review</span></button></li></ul>
+            <ul class="kit-members"><li><a class="kit-member" data-skill="chop-shop" href="/skills/chop-shop/"><span class="km-name">/chop-shop</span></a></li><li><a class="kit-member" data-skill="sprite-shop" href="/skills/sprite-shop/"><span class="km-name">/sprite-shop</span></a></li><li><a class="kit-member" data-skill="kiln" href="/skills/kiln/"><span class="km-name">/kiln</span></a></li><li><a class="kit-member" data-skill="media-review" href="/skills/media-review/"><span class="km-name">/media-review</span></a></li></ul>
           </div>
           </div>
           </div>
@@ -1583,13 +1587,6 @@
         </ul></div>
         </section>
       </aside><script>if(window.__classic)document.currentScript.previousElementSibling.remove()</script><!--cb:aside:end-->
-    </div>
-
-    <div class="video">
-      <iframe id="clip" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      <div id="hit" class="hit"></div>
-      <img id="cover" class="cover" alt="" src="https://i.ytimg.com/vi/Ix6WHKxFWNw/maxresdefault.jpg">
-    </div>
     <div class="clip-nav">
       <button type="button" id="clip-prev" aria-label="Previous clip" title="Previous clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button type="button" id="clip-next" aria-label="Next clip" title="Next clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -1933,65 +1930,6 @@
   document.addEventListener("section-open", function (e) { if (e.detail !== kits && !window.__kitNav) setBundles(false); });
   kh.addEventListener("click", flip);
   kh.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
-  document.querySelectorAll(".kit-member").forEach(function (m) {
-    m.addEventListener("click", function () {
-      var name = "/" + m.dataset.skill;
-      var origin = m;
-      var h = [].find.call(document.querySelectorAll("ul.skills h4"), function (x) { return x.textContent.trim() === name; });
-      if (!h) return;
-      var d = h.closest("details"), g = d.parentElement.closest("details.group");
-      // Use the page's own summary handlers, so the other group and skill close with the same animation, then glide to the skill once the layout has settled.
-      window.__kitNav = true;
-      if (!g.open || g.classList.contains("is-closing")) g.querySelector("summary").click();
-      if (!d.open || d.classList.contains("is-closing")) d.querySelector("summary").click();
-      var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      // Wait until the closing and opening animations have stopped moving the page, so the scroll aims at the final position.
-      var lastTop = null, waited = 0;
-      (function settle() {
-        var top = d.getBoundingClientRect().top + window.scrollY;
-        var busy = document.querySelector(".is-closing") || top !== lastTop;
-        lastTop = top; waited += 60;
-        if (busy && waited < 1500 && !still) return setTimeout(settle, 60);
-        land();
-      })();
-      function land() {
-        d.scrollIntoView({ block: d.offsetHeight > window.innerHeight * 0.8 ? "start" : "center", behavior: still ? "auto" : "smooth" });
-        d.classList.add("kit-flash"); setTimeout(function () { d.classList.remove("kit-flash"); }, 1600);
-        setTimeout(function () { window.__kitNav = false; }, 900);
-        showTrail(g, name, origin);
-        // If the page was still shifting while we scrolled, aim once more at the final position.
-        if (!still) setTimeout(function () {
-          var r = d.getBoundingClientRect(), want = d.offsetHeight > window.innerHeight * 0.8 ? 0 : (window.innerHeight - r.height) / 2;
-          if (Math.abs(r.top - want) > 60) d.scrollIntoView({ block: d.offsetHeight > window.innerHeight * 0.8 ? "start" : "center", behavior: "smooth" });
-        }, 1100);
-      }
-    });
-  });
-  // After a jump from a Toolkits chip to a skill: say where we landed and offer the way back.
-  var trail = document.createElement("div"), trailWatch = null;
-  trail.className = "kit-trail"; trail.setAttribute("role", "status");
-  trail.innerHTML = '<span class="where"></span><button type="button" aria-label="Back to Toolkits" title="Back to Toolkits"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>';
-  document.body.appendChild(trail);
-  function hideTrail() { trail.classList.remove("is-on"); if (trailWatch) { trailWatch.disconnect(); trailWatch = null; } }
-  function showTrail(g, name, origin) {
-    var label = g.querySelector("summary .group-text span");
-    trail.querySelector(".where").innerHTML = "You are in <b></b> › <b></b>";
-    var bs = trail.querySelectorAll(".where b");
-    bs[0].textContent = label ? label.textContent : "Skills"; bs[1].textContent = name;
-    trail.querySelector("button").onclick = function () {
-      hideTrail();
-      if (kits.classList.contains("is-collapsed")) setBundles(true);
-      var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      origin.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
-      origin.classList.add("kit-chip-flash"); setTimeout(function () { origin.classList.remove("kit-chip-flash"); }, 1500);
-    };
-    trail.classList.add("is-on");
-    if (trailWatch) trailWatch.disconnect();
-    if ("IntersectionObserver" in window) {
-      trailWatch = new IntersectionObserver(function (es) { if (es[0].isIntersecting && !window.__kitNav) hideTrail(); }, { threshold: 0.6 });
-      setTimeout(function () { if (trailWatch) trailWatch.observe(origin); }, 1600);
-    }
-  }
 })();
 </script>
 <script>
@@ -2093,10 +2031,9 @@
 <!--cb:js:start--><script>
 (function () {
   // Side section: one thing open at a time across the page. A skill group opening shuts an open toolkit, a toolkit opening shuts open groups.
-  var last = null;
   function openStep() { return document.querySelector('.side .kit-step[aria-expanded="true"]'); }
   document.querySelectorAll('details.group').forEach(function (g) {
-    g.addEventListener('toggle', function () { if (g.open) { var s = openStep(); if (s) { if (window.__kitNav) last = s; s.click(); } } });
+    g.addEventListener('toggle', function () { if (g.open) { var s = openStep(); if (s) s.click(); } });
   });
   document.querySelectorAll('.side .kit-step').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -2106,11 +2043,6 @@
       }, 0);
     });
   });
-  document.addEventListener('click', function (e) {
-    if (!last || !e.target.closest('.kit-trail button')) return;
-    var s = last; last = null;
-    if (s.getAttribute('aria-expanded') !== 'true') s.click();
-  }, true);
 })();
 </script><!--cb:js:end-->
 <!--cb:js-slot-->

@@ -3,7 +3,7 @@
 // or when a kit ZIP lacks a skill that its Toolkit lists. Jakob, 2026-12-07: every new skill is sorted into the
 // Toolkit it fits when it is published, without asking. Skills that fit no Toolkit go on EXEMPT, with the reason.
 // Usage: node tools/check_kits.mjs
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { inflateRawSync } from 'node:zlib';
 
@@ -13,11 +13,25 @@ const EXEMPT = { 'cleanup-crew': 'is itself a bundle of the Cleaners', 'attic': 
 
 const cards = [...home.matchAll(/<details id="s-([a-z0-9-]+)"[ >]/g)].map((m) => m[1]);
 const kits = new Map();
+const fails = [];
+let linkCount = 0;
 for (const m of home.matchAll(/<div class="kit-panel" id="kit-([a-z0-9-]+)"[\s\S]*?<ul class="kit-members">([\s\S]*?)<\/ul>/g)) {
-  kits.set(m[1], [...m[2].matchAll(/data-skill="([a-z0-9-]+)"/g)].map((x) => x[1]));
+  const members = [...m[2].matchAll(/<([^>]+)data-skill="([a-z0-9-]+)"([^>]*)>/g)];
+  const skills = members.map((member) => member[2]);
+  if (kits.has(m[1]) && kits.get(m[1]).join(' ') !== skills.join(' ')) {
+    fails.push('kit ' + m[1] + ': homepage variants list different skills');
+  }
+  kits.set(m[1], skills);
+  for (const [, tag, skill, attributes] of members) {
+    const href = attributes.match(/\shref="([^"]+)"/)?.[1];
+    if (!tag.startsWith('a ') || href !== '/skills/' + skill + '/' ||
+        !existsSync(join(root, 'public', 'skills', skill, 'index.html'))) {
+      fails.push('kit ' + m[1] + ': /' + skill + ' must link to its skill page');
+    }
+    linkCount++;
+  }
 }
 const inKit = new Set([...kits.values()].flat());
-const fails = [];
 for (const c of new Set(cards)) if (!inKit.has(c) && !EXEMPT[c]) fails.push(`/${c} is in no Toolkit: add it to the one it fits (or to EXEMPT with a reason)`);
 const names = (zip) => {
   const buf = readFileSync(zip);
@@ -47,4 +61,4 @@ for (const m of home.matchAll(/href="agent-skills\/(kit-[a-z0-9-]+\.zip)"[^\n]*?
   if (n !== Number(m[2])) fails.push(`${m[1]}: button says "Toolkit ZIP · ${m[2]}" but the ZIP holds ${n} skills`);
 }
 if (fails.length) { console.log(fails.join('\n')); console.log(`FAILED: ${fails.length} Toolkit problem(s)`); process.exit(1); }
-console.log(`OK: ${new Set(cards).size} skills, ${kits.size} Toolkits, all sorted and zipped`);
+console.log(`OK: ${new Set(cards).size} skills, ${kits.size} Toolkits, all sorted and zipped, ${linkCount} skill page links checked`);

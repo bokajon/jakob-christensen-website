@@ -38,10 +38,9 @@ const VIEW_BTN = `<button class="view-toggle" type="button" aria-label="Classic 
 const SIDE_JS = `<script>
 (function () {
   // Side section: one thing open at a time across the page. A skill group opening shuts an open toolkit, a toolkit opening shuts open groups.
-  var last = null;
   function openStep() { return document.querySelector('.side .kit-step[aria-expanded="true"]'); }
   document.querySelectorAll('details.group').forEach(function (g) {
-    g.addEventListener('toggle', function () { if (g.open) { var s = openStep(); if (s) { if (window.__kitNav) last = s; s.click(); } } });
+    g.addEventListener('toggle', function () { if (g.open) { var s = openStep(); if (s) s.click(); } });
   });
   document.querySelectorAll('.side .kit-step').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -51,11 +50,6 @@ const SIDE_JS = `<script>
       }, 0);
     });
   });
-  document.addEventListener('click', function (e) {
-    if (!last || !e.target.closest('.kit-trail button')) return;
-    var s = last; last = null;
-    if (s.getAttribute('aria-expanded') !== 'true') s.click();
-  }, true);
 })();
 </script>`;
 
@@ -83,10 +77,6 @@ const SUB_JS = `<script>
         if (!open) { b.setAttribute("aria-expanded", "true"); document.getElementById("kit-" + b.dataset.kit).hidden = false; }
       });
     });
-  });
-  // a skill chip opens that skill's page
-  document.querySelectorAll(".kit-member").forEach(function (m) {
-    m.addEventListener("click", function () { location.href = "/skills/" + m.dataset.skill + "/"; });
   });
 })();
 </script>`;
