@@ -394,7 +394,12 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
 .pj-soon { border: 1px solid var(--border); border-radius: 0.3rem; padding: 0 0.5rem; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.875rem; } /* 25 % larger than 0.7rem (Jakob, 2026-12-11) */
 .pj-list h2 .pj-soon { display: inline-block; margin-left: 0.6rem; vertical-align: 0.3em; font-weight: 400; line-height: 1.5; } /* the chip sits right of the title, so the row needs one line fewer (Jakob, 2026-12-11) */
 .pj-list p:last-child { margin-bottom: 0; }
-.layout-nav > main { padding: 2.6rem 0.5rem 2rem; } /* 0.5rem keeps the one-line-wrap check green on all skill pages at 650 and 1280 px */
+.layout-nav > main { padding: 3rem 1rem 2rem; } /* Match the main column on Cases. */
+@media (max-width: 60rem) {
+  .layout-nav > main { padding: 0.5rem 0 2rem; }
+  /* Reserve the mobile disclosure space when the Projects sidebar has no disclosure. */
+  .cs-side:not(:has(.cs-toggle)) { padding-bottom: 3.6rem; }
+}
   </style>
 <!--cb:head:start-->
 <script>window.__classic=true;document.documentElement.setAttribute("data-view","classic")</script><style id="sk">    @keyframes group-in { from { opacity: 0; transform: translateY(-4px); } }

@@ -152,7 +152,7 @@ export function skillsMain(data) {
     id: "kit-" + k.id, name: k.name, n: k.members.length, lead: `<span class="as-num">${k.id === "3d" ? "3D" : i + 1}</span>`,
     body: `<p class="as-lead">${esc(k.when)}</p><div class="as-rows">${k.members.map((m) => `<div class="as-row"><b><a href="/skills/${m}/">/${m}</a></b><span>${esc(sums[m] || "")}</span></div>`).join("")}</div>${k.zip ? `<p class="id-zip"><a class="pj-go" href="${abs(k.zip)}" download>Toolkit ZIP · ${k.zipCount || k.members.length}</a></p>` : ""}`,
   })));
-  return `<header class="sn-head"><h1>Skills</h1><p>Tools for coding agents, each one grown out of my own workflow. Take what fits and adjust it to your liking.</p></header>
+  return `<header class="sn-head"><h1>Skills</h1><p>Tools for coding agents, built for my workflow. Take what fits and make it yours.</p></header>
     ${skillSection("which-skill", "Which skill when?", `${total} everyday problems, each with the skill that solves it.`, which, { open: true })}
     ${skillSection("all-skills", "All skills", "Grouped by the kind of job they do.", legendBar(data) + crews, { className: "id-sec-all" })}
     ${skillSection("toolkits", "Toolkits", "One set for each stage of work.", kits)}`;
@@ -167,7 +167,7 @@ export function projectsMain(data) {
     <ul class="pj-list">${rows}</ul>`;
 }
 
-export const sitePagesCss = ` /* Skills and Projects pages (tools/site_pages.mjs) */
+const sitePagesCss = ` /* Skills and Projects pages (tools/site_pages.mjs) */
 @font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Figtree"; font-style: normal; font-weight: 300 900; font-display: swap; src: url("/fonts/figtree-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 .sn-head { padding: 0 0 1.2rem; margin: 0 0 2rem; border-bottom: 1px solid var(--border); }
@@ -233,8 +233,18 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
 .pj-link, .pj-soon { font-family: var(--f-names); font-size: 0.8rem; color: var(--muted); overflow-wrap: anywhere; }
 .pj-soon { border: 1px solid var(--border); border-radius: 0.3rem; padding: 0 0.5rem; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.875rem; } /* 25 % larger than 0.7rem (Jakob, 2026-12-11) */
 .pj-list h2 .pj-soon { display: inline-block; margin-left: 0.6rem; vertical-align: 0.3em; font-weight: 400; line-height: 1.5; } /* the chip sits right of the title, so the row needs one line fewer (Jakob, 2026-12-11) */
-.pj-list p:last-child { margin-bottom: 0; }
+.pj-list p:last-child { margin-bottom: 0; }`;
+
+export const siteSkillDetailCss = `${sitePagesCss}
 .layout-nav > main { padding: 2.6rem 0.5rem 2rem; } /* 0.5rem keeps the one-line-wrap check green on all skill pages at 650 and 1280 px */`;
+
+export const siteIndexCss = `${sitePagesCss}
+.layout-nav > main { padding: 3rem 1rem 2rem; } /* Match the main column on Cases. */
+@media (max-width: 60rem) {
+  .layout-nav > main { padding: 0.5rem 0 2rem; }
+  /* Reserve the mobile disclosure space when the Projects sidebar has no disclosure. */
+  .cs-side:not(:has(.cs-toggle)) { padding-bottom: 3.6rem; }
+}`;
 
 
 // Skills page: a click on a crew or toolkit heading folds that section (height 250 ms ease). Which skill when? starts open.

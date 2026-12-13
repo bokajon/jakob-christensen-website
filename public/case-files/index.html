@@ -269,12 +269,8 @@ main details:not(.terms) tr:last-child td { border-bottom: 0; }
 .sm-team{grid-column:2;margin:.8rem 0 .8rem;padding:.6rem .9rem;border-radius:8px;border:1px solid var(--learn);background:rgba(123,142,198,.1);font-size:.95rem}
 .sm-team b{color:var(--learn);text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;margin-right:.5rem}
 .sm-ph{display:inline-block;border:1px dashed var(--learn);color:var(--learn);border-radius:6px;padding:0 .4rem;font-size:.8em}
-.sm-newhead{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
-.sm-rss{flex:none;display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--border-strong);border-radius:999px;padding:.25rem .8rem;font-size:.8rem;color:var(--muted);text-decoration:none}
-.sm-rss:hover,.sm-rss:focus-visible{color:var(--accent);border-color:var(--accent);background:rgba(218,174,70,.1)}
-.sm-new{list-style:none;margin:0;padding:0}
-.sm-new li{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.8rem;padding:.5rem 0;border-top:1px solid var(--border)}
-.sm-new time{color:var(--learn);font-variant-numeric:tabular-nums}</style>
+</style>
+
 <!--site-nav-css:start-->
   <style>
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
@@ -593,7 +589,7 @@ body > .view-toggle { display: none !important; }
   <!--site-nav:end-->
   <main class="page-card">
     <h1>Cases</h1>
-    <p class="byline"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a><span class="sep" aria-hidden="true">·</span><time datetime="2026-12-11">2026-12-11</time><span class="sep" aria-hidden="true">·</span><span class="term" data-term="my-setup">One person, Windows 10</span></p>
+    <p class="byline"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a><span class="sep" aria-hidden="true">·</span><time datetime="2026-12-11">2026-12-11</time><span class="sep" aria-hidden="true">·</span><span class="term" data-term="my-setup-cases">One person, Windows 10</span></p>
 
     <p class="lede">Rules for coding agents are easy to write and hard to check. So I measured which of my own rules and habits for Claude Code and Codex actually help, and turned what I found into ten cases you can learn from and copy.</p>
     <p>Each case ends in rules you can paste into your <span class="term" data-term="rules-file">rules file</span>, and some also end in habits for you. Under every rule a Why line says what I counted or why I think it works, so you can judge whether it fits your setup.</p>
@@ -819,17 +815,6 @@ body > .view-toggle { display: none !important; }
 <td><span class="sm-yes">my system</span></td><td><span class="sm-nt">not tested</span></td><td><span class="sm-nt">not tested</span></td></tr>
 </tbody></table></div>
 <p class="sm-note">I tested every skill in Claude Code Desktop on Windows 10, which is the only system I have tried. The CLI and Codex columns show yes where the Skills page tags the skill for those agents. A skill tagged for Claude Code Desktop only is shown as not tested in the CLI and in Codex. For /lanes I ran it in Codex: it created the worktree and the branch, but the sandbox blocked the commit, so the integration script was not run.</p></section>
-
-
-<section class="sm-panel" id="new-since"><div class="sm-newhead"><div><h2>What's new</h2><p class="sm-sub">Changes you can see on this site.</p></div>
-</div>
-<ul class="sm-new">
-<li><time datetime="2026-12-11">2026-12-11</time><span>Case #005 now has a controlled test: the same four tasks with a fresh and with a full context, 72 runs on Sonnet 5.5.</span></li>
-<li><time datetime="2026-12-11">2026-12-11</time><span>The Cases list starts with five common problems, each with the case that measured it, a skill and a rule to paste.</span></li>
-<li><time datetime="2026-12-11">2026-12-11</time><span>Every skill page has a fact sheet that says what the skill reads, writes and deletes.</span></li>
-<li><time datetime="2026-12-11">2026-12-11</time><span>Case #006 opens with a short finding box, and its chart titles state the result.</span></li>
-<li><time datetime="2026-12-11">2026-12-11</time><span>Skill pages got process diagrams, for example for /mission-brief, /morning-paper, /reroll, /workaround, /stamped, /sweep and /sprite-shop.</span></li>
-</ul></section>
 
 </div>
     <p class="changelog"><span>Updated: 2026-12-11</span><span>2026-12-11: Shortened, no rule or test result removed.</span></p>

@@ -38,7 +38,12 @@ for (const [k, v] of Object.entries(terms)) {
 const used = new Set()
 let pages = 0
 // Skill pages (public/skills/<name>/) use the same list since 2026-12-09, their markup lives in tools/skill-pages/<name>.html
-const pageDirs = [['homepage', join(root, 'public')],...readdirSync(dir).map((n) => [n, join(dir, n)]), ...readdirSync(join(root, 'public', 'skills')).map((n) => ['skills/' + n, join(root, 'public', 'skills', n)])]
+const pageDirs = [
+  ['homepage', join(root, 'public')],
+  ['cases', dir],
+  ...readdirSync(dir).map((n) => [n, join(dir, n)]),
+  ...readdirSync(join(root, 'public', 'skills')).map((n) => ['skills/' + n, join(root, 'public', 'skills', n)])
+]
 for (const [name, d] of pageDirs) {
   const p = join(d, 'index.html')
   if (!existsSync(p)) continue
