@@ -47,6 +47,7 @@
       --muted: #a29d98;
       --border: #2e2b29;
       --border-strong: #423e3b;
+      --rule-line: #4b4642; /* the lines beside Agent Skills, Skills, Skill Bundles, Reading and Projects: 25 % more contrast against the card (30,30,30) than --border-strong (66,62,59 -> 75,70,66), Jakob 2026-12-13 */
       --accent: #daae46;
       --accent-soft: rgba(218, 174, 70, 0.5);
       --accent-tint: rgba(218, 174, 70, 0.1);
@@ -176,7 +177,7 @@
     .list-label h2 { margin: 0; padding-left: calc(1.5rem + 1px); font-size: 0.975rem; font-weight: 650; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg); }
     /* "Agent Skills" is a small gold label with a hairline to the right, the text under it stays as it was (Jakob, 2026-12-12, variant C2, a touch larger than first shown). */
     .card.card-main h2 { display: flex; align-items: center; gap: 0.9rem; font-size: 1.1rem; font-weight: 650; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
-    .card.card-main h2::after { content: ""; flex: 1; height: 0; border-top: 1px solid var(--border-strong); }
+    .card.card-main h2::after { content: ""; flex: 1; height: 0; border-top: 1px solid var(--rule-line, var(--border-strong)); }
     /* Not a link yet: outlined, no fill, no hover. */
     /* Fill see-through and a bit darker than the page, text unchanged (Jakob, 2026-12-01). */
     .card.is-soon { cursor: default; border-style: dashed; border-color: var(--border-strong); box-shadow: var(--rest); background: rgba(0, 0, 0, 0.12); }
@@ -310,7 +311,7 @@
     .group-cases .group-head { border-top: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
     /* Labelled dividers Bundles / Reading (Jakob, 2026-12-06): the row right after a divider drops its own top border, so there is one line. */
     .group-divider { display: flex; align-items: center; gap: 0.9rem; margin: 1.6rem 0 0.2rem; }
-    .group-divider::before, .group-divider::after { content: ""; flex: 1; height: 0; border-top: 1px solid var(--border-strong); /* a border never rounds down to 0 device pixels at browser zoom, a 1px background can (Jakob, 2026-12-06: line missing at Reading) */ }
+    .group-divider::before, .group-divider::after { content: ""; flex: 1; height: 0; border-top: 1px solid var(--rule-line, var(--border-strong)); /* a border never rounds down to 0 device pixels at browser zoom, a 1px background can (Jakob, 2026-12-06: line missing at Reading) */ }
     .group-divider span { font-size: 0.66rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--accent); opacity: 0.85; }
     .group-divider + .kits, .group-divider + .group-cases .group-head, .group-divider + #g-handlers .group-head, .install + #g-handlers .group-head { border-top-color: transparent; }
     /* Divider and icon colours next to the gold (Jakob, 2026-12-11): sage #8fb58c (A1 of 5 mockups) for Skill Bundles and the Toolkits icon, dove blue for the Reading divider like the Cases, old rose #cc8aa0 (A4) for the Projects divider. */
@@ -735,7 +736,7 @@
   :root[data-view="classic"] .group-divider + .kits, :root[data-view="classic"] .group-divider + .group-cases .group-head, :root[data-view="classic"] .group-divider + #g-handlers .group-head, :root[data-view="classic"] .install + #g-handlers .group-head { --rule: transparent; }
   :root[data-view="classic"] .group-head::before, :root[data-view="classic"] .kits::before { content: ""; position: absolute; left: 0; right: 0; top: -2.5px; height: 4px; background-color: var(--rule); -webkit-mask: var(--wob-a) center / 100% 100% no-repeat; mask: var(--wob-a) center / 100% 100% no-repeat; pointer-events: none; }
   :root[data-view="classic"] .group:nth-of-type(even) .group-head::before { -webkit-mask-image: var(--wob-b); mask-image: var(--wob-b); }
-  :root[data-view="classic"] .group-divider::before, :root[data-view="classic"] .group-divider::after { height: 4px; border-top: 0; background-color: var(--border-strong); -webkit-mask: var(--wob-c) center / 100% 100% no-repeat; mask: var(--wob-c) center / 100% 100% no-repeat; }
+  :root[data-view="classic"] .group-divider::before, :root[data-view="classic"] .group-divider::after { height: 4px; border-top: 0; background-color: var(--rule-line, var(--border-strong)); -webkit-mask: var(--wob-c) center / 100% 100% no-repeat; mask: var(--wob-c) center / 100% 100% no-repeat; }
   :root[data-view="classic"] .group-divider::after { -webkit-mask-image: var(--wob-d); mask-image: var(--wob-d); }
   /* No grain over the page: the background is as dark as on the case and skill pages (Jakob, 2026-12-11). */
   /* The grain used to dim the header text a little: keep that dimmer look (Jakob, 2026-12-11). */
