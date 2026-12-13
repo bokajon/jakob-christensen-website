@@ -248,28 +248,6 @@ main details:not(.terms) tr:last-child td { border-bottom: 0; }
 @media (prefers-reduced-motion:reduce){.sh-title,.sh-head::after{transition:none}.sh-body>*{animation:none}}
 @media (max-width:40rem){.sh-lab{min-width:0;flex-basis:100%}}
 
-
-.bm-table{width:100%;border-collapse:collapse;margin:1.5rem 0 0;font-size:.9rem;line-height:1.5}
-.bm-table th,.bm-table td{padding:.9rem .8rem .9rem 0;border-top:1px solid var(--border);text-align:left;vertical-align:top;overflow-wrap:anywhere}
-.bm-table thead th{border-top:0;padding-bottom:.5rem;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--learn)}
-.bm-table tbody th{font-weight:400}
-.bm-table td{color:var(--soft)}
-.bm-case{width:9rem}.bm-n{display:block;font-family:var(--mono);font-weight:700;color:var(--fg)}.bm-name{display:block;color:var(--muted);font-size:.8125rem}
-.bm-table td:nth-child(2){width:15%}.bm-table td:nth-child(3){width:21%}
-.bm-link{white-space:nowrap}.bm-link a{color:var(--accent);text-decoration:none;font-weight:600}
-@media (max-width:60rem){
-  .bm-table,.bm-table tbody,.bm-table tr,.bm-table th,.bm-table td{display:block;width:auto}
-  .bm-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .bm-table tr{margin:0 0 1rem;padding:.9rem 1rem 1rem;border:1px solid var(--border);border-radius:.6rem;background:var(--surface)}
-  .bm-table th,.bm-table td{padding:0;border:0}
-  .bm-table tbody th{margin-bottom:.6rem}
-  .bm-table td{margin-top:.55rem}
-  .bm-table td[data-label]::before{content:attr(data-label);display:block;font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--learn)}
-  .bm-case,.bm-table td:nth-child(2),.bm-table td:nth-child(3){width:auto}
-  .bm-link{white-space:normal}
-  .bm-table td.bm-link::before{content:none}
-}
-
 .sm-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:1.6rem;margin:2.2rem 0}
 .sm-panel{border-top:1px solid var(--border);padding:1.35rem 0 0}
 .sm-panel h2{margin:0 0 .3rem;font-size:1.4rem}
@@ -739,85 +717,6 @@ body > .view-toggle { display: none !important; }
       </li>
     </ol>
 
-    <h2>What I believed vs. what I measured</h2>
-    <p class="h2sub">Before each case I held a belief about how coding agents behave. Here it stands next to what I measured, one row per case. Each result is quoted in short from its case, where the counting is explained.</p>
-    <table class="bm-table">
-      <thead>
-        <tr><th scope="col">Case</th><th scope="col">Belief</th><th scope="col">Test</th><th scope="col">Result</th><th scope="col">Link</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th scope="row" class="bm-case"><span class="bm-n">Case #001</span><span class="bm-name">Cache Me If You Can</span></th>
-          <td data-label="Belief">My rules for the agent lower my usage.</td>
-          <td data-label="Test">I compared the weeks before and after I added them, ran a controlled test of the rules, and later tested single rules and habits in short runs.</td>
-          <td data-label="Result">Only the rule on running long commands in the background moved the way it should, and only with my throwaway test folders left out. The controlled test found no difference in cost or in solved tasks.</td>
-          <td data-label="Link" class="bm-link"><a href="/case-files/cache-me-if-you-can/">Case #001</a></td>
-        </tr>
-        <tr>
-          <th scope="row" class="bm-case"><span class="bm-n">Case #002</span><span class="bm-name">A Study in Waiting</span></th>
-          <td data-label="Belief">My agent sessions feel slow.</td>
-          <td data-label="Test">I measured where the time of my sessions went in October and November.</td>
-          <td data-label="Result">The agent was working 59 % of the time and waiting for my answer the other 41 %.</td>
-          <td data-label="Link" class="bm-link"><a href="/case-files/a-study-in-waiting/">Case #002</a></td>
-        </tr>
-        <tr>
-          <th scope="row" class="bm-case"><span class="bm-n">Case #003</span><span class="bm-name">Unmerged Mysteries</span></th>
-          <td data-label="Belief">When an agent says &quot;done&quot;, its work is merged.</td>
-          <td data-label="Test">I counted the branches in my repositories that were not merged into main, and ran a controlled test with and without the rules.</td>
-          <td data-label="Result">68 branches were not merged. In the test the agent committed and merged in 23 of 23 runs with the rules and in 1 of 24 without them.</td>
-          <td data-label="Link" class="bm-link"><a href="/case-files/unmerged-mysteries/">Case #003</a></td>
-        </tr>
-        <tr>
-          <th scope="row" class="bm-case"><span class="bm-n">Case #004</span><span class="bm-name">The Unusual Suspects</span></th>
-          <td data-label="Belief">Running many sessions side by side crashes my Claude app.</td>
-          <td data-label="Test">I counted the Windows low-memory warnings before and after I cleaned up leftover programs, and compared the crashes with the warnings.</td>
-          <td data-label="Result">About 24 warnings a day before the cleanup and about 2 a day after it. 19 of 20 crash or hang events lay within 30 minutes of a warning, which is a match in time and no proof of cause.</td>
-          <td data-label="Link" class="bm-link"><a href="/case-files/the-unusual-suspects/">Case #004</a></td>
-        </tr>
-        <tr>
-          <th scope="row" class="bm-case"><span class="bm-n">Case #005</span><span class="bm-name">The Chat That Knew Too Much</span></th>
-          <td data-label="Belief">The agent gets worse as the context grows.</td>
-          <td data-label="Test">I sorted my own messages by the context size at that moment and counted corrections, then ran a controlled test of the same four tasks with a fresh and with a full context.</td>
-          <td data-label="Result">In real sessions the share of my messages that corrected the agent rose from 14.0 % below 110k tokens of context to 18.3 % above 150k tokens, then stayed flat. In the controlled test a context of 148k tokens solved no fewer tasks than a fresh start, but each task cost 0.74 dollars more.</td>
-          <td data-label="Link" class="bm-link"><a href="/case-files/the-chat-that-knew-too-much/">Case #005</a></td>
-        </tr>
-        <tr>
-          <th scope="row" class="bm-case"><span class="bm-n">Case #006</span><span class="bm-name">The Talented Mr. Sonnet</span></th>
-          <td data-label="Belief">The bigger model saves tokens because it needs fewer attempts.</td>
-          <td data-label="Test">I ran 22 real coding jobs on four setups, 240 runs first and 80 more on larger jobs.</td>
-          <td data-label="Result">Opus wrote more output per run than Sonnet (median 11,316 against 8,222 tokens) and sent more requests (median 17 against 11).</td>
-          <td data-label="Link" class="bm-link"><a href="/case-files/the-talented-mr-sonnet/">Case #006</a></td>
-        </tr>
-        <tr>
-          <th scope="row" class="bm-case"><span class="bm-n">Case #007</span><span class="bm-name">Burn After Rereading</span></th>
-          <td data-label="Belief">Rules that the cache holds cost nothing.</td>
-          <td data-label="Test">I read the price list and ran five bug fixes at four start sizes, from no extra text to about 43,000 extra tokens.</td>
-          <td data-label="Result">They cost something. A cache read costs a twentieth of the input price on Sonnet 5.5, and each thousand extra tokens cost about 0.55 cents per task.</td>
-          <td data-label="Link" class="bm-link"><a href="/case-files/burn-after-rereading/">Case #007</a></td>
-        </tr>
-        <tr>
-          <th scope="row" class="bm-case"><span class="bm-n">Case #008</span><span class="bm-name">Strangers in a Repo</span></th>
-          <td data-label="Belief">Claude Code does not read AGENTS.md.</td>
-          <td data-label="Test">I read the documentation of the agents on 9 December 2026 and ran a marker-word test of 6 runs on Haiku.</td>
-          <td data-label="Result">Wrong, with a condition. From version 2.1.277 Claude Code reads AGENTS.md, but only when there is no CLAUDE.md. The marker-word test agreed.</td>
-          <td data-label="Link" class="bm-link"><a href="/case-files/strangers-in-a-repo/">Case #008</a></td>
-        </tr>
-        <tr>
-          <th scope="row" class="bm-case"><span class="bm-n">Case #009</span><span class="bm-name">The Silence of the Agent</span></th>
-          <td data-label="Belief">A hook that blocks the end of a turn fixes early stopping.</td>
-          <td data-label="Test">I read the log of my <span class="term" data-term="stop-hook">stop hook</span> for a week and ran a controlled test of 10 runs.</td>
-          <td data-label="Result">The hook blocked a stop 331 times. The agent kept working 175 times, and in only 43 of those were the open items gone at its next stop. In the test every run solved every part, so it could not show an effect.</td>
-          <td data-label="Link" class="bm-link"><a href="/case-files/the-silence-of-the-agent/">Case #009</a></td>
-        </tr>
-        <tr>
-          <th scope="row" class="bm-case"><span class="bm-n">Case #010</span><span class="bm-name">The Correction Always Rings Twice</span></th>
-          <td data-label="Belief">A rule in the rules file is enough to stop a repeated correction.</td>
-          <td data-label="Test">I ran a controlled test of 80 runs with a link rule, a link check, both, and neither.</td>
-          <td data-label="Result">The rule helps with the first reply but is not enough. In the last reply 9 of 20 runs were fully linked with the rule alone, 12 with the check alone and 15 with both.</td>
-          <td data-label="Link" class="bm-link"><a href="/case-files/the-correction-always-rings-twice/">Case #010</a></td>
-        </tr>
-      </tbody>
-    </table>
     <h2>Check your own sessions</h2>
     <p class="h2sub">Four cases come with the script that produced their numbers. Run one on your own computer to see whether that case's problem shows up in your own work with Claude Code.</p>
     <p class="h2sub">Each script only reads your session logs or git repositories and changes nothing, and the case page has the command to copy.</p>
