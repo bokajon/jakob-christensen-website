@@ -4,8 +4,6 @@ Jakob Christensen · 2026-12-11 · Online: https://jakobchristensen.com/case-fil
 
 My setup: one person on Windows 10, with no review by anyone else before work is merged.
 
-Compiled on 11 December 2026 from the ten cases below.
-
 Rules for coding agents are easy to write and hard to check. So I measured which of my own rules and habits for Claude Code and Codex actually help, and turned what I found into ten cases you can learn from and copy.
 
 Each case ends in rules you can paste into your rules file, and some also end in habits for you. Under every rule a Why line says what I counted or why I think it works, so you can judge whether it fits your setup.
