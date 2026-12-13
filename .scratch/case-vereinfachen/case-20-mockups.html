@@ -19,8 +19,8 @@ p{margin:0 0 1em}
 button{font:inherit;color:inherit}
 
 /* frame */
-.frame{display:grid;grid-template-columns:240px minmax(0,1fr) 240px;gap:48px;max-width:1440px;margin:0 auto;padding:0 28px}
-.switch{position:sticky;top:0;height:calc(100vh / .9);overflow:auto;padding:26px 4px 26px 0;border-right:1px solid var(--border);scrollbar-width:thin}
+.frame{display:grid;grid-template-columns:minmax(0,780px) 240px;gap:56px;justify-content:center;padding:0 28px 0 300px}
+.switch{position:fixed;left:0;top:0;width:250px;box-sizing:border-box;height:calc(100vh / .9);overflow:auto;padding:26px 10px 26px 16px;background:#0f0e0d;z-index:4;border-right:1px solid var(--border);scrollbar-width:thin}
 .switch h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .switch .now{font-size:13px;color:var(--dim);margin:6px 0 14px;line-height:1.45}
 .switch ol{list-style:none;margin:0;padding:0}
@@ -264,7 +264,7 @@ ul.plain{margin:0 0 1em;padding-left:20px}ul.plain li{margin:4px 0}
 .m20 .slide .big{font-size:21px;line-height:1.5}
 .m20 .rule{padding:8px 0}.m20 .rule h3{font-size:16.5px}.m20 .rule h3 span{color:var(--accent);font:600 13px var(--f-mono);margin-right:8px}
 
-@media (max-width:1100px){.frame{grid-template-columns:220px minmax(0,1fr);gap:32px}.site{display:none}}
+@media (max-width:1100px){.frame{grid-template-columns:minmax(0,1fr);padding-left:290px}.site{display:none}}
 @media (max-width:760px){
   .frame{grid-template-columns:1fr;padding:0 16px}.switch{display:none}
   .mobile-switch{display:flex;gap:8px;align-items:center;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--border)}
