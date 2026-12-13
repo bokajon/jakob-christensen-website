@@ -30,7 +30,8 @@
   transform: translate(-50%, 0);
   transition-delay: 0s;
 }
-.contact-copied span, .contact-copied a { display: block; }
+.contact-copied span, .contact-copied a { display: inline; } /* one line: check mark, "Email copied", dot, "Open mail app" (Jakob, 2026-12-13) */
+.contact-copied span::after { content: "\00b7"; margin: 0 0.5em; color: var(--muted, #8a837c); }
 .contact-copied span { user-select: all; }
 .contact-copied a { color: var(--accent); text-decoration: none; transition: color 0.15s ease; }
 .contact-copied a:hover, .contact-copied a:focus-visible { color: var(--fg, var(--ink)); }

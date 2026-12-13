@@ -283,7 +283,8 @@ body > .view-toggle { display: none !important; }
 .cs-top.is-copied .cs-contact::after { opacity: 0; }
 /* after a click: the card under the button stays about 4 s, longer while the mouse or focus is on it */
 .cs-copied span { user-select: all; }
-.cs-copied span, .cs-copied a { display: block; } /* two lines: "Email copied", then "Open mail app" (Jakob, 2026-12-11) */
+.cs-copied span, .cs-copied a { display: inline; } /* one line: check mark, "Email copied", dot, "Open mail app" (Jakob, 2026-12-13) */
+.cs-copied span::after { content: "\00b7"; margin: 0 0.5em; color: var(--muted, #8a837c); }
 /* a check mark before "Email copied" (Jakob, 2026-12-11), not before the address shown when copying failed */
 .cs-copied span.is-ok::before { content: ""; display: inline-block; width: 0.85em; height: 0.85em; margin-right: 0.4em; vertical-align: -0.08em; background: #8fb58c; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center / contain no-repeat; }
 .cs-copied { position: absolute; top: calc(100% + 0.4rem); left: 50%; transform: translate(-50%, -3px); white-space: nowrap; text-align: center; line-height: 1.5; font-size: 0.8rem; color: var(--soft, var(--fg)); background: #262321; border: 1px solid #3d3936; border-radius: 0.5rem; box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.5); padding: 0.3rem 0.65rem; z-index: 6; visibility: hidden; opacity: 0; transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s linear 0.15s; }
