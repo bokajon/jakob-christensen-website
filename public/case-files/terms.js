@@ -92,6 +92,10 @@
   /* fills a card with an explanation: [[key]] or [[key|shown words]] becomes a nested term, unless that term is open below already */
   function fill(card, key, level) {
     var text = TERMS[key], linked = {};
+    if (key === "skill") {
+      var skillPage = /^\/skills\/([a-z0-9-]+)(?:\/index\.html|\/)?$/.exec(window.location.pathname);
+      if (skillPage) text = text.replace("for example /fresh", "for example /" + skillPage[1]);
+    }
     for (var i = 0; i < level; i++) linked[stack[i].key] = true;
     linked[key] = true;
     var re = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, last = 0, m;

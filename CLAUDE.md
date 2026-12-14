@@ -24,6 +24,8 @@ Short version since 2026-12-09. The full old text with every date and Jakob quot
 
 - Fact Sheets, 2026-12-14 (Jakob). When the skill is the implied subject, start with the verb instead of “It”.
 
+- Skill pages, 2026-12-14 (Jakob). The tooltip for "skill" uses the current page's slash command in its example.
+
 ## Layout and motion
 
 - No link is underlined anywhere, not at rest and not on hover: hover only changes the colour. Why: Jakob said it many times (2026-11-28, again 2026-12-11), an underline slipped back in through a single class. `tools/check_no_underline.mjs` fails on any underline except the dotted `.term` tooltip marker.
