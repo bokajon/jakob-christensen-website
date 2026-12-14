@@ -517,7 +517,7 @@
   /* Surface: the card stands off the page (1.14:1 instead of 1.06:1), still neutral grey. */
   :root:not([data-theme="light"]) { --bg: #121110; --surface: #1e1e1e; --surface-2: #1e1e1e; }
   /* Type: six sizes (54 / 26 / 20 / 16 / 14 / 12 px) instead of eleven, inline code stays relative to its text. */
-  :root header .subtitle { font-size: 1.1875rem; }
+  :root header .subtitle { font-size: 1.125rem; }
   :root .skill-group, :root .list-label h2, :root .group-cases .skill-more { font-size: 1rem; }
   :root .skills h4, :root .skill-sum, :root .km-name, :root .crew-zip, :root footer { font-size: 0.875rem; }
   :root .group-count, :root .fav-legend, :root .download .ext, :root .skill-head .wip, :root .kit-crews, :root .link, :root .coming { font-size: 0.75rem; }
@@ -784,9 +784,9 @@
   .card-toggle[aria-expanded="true"] .group-sign::after { transform: rotate(0); }
   html { scroll-padding-bottom: var(--home-footer-height, 0px); }
   .frame { padding-bottom: calc(1.5rem + var(--home-footer-height, 0px)); }
-  .home-footer { position: fixed; inset: auto 0 0; z-index: 15; margin: 0; padding: 0.65rem 0.75rem env(safe-area-inset-bottom, 0px); background: var(--bg); border-top: 1px solid var(--border); }
-  .home-footer .video:not(:fullscreen) { margin-top: 0.75rem; max-width: min(640px, calc(74dvh / 0.9)); }
-  .kit-trail { bottom: calc(1.25rem + var(--home-footer-height, 0px)); }
+  .frame > footer { position: fixed; inset: auto 0 0; z-index: 15; margin: 0; padding: 0.65rem 0.75rem env(safe-area-inset-bottom, 0px); background: var(--bg); }
+  .frame > footer .video:not(:fullscreen) { max-width: min(640px, calc(74dvh / 0.9)); }
+  html .kit-trail { bottom: calc(1.25rem + var(--home-footer-height, 0px)); }
   .contact { position: relative; display: flex; flex: none; } /* flex, not inline-block: the line box set the mail button 0.11 px above the other two (measured 2026-12-12) */
   /* LinkedIn between "Contact me" and the accessibility button, the same box and icon scale as that button (public/a11y.js), so the icons line up at top and bottom (Jakob, 2026-12-12) */
   .li-btn { position: relative; display: inline-grid; place-items: center; flex: none; box-sizing: border-box; width: 2.1rem; height: 2.1rem; border: 1px solid var(--border); border-radius: .5rem; color: var(--muted); transition: color .15s ease, border-color .15s ease; }
@@ -1598,7 +1598,7 @@
         </ul></div>
         </section>
       </aside><script>if(window.__classic)document.currentScript.previousElementSibling.remove()</script><!--cb:aside:end-->
-    <footer class="home-footer">
+    <footer>
       <div class="footer-legal">© 2026 <span class="footer-contact" data-contact-popover><a class="mail-copy" href="mailto:jak.christensen@gmail.com" data-act="mail" aria-controls="footer-mail-card" aria-expanded="false">Jakob Christensen</a><span class="contact-copied" id="footer-mail-card"><span role="status" aria-live="polite"></span><a href="mailto:jak.christensen@gmail.com" target="_blank" rel="noopener">Open mail app</a></span></span> &middot; <a class="legal-link" href="/legal/">Imprint &amp; Privacy</a></div>
     <div class="video">
       <iframe id="clip" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -1932,7 +1932,7 @@
       reveal(document.getElementById(location.hash.slice(1)));
     });
   });
-  var footer = document.querySelector(".home-footer");
+  var footer = document.querySelector(".frame > footer");
   new ResizeObserver(function () {
     document.documentElement.style.setProperty("--home-footer-height", footer.offsetHeight + "px");
   }).observe(footer);
