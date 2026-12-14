@@ -18,11 +18,8 @@ export function readSiteData(home, skills) {
   const crews = starts.map((m, i) => {
     const chunk = src.slice(m.index, i + 1 < starts.length ? starts[i + 1].index : src.length);
     const name = text(chunk.match(/<span class="group-text"><span>([\s\S]*?)<\/span>/)[1]);
-    const zip = (chunk.match(/class="crew-label" href="([^"]+)"/) || [])[1];
     const slugs = [...new Set([...chunk.matchAll(/<details[^>]*\sid="s-([a-z0-9-]+)"/g)].map((x) => x[1]))];
-    // the crew's icon from the homepage, reused as is on the Skills page timeline (Jakob, 2026-12-11: icons instead of 1 2 3 4)
-    const icon = (chunk.match(/<svg class="group-icon"[\s\S]*?<\/svg>/) || [""])[0];
-    return { id: m[1], name, zip, icon, skills: slugs.map((n) => by[n]).filter((s) => s && !s.off) };
+    return { id: m[1], name, skills: slugs.map((n) => by[n]).filter((s) => s && !s.off) };
   });
   const { kits: kitHtml, projRaw } = readPieces(home);
   const kits = [...kitHtml.matchAll(/<button class="kit-step"[^>]*data-kit="([a-z0-9-]+)"[\s\S]*?<span class="kit-name">([^<]*)<\/span>/g)].map(([, id, name]) => {
@@ -48,12 +45,7 @@ export function readSiteData(home, skills) {
     soon: b.includes('class="coming"'),
   }));
   if (crews.length < 4 || !kits.length || !projects.length) throw new Error("site data: crews, toolkits or projects not found on the homepage");
-  // Mark of every skill (dot, square, star; gold = Jakob's favorite), taken from the homepage rows (Jakob, 2026-12-11).
-  const marks = {};
-  for (const m of home.matchAll(/<h4>((?:<span class="fav [^>]*><\/span>)+)\/([a-z0-9-]+)/g)) {
-    marks[m[2]] = [...m[1].matchAll(/<span class="fav fav-(dot|square|diamond|codex)( fav-off)?"[^>]*title="([^"]*)"><\/span>/g)].map((x) => ({ kind: x[1], gold: !x[2], title: x[3] }));
-  }
-  return { crews, kits, projects, by, marks };
+  return { crews, kits, projects, by };
 }
 
 // ---------- sidebar bodies ----------
@@ -77,19 +69,6 @@ export const skillsSideBody = (data) =>
 export const projectsSideBody = () => "";
 
 // ---------- page bodies ----------
-const mark1 = (k) => (k ? `<span class="fav fav-${k.kind}${k.gold ? "" : " fav-off"}" role="img" aria-label="${esc(k.title)}" title="${esc(k.title)}"></span>` : "");
-const mark = (ks) => (ks || []).map(mark1).join("");
-const skillRow = (s, marks = {}) => `<div class="id-sk"><b>${mark(marks[s.name])}<a href="/skills/${s.name}/">/${s.name}</a></b><span>${esc(s.sum)}</span></div>`;
-// The homepage legend as a bar above the list, showing only the marks the list uses (Jakob, 2026-12-11: mockup D).
-const LEGEND_ROWS = [["dot", "for any coding agent"], ["square", "for Claude Code"], ["diamond", "for Claude Code Desktop"], ["codex", "for Codex Desktop"]];
-function legendBar(data) {
-  const all = {}, gold = {};
-  for (const c of data.crews) for (const s of c.skills) { for (const k of data.marks[s.name] || []) { all[k.kind] = true; if (k.gold) gold[k.kind] = true; } }
-  const rows = LEGEND_ROWS.filter(([k]) => all[k]).map(([k, t]) => `<span><span class="fav fav-${k} fav-off" aria-hidden="true"${k === "codex" ? ` title="${esc(t)}"` : ""}></span>${t}</span>`);
-  const golds = LEGEND_ROWS.filter(([k]) => gold[k]).map(([k]) => `<span class="fav fav-${k}" aria-hidden="true"></span>`).join("");
-  if (golds) rows.push(`<span>${golds}Jakob's favorites</span>`);
-  return rows.length ? `<p class="fav-legend">${rows.join("")}</p>` : "";
-}
 // The Skills page: three collapsible sections, only one open at a time. Which skill when? starts open (Jakob, 2026-12-13). Inside each, a box with groups on the left and the rows of the chosen group on the right (mockup v8, Jakob 2026-12-12).
 // Why: the page was one very long list, "Which skill when?" and the toolkits sat far apart, and the guide now greets readers before the longer lists.
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -135,8 +114,8 @@ function splitBox(label, tabs) {
   const panels = tabs.map((t, i) => `<section class="as-panel" role="tabpanel" id="${t.id}" aria-labelledby="t-${t.id}"${i ? " hidden" : ""}>${t.body}</section>`).join("");
   return `<div class="as-box as-split"><div class="as-nav" role="tablist" aria-orientation="vertical" aria-label="${esc(label)}">${nav}</div><div class="as-detail">${panels}</div></div>`;
 }
-const skillSection = (id, title, sub, inner, { className = "", open = false } = {}) =>
-  `<header class="id-sec${className ? " " + className : ""}" id="${id}"><h2><button type="button" class="sec-fold" aria-expanded="${open}" aria-controls="${id}-body"><span class="sec-t">${title}</span><span class="sec-chev" aria-hidden="true">&#9662;</span></button></h2><p>${sub}</p></header><div class="sec-body" id="${id}-body"${open ? "" : " hidden"}>${inner}</div>`;
+const skillSection = (id, title, sub, inner, { open = false } = {}) =>
+  `<header class="id-sec" id="${id}"><h2><button type="button" class="sec-fold" aria-expanded="${open}" aria-controls="${id}-body"><span class="sec-t">${title}</span><span class="sec-chev" aria-hidden="true">&#9662;</span></button></h2><p>${sub}</p></header><div class="sec-body" id="${id}-body"${open ? "" : " hidden"}>${inner}</div>`;
 const skillCompatibility = readFileSync(new URL("./skill-compatibility.html", import.meta.url), "utf8").trim();
 
 export function skillsMain(data) {
@@ -147,19 +126,14 @@ export function skillsMain(data) {
   })));
   const sums = {};
   for (const c of data.crews) for (const s of c.skills) sums[s.name] = s.sum;
-  const crews = splitBox("Skill groups", data.crews.map((c) => ({
-    id: c.id, name: c.name, n: c.skills.length, lead: c.icon ? `<span class="as-ic" aria-hidden="true">${c.icon}</span>` : "",
-    body: `<div class="as-rows">${c.skills.map((s) => skillRow(s, data.marks).replace('class="id-sk"', 'class="as-row"')).join("")}</div>${c.zip ? `<p class="id-zip"><a class="pj-go" href="${abs(c.zip)}" download>Hire all ${esc(c.name)} · ZIP</a></p>` : ""}`,
-  })));
   const kits = splitBox("Toolkits", data.kits.map((k, i) => ({
     id: "kit-" + k.id, name: k.name, n: k.members.length, lead: `<span class="as-num">${k.id === "3d" ? "3D" : i + 1}</span>`,
     body: `<p class="as-lead">${esc(k.when)}</p><div class="as-rows">${k.members.map((m) => `<div class="as-row"><b><a href="/skills/${m}/">/${m}</a></b><span>${esc(sums[m] || "")}</span></div>`).join("")}</div>${k.zip ? `<p class="id-zip"><a class="pj-go" href="${abs(k.zip)}" download>Toolkit ZIP · ${k.zipCount || k.members.length}</a></p>` : ""}`,
   })));
   return `<header class="sn-head"><h1>Skills</h1><p>Tools for coding agents, built for my workflow. Take what fits and make it yours.</p></header>
     ${skillSection("which-skill", "Which skill when?", `${total} everyday problems, each with the skill that solves it.`, which, { open: true })}
-    ${skillSection("all-skills", "All skills", "Grouped by the kind of job they do.", legendBar(data) + crews, { className: "id-sec-all" })}
     ${skillSection("toolkits", "Toolkits", "One set for each stage of work.", kits)}
-    ${skillSection("compat", "Where the skills run", "Which agents and systems each skill has been used with. Anything I have not tried is shown as not tested.", skillCompatibility)}`;
+    ${skillSection("compat", "Tested with", "Which agents and systems each skill has been used with. Anything I have not tried is shown as not tested.", skillCompatibility)}`;
 }
 
 export function projectsMain(data) {
@@ -254,6 +228,7 @@ export const siteIndexCss = `
 .sm-no{color:var(--fg);font-weight:600}
 .sm-note{margin:.7rem 0 0;font-size:.85rem;color:var(--muted)}
 ${sitePagesCss}
+.id-sec h2 { font-size: 1.4875rem; }
 .layout-nav > main { padding: 3rem 1rem 2rem; } /* Match the main column on Cases. */
 @media (max-width: 60rem) {
   .layout-nav > main { padding: 0.5rem 0 2rem; }
@@ -262,7 +237,7 @@ ${sitePagesCss}
 }`;
 
 
-// Skills page: a click on a crew or toolkit heading folds that section (height 250 ms ease). Which skill when? starts open.
+// Skills page: a click on a section heading toggles its content (height 250 ms ease). Which skill when? starts open.
 // A jump from the sidebar to a folded section opens it first.
 export const sitePagesJs = `
 <script>

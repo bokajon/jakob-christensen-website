@@ -28,6 +28,8 @@ Short version since 2026-12-09. The full old text with every date and Jakob quot
 
 ## Layout and motion
 
+- Skills page, 2026-12-14 (Jakob). The guide and sidebar carry the skill links, so remove the All skills section. Name the compatibility section Tested with. Keep the section headings 10-20 percent smaller than before (implemented at 15 percent) and keep the Skills page title at its original size.
+
 - /fresh credit and wrapping, 2026-12-14 (Jakob). Keep “fantastic” in plain text before the /handoff link on the homepage and skill page. Keep “Matt Pocock” and “/handoff” as their existing separate links. Keep inline slash commands together on one line.
 
 - No link is underlined anywhere, not at rest and not on hover: hover only changes the colour. Why: Jakob said it many times (2026-11-28, again 2026-12-11), an underline slipped back in through a single class. `tools/check_no_underline.mjs` fails on any underline except the dotted `.term` tooltip marker.
