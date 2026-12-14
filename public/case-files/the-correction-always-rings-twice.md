@@ -125,7 +125,7 @@ Claude Code has built-in versions of some parts of this loop. I did not measure 
 
 ## Did the rule or the check work?
 
-On 10 December I ran a controlled test of the link rule against the link check. Sonnet 5.5 answered five read-only questions about my game repository and had to name files in its answer. Each question ran 4 times in each of four groups, 80 runs in all.
+On 10 December I ran a controlled test of the link rule against the link check. Sonnet 5.5 answered five read-only questions about one of my repositories and had to name files in its answer. Each question ran 4 times in each of four groups, 80 runs in all.
 
 The four groups were: no rule and no check, the rule as one line in the rules file, the check as a Stop hook that sends the agent back when a reply names a file without a link, and both. Afterwards I counted the file names in the replies that had no link.
 

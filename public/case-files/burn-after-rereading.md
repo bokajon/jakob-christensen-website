@@ -20,7 +20,7 @@ What a line costs: **Every line you always load is paid for on every request.** 
 
 ## What extra start text costs
 
-I ran five bug fixes from my game project on Claude Sonnet 5.5 in Claude Code, each with hidden tests taken from the original fix. Each task ran four times at each of four start sizes, so 5 tasks x 4 start sizes x 4 repeats make 80 runs, 20 per start size, in shuffled order.
+I ran five bug fixes from another project of mine on Claude Sonnet 5.5 in Claude Code, each with hidden tests taken from the original fix. Each task ran four times at each of four start sizes, so 5 tasks x 4 start sizes x 4 repeats make 80 runs, 20 per start size, in shuffled order.
 
 One start had no extra text. The other three added project documentation unrelated to the task to the project's CLAUDE.md. I name the stages after the extra tokens at the first request, rounded: none, +11k, +23k and +43k.
 

@@ -12,7 +12,7 @@ Measured 5 to 11 December 2026 with Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5 in
 
 A model that costs twice as much per token is only worth it if it finishes more of my jobs or needs less work per job. I wanted to see whether either happens.
 
-I compared four setups: Haiku, Sonnet, Sonnet with high effort, and Opus. I took 20 jobs from my game project and two from this website. Each has a test that decides whether the result is right, and the agent never saw it.
+I compared four setups: Haiku, Sonnet, Sonnet with high effort, and Opus. I took 20 jobs from another project and two from this website. Each has a test that decides whether the result is right, and the agent never saw it.
 
 Ten jobs ran twice per setup: five small ones (one function or one rule) and five where the brief describes a whole module or a change across several files. Eight further jobs are bugs that took me more than one try to fix, each run five times per setup, with a brief that says what goes wrong but not where.
 
@@ -39,7 +39,7 @@ The cost is the figure Claude Code reports for each run at API list prices, fail
 
 ## What the first 240 runs showed
 
-On the five module jobs all four missed runs were on the physics job (a barn frame that falls), where one of 18 hidden tests stayed red.
+On the five module jobs all four missed runs were on the physics job (a structure that collapses), where one of 18 hidden tests stayed red.
 
 On the eight bug jobs all five of Haiku's misses are on one job, the second review round of the checker tool of this website, where the agents could not run the Python tests at all.
 
@@ -68,7 +68,7 @@ High effort and Opus solved all four physics runs, but that is the only job wher
 
 ## Round 2: four larger jobs, 80 more runs
 
-For the second round I took four larger jobs from my game project, the ones where Opus cost most per run in two trial runs each. Their briefs name the folder and say what looks wrong or what I want, not which files to change. Each job ran five times per setup, checked by hidden tests as before.
+For the second round I took four larger jobs from the same project, the ones where Opus cost most per run in two trial runs each. Their briefs name the folder and say what looks wrong or what I want, not which files to change. Each job ran five times per setup, checked by hidden tests as before.
 
 All four setups solved all 20 of their runs, so no run of round 2 failed. A finished job on Sonnet with high effort cost 44 % of what it cost on Opus, against 52 % in the first round. Sonnet was again the fastest, with a median of 203 seconds per run against 417 for Opus and 405 for Haiku.
 
@@ -94,20 +94,20 @@ The time includes waiting for the API and for other runs, because three runs wer
 
 For round 3 I set out to find three jobs that Opus solves in only 30 to 70 % of its runs, to compare Sonnet with high effort against Opus where the choice matters. The search ended without a single such job. Its runs are not counted in the 320 above or in the break-even below.
 
-The 11 candidates came in three kinds. Four jobs with long written specifications (several coupled rule changes in one game model) were run on Opus only, and were solved in all 6 of 6 runs.
+The 11 candidates came in three kinds. Four jobs with long written specifications (several coupled rule changes in one module) were run on Opus only, and were solved in all 6 of 6 runs.
 
-Five jobs came from my game project, where a first fix had been wrong and a second commit repaired it, and the brief named every number the hidden test checks. Sonnet with high effort, the only setup run on them, solved each of the five in a single run, because once the numbers are in the brief the hard part, finding the cause, is gone.
+Five jobs came from that same project, where a first fix had been wrong and a second commit repaired it, and the brief named every number the hidden test checks. Sonnet with high effort, the only setup run on them, solved each of the five in a single run, because once the numbers are in the brief the hard part, finding the cause, is gone.
 
-For the last two jobs I wrote the brief only in my own words from the time, translated, and replaced the hidden test with one that checks properties with generous limits. Sonnet with high effort solved the roof-stutter job and failed the house-flicker job, because it rebuilt how the houses are painted and left the code that decides front or behind untouched. Opus then solved the house-flicker job in both of its runs.
+For the last two jobs I wrote the brief only in my own words from the time, translated, and replaced the hidden test with one that checks properties with generous limits. Sonnet with high effort solved the animation-stutter job and failed the render-order job, because it rewrote how objects are drawn without changing their draw order. Opus then solved the render-order job in both of its runs.
 
-Only the house-flicker job ran on both setups, so the table counts each job once. With briefs clear enough for a hidden test to judge fairly, I found no job where Sonnet fails often enough for Opus to pay for itself.
+Only the render-order job ran on both setups, so the table counts each job once. With briefs clear enough for a hidden test to judge fairly, I found no job where Sonnet fails often enough for Opus to pay for itself.
 
 | Job group | Jobs | Opus, runs passed | Sonnet, high effort, runs passed | Cost of the runs |
 | --- | --- | --- | --- | --- |
 | Long written specifications | 4 | 6 of 6 | not run | 19.19 dollars |
 | Second fix, numbers in the brief | 5 | not run | 5 of 5 | 2.71 dollars |
-| Own words, roof stutter | 1 | not run | 1 of 1 | 0.65 dollars |
-| Own words, house flicker | 1 | 2 of 2 | 0 of 1 | 2.83 dollars for Opus and 1.13 for Sonnet |
+| Own words, animation stutter | 1 | not run | 1 of 1 | 0.65 dollars |
+| Own words, render order | 1 | 2 of 2 | 0 of 1 | 2.83 dollars for Opus and 1.13 for Sonnet |
 | All candidates | 11 | 8 of 8 on 5 jobs | 6 of 7 on 7 jobs | 26.51 dollars |
 
 ## When starting small stops paying
@@ -118,7 +118,7 @@ In all five setups the smaller model failed 0 to 12 % of its runs, far below the
 
 ## Reproduce it on your repo
 
-My numbers come from one person's game project. Yours may differ, so run the same test on your own code and compare.
+My numbers come from one person's coding work. Yours may differ, so run the same test on your own code and compare.
 
 1. **Pick jobs you have already finished.** Choose a few changes from your history, ideally some small ones and some bugs that took more than one try.
 2. **Let it run on your repo.** The kit starts each job in a fresh folder with the code as it was just before your change, once per setup: Haiku, Sonnet, Sonnet with high effort and Opus.
@@ -173,26 +173,24 @@ I checked two statements about the bigger model, which I had read or heard, agai
 
 ### Measurements
 
-The worm, the sling, the ram, the lit oven, swarms and districts in jobs 4, 5, 13, 14 and 16 are things in my own game.
-
 | Job | What it asks | Haiku (solved, cost per run) | Sonnet (solved, cost per run) | Sonnet, high effort (solved, cost per run) | Opus (solved, cost per run) |
 | --- | --- | --- | --- | --- | --- |
 | 1 | new small function | 2 of 2, 0.02 dollars | 2 of 2, 0.29 dollars | 2 of 2, 0.28 dollars | 2 of 2, 0.55 dollars |
 | 2 | fix a support check | 2 of 2, 0.33 dollars | 2 of 2, 0.71 dollars | 2 of 2, 0.73 dollars | 2 of 2, 0.85 dollars |
-| 3 | move a helper into the game code | 2 of 2, 0.02 dollars | 2 of 2, 0.27 dollars | 2 of 2, 0.28 dollars | 2 of 2, 0.64 dollars |
-| 4 | rule change for the worm | 2 of 2, 0.07 dollars | 2 of 2, 0.36 dollars | 2 of 2, 0.43 dollars | 2 of 2, 0.94 dollars |
-| 5 | extend a rule for the sling | 2 of 2, 0.06 dollars | 2 of 2, 0.39 dollars | 2 of 2, 0.46 dollars | 2 of 2, 0.84 dollars |
+| 3 | move a helper into the main codebase | 2 of 2, 0.02 dollars | 2 of 2, 0.27 dollars | 2 of 2, 0.28 dollars | 2 of 2, 0.64 dollars |
+| 4 | change an existing rule | 2 of 2, 0.07 dollars | 2 of 2, 0.36 dollars | 2 of 2, 0.43 dollars | 2 of 2, 0.94 dollars |
+| 5 | extend an existing rule | 2 of 2, 0.06 dollars | 2 of 2, 0.39 dollars | 2 of 2, 0.46 dollars | 2 of 2, 0.84 dollars |
 | 6 | new module: a run as a state machine | 2 of 2, 0.02 dollars | 2 of 2, 0.32 dollars | 2 of 2, 0.41 dollars | 2 of 2, 0.75 dollars |
 | 7 | new module: a run log | 2 of 2, 0.20 dollars | 2 of 2, 0.43 dollars | 2 of 2, 0.72 dollars | 2 of 2, 1.19 dollars |
 | 8 | new module: a player script | 2 of 2, 0.42 dollars | 2 of 2, 0.64 dollars | 2 of 2, 1.35 dollars | 2 of 2, 1.95 dollars |
 | 9 | rules: residents with hit points | 2 of 2, 0.39 dollars | 2 of 2, 0.89 dollars | 2 of 2, 1.16 dollars | 2 of 2, 2.09 dollars |
-| 10 | physics: a barn frame that falls | 0 of 2, 0.63 dollars | 0 of 2, 0.91 dollars | 2 of 2, 1.26 dollars | 2 of 2, 2.08 dollars |
+| 10 | physics: a structure that collapses | 0 of 2, 0.63 dollars | 0 of 2, 0.91 dollars | 2 of 2, 1.26 dollars | 2 of 2, 2.08 dollars |
 | 11 | bug: a planned move ends on the wrong spot | 5 of 5, 0.22 dollars | 5 of 5, 0.50 dollars | 5 of 5, 0.70 dollars | 5 of 5, 1.20 dollars |
 | 12 | bug: ground foes stand still | 5 of 5, 0.28 dollars | 4 of 5, 0.60 dollars | 5 of 5, 0.68 dollars | 5 of 5, 1.21 dollars |
-| 13 | bug: the ram is always mounted when driving | 5 of 5, 0.17 dollars | 5 of 5, 0.52 dollars | 5 of 5, 0.73 dollars | 5 of 5, 1.58 dollars |
-| 14 | bug: a lit oven draws every swarm | 5 of 5, 0.03 dollars | 5 of 5, 0.35 dollars | 5 of 5, 0.37 dollars | 5 of 5, 0.82 dollars |
+| 13 | bug: an attachment stays mounted when it should detach | 5 of 5, 0.17 dollars | 5 of 5, 0.52 dollars | 5 of 5, 0.73 dollars | 5 of 5, 1.58 dollars |
+| 14 | bug: a trigger affects every group | 5 of 5, 0.03 dollars | 5 of 5, 0.35 dollars | 5 of 5, 0.37 dollars | 5 of 5, 0.82 dollars |
 | 15 | bug: shots to the right of a foe land too early | 5 of 5, 0.29 dollars | 5 of 5, 0.50 dollars | 5 of 5, 0.58 dollars | 5 of 5, 1.26 dollars |
-| 16 | bug: the menu showcase shows too many districts | 5 of 5, 0.03 dollars | 5 of 5, 0.28 dollars | 5 of 5, 0.33 dollars | 5 of 5, 0.69 dollars |
+| 16 | bug: a preview shows too many entries | 5 of 5, 0.03 dollars | 5 of 5, 0.28 dollars | 5 of 5, 0.33 dollars | 5 of 5, 0.69 dollars |
 | 17 | checker tool: second review round of fixes | 0 of 5, 0.03 dollars | 5 of 5, 0.25 dollars | 5 of 5, 0.33 dollars | 5 of 5, 0.80 dollars |
 | 18 | checker tool: unquoted colon in frontmatter | 5 of 5, 0.07 dollars | 4 of 5, 0.34 dollars | 5 of 5, 0.58 dollars | 5 of 5, 1.35 dollars |
 | 19 | a fourth robot threaded through 21 files | 5 of 5, 0.90 dollars | 5 of 5, 1.60 dollars | 5 of 5, 2.20 dollars | 5 of 5, 5.33 dollars |
@@ -205,19 +203,19 @@ The cost figures are the average cost of the runs of a setup on a job. The 320 c
 ### Method and limitations
 
 - Each run started in a fresh folder with the code as it was just before my original change, without the docs, art and Markdown files. One headless run of Claude Code (`claude -p`) got the brief and could read, edit and write files, search, run the test runner and the type checker, and look at the git status and diff, with no web access. My own settings, hooks and global rules file were switched off and the project's hooks removed, so these runs show the models without my setup.
-- Runs on game-project code started with a rules file of unrelated project text, so that the start matched the size of my real sessions (median 75k tokens at the first request). The two website jobs kept the rules file of the website repository.
+- Runs on code from the other project started with a rules file of unrelated project text, so that the start matched the size of my real sessions (median 75k tokens at the first request). The two website jobs kept the rules file of the website repository.
 - A run counts as solved when all hidden tests of my original change pass (between 2 and 117 tests per job). The agent never saw them and wrote its own tests. Every hidden test was red on the code before my change and green on the code after it.
-- Python commands were not on the list of commands the agent could run, which was written for the game project, so the two website jobs could not run their Python tests. This made all five Haiku runs of job 17 and one Sonnet run of job 18 fail, and I counted them as failures.
+- Python commands were not on the list of commands the agent could run, which was written for the other project, so the two website jobs could not run their Python tests. This made all five Haiku runs of job 17 and one Sonnet run of job 18 fail, and I counted them as failures.
 - The cost is the figure Claude Code reports at API list prices, not what my subscription charges. The time includes waiting for the API and for other runs, because three runs were active at once. No counted run ended without a normal finish.
 - I fixed the model versions per run (Claude Haiku 5.5, Sonnet 5.5, Opus 5.5) and read the version Claude Code reported. Only the high-effort setup set an effort level, and every other run used the default of its model.
 - I wrote the briefs from my original changes. The module briefs (jobs 6 to 9) nearly sketch the code, so they test how well a model follows a long description more than how it solves an open problem. My own sessions had already solved every job, with Claude as co-author in the commit lines, which could favor Claude models.
 - Opus solved all 30 trial runs on 15 candidate bugs, so no job showed the mixed result I had planned to select by. I took the eight candidates with the highest Opus cost instead, so the bug jobs are selected for effort, not for failure.
-- Runs that failed for a reason outside the model (a session limit, a full disk, a missing shell, broken test dependencies) were run again, and the discarded runs are in no number. One run of Sonnet with high effort on the lit oven bug lost its test result to the full disk. Its saved change passed all 71 hidden tests on a fresh copy of the code, so I count it as solved. Without this correction Sonnet with high effort would stand at 59 of 60. In round 2 the agents ran their commands in PowerShell, not Bash.
+- Runs that failed for a reason outside the model (a session limit, a full disk, a missing shell, broken test dependencies) were run again, and the discarded runs are in no number. One run of Sonnet with high effort on the trigger bug lost its test result to the full disk. Its saved change passed all 71 hidden tests on a fresh copy of the code, so I count it as solved. Without this correction Sonnet with high effort would stand at 59 of 60. In round 2 the agents ran their commands in PowerShell, not Bash.
 - The intervals come from drawing whole jobs again with replacement (1,000 draws, seed 7), because the runs of one job resemble each other. With 18 jobs they are wide, and a solved-run interval that starts at zero means the difference may be nothing. Round 2 has four jobs and no intervals.
 - When a model solves every run, its share of solved runs cannot rise, so neither round can show what the extra price of Opus buys on harder jobs. The numbers support that Sonnet solves jobs like these almost as often for less than half the price, not that Opus is never needed.
-- The break-even is a calculation, not a measured failure rate. For Sonnet first it is (1.14 - 0.45) / 1.64 = 42 %, with 0.45 dollars for the average Sonnet run, 1.14 for the average Opus run and 1.64 for the average of the four measured Opus reruns. For Haiku first it is (0.45 - 0.16) / 0.44 = 66 %, with 0.16 dollars for the average Haiku run and 0.44 for the average Sonnet run on the two jobs Haiku failed. No rerun on Sonnet was run, and Sonnet itself failed the barn frame job that Haiku missed, so the Haiku figure is optimistic. Round 2 uses the average Opus run of that round (3.21 dollars) as the price of a rerun, which I did not measure there. The calculation counts dollars only, not waiting time, assumes that every rerun solves the job, and rests on a failure share of 4 runs in 60.
-- Round 3 ran one Sonnet run per candidate job and one or two Opus runs, so each job result is a single observation. Its candidates were picked for Opus difficulty, so they are not a fair sample of my work, and the search shows that I found no such job, not that none exists. One Opus run of the house-flicker job first counted as failed because the test runner crashed twice before producing a result. The hidden test, run again by hand on the unchanged result, passed. Every candidate job failed on the code before the first fix and on the wrong first fix, and passed on the real fix.
-- The 22 jobs come from one game project (20 jobs) and one website (2 jobs), written in TypeScript and Python.
+- The break-even is a calculation, not a measured failure rate. For Sonnet first it is (1.14 - 0.45) / 1.64 = 42 %, with 0.45 dollars for the average Sonnet run, 1.14 for the average Opus run and 1.64 for the average of the four measured Opus reruns. For Haiku first it is (0.45 - 0.16) / 0.44 = 66 %, with 0.16 dollars for the average Haiku run and 0.44 for the average Sonnet run on the two jobs Haiku failed. No rerun on Sonnet was run, and Sonnet itself failed the physics job that Haiku missed, so the Haiku figure is optimistic. Round 2 uses the average Opus run of that round (3.21 dollars) as the price of a rerun, which I did not measure there. The calculation counts dollars only, not waiting time, assumes that every rerun solves the job, and rests on a failure share of 4 runs in 60.
+- Round 3 ran one Sonnet run per candidate job and one or two Opus runs, so each job result is a single observation. Its candidates were picked for Opus difficulty, so they are not a fair sample of my work, and the search shows that I found no such job, not that none exists. One Opus run of the render-order job first counted as failed because the test runner crashed twice before producing a result. The hidden test, run again by hand on the unchanged result, passed. Every candidate job failed on the code before the first fix and on the wrong first fix, and passed on the real fix.
+- The 22 jobs come from two codebases: a separate project (20 jobs) and this website (2 jobs), written in TypeScript and Python.
 
 ### Changes to this page
 

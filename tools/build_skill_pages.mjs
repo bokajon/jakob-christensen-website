@@ -442,7 +442,7 @@ ${on === "Skills" ? sitePagesJs : ""}
 `;
 }
 out(path.join(pub, "skills", "index.html"), decoratePage(sitePage({ path: "/skills/", title: "Free skills for coding agents, by crew and toolkit | Jakob Christensen", desc: "Free skills for coding agents sorted by job (Handlers, Fixers, Cleaners, Detectives), plus toolkits that bundle them.", label: "Skills", on: "Skills", body: skillSideBody(siteData, ""), main: skillsMain(siteData) }), home, { skill: "index" }));
-out(path.join(pub, "projects", "index.html"), decoratePage(sitePage({ path: "/projects/", title: "Projects: games, tools and guides | Jakob Christensen", desc: "Things Jakob Christensen makes: games, tools and guides.", label: "Projects", on: "Projects", body: projectsSideBody(siteData), main: projectsMain(siteData) }), home, { skill: "index" }));
+out(path.join(pub, "projects", "index.html"), decoratePage(sitePage({ path: "/projects/", title: "Projects: tools, guides and creative work | Jakob Christensen", desc: "Tools, guides and creative work by Jakob Christensen.", label: "Projects", on: "Projects", body: projectsSideBody(siteData), main: projectsMain(siteData) }), home, { skill: "index" }));
 
 // Homepage: add an "Open page" link to every card (once).
 let added = 0;
@@ -471,7 +471,7 @@ out(
     skills.filter((s) => !s.off).map((s) => `- [/${s.name}](${ORIGIN}/skills/${s.name}/)${s.wip ? " (WIP)" : ""}: ${s.sum}`).join("\n") +
     `\n\n## Cases\n\n- [Cases overview](${ORIGIN}/case-files/): all cases, the rules that come back across them and the findings that contradicted my assumptions\n` +
     CASES.map((c) => `- [Case #${c.no}: ${c.title}](${ORIGIN}/case-files/${c.slug}/): ${c.sum}`).join("\n") +
-    `\n\n## Overview pages\n\n- [Skills](${ORIGIN}/skills/): all skills by crew, with the toolkits that bundle them\n- [Projects](${ORIGIN}/projects/): games, tools and guides\n\n## Optional\n\n- [Home](${ORIGIN}/): overview of all projects\n`
+    `\n\n## Overview pages\n\n- [Skills](${ORIGIN}/skills/): all skills by crew, with the toolkits that bundle them\n- [Projects](${ORIGIN}/projects/): tools, guides and creative work\n\n## Optional\n\n- [Home](${ORIGIN}/): overview of all projects\n`
 );
 console.log(`${skills.length} skills, homepage links added: ${added}`);
 

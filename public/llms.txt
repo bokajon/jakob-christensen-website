@@ -50,7 +50,7 @@
 ## Overview pages
 
 - [Skills](https://jakobchristensen.com/skills/): all skills by crew, with the toolkits that bundle them
-- [Projects](https://jakobchristensen.com/projects/): games, tools and guides
+- [Projects](https://jakobchristensen.com/projects/): tools, guides and creative work
 
 ## Optional
 

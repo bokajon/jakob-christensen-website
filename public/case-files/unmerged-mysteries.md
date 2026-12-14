@@ -40,7 +40,7 @@ When I counted my 14 repositories on 7 December, this was still open:
 
 Much of it is more than a week old: 55 of the 68 branches, 11 of the 21 worktrees with uncommitted changes and 26 of the 45 commits without a remote copy. Some of it is work in progress, but a list of branches does not tell you which. So the agent should finish its part before it says done.
 
-Of the 11 work folders with uncommitted changes older than a week, one contained changes to the game project's speed tests across four files. In the list, all eleven looked alike.
+Of the 11 work folders with uncommitted changes older than a week, one contained changes to the project's speed tests across four files. In the list, all eleven looked alike.
 
 The closest I have to a check of that definition of done: in October and November, 349 of my sessions created a branch and ended with my closing word ("Done." or "Fertig.", the German word for it) as the last paragraph of the agent's final message. In 295 of them every branch was merged, in 11 at least one was not, and in 43 I cannot tell.
 
@@ -128,7 +128,7 @@ Read its answer before you act on it: it can count a rule as already there on a 
 
 ## Did the rules work?
 
-On 10 December I ran a controlled test. Sonnet 5.5 did four tasks from my game repository, each 6 times without a rules file and 6 times with one that held the rules of this page and of [Case #001](/case-files/cache-me-if-you-can/) (hand off to a fresh session once the context has grown by about 30k tokens).
+On 10 December I ran a controlled test. Sonnet 5.5 did four tasks from one of my repositories, each 6 times without a rules file and 6 times with one that held the rules of this page and of [Case #001](/case-files/cache-me-if-you-can/) (hand off to a fresh session once the context has grown by about 30k tokens).
 
 Every run worked in a throwaway copy of the repository with a branch to merge into, and I counted what it left behind. 47 of the 48 runs were valid.
 

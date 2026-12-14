@@ -18,7 +18,7 @@ When to hand off: **Hand off to a fresh chat at a natural break once the context
 
 ## Does the same task go worse with a full context?
 
-The correction rate above compares different messages, and later ones may be harder. So on 11 December I ran a controlled test. Sonnet 5.5 did four tasks from my game repository, six times each, in three ways. In the first the agent got the task right away, a fresh start. In the other two it first read files from another corner of the repository and summarized them, and only then got the task in the same session. That made the context about 59k tokens in the second setup and about 148k in the third, measured from the transcript (a fresh start was about 25k). Hidden tests that the agent never saw decided whether a task was solved. All 72 runs were valid.
+The correction rate above compares different messages, and later ones may be harder. So on 11 December I ran a controlled test. Sonnet 5.5 did four tasks from one of my repositories, six times each, in three ways. In the first the agent got the task right away, a fresh start. In the other two it first read files from another corner of the repository and summarized them, and only then got the task in the same session. That made the context about 59k tokens in the second setup and about 148k in the third, measured from the transcript (a fresh start was about 25k). Hidden tests that the agent never saw decided whether a task was solved. All 72 runs were valid.
 
 | What I counted | Fresh (25k) | Full 59k | Full 148k | What it shows |
 | --- | --- | --- | --- | --- |
@@ -67,7 +67,7 @@ These two rules cost about 154 tokens on every request (618 characters as downlo
 | 150-200k | 235 of 1,240 | 19.0 % | 16.9-21.2 % |
 | Above 200k | 165 of 940 | 17.6 % | 15.3-20.1 % |
 
-The table covers all 6,284 of my own messages that followed an agent step, from 593 Claude Code sessions in two projects (my game project with 4,971 messages and this website with 1,313). A message counts as a correction only when both helpers labeled it one. Pooled, the correction rate is 14.0 % below 110k (12.3-16.0 %) and 18.3 % above 150k (16.8-20.0 %), and these two intervals do not overlap.
+The table covers all 6,284 of my own messages that followed an agent step, from 593 Claude Code sessions in two projects (another project of mine with 4,971 messages and this website with 1,313). A message counts as a correction only when both helpers labeled it one. Pooled, the correction rate is 14.0 % below 110k (12.3-16.0 %) and 18.3 % above 150k (16.8-20.0 %), and these two intervals do not overlap.
 
 ### Same session, early against late
 
@@ -80,7 +80,7 @@ I also compared each session with itself, because sessions differ in how hard th
 - Later messages often belong to harder tasks, which alone could raise the rate. The comparison inside one session removes the differences between sessions but not that one.
 - The intervals treat every message as independent, but messages from one session resemble each other, so the true intervals are wider. The sign test under Same session, early against late counts whole sessions, so it does not need that assumption. Only 362 messages (6 %) fall under 90k tokens of context.
 - I did not record which model or window size each session used. The Claude Code docs I read on 9 December 2026 say current models have a 1M window and compact on their own, by default near 400k, and call managing the context aggressively old advice, while still recommending `/clear` between tasks.
-- The controlled test: Sonnet 5.5 only, four tasks from one game repository, 6 runs per task and setup, with intervals from a bootstrap over runs, split by task. Two tasks were solved in every run, so only the other two could show a difference.
+- The controlled test: Sonnet 5.5 only, four tasks from one project repository, 6 runs per task and setup, with intervals from a bootstrap over runs, split by task. Two tasks were solved in every run, so only the other two could show a difference.
 - The handoff point of about 150k tokens counts the whole context, including the rules, tools and instructions a session starts with. When I measured, the median first request of my sessions carried 86k to 95k tokens (see [Case #001](https://jakobchristensen.com/case-files/cache-me-if-you-can/)), so 150k left about 60k tokens of work.
 - The test compared 25k, 59k and 148k tokens, so the saving of a handoff at 150k rests on the measured 148k, and the cost of writing the handoff itself is not counted.
 - The full context was built by letting the agent read and summarize 4-30 KB source files that had nothing to do with the task. It tests the size, not the mess of a long working session with dead ends, corrections and old decisions.

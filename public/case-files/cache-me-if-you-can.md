@@ -136,7 +136,7 @@ Usage per session and per request showed no difference in seven of the eight com
 
 The rules and hooks all arrived within a few days, and the weeks differ in more than the rules, for example in the number of sessions and the share of Sonnet. A before-and-after count can neither separate those changes from the rules nor rule out chance, so on 10 December I ran a controlled test.
 
-Sonnet 5.5 did four tasks from my game repository, each 6 times without a rules file and 6 times with one that held the rules of this page and of [Case #003](https://jakobchristensen.com/case-files/unmerged-mysteries/). Hidden tests the agent never saw decided whether a task was solved.
+Sonnet 5.5 did four tasks from one of my repositories, each 6 times without a rules file and 6 times with one that held the rules of this page and of [Case #003](https://jakobchristensen.com/case-files/unmerged-mysteries/). Hidden tests the agent never saw decided whether a task was solved.
 
 47 of the 48 runs were valid.
 

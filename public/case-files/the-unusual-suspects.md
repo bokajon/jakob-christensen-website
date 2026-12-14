@@ -147,7 +147,7 @@ The counts are a snapshot of 2026-11-29. Session numbers come from local transcr
 
 - The cleanup was not repeated on a clean machine, so "the leftovers caused it" is the likely cause, not a proven one. The cleanup and the new rules landed on the same evening, so their effects cannot be separated. The memory commit figures at the moment of a crash were not recorded, and the crashes match the warnings in time, which is not proof of cause.
 - Claude Code changed in the same weeks, from 2.1.309 to 2.1.330. Its changelog lists memory and crash fixes only from 2.1.326 (16 Nov), after the drop on 13 Nov. I did not read the entries for 2.1.300-2.1.322 and 2.1.324.
-- Other memory peaks came from other work: Unreal, Python scripts, Firefox and `claude.exe` itself.
+- Other memory peaks came from other work: a 3D editor, Python scripts, Firefox and `claude.exe` itself.
 - How much any single rule helps was not measured, because the rules came in on different days (table above). The numbers on this page show the problem, not whether the rules fixed it.
 - The figures of the 11 December incident come from my project's CLAUDE.md, not from my own measurement, and whether its remedy prevents a repeat is not measured.
 

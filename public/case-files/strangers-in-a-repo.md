@@ -22,7 +22,7 @@ These are differences I measured in my own folders, not a ranking. The time wind
 | --- | --- | --- | --- |
 | Who starts it | Me | Me until 3 Dec (177 sessions since 6 Nov), since then mostly Claude (211 headless runs from 4 to 9 Dec) | Claude: all 82 prompts since 26 Nov are briefs written by an agent, none typed by me |
 | Typical job | Leading, building, skills, documents, not counted by type | Images (452 image calls in 266 threads since 6 Nov) and code runs in separate worktrees | Images (86 image calls in 43 conversations, none since 4 Dec) and art polish |
-| Co-author line | 1,320 of 1,876 commits since 26 Nov in the game repository carry its co-author line | Adds no co-author line (0 in 339 commit commands) | Adds none, no commit is attributed to it |
+| Co-author line | 1,320 of 1,876 commits since 26 Nov in the project repository carry its co-author line | Adds no co-author line (0 in 339 commit commands) | Adds none, no commit is attributed to it |
 
 ## Rules for your agent
 
@@ -32,7 +32,7 @@ Claude Code reads CLAUDE.md, Codex reads AGENTS.md, and Antigravity reads AGENTS
 
 1. **Use your own worktree and branch prefix.** *Evidence: Observed.* When one agent starts another, the starter first brings the helper's worktree up to date with the main branch and afterwards commits the helper's result itself. As a precaution, do not work in the main checkout. Create a worktree for your task and a branch whose name starts with your own prefix, for example claude/<topic> or codex/<topic>, and never touch a branch with another agent's prefix. In Claude Code, `claude --worktree <name>` creates the worktree under `.claude/worktrees/` on a branch named `worktree-<name>`, so to get your own prefix create the worktree with `git worktree add` instead.
 
-   Why: Git lets a branch be checked out in only one place, so agents sharing a folder can get in each other's way. In a test of 12 pairs of Claude Code sessions that worked on one repository at the same time, nothing was lost with or without a worktree, so I did not reproduce that harm. Among the 36 codex/ and 227 claude/ branches in my game repository I found no clash.
+   Why: Git lets a branch be checked out in only one place, so agents sharing a folder can get in each other's way. In a test of 12 pairs of Claude Code sessions that worked on one repository at the same time, nothing was lost with or without a worktree, so I did not reproduce that harm. Among the 36 codex/ and 227 claude/ branches in one of my repositories I found no clash.
 
    The part about the starter comes from 8 December, when a headless Codex run built nothing: its worktree was behind the main branch, its sandbox could not write git's own data for the worktree and its approval requests were turned down at once. Since then my two code-run launchers have merged the main branch into the helper's branch right before each start, and the starting Claude session commits and integrates the result.
 
@@ -107,9 +107,9 @@ Each of these traps inflated my first numbers.
 | Launch calls in Claude Code's logs | 5 `codex exec`, 18 of my launcher script for Codex code runs, 2 of my launcher script for painting, 13 of my `npm run codex` shortcut, 40 `agy` | tool calls of Claude Code, one call can start several runs |
 | Rule files | Now CLAUDE.md and AGENTS.md both have 25 lines and 4,076 bytes and are identical. Before I cut both files on 9 December: CLAUDE.md had 76 lines and 24,521 bytes, AGENTS.md had 77 lines and 25,938 bytes, and 3 blocks differed | line and byte counts on 2026-12-11, a diff on 2026-12-09 before the cut |
 | Hooks | 25 commands in 14 entries in Claude Code, 2 in Codex, none in Antigravity | the settings files of the three |
-| Commits since 26 Nov | 1,876 in the game repository (1,320 with a Claude line, 556 without), none with a Codex or Antigravity co-author line | git log over all branches, merges left out |
+| Commits since 26 Nov | 1,876 in the project repository (1,320 with a Claude line, 556 without), none with a Codex or Antigravity co-author line | git log over all branches, merges left out |
 | Commit commands in Codex files | 339, none with a co-author line | text of the commands, which also counts commands that only mention it |
-| Branches in the game repository | 227 contain claude/, 36 contain codex/ | local and remote branches |
+| Branches in the project repository | 227 contain claude/, 36 contain codex/ | local and remote branches |
 
 ### Method and limitations
 
