@@ -93,7 +93,8 @@
     .row { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: .7rem; font-size: .875rem; color: var(--muted); margin: .35rem 0; }
     .track { display: flex; align-items: center; gap: 0; height: 1.1rem; min-width: 0; } /* no gap: the new block of one request must end exactly where the grey of the next request ends */
     .track i { display: block; height: 100%; flex: none; }
-    .track .old { background: var(--muted); opacity: .5; border-radius: .2rem 0 0 .2rem; }
+    .track .old, .sw.reused { background: var(--muted); opacity: .5; }
+    .track .old { border-radius: .2rem 0 0 .2rem; }
     .track .new { background: var(--learn); border-radius: .2rem; }
     .track .old + .new { border-radius: 0 .2rem .2rem 0; }
     .track b { color: var(--fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -622,7 +623,7 @@ body > .view-toggle { display: none !important; }
       <div class="row"><span>Request 3</span><span class="track"><i class="old" style="width:24%"></i><i class="new" style="width:12%"></i></span></div>
       <div class="row"><span>Request 4</span><span class="track"><i class="old" style="width:36%"></i><i class="new" style="width:12%"></i></span></div>
       <div class="row"><span>Request 5</span><span class="track"><i class="old" style="width:48%"></i><i class="new" style="width:12%"></i></span></div>
-      <ul class="legend"><li><i class="sw s3"></i>read again: everything said so far</li><li><i class="sw s1"></i>new</li></ul>
+      <ul class="legend"><li><i class="sw reused"></i>read again: everything said so far</li><li><i class="sw s1"></i>new</li></ul>
       <figcaption class="cap">Each bar is one request: gray is what was already in the conversation and is read again, the colored part is new. Illustration with equal steps.</figcaption>
     </figure>
     <p style="margin-top:1rem">In my sessions, the <span class="term" data-term="median">median</span> request carried 140k <span class="term" data-term="token">tokens</span> of context, and one in ten carried more than 294k.</p>
