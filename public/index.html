@@ -782,8 +782,8 @@
   .card-toggle::before { content: ""; order: 1; flex: 1; border-top: 1px solid var(--rule-line, var(--border-strong)); }
   .card-toggle .group-sign { order: 2; }
   .card-toggle[aria-expanded="true"] .group-sign::after { transform: rotate(0); }
-  .frame:has(#agent-skills-body[hidden]):has(#projects-body[hidden]) { display: flex; flex-direction: column; min-height: calc(100dvh / 0.9); }
-  .frame:has(#agent-skills-body[hidden]):has(#projects-body[hidden]) > footer { margin-top: auto; padding-top: 2rem; }
+  .frame:has(#projects-body[hidden]) { display: flex; flex-direction: column; min-height: calc(100dvh / 0.9); }
+  .frame:has(#projects-body[hidden]) > footer { margin-top: auto; padding-top: 2rem; }
   .contact { position: relative; display: flex; flex: none; } /* flex, not inline-block: the line box set the mail button 0.11 px above the other two (measured 2026-12-12) */
   /* LinkedIn between "Contact me" and the accessibility button, the same box and icon scale as that button (public/a11y.js), so the icons line up at top and bottom (Jakob, 2026-12-12) */
   .li-btn { position: relative; display: inline-grid; place-items: center; flex: none; box-sizing: border-box; width: 2.1rem; height: 2.1rem; border: 1px solid var(--border); border-radius: .5rem; color: var(--muted); transition: color .15s ease, border-color .15s ease; }
