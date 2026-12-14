@@ -4,7 +4,7 @@
 
 Jakob Christensen · 2026-11-29
 
-**Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/cold-case](https://jakobchristensen.com/skills/cold-case/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/)
+**Relevant skills:** [/lanes](https://jakobchristensen.com/skills/lanes/), [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/cold-case](https://jakobchristensen.com/skills/cold-case/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/), [/mission-brief](https://jakobchristensen.com/skills/mission-brief/), [/touch-grass](https://jakobchristensen.com/skills/touch-grass/)
 
 My setup: one person on Windows 10, with changes going straight onto the main branch without a review.
 

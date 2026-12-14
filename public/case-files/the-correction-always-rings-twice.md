@@ -4,7 +4,7 @@
 
 Jakob Christensen · 2026-12-11
 
-**Relevant skills:** [/now-and-then](https://jakobchristensen.com/skills/now-and-then/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/nothing-lost](https://jakobchristensen.com/skills/nothing-lost/)
+**Relevant skills:** [/now-and-then](https://jakobchristensen.com/skills/now-and-then/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/nothing-lost](https://jakobchristensen.com/skills/nothing-lost/), [/lost-and-found](https://jakobchristensen.com/skills/lost-and-found/)
 
 My setup: one person on Windows 10, working alone, with changes going straight onto the main branch without a review.
 

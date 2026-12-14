@@ -4,7 +4,7 @@
 
 Jakob Christensen · 2026-12-11
 
-**Relevant skills:** [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/strays](https://jakobchristensen.com/skills/strays/)
+**Relevant skills:** [/am-i-done](https://jakobchristensen.com/skills/am-i-done/), [/fresh](https://jakobchristensen.com/skills/fresh/), [/strays](https://jakobchristensen.com/skills/strays/), [/touch-grass](https://jakobchristensen.com/skills/touch-grass/), [/stamped](https://jakobchristensen.com/skills/stamped/)
 
 My setup: one person on Windows 10, working alone, with changes going straight onto the main branch without a review.
 

@@ -96,16 +96,16 @@ function metaDesc(sum) {
 // Guides: hand-written pages under public/case-files/. Each names the skills assigned to it,
 // and those skill pages get a "Featured in" line.
 const CASES = [
-  { no: "001", title: "Cache Me If You Can", slug: "cache-me-if-you-can", sum: "5 Rules + 5 Habits to reduce Agent Usage", skills: ["cheap-agents", "fresh", "lanes", "measure-ui", "lie-detector", "blindfold"] },
-  { no: "002", title: "A Study in Waiting", slug: "a-study-in-waiting", sum: "5 Rules + 3 Habits to speed up Agent Sessions", skills: ["lanes", "cheap-agents", "cold-case", "lie-detector"] },
-  { no: "003", title: "Unmerged Mysteries", slug: "unmerged-mysteries", sum: "6 Rules + 3 Habits to finish Agent Sessions cleanly", skills: ["strays", "am-i-done", "stamped", "tidy-worktrees", "lanes", "fresh", "tidy-sessions", "attic"] },
+  { no: "001", title: "Cache Me If You Can", slug: "cache-me-if-you-can", sum: "5 Rules + 5 Habits to reduce Agent Usage", skills: ["cheap-agents", "fresh", "lanes", "measure-ui", "lie-detector", "blindfold", "mission-brief"] },
+  { no: "002", title: "A Study in Waiting", slug: "a-study-in-waiting", sum: "5 Rules + 3 Habits to speed up Agent Sessions", skills: ["lanes", "cheap-agents", "cold-case", "lie-detector", "mission-brief", "touch-grass"] },
+  { no: "003", title: "Unmerged Mysteries", slug: "unmerged-mysteries", sum: "6 Rules + 3 Habits to finish Agent Sessions cleanly", skills: ["strays", "am-i-done", "stamped", "tidy-worktrees", "lanes", "fresh", "tidy-sessions", "attic", "cleanup-crew", "morning-paper"] },
   { no: "004", title: "The Unusual Suspects", slug: "the-unusual-suspects", sum: "7 Rules to keep parallel Agent Sessions stable", skills: ["lanes", "tidy-worktrees", "am-i-done"] },
   { no: "005", title: "The Chat That Knew Too Much", slug: "the-chat-that-knew-too-much", sum: "2 Rules to start a fresh chat before the context gets long", skills: ["fresh"] },
-{ no: "006", title: "The Talented Mr. Sonnet", slug: "the-talented-mr-sonnet", sum: "2 Rules + 2 Habits to pick the right model", skills: ["cheap-agents"] },
-{ no: "007", title: "Burn After Rereading", slug: "burn-after-rereading", sum: "4 Rules + 2 Habits to price each rule and hook", skills: [] },
+{ no: "006", title: "The Talented Mr. Sonnet", slug: "the-talented-mr-sonnet", sum: "2 Rules + 2 Habits to pick the right model", skills: ["cheap-agents", "reroll", "lie-detector"] },
+{ no: "007", title: "Burn After Rereading", slug: "burn-after-rereading", sum: "4 Rules + 2 Habits to price each rule and hook", skills: ["lie-detector"] },
 { no: "008", title: "Strangers in a Repo", slug: "strangers-in-a-repo", sum: "3 Rules + 4 Habits to run three agents with one in charge", skills: ["lanes", "cheap-agents"] },
-{ no: "009", title: "The Silence of the Agent", slug: "the-silence-of-the-agent", sum: "4 Rules + 1 Habit against stopping early", skills: ["am-i-done", "fresh", "strays"] },
-{ no: "010", title: "The Correction Always Rings Twice", slug: "the-correction-always-rings-twice", sum: "7 Rules + 5 Habits to stop repeating corrections", skills: ["now-and-then", "fresh", "nothing-lost"] },
+{ no: "009", title: "The Silence of the Agent", slug: "the-silence-of-the-agent", sum: "4 Rules + 1 Habit against stopping early", skills: ["am-i-done", "fresh", "strays", "touch-grass", "stamped"] },
+{ no: "010", title: "The Correction Always Rings Twice", slug: "the-correction-always-rings-twice", sum: "7 Rules + 5 Habits to stop repeating corrections", skills: ["now-and-then", "fresh", "nothing-lost", "lost-and-found"] },
 ];
 // "Featured in" is the last column of the byline: same label style as Author/Created/Updated, the case titles in the
 // value font, the first title on the line of the name and dates, grey with the gold hover (Jakob, 2026-12-12, mockup idea 13).

@@ -4,7 +4,7 @@
 
 Jakob Christensen · 2026-12-11
 
-**Relevant skills:** [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/)
+**Relevant skills:** [/cheap-agents](https://jakobchristensen.com/skills/cheap-agents/), [/reroll](https://jakobchristensen.com/skills/reroll/), [/lie-detector](https://jakobchristensen.com/skills/lie-detector/)
 
 My setup: one person on Windows 10, working alone, with changes going straight onto the main branch without a review.
 

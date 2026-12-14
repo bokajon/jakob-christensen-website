@@ -4,6 +4,8 @@
 
 Jakob Christensen · 2026-12-09
 
+**Relevant skills:** [/lie-detector](https://jakobchristensen.com/skills/lie-detector/)
+
 My setup: one person on Windows 10, working alone, with changes going straight onto the main branch without a review.
 
 Measured 11 December 2026 with Claude Sonnet 5.5 in Claude Code, plus the logs of my own sessions up to 7 December.
