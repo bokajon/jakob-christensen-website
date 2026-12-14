@@ -344,7 +344,7 @@
     .proj-card .proj-ic { grid-area: ic; width: 28.75px; height: 28.75px; color: var(--projects-hue); stroke-width: 1.13; }
     .proj-card .proj-sum { grid-area: sum; font-size: 0.875rem; color: var(--muted); }
     /* The two square Coming Soon stamps always lean in opposite directions. */
-    .proj-card .pgrid .card .coming { grid-area: end; margin: 0; padding: 0.14rem 0.7rem; border: 1px solid var(--border-strong); border-radius: 0; background: none; color: var(--muted); white-space: nowrap; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; /* caps like the "10 FILES" stamp (Jakob, 2026-12-13) */ }
+    .proj-card .pgrid .card .coming { grid-area: end; position: relative; top: var(--coming-offset, 0px); transform-origin: center; margin: 0; padding: 0.14rem 0.7rem; border: 1px solid var(--border-strong); border-radius: 0; background: none; color: var(--muted); white-space: nowrap; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; /* caps like the "10 FILES" stamp (Jakob, 2026-12-13) */ }
     .proj-card .pgrid #p-little-lights-an-alpine-retreat .coming { transform: rotate(var(--tilt, 2.4deg)); }
     .proj-card .pgrid #p-tinkerlodge .coming { transform: rotate(var(--tilt, -1.5deg)); }
     .proj-card .pgrid a.card:hover, .proj-card .pgrid a.card:focus-visible { background: none; border-color: var(--border); box-shadow: none; transform: none; }
@@ -2201,6 +2201,30 @@
   document.querySelectorAll(".is-soon .coming").forEach(function (c, i) { c.style.setProperty("--tilt", tags[i % 2].toFixed(1) + "deg"); });
   document.querySelectorAll(".group-cases .group-count").forEach(function (c) { c.style.setProperty("--tilt", (-rnd(3.5, 5.5)).toFixed(1) + "deg"); });
   document.querySelectorAll(".group-icon").forEach(function (c) { c.style.setProperty("--tilt", (sign() * rnd(1, 5)).toFixed(1) + "deg"); });
+})();
+</script>
+<script>
+/* Centre the stamp pivot on the two text bounds, including when a line wraps. */
+(function () {
+  document.querySelectorAll("#projects .card.is-soon").forEach(function (card) {
+    var heading = card.querySelector("h2"), summary = card.querySelector(".proj-sum"), stamp = card.querySelector(".coming");
+    var text = document.createRange();
+    function alignStamp() {
+      var zoom = stamp.currentCSSZoom || parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+      text.selectNodeContents(heading);
+      var top = text.getBoundingClientRect().top;
+      text.selectNodeContents(summary);
+      var bottom = text.getBoundingClientRect().bottom;
+      // The grid already centres the stamp in the two row boxes. Offset it by the difference in centres.
+      var rowTop = heading.getBoundingClientRect().top, rowBottom = summary.getBoundingClientRect().bottom;
+      stamp.style.setProperty("--coming-offset", ((top - rowTop + bottom - rowBottom) / (2 * zoom)) + "px");
+    }
+    var resize = new ResizeObserver(alignStamp);
+    resize.observe(heading);
+    resize.observe(summary);
+    document.fonts.ready.then(alignStamp);
+    document.fonts.addEventListener("loadingdone", alignStamp);
+  });
 })();
 </script>
 <script>/* noOrphans: the last two words of every paragraph and list item stay on one line (Jakob, 2026-12-10: "work." stood alone under the intro). */
