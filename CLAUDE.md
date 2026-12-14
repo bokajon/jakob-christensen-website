@@ -22,6 +22,8 @@ Short version since 2026-12-09. The full old text with every date and Jakob quot
 - Colours: second colour `--learn` `#7b8ec6` (dove blue) marks what teaches (Why label and bar, tooltip underline and card edge, tag pill) and the statistics. Gold stays on links, buttons, rule numbers, Skill label, main-point box (`.formula`). The homepage keeps gold.
 - Homepage card: one white lead paragraph (the bold part, at most two lines at 1024 and 1280 px, about 190 characters: the problem, then what the skill does, in other words than the summary line, Jakob 2026-12-12) plus one line that is only the start command ("Start it with /x." or "Start it with /x or say ..."). No measured figures (dollars, percent, token counts) on the card, they stay on the skill page. The open card gets the Case hover shadow. Why: Jakob, 2026-12-12, picked mockup B to make the homepage calmer.
 
+- Fact Sheets, 2026-12-14 (Jakob). When the skill is the implied subject, start with the verb instead of “It”.
+
 ## Layout and motion
 
 - No link is underlined anywhere, not at rest and not on hover: hover only changes the colour. Why: Jakob said it many times (2026-11-28, again 2026-12-11), an underline slipped back in through a single class. `tools/check_no_underline.mjs` fails on any underline except the dotted `.term` tooltip marker.

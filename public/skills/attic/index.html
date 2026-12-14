@@ -647,10 +647,10 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <figure class="shot flow-shot"><img src="/skills/attic/workflow_r1_v1.png" width="2172" height="724" alt="Diagram of the attic checks: titles that start with a check mark, idle for 20 minutes, sub-sessions that also carry a check mark, pinned sessions, archiving the deepest sub-sessions first, and keeping a session whose parent stays, ending in a report." loading="lazy"><figcaption>The skill archives only sessions whose title starts with a check mark, deepest sub-sessions first, and keeps a session that is running, recently active or has an open sub-session. Kept and unpinned sessions go into the report. Left out: the note that older sessions were not checked when the list holds exactly 500 sessions, the short message when no session has a ✓, the single retry when a <span class="term" data-term="hook">hook</span> changed an archive call, the error list and archiving a ✓ sub-session of a kept parent on its own.</figcaption></figure>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
-      <dt>Reads</dt><dd>It reads the session list and the system clock.</dd>
-      <dt>Writes</dt><dd>It archives sessions whose title starts with a check mark and that have been idle for at least 20 minutes. It unpins a pinned session first if it has to.</dd>
-      <dt>Deletes</dt><dd>It never deletes a session. It only archives the ticked ones.</dd>
-      <dt>Asks first</dt><dd>It asks nothing. The check mark in the title counts as your decision.</dd>
+      <dt>Reads</dt><dd>Reads the session list and the system clock.</dd>
+      <dt>Writes</dt><dd>Archives sessions whose title starts with a check mark and that have been idle for at least 20 minutes. Unpins a pinned session first if it has to.</dd>
+      <dt>Deletes</dt><dd>Never deletes a session. Only archives the ticked ones.</dd>
+      <dt>Asks first</dt><dd>Asks nothing. The check mark in the title counts as your decision.</dd>
       <dt class="fact-nb">Neighbour</dt><dd><a href="/skills/tidy-sessions/">/tidy-sessions</a> decides by itself which chats are finished. This skill decides nothing and trusts only the ✓.</dd>
     </dl></section>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/stamped/" title="Puts a ✓ check mark on finished sessions">&larr; /stamped</a><a href="/skills/morning-paper/" title="After a break, shows where your work stands in one report">/morning-paper &rarr;</a></p></nav>

@@ -639,12 +639,12 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <figure class="shot flow-shot"><img src="/skills/lanes/workflow-titled.png" width="2172" height="724" alt="Diagram of parallel worktrees and branches, checks and commits, followed by one-at-a-time integration, a full check and recovery paths." loading="lazy"><figcaption>Each session works on its own branch. The bundled script checks the merged result before main moves, and merges and checks again when main moves during the check.</figcaption></figure>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
-      <dt>Reads</dt><dd>It reads git state such as worktrees, branches and <code>git status</code>. The script also reads an optional <code>integrate.config.json</code> next to itself.</dd>
-      <dt>Writes</dt><dd>It creates one worktree and branch per session and writes a log for each integration. It moves the default branch only with <code>git merge --ff-only</code>, after the full check is green.</dd>
+      <dt>Reads</dt><dd>Reads git state such as worktrees, branches and <code>git status</code>. The script also reads an optional <code>integrate.config.json</code> next to itself.</dd>
+      <dt>Writes</dt><dd>Creates one worktree and branch per session and writes a log for each integration. Moves the default branch only with <code>git merge --ff-only</code>, after the full check is green.</dd>
       <dt>Deletes</dt><dd>After a successful integration the agent removes the session’s worktree and branch with <code>git worktree remove</code> and <code>git branch -d</code>. The script removes its own temporary worktree and old log files, and, if a dev server pattern is set, stops only node processes matching it that run in that worktree.</dd>
-      <dt>Runs scripts</dt><dd>It runs <code>scripts/integrate.ps1</code>, which merges the branch and runs the project's check in a temporary worktree. The optional guard hook is <code>guard-main-checkout.mjs</code>.</dd>
-      <dt>Network</dt><dd>It never pushes or fetches on its own, and the default branch is updated locally only unless the project says otherwise. The install steps of the project check (<code>npm ci</code>, <code>npm install</code> by default) can download packages.</dd>
-      <dt>Asks first</dt><dd>It asks one yes/no question before adding the script to a project. It does not ask before integrating.</dd>
+      <dt>Runs scripts</dt><dd>Runs <code>scripts/integrate.ps1</code>, which merges the branch and runs the project's check in a temporary worktree. The optional guard hook is <code>guard-main-checkout.mjs</code>.</dd>
+      <dt>Network</dt><dd>Never pushes or fetches on its own, and the default branch is updated locally only unless the project says otherwise. The install steps of the project check (<code>npm ci</code>, <code>npm install</code> by default) can download packages.</dd>
+      <dt>Asks first</dt><dd>Asks one yes/no question before adding the script to a project. Does not ask before integrating.</dd>
     </dl></section>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/cheap-agents/" title="Decides if a helper agent is worth it, and which model is good enough">&larr; /cheap-agents</a><a href="/skills/fresh/" title="Spots when a session gets too long and hands the work to a fresh one">/fresh &rarr;</a></p></nav>
   </main><!--cb:aside:start-->

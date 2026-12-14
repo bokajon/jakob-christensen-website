@@ -641,12 +641,12 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <figure class="shot flow-shot"><img src="/skills/kiln/workflow_r2_v1.png" width="2172" height="724" alt="Diagram of the kiln flow: the launcher reads the project config, runs a first-use setup if there is none, stops and says so for an unknown kind, otherwise picks ten assets, writes the sheet prompt and starts one fresh session. That session paints the sheet with Codex, builds the model with Tripo, cuts and thins the parts, writes the closing page, commits and integrates, and files the result in the library." loading="lazy"><figcaption>The skill reads the project config, picks ten assets from the catalog and starts one fresh <span class="term" data-term="session">session</span> that does the work. The picture shows the default kind, props (ten assets per sheet), and leaves out the other kinds (one asset, building modules) and the checks and retries inside that session.</figcaption></figure>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
-      <dt>Reads</dt><dd>It reads <code>.claude/kiln.json</code>, your asset catalog and the project rules the config names.</dd>
-      <dt>Writes</dt><dd>It writes the sheet, the 3D files, the cut parts and a closing page into the folders from the config. It marks catalog rows and makes one commit that stages named files only, in its own worktree.</dd>
-      <dt>Deletes</dt><dd>It deletes nothing from your files and never overwrites an existing file. It removes its own worktree only after the integration command succeeds.</dd>
-      <dt>Runs scripts</dt><dd>It runs Python scripts, Blender and the Codex CLI.</dd>
-      <dt>Network</dt><dd>It uploads the painted sheet to Tripo and downloads the finished model.</dd>
-      <dt>Asks first</dt><dd>It asks nothing while it runs. On first use it asks only for config values the project docs do not answer.</dd>
+      <dt>Reads</dt><dd>Reads <code>.claude/kiln.json</code>, your asset catalog and the project rules the config names.</dd>
+      <dt>Writes</dt><dd>Writes the sheet, the 3D files, the cut parts and a closing page into the folders from the config. Marks catalog rows and makes one commit that stages named files only, in its own worktree.</dd>
+      <dt>Deletes</dt><dd>Deletes nothing from your files and never overwrites an existing file. Removes its own worktree only after the integration command succeeds.</dd>
+      <dt>Runs scripts</dt><dd>Runs Python scripts, Blender and the Codex CLI.</dd>
+      <dt>Network</dt><dd>Uploads the painted sheet to Tripo and downloads the finished model.</dd>
+      <dt>Asks first</dt><dd>Asks nothing while it runs. On first use it asks only for config values the project docs do not answer.</dd>
     </dl></section>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/sprite-shop/" title="Turns a 3D model's motion into pixel sprites">&larr; /sprite-shop</a><a href="/skills/workaround/" title="Finds another route when the direct one is blocked">/workaround &rarr;</a></p></nav>
   </main><!--cb:aside:start-->

@@ -636,12 +636,12 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <figure class="shot flow-shot"><img src="/skills/lie-detector/workflow_r2_v2.png" width="2172" height="724" alt="Diagram of the lie-detector flow: name the claim and unit, then stop with not checked if it cannot be measured here. Otherwise take the value from the running app. A fixed size or count is read once and goes to the verdict table. Anything else gets a machine load check, stops with not checked if it is not safe to repeat, and is warmed up and repeated, with five more runs once if the spread is over 10 percent. After the median and spread, a second series with the same verdict goes to the table, a different verdict ends as not reproduced and a series that is too long to repeat ends as seen once." loading="lazy"><figcaption>The skill measures a claim about software with a warm-up, repeated runs and values taken from the running app, and a fixed size or count is simply read once. A claim counts as confirmed only when a second series gives the same verdict. Otherwise it ends as not reproduced, seen once or not checked. The picture leaves out the mark for a noisy result after the extra runs, the note on machine load, the wait while another <span class="term" data-term="session">session</span> is merging into the main <span class="term" data-term="branch">branch</span>, the rule for <span class="term" data-term="percentile">percentile</span> claims such as p95 and the go-ahead question before a repeat. It also draws the "too long to repeat" case after the first series, although the skill decides that before the series starts.</figcaption></figure>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
-      <dt>Reads</dt><dd>It reads the running app, files and folder sizes, and the machine load before and after a measurement.</dd>
-      <dt>Writes</dt><dd>It leaves no helper file in the repository. A command it repeats must not write outside a scratch folder.</dd>
-      <dt>Deletes</dt><dd>It deletes nothing. It stops only processes it started itself, by their process ID.</dd>
-      <dt>Runs scripts</dt><dd>It has no bundled scripts. It runs measurement commands such as timing loops and load readings.</dd>
-      <dt>Network</dt><dd>It never load-tests or repeats a command that calls a shared, remote or paid service.</dd>
-      <dt>Asks first</dt><dd>It asks before a repeat only when one run takes over 2 minutes or the whole series over 10 minutes, and only when you are there.</dd>
+      <dt>Reads</dt><dd>Reads the running app, files and folder sizes, and the machine load before and after a measurement.</dd>
+      <dt>Writes</dt><dd>Leaves no helper file in the repository. A command it repeats must not write outside a scratch folder.</dd>
+      <dt>Deletes</dt><dd>Deletes nothing. Stops only processes it started itself, by their process ID.</dd>
+      <dt>Runs scripts</dt><dd>Has no bundled scripts. Runs measurement commands such as timing loops and load readings.</dd>
+      <dt>Network</dt><dd>Never load-tests or repeats a command that calls a shared, remote or paid service.</dd>
+      <dt>Asks first</dt><dd>Asks before a repeat only when one run takes over 2 minutes or the whole series over 10 minutes, and only when you are there.</dd>
     </dl></section>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/nothing-lost/" title="Backs up before a big rewrite, then checks that no line got lost">&larr; /nothing-lost</a><a href="/skills/blindfold/" title="Blind-tests whether a changed prompt really is better">/blindfold &rarr;</a></p></nav>
   </main><!--cb:aside:start-->

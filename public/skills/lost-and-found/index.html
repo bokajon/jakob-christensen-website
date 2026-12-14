@@ -637,12 +637,12 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <figure class="shot flow-shot"><img src="/skills/lost-and-found/workflow_r1_v1.png" width="2172" height="724" alt="Flow diagram of the lost-and-found steps: if the store is empty ask for consent and stop without collecting on a no, collect and show stats, stop and say so on warnings, pick the mode word, questions or ideas, then a short report." loading="lazy"><figcaption>The skill copies only what you typed into a local store after you consent once, then searches it by word, ranks interesting questions or ranks ideas, and reports the hits with date and session. Left out: asking which mode when a request fits none, trying ideas when a word search finds nothing, the daily schedule offer, linking a session in the desktop app, the idea check against your notes, the paging and ranking of long hit lists and the privacy and forget commands.</figcaption></figure>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
-      <dt>Reads</dt><dd>It reads the Claude Code session logs on this computer and uses only the messages you typed.</dd>
-      <dt>Writes</dt><dd>It keeps a plain-text copy of those messages in a store folder, with obvious keys and passwords masked as <code>[REDACTED]</code>.</dd>
-      <dt>Deletes</dt><dd>It deletes only on request. <code>forget</code> removes messages by id, session or project.</dd>
-      <dt>Runs scripts</dt><dd>It runs <code>scripts/lostfound.py</code>, which uses only the Python standard library.</dd>
+      <dt>Reads</dt><dd>Reads the Claude Code session logs on this computer and uses only the messages you typed.</dd>
+      <dt>Writes</dt><dd>Keeps a plain-text copy of those messages in a store folder, with obvious keys and passwords masked as <code>[REDACTED]</code>.</dd>
+      <dt>Deletes</dt><dd>Deletes only on request. <code>forget</code> removes messages by id, session or project.</dd>
+      <dt>Runs scripts</dt><dd>Runs <code>scripts/lostfound.py</code>, which uses only the Python standard library.</dd>
       <dt>Network</dt><dd>The script makes no network requests. Messages handed to a ranking subagent go to the model provider again.</dd>
-      <dt>Asks first</dt><dd>It asks for consent before it copies your messages for the first time, and offers a daily schedule only after that.</dd>
+      <dt>Asks first</dt><dd>Asks for consent before it copies your messages for the first time, and offers a daily schedule only after that.</dd>
     </dl></section>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/morning-paper/" title="After a break, shows where your work stands in one report">&larr; /morning-paper</a><a href="/skills/fingerprints/" title="Checks a folder for names, paths and keys before you share it">/fingerprints &rarr;</a></p></nav>
   </main><!--cb:aside:start-->

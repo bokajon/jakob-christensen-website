@@ -1,7 +1,7 @@
 [
-  ["Reads", "Badge reads chat titles and checks active status. It can read a short task excerpt to name a placeholder."],
-  ["Writes", "It can change Codex titles. Preview saves nothing. Only your approval adds a project startup rule."],
-  ["Deletes", "It deletes nothing and never archives a chat."],
-  ["Runs scripts", "It uses native chat tools. It runs no scripts."],
-  ["Asks first", "It asks before adding the optional startup rule. A direct request to run Badge All authorizes changes across the available sidebar."]
+  ["Reads", "Badge reads chat titles and checks active status. Can read a short task excerpt to name a placeholder."],
+  ["Writes", "Can change Codex titles. Preview saves nothing. Only your approval adds a project startup rule."],
+  ["Deletes", "Deletes nothing and never archives a chat."],
+  ["Runs scripts", "Uses native chat tools. Runs no scripts."],
+  ["Asks first", "Asks before adding the optional startup rule. A direct request to run Badge All authorizes changes across the available sidebar."]
 ]

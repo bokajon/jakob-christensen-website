@@ -641,11 +641,11 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <figure class="shot flow-shot"><img src="/skills/fresh/workflow-titled.png" width="2172" height="724" alt="Diagram of two flows. Writing a handoff: a check whether context is large or the task is done, then draft, clean and save the file, offer the hook once, close with one message and offer a new session. Resuming from a handoff: ask the user first if another session picked it up, then stamp the handoff, check the real state and name the differences." loading="lazy"><figcaption>Fresh writes a handoff file (a summary of the work so far for the next session) at a natural break and closes the old session with one message. The next session checks the real state before it continues, and asks first if another session already took the handoff.</figcaption></figure>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
-      <dt>Reads</dt><dd>It reads <code>git status</code>, the branch, the worktrees and the last commit, and on a resume the handoff file.</dd>
-      <dt>Writes</dt><dd>It writes a handoff file without asking, in the folder your instructions name or else outside the repository, and never overwrites an existing one. It sets the session title and stamps <code>Picked up by:</code> in the handoff.</dd>
-      <dt>Deletes</dt><dd>It deletes nothing. The only exception is an old <code>.hook-declined</code> file, and only if you ask for the hook by name after saying no.</dd>
-      <dt>Runs scripts</dt><dd>After your yes it installs a hook script that runs on each prompt and adds a note when the context is large. It makes no network requests.</dd>
-      <dt>Asks first</dt><dd>It asks once before it installs the hook into your user-level <code>settings.json</code>, and it makes a backup copy first.</dd>
+      <dt>Reads</dt><dd>Reads <code>git status</code>, the branch, the worktrees and the last commit, and on a resume the handoff file.</dd>
+      <dt>Writes</dt><dd>Writes a handoff file without asking, in the folder your instructions name or else outside the repository, and never overwrites an existing one. Sets the session title and stamps <code>Picked up by:</code> in the handoff.</dd>
+      <dt>Deletes</dt><dd>Deletes nothing. The only exception is an old <code>.hook-declined</code> file, and only if you ask for the hook by name after saying no.</dd>
+      <dt>Runs scripts</dt><dd>After your yes it installs a hook script that runs on each prompt and adds a note when the context is large. Makes no network requests.</dd>
+      <dt>Asks first</dt><dd>Asks once before it installs the hook into your user-level <code>settings.json</code>, and it makes a backup copy first.</dd>
       <dt class="fact-nb">Neighbour</dt><dd><a href="/skills/now-and-then/">/now-and-then</a> keeps decisions and open points for every future chat. This skill hands one unfinished task to a new chat.</dd>
     </dl></section>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/lanes/" title="Keeps agent sessions from overwriting each other's work in one repo">&larr; /lanes</a><a href="/skills/now-and-then/" title="Remembers decisions and open points, so every session knows them">/now-and-then &rarr;</a></p></nav>

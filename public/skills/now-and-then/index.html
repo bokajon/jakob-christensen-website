@@ -635,12 +635,12 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <figure class="shot flow-shot"><img src="/skills/now-and-then/workflow_r1_v1.png" width="2172" height="724" alt="Diagram of the now-and-then flow in three columns: at the start read both files, check their claims against the repo and report what needs you and the next step. When the user states a decision, append one dated line, or ask first whether to create the files. At the end rewrite STATE.md, check it against the decisions and ask before committing only those two files." loading="lazy"><figcaption>Left out are the question when a decision may not be final, the repeated offer at the next decision after a no, the contradiction check that asks before acting and appends a replacing line instead of editing an old one, and the offer of one line for the project's <span class="term" data-term="rules-file">instruction file</span>. A next step from STATE.md starts only when the user asks, the end step also <span class="term" data-term="merge">merges</span> a changed STATE.md and covers every changed file, and the commit happens without asking only where the instruction file allows it, never on a detached HEAD. At the start it reads the files only if they exist, also looks at decision logs on other <span class="term" data-term="branch">branches</span>, skips entries a later line replaces, and reuses an existing status or decisions file instead of creating a second one.</figcaption></figure>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
-      <dt>Reads</dt><dd>It reads <code>STATE.md</code> and <code>DECISIONS.md</code> at the start of a session.</dd>
-      <dt>Writes</dt><dd>It appends dated decisions to <code>DECISIONS.md</code> and rewrites <code>STATE.md</code> at the end of a session that changed the state.</dd>
-      <dt>Deletes</dt><dd>It never edits or deletes an old decision line. The one exception is a secret or personal data written by mistake.</dd>
-      <dt>Runs scripts</dt><dd>It has no bundled scripts and never runs a command written in <code>STATE.md</code>.</dd>
-      <dt>Network</dt><dd>It makes no network requests itself.</dd>
-      <dt>Asks first</dt><dd>It asks before creating the files, before adding a line to the instruction file and before committing.</dd>
+      <dt>Reads</dt><dd>Reads <code>STATE.md</code> and <code>DECISIONS.md</code> at the start of a session.</dd>
+      <dt>Writes</dt><dd>Appends dated decisions to <code>DECISIONS.md</code> and rewrites <code>STATE.md</code> at the end of a session that changed the state.</dd>
+      <dt>Deletes</dt><dd>Never edits or deletes an old decision line. The one exception is a secret or personal data written by mistake.</dd>
+      <dt>Runs scripts</dt><dd>Has no bundled scripts and never runs a command written in <code>STATE.md</code>.</dd>
+      <dt>Network</dt><dd>Makes no network requests itself.</dd>
+      <dt>Asks first</dt><dd>Asks before creating the files, before adding a line to the instruction file and before committing.</dd>
       <dt class="fact-nb">Neighbour</dt><dd><a href="/skills/fresh/">/fresh</a> hands one unfinished task to a new chat. This skill keeps decisions for every chat.</dd>
     </dl></section>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/fresh/" title="Spots when a session gets too long and hands the work to a fresh one">&larr; /fresh</a><a href="/skills/touch-grass/" title="Works through your plan alone while you are away, then reports back">/touch-grass &rarr;</a></p></nav>

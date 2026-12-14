@@ -636,10 +636,10 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <figure class="shot flow-shot"><img src="/skills/workaround/workflow_r1_v1.png" width="2172" height="724" alt="Diagram of the workaround flow: name the blocker, stop and ask at a guard, collect and pick routes, ask before a route beyond the project, verify, and report or stop." loading="lazy"><figcaption>Left out are the single retry of a failure that looks transient, which comes only after the safety check, and the early end of the search once one route is clearly safe. When the user refuses a route and none is left, the skill also stops and reports what it tried.</figcaption></figure>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
-      <dt>Reads</dt><dd>It reads the error output of the failed route and the project state to find other routes.</dd>
-      <dt>Writes</dt><dd>It makes changes inside the project to reach your original goal by another route.</dd>
-      <dt>Deletes</dt><dd>It removes only a throwaway folder that this task made. It asks before anything that deletes or overwrites something that cannot be restored.</dd>
-      <dt>Asks first</dt><dd>It asks and waits before a route that reaches beyond the project, such as a global install or system settings. It never gets around a permission or a security check.</dd>
+      <dt>Reads</dt><dd>Reads the error output of the failed route and the project state to find other routes.</dd>
+      <dt>Writes</dt><dd>Makes changes inside the project to reach your original goal by another route.</dd>
+      <dt>Deletes</dt><dd>Removes only a throwaway folder that this task made. Asks before anything that deletes or overwrites something that cannot be restored.</dd>
+      <dt>Asks first</dt><dd>Asks and waits before a route that reaches beyond the project, such as a global install or system settings. Never gets around a permission or a security check.</dd>
     </dl></section>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/kiln/" title="Creates a batch of 3D game props end to end">&larr; /kiln</a><a href="/skills/reroll/" title="Asks again in a new chat that never saw the first answer">/reroll &rarr;</a></p></nav>
   </main><!--cb:aside:start-->

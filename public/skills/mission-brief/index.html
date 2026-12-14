@@ -637,10 +637,10 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <figure class="shot flow-shot"><img src="/skills/mission-brief/workflow_r1_v1.png" width="2172" height="724" alt="Flow diagram of the mission-brief modes: add appends a line to the queue file and commits it, show prints the numbered open lines or says the queue is empty, go announces the plan per line, keeps a line that needs taste or is irreversible, does the rest as one package with checks once, then commits each finished line, integrates once and reports per line, keeping a blocked line with its reason." loading="lazy"><figcaption>The skill keeps small gigs in one queue file and has three modes: add a line, show the open lines, or go and build all open lines as one package with checks and integration run once. A line that needs the user or fails stays on the queue and is named in the report. Left out: that the other lines keep running after a needs-you line, the report wordings with the check results, reading the project rules, reading the integration result, the line format, the date and source, a pronoun-only gig, the choice of the cheapest <span class="term" data-term="model">model</span>, the re-read before appending and the project rules that always win.</figcaption></figure>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
-      <dt>Reads</dt><dd>It reads <code>QUEUE.md</code> and the project's instruction file.</dd>
+      <dt>Reads</dt><dd>Reads <code>QUEUE.md</code> and the project's instruction file.</dd>
       <dt>Writes</dt><dd>Adding a gig appends one dated line to <code>QUEUE.md</code> and commits only that file. Working the queue changes the files each gig needs, with one commit per finished line.</dd>
-      <dt>Deletes</dt><dd>It removes a gig from the queue only when that gig is done. It never deletes a line that is not done.</dd>
-      <dt>Runs scripts</dt><dd>It has no bundled scripts. When working the queue it runs the checks the project requires once for the whole package.</dd>
+      <dt>Deletes</dt><dd>Removes a gig from the queue only when that gig is done. Never deletes a line that is not done.</dd>
+      <dt>Runs scripts</dt><dd>Has no bundled scripts. When working the queue it runs the checks the project requires once for the whole package.</dd>
       <dt>Asks first</dt><dd>A gig that needs your taste or an irreversible step stays on the queue marked <code>needs you</code> and is not done.</dd>
     </dl></section>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><span></span><a href="/skills/badge/" title="Marks Codex chats by role in the sidebar">/badge &rarr;</a></p></nav>

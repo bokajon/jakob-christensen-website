@@ -642,12 +642,12 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <figure class="shot flow-shot"><img src="/skills/chop-shop/workflow_r1_v1.png" width="2172" height="724" alt="Flow diagram of the chop-shop steps: keep the raw file, probe and preview, write the parts file, cut, check the cut rules, parts sheet, user confirms the cuts, clips, test animation, export, an STL closed-shell check with PASS and FAIL, repair, and verify in a viewer." loading="lazy"><figcaption>The skill cuts one <span class="term" data-term="mesh">mesh</span> into named parts, asks you to confirm the cuts, then builds clips, exports and verifies the file. Left out: the simulation for soft parts (described below), the notes for game engines, the hint for models from an AI generator, the check of the test animation frames and the choice of which exports to make (without STL the open-edges check is skipped and the GLB goes straight to the viewer).</figcaption></figure>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
-      <dt>Reads</dt><dd>It reads your single-mesh 3D model and a parts file you write.</dd>
-      <dt>Writes</dt><dd>It writes new files only: the cut GLB, clips, preview images, and optional FBX and STL. The scripts refuse to overwrite an existing file.</dd>
-      <dt>Deletes</dt><dd>It deletes nothing. The raw model and every earlier cut stay as they are.</dd>
-      <dt>Runs scripts</dt><dd>It runs <code>scripts/chop.py</code> with Python, which starts Blender in the background with <code>--factory-startup</code>.</dd>
+      <dt>Reads</dt><dd>Reads your single-mesh 3D model and a parts file you write.</dd>
+      <dt>Writes</dt><dd>Writes new files only: the cut GLB, clips, preview images, and optional FBX and STL. The scripts refuse to overwrite an existing file.</dd>
+      <dt>Deletes</dt><dd>Deletes nothing. The raw model and every earlier cut stay as they are.</dd>
+      <dt>Runs scripts</dt><dd>Runs <code>scripts/chop.py</code> with Python, which starts Blender in the background with <code>--factory-startup</code>.</dd>
       <dt>Network</dt><dd>The scripts make no network requests. The optional viewer page loads three.js from a public CDN.</dd>
-      <dt>Asks first</dt><dd>It stops after the parts sheet and asks whether the cuts are right before it builds the clips.</dd>
+      <dt>Asks first</dt><dd>Stops after the parts sheet and asks whether the cuts are right before it builds the clips.</dd>
     </dl></section>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/cold-case/" title="Collects every question your sessions are waiting on into clickable boxes">&larr; /cold-case</a><a href="/skills/sprite-shop/" title="Turns a 3D model's motion into pixel sprites">/sprite-shop &rarr;</a></p></nav>
   </main><!--cb:aside:start-->

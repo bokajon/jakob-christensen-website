@@ -1,8 +1,8 @@
 [
-["Reads","It reads <code>.claude/kiln.json</code>, your asset catalog and the project rules the config names."],
-["Writes","It writes the sheet, the 3D files, the cut parts and a closing page into the folders from the config. It marks catalog rows and makes one commit that stages named files only, in its own worktree."],
-["Deletes","It deletes nothing from your files and never overwrites an existing file. It removes its own worktree only after the integration command succeeds."],
-["Runs scripts","It runs Python scripts, Blender and the Codex CLI."],
-["Network","It uploads the painted sheet to Tripo and downloads the finished model."],
-["Asks first","It asks nothing while it runs. On first use it asks only for config values the project docs do not answer."]
+["Reads","Reads <code>.claude/kiln.json</code>, your asset catalog and the project rules the config names."],
+["Writes","Writes the sheet, the 3D files, the cut parts and a closing page into the folders from the config. Marks catalog rows and makes one commit that stages named files only, in its own worktree."],
+["Deletes","Deletes nothing from your files and never overwrites an existing file. Removes its own worktree only after the integration command succeeds."],
+["Runs scripts","Runs Python scripts, Blender and the Codex CLI."],
+["Network","Uploads the painted sheet to Tripo and downloads the finished model."],
+["Asks first","Asks nothing while it runs. On first use it asks only for config values the project docs do not answer."]
 ]

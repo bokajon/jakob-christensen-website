@@ -636,12 +636,12 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <figure class="shot flow-shot"><img src="/skills/nothing-lost/workflow_r6_v1.png" width="2172" height="724" alt="Diagram of the nothing-lost flow: save the old state, list changes and deletions, allow only confirmed deletions and move the text verbatim. Then run the loss check. If any line is lost and it was not lost after two fixes, restore the line and run the check again. If it was lost after two fixes, ask the user whether it goes: yes allows the line, no restores it, and the check runs again. If no line is lost and a rewritten line changed meaning, fix that line and run the check again. Otherwise commit after OK and report the counts." loading="lazy"><figcaption>Before a big rewrite the skill saves the old state, drops only text the user confirmed, moves text verbatim and lets a script check line by line that nothing disappeared. A lost line is restored, or after two failed fixes the user decides whether it goes. A rewritten line that changed its meaning is fixed, and only a clean check allows the <span class="term" data-term="commit">commit</span>. The picture leaves out how the old state is saved for each kind of git state, the check that the new file paths exist before asking the user, the shortcut for reading more than 50 changed lines, deleting the list of allowed drops after the commit, that the step about confirmed drops only applies when something is dropped, the error code for a script call with wrong arguments and the report of skipped files.</figcaption></figure>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
-      <dt>Reads</dt><dd>It reads the old files from a git snapshot commit and the new files, line by line.</dd>
-      <dt>Writes</dt><dd>It commits a snapshot of tracked files with uncommitted changes using <code>git commit --only</code>. After the check is OK it commits the rewritten files by name.</dd>
-      <dt>Deletes</dt><dd>It deletes only its own temporary allow file, after the commit or when the rewrite is aborted.</dd>
-      <dt>Runs scripts</dt><dd>It runs <code>scripts/loss_check.py</code>, which uses only the Python standard library and git.</dd>
+      <dt>Reads</dt><dd>Reads the old files from a git snapshot commit and the new files, line by line.</dd>
+      <dt>Writes</dt><dd>Commits a snapshot of tracked files with uncommitted changes using <code>git commit --only</code>. After the check is OK it commits the rewritten files by name.</dd>
+      <dt>Deletes</dt><dd>Deletes only its own temporary allow file, after the commit or when the rewrite is aborted.</dd>
+      <dt>Runs scripts</dt><dd>Runs <code>scripts/loss_check.py</code>, which uses only the Python standard library and git.</dd>
       <dt>Network</dt><dd>The script makes no network requests.</dd>
-      <dt>Asks first</dt><dd>It asks you to confirm every piece of text that is meant to be dropped.</dd>
+      <dt>Asks first</dt><dd>Asks you to confirm every piece of text that is meant to be dropped.</dd>
     </dl></section>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/fingerprints/" title="Checks a folder for names, paths and keys before you share it">&larr; /fingerprints</a><a href="/skills/lie-detector/" title="Makes your agent measure claims like faster, smaller or unused">/lie-detector &rarr;</a></p></nav>
   </main><!--cb:aside:start-->

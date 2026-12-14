@@ -637,12 +637,12 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <figure class="shot flow-shot"><img src="/skills/measure-ui/workflow_r1_v1.png" width="2172" height="724" alt="Flow diagram of the measure-ui steps: stop when there is no browser, report from screenshots when it cannot run JavaScript, set the viewport and read it back, stop when it stays 0 x 0, load and settle the page, check the rect is stable, write wanted numbers, measure, try items in each order, compare in one tab and report a table." loading="lazy"><figcaption>The skill sets the viewport, loads the page and waits until it settles, writes down the expected numbers, measures the size and position of elements, tries items in more than one order and reports a table, or stops when there is no browser or the view stays 0 x 0. Left out: the retries of the viewport read-back and the stability check, the wait for animations, the steps that only run in some cases, the check at a second viewport size, starting the <span class="term" data-term="dev-server">dev server</span>, the wrong-page and login-wall checks, and the not-checked marks in the screenshot report.</figcaption></figure>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
-      <dt>Reads</dt><dd>It reads element sizes, positions and computed values from the page in a real browser.</dd>
-      <dt>Writes</dt><dd>It changes no code under test and no data on the page. It never submits, saves, deletes or signs in.</dd>
-      <dt>Deletes</dt><dd>It deletes nothing. It closes only browser tabs it opened itself.</dd>
-      <dt>Runs scripts</dt><dd>It has no bundled scripts. If no dev server is running, it starts the project's local dev script in the background.</dd>
-      <dt>Network</dt><dd>It loads the page from the local dev server and uses the deployed address only when the question is about the deployed state.</dd>
-      <dt>Asks first</dt><dd>It asks if it cannot tell whether the project's dev script is safe to start.</dd>
+      <dt>Reads</dt><dd>Reads element sizes, positions and computed values from the page in a real browser.</dd>
+      <dt>Writes</dt><dd>Changes no code under test and no data on the page. Never submits, saves, deletes or signs in.</dd>
+      <dt>Deletes</dt><dd>Deletes nothing. Closes only browser tabs it opened itself.</dd>
+      <dt>Runs scripts</dt><dd>Has no bundled scripts. If no dev server is running, it starts the project's local dev script in the background.</dd>
+      <dt>Network</dt><dd>Loads the page from the local dev server and uses the deployed address only when the question is about the deployed state.</dd>
+      <dt>Asks first</dt><dd>Asks if it cannot tell whether the project's dev script is safe to start.</dd>
     </dl></section>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/blindfold/" title="Blind-tests whether a changed prompt really is better">&larr; /blindfold</a><a href="/skills/media-review/" title="Checks generated images, audio, video and 3D models against your brief">/media-review &rarr;</a></p></nav>
   </main><!--cb:aside:start-->

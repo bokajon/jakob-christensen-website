@@ -636,11 +636,11 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <figure class="shot flow-shot"><img src="/skills/tidy-worktrees/workflow_r1_v1.png" width="2172" height="724" alt="Diagram of the tidy-worktrees flow: list worktrees and branches, find the default branch, then for each entry keep the main, current, locked or detached one with a reason, flag a gone folder for your attention, remove only a provably landed, clean worktree without force, keep the rest with a reason, then report." loading="lazy"><figcaption>Provably landed means that all of the branch's own commits sit in the default branch, with no reflog commit outside it, no shallow history and no squash or <span class="term" data-term="merge">merge</span> doubt, and the clean check applies only to a branch that has a worktree. Left out are the default branch itself, which is never touched, a named scope, the dry run that stops before removing, a refused removal that is kept and reported, the question before any prune and the question when no default branch is found. A branch whose deletion is refused is kept.</figcaption></figure>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
-      <dt>Reads</dt><dd>It reads your worktree list, branches, reflogs and <code>git status</code> of each worktree.</dd>
-      <dt>Writes</dt><dd>It writes no files. It changes git only by removing worktrees and branches.</dd>
-      <dt>Deletes</dt><dd>It removes a worktree with <code>git worktree remove</code> and its branch with <code>git branch -d</code>, only when the work has landed in the default branch and the worktree is clean. It never forces and never touches remote branches.</dd>
-      <dt>Network</dt><dd>It makes no network requests. It runs no <code>git fetch</code> and no push.</dd>
-      <dt>Asks first</dt><dd>Your request to tidy up is the permission. It runs <code>git worktree prune</code> only after a yes.</dd>
+      <dt>Reads</dt><dd>Reads your worktree list, branches, reflogs and <code>git status</code> of each worktree.</dd>
+      <dt>Writes</dt><dd>Writes no files. Changes git only by removing worktrees and branches.</dd>
+      <dt>Deletes</dt><dd>Removes a worktree with <code>git worktree remove</code> and its branch with <code>git branch -d</code>, only when the work has landed in the default branch and the worktree is clean. Never forces and never touches remote branches.</dd>
+      <dt>Network</dt><dd>Makes no network requests. Runs no <code>git fetch</code> and no push.</dd>
+      <dt>Asks first</dt><dd>Your request to tidy up is the permission. Runs <code>git worktree prune</code> only after a yes.</dd>
     </dl></section>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/tidy-sessions/" title="Archives finished sessions in Claude Code Desktop, keeps the rest">&larr; /tidy-sessions</a><a href="/skills/stamped/" title="Puts a ✓ check mark on finished sessions">/stamped &rarr;</a></p></nav>
   </main><!--cb:aside:start-->

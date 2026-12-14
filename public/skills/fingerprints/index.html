@@ -636,12 +636,12 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <figure class="shot flow-shot"><img src="/skills/fingerprints/workflow_r1_v1.png" width="2172" height="724" alt="Flow diagram of the fingerprints steps: find Python 3, find the folder, ask once for private words, run the script, a question whether fixes were asked, fix and run again in a loop of at most three runs, read the hints by hand and report. Python or folder missing ends the run." loading="lazy"><figcaption>The skill finds Python and the folder, asks once for your private words, runs the <span class="term" data-term="script">script</span> and reads the remaining hints by hand. If you ask for fixes, it applies them and runs again, at most three runs in all.</figcaption></figure>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
-      <dt>Reads</dt><dd>It reads the working files of the folder you want to share. It never reads the git history. It also reads <code>git config</code> and your user and machine name to suggest private words.</dd>
-      <dt>Writes</dt><dd>It writes your confirmed private words to a temp file outside the folder. It edits files only when you ask for fixes, and only the flagged text.</dd>
-      <dt>Deletes</dt><dd>It deletes the temp word file after the last run. It asks before it deletes or renames any file in your folder.</dd>
-      <dt>Runs scripts</dt><dd>It runs <code>scripts/fingerprints.py</code> with Python 3, which uses only the standard library.</dd>
+      <dt>Reads</dt><dd>Reads the working files of the folder you want to share. Never reads the git history. Also reads <code>git config</code> and your user and machine name to suggest private words.</dd>
+      <dt>Writes</dt><dd>Writes your confirmed private words to a temp file outside the folder. Edits files only when you ask for fixes, and only the flagged text.</dd>
+      <dt>Deletes</dt><dd>Deletes the temp word file after the last run. Asks before it deletes or renames any file in your folder.</dd>
+      <dt>Runs scripts</dt><dd>Runs <code>scripts/fingerprints.py</code> with Python 3, which uses only the standard library.</dd>
       <dt>Network</dt><dd>The script makes no network requests. The skill opens the public links it finds to check them, and never opens localhost, IP or internal hosts.</dd>
-      <dt>Asks first</dt><dd>It shows the private-word candidates and asks once for additions and strikes.</dd>
+      <dt>Asks first</dt><dd>Shows the private-word candidates and asks once for additions and strikes.</dd>
     </dl></section>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/lost-and-found/" title="Finds the questions and ideas you once typed into a chat">&larr; /lost-and-found</a><a href="/skills/nothing-lost/" title="Backs up before a big rewrite, then checks that no line got lost">/nothing-lost &rarr;</a></p></nav>
   </main><!--cb:aside:start-->

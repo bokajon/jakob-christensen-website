@@ -636,11 +636,11 @@ main h2.big, main > h2 { font-size: 0.72rem; letter-spacing: 0.14em; text-transf
     <figure class="shot flow-shot"><img src="/skills/reroll/workflow_r1_v1.png" width="2172" height="724" alt="Diagram of the reroll flow: copy the user's words, ask once whether to add quoted assistant text, list answer files, build the prompt, then start blind sessions or copy the prompt, and reply." loading="lazy"><figcaption>One session starts unless the user typed 2 or 3, and the arguments for a model, the word different and an extra note as well as the handling of earlier <span class="term" data-term="context">context</span>, bare reactions such as yes, attachments and old footers are left out. A requested stronger model or a failed start call also falls back to copying the prompt, and a message lost to <span class="term" data-term="compaction">compaction</span> is recovered from the <span class="term" data-term="transcript">transcript</span> or the user is asked to paste it.</figcaption></figure>
     <section class="fact-sheet" aria-labelledby="fact-h"><h2 id="fact-h">Fact sheet</h2>
     <dl class="fact-list">
-      <dt>Reads</dt><dd>It reads your last request from this chat, and <code>git status</code> to list files the rejected answer changed.</dd>
-      <dt>Writes</dt><dd>It starts a new session with your request word for word. Without the app's session tools it copies the prompt to the clipboard or prints it.</dd>
-      <dt>Deletes</dt><dd>It deletes nothing and does not archive or close the old session.</dd>
-      <dt>Runs scripts</dt><dd>It has no bundled scripts. On the copy route it runs the system clipboard command.</dd>
-      <dt>Asks first</dt><dd>It asks only when your request cannot be understood without the assistant's text.</dd>
+      <dt>Reads</dt><dd>Reads your last request from this chat, and <code>git status</code> to list files the rejected answer changed.</dd>
+      <dt>Writes</dt><dd>Starts a new session with your request word for word. Without the app's session tools it copies the prompt to the clipboard or prints it.</dd>
+      <dt>Deletes</dt><dd>Deletes nothing and does not archive or close the old session.</dd>
+      <dt>Runs scripts</dt><dd>Has no bundled scripts. On the copy route it runs the system clipboard command.</dd>
+      <dt>Asks first</dt><dd>Asks only when your request cannot be understood without the assistant's text.</dd>
     </dl></section>
     <nav class="nextcase" id="next-skill" aria-label="Previous and next skill"><p class="nc-row"><a href="/skills/workaround/" title="Finds another route when the direct one is blocked">&larr; /workaround</a><a href="/skills/cleanup-crew/" title="Tidies up after agent work, asking all questions at once">/cleanup-crew &rarr;</a></p></nav>
   </main><!--cb:aside:start-->
