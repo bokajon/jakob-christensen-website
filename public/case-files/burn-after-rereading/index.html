@@ -274,6 +274,7 @@ main>.breath{margin-top:1.15em}
 </style>
 <!--site-nav-css:start-->
   <style>
+ .slash-command { white-space: nowrap; overflow-wrap: normal; }
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
 .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 26rem))) minmax(0, 1fr); align-items: start; }
 .layout-nav > * { min-width: 0; grid-column: 2; }
@@ -602,7 +603,7 @@ body > .view-toggle { display: none !important; }
     <p>This case measures what extra text costs, not whether your rules work: <a href="/case-files/the-correction-always-rings-twice/">Case #010</a> and <a href="/case-files/cache-me-if-you-can/">Case #001</a> cover that.</p>
     <p class="formula"><span class="label">What a line costs</span>Every line you always load is paid for on every request.<small>A line has to prevent a mistake to earn its place.</small></p>
 
-    <nav class="glance" aria-label="The agent rules and habits at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Name the cost of each rule and the mistake it prevents</a></li><li><a href="#rule-2">Use a hook for rules a script must enforce every time</a></li><li><a href="#rule-3">Let hooks print one sentence only when they block</a></li><li><a href="#rule-4">Use path rules for folders and skills for rare tasks</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Read /context before your first prompt</a></li><li><a href="#habit-2">Count what your own hooks put into your sessions</a></li></ol></nav>
+    <nav class="glance" aria-label="The agent rules and habits at a glance"><p class="gl">The agent rules at a glance</p><ol><li><a href="#rule-1">Name the cost of each rule and the mistake it prevents</a></li><li><a href="#rule-2">Use a hook for rules a script must enforce every time</a></li><li><a href="#rule-3">Let hooks print one sentence only when they block</a></li><li><a href="#rule-4">Use path rules for folders and skills for rare tasks</a></li></ol><p class="gl">Habits for you</p><ol><li><a href="#habit-1">Read <span class="slash-command">/context</span> before your first prompt</a></li><li><a href="#habit-2">Count what your own hooks put into your sessions</a></li></ol></nav>
 
     <h2>What extra start text costs</h2>
     <p>I ran five bug fixes from my game project on Claude Sonnet 5.5 in Claude Code, each with hidden <span class="term" data-term="tests">tests</span> taken from the original fix. Each task ran four times at each of four start sizes, so 5 tasks x 4 start sizes x 4 repeats make 80 runs, 20 per start size, in shuffled order.</p>
@@ -643,7 +644,7 @@ body > .view-toggle { display: none !important; }
       </tbody>
     </table></div>
     <p>SessionStart hooks wrote more than all other hook events together, about 1.35 million tokens (characters divided by four).</p>
-    <p>A SessionStart hook runs not only when a session starts but also when it is resumed, cleared with /clear or <span class="term" data-term="compaction">compacted</span>. In my logs it ran about 2.1 times in each session that has one (2,236 runs with hook text in 1,047 sessions).</p>
+    <p>A SessionStart hook runs not only when a session starts but also when it is resumed, cleared with <span class="slash-command">/clear</span> or <span class="term" data-term="compaction">compacted</span>. In my logs it ran about 2.1 times in each session that has one (2,236 runs with hook text in 1,047 sessions).</p>
     <p class="breath">One run adds about 2,400 characters, or about 600 tokens, so per session the hook adds about 5,140 characters, or about 1,285 tokens. If all of that were carried on every request like rules text, it would cost about 0.7 cents per task at the price measured above.</p>
     <p>The <span class="term" data-term="stop-hook">Stop hook</span> costs time as well as text: it ran 19,481 times at an average of 0.28 seconds, 1.5 hours in all. Case #009 no longer recommends a stop hook after its own test.</p>
 
@@ -713,10 +714,10 @@ body > .view-toggle { display: none !important; }
     <ol class="rules" id="habits">
       <li id="habit-1">
         <div class="what">
-          <h3 class="t"><span class="t-text">Read /context before your first prompt</span>&nbsp;<span class="ev-pill ev-design" tabindex="0" data-tip="The official documentation or price list says so, and I did not measure it myself.">Documented</span></h3>
-          <p class="r">Open a fresh session in your project and run <span class="term" data-term="slash-command">/context</span> before you type anything, to see what is already loaded.</p>
+          <h3 class="t"><span class="t-text">Read <span class="slash-command">/context</span> before your first prompt</span>&nbsp;<span class="ev-pill ev-design" tabindex="0" data-tip="The official documentation or price list says so, and I did not measure it myself.">Documented</span></h3>
+          <p class="r">Open a fresh session in your project and run <span class="term" data-term="slash-command"><span class="slash-command">/context</span></span> before you type anything, to see what is already loaded.</p>
         </div>
-        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-5">Why</button><div class="why-body" id="why-5" hidden><p>By the docs, the <span class="term" data-term="system-prompt">system prompt</span>, memory files, tool names, skill descriptions and your rules files are in the context before your first <span class="term" data-term="prompt">prompt</span>, and /context shows the real breakdown. The example table in the docs is marked illustrative, so your numbers will differ.</p></div></div>
+        <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-5">Why</button><div class="why-body" id="why-5" hidden><p>By the docs, the <span class="term" data-term="system-prompt">system prompt</span>, memory files, tool names, skill descriptions and your rules files are in the context before your first <span class="term" data-term="prompt">prompt</span>, and <span class="slash-command">/context</span> shows the real breakdown. The example table in the docs is marked illustrative, so your numbers will differ.</p></div></div>
       </li>
       <li id="habit-2">
         <div class="what">
@@ -771,7 +772,7 @@ body > .view-toggle { display: none !important; }
     <ul class="open">
       <li><a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">Claude Code, memory</a>: the aim of under 200 lines per CLAUDE.md, rules with paths</li>
       <li><a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener">Claude Code, hooks reference</a>: exit code 2 blocks, added context, the cap of 10,000 characters per string</li>
-      <li><a href="https://code.claude.com/docs/en/context-window" target="_blank" rel="noopener">Claude Code, context window</a>: what is loaded before the first prompt, and /context</li>
+      <li><a href="https://code.claude.com/docs/en/context-window" target="_blank" rel="noopener">Claude Code, context window</a>: what is loaded before the first prompt, and <span class="slash-command">/context</span></li>
       <li><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Claude Code, best practices</a>: CLAUDE.md as guidance and hooks as a certain check</li>
       <li><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Claude Code, skills</a>: only the description is loaded at the start</li>
       <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener">Anthropic, prompt caching</a>: the price of a write and of a read, 0.05 times for Sonnet 5.5 and Opus 5.5 and 0.1 times for other models such as Sonnet 5</li>

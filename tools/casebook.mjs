@@ -190,6 +190,18 @@ export function kitCss(homeSrc) {
 const CLASSIC_ONLY_JS = '<script>window.__classic=true;document.documentElement.setAttribute("data-view","classic")</script>';
 const headBlock = (extraCss, classicOnly) => block("head", `\n${classicOnly ? CLASSIC_ONLY_JS : HEAD_JS}<style id="sk">${extraCss}${CB_CSS}</style><script>if(window.__classic)document.getElementById("sk").media="not all"</script>${VIEW_CSS}\n`);
 
+function keepSlashCommandsTogether(html) {
+  // Start with the unwrapped text so rebuilding authored pages is idempotent.
+  const bare = html.replace(/<span class="slash-command">(\/[a-z][a-z0-9-]*)<\/span>/g, "$1");
+  const parts = /<!--[\s\S]*?-->|<(script|style|pre|textarea)\b[^>]*>[\s\S]*?<\/\1>|<code(?: class="slash-command")?>\/[a-z][a-z0-9-]*<\/code>|<(?:[^<>"']|"[^"]*"|'[^']*')+>|[^<]+/gi;
+  const command = /(^|[\s("'“‘;])(\/[a-z][a-z0-9-]*)(?=$|[\s,!?;:'"’”)\]]|&(?:quot|apos|rdquo|rsquo|#34|#39);|\.(?![\w/]))/g;
+  return bare.replace(parts, (part) => {
+    if (part.startsWith("<code>") && part.endsWith("</code>")) return part.replace("<code>", '<code class="slash-command">');
+    if (part.startsWith("<")) return part;
+    return part.replace(command, '$1<span class="slash-command">$2</span>');
+  });
+}
+
 // Decorates a skill page or Case File (the page's own <main> plus footer inside .layout-nav). page = { skill?, caseSlug? }
 export function decoratePage(html, homeSrc, page) {
   let s = undecorate(html);
@@ -205,7 +217,7 @@ export function decoratePage(html, homeSrc, page) {
   s = s.slice(0, e) + block("aside", absolutize(aside) + `<script>if(window.__classic)document.currentScript.previousElementSibling.remove()</script>`) + s.slice(e);
   const b = s.lastIndexOf("</body>");
   s = s.slice(0, b) + block("js", SUB_JS) + "\n" + s.slice(b);
-  return s;
+  return s.replace(/<main\b[\s\S]*?<\/main>/, keepSlashCommandsTogether);
 }
 
 // The homepage marks with <!--cb:head-slot--> and <!--cb:js-slot--> where the head and js blocks go. Its own styles and scripts

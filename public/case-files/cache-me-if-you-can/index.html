@@ -281,6 +281,7 @@ main>.breath{margin-top:1.15em}
 </style>
 <!--site-nav-css:start-->
   <style>
+ .slash-command { white-space: nowrap; overflow-wrap: normal; }
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
 .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 26rem))) minmax(0, 1fr); align-items: start; }
 .layout-nav > * { min-width: 0; grid-column: 2; }
@@ -600,7 +601,7 @@ body > .view-toggle { display: none !important; }
     <h1>5 Rules + 5 Habits to reduce Agent Usage</h1>
     <div class="meta-row"><span class="meta-by"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · <time datetime="2026-12-11">2026-12-11</time></span><span class="meta-dot" aria-hidden="true">·</span><button class="meta-more" type="button" aria-expanded="false" aria-controls="meta-body"><span>How this was measured</span></button></div>
     <div class="meta-body" id="meta-body" hidden><p><span class="term" data-term="my-setup">One person, Windows 10</span></p><p>Measured 7 October to 11 December 2026 with Opus 5.5, Sonnet 5.5, Haiku 5.5 and Fable 5.2 in Claude Code (older models under 2 % of the messages), plus a controlled test on 10 December 2026 with Sonnet 5.5</p><p class="meta-link"><a href="#ch-claims" data-ch>Claims checked</a></p><p class="meta-link"><a href="#ch-measured" data-ch>How the numbers were measured</a></p><p class="meta-link"><a href="#ch-sources" data-ch>Sources</a></p></div>
-    <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/cheap-agents/">/cheap-agents</a>, <a href="/skills/fresh/">/fresh</a>, <a href="/skills/lanes/">/lanes</a>, <a href="/skills/measure-ui/">/measure-ui</a>, <a href="/skills/lie-detector/">/lie-detector</a>, <a href="/skills/blindfold/">/blindfold</a></p>
+    <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/cheap-agents/"><span class="slash-command">/cheap-agents</span></a>, <a href="/skills/fresh/"><span class="slash-command">/fresh</span></a>, <a href="/skills/lanes/"><span class="slash-command">/lanes</span></a>, <a href="/skills/measure-ui/"><span class="slash-command">/measure-ui</span></a>, <a href="/skills/lie-detector/"><span class="slash-command">/lie-detector</span></a>, <a href="/skills/blindfold/"><span class="slash-command">/blindfold</span></a></p>
     <aside class="sf-box" aria-labelledby="sf-h" hidden><p class="sf-h" id="sf-h">Short finding</p>
     <p>My usage limit ran out faster than I expected, so I measured where it went. The main driver is the conversation itself: every request sends the whole conversation to the model again, so each request costs more the longer a session runs.</p>
     <p class="breath">These 5 rules for your agent and 5 habits for you are meant to make the limit last longer. I compared the weeks before and after some of them, and a controlled test of the rules found no difference in cost or in solved tasks.</p>
@@ -646,7 +647,7 @@ body > .view-toggle { display: none !important; }
         <div class="what">
           <h3 class="t"><span class="t-text">Measure layouts, don't screenshot them</span>&nbsp;<span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data showing that it pays off for you.">My preference</span></h3>
           <p class="r">In a long session of layout work on a web page, check it with measured element sizes and positions (for example getBoundingClientRect) and take one screenshot at the end.</p>
-          <p class="skill"><b>Skill</b>The <a href="/skills/measure-ui/">/measure-ui</a> <span class="term" data-term="skill">skill</span> takes these measurements for you.</p>
+          <p class="skill"><b>Skill</b>The <a href="/skills/measure-ui/"><span class="slash-command">/measure-ui</span></a> <span class="term" data-term="skill">skill</span> takes these measurements for you.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>A screenshot is large and stays in the conversation. Once too many pile up, Claude Code drops the oldest, and the next request processes the conversation anew from that point instead of reading it from the cache.</p><p class="eff">In a controlled test of 24 runs on three small pages, the agent followed the earlier, broader wording (it measured 3.3 times per run against 1.3 and took a screenshot in 1 of 12 runs against 8 of 12), but a run cost 0.096 dollars against 0.088 dollars without it (<span class="term" data-term="confidence-interval">interval</span> of the difference 0.003 to 0.013 dollars more). No run in either group ever looked at a screenshot it had taken, so I narrowed the rule to long sessions.</p></div></div>
       </li>
@@ -654,7 +655,7 @@ body > .view-toggle { display: none !important; }
         <div class="what">
           <h3 class="t"><span class="t-text">Use a smaller helper model when a test verifies the result</span>&nbsp;<span class="ev-pill ev-tested" tabindex="0" data-tip="I ran a controlled test that covers this rule. The result is in Case #006, whichever way it went.">Tested</span></h3>
           <p class="r">When you hand a job to a <span class="term" data-term="helper-agent">helper agent</span> and the job has a clear brief and a test or check that says whether it worked, start the helper on the smaller model. In Claude Code, the <code>model</code> field in a subagent's definition sets its model, and the <code>effort</code> field its <span class="term" data-term="effort">effort</span> level.</p>
-          <p class="skill"><b>Skill</b>The <a href="/skills/cheap-agents/">/cheap-agents</a> skill decides whether a helper is worth starting and picks the cheapest model that does its job.</p>
+          <p class="skill"><b>Skill</b>The <a href="/skills/cheap-agents/"><span class="slash-command">/cheap-agents</span></a> skill decides whether a helper is worth starting and picks the cheapest model that does its job.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-2">Why</button><div class="why-body" id="why-2" hidden><p>In <a href="/case-files/the-talented-mr-sonnet/">Case #006</a>, 320 runs on 22 coding jobs showed that Sonnet at high effort cost about half of Opus per finished job or less (0.59 dollars against 1.14 on the first 18 jobs and 1.42 against 3.21 on the four larger jobs), and it solved every run, like Opus. Each helper runs on its own model, so a big one costs more on every request it makes. All helpers together made up 11.9 % of my usage.</p></div></div>
       </li>
@@ -669,7 +670,7 @@ body > .view-toggle { display: none !important; }
         <div class="what">
           <h3 class="t"><span class="t-text">One worktree per parallel session</span>&nbsp;<span class="ev-pill ev-tested" tabindex="0" data-tip="I ran a controlled test that covers this rule. The result is on this page, whichever way it went.">Tested</span></h3>
           <p class="r">If you run several sessions on one <span class="term" data-term="repository">repository</span> at the same time, give each its own <span class="term" data-term="worktree">worktree</span> and <span class="term" data-term="branch">branch</span>, and <span class="term" data-term="merge">merge</span> one branch at a time into the main branch. In Claude Code, <code>claude --worktree &lt;name&gt;</code> starts a session in its own worktree.</p>
-          <p class="skill"><b>Skill</b>The <a href="/skills/lanes/">/lanes</a> skill gives each parallel session its own worktree and branch.</p>
+          <p class="skill"><b>Skill</b>The <a href="/skills/lanes/"><span class="slash-command">/lanes</span></a> skill gives each parallel session its own worktree and branch.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-4">Why</button><div class="why-body" id="why-4" hidden><p>Two sessions working in the same folder could overwrite each other's changes. That is a precaution, because the test did not reproduce it. What the test did show is the reason to merge one branch at a time: 1 of 12 <span class="term" data-term="commit">commits</span> failed the <span class="term" data-term="tests">tests</span> because it held the other session's unfinished work.</p><p class="eff">In a controlled test of 12 pairs of sessions, nothing was lost with or without the rule: both changes ended on the main branch in all 12 pairs and the tests passed there. Without the rule, 3 of 12 sessions made a worktree on their own, and 1 of 12 commits failed the tests because it held the other session's unfinished work.</p></div></div>
       </li>
@@ -681,7 +682,7 @@ body > .view-toggle { display: none !important; }
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-r5">Why</button><div class="why-body" id="why-r5" hidden><p>In a controlled test of 18 runs with Sonnet and build logs of 20,000, 50,000 and 100,000 lines, the agent used 156k tokens per run with the rule against 218k without it, cost 0.058 dollars against 0.080 dollars, and needed 5 turns against 6 to 7. The saving was the same at all three log sizes.</p><p class="eff">Without the rule, the agent first ran the build bare or read the first 30 lines of the log, which did not contain the error.</p></div></div>
       </li>
     </ol>
-    <p>Handing off to a fresh session at a natural break once the context reaches about 150k tokens is the subject of <a href="/case-files/the-chat-that-knew-too-much/">Case #005</a>. The <a href="/skills/fresh/">/fresh</a> skill notices a long session, writes a <span class="term" data-term="handoff">handoff file</span> and moves the work to a new session. Four of its summary rules come from Matt Pocock's <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener">/handoff</a> skill.</p>
+    <p>Handing off to a fresh session at a natural break once the context reaches about 150k tokens is the subject of <a href="/case-files/the-chat-that-knew-too-much/">Case #005</a>. The <a href="/skills/fresh/"><span class="slash-command">/fresh</span></a> skill notices a long session, writes a <span class="term" data-term="handoff">handoff file</span> and moves the work to a new session. Four of its summary rules come from Matt Pocock's <a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener"><span class="slash-command">/handoff</span></a> skill.</p>
     <p>Running long commands in the background and never waiting in a loop is the subject of <a href="/case-files/a-study-in-waiting/">Case #002</a>. It matters here because each check on whether a command has finished sends a new request that carries the whole conversation. Requests whose only action was a sleep in the foreground were 1.2 % of all requests and 0.6 % of my usage.</p>
 
     <section class="box" id="rule-cost">
@@ -689,7 +690,7 @@ body > .view-toggle { display: none !important; }
       <pre id="p-costcheck"><code>Read my CLAUDE.md (or AGENTS.md) and the rules in the file claude-code-usage-rules.md. Compare them and give me three lists: which of these rules I already have, which contradict something I wrote, and which are missing. Change nothing.</code></pre>
       <button class="btn copy" type="button" data-copy="p-costcheck">Copy the prompt</button>
       <p>My test run in a scratch folder is under Claims checked.</p>
-      <p>Claude Code also has <code>/doctor prompt-audit</code> (v2.1.283 or later), which audits your instructions.</p>
+      <p>Claude Code also has <code><span class="slash-command">/doctor</span> prompt-audit</code> (v2.1.283 or later), which audits your instructions.</p>
     </section>
 
     <h2>Habits for you<span class="h2-note">An agent cannot do these.</span></h2>
@@ -704,15 +705,15 @@ body > .view-toggle { display: none !important; }
       <li id="habit-2">
         <div class="what">
           <h3 class="t"><span class="t-text">After a long break, start fresh</span>&nbsp;<span class="ev-pill ev-tested" tabindex="0" data-tip="I ran a controlled test that covers this rule. The result is on this page, whichever way it went.">Tested</span></h3>
-          <p class="r">After a break of over an hour in a long conversation, start fresh from a handoff file. What counts as long is your call. I count a context of 60k tokens or more as long after a break, much lower than the handoff point of about 150k tokens without a break (see <a href="/case-files/the-chat-that-knew-too-much/">Case #005</a>), because after a break the whole context is written to the cache again, which costs more than reading it. Check /context in a fresh session first, because a session can already start with tens of thousands of tokens of rules, tools and instructions.</p>
-          <p class="skill"><b>Skill</b>The <a href="/skills/fresh/">/fresh</a> skill also resumes work from a handoff file after a long pause.</p>
+          <p class="r">After a break of over an hour in a long conversation, start fresh from a handoff file. What counts as long is your call. I count a context of 60k tokens or more as long after a break, much lower than the handoff point of about 150k tokens without a break (see <a href="/case-files/the-chat-that-knew-too-much/">Case #005</a>), because after a break the whole context is written to the cache again, which costs more than reading it. Check <span class="slash-command">/context</span> in a fresh session first, because a session can already start with tens of thousands of tokens of rules, tools and instructions.</p>
+          <p class="skill"><b>Skill</b>The <a href="/skills/fresh/"><span class="slash-command">/fresh</span></a> skill also resumes work from a handoff file after a long pause.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-6">Why</button><div class="why-body" id="why-6" hidden><p>On a subscription the cache of the main conversation expires after one hour (while you use your plan's included usage), so after a longer pause the whole context is written again. Requests after a pause of an hour or more made up 4.9 % of my usage.</p><p class="eff">In a controlled test with a context of about 86k tokens, the first request after a pause of 73 minutes cost 0.62 to 0.63 dollars in 3 runs. The same request 3 minutes after the build cost 0.32 dollars (1 run), and a fresh session with a 12-line handoff cost at most 0.045 dollars (3 runs). All 7 answers were correct.</p></div></div>
       </li>
       <li id="habit-3">
         <div class="what">
           <h3 class="t"><span class="t-text">Compact while the cache is still valid</span>&nbsp;<span class="ev-pill ev-tested" tabindex="0" data-tip="I ran a controlled test that covers this rule. The result is on this page, whichever way it went.">Tested</span></h3>
-          <p class="r"><span class="term" data-term="compaction">Compact</span> at natural breaks while the cache is still valid, never right after a long pause. Use <span class="term" data-term="slash-command">/rewind</span> to drop a dead end and /clear for an empty conversation.</p>
+          <p class="r"><span class="term" data-term="compaction">Compact</span> at natural breaks while the cache is still valid, never right after a long pause. Use <span class="term" data-term="slash-command"><span class="slash-command">/rewind</span></span> to drop a dead end and <span class="slash-command">/clear</span> for an empty conversation.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-7">Why</button><div class="why-body" id="why-7" hidden><p>Compacting means the agent reads the whole conversation to summarize it. That is cheap while the cache is valid and expensive once it has expired.</p><p class="eff">In a controlled test with a context of about 99k tokens, compacting right after the last request cost 0.07 dollars (3 sessions) and compacting after the one-hour cache had expired cost 0.21 dollars (2 sessions). Together with the next request it was 0.12 against 0.27 dollars.</p></div></div>
       </li>
@@ -726,7 +727,7 @@ body > .view-toggle { display: none !important; }
       <li id="habit-5">
         <div class="what">
           <h3 class="t"><span class="t-text">Watch the cache hit rate</span>&nbsp;<span class="ev-pill ev-pref" tabindex="0" data-tip="It is how I like to work, and I have no data showing that it pays off for you.">My preference</span></h3>
-          <p class="r">Check the <span class="term" data-term="cache-hit-rate">cache hit rate</span> with /usage (Claude Code v2.1.251 or later, main conversation only). The Claude Code setting <code>statusLine</code> can run a script that shows it live (see Check your own setup).</p>
+          <p class="r">Check the <span class="term" data-term="cache-hit-rate">cache hit rate</span> with <span class="slash-command">/usage</span> (Claude Code v2.1.251 or later, main conversation only). The Claude Code setting <code>statusLine</code> can run a script that shows it live (see Check your own setup).</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-9">Why</button><div class="why-body" id="why-9" hidden><p>A low rate means you pay the higher write price too often.</p></div></div>
       </li>
@@ -764,11 +765,11 @@ body > .view-toggle { display: none !important; }
     <h2>Check your own setup</h2>
     <p>You can check your own session's cache usage in three ways, and all of them only read your own computer.</p>
     <h3>1. Read the cache line</h3>
-    <p>Type <code>/usage</code> in Claude Code and look under Session for the line Prompt cache (main). It appears from Claude Code v2.1.251 and counts the main conversation only. The documentation shows this example:</p>
+    <p>Type <code class="slash-command">/usage</code> in Claude Code and look under Session for the line Prompt cache (main). It appears from Claude Code v2.1.251 and counts the main conversation only. The documentation shows this example:</p>
     <pre class="code"><code>Prompt cache (main):   14 requests · 91% of input tokens from cache · 2 misses (last 6m 10s ago, 310.2k tokens re-cached) · 1 expected rebuild (compaction or tool-result clearing) · warm (1h TTL, last activity 40s ago)</code></pre>
     <p>Here 91 % of the input came from the cache. A miss is a request that had to write again what the cache already held. An expected rebuild is a miss after a compaction or the clearing of old tool results. In my main conversations about 98 % of the input came from the cache, and still 35.1 % of my usage went to cache writes, because writes cost far more per token than reads.</p>
     <h3>2. Let your agent add it up</h3>
-    <p>If /usage has no such line, or you want the sums yourself, give your agent this prompt:</p>
+    <p>If <span class="slash-command">/usage</span> has no such line, or you want the sums yourself, give your agent this prompt:</p>
     <pre id="p-transcript"><code>Look at this session's transcript file (the newest .jsonl file for this project under .claude/projects in my home folder, and if several sessions run, ask me which). The file can repeat the same request several times, so count each request once (by its message id). For those requests add up three token sums: tokens read from the cache, tokens written to the cache, and tokens sent uncached. Then calculate the share of input that came from the cache as cache reads divided by the sum of all three, and count how many requests were sent more than one hour after the one before. Show the three sums, the share and the count in a small table. Read only the numbers, and do not show me any conversation text.</code></pre>
     <button class="btn copy" type="button" data-copy="p-transcript">Copy the prompt</button>
     <p>Keep the sentence about repeated requests, or the agent can count a request twice. My test run is under Claims checked.</p>
@@ -791,7 +792,7 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
     "command": "node ~/.claude/cache-line.js"
   }
 }</code></pre>
-    <p>If your status line already shows something, add the cache part to that script instead. Like /usage, this line covers the main conversation only. My test with sample data is under Claims checked.</p>
+    <p>If your status line already shows something, add the cache part to that script instead. Like <span class="slash-command">/usage</span>, this line covers the main conversation only. My test with sample data is under Claims checked.</p>
     </section>
 
     <section class="box" id="run-on-your-logs">
@@ -823,7 +824,7 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
     <div class="tw"><table class="wide">
       <thead><tr><th>What you do</th><th>Cache</th><th>Why</th></tr></thead>
       <tbody>
-        <tr><td>Switch model with <code>/model</code></td><td><span class="res">Reset</span></td><td>Each model has its own cache. In a short test the next request after a switch wrote 12,934 tokens and read 7,180 (a hit rate of 36 %, against 99 % to 100 % without a change). The same goes for plan mode with the <code>opusplan</code> setting (Opus for planning, Sonnet for the rest), for a skill that names its own model (for that turn) and for an automatic fallback to another model.</td></tr>
+        <tr><td>Switch model with <code class="slash-command">/model</code></td><td><span class="res">Reset</span></td><td>Each model has its own cache. In a short test the next request after a switch wrote 12,934 tokens and read 7,180 (a hit rate of 36 %, against 99 % to 100 % without a change). The same goes for plan mode with the <code>opusplan</code> setting (Opus for planning, Sonnet for the rest), for a skill that names its own model (for that turn) and for an automatic fallback to another model.</td></tr>
         <tr><td>Change the effort level</td><td><span class="dep">Depends</span></td><td>Reset on most models. Kept on Fable 5.1 and later, Opus 5.5, Sonnet 5.5 and Haiku 5.5 with an API key or a subscription.</td></tr>
         <tr><td>Turn fast mode on or off</td><td><span class="res">Reset</span></td><td>Fast mode and standard speed keep separate caches.</td></tr>
         <tr><td>Connect or remove an MCP server, deny a whole tool</td><td><span class="dep">Depends</span></td><td>Kept by default on supported models, because tool search loads MCP tools only when needed (in the same test the hit rate fell only from about 100 % to 98 %). Reset when the tools are loaded upfront.</td></tr>
@@ -832,9 +833,9 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
         <tr><td>Compact the conversation</td><td><span class="dep">Partial</span></td><td>The history is replaced by a summary. Cheap while the cache is warm.</td></tr>
         <tr><td>Many screenshots pile up</td><td><span class="dep">Partial</span></td><td>At the size limit Claude Code drops a batch of the oldest images, and the next request reprocesses the conversation from the earliest of them.</td></tr>
         <tr><td>Update Claude Code</td><td><span class="res">Reset</span></td><td>The first conversation after the restart builds its cache from the top.</td></tr>
-        <tr><td>Edit a file the agent already read, change the permission mode, switch the output style, run a skill, <code>/recap</code></td><td><span class="keep">Kept</span></td><td>These append to the conversation or do not touch the request. Plan mode with <code>opusplan</code> and a skill with its own model are the exceptions.</td></tr>
-        <tr><td>Edit CLAUDE.md mid-session</td><td><span class="keep">Kept</span></td><td>Claude Code reads it at the start and keeps it in memory, so the edit only applies after <code>/clear</code>, <code>/compact</code> or a restart.</td></tr>
-        <tr><td><code>/rewind</code></td><td><span class="keep">Kept</span></td><td>It goes back to a prefix that is already cached.</td></tr>
+        <tr><td>Edit a file the agent already read, change the permission mode, switch the output style, run a skill, <code class="slash-command">/recap</code></td><td><span class="keep">Kept</span></td><td>These append to the conversation or do not touch the request. Plan mode with <code>opusplan</code> and a skill with its own model are the exceptions.</td></tr>
+        <tr><td>Edit CLAUDE.md mid-session</td><td><span class="keep">Kept</span></td><td>Claude Code reads it at the start and keeps it in memory, so the edit only applies after <code class="slash-command">/clear</code>, <code class="slash-command">/compact</code> or a restart.</td></tr>
+        <tr><td><code class="slash-command">/rewind</code></td><td><span class="keep">Kept</span></td><td>It goes back to a prefix that is already cached.</td></tr>
         <tr><td>Start a helper agent</td><td><span class="keep">Kept</span></td><td>Your cache stays. The helper builds its own, and its cache lasts five minutes unless you choose longer.</td></tr>
       </tbody>
     </table></div>
@@ -843,7 +844,7 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
       <thead><tr><th>What runs</th><th>What it does</th></tr></thead>
       <tbody>
         <tr><td>Scheduled task in the session</td><td>Fires on its interval even while you are away and sends the whole conversation each time.</td></tr>
-        <tr><td>Check-ins on a background command</td><td>On some accounts Claude checks a command that stopped printing output. You end these check-ins by stopping the command in <code>/tasks</code>, or by sending a message if the main conversation started the command.</td></tr>
+        <tr><td>Check-ins on a background command</td><td>On some accounts Claude checks a command that stopped printing output. You end these check-ins by stopping the command in <code class="slash-command">/tasks</code>, or by sending a message if the main conversation started the command.</td></tr>
         <tr><td>Messages from your other sessions</td><td>Arrive as a new turn when this session is idle. The setting <code>crossSessionInbound</code> set to <code>hold</code> holds them back.</td></tr>
         <tr><td>Goal check-ins</td><td>At most three idle check-ins per goal between your prompts, while background work is waiting. <code>CLAUDE_CODE_GOAL_CHECKIN_MINUTES=0</code> turns them off.</td></tr>
         <tr><td>Session recap, idle compaction, prompt suggestions</td><td>Requests while you are idle. Idle compaction can be turned off with <code>idleCompaction</code> (v2.1.290 or later). Prompt suggestions mostly read from the cache.</td></tr>
@@ -859,7 +860,7 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
         <tr><th scope="row">Cache lifetime</th><td><code>promptCacheTtl</code> (main conversation) and <code>subagentPromptCacheTtl</code> (everything else), each <code>5m</code> or <span class="nw"><code>1h</code>,</span> Claude Code v2.1.242 or later. On a subscription the main conversation gets one hour, most helper requests and compaction get five minutes.</td></tr>
         <tr><th scope="row">Silent drop to 5 min</th><td>Once your plan's usage limit is used up and Claude Code draws on usage credits (extra usage billed beyond the plan limit), the main conversation drops from a 1-hour to a 5-minute cache. To keep 1 hour, set <code>promptCacheTtl</code> to <code>"1h"</code>. That is not always better: a write for 5 minutes costs less than a write for 1 hour, so 1 hour pays off only if you often come back after more than five minutes.</td></tr>
         <tr><th scope="row">Model and effort</th><td><code>model</code> sets the model Claude Code starts with, <code>effortLevel</code> sets a default effort level.</td></tr>
-        <tr><th scope="row">/usage</th><td>Breaks usage down by skills, helper agents, plugins and MCP servers.</td></tr>
+        <tr><th scope="row"><span class="slash-command">/usage</span></th><td>Breaks usage down by skills, helper agents, plugins and MCP servers.</td></tr>
       </tbody>
     </table></div>
     </details>
@@ -929,10 +930,10 @@ process.stdin.on("data", d =&gt; s += d).on("end", () =&gt; {
       <li><a href="https://code.claude.com/docs/en/prompt-caching" target="_blank" rel="noopener">How Claude Code uses prompt caching</a></li>
       <li><a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">How Claude remembers your project</a></li>
       <li><a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Anthropic pricing page</a>, API list prices per model</li>
-      <li><a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener">Manage costs effectively</a>, /usage breakdown</li>
+      <li><a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener">Manage costs effectively</a>, <span class="slash-command">/usage</span> breakdown</li>
       <li><a href="https://code.claude.com/docs/en/statusline" target="_blank" rel="noopener">Customize your status line</a>, the <code>prompt_cache</code> fields</li>
       <li><a href="https://code.claude.com/docs/en/settings-reference" target="_blank" rel="noopener">Settings reference</a>, <code>promptCacheTtl</code> and <code>subagentPromptCacheTtl</code></li>
-      <li><a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">Commands</a>, <code>/usage</code> and <code>/doctor</code></li>      <li><a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener">Matt Pocock: /handoff</a></li>
+      <li><a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">Commands</a>, <code class="slash-command">/usage</code> and <code class="slash-command">/doctor</code></li>      <li><a href="https://www.aihero.dev/skills-handoff" target="_blank" rel="noopener">Matt Pocock: <span class="slash-command">/handoff</span></a></li>
     </ul>
     </details>
     <p class="changelog"><span>Measured: 7 October to 11 December 2026</span><span>Updated: 2026-12-13</span></p>

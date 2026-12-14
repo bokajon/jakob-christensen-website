@@ -275,6 +275,7 @@ main>.breath{margin-top:1.15em}
 </style>
 <!--site-nav-css:start-->
   <style>
+ .slash-command { white-space: nowrap; overflow-wrap: normal; }
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
 .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 26rem))) minmax(0, 1fr); align-items: start; }
 .layout-nav > * { min-width: 0; grid-column: 2; }
@@ -594,7 +595,7 @@ body > .view-toggle { display: none !important; }
     <h1>5 Rules + 3 Habits to speed up Agent Sessions</h1>
     <div class="meta-row"><span class="meta-by"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · <time datetime="2026-11-29">2026-11-29</time></span><span class="meta-dot" aria-hidden="true">·</span><button class="meta-more" type="button" aria-expanded="false" aria-controls="meta-body"><span>How this was measured</span></button></div>
     <div class="meta-body" id="meta-body" hidden><p><span class="term" data-term="my-setup">One person, Windows 10</span></p><p>Measured 1 October to 30 November 2026 in Claude Code</p><p class="meta-link"><a href="#ch-measured" data-ch>How the numbers were measured</a></p><p class="meta-link"><a href="#ch-sources" data-ch>Sources</a></p></div>
-    <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/">/lanes</a>, <a href="/skills/cheap-agents/">/cheap-agents</a>, <a href="/skills/cold-case/">/cold-case</a>, <a href="/skills/lie-detector/">/lie-detector</a></p>
+    <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/lanes/"><span class="slash-command">/lanes</span></a>, <a href="/skills/cheap-agents/"><span class="slash-command">/cheap-agents</span></a>, <a href="/skills/cold-case/"><span class="slash-command">/cold-case</span></a>, <a href="/skills/lie-detector/"><span class="slash-command">/lie-detector</span></a></p>
     <aside class="sf-box" aria-labelledby="sf-h" hidden><p class="sf-h" id="sf-h">Short finding</p>
     <p>My agent sessions felt slow, so I measured where the time went. The agent was working 59 % of the time and waiting for me to answer the other 41 %. These 5 rules and 3 habits aim to reduce both.</p></aside>
 
@@ -669,7 +670,7 @@ body > .view-toggle { display: none !important; }
         <div class="what">
           <h3 class="t"><span class="t-text">Answer decisions in one round</span>&nbsp;<span class="ev-pill ev-observed" tabindex="0" data-tip="I saw it in my own session logs, but no controlled test shows that the rule caused it.">Observed</span></h3>
           <p class="r">Have the agent put independent decisions into one question, and keep decisions apart when the answer to one changes the next.</p>
-          <p class="skill"><b>Skill</b>The <a href="/skills/cold-case/">/cold-case</a> <span class="term" data-term="skill">skill</span> collects the open questions of all your sessions into one pass.</p>
+          <p class="skill"><b>Skill</b>The <a href="/skills/cold-case/"><span class="slash-command">/cold-case</span></a> <span class="term" data-term="skill">skill</span> collects the open questions of all your sessions into one pass.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-7">Why</button><div class="why-body" id="why-7" hidden><p>Waiting for my reply took a large share of all session time, so every question that can be avoided or bundled saves a wait.</p></div></div>
       </li>

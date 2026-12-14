@@ -286,6 +286,7 @@ main>.breath{margin-top:1.15em}
 </style>
 <!--site-nav-css:start-->
   <style>
+ .slash-command { white-space: nowrap; overflow-wrap: normal; }
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
 .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 26rem))) minmax(0, 1fr); align-items: start; }
 .layout-nav > * { min-width: 0; grid-column: 2; }
@@ -605,7 +606,7 @@ body > .view-toggle { display: none !important; }
     <h1>Start a fresh chat before the context gets long</h1>
     <div class="meta-row"><span class="meta-by"><a class="mail-copy" href="mailto:jak.christensen@gmail.com" title="jak.christensen@gmail.com" data-mail="jak.christensen@gmail.com">Jakob Christensen</a> · <time datetime="2026-12-07">2026-12-07</time></span><span class="meta-dot" aria-hidden="true">·</span><button class="meta-more" type="button" aria-expanded="false" aria-controls="meta-body"><span>How this was measured</span></button></div>
     <div class="meta-body" id="meta-body" hidden><p><span class="term" data-term="my-setup">One person, Windows 10</span></p><p>Measured on 7 December 2026 in Claude Code, with two Haiku 5.5 models labeling the messages. The controlled test ran on 11 December 2026 with Sonnet 5.5.</p><p class="meta-link"><a href="#ch-claims" data-ch>Claims checked</a></p><p class="meta-link"><a href="#ch-measured" data-ch>How the numbers were measured</a></p><p class="meta-link"><a href="#ch-sources" data-ch>Sources</a></p></div>
-    <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/fresh/">/fresh</a></p>
+    <p class="skills"><strong>Relevant skills:</strong> <a href="/skills/fresh/"><span class="slash-command">/fresh</span></a></p>
     <aside class="sf-box" aria-labelledby="sf-h" hidden><p class="sf-h" id="sf-h">Short finding</p>
     <p>My <span class="term" data-term="agent">agent</span> seemed to get more things wrong late in long sessions, so I counted how often I had to correct it at different context sizes. Above about 150k tokens I corrected it more often (18 % of my messages against 14 % below 110k), but the rise is small and later messages may also be harder.</p>
     <p class="breath">A controlled test of the same four tasks with a fresh and with a full context found no drop in quality, only a higher price per task (0.74 dollars more at 148k tokens).</p>
@@ -661,7 +662,7 @@ body > .view-toggle { display: none !important; }
       <li id="rule-1">
         <div class="what">
           <h3 class="t"><span class="t-text">Hand off at a natural break once the context is large</span>&nbsp;<span class="ev-pill ev-tested" tabindex="0" data-tip="I ran a controlled test that covers this rule. The result is on this page, whichever way it went.">Tested</span></h3>
-          <p class="r">At a natural break, once the context reaches about 150k tokens and the current request is done, write a <span class="term" data-term="handoff">handoff file</span> with the goal, what is done, what is open and the exact paths, then start the next part in a new session. After a break of over an hour, hand off from about 60k tokens. In Claude Code, the command <code>/context</code> shows the current size, and the setting <code>autoCompactWindow</code> sets how full the context gets before Claude Code summarizes it on its own, which is not a handoff.</p>
+          <p class="r">At a natural break, once the context reaches about 150k tokens and the current request is done, write a <span class="term" data-term="handoff">handoff file</span> with the goal, what is done, what is open and the exact paths, then start the next part in a new session. After a break of over an hour, hand off from about 60k tokens. In Claude Code, the command <code class="slash-command">/context</code> shows the current size, and the setting <code>autoCompactWindow</code> sets how full the context gets before Claude Code summarizes it on its own, which is not a handoff.</p>
         </div>
         <div class="why"><button type="button" class="lab" aria-expanded="false" aria-controls="why-1">Why</button><div class="why-body" id="why-1" hidden><p>Every message makes the agent read the whole session again, so a full context costs more. In a controlled test of the same four tasks, a context of 148k tokens solved no fewer tasks than a fresh start, but each task cost 0.74 dollars more (1.14 dollars against 0.40).</p><p>I put the handoff at about 150k tokens because quality held up to that size in the test, and in my own sessions corrections rose only above it (18 % of my messages above 150k tokens against 14 % below 110k).</p><p>A separate test of a break of over an hour found that a fresh session started from a handoff cost 0.045 dollars for its first request against 0.63 dollars for resuming the old one (see <a href="/case-files/cache-me-if-you-can/#habit-2">Case #001, habit 2</a>).</p></div></div>
       </li>
@@ -675,7 +676,7 @@ body > .view-toggle { display: none !important; }
     </ol>
 
     <section class="box" id="rule-cost">
-      <p>These two rules cost about 154 tokens on every request (618 characters as downloaded). The <a href="/skills/fresh/">/fresh</a> <span class="term" data-term="skill">skill</span> writes that handoff file in a fixed way.</p>
+      <p>These two rules cost about 154 tokens on every request (618 characters as downloaded). The <a href="/skills/fresh/"><span class="slash-command">/fresh</span></a> <span class="term" data-term="skill">skill</span> writes that handoff file in a fixed way.</p>
     </section>
 
     <p class="more">Details</p>
@@ -716,7 +717,7 @@ body > .view-toggle { display: none !important; }
         <li>A correction means I corrected, complained about, or repeated a demand about the agent's previous step. Messages over 1,500 characters and automatic <span class="term" data-term="hook">hook</span> messages are left out.</li>
         <li>Later messages often belong to harder tasks, which alone could raise the rate. The comparison inside one session removes the differences between sessions but not that one.</li>
         <li>The intervals treat every message as independent, but messages from one session resemble each other, so the true intervals are wider. The sign test under Same session, early against late counts whole sessions, so it does not need that assumption. Only 362 messages (6 %) fall under 90k tokens of context.</li>
-        <li>I did not record which model or window size each session used. The Claude Code docs I read on 9 December 2026 say current models have a 1M window and <span class="term" data-term="compaction">compact</span> on their own, by default near 400k, and call managing the context aggressively old advice, while still recommending <code>/clear</code> between tasks.</li>
+        <li>I did not record which model or window size each session used. The Claude Code docs I read on 9 December 2026 say current models have a 1M window and <span class="term" data-term="compaction">compact</span> on their own, by default near 400k, and call managing the context aggressively old advice, while still recommending <code class="slash-command">/clear</code> between tasks.</li>
         <li>The controlled test: Sonnet 5.5 only, four tasks from one game repository, 6 runs per task and setup, with intervals from a bootstrap over runs, split by task. Two tasks were solved in every run, so only the other two could show a difference.</li>
         <li>The handoff point of about 150k tokens counts the whole context, including the rules, tools and instructions a session starts with. When I measured, the <span class="term" data-term="median">median</span> first request of my sessions carried 86k to 95k tokens (see <a href="/case-files/cache-me-if-you-can/">Case #001</a>), so 150k left about 60k tokens of work.</li>
         <li>The test compared 25k, 59k and 148k tokens, so the saving of a handoff at 150k rests on the measured 148k, and the cost of writing the handoff itself is not counted.</li>

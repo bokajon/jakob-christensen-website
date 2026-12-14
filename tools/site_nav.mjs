@@ -3,7 +3,8 @@
 // "einfach weg mit der sidebar"). Pages keep their own look. The name of the file stays, other tools import it.
 
 // Page-specific glue: the page's own <main> becomes the centred card, same grid as the homepage (card 57 rem, 817 px at 1280).
-export const navCss = ` .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
+export const navCss = ` .slash-command { white-space: nowrap; overflow-wrap: normal; }
+ .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
 .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 26rem))) minmax(0, 1fr); align-items: start; }
 .layout-nav > * { min-width: 0; grid-column: 2; }
 .layout-nav > main, .layout-nav > footer { max-width: none; margin-left: 0; margin-right: 0; }

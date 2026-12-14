@@ -28,6 +28,8 @@ Short version since 2026-12-09. The full old text with every date and Jakob quot
 
 ## Layout and motion
 
+- /fresh credit and wrapping, 2026-12-14 (Jakob). Keep “fantastic” in plain text before the /handoff link on the homepage and skill page. Keep “Matt Pocock” and “/handoff” as their existing separate links. Keep inline slash commands together on one line.
+
 - No link is underlined anywhere, not at rest and not on hover: hover only changes the colour. Why: Jakob said it many times (2026-11-28, again 2026-12-11), an underline slipped back in through a single class. `tools/check_no_underline.mjs` fails on any underline except the dotted `.term` tooltip marker.
 - No "Compiled on <date> from ..." stamp line on any page, the date sits in the byline. Why: Jakob asked at least three times, last on 2026-12-13. `tools/check_no_stamp_line.mjs` fails on one.
 - A Case page ends with the changelog line and the footer: no Next card, no back link, no "All cases" link, the sidebar carries the list (Jakob, 2026-12-11). The reading progress line spans only the text column (the width of `main`), not the empty margin left of it, not the scrollbar, never the sidebar (Jakob, 2026-12-11, said twice). Why: the first fix still ran from the window edge to the scrollbar.

@@ -66,7 +66,13 @@
       if (unit) {
         if (seen.has(unit)) continue;
         seen.add(unit);
-        const r = document.createRange(); r.selectNodeContents(unit); const uc = getComputedStyle(unit); add(r, unit.textContent.trim(), ctxOf(n), false, [parseFloat(uc.paddingLeft) + parseFloat(uc.borderLeftWidth) + parseFloat(uc.marginLeft), parseFloat(uc.paddingRight) + parseFloat(uc.borderRightWidth) + parseFloat(uc.marginRight)]); prev = null;
+        const r = document.createRange();
+        r.selectNodeContents(unit);
+        const ctx = ctxOf(n), text = unit.textContent;
+        const glued = !!prev && prev.open && prev.ctx === ctx && !/^[ \t\r\n]/.test(text);
+        const [left, right] = edge(n, n.data.search(/\S/), n.data.trimEnd().length);
+        add(r, text.trim(), ctx, glued, [left, right]);
+        prev = { ctx, open: !/[ \t\r\n]$/.test(text) };
         continue;
       }
       if (isCase && n.parentElement.closest('pre, button, [hidden]')) continue;

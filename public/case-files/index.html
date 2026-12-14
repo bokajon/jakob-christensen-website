@@ -266,6 +266,7 @@ html:has(body > .case-fold-reserve.is-animating), .tb-scroll:has(> .case-fold-re
 
 <!--site-nav-css:start-->
   <style>
+ .slash-command { white-space: nowrap; overflow-wrap: normal; }
  .shell { margin: 0 auto; max-width: 83rem; padding: 0 1rem; }
 .layout-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(57rem, calc(100% - 26rem))) minmax(0, 1fr); align-items: start; }
 .layout-nav > * { min-width: 0; grid-column: 2; }
@@ -595,7 +596,7 @@ body > .view-toggle { display: none !important; }
         <div class="sh-body" id="sh-stops-early-body" hidden>
         <p class="sh-why">It ends a job with work still left, and I have to type &quot;continue&quot; to get it going again.</p>
         <p class="sh-links"><span class="sh-lab">Case</span><a href="/case-files/the-silence-of-the-agent/">Case #009</a><span class="sh-name">The Silence of the Agent</span></p>
-        <p class="sh-links"><span class="sh-lab">Skill</span><a href="/skills/am-i-done/">/am-i-done</a><span class="sh-name">Checks whether the whole task is finished before you close the chat</span></p>
+        <p class="sh-links"><span class="sh-lab">Skill</span><a href="/skills/am-i-done/"><span class="slash-command">/am-i-done</span></a><span class="sh-name">Checks whether the whole task is finished before you close the chat</span></p>
         <div class="sh-rule">
           <div class="sh-rule-bar"><span class="sh-lab">Rule for your agent</span><button type="button" class="btn quiet sh-copy" data-target="sh-rule-stops-early">Copy</button></div>
           <pre><code id="sh-rule-stops-early">Wait only for what will wake you, and check everything else yourself. You may end your turn to wait for something that reports back and wakes you, such as a background command, a timer or a helper agent. If nothing will report back, for example a run in another window or a file that nobody announces, check it yourself with one check per tool call and never in a sleep loop, or start the wait with run_in_background or follow it with the Monitor tool so that it reports back. Report only after you have read the result.</code></pre>
@@ -606,7 +607,7 @@ body > .view-toggle { display: none !important; }
         <div class="sh-body" id="sh-usage-limit-body" hidden>
         <p class="sh-why">Every helper agent has its own context and uses tokens on every request it makes.</p>
         <p class="sh-links"><span class="sh-lab">Case</span><a href="/case-files/cache-me-if-you-can/">Case #001</a><span class="sh-name">Cache Me If You Can</span></p>
-        <p class="sh-links"><span class="sh-lab">Skill</span><a href="/skills/cheap-agents/">/cheap-agents</a><span class="sh-name">Decides if a helper agent is worth it, and which model is good enough</span></p>
+        <p class="sh-links"><span class="sh-lab">Skill</span><a href="/skills/cheap-agents/"><span class="slash-command">/cheap-agents</span></a><span class="sh-name">Decides if a helper agent is worth it, and which model is good enough</span></p>
         <div class="sh-rule">
           <div class="sh-rule-bar"><span class="sh-lab">Rule for your agent</span><button type="button" class="btn quiet sh-copy" data-target="sh-rule-usage-limit">Copy</button></div>
           <pre><code id="sh-rule-usage-limit">When you hand a job to a helper agent and the job has a clear brief and a test or check that says whether it worked, start the helper on Sonnet with high effort. Keep open questions, planning and design on Opus, because no test here measured them.</code></pre>
@@ -617,7 +618,7 @@ body > .view-toggle { display: none !important; }
         <div class="sh-body" id="sh-corrections-body" hidden>
         <p class="sh-why">A correction I gave last week is gone in the next session, so I give it again.</p>
         <p class="sh-links"><span class="sh-lab">Case</span><a href="/case-files/the-correction-always-rings-twice/">Case #010</a><span class="sh-name">The Correction Always Rings Twice</span></p>
-        <p class="sh-links"><span class="sh-lab">Skill</span><a href="/skills/now-and-then/">/now-and-then</a><span class="sh-name">Remembers decisions and open points, so every session knows them</span></p>
+        <p class="sh-links"><span class="sh-lab">Skill</span><a href="/skills/now-and-then/"><span class="slash-command">/now-and-then</span></a><span class="sh-name">Remembers decisions and open points, so every session knows them</span></p>
         <div class="sh-rule">
           <div class="sh-rule-bar"><span class="sh-lab">Rule for your agent</span><button type="button" class="btn quiet sh-copy" data-target="sh-rule-corrections">Copy</button></div>
           <pre><code id="sh-rule-corrections">When your human gives you the same correction a second time, write it into the rules file in that turn as one short line that says what you do and when. First search the file for a line that already covers the topic, and sharpen that line without making it longer if its trigger fits the moment. Then add a check that runs when you finish, for example a Stop hook that sends you back when a reply names a file without a link.</code></pre>
@@ -628,7 +629,7 @@ body > .view-toggle { display: none !important; }
         <div class="sh-body" id="sh-parallel-body" hidden>
         <p class="sh-why">Two sessions working in the same folder could overwrite each other's changes. In my test of 12 pairs of sessions nothing was lost, with or without the rule.</p>
         <p class="sh-links"><span class="sh-lab">Case</span><a href="/case-files/cache-me-if-you-can/">Case #001</a><span class="sh-name">Cache Me If You Can</span></p>
-        <p class="sh-links"><span class="sh-lab">Skill</span><a href="/skills/lanes/">/lanes</a><span class="sh-name">Keeps agent sessions from overwriting each other's work in one repo</span></p>
+        <p class="sh-links"><span class="sh-lab">Skill</span><a href="/skills/lanes/"><span class="slash-command">/lanes</span></a><span class="sh-name">Keeps agent sessions from overwriting each other's work in one repo</span></p>
         <div class="sh-rule">
           <div class="sh-rule-bar"><span class="sh-lab">Rule for your agent</span><button type="button" class="btn quiet sh-copy" data-target="sh-rule-parallel">Copy</button></div>
           <pre><code id="sh-rule-parallel">If you run several sessions on one repository at the same time, give each its own worktree and branch, and merge one branch at a time into the main branch.</code></pre>
@@ -639,7 +640,7 @@ body > .view-toggle { display: none !important; }
         <div class="sh-body" id="sh-finished-body" hidden>
         <p class="sh-why">The agent says &quot;done&quot; while work is still unmerged, unpushed or waiting.</p>
         <p class="sh-links"><span class="sh-lab">Case</span><a href="/case-files/unmerged-mysteries/">Case #003</a><span class="sh-name">Unmerged Mysteries</span></p>
-        <p class="sh-links"><span class="sh-lab">Skill</span><a href="/skills/stamped/">/stamped</a><span class="sh-name">Puts a ✓ check mark on finished sessions in Claude Code Desktop</span></p>
+        <p class="sh-links"><span class="sh-lab">Skill</span><a href="/skills/stamped/"><span class="slash-command">/stamped</span></a><span class="sh-name">Puts a ✓ check mark on finished sessions in Claude Code Desktop</span></p>
         <div class="sh-rule">
           <div class="sh-rule-bar"><span class="sh-lab">Rule for your agent</span><button type="button" class="btn quiet sh-copy" data-target="sh-rule-finished">Copy</button></div>
           <pre><code id="sh-rule-finished">Never report &quot;done&quot; while something is open. Before you report completion, check your task's required checks, open questions and uncommitted changes, and do not change unrelated work to satisfy this.</code></pre>
