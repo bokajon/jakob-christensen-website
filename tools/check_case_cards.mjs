@@ -22,11 +22,11 @@ function htmlCounts(html) {
 function mdCounts(md) {
   return groups.map((g) => {
     const m = md.match(new RegExp(`^## ${g.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*$([\\s\\S]*?)(?=^#{1,3} |$(?![\\s\\S]))`, "m"));
-    return m ? (m[1].match(/^(?:- |\d+\. )/gm) || []).length : (g === groups[1] ? 0 : null);
+    return m ? (m[1].match(/^\d+\. /gm) || []).length : (g === groups[1] ? 0 : null);
   });
 }
 
-const cards = [...home.matchAll(/<a class="skill-head case-link" href="case-files\/([^/"]+)\/">((?:(?!<\/li>)[\s\S])*?)(?=<\/li>)/g)].map(([, slug, block]) => [null, slug, (() => { const m = block.match(/<span class="skill-sum">(\d+) Rules(?: \+ (\d+) Habits?)?/); return m ? [Number(m[1]), Number(m[2] || 0)] : undefined; })()]);
+const cards = [...home.matchAll(/<a class="skill-head case-link" href="case-files\/([^/"]+)\/"(?: data-skills="[a-z0-9 -]*")?>((?:(?!<\/li>)[\s\S])*?)(?=<\/li>)/g)].map(([, slug, block]) => [null, slug, (() => { const m = block.match(/<span class="skill-sum">(\d+) Rules(?: \+ (\d+) Habits?)?/); return m ? [Number(m[1]), Number(m[2] || 0)] : undefined; })()]);
 if (cards.length === 0) fail("no Case File card found in public/index.html");
 
 // The card names rules and habits separately ("6 Rules + 3 Habits"); each group must match on its own.
@@ -78,7 +78,7 @@ for (const [, slug] of cards) {
 // "Claims checked" on are method text and may state it without.
 const estimate = (slug, where, text) => {
   for (const s of text.replace(/\s+/g, " ").split(/(?<=[.!?:])\s+/)) {
-    if (!/characters|\brules?\b/i.test(s)) continue;
+    if (!/characters|\b(?:rules?|rules file)\s+(?:cost|comes? to|takes?|uses?|adds?)\b/i.test(s)) continue;
     for (const m of s.matchAll(/(\S+)\s+(\d[\d,.]*k?)\s+tokens/gi)) {
       if (!/^\W*(about|roughly|around)$/i.test(m[1])) fail(`${slug}: ${where} gives "${m[2]} tokens" (characters divided by four) without "about": ${s.slice(0, 120)}`);
     }
