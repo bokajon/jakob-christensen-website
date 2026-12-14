@@ -96,9 +96,6 @@ Five cases include six scripts you can run on your own computer. They read your 
 - [Case #001](https://jakobchristensen.com/case-files/cache-me-if-you-can/#run-on-your-logs): Where do your tokens go? Requests, context size, which models used them, and whether a rule you added changed anything.
 - [Case #002](https://jakobchristensen.com/case-files/a-study-in-waiting/#run-on-your-logs): Where does the time go? How long the agent works, how long it waits for you, and which commands take longest.
 - [Case #003](https://jakobchristensen.com/case-files/unmerged-mysteries/#run-on-your-logs): What did your agents leave behind? Extra worktrees, branches that were never merged and commits that were never pushed.
+- [Case #006](https://jakobchristensen.com/case-files/the-talented-mr-sonnet/#reproduce): Compare models on your code (uses Claude Code quota).
 - [Case #009](https://jakobchristensen.com/case-files/the-silence-of-the-agent/#run-on-your-logs): How often did you type “continue” to get the agent moving again? How often did a session end with tasks still open?
 - [Case #010](https://jakobchristensen.com/case-files/the-correction-always-rings-twice/#run-on-your-logs): How often did an agent change your rules file, and on which days?
-
-[Case #006](https://jakobchristensen.com/case-files/the-talented-mr-sonnet/#reproduce) also offers a test kit to compare models on your own code. It starts new Claude Code runs that count toward your usage.
-
-2026-12-11: Shortened, no rule or test result removed.
